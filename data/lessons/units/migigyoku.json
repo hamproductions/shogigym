@@ -6,28 +6,34 @@
     "右玉"
   ],
   "title": {
-    "ja": "右玉：基本の組み方と受け流して反撃する考え方",
-    "en": "Migi-gyoku: building the basic setup and counter-attacking"
+    "ja": "右玉：基本の組み方・角換わり右玉・攻めと弱点対策",
+    "en": "Migi-gyoku: basic setup, Bishop Exchange, counter-attack, and weaknesses"
   },
   "intro": {
-    "ja": "右玉は、居飛車のまま玉を右（4八・3八付近）へ寄せ、飛車を下段（2九）に引いて盤面全体を広く守る戦法です。堅さよりも「玉の広さ」と「バランスのよさ」で相手の攻めを受け流し、手詰まりやスキを突いて反撃します。まずは一番基本となる右玉の組み方と、端攻め・桂跳ねを使った反撃の形を覚えます。",
-    "en": "Migi-gyoku (Right King) is a Static Rook strategy where you move your king to the right side (around 4h/3h) and drop the rook to 2i to defend across the whole board. Instead of a tight fortress, you rely on king space and balanced pieces to deflect the opponent's attack and counter-attack their weaknesses. Learn the basic build order and the core counter-attacking patterns."
+    "ja": "右玉は、居飛車のまま玉を右側（3八・4八、後手なら7二・6二）へ寄せ、飛車を下段に引いて盤面全体を広く守るバランス戦法です。堅さよりも「玉の広さ」と「手厚さ」で相手の攻めを受け流し、手詰まりやスキを突いて反撃します。基本の組み方、現代で人気の角換わり右玉と４五桂急戦への受け方、２筋・桂・端を使った反撃、そして天敵である地下鉄飛車への対策まで一気に学びます。",
+    "en": "Migi-gyoku (Right King) is a balanced Static Rook strategy where you move your king to the right (3h/4h for Sente, 7b/6b for Gote) and drop the rook to the back rank to defend across the whole board. Instead of a tight fortress, you use king space and thickness to deflect attacks and strike back. This unit covers the basic build order, Bishop Exchange Migi-gyoku and meeting the 4e-knight rush, counter-attacking with the 2nd file/knight/edge, and defending against its classic nemesis: the Subway Rook."
   },
   "check": {
     "question": {
-      "ja": "右玉で飛車を２九に引き、金銀を中央から左にバランスよく配置するのはなぜですか？",
-      "en": "Why does Migi-gyoku pull the rook back to 2i and spread golds and silvers across the center and left?"
+      "ja": "右玉の長所と、一番気をつけるべき弱点は何ですか？",
+      "en": "What is Migi-gyoku's main strength, and what is the biggest weakness to watch out for?"
     },
     "answer": {
-      "ja": "玉が右にいるため左辺からの攻めが玉に届きにくく、２九飛の横利きと金銀の厚みで相手の攻めを受け止められるからです。また、玉の逃げ道が広く確保されているので、終盤の逆転力と粘りが高まります。",
-      "en": "With the king on the right, attacks on the left do not reach it easily, while the rook on 2i and balanced golds/silvers absorb pressure across the board. Keeping wide escape routes for the king gives strong resilience and counter-attacking power."
+      "ja": "長所は「玉が広く詰みにくいこと」と「相手の定跡の攻め筋を外してカウンターを狙えること」です。弱点は、駒組みに手数がかかるため完成前の急戦（角換わりの４五桂など）に狙われやすいことと、右側に駒が偏るため地下鉄飛車からの端攻めに弱いことです。",
+      "en": "Its strengths are a spacious, hard-to-mate king and sidestepping standard opening attacks to set up counterplay. Its weaknesses are slow development (vulnerable to early rushes like 4e-knight in Bishop Exchange) and edge attacks backed by a Subway Rook."
     }
   },
   "references": [
     {
-      "title": "右玉の基本形と指し方",
+      "title": "右玉 (Wikipedia日本語版)",
       "url": "https://ja.wikipedia.org/wiki/右玉",
       "license": "CC BY-SA 4.0",
+      "adapted": false
+    },
+    {
+      "title": "右玉の基本と対策",
+      "url": "https://shogilounge.com/",
+      "license": "All rights reserved",
       "adapted": false
     }
   ],
@@ -296,8 +302,192 @@
     },
     {
       "title": {
-        "ja": "右玉の攻め方：桂跳ねと飛車先・端の活用",
-        "en": "Attacking from Migi-gyoku: knight jump and rook/edge pressure"
+        "ja": "角換わり右玉と「▲４五桂」急戦の受け方",
+        "en": "Bishop Exchange Migi-gyoku and meeting the ▲4五桂 rush"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "現代将棋で最も人気の高いのが「角換わり右玉」です。後手番で角を換えたあと、玉を左（2二）ではなく右（6二）へ囲います。ただし、駒組みの途中で先手から▲４五桂と速攻を仕掛けられるのが最大の注意点。ここでは正しい受け方までセットで覚えます。",
+            "en": "The most popular modern form is Bishop Exchange Migi-gyoku. As Gote, after trading bishops you move the king right (toward 6b) instead of left (2b). The #1 trap is Sente's early ▲4五桂 knight jump—let's learn the exact refutation."
+          }
+        },
+        {
+          "moves": [
+            "2g2f",
+            "8c8d"
+          ],
+          "text": {
+            "ja": "▲２六歩に△８四歩。相居飛車の出だしです。",
+            "en": "▲2六歩, △8四歩: a standard Double Static Rook opening."
+          },
+          "marks": {
+            "last": "8d"
+          }
+        },
+        {
+          "moves": [
+            "2f2e",
+            "8d8e"
+          ],
+          "text": {
+            "ja": "互いに飛車先を伸ばし合います。",
+            "en": "Both sides push their rook pawns."
+          },
+          "marks": {
+            "last": "8e"
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "△３二金と上がって飛車先を受け、角換わりを受け入れます。",
+            "en": "△3二金 defends the 2nd file and invites a Bishop Exchange."
+          },
+          "marks": {
+            "last": "3b"
+          }
+        },
+        {
+          "moves": [
+            "8h7g",
+            "3c3d"
+          ],
+          "text": {
+            "ja": "△３四歩と角道を開けます。",
+            "en": "△3四歩 opens the bishop diagonal."
+          },
+          "marks": {
+            "last": "3d"
+          }
+        },
+        {
+          "moves": [
+            "7i6h",
+            "2b7g+"
+          ],
+          "text": {
+            "ja": "△７七角成。こちらから角を交換して角換わりに入ります。",
+            "en": "△7七角成 trades bishops to enter Bishop Exchange."
+          },
+          "marks": {
+            "last": "7g"
+          }
+        },
+        {
+          "moves": [
+            "6h7g",
+            "3a2b"
+          ],
+          "text": {
+            "ja": "△２二銀。角換わりの基本手です。",
+            "en": "△2二銀 is the standard recapture/development in Bishop Exchange."
+          },
+          "marks": {
+            "last": "2b"
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "7a6b"
+          ],
+          "text": {
+            "ja": "△６二銀。右玉を目指すときは、まず６二銀型で中央と右辺を引き締めておくのが急戦対策のコツです。",
+            "en": "△6二銀. Keeping the silver on 6b tightens the center and prepares against early rushes."
+          },
+          "marks": {
+            "last": "6b",
+            "boxes": [
+              "6b"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3g3f",
+            "6c6d"
+          ],
+          "text": {
+            "ja": "先手が▲３六歩と桂を跳ねる準備を見せました。こちらは△６四歩と突き、玉を６二〜７二へ運ぶ準備と６三銀のスペースを作ります。",
+            "en": "Sente plays ▲3六歩 to prepare ▲3七桂. Reply with △6四歩, making room for the silver on 6c and preparing the right-king setup."
+          },
+          "marks": {
+            "last": "6d"
+          }
+        },
+        {
+          "moves": [
+            "2i3g",
+            "2b3c"
+          ],
+          "text": {
+            "ja": "先手は▲３七桂と跳ね、いつでも▲４五桂の急戦を狙っています。ここで△３三銀と上がると、先手はすかさず▲４五桂と跳ねてきます。",
+            "en": "Sente jumps ▲3七桂, threatening the ▲4五桂 rush. If Gote plays △3三銀, Sente immediately springs ▲4五桂."
+          },
+          "marks": {
+            "last": "3c"
+          }
+        },
+        {
+          "moves": [
+            "3g4e",
+            "3c2b"
+          ],
+          "text": {
+            "ja": "▲４五桂の急戦には、慌てず△２二銀と引くのが最善の受けです！これで２三の地点を守りつつ、跳ねてきた桂馬を孤立させます。",
+            "en": "Against ▲4五桂, calmly retreat with △2二銀! This guards 2c and leaves Sente's knight stranded."
+          },
+          "marks": {
+            "last": "2b",
+            "boxes": [
+              "2b",
+              "4e"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "2e2d",
+            "2c2d"
+          ],
+          "text": {
+            "ja": "先手が▲２四歩と合わせてきても、素直に△同歩と取ります。",
+            "en": "When Sente pushes ▲2四歩, simply take with △同歩."
+          },
+          "marks": {
+            "last": "2d"
+          }
+        },
+        {
+          "moves": [
+            "2h2d",
+            "4c4d"
+          ],
+          "text": {
+            "ja": "▲同飛に対して△４四歩が決め手！これで４五の桂馬が助からず、桂得が確定して後手優勢になります。急戦をしのいだあとに玉を６二へ寄せれば、理想的な角換わり右玉の完成です。",
+            "en": "Meet ▲同飛 with the key move △4四歩! Sente's knight on 4e is trapped, winning a piece and leaving Gote clearly better. Once the rush is refuted, your king slides smoothly to 6b for an ideal Migi-gyoku."
+          },
+          "marks": {
+            "last": "4d",
+            "boxes": [
+              "4d",
+              "4e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "右玉の攻め方：２筋・桂・端の連動",
+        "en": "Attacking from Migi-gyoku: 2nd file, knight, and edge"
       },
       "side": "sente",
       "kind": "opening",
@@ -362,7 +552,7 @@
             "2i2h"
           ],
           "text": {
-            "ja": "▲２八飛（または２九のまま▲３七桂）。ここでは▲２八飛と上がって３七桂の跳ね出しと２四歩の仕掛けを準備する手順も有力ですが、桂を跳ねるために１筋を突く手もよく使います。",
+            "ja": "▲２八飛と上がって２筋を補強し、▲２四歩の仕掛けと桂跳ねを連動させる準備を整えます。",
             "en": "▲2八飛 steps up to reinforce the 2nd file, getting ready to combine ▲2四歩 with a knight jump."
           },
           "marks": {
@@ -378,8 +568,8 @@
             "1g1f"
           ],
           "text": {
-            "ja": "▲１六歩。端の位を取られたら突き返して争点を作ります。右玉は玉が右にいるため、端を攻められすぎないよう早めにケアしつつ、逆に相手の玉頭（２二玉）への端攻めを狙います。",
-            "en": "▲1六歩 challenges the edge. Because your king is on the right, you want to contest the edge early while also eyeing an edge attack against Gote's king on 2b."
+            "ja": "▲１六歩。端の位を取られたら突き返して争点を作ります。右玉は玉が右にいるため、端を攻められすぎないよう早めにケアしつつ、逆に相手の玉頭への端攻めを狙います。",
+            "en": "▲1六歩 challenges the edge. Because your king is on the right, you want to contest the edge early while also eyeing an edge attack against Gote's king."
           },
           "marks": {
             "last": "1f",
@@ -402,6 +592,72 @@
             "boxes": [
               "1f",
               "2e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "天敵「地下鉄飛車＋端攻め」を知る",
+        "en": "Knowing the nemesis: Subway Rook + edge attack"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "l8/1r1g1gk1l/p1npp1sb1/4p3p/1p7/2PP1PP2/PPB1PS1PP/2G1G1K2/LN4NR1 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "右玉を使うなら必ず知っておきたい天敵が「地下鉄飛車（１段目を通して端へ回る飛車）＋端攻め」です。右玉は玉と桂が右側に集中するため、端を破られると一気に玉が危険になります。相手が飛車を一段目に引く素振りを見せたら、端のケアと中央からの反撃で手数を咎めるのがコツです。",
+            "en": "Every Migi-gyoku player must know its classic nemesis: the Subway Rook (rerouting along the back rank to the edge) plus an edge attack. Because your king and knight sit on the right, losing the edge puts your king in immediate danger. When the opponent spends tempi rerouting the rook, contest the edge and strike back in the center."
+          }
+        },
+        {
+          "moves": [
+            "5g5f"
+          ],
+          "text": {
+            "ja": "▲５六歩。相手が地下鉄飛車に手数をかけている間に、こちらは中央の位を取って反撃の足掛かりを作ります。",
+            "en": "▲5六歩. While the opponent spends moves setting up a Subway Rook, claim central space to prepare a counter-attack."
+          },
+          "marks": {
+            "last": "5f",
+            "boxes": [
+              "5f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8b8a",
+            "5f5e"
+          ],
+          "text": {
+            "ja": "後手が△８一飛と一段目に引いて地下鉄飛車を狙ってきました。待っていると端を破られるので、▲５五歩と中央から仕掛けてスピード勝負に持ち込みます。",
+            "en": "Gote drops △8一飛 to start the Subway Rook. Waiting passively invites an edge crush—push ▲5五歩 in the center to punish the slow rook reroute."
+          },
+          "marks": {
+            "last": "5e",
+            "boxes": [
+              "5e",
+              "8a"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8a1a",
+            "5e5d"
+          ],
+          "text": {
+            "ja": "△１一飛と地下鉄飛車が開通しても、▲５四歩と中央を突き破ります。右玉は「受け一方にならず、相手が飛車を回している手数で中央から先に動く」のが地下鉄飛車対策の基本です。",
+            "en": "Even as △1一飛 completes the Subway Rook, ▲5四歩 breaks through the center. The key to beating Subway Rook is not defending passively—use the opponent's slow tempi to counter-attack in the center first."
+          },
+          "marks": {
+            "last": "5d",
+            "boxes": [
+              "5d",
+              "1a"
             ]
           }
         }
