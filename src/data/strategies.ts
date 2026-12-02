@@ -178,6 +178,7 @@ export const STRATEGIES: Strategy[] = [
   { id: 'ittezon', side: 'ibisha', family: 'aiibisha', ja: '一手損角換わり', en: 'Tempo-loss Bishop Exchange', level: 2, castles: ['片矢倉'], about: { ja: '後手が自分から△8八角成と角を交換する角換わり。1手損を承知で、角交換の時期を自分で選ぶ。', en: 'A Bishop Exchange where gote trades bishops itself with △8八角成, giving up a tempo to choose when the trade happens.' } },
   { id: 'kyusen-yagura', side: 'ibisha', family: 'aiibisha', ja: '急戦矢倉', en: 'Rapid-attack Yagura', level: 3, castles: [], about: { ja: '相手が矢倉を組み終える前に、玉を囲い切らずに仕掛ける指し方。銀を中央に出して△5五歩などで早く戦いを起こす。', en: 'Attack the Yagura before it is finished, without completing your own castle: bring a silver to the centre and open the game early, for example with △5五歩.' } },
   { id: 'gangi', side: 'ibisha', family: 'aiibisha', ja: '雁木', en: 'Gangi', level: 2, castles: ['雁木囲い'], about: { ja: '銀2枚を横に並べる雁木囲いに組む居飛車。', en: 'A Static Rook set-up with the two silvers side by side in the Gangi castle.' } },
+  { id: 'migigyoku', side: 'ibisha', family: 'aiibisha', ja: '右玉', en: 'Migi-gyoku', level: 2, castles: ['右玉'], about: { ja: '居飛車のまま玉を右へ寄せ、広い陣形と下段飛車で受け流して反撃する戦法。', en: 'A Static Rook strategy that moves the king to the right side, relying on space and a back-rank rook to counter-attack.' } },
   {
     id: 'bougin',
     side: 'ibisha',

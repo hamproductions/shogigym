@@ -38,6 +38,14 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     mains: ['gangi'],
   },
   {
+    id: 'migigyoku',
+    wing: 'ibisha',
+    name: { ja: '右玉', en: 'Migi-gyoku' },
+    about: { ja: '居飛車のまま玉を右へ寄せ、広い陣形で受け流して反撃する。', en: 'Keep the rook on the right while moving the king right, defending broadly and counter-attacking.' },
+    units: ['migigyoku'],
+    mains: ['migigyoku'],
+  },
+  {
     id: 'kakugawari',
     wing: 'ibisha',
     name: { ja: '角換わり', en: 'Bishop Exchange' },
@@ -240,7 +248,7 @@ export const STAGES: Stage[] = [
     name: { ja: '戦法の定跡を深める', en: 'Go deeper into strategies' },
     goal: { ja: '自分の戦法の定跡と、よく当たる相手の戦法への対策を覚える。', en: "Learn your strategy's main lines and how to meet the strategies you face most." },
     units: [],
-    strategies: ['bougin', 'migishiken', 'shikenbisha', 'nakabisha', 'sankenbisha', 'ishida', 'mukaibisha', 'taifuri', 'yagura', 'gangi', 'kishu', 'ureshino'],
+    strategies: ['bougin', 'migishiken', 'shikenbisha', 'nakabisha', 'sankenbisha', 'ishida', 'mukaibisha', 'taifuri', 'yagura', 'gangi', 'migigyoku', 'kishu', 'ureshino'],
   },
   {
     id: 'advanced',
@@ -265,6 +273,7 @@ export const TUTORIALS: Tutorial[] = [
   tutorial('脇システム', 'Waki System', 'yagura-waki', 'yagura'),
   tutorial('急戦矢倉・居角左美濃', 'Rapid Yagura attack', 'tutorial-kyusen-yagura', 'yagura'),
   tutorial('雁木', 'Gangi', 'gangi', 'gangi'),
+  tutorial('右玉', 'Migi-gyoku', 'migigyoku', 'migigyoku'),
   tutorial('角換わり', 'Bishop Exchange', 'kakugawari-basics', 'kakugawari'),
   tutorial('角換わり棒銀', 'Bishop Exchange Climbing Silver', 'kakugawari-bougin', 'kakugawari'),
   tutorial('早繰り銀', 'Rapid Advancing Silver', 'kakugawari-hayakuri', 'kakugawari'),
