@@ -16,7 +16,7 @@ const shards = new Map<string, Promise<Record<string, RawPosition>>>()
 let meta: Promise<StatsMeta | null> | null = null
 
 function fetchJson<T>(url: string, fallback: T): Promise<T> {
-  return fetch(url)
+  return fetch(url, { signal: AbortSignal.timeout(4000) })
     .then((r) => (r.ok ? (r.json() as Promise<T>) : fallback))
     .catch(() => fallback)
 }

@@ -10,26 +10,32 @@ const isolate = (response) => {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
 }
 
-// precache.json is written by scripts/flatten-build.mjs: `shell` is what a page needs to start, `rest` is everything else the app can ask for.
-const manifest = () => fetch('precache.json', { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).catch(() => null)
+const manifest = () =>
+  fetch('precache.json', { cache: 'no-cache', signal: AbortSignal.timeout(8000) })
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null)
 
 self.addEventListener('install', () => self.skipWaiting())
 
 // The page asks for the remaining files once it is idle, so the first visit is never slowed down; each file is skipped if already cached.
 let precaching
 const precacheRest = async () => {
+  const conn = self.navigator?.connection
+  const constrained = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g')
   const [cache, list] = await Promise.all([caches.open(CACHE), manifest()])
-  const queue = [...(list?.shell ?? ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png']), ...(list?.rest ?? [])]
+  const shell = list?.shell ?? ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png']
+  const queue = constrained ? [...shell] : [...shell, ...(list?.rest ?? [])]
+  const concurrency = constrained ? 1 : 2
   const worker = async () => {
     for (let url = queue.shift(); url; url = queue.shift()) {
       try {
         if (await cache.match(url, { ignoreVary: true })) continue
-        const response = await fetch(url)
+        const response = await fetch(url, { signal: AbortSignal.timeout(8000) })
         if (response.ok) await cache.put(url, response)
       } catch {}
     }
   }
-  await Promise.all(Array.from({ length: 6 }, worker))
+  await Promise.all(Array.from({ length: concurrency }, worker))
 }
 self.addEventListener('message', (event) => {
   if (local || event.data !== 'precache') return
@@ -58,7 +64,7 @@ self.addEventListener('fetch', (event) => {
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: navigate, ignoreVary: true })
       const network = () =>
-        fetch(request)
+        fetch(request, navigate ? { signal: AbortSignal.timeout(8000) } : undefined)
           .then((response) => {
             if (response.ok) cache.put(request, response.clone())
             return response

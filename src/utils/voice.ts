@@ -11,7 +11,7 @@ let turn = 0
 const load = (text: string) => {
   let clip = clips.get(text)
   if (!clip) {
-    manifest ??= fetch(`${BASE}manifest.json`).then(
+    manifest ??= fetch(`${BASE}manifest.json`, { signal: AbortSignal.timeout(4000) }).then(
       (r) => (r.ok ? r.json() : {}),
       () => ({}),
     )
@@ -19,7 +19,7 @@ const load = (text: string) => {
       .then(async (m) => {
         const file = m[text]
         if (!file) return null
-        const data = await (await fetch(`${BASE}${file}`)).arrayBuffer()
+        const data = await (await fetch(`${BASE}${file}`, { signal: AbortSignal.timeout(4000) })).arrayBuffer()
         return audioContext().decodeAudioData(data)
       })
       .catch(() => null)
