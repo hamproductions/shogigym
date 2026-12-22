@@ -46,6 +46,6 @@ The day changes at 04:00 local time. Data: `joseki-practice:daily:v1` (log and g
 - Independent review round 2: 8 confirmed findings, all fixed.
 - Final production build checked in the browser: daily session 10/10 on desktop and phone width, 20 flowcharts with 144 branches, AI game with coach, pasted 130-move game with review, return from flowcharts to a running game. Lint, format and types are clean.
 - Not checked: a real phone or tablet.
-- Shipped 2026-12-23: `0c16109` on `main`, GitHub Pages deploy succeeded, live pages, engine files and the changed lessons answer at https://hamproductions.github.io/shogigym/.
+- Shipped 2026-12-23 on `main` and deployed to https://hamproductions.github.io/shogigym/. Checked on the live site: daily session 10/10, an AI game, the reworked `bougin-middlegame` chapter 2 to its end without clipping, and six reloads in a row with the page between 403 and 737 MB (peak 915 MB, 154 MB when idle).
 - `~/code/shogigym-coach` is merged into this checkout and can be removed by its owner.
 - Owner decision: idle animation of the seated characters runs at 60 fps and uses about 23% of a core; 30 fps would reduce it but changes the look.
