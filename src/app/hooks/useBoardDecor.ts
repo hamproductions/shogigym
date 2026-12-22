@@ -145,7 +145,11 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
     nudge ??
     (checking
       ? t('app.checkingThatMove')
-      : (focusNote ?? peekNote ?? (tesujiNote ? t('app.tesuji2', { ja: tesujiNote.ja, en: tesujiNote.en, explain: tesujiNote.explain }) : checkHelp)))
+      : (focusNote ??
+        peekNote ??
+        (tesujiNote
+          ? t('app.tesuji2', { ja: tesujiNote.ja, en: tesujiNote.en, explain: tesujiNote.explain[i18n.language === 'ja' ? 'ja' : 'en'] })
+          : checkHelp)))
 
   const castles = [Color.BLACK, Color.WHITE].flatMap((color) => {
     const f = formationOf(position, color, { sfens, moves: game.moves, cursor, detectionPreset: game.detectionPreset })
