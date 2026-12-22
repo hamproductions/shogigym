@@ -347,6 +347,13 @@ subscribeSettings(() => {
 
 import.meta.hot?.dispose(() => shutdown())
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => shutdown())
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restartEngine()
+  })
+}
+
 export function parseInfo(line: string): Candidate | null {
   const tokens = line.split(' ')
   if (tokens[0] !== 'info' || !tokens.includes('pv')) return null

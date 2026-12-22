@@ -296,8 +296,8 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
   })
 
   return (
-    <Grid gap="2" _narrow={{ display: 'flex', flexDirection: 'column' }}>
-      <Grid gap="2" _narrow={lesson.questionOpen ? { order: '1', mt: '4' } : undefined}>
+    <Grid gridTemplateColumns="minmax(0, 1fr)" gap="2" _narrow={{ display: 'flex', flexDirection: 'column' }}>
+      <Grid gridTemplateColumns="minmax(0, 1fr)" gap="2" _narrow={lesson.questionOpen ? { order: '1', mt: '4' } : undefined}>
         <Flex alignItems="center" justifyContent="space-between">
           <BackLink minH="11" onClick={series?.back ?? lesson.leave}>
             ‹ {ja ? '目次' : 'Contents'}
@@ -306,6 +306,7 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
             aria-label={ja ? '解説の局面を選んで移動' : 'Jump to an explained position'}
             title={ja ? '初手から指し直さず、見たい局面へ移動します' : 'Choose a position without replaying the opening'}
             value={index}
+            minW="0"
             maxW="70%"
             minH="11"
             px="2"

@@ -11,7 +11,7 @@ Started 2026-12-22. Checkout `~/code/shogigym-daily`, branch `feat/daily-trainin
 5. The AI model must be current.
 6. The board is the largest thing on every screen; stands, bars and panels give way to it. Sidebar and navigation are ergonomic and make sense.
 7. The game coach and game reviews from the thread "Shogi Kifu Coaching and Game Reviews" are part of the app.
-8. Nothing is committed, pushed or deployed until the owner says so (the repository belongs to the `hamproductions` organization).
+8. Commit, push to `main` and deploy: approved by the owner on 2026-12-23.
 
 ## Decisions
 
@@ -46,5 +46,6 @@ The day changes at 04:00 local time. Data: `joseki-practice:daily:v1` (log and g
 - Independent review round 2: 8 confirmed findings, all fixed.
 - Final production build checked in the browser: daily session 10/10 on desktop and phone width, 20 flowcharts with 144 branches, AI game with coach, pasted 130-move game with review, return from flowcharts to a running game. Lint, format and types are clean.
 - Not checked: a real phone or tablet.
+- Shipped 2026-12-23: `0c16109` on `main`, GitHub Pages deploy succeeded, live pages, engine files and the changed lessons answer at https://hamproductions.github.io/shogigym/.
 - `~/code/shogigym-coach` is merged into this checkout and can be removed by its owner.
 - Owner decision: idle animation of the seated characters runs at 60 fps and uses about 23% of a core; 30 fps would reduce it but changes the look.
