@@ -1,0 +1,420 @@
+{
+  "id": "ishida",
+  "goal": {
+    "ja": "歩のすぐ後ろに飛車を浮かせ、正面と横の両方から攻めます。",
+    "en": "Float the rook right behind its own pawn and attack both forward and sideways."
+  },
+  "insight": {
+    "ja": "飛車は縦だけの駒ではありません。浮いた飛車は、隣の歩を一つ突くだけで横の道も開きます。",
+    "en": "The rook is not only a forward piece. Once it floats, pushing the pawn beside it opens a second road sideways."
+  },
+  "build": {
+    "at": {
+      "course": "lesson-ishida-honkumi-2",
+      "ply": 31
+    },
+    "steps": [
+      {
+        "ja": "左から３つ目の筋の歩を、二つ伸ばす",
+        "en": "Push the pawn on the third file from the left two steps"
+      },
+      {
+        "ja": "隣の歩を突いて、角道を閉じる",
+        "en": "Close the bishop line with the pawn next to it"
+      },
+      {
+        "ja": "飛車をその筋へ振り、歩のすぐ後ろへ浮かせる",
+        "en": "Swing the rook to that file and lift it right behind the pawn"
+      },
+      {
+        "ja": "玉を反対側へ運び、金銀を寄せて囲う",
+        "en": "Take the king to the other side and bring golds and a silver to it"
+      },
+      {
+        "ja": "桂を跳ね、続けて左の銀で飛車を支える",
+        "en": "Jump the left knight, then support the rook with the left silver"
+      },
+      {
+        "ja": "角を端へ出す",
+        "en": "Move the bishop out to the edge"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "hishasaki",
+      "see": {
+        "ja": "相手の飛車の前の歩が、あなたの陣の近くまで伸びた",
+        "en": "The pawn in front of their rook has run close to your camp"
+      },
+      "name": {
+        "ja": "飛車先を伸ばす形",
+        "en": "Rook-pawn advance"
+      },
+      "coming": {
+        "ja": "次に歩を交換し、飛車をあなたの陣へ走らせるつもりです。",
+        "en": "Next they want to trade that pawn and send the rook at your camp."
+      },
+      "answer": {
+        "ja": "飛車を、伸ばした歩のすぐ後ろへ浮かせ、横の利きで受けます。",
+        "en": "Lift your rook right behind your advanced pawn and defend with its sideways reach."
+      },
+      "why": {
+        "ja": "この飛車は、前の歩を支えながら隣の筋の突撃も止めています。大駒を二つの仕事ができる升に置けば、受けに別の駒を使わずに済みます。",
+        "en": "From there the rook supports its pawn and stops the charge on the next file. A big piece on a square with two jobs saves you a separate defender."
+      },
+      "at": {
+        "course": "lesson-ishida-basics-1",
+        "ply": 8
+      },
+      "theirs": [
+        "8e8f",
+        "8b8f"
+      ],
+      "yours": [
+        "7h7f"
+      ],
+      "detect": [],
+      "practise": "lesson-ishida-basics-1"
+    },
+    {
+      "id": "migishiken",
+      "see": {
+        "ja": "相手の飛車が、あなたの飛車の隣の筋へ来た",
+        "en": "Their rook shifts to the file next to your rook"
+      },
+      "name": {
+        "ja": "右四間飛車",
+        "en": "Right Fourth File Rook"
+      },
+      "coming": {
+        "ja": "飛車・銀・角をその筋に集め、歩をぶつけて破ろうとします。",
+        "en": "Rook, silver and bishop will gather on that file and break it open with a pawn."
+      },
+      "answer": {
+        "ja": "飛車を浮かせて横からも守り、左の銀をその筋へ近づけます。",
+        "en": "Float your rook so it also guards sideways, and bring the left silver toward that file."
+      },
+      "why": {
+        "ja": "歩の取り合いが終わると、飛車どうしが向き合います。そのとき味方に支えられている飛車のほうが、交換を怖がらずに前へ出られます。",
+        "en": "When the pawn trades end, the rooks face each other. The rook that has a friend behind it can step forward without fearing a trade."
+      },
+      "at": {
+        "course": "ishida-vs-62hisha",
+        "ply": 6
+      },
+      "theirs": [
+        "6c6d",
+        "6d6e"
+      ],
+      "yours": [
+        "7h7f",
+        "6g6f",
+        "7i6h"
+      ],
+      "detect": [
+        "右四間飛車",
+        "右四間飛車急戦",
+        "右四間飛車左美濃",
+        "右四間飛車超急戦"
+      ],
+      "practise": "ishida-vs-62hisha"
+    },
+    {
+      "id": "boukin",
+      "see": {
+        "ja": "銀が飛車の正面を守り、飛車側の金は玉へ寄らない",
+        "en": "A silver guards in front of your rook and the gold on that side stays put"
+      },
+      "name": {
+        "ja": "棒金",
+        "en": "Climbing Gold"
+      },
+      "coming": {
+        "ja": "その金を前へ進め、浮いた飛車の行き場をなくしに来ます。",
+        "en": "That gold will march forward and take away the squares your floating rook needs."
+      },
+      "answer": {
+        "ja": "先に左の金を玉へ寄せます。桂と角はまだ動かさず、隣の歩を突いて角と飛車を使う機会を待ちます。",
+        "en": "First bring your left gold toward the king. Keep knight and bishop flexible, and wait to push the pawn beside the rook and free both big pieces."
+      },
+      "why": {
+        "ja": "金が前へ出るほど、相手の玉の周りは薄くなります。押さえ込みに来た相手には、大駒を自由にする手がそのまま反撃になります。",
+        "en": "The further the gold climbs, the thinner it gets around their king. Against someone trying to smother you, freeing your big pieces is itself the counterattack."
+      },
+      "at": {
+        "course": "lesson-ishida-honkumi-1",
+        "ply": 14
+      },
+      "theirs": [
+        "6a7b",
+        "7b8c"
+      ],
+      "yours": [
+        "6i5h",
+        "6f6e"
+      ],
+      "detect": [
+        "棒金"
+      ],
+      "practise": "lesson-taifuri-bougin-ishida-4"
+    },
+    {
+      "id": "gin-front",
+      "see": {
+        "ja": "相手の銀が、あなたの飛車の正面を見張っている",
+        "en": "Their silver watches the square in front of your rook pawn"
+      },
+      "name": {
+        "ja": "正面を守る銀",
+        "en": "Silver guards the front"
+      },
+      "coming": {
+        "ja": "正面での歩の交換を防ぎ、隣を攻められたら飛車を回して反撃してきます。",
+        "en": "It prevents the pawn trade in front. If you attack beside it, their rook will slide over to hit back."
+      },
+      "answer": {
+        "ja": "左の銀を斜め前へ出してから、飛車の隣の筋で歩をぶつけます。",
+        "en": "Move your left silver diagonally forward first, then start the pawn fight on the file beside the rook."
+      },
+      "why": {
+        "ja": "正面が固いときは、争う場所を隣へずらします。その前に取り返す駒をそばへ置けば、歩を取られても攻めが前へ進みます。",
+        "en": "When the front is solid, move the fight one file over. With a piece ready to recapture, losing the pawn only brings your attack forward."
+      },
+      "at": {
+        "course": "lesson-ishida-attack-2",
+        "ply": 34
+      },
+      "theirs": [
+        "8b6b"
+      ],
+      "yours": [
+        "6g5f",
+        "6f6e"
+      ],
+      "detect": [],
+      "practise": "lesson-ishida-attack-2"
+    },
+    {
+      "id": "gin-center",
+      "see": {
+        "ja": "相手の銀が中央にいて、飛車の正面は歩だけ",
+        "en": "Their silver sits in the center and only a pawn faces your rook"
+      },
+      "name": {
+        "ja": "中央の銀",
+        "en": "Silver in the center"
+      },
+      "coming": {
+        "ja": "中央を厚くし、こちらが動いたら銀を前へ出して押し返す構えです。",
+        "en": "They thicken the center and plan to push the silver forward once you act."
+      },
+      "answer": {
+        "ja": "正面の歩を交換して飛車を前へ出し、持ち歩を作ってから隣の筋も狙います。",
+        "en": "Trade the pawn in front, bring the rook forward, and with a pawn in hand aim at the next file too."
+      },
+      "why": {
+        "ja": "歩を交換すると、飛車の道と持ち歩が一度に手に入ります。守りが歩だけの筋を見つけたら、そこが最初に動く場所です。",
+        "en": "One pawn trade gives you an open road and a pawn in hand. A file guarded by nothing but a pawn is the place to start."
+      },
+      "at": {
+        "course": "lesson-ishida-attack-1",
+        "ply": 34
+      },
+      "theirs": [
+        "5c6d"
+      ],
+      "yours": [
+        "7e7d",
+        "7f7d"
+      ],
+      "detect": [],
+      "practise": "lesson-ishida-attack-1"
+    },
+    {
+      "id": "aifuri",
+      "see": {
+        "ja": "相手も飛車を振り、玉があなたの飛車の近くへ来た",
+        "en": "They swing their rook too, and their king moves near your rook"
+      },
+      "name": {
+        "ja": "相振り飛車",
+        "en": "Double Ranging Rook"
+      },
+      "coming": {
+        "ja": "中央で歩をぶつける準備をしています。ただ、玉はあなたの攻めのすぐ先にいます。",
+        "en": "They are getting ready to clash pawns in the center, but their king now stands right in the path of your attack."
+      },
+      "answer": {
+        "ja": "横と正面の歩を続けて捨て、端の角を玉の斜め前へ飛び出させます。",
+        "en": "Give up the side pawn and then the front pawn, so the bishop on the edge can leap out diagonally at the king."
+      },
+      "why": {
+        "ja": "歩を捨てる手は、開いた線の先に何があるかで決めます。線の先が玉なら、相手は歩の得を喜ぶ前に受けなければなりません。",
+        "en": "Judge a pawn sacrifice by what stands at the end of the opened line. If it is the king, they must defend before they can enjoy the extra pawn."
+      },
+      "at": {
+        "course": "lesson-aifuri-ishida-vs-naka-4",
+        "ply": 30
+      },
+      "theirs": [
+        "5e5f"
+      ],
+      "yours": [
+        "6e6d",
+        "7e7d",
+        "9g6d"
+      ],
+      "detect": [
+        "中飛車",
+        "三間飛車",
+        "四間飛車",
+        "向かい飛車",
+        "振り飛車"
+      ],
+      "practise": "lesson-aifuri-ishida-vs-naka-4"
+    },
+    {
+      "id": "rush",
+      "see": {
+        "ja": "玉を動かさないまま、飛車先の歩で突っ込んできた",
+        "en": "With the king still at home, their rook pawn charges into yours"
+      },
+      "name": {
+        "ja": "早い飛車先交換",
+        "en": "Rook-file rush"
+      },
+      "coming": {
+        "ja": "歩を交換して飛車を走らせ、あなたの陣で成るつもりです。",
+        "en": "They want to trade the pawn, run the rook down the file and promote in your camp."
+      },
+      "answer": {
+        "ja": "角道が開いているなら歩を取り、飛車が出てきたところで正面の歩をぶつけ、角の交換へ進みます。",
+        "en": "If your bishop line is open, take the pawn. When the rook comes out, push your front pawn and head for a bishop trade."
+      },
+      "why": {
+        "ja": "走った飛車と動いていない玉は、斜めの線でつながりやすい位置にいます。攻められたら、玉と飛車を一度に見る升を探します。",
+        "en": "A rook that ran out and a king that never moved are easily joined by diagonals. When attacked, look for one square that sees both."
+      },
+      "at": {
+        "course": "lesson-hayaishida-2",
+        "ply": 8
+      },
+      "theirs": [
+        "8b8f"
+      ],
+      "yours": [
+        "8g8f",
+        "7e7d",
+        "8h2b"
+      ],
+      "detect": [
+        "飛車先交換"
+      ],
+      "practise": "lesson-hayaishida-2"
+    },
+    {
+      "id": "kakukoukan",
+      "see": {
+        "ja": "あなたが飛車を振る前に、相手の玉が斜めに一つ上がった",
+        "en": "Before you swing the rook, their king steps up diagonally"
+      },
+      "name": {
+        "ja": "角交換の準備",
+        "en": "Ready for a bishop trade"
+      },
+      "coming": {
+        "ja": "角道を開けたまま飛車を振ると、角を交換し、二か所に当たる角を打ってきます。",
+        "en": "If you swing the rook with your bishop line open, they trade bishops and drop one that hits two places."
+      },
+      "answer": {
+        "ja": "飛車を振る前に、隣の歩を突いて角道を閉じます。",
+        "en": "Close your bishop line with the next pawn before you swing the rook."
+      },
+      "why": {
+        "ja": "駒組みの途中は、守りのない升がいくつもあります。線を閉じておけば、角を交換する時期を相手に決められずに済みます。",
+        "en": "While you are still building, many squares have no guard. With the line closed, they do not get to choose the moment of the bishop trade."
+      },
+      "at": {
+        "course": "lesson-ishida-basics-1",
+        "ply": 4
+      },
+      "theirs": [
+        "2b8h"
+      ],
+      "yours": [
+        "6g6f",
+        "2h7h"
+      ],
+      "detect": [],
+      "practise": "lesson-ishida-basics-1"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。相手は囲いを続けている",
+        "en": "None of these. They keep working on the castle"
+      },
+      "name": {
+        "ja": "攻めの形を作る時間",
+        "en": "Time to set up the attack"
+      },
+      "coming": {
+        "ja": "まだ攻めは来ません。ただ、角道を止めた歩にはいつでも歩をぶつけられます。",
+        "en": "No attack yet. They can, however, push a pawn at the one that closes your bishop line at any time."
+      },
+      "answer": {
+        "ja": "桂、銀、角の順に動かし、飛車の周りへ集めます。",
+        "en": "Bring the knight, then the silver, then the bishop to work around the rook."
+      },
+      "why": {
+        "ja": "先に跳ねた桂は、角道の蓋になります。動かす順番は、途中の一手でも守りのない駒が出ないように決めます。",
+        "en": "The knight goes first because it blocks the diagonal leading to your bishop. Order your moves so that no piece is left unguarded even halfway through."
+      },
+      "at": {
+        "course": "lesson-ishida-honkumi-2",
+        "ply": 22
+      },
+      "theirs": [],
+      "yours": [
+        "8i7g",
+        "7i6h",
+        "6h6g"
+      ],
+      "detect": [],
+      "practise": "lesson-ishida-honkumi-2"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "囲う前に、飛車の正面の歩を交換する",
+        "en": "Trading the pawn in front of the rook before castling"
+      },
+      "because": {
+        "ja": "飛車が離れると横の守りが消え、相手の飛車先の歩が突き進んできます。",
+        "en": "Once the rook leaves, its sideways guard is gone and their rook pawn marches in."
+      }
+    },
+    {
+      "do": {
+        "ja": "角道を止めた歩がぶつかると、反射的に取る",
+        "en": "Automatically taking when a pawn hits the one closing your bishop line"
+      },
+      "because": {
+        "ja": "歩がどくと角道が開きます。角に守りがなければ、そのままただで取られます。",
+        "en": "When your pawn moves, the line opens. If nothing guards your bishop, it is simply lost."
+      }
+    },
+    {
+      "do": {
+        "ja": "左の金を残したまま、玉だけ囲いへ急ぐ",
+        "en": "Rushing the king to safety and leaving the left gold behind"
+      },
+      "because": {
+        "ja": "角を交換されたあと、飛車と金の両方に当たる角を打たれます。",
+        "en": "After a bishop trade they can drop a bishop that hits both your rook and a gold."
+      }
+    }
+  ]
+}

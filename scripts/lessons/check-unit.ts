@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { Color, Position } from 'tsshogi'
-import { FREE_LICENSES, HANDICAPS, STARTPOS, buildUnit, type Node, type Text, type Unit } from './unit'
+import { FREE_LICENSES, HANDICAPS, STARTPOS, buildUnit, questionsOf, type Node, type Text, type Unit } from './unit'
 import { bookMoves } from './book'
 import { pawnCapturesOfNonPawns, unrecapturedMajorCaptures } from './capture-notes'
 import { evaluate } from './engine-scores'
@@ -36,7 +36,10 @@ for (const file of files) {
   unit.chapters?.forEach((chapter, c) => {
     text(chapter.title, `chapter ${c + 1} title`)
     if (!['sente', 'gote'].includes(chapter.side)) errors.push(`chapter ${c + 1} side`)
-    chapter.steps.forEach((step, s) => text(step.text, `chapter ${c + 1} step ${s + 1}`))
+    chapter.steps.forEach((step, s) => {
+      text(step.text, `chapter ${c + 1} step ${s + 1}`)
+      for (const [at, question] of questionsOf(step)) text(question, `chapter ${c + 1} step ${s + 1} question on move ${at}`)
+    })
     chapter.variations?.forEach((variation, v) => {
       text(variation.text, `chapter ${c + 1} variation ${v + 1}`)
       variation.steps?.forEach((step, s) => text(step.text, `chapter ${c + 1} variation ${v + 1} step ${s + 1}`))

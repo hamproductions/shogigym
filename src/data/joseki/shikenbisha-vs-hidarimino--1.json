@@ -9,11 +9,30 @@
  "source": "四間飛車と左美濃の基本形をもとに、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。４筋の歩交換と飛車の退路はエンジンで検証して独自に構成し、解説は書き下ろし。",
  "goalFormation": "後手は２二玉・３二銀・４一金・５二金の左美濃を保つ。先手は６八飛から４八飛へ横移動し、４筋の歩を交換した後、４四への歩打ちに飛車を４八へ引く。歩は双方一枚ずつ交換し、角と金銀は盤上に残る。",
  "goalLabel": "４筋の歩を交換し、飛車の退路を確保",
+ "ideas": [
+  {
+   "ja": "相手が歩を突いて自分の角道を止めたら、飛車の持ち場を変える機会です。それまで角に狙われていた歩が安全になり、飛車が守りから離れられます。",
+   "en": "When a pawn push blocks their own bishop, it is time to give your rook a new file. The pawn that bishop was aiming at is safe for now, so the rook is free to leave."
+  },
+  {
+   "ja": "出た飛車が、守られた歩で追われたら、欲張らずに元の段まで引きます。盤上の歩を持ち駒に変えられたので、下がっても手損だけでは終わりません。",
+   "en": "When a protected pawn chases your advanced rook, go back to the home rank without greed. You turned a pawn on the board into one in hand, so the trip was not wasted."
+  },
+  {
+   "ja": "飛車を追ってきた歩がもう一歩進んだら、まだ守られているかを確かめます。角の利きから外れた歩は、ただで取れることがあります。",
+   "en": "When the pawn that chased your rook takes another step, check whether it is still protected. Once it leaves the bishop’s line, it may be free to take."
+  },
+  {
+   "ja": "戦いが一段落した後、相手が自分の角と同じ筋の歩を突いてきたら、次は角の頭が狙われます。その前に、眠っている銀を角の隣へ上げて受けておきます。",
+   "en": "When things calm down and they push the pawn facing your bishop, the square in front of the bishop is their next target. Bring the sleeping silver up beside it before the pawns touch."
+  }
+ ],
  "goalSfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/5pp2/1p7/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL w P 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "先手四間飛車の飛車が６八にいても、４筋の歩が前に出れば飛車を４八へ横に振れる。左美濃の正面で歩を交換する際、飛車が取った歩と後手の打ち歩への退路を続けて読む。",
+  "comment": "後手が玉を２二に入れて左美濃に囲ったときの指し方です。先手四間飛車は、玉が先に収まった後で飛車を４筋へ移し、後手玉に近い側で歩を交換します。飛車が前へ出たときに歩で追われるので、安全に下がれる場所と、角に取られる場所を見分けてください。",
+  "commentEn": "Gote castles in a Left Mino with the king on 2b. After settling the king, Sente’s Fourth File Rook shifts to the fourth file and trades pawns on the side near Gote’s king. When the rook comes forward it can be chased by a pawn, so learn which squares are safe retreats and which are covered by the bishop.",
   "branches": [
    {
     "usi": "7g7f",
@@ -32,6 +51,8 @@
          {
           "usi": "6g6f",
           "kind": "main",
+          "note": "▲６六歩で角交換を避け、囲い合いに進めます。",
+          "noteEn": "▲6六歩 avoids a bishop trade and leads to a slower game of castling.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL w - 1",
@@ -60,7 +81,10 @@
                      {
                       "usi": "8h7g",
                       "kind": "main",
-                      "note": "７七角は８六を見ている。後手の８筋攻めには、この角の取り返しを数える。",
+                      "note": "▲７七角で８六に利かせ、飛車先の歩交換を受けます。",
+                      "noteEn": "▲7七角 covers 8f and meets the pawn trade on the rook’s file.",
+                      "ask": "８筋の歩交換が迫っています。先に受けておく手はどれですか？",
+                      "askEn": "A pawn trade on the eighth file is coming. Which move prepares for it?",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2S4R1/LN1GKGSNL w - 1",
@@ -75,7 +99,8 @@
                            {
                             "usi": "2h6h",
                             "kind": "main",
-                            "note": "先手飛車は２八から６八へ。３八・４八・５八が空いており、銀７八の移動は飛車道とは別。",
+                            "note": "▲６八飛で四間飛車に構え、玉を右側へ囲う場所を空けました。",
+                            "noteEn": "▲6八飛 takes up the Fourth File Rook and frees the right side for the king.",
                             "child": {
                              "id": "n_8",
                              "sfen": "lnsgkgsnl/1r7/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR5/LN1GKGSNL w - 1",
@@ -111,7 +136,8 @@
                                           {
                                            "usi": "3b2b",
                                            "kind": "main",
-                                           "note": "後手玉が２二へ入り、後から３二銀を置ける。４一金・５二金と合わせて左美濃の形にする。",
+                                           "note": "△２二玉。角が３三へ上がって空いた場所に玉が入り、左美濃の形が見えてきました。",
+                                           "noteEn": "△2二玉 enters the square the bishop left, and the Left Mino takes shape.",
                                            "child": {
                                             "id": "n_13",
                                             "sfen": "lnsg1gsnl/1r5k1/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR2K2/LN1G1GSNL b - 1",
@@ -119,6 +145,8 @@
                                              {
                                               "usi": "3h2h",
                                               "kind": "main",
+                                              "note": "▲２八玉で、玉を８筋の飛車から遠ざけました。",
+                                              "noteEn": "▲2八玉 takes the king far from Gote’s rook on the eighth file.",
                                               "child": {
                                                "id": "n_14",
                                                "sfen": "lnsg1gsnl/1r5k1/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR3K1/LN1G1GSNL w - 1",
@@ -133,6 +161,10 @@
                                                    {
                                                     "usi": "3i3h",
                                                     "kind": "main",
+                                                    "note": "▲３八銀で玉の横を守ります。このあと飛車が動いて６筋が空いても、玉はすぐ危なくなりません。",
+                                                    "noteEn": "▲3八銀 guards the king’s side, so the king stays safe when the rook later leaves the sixth file.",
+                                                    "ask": "玉が奥に入りました。攻めを始める前に、玉の横へ守りを足す手はどれですか？",
+                                                    "askEn": "The king is in place. Before attacking, which move adds a defender at its side?",
                                                     "child": {
                                                      "id": "n_16",
                                                      "sfen": "lns2gsnl/1r2g2k1/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR2SK1/LN1G1G1NL w - 1",
@@ -140,7 +172,8 @@
                                                       {
                                                        "usi": "3a3b",
                                                        "kind": "main",
-                                                       "note": "後手銀が３二に入り、玉２二・金４一と５二の連結を確かめる。",
+                                                       "note": "△３二銀で左美濃の骨格が完成しました。後手玉は２二、角は３三で、頭の上に角がいる形です。",
+                                                       "noteEn": "△3二銀 completes the Left Mino frame, with the king on 2b and the bishop just above it on 3c.",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "lns2g1nl/1r2g1sk1/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR2SK1/LN1G1G1NL b - 1",
@@ -148,7 +181,8 @@
                                                          {
                                                           "usi": "4g4f",
                                                           "kind": "main",
-                                                          "note": "先手４六歩。飛車を４八へ移す前に、４筋の歩を前へ送る。",
+                                                          "note": "▲４六歩は、４筋から攻めるための最初の一歩です。後手玉に近い筋を選んでいます。",
+                                                          "noteEn": "▲4六歩 is the first step of an attack on the fourth file, close to Gote’s king.",
                                                           "child": {
                                                            "id": "n_18",
                                                            "sfen": "lns2g1nl/1r2g1sk1/p1ppppbpp/6p2/1p7/2PP1P3/PPB1P1PPP/2SR2SK1/LN1G1G1NL w - 1",
@@ -156,7 +190,8 @@
                                                             {
                                                              "usi": "4c4d",
                                                              "kind": "main",
-                                                             "note": "後手４四歩は４筋の接点を作り、同時に３三角から４四への斜線を自歩でふさぐ。",
+                                                             "note": "△４四歩は▲４五歩に備える手ですが、３三の角の利きを自分で止めました。",
+                                                             "noteEn": "△4四歩 prepares for ▲4五歩 but blocks Gote’s own bishop on 3c.",
                                                              "child": {
                                                               "id": "n_19",
                                                               "sfen": "lns2g1nl/1r2g1sk1/p1ppp1bpp/5pp2/1p7/2PP1P3/PPB1P1PPP/2SR2SK1/LN1G1G1NL b - 1",
@@ -164,7 +199,10 @@
                                                                {
                                                                 "usi": "6h4h",
                                                                 "kind": "main",
-                                                                "note": "６八飛が４八へ横移動する。５八は空き、玉は２八へ移っているので４八も空いている。",
+                                                                "note": "▲４八飛と回り、４四の歩を狙う位置に付けました。後手の角道が止まったので、６筋を離れても６六の歩は狙われません。",
+                                                                "noteEn": "▲4八飛 takes aim at the pawn on 4d. With Gote’s bishop blocked, the rook can leave the sixth file without exposing the pawn on 6f.",
+                                                                "ask": "後手は歩で自分の角道を止めました。その歩を目標にして、大駒の持ち場を変える手はどれですか？",
+                                                                "askEn": "Gote’s pawn has blocked its own bishop. Which move makes that pawn a target by giving a major piece a new post?",
                                                                 "child": {
                                                                  "id": "n_20",
                                                                  "sfen": "lns2g1nl/1r2g1sk1/p1ppp1bpp/5pp2/1p7/2PP1P3/PPB1P1PPP/2S2RSK1/LN1G1G1NL w - 1",
@@ -179,7 +217,10 @@
                                                                      {
                                                                       "usi": "4f4e",
                                                                       "kind": "main",
-                                                                      "note": "先手４五歩で後手４四歩に接する。まだ飛車は４八のまま。",
+                                                                      "note": "▲４五歩で開戦です。△同歩なら▲同飛と、飛車が勢いよく前へ出ます。",
+                                                                      "noteEn": "▲4五歩 opens the fight. After △同歩 ▲同飛 the rook comes forward with force.",
+                                                                      "ask": "大駒の後ろ盾ができました。後手の歩にぶつけて戦いを始めてください。",
+                                                                      "askEn": "Your major piece is behind you now. Make contact with Gote’s pawn and start the fight.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/5pp2/1p3P3/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL w - 1",
@@ -187,7 +228,8 @@
                                                                         {
                                                                          "usi": "4d4e",
                                                                          "kind": "main",
-                                                                         "note": "後手が４五同歩と取る一例。飛車４八の前方には先手歩がなくなる。",
+                                                                         "note": "△同歩で３三の角道がまた開き、６六の歩に当たりました。６六は７七の角が守っています。",
+                                                                         "noteEn": "△同歩 reopens the bishop’s line to 6f, which the bishop on 7g protects.",
                                                                          "child": {
                                                                           "id": "n_23",
                                                                           "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/6p2/1p3p3/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL b p 1",
@@ -195,7 +237,8 @@
                                                                            {
                                                                             "usi": "4h4e",
                                                                             "kind": "main",
-                                                                            "note": "先手飛車が４五の歩を取る。双方が歩を一枚持ち、飛車は盤の中央に出る。",
+                                                                            "note": "▲同飛で歩を取り返しました。飛車は４一の金をにらみ、横では８五の歩にも当たっています。",
+                                                                            "noteEn": "▲同飛 regains the pawn. The rook eyes the gold on 4a and also attacks the pawn on 8e along the rank.",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/6p2/1p3R3/2PP5/PPB1P1PPP/2S3SK1/LN1G1G1NL w Pp 1",
@@ -203,7 +246,8 @@
                                                                               {
                                                                                "usi": "P*4d",
                                                                                "kind": "main",
-                                                                               "note": "後手は４四歩と打って飛車４五に当てる。４筋の元の歩は捕獲済みなので二歩ではない。",
+                                                                               "note": "△４四歩は、角に守られた歩で飛車を追う手です。歩を交換した筋なので二歩にはなりません。",
+                                                                               "noteEn": "△4四歩 chases the rook with a pawn the bishop protects. The earlier exchange makes the drop legal.",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/5pp2/1p3R3/2PP5/PPB1P1PPP/2S3SK1/LN1G1G1NL b P 1",
@@ -211,7 +255,10 @@
                                                                                  {
                                                                                   "usi": "4e4h",
                                                                                   "kind": "main",
-                                                                                  "note": "先手飛車を４八へ引く。４五飛で４四歩を取れば、３三角が４四の飛車を取り返せる。",
+                                                                                  "note": "▲４八飛と定位置まで引きます。▲４四飛と歩を取るのは△同角で飛車を失うので選べません。歩を一枚手に持てたのが成果です。",
+                                                                                  "noteEn": "▲4八飛 returns to base. Taking with ▲4四飛 would lose the rook to △同角. Sente has gained a pawn in hand from the exchange.",
+                                                                                  "ask": "飛車が歩に追われました。目の前の歩は角に守られています。にらみを残して安全に下がる場所はどこですか？",
+                                                                                  "askEn": "A pawn chases your rook, and the bishop protects that pawn. Where can the rook retreat safely while keeping its aim?",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/5pp2/1p7/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL w P 1",
@@ -219,7 +266,8 @@
                                                                                     {
                                                                                      "usi": "7c7d",
                                                                                      "kind": "alt",
-                                                                                     "note": "後手が７四歩を突く選択。７筋の歩が動き、次の７五が候補になる。",
+                                                                                     "note": "△７四歩は、次に△７五歩とぶつけて７七の角頭を攻める狙いです。",
+                                                                                     "noteEn": "△7四歩 aims for △7五歩, attacking the area in front of the bishop on 7g.",
                                                                                      "child": {
                                                                                       "id": "nb0_0",
                                                                                       "sfen": "ln3g1nl/1r1sg1sk1/p2pp1bpp/2p2pp2/1p7/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL b P 1",
@@ -227,12 +275,16 @@
                                                                                        {
                                                                                         "usi": "7h6g",
                                                                                         "kind": "main",
-                                                                                        "note": "先手銀を６七へ進める。７六の歩と５六の升に利きを足すが、７五歩への唯一の応手ではない。",
+                                                                                        "note": "▲６七銀で７六と６六を守ります。△７五歩には、歩で取っても銀で受けても対応できます。",
+                                                                                        "noteEn": "▲6七銀 guards 7f and 6f, so Sente has a choice of replies to △7五歩.",
+                                                                                        "ask": "後手は７筋の歩を伸ばしてきそうです。７六の歩に守りを足す手はどれですか？",
+                                                                                        "askEn": "Gote is likely to push further on the seventh file. Which move adds protection to your pawn on 7f?",
                                                                                         "child": {
                                                                                          "id": "nb0_1",
                                                                                          "sfen": "ln3g1nl/1r1sg1sk1/p2pp1bpp/2p2pp2/1p7/2PP5/PPBSP1PPP/5RSK1/LN1G1G1NL w P 1",
                                                                                          "branches": [],
-                                                                                         "comment": "４筋の飛車を引いた後も後手は別の筋を選べる。左銀６七は一つの備えで、後手の次の手に応じて使い方を決める。"
+                                                                                         "comment": "４筋の飛車を引いた後も後手は別の筋を選べる。左銀６七は一つの備えで、後手の次の手に応じて使い方を決める。",
+                                                                                         "commentEn": "After Sente retreats the rook, Gote can still choose another file. The silver on 6g is one way to prepare, and its next job depends on Gote’s move."
                                                                                         }
                                                                                        }
                                                                                       ]
@@ -241,8 +293,10 @@
                                                                                     {
                                                                                      "usi": "4d4e",
                                                                                      "kind": "deviation",
-                                                                                     "note": "後手が打った４四歩をすぐ４五へ進める仮定。４五は４八飛と同じ筋にある。",
-                                                                                     "punishNote": "４四歩を無償で４五へ出すと、４八飛が取り返せる。別の支えを先に考える。",
+                                                                                     "note": "△４五歩と進めると、歩は角の守りから外れてしまいます。",
+                                                                                     "noteEn": "△4五歩 takes the pawn out of the bishop’s protection.",
+                                                                                     "punishNote": "支えのない△４五歩は、４八の飛車に取られます。歩を進める前に、後ろから支える駒を用意しましょう。",
+                                                                                     "punishNoteEn": "The rook on 4h takes the unsupported pawn on 4e. Prepare a piece behind the pawn before pushing it.",
                                                                                      "child": {
                                                                                       "id": "nb1_0",
                                                                                       "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/6p2/1p3p3/2PP5/PPB1P1PPP/2S2RSK1/LN1G1G1NL b P 1",
@@ -250,19 +304,24 @@
                                                                                        {
                                                                                         "usi": "4h4e",
                                                                                         "kind": "main",
-                                                                                        "note": "先手飛車が４五の歩を取る。４七・４六が空いているので直進できる。",
+                                                                                        "note": "▲同飛で歩をただで取りました。４四に歩がいなくなり、飛車を追い返す手も減っています。",
+                                                                                        "noteEn": "▲同飛 wins the pawn for nothing. With the pawn gone from 4d, Gote also has fewer ways to chase the rook.",
+                                                                                        "ask": "後手は歩を守りから離して進めました。飛車で確かめてください。",
+                                                                                        "askEn": "Gote has pushed the pawn away from its protection. Test it with your rook.",
                                                                                         "child": {
                                                                                          "id": "nb1_1",
                                                                                          "sfen": "ln3g1nl/1r1sg1sk1/p1ppp1bpp/6p2/1p3R3/2PP5/PPB1P1PPP/2S3SK1/LN1G1G1NL w 2P 1",
                                                                                          "branches": [],
-                                                                                         "comment": "この取り返しは後手が４五歩を単独で進めた場合の局所的な結果。左美濃全体の評価を決めるものではない。"
+                                                                                         "comment": "この取り返しは後手が４五歩を単独で進めた場合の局所的な結果。左美濃全体の評価を決めるものではない。",
+                                                                                         "commentEn": "This result applies only when Gote pushes to 4e without support. It does not decide the value of the whole Left Mino."
                                                                                         }
                                                                                        }
                                                                                       ]
                                                                                      }
                                                                                     }
                                                                                    ],
-                                                                                   "comment": "先手は４筋の歩を交換したが、後手の左美濃の金銀は減っていない。飛車４八の退路を残すことで、次に歩を使う場所と後手８筋の動きを改めて選べる。"
+                                                                                   "comment": "先手は４筋の歩を交換したが、後手の左美濃の金銀は減っていない。飛車４八の退路を残すことで、次に歩を使う場所と後手８筋の動きを改めて選べる。",
+                                                                                   "commentEn": "Sente traded a pawn on the fourth file, but Gote’s castle has not lost any pieces. With the rook safely back on 4h, look for the next place to use the pawn in hand and watch for play on the eighth file."
                                                                                   }
                                                                                  }
                                                                                 ]

@@ -76,6 +76,7 @@ GPLv3 は商用利用も認める。対象著作物を配布する場合は、�
 ```
 
 - Each step plays its `moves` (USI) from the previous step and then shows `text` on the resulting position; the guide pauses on every step. `marks` draw arrows (USI moves) and highlight squares (`last`, `boxes`, `dashed`, `ghosts`).
+- `ask` on a step with `moves` is the question shown while the learner looks for the first of those moves. `asks` holds questions on later moves of the same step, keyed by move index (`"asks": { "1": { "ja": "…", "en": "…" } }`), so a step that opens with the opponent's reply can still ask. The lesson stops before each of these moves and hides the arrow, and any mark that shows the answer, until the learner plays the move or asks for it. The move must be the learner's own `main` move. Describe the goal or the feature to look at, and never name the destination square, the piece to move or the move itself.
 - A variation branches from step `from` (index into `steps`), plays its moves, shows its text and may continue with its own steps.
 - `steps[].kind` と `variations[].kind` は `main`・`alt`・`deviation` を指定できます。省略時は通常のステップが `main`、変化の最初の手が `deviation` です。指定はその `moves` の最初の一手だけに付き、続く手は `main` になります。途中の失敗手を示す場合は、その手から新しいステップへ分けて `kind: "deviation"` を付けます。変化内の `steps` でも同じ指定が使えます。合法な別案を正解として扱う場合は `alt` を使い、本文で悪手と説明する学習者の手を正解のまま残しません。ステップを分けた際は、`variation.from` が手数ではなくステップ番号であることを確認して参照先を直します。
 - Partial positions (rule illustrations) are allowed; the side not to move must not be in check.
@@ -90,3 +91,11 @@ GPLv3 は商用利用も認める。対象著作物を配布する場合は、�
 歩が歩以外の駒を合法に取れる場合は、取り返す駒がいても別の `NOTE` を出します。「守られている」だけで安全とはせず、歩で角・銀などを取られた後に何を取り返すかまで数えてください。これも駒得や強制手順の自動判定ではありません。
 
 `--engine --branches` を付けると、本線だけでなく変化の着手前後も400msで評価します。同一コマンド内の同じSFENは再探索せず、学習者・相手の区別と300cpを超える評価低下を表示し、その着手後の読み筋を合法手だけ最大6手添えます。定跡原稿では同じ着手経路を結合した後の種別、ユニットでは生成後の枝の種別を表示します。元の `deviation` が共有手順の結合で正解へ変わる場合は警告を確認し、実際の失敗手から分けてください。局面教材の詰みや全応手は、この探索では認定せず、従来の専用検証で確かめます。
+
+### Questions in opening courses
+
+In `scripts/courses/<stem>.mjs` a segment may have `asks` and `asksEn`, keyed by the move index in the segment like `notes` and `notesEn`. In study mode the arrow stays hidden and the question is shown until the learner plays the move or asks for it; the move's note is shown afterwards. The move must be the learner's own `main` move, and both languages are required. Ask at decisions that define the plan, not on every move. A note explains why the move is played (what it prepares, prevents, protects or threatens) and does not only describe where the piece went.
+
+A course spec has `ideas`, 2 to 4 `{ ja, en }` entries shown when the line is finished. Each is a rule the learner can reuse in other games: what they see, what they do, and why. Shared English notes name Sente and Gote; only `ideas`, `asks` and `asksEn` say "you", because the same line can be studied from both sides.
+
+`data/plans/<strategy page>.json` is the flowchart of a strategy: `goal`, `insight`, `build` (steps and a position), `branches` (what the learner sees, what is coming, the answer, why it works, arrows, the formation names that detect it, the course that trains it) and `mistakes`. `scripts/lessons/build-plans.ts` checks it and writes `src/data/plans/`; `bun run lessons` runs it.

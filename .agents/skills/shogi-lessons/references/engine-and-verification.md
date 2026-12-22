@@ -37,7 +37,7 @@ Legal pawn captures of non-pawn pieces also produce notes even when the pawn can
 
 ## Direct position analysis
 
-`scripts/lessons/engine-eval.mjs` reads one SFEN per stdin line. Its first argument is movetime in milliseconds; default 400. It uses `@mizarjp/yaneuraou.k-p` with its own book disabled and emits one row per input:
+`scripts/lessons/engine-eval.mjs` reads one SFEN per stdin line. Its first argument is movetime in milliseconds; default 400. It uses the つようら王11 mini model from `public/engines/tsuyoura-mini` with its own book disabled (`--kp` selects the older `@mizarjp/yaneuraou.k-p`) and emits one row per input:
 
 ```text
 score bestmove mate-distance-or-dash

@@ -9,12 +9,26 @@
  "source": "後手四間飛車と立石流の基本形をもとに、やねうら王の新ペタショック定跡（MIT）の候補手とエンジン検証で手順を構成。解説はこのアプリのために書き下ろし。",
  "goalFormation": "後手は４二飛から４五歩で４四を空け、飛車４四へ浮いた。３五歩に先手が応じて３五で歩を取り、３四への飛車移動は先手歩３五に取られるため保留。後手玉は８二へ進み、先手玉は６八。",
  "goalLabel": "３筋の歩が飛車の横移動を変える",
+ "ideas": [
+  {
+   "ja": "前へ浮いた飛車を横へ動かす前に、行き先に相手の歩が利いていないかを見ます。利いていれば玉を囲って待ち、利いていなければすぐ回ります。歩の位置が一つ違うだけで、選ぶ手が変わります。",
+   "en": "Before you slide a floating rook sideways, check whether an enemy pawn covers the landing square. If it does, castle and wait; if it does not, go at once. One pawn step decides which plan is right."
+  },
+  {
+   "ja": "歩をぶつけたのに相手が別の手を指したら、まずその歩を取り込みます。それから飛車を同じ筋へ回すと、前へ出た歩を後ろから支えられ、一歩得したまま攻めの拠点が残ります。",
+   "en": "When you make pawn contact and they play elsewhere, take the pawn first. Then swing your rook to the same file: it supports the advanced pawn from behind, and you stay a pawn up with a base for the attack."
+  },
+  {
+   "ja": "飛車が早くから前へ出ていると、相手は中央の歩を伸ばし、飛車の近くへ働きかけてきます。追われる前に、飛車のすぐ後ろへ銀を上げておくと、守りがあるので慌てずに済みます。",
+   "en": "When your rook is out early, expect them to push central pawns toward it. Place a silver right behind the rook before that happens: a guarded rook does not have to panic."
+  }
+ ],
  "goalSfen": "lns2g1nl/1kg4b1/1pppps1pp/p4r3/5pPP1/P1PPP4/1P1S1P2P/1B1KGS1R1/LN1G3NL b P 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "後手の四間飛車は４二に置く。４五歩で４四を空けて飛車を浮かせ、３五歩で隣の筋も動かす。先手が３五の歩を取るかどうかで、飛車４四から３四への横移動を選び直す。",
-  "commentEn": "Gote places the rook on 4b, advances the pawn to 4e and floats the rook on the vacated 4d square. The push to 3e creates contact on the neighboring file. Whether Sente captures that pawn changes the choice of shifting the rook from 4d to 3d.",
+  "comment": "後手四間飛車が４筋の歩を伸ばし、飛車をその後ろへ浮かせて横にも使う立石流の組み方です。３筋の歩もぶつけて、飛車が３四へ回る機会を作ります。先手がその歩を取ると、３五の歩が３四をにらむので、すぐ回るか、玉を囲いながら待つかを選び分けてください。",
+  "commentEn": "In the Tateishi Style, Gote’s Fourth File Rook pushes the fourth-file pawn and floats the rook behind it so that it can also move sideways. A pawn contact on the third file creates a chance to swing the rook to 3d. If Sente captures, the pawn on 3e guards 3d, so decide between shifting at once and castling patiently.",
   "branches": [
    {
     "usi": "7g7f",
@@ -26,8 +40,8 @@
       {
        "usi": "4c4d",
        "kind": "main",
-       "note": "後手は４筋の歩を先に進める。後の飛車４二への横移動を妨げない。",
-       "noteEn": "Gote advances the fourth-file pawn first, keeping the rook’s later route to 4b clear.",
+       "note": "△４四歩は、４筋の歩を伸ばす立石流の出だしです。角道を開けていないので、角に狙われる点には注意が必要です。",
+       "noteEn": "△4四歩 starts the Tateishi plan of advancing on the fourth file. Sente’s bishop can already attack this pawn.",
        "child": {
         "id": "n_1",
         "sfen": "lnsgkgsnl/1r5b1/ppppp1ppp/5p3/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
@@ -42,8 +56,10 @@
             {
              "usi": "8b4b",
              "kind": "main",
-             "note": "△４二飛。後手から見た四間飛車は４筋に飛車を置く。",
-             "noteEn": "△4二飛 places Gote’s rook on the fourth file.",
+             "note": "△４二飛で４四の歩を守り、この歩を後ろから押し上げる形にします。",
+             "noteEn": "△4二飛 protects the pawn on 4d and is ready to push it forward.",
+             "ask": "突いた歩が先手の角に狙われています。それを守りながら、戦法を決める手はどれですか？",
+             "askEn": "Sente’s bishop attacks the pawn you pushed. Which move protects it and settles your strategy?",
              "child": {
               "id": "n_3",
               "sfen": "lnsgkgsnl/5r1b1/ppppp1ppp/5p3/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -58,8 +74,10 @@
                   {
                    "usi": "4d4e",
                    "kind": "main",
-                   "note": "△４五歩で４四を空ける。浮き飛車に必要な升を歩の前進で作る。",
-                   "noteEn": "△4五歩 clears 4d, making room for the rook to float behind the pawn.",
+                   "note": "△４五歩で４四を空けました。先手の銀や桂が４六や４五を使いにくくもなります。",
+                   "noteEn": "△4五歩 clears 4d and also makes it harder for Sente’s silver or knight to use 4f and 4e.",
+                   "ask": "飛車を前へ浮かせるには、場所を空ける必要があります。どの手で準備しますか？",
+                   "askEn": "The rook wants to float forward and needs a free square. Which move prepares for that?",
                    "child": {
                     "id": "n_5",
                     "sfen": "lnsgkgsnl/5r1b1/ppppp1ppp/9/5p1P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -67,6 +85,8 @@
                      {
                       "usi": "6g6f",
                       "kind": "main",
+                      "note": "▲６六歩は角道を閉じ、角交換の戦いを避ける手です。",
+                      "noteEn": "▲6六歩 closes the diagonal and avoids a bishop trade.",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/5r1b1/ppppp1ppp/9/5p1P1/2PP5/PP2PPP1P/1B5R1/LNSGKGSNL w - 1",
@@ -74,8 +94,10 @@
                         {
                          "usi": "4b4d",
                          "kind": "main",
-                         "note": "△４四飛。後手の飛車は４五歩の後ろに浮く。",
-                         "noteEn": "△4四飛 floats the rook behind the pawn on 4e.",
+                         "note": "△４四飛と浮きます。四段目なら左右に動けるので、相手の弱い筋へすぐ回れます。",
+                         "noteEn": "△4四飛 floats the rook. On the fourth rank it can move left or right toward a weak file.",
+                         "ask": "歩が前に出て場所ができました。飛車を縦だけでなく横にも使える位置へ動かしてください。",
+                         "askEn": "The pawn has made room. Move the rook to a post where it can work sideways as well as forward.",
                          "child": {
                           "id": "n_7",
                           "sfen": "lnsgkgsnl/7b1/ppppp1ppp/5r3/5p1P1/2PP5/PP2PPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -83,6 +105,8 @@
                            {
                             "usi": "3g3f",
                             "kind": "main",
+                            "note": "▲３六歩は、桂や銀を使う準備ですが、後手の３筋の歩がぶつかる目標にもなります。",
+                            "noteEn": "▲3六歩 prepares the knight or silver but also gives Gote’s third-file pawn something to attack.",
                             "child": {
                              "id": "n_8",
                              "sfen": "lnsgkgsnl/7b1/ppppp1ppp/5r3/5p1P1/2PP2P2/PP2PP2P/1B5R1/LNSGKGSNL w - 1",
@@ -90,8 +114,8 @@
                               {
                                "usi": "3c3d",
                                "kind": "main",
-                               "note": "△３四歩で３三を空ける。さらに歩が進めば飛車の横移動先も生まれる。",
-                               "noteEn": "△3四歩 clears 3c. Advancing this pawn again will also clear a neighboring square for the rook.",
+                               "note": "△３四歩で、次に３五へぶつける準備をします。",
+                               "noteEn": "△3四歩 prepares a pawn contact on 3e.",
                                "child": {
                                 "id": "n_9",
                                 "sfen": "lnsgkgsnl/7b1/ppppp2pp/5rp2/5p1P1/2PP2P2/PP2PP2P/1B5R1/LNSGKGSNL b - 1",
@@ -106,8 +130,10 @@
                                     {
                                      "usi": "3d3e",
                                      "kind": "main",
-                                     "note": "△３五歩で３四が空く。先手歩３六に接し、次の応手で飛車の行き先が変わる。",
-                                     "noteEn": "△3五歩 clears 3d and meets Sente’s pawn on 3f. Sente’s reply changes the rook’s available destination.",
+                                     "note": "△３五歩で３六の歩にぶつけ、３四を空けました。先手が取らなければ、こちらから３六の歩を取り込めます。",
+                                     "noteEn": "△3五歩 contacts the pawn on 3f and clears 3d. If Sente does not capture, Gote can take on 3f.",
+                                     "ask": "３六の歩にぶつけながら、飛車が横へ動く先も空ける手はどれですか？",
+                                     "askEn": "Which move makes contact with the pawn on 3f and also clears a square for the rook to slide to?",
                                      "child": {
                                       "id": "n_11",
                                       "sfen": "lnsgkgsnl/7b1/ppppp2pp/5r3/5ppP1/2PP2P2/PP2PP2P/1B3S1R1/LNSGKG1NL b - 1",
@@ -115,8 +141,8 @@
                                        {
                                         "usi": "3f3e",
                                         "kind": "main",
-                                        "note": "先手が３五の後手歩を取る。先手歩３五が３四を支配するので、後手飛車はすぐ３四へ寄れない。",
-                                        "noteEn": "Sente captures Gote’s pawn on 3e. The Sente pawn now controls 3d, so shifting the rook there would lose it.",
+                                        "note": "▲同歩と取られ、３五の歩が３四に利きます。今△３四飛と回ると歩で取られます。",
+                                        "noteEn": "▲同歩 leaves a pawn on 3e that covers 3d. Playing △3四飛 now would lose the rook to that pawn.",
                                         "child": {
                                          "id": "nb0_0",
                                          "sfen": "lnsgkgsnl/7b1/ppppp2pp/5r3/5pPP1/2PP5/PP2PP2P/1B3S1R1/LNSGKG1NL w P 1",
@@ -124,8 +150,10 @@
                                           {
                                            "usi": "5a6b",
                                            "kind": "main",
-                                           "note": "後手は飛車を４四に残して玉６二。３筋へ出る前に相手の歩の位置を尊重する。",
-                                           "noteEn": "Gote leaves the rook on 4d and plays △6二玉. Check the opposing pawn’s control before shifting to the third file.",
+                                           "note": "△６二玉。飛車が自陣を離れているので、攻め合う前に玉を中央から動かします。",
+                                           "noteEn": "△6二玉. With the rook away from home, the king leaves the center before the fighting starts.",
+                                           "ask": "先手の歩が３四をにらみ、飛車はすぐ横へ回れません。攻めを急がず、玉を囲い始める手はどれですか？",
+                                           "askEn": "Sente’s pawn guards 3d, so the rook cannot slide there yet. Which move stays patient and starts castling?",
                                            "child": {
                                             "id": "nb0_1",
                                             "sfen": "lnsg1gsnl/3k3b1/ppppp2pp/5r3/5pPP1/2PP5/PP2PP2P/1B3S1R1/LNSGKG1NL b P 1",
@@ -140,8 +168,8 @@
                                                 {
                                                  "usi": "6b7b",
                                                  "kind": "main",
-                                                 "note": "後手玉７二。浮き飛車を維持しつつ囲いを進める。",
-                                                 "noteEn": "△7二玉 continues the castle while the rook stays on 4d.",
+                                                 "note": "△７二玉でもう一歩、戦いになる３筋と４筋から遠ざかります。",
+                                                 "noteEn": "△7二玉 moves another step away from the third and fourth files.",
                                                  "child": {
                                                   "id": "nb0_3",
                                                   "sfen": "lnsg1gsnl/2k4b1/ppppp2pp/5r3/5pPP1/2PP5/PP2PP2P/1BS2S1R1/LN1GKG1NL b P 1",
@@ -149,8 +177,6 @@
                                                    {
                                                     "usi": "4i5h",
                                                     "kind": "main",
-                                                    "note": "先手金５八。先手も玉を動かす準備を続ける。",
-                                                    "noteEn": "▲5八金 prepares Sente’s king development.",
                                                     "child": {
                                                      "id": "nb0_4",
                                                      "sfen": "lnsg1gsnl/2k4b1/ppppp2pp/5r3/5pPP1/2PP5/PP2PP2P/1BS1GS1R1/LN1GK2NL w P 1",
@@ -165,8 +191,6 @@
                                                          {
                                                           "usi": "9g9f",
                                                           "kind": "main",
-                                                          "note": "先手９六歩で端を合わせる。３五歩への応手だけで序盤を決めない。",
-                                                          "noteEn": "▲9六歩 answers the edge pawn. The third-file exchange alone does not decide the opening.",
                                                           "child": {
                                                            "id": "nb0_6",
                                                            "sfen": "lnsg1gsnl/2k4b1/1pppp2pp/p4r3/5pPP1/P1PP5/1P2PP2P/1BS1GS1R1/LN1GK2NL w P 1",
@@ -174,8 +198,8 @@
                                                             {
                                                              "usi": "3a3b",
                                                              "kind": "main",
-                                                             "note": "後手銀３二。飛車４四が動けない間、銀を中央寄りへ展開する。",
-                                                             "noteEn": "△3二銀 develops the silver toward the center while the rook remains on 4d.",
+                                                             "note": "△３二銀。飛車の代わりに自陣の右側を守り、中央へ出る準備をします。",
+                                                             "noteEn": "△3二銀 guards the side the rook left and prepares to come to the center.",
                                                              "child": {
                                                               "id": "nb0_7",
                                                               "sfen": "lnsg1g1nl/2k3sb1/1pppp2pp/p4r3/5pPP1/P1PP5/1P2PP2P/1BS1GS1R1/LN1GK2NL b P 1",
@@ -183,8 +207,8 @@
                                                                {
                                                                 "usi": "7h6g",
                                                                 "kind": "main",
-                                                                "note": "先手銀６七。６六歩の後ろに銀を置く。",
-                                                                "noteEn": "▲6七銀 places the silver behind the pawn on 6f.",
+                                                                "note": "▲６七銀で６六の歩を支え、中央の守りも厚くします。",
+                                                                "noteEn": "▲6七銀 supports the pawn on 6f and strengthens the center.",
                                                                 "child": {
                                                                  "id": "nb0_8",
                                                                  "sfen": "lnsg1g1nl/2k3sb1/1pppp2pp/p4r3/5pPP1/P1PP5/1P1SPP2P/1B2GS1R1/LN1GK2NL w P 1",
@@ -192,8 +216,10 @@
                                                                   {
                                                                    "usi": "3b4c",
                                                                    "kind": "main",
-                                                                   "note": "後手銀４三。４五歩の後ろで飛車とともに中央を支える。",
-                                                                   "noteEn": "△4三銀 develops behind the pawn on 4e, alongside the central rook.",
+                                                                   "note": "△４三銀で４四の飛車を守り、３四にも利かせました。３筋で歩がぶつかったときに、銀も取り合いに参加できます。",
+                                                                   "noteEn": "△4三銀 protects the rook on 4d and covers 3d, so the silver can join any exchange on the third file.",
+                                                                   "ask": "浮いた飛車を後ろから支え、３四にも利かせる手はどれですか？",
+                                                                   "askEn": "Which move supports the floating rook from behind and also covers 3d?",
                                                                    "child": {
                                                                     "id": "nb0_9",
                                                                     "sfen": "lnsg1g1nl/2k4b1/1pppps1pp/p4r3/5pPP1/P1PP5/1P1SPP2P/1B2GS1R1/LN1GK2NL b P 1",
@@ -201,8 +227,6 @@
                                                                      {
                                                                       "usi": "5i6h",
                                                                       "kind": "main",
-                                                                      "note": "先手玉６八。角８八が残るので８八への移動はまだできない。",
-                                                                      "noteEn": "▲6八玉 moves Sente’s king. The bishop still occupies 8h, so the king cannot enter that square yet.",
                                                                       "child": {
                                                                        "id": "nb0_10",
                                                                        "sfen": "lnsg1g1nl/2k4b1/1pppps1pp/p4r3/5pPP1/P1PP5/1P1SPP2P/1B1KGS1R1/LN1G3NL w P 1",
@@ -210,8 +234,8 @@
                                                                         {
                                                                          "usi": "7b8b",
                                                                          "kind": "main",
-                                                                         "note": "後手玉８二。３四は空いているが、３五の先手歩が守っている。飛車４四から寄る前に、この歩の利きが変わるかを確認する。",
-                                                                         "noteEn": "△8二玉 moves Gote’s king farther from the rook. Square 3d is empty, but Sente’s pawn on 3e controls it; check that control before shifting the rook.",
+                                                                         "note": "△８二玉で玉を深く囲います。３五の歩が残る間は、飛車を４四に置いたまま待つのが安全です。",
+                                                                         "noteEn": "△8二玉 takes the king deeper. As long as the pawn stays on 3e, it is safer for the rook to wait on 4d.",
                                                                          "child": {
                                                                           "id": "nb0_11",
                                                                           "sfen": "lnsg1g1nl/1k5b1/1pppps1pp/p4r3/5pPP1/P1PP5/1P1SPP2P/1B1KGS1R1/LN1G3NL b P 1",
@@ -219,8 +243,8 @@
                                                                            {
                                                                             "usi": "5g5f",
                                                                             "kind": "main",
-                                                                            "note": "先手５六歩。中央の歩を進め、３筋の歩だけに頼らず活動する。",
-                                                                            "noteEn": "▲5六歩 advances a central pawn, developing beyond the third-file exchange.",
+                                                                            "note": "▲５六歩は、▲５五歩と突いて浮いた飛車に働きかける手も見ています。",
+                                                                            "noteEn": "▲5六歩 also has ▲5五歩 in mind to challenge the area beside the floating rook.",
                                                                             "child": {
                                                                              "id": "nb0_12",
                                                                              "sfen": "lnsg1g1nl/1k5b1/1pppps1pp/p4r3/5pPP1/P1PPP4/1P1S1P2P/1B1KGS1R1/LN1G3NL w P 1",
@@ -228,13 +252,15 @@
                                                                               {
                                                                                "usi": "6a7b",
                                                                                "kind": "main",
-                                                                               "note": "後手金７二。玉８二の隣を補強し、４四飛を維持する。",
-                                                                               "noteEn": "△7二金 reinforces the square beside the king on 8b while the rook stays on 4d.",
+                                                                               "note": "△７二金で玉の横を守ります。飛車と銀で前線を保ったまま、囲いを進められました。",
+                                                                               "noteEn": "△7二金 guards the king’s side. Gote has castled while the rook and silver hold the front.",
+                                                                               "ask": "飛車はこのまま使えます。玉の隣を固めておく手はどれですか？",
+                                                                               "askEn": "The rook can stay where it is. Which move strengthens the square beside your king?",
                                                                                "child": {
                                                                                 "id": "nb0_13",
                                                                                 "sfen": "lns2g1nl/1kg4b1/1pppps1pp/p4r3/5pPP1/P1PPP4/1P1S1P2P/1B1KGS1R1/LN1G3NL b P 1",
                                                                                 "branches": [],
-                                                                                "comment": "先手歩３五がある限り、４四飛から３四飛と寄れば歩に取られる。後手は無理に定型へ進めず、４筋の浮き飛車と玉・銀の配置を使いながら次の接触を待つ。",
+                                                                                "comment": "先手の歩が３五にある限り、４四の飛車を３四へ寄せると歩に取られます。後手は無理に決まった形へ進めず、４筋の浮き飛車と玉・銀の配置を生かしながら、次に歩がぶつかる機会を待ちます。",
                                                                                 "commentEn": "With Sente’s pawn on 3e, shifting the rook from 4d to 3d allows a pawn capture. Gote keeps the floating rook on the fourth file and develops the king and silver while watching for the next contact."
                                                                                }
                                                                               }
@@ -280,42 +306,47 @@
                                        {
                                         "usi": "5i6h",
                                         "kind": "deviation",
-                                        "note": "先手が３五歩を取らずに玉を６八へ動かす別の順。",
-                                        "noteEn": "Sente chooses ▲6八玉, leaving Gote’s pawn on 3e for now.",
-                                        "punishNote": "先手が３筋の接触を一手遅らせると、後手は飛車を３四へ寄せてから歩を取り返せる。",
+                                        "note": "▲６八玉は囲いの一手ですが、３筋の歩がぶつかったままです。",
+                                        "noteEn": "▲6八玉 is a castle move, but the pawns on the third file are still in contact.",
+                                        "punishNote": "▲６八玉と一手遅らせると、△３六歩と取り込まれます。続けて飛車が３四へ回り、先手は歩損のうえに３筋を押さえられます。",
+                                        "punishNoteEn": "▲6八玉 gives Gote time to capture on 3f. The rook then swings to 3d, and Sente is a pawn down with the third file under pressure.",
                                         "child": {
                                          "id": "nb1_0",
                                          "sfen": "lnsgkgsnl/7b1/ppppp2pp/5r3/5ppP1/2PP2P2/PP2PP2P/1B1K1S1R1/LNSG1G1NL w - 1",
                                          "branches": [
                                           {
-                                           "usi": "4d3d",
+                                           "usi": "3e3f",
                                            "kind": "main",
-                                           "note": "後手は空いた３四へ飛車を寄せる。３五にはまだ後手歩がいる。",
-                                           "noteEn": "Gote shifts the rook to the empty 3d square. Gote’s own pawn is still on 3e.",
+                                           "note": "△３六歩と取り込みます。先に飛車を３四へ回すと、▲３五歩△同飛と飛車が前へ出され、先手の駒に追われやすくなります。",
+                                           "noteEn": "△3六歩 captures. If the rook swung to 3d first, ▲3五歩 △同飛 would draw it forward to where Sente’s pieces can chase it.",
+                                           "ask": "先手は歩を取らずに玉を動かしました。ぶつかったままの３筋で、先に得をする手はどれですか？",
+                                           "askEn": "Sente moved the king instead of capturing. Which move makes a gain first on the third file, where the pawns are still in contact?",
                                            "child": {
                                             "id": "nb1_1",
-                                            "sfen": "lnsgkgsnl/7b1/ppppp2pp/6r2/5ppP1/2PP2P2/PP2PP2P/1B1K1S1R1/LNSG1G1NL b - 1",
+                                            "sfen": "lnsgkgsnl/7b1/ppppp2pp/5r3/5p1P1/2PP2p2/PP2PP2P/1B1K1S1R1/LNSG1G1NL b p 1",
                                             "branches": [
                                              {
-                                              "usi": "3f3e",
+                                              "usi": "4i5h",
                                               "kind": "main",
-                                              "note": "先手が３五の歩を取ると、先手歩が３五に残る。",
-                                              "noteEn": "Sente captures the pawn on 3e and leaves a Sente pawn there.",
+                                              "note": "▲５八金右。先手は囲いを続け、３筋を受けていません。",
+                                              "noteEn": "▲5八金右 continues castling and leaves the third file undefended.",
                                               "child": {
                                                "id": "nb1_2",
-                                               "sfen": "lnsgkgsnl/7b1/ppppp2pp/6r2/5pPP1/2PP5/PP2PP2P/1B1K1S1R1/LNSG1G1NL w P 1",
+                                               "sfen": "lnsgkgsnl/7b1/ppppp2pp/5r3/5p1P1/2PP2p2/PP2PP2P/1B1KGS1R1/LNSG3NL w p 1",
                                                "branches": [
                                                 {
-                                                 "usi": "3d3e",
+                                                 "usi": "4d3d",
                                                  "kind": "main",
-                                                 "note": "後手飛車３四が３五の先手歩を取り返す。双方が歩を一枚持ち、後手飛車は３五へ出た。",
-                                                 "noteEn": "The rook on 3d recaptures on 3e. Both sides now hold a pawn, and Gote’s rook has reached 3e.",
+                                                 "note": "△３四飛と回り、３六の歩を後ろから支えます。飛車が４四から離れたので、２二の角も６六の歩まで利くようになりました。",
+                                                 "noteEn": "△3四飛 supports the pawn on 3f from behind. With the rook off 4d, the bishop on 2b also reaches the pawn on 6f.",
+                                                 "ask": "３六まで進んだ歩には、まだ支えがありません。浮いた飛車の横の動きを生かすにはどうしますか？",
+                                                 "askEn": "Your pawn has reached 3f but has no support yet. How do you use the sideways mobility of your floating rook?",
                                                  "child": {
                                                   "id": "nb1_3",
-                                                  "sfen": "lnsgkgsnl/7b1/ppppp2pp/9/5prP1/2PP5/PP2PP2P/1B1K1S1R1/LNSG1G1NL b Pp 1",
+                                                  "sfen": "lnsgkgsnl/7b1/ppppp2pp/6r2/5p1P1/2PP2p2/PP2PP2P/1B1KGS1R1/LNSG3NL b p 1",
                                                   "branches": [],
-                                                  "comment": "３筋の歩の位置が一手違うだけで、後手飛車の横移動が合法でも安全性が変わる。交換後の飛車３五と先手２五歩も比べる。",
-                                                  "commentEn": "Delaying the third-file capture lets Gote shift the rook before recapturing the pawn. Compare the rook on 3e with Sente’s pawn on 2e, and distinguish an empty destination from a safe one."
+                                                  "comment": "後手は一歩得し、３六の歩と３四の飛車で３筋を押さえました。飛車は自陣に近い四段目にいるので、すぐには追われません。相手が受けを省いたときも、取る手と回る手の順番を確かめます。",
+                                                  "commentEn": "Gote is a pawn up and holds the third file with the pawn on 3f and the rook on 3d. The rook stays on the fourth rank, where it is not easy to chase. Even when the opponent skips a defense, think about the order: capture first, then swing."
                                                  }
                                                 }
                                                ]

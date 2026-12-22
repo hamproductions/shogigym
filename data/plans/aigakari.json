@@ -1,0 +1,335 @@
+{
+  "id": "aigakari",
+  "goal": {
+    "ja": "飛車の前の歩を交換して歩を手に持ち、飛車と銀で２筋を攻めます。",
+    "en": "Trade the pawn in front of the rook, keep a pawn in hand, and attack the second file with rook and silver."
+  },
+  "insight": {
+    "ja": "歩の交換では、持ち歩・飛車の道・銀の通り道の三つが手に入ります。形は互角に見えても、使える手が増えています。",
+    "en": "One pawn trade gives three things: a pawn to drop, a road for the rook, and a path for the silver. The board looks even, but you have more moves to use."
+  },
+  "build": {
+    "at": {
+      "course": "lesson-aigakari-bougin-1",
+      "ply": 21
+    },
+    "steps": [
+      {
+        "ja": "角道は開けず、飛車の前の歩を二つ進める",
+        "en": "Keep the bishop line closed and push the rook pawn twice"
+      },
+      {
+        "ja": "左の金を角の隣へ上げる",
+        "en": "Move the left gold up beside the bishop"
+      },
+      {
+        "ja": "２筋の歩を交換し、飛車を元の位置へ引く",
+        "en": "Trade the second-file pawn and bring the rook back home"
+      },
+      {
+        "ja": "右の銀を２筋から３筋へ、斜めに進める",
+        "en": "Zigzag the right silver up through the second and third files"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "bougin",
+      "see": {
+        "ja": "銀が相手の飛車の近くから前へ出てくる",
+        "en": "A silver near their rook starts coming forward"
+      },
+      "name": {
+        "ja": "相掛かり棒銀",
+        "en": "Double Wing Climbing Silver"
+      },
+      "coming": {
+        "ja": "歩がなくなった８筋へ銀を進め、飛車と一緒に角の頭を破ろうとしています。",
+        "en": "With the pawns gone from the eighth file, silver and rook aim to break in above your bishop."
+      },
+      "answer": {
+        "ja": "左の桂を跳ねて、銀が進みたい升を押さえます。角は端へ出し、７筋の歩を伸ばして銀を追います。",
+        "en": "Jump the left knight so it covers the square the silver wants. Then put the bishop on the edge and push the seventh-file pawn to chase it."
+      },
+      "why": {
+        "ja": "受けは、来た駒に近づくことだけではありません。次に来る升へ利かせておけば、取らなくても相手の足が止まります。",
+        "en": "Defending does not only mean walking up to the attacker. Cover the square it needs next, and it stops without being captured."
+      },
+      "at": {
+        "course": "lesson-hineribisha-3",
+        "ply": 22
+      },
+      "theirs": [
+        "7d8e"
+      ],
+      "yours": [
+        "8i7g",
+        "8h9g"
+      ],
+      "detect": [
+        "相掛かり棒銀",
+        "UFO銀",
+        "棒銀",
+        "原始棒銀"
+      ],
+      "practise": "lesson-hineribisha-3"
+    },
+    {
+      "id": "furi",
+      "see": {
+        "ja": "飛車の前の歩を伸ばさず、飛車を振った",
+        "en": "Their rook moves across instead of pushing its pawn"
+      },
+      "name": {
+        "ja": "振り飛車",
+        "en": "Ranging Rook"
+      },
+      "coming": {
+        "ja": "角を上げて２筋を守り、飛車は別の筋から使ってきます。",
+        "en": "The bishop steps up to guard the second file, and the rook will work from another file."
+      },
+      "answer": {
+        "ja": "２筋の歩の交換は急ぎません。玉を左へ寄せて囲い、右の銀が出る形を作ります。",
+        "en": "Do not hurry the second-file pawn trade. Move the king left into a castle and prepare the right silver."
+      },
+      "why": {
+        "ja": "歩を交換できるのは、着いた飛車を取られないときだけです。角が利いた筋は後にして、その手数を玉の安全に回します。",
+        "en": "A pawn trade works only if your rook is safe where it lands. While a bishop covers that square, spend the moves on your king instead."
+      },
+      "at": {
+        "course": "lesson-taifuri-basics-1",
+        "ply": 6
+      },
+      "theirs": [
+        "2b3c"
+      ],
+      "yours": [
+        "5i6h",
+        "6h7h"
+      ],
+      "detect": [
+        "四間飛車",
+        "三間飛車",
+        "中飛車",
+        "向かい飛車",
+        "振り飛車"
+      ],
+      "practise": "lesson-taifuri-basics-2"
+    },
+    {
+      "id": "kakukoukan",
+      "see": {
+        "ja": "角を取り合い、おたがいの手に角がある",
+        "en": "Bishops were traded and both sides hold one"
+      },
+      "name": {
+        "ja": "角交換型",
+        "en": "Bishops off the board"
+      },
+      "coming": {
+        "ja": "飛車を前へ浮かせて横に使い、角を打つ隙も探しています。",
+        "en": "Their rook may rise to work sideways while they look for a place to drop the bishop."
+      },
+      "answer": {
+        "ja": "浮いた飛車に当たる角打ちを探します。３筋の歩を突けば、自分の飛車が横へ通る道も開きます。",
+        "en": "Look for a bishop drop that hits the raised rook. Pushing the third-file pawn also opens a sideways road for your own rook."
+      },
+      "why": {
+        "ja": "飛車は前へ出るほど働きますが、斜めからねらわれる升も増えます。大きい駒が動いた直後は、角を打てる線を探す時です。",
+        "en": "A rook does more as it advances, but it also stands on more diagonals. Right after a big piece moves, look for a line to drop the bishop on."
+      },
+      "at": {
+        "course": "aigakari--gote",
+        "ply": 22
+      },
+      "theirs": [
+        "2h2f"
+      ],
+      "yours": [
+        "3d3e",
+        "8d2d"
+      ],
+      "detect": [
+        "角交換",
+        "角換わり",
+        "一手損角換わり"
+      ],
+      "practise": "aigakari--gote"
+    },
+    {
+      "id": "floating",
+      "see": {
+        "ja": "相手の飛車が下まで戻らず、途中で止まる",
+        "en": "Their rook stops partway instead of going home"
+      },
+      "name": {
+        "ja": "浮き飛車",
+        "en": "Floating rook"
+      },
+      "coming": {
+        "ja": "その段を横に見張り、２筋に出てくる駒を飛車で取る構えです。",
+        "en": "It guards the whole rank, ready to take whatever arrives on the second file."
+      },
+      "answer": {
+        "ja": "飛車を下に置いたまま、銀を先に進めます。相手の３筋の歩が動いて横の道をふさぐ時を待ちます。",
+        "en": "Keep your rook at home and advance the silver first. Wait for their third-file pawn to move and block that sideways view."
+      },
+      "why": {
+        "ja": "横に働く飛車は、間に歩が一枚入るだけで止まります。守りが利いているかは、相手の歩が一つ動くたびに数え直します。",
+        "en": "A rook working sideways is stopped by a single pawn in between. Recount what it guards every time one of their pawns moves."
+      },
+      "at": {
+        "course": "lesson-aigakari-bougin-1",
+        "ply": 16
+      },
+      "theirs": [
+        "8d2d"
+      ],
+      "yours": [
+        "3i3h",
+        "3h2g",
+        "2g3f"
+      ],
+      "detect": [
+        "浮き飛車"
+      ],
+      "practise": "lesson-aigakari-bougin-2"
+    },
+    {
+      "id": "bishop",
+      "see": {
+        "ja": "角が一つ上がり、２筋の守りに加わった",
+        "en": "Their bishop steps up and joins the second-file guard"
+      },
+      "name": {
+        "ja": "角で受ける形",
+        "en": "Bishop defence"
+      },
+      "coming": {
+        "ja": "歩を打って攻めても、角で取り返せるようにしています。",
+        "en": "If you drop a pawn to attack, the bishop can take it."
+      },
+      "answer": {
+        "ja": "歩を打つ前に自分の角道を開け、角の交換を迫って守りを一枚減らします。",
+        "en": "Before dropping the pawn, open your own bishop line and offer the trade to remove one guard."
+      },
+      "why": {
+        "ja": "攻めが止まるのは、ねらう升に守りが一枚多いからです。攻め駒を足せないときは、守っている駒を交換で消します。",
+        "en": "An attack stalls because the target has one guard too many. If you cannot add an attacker, trade off the defender."
+      },
+      "at": {
+        "course": "aigakari--bougin",
+        "ply": 24
+      },
+      "theirs": [
+        "3c2d"
+      ],
+      "yours": [
+        "7g7f",
+        "8h3c"
+      ],
+      "detect": [],
+      "practise": "aigakari--bougin"
+    },
+    {
+      "id": "sidepawn",
+      "see": {
+        "ja": "３筋の歩が一つ出て、後ろが空いている",
+        "en": "Their third-file pawn steps up with nothing behind it"
+      },
+      "name": {
+        "ja": "縦歩取り",
+        "en": "Attacking the pawn from the front"
+      },
+      "coming": {
+        "ja": "角道を開けて角を使い、８筋でも歩を交換するつもりです。",
+        "en": "They have opened the bishop line and will trade a pawn on the eighth file as well."
+      },
+      "answer": {
+        "ja": "飛車を浮かせてあるなら３筋へ回し、出てきた歩を正面からねらいます。",
+        "en": "If your rook is already raised, slide it to the third file and aim at that pawn from the front."
+      },
+      "why": {
+        "ja": "歩は取れなくても構いません。守りに金を前へ出させれば、角道と玉のまわりが崩れます。ねらうだけで得をする手です。",
+        "en": "You need not win the pawn. If a gold must step up to save it, their bishop line and king both suffer. The threat alone is a gain."
+      },
+      "at": {
+        "course": "lesson-hineribisha-2",
+        "ply": 14
+      },
+      "theirs": [
+        "8e8f"
+      ],
+      "yours": [
+        "2f3f"
+      ],
+      "detect": [],
+      "practise": "lesson-hineribisha-2"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。２筋の守りが増えていない",
+        "en": "None of these. The second file has no extra guard"
+      },
+      "name": {
+        "ja": "受けが遅れた形",
+        "en": "Slow defence"
+      },
+      "coming": {
+        "ja": "すぐの攻めはありません。次に角が上がれば、２筋の守りが間に合います。",
+        "en": "No attack is coming at once. One bishop step would bring the second-file defence up in time."
+      },
+      "answer": {
+        "ja": "銀を飛車の前へ進め、持ち歩を２筋に打って、銀と飛車で続けて攻めます。",
+        "en": "Advance the silver to the file in front of your rook, drop your pawn there, and follow with silver and rook."
+      },
+      "why": {
+        "ja": "相手が別の手を指した瞬間は、守りの数が変わっていません。攻める駒の数で上回っているなら、待たずに始めます。",
+        "en": "When they play elsewhere, the number of guards stays the same. If your attackers already outnumber them, start now."
+      },
+      "at": {
+        "course": "aigakari--bougin",
+        "ply": 22
+      },
+      "theirs": [],
+      "yours": [
+        "3f2e"
+      ],
+      "detect": [],
+      "practise": "lesson-aigakari-bougin-2"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "左の金を上げる前に歩を交換する",
+        "en": "Trading pawns before the left gold is up"
+      },
+      "because": {
+        "ja": "同じ交換を返されたとき、角の頭を守る駒がなく、先に攻めた側が苦しくなります。",
+        "en": "When they answer with the same trade, nothing guards the square above your bishop, and the first attacker suffers."
+      }
+    },
+    {
+      "do": {
+        "ja": "相手の角を数えずに歩を打つ",
+        "en": "Dropping the pawn without counting their bishop"
+      },
+      "because": {
+        "ja": "角に取られて持ち歩がなくなり、攻めが止まります。",
+        "en": "The bishop takes it, your pawn in hand is gone, and the attack stops."
+      }
+    },
+    {
+      "do": {
+        "ja": "飛車の横の道を自分の歩でふさぐ",
+        "en": "Blocking your own rook's sideways road"
+      },
+      "because": {
+        "ja": "浮かせた飛車が守りにも攻めにも利かなくなります。歩を突く前に横の線を見ます。",
+        "en": "The raised rook no longer defends or attacks along the rank. Check that line before you push a pawn."
+      }
+    }
+  ]
+}

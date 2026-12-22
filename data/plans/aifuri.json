@@ -1,0 +1,387 @@
+{
+  "id": "aifuri",
+  "goal": {
+    "ja": "相手も飛車を振る戦いで、自分の飛車を先に敵玉の近くで働かせます。",
+    "en": "When both sides swing the rook, get yours working near their king first."
+  },
+  "insight": {
+    "ja": "相振りの攻めは、横からではなく玉の上から来ます。囲いは固さだけでなく、どちらの向きに強いかで選びます。",
+    "en": "In Double Ranging Rook the attack comes from above, not from the side. Choose a castle by the direction it faces, not only by how solid it is."
+  },
+  "build": {
+    "at": {
+      "course": "lesson-aifuri-basics-6",
+      "ply": 35
+    },
+    "steps": [
+      {
+        "ja": "角道を閉じ、その歩を左の銀で支える",
+        "en": "Close the bishop line and support that pawn with the left silver"
+      },
+      {
+        "ja": "角を一つ上げて、飛車の入る場所を空ける",
+        "en": "Move the bishop up one step to make room for the rook"
+      },
+      {
+        "ja": "飛車を、左から２つ目の筋へ振る",
+        "en": "Swing the rook to the second file from the left"
+      },
+      {
+        "ja": "玉より先に、右の銀を斜めに上げる",
+        "en": "Raise the right silver diagonally before moving the king"
+      },
+      {
+        "ja": "飛車の前の歩を交換し、飛車を浮かせる",
+        "en": "Trade the pawn in front of the rook and float the rook"
+      },
+      {
+        "ja": "玉を銀の隣へ運び、金を二枚並べる",
+        "en": "Bring the king next to the silver and line up two golds"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "floating",
+      "see": {
+        "ja": "相手の浮いた飛車の横の道を、相手自身の歩がふさいだ",
+        "en": "Their floating rook is cut off sideways by one of their own pawns"
+      },
+      "name": {
+        "ja": "浮き飛車",
+        "en": "Floating Rook"
+      },
+      "coming": {
+        "ja": "浮いた飛車で正面を狙っています。横の道がまた通れば、あなたの歩の交換も防いできます。",
+        "en": "The floating rook aims at your pawns ahead. If its sideways road opens again, it will also stop your pawn trade."
+      },
+      "answer": {
+        "ja": "横の道が止まった瞬間に、飛車の前の歩を交換し、自分も飛車を浮かせます。",
+        "en": "The moment that sideways road is shut, trade the pawn in front of your rook and float your rook too."
+      },
+      "why": {
+        "ja": "飛車の横の守りは、道が通っている間しか働きません。相手が一手指すたびに、今どの線が閉じたかを見ると、動く時が分かります。",
+        "en": "A rook guards sideways only while the road is open. After each of their moves, ask which line just closed, and you will see when to act."
+      },
+      "at": {
+        "course": "lesson-aifuri-basics-6",
+        "ply": 26
+      },
+      "theirs": [
+        "3d3g"
+      ],
+      "yours": [
+        "8e8d",
+        "8h8d",
+        "8d8f"
+      ],
+      "detect": [
+        "石田流",
+        "石田流本組み",
+        "浮き飛車"
+      ],
+      "practise": "lesson-aifuri-basics-6"
+    },
+    {
+      "id": "mino",
+      "see": {
+        "ja": "玉を端の近くまで運び、横に銀を上げた",
+        "en": "Their king has walked near the edge with a silver beside it"
+      },
+      "name": {
+        "ja": "美濃囲い",
+        "en": "Mino castle"
+      },
+      "coming": {
+        "ja": "囲いを終え、中央の歩と銀であなたの陣を割りに来ます。",
+        "en": "With the castle done, they will use the center pawn and a silver to split your camp."
+      },
+      "answer": {
+        "ja": "玉の隣の筋で歩をぶつけます。放っておかれたら歩を成り捨て、守りの銀を前へ引き出します。",
+        "en": "Clash a pawn on the file next to the king. If they ignore it, promote and give it up to pull the guarding silver forward."
+      },
+      "why": {
+        "ja": "囲いは、駒を取らなくても動かすだけで崩れます。守りの銀が一つ前へ出ると、玉の横に隙間ができ、次の歩がまた銀に当たります。",
+        "en": "A castle can break by being moved, not only by being captured. One step forward by the silver leaves a gap beside the king, and the next pawn hits it again."
+      },
+      "at": {
+        "course": "sankenbisha-vs-nakabisha--aifuri",
+        "ply": 30
+      },
+      "theirs": [
+        "5e5f"
+      ],
+      "yours": [
+        "7e7d",
+        "7d7c"
+      ],
+      "detect": [
+        "美濃囲い",
+        "片美濃囲い",
+        "高美濃囲い"
+      ],
+      "practise": "sankenbisha-vs-nakabisha--aifuri"
+    },
+    {
+      "id": "sankenbisha",
+      "see": {
+        "ja": "相手から見て左から３つ目の筋へ飛車を振り、歩を伸ばした",
+        "en": "Their rook goes to the third file from their left, pawn already advanced"
+      },
+      "name": {
+        "ja": "三間飛車",
+        "en": "Third File Rook"
+      },
+      "coming": {
+        "ja": "歩を交換して飛車を前へ出し、横に並んだあなたの歩まで狙ってきます。",
+        "en": "They trade that pawn, bring the rook forward and aim at your pawns along the same rank."
+      },
+      "answer": {
+        "ja": "飛車を振る前に、左の銀で角道の歩を支えます。角と飛車はそのあとで動かします。",
+        "en": "Before swinging, support the pawn on your bishop line with the left silver. Bishop and rook move after that."
+      },
+      "why": {
+        "ja": "飛車は一手でどの筋へも行けるので、急がなくても間に合います。一手では直せない弱点から先に片づけます。",
+        "en": "A rook can reach any file in one move, so it can wait. Deal first with the weakness that one move cannot repair later."
+      },
+      "at": {
+        "course": "lesson-aifuri-basics-1",
+        "ply": 6
+      },
+      "theirs": [
+        "3e3f",
+        "3b3f"
+      ],
+      "yours": [
+        "7h6g",
+        "8h7g",
+        "2h8h"
+      ],
+      "detect": [
+        "三間飛車",
+        "早石田"
+      ],
+      "practise": "lesson-aifuri-basics-1"
+    },
+    {
+      "id": "nakabisha",
+      "see": {
+        "ja": "飛車を真ん中へ振り、その前の歩を突いている",
+        "en": "Their rook goes to the middle behind a pushed center pawn"
+      },
+      "name": {
+        "ja": "中飛車",
+        "en": "Central Rook"
+      },
+      "coming": {
+        "ja": "中央の歩を交換して、飛車の道を一気に通すつもりです。",
+        "en": "They want to trade the center pawn and open the road for the rook in one go."
+      },
+      "answer": {
+        "ja": "左の銀をもう一つ上げて中央を見張り、そのあとで飛車を左から３つ目の筋へ振ります。",
+        "en": "Raise the left silver once more to watch the center, then swing your rook to the third file from the left."
+      },
+      "why": {
+        "ja": "歩を交換したい升に銀が利いていると、相手は歩をぶつけても得をしません。狙いを一つ消してから飛車を振れば、乱戦を避けられます。",
+        "en": "If your silver covers the square where they want the trade, pushing the pawn gains them nothing. Remove that idea first and you can swing the rook without a brawl."
+      },
+      "at": {
+        "course": "lesson-aifuri-ishida-vs-naka-1",
+        "ply": 6
+      },
+      "theirs": [
+        "5d5e",
+        "5e5f"
+      ],
+      "yours": [
+        "7h6g",
+        "2h7h"
+      ],
+      "detect": [
+        "中飛車"
+      ],
+      "practise": "lesson-aifuri-ishida-vs-naka-1"
+    },
+    {
+      "id": "mukaibisha",
+      "see": {
+        "ja": "相手の飛車と伸びた歩が、あなたの玉の真上に並んだ",
+        "en": "Their rook and an advanced pawn line up right above your king"
+      },
+      "name": {
+        "ja": "向かい飛車",
+        "en": "Opposing Rook"
+      },
+      "coming": {
+        "ja": "次に歩をぶつけ、交換しながら飛車を玉の目の前まで出してきます。",
+        "en": "Next they clash that pawn and bring the rook out right in front of your king."
+      },
+      "answer": {
+        "ja": "守りを固める前に、自分の飛車の筋で歩を交換し、持ち歩を作っておきます。",
+        "en": "Before adding defenders, trade a pawn on your own rook file so that you have one in hand."
+      },
+      "why": {
+        "ja": "同じ突撃でも、持ち歩があれば一枚打って止められ、なければ金銀を動かして受けることになります。先に交換する順番に意味があります。",
+        "en": "With a pawn in hand, one drop stops the charge. Without it, golds and silvers must move to defend. That is why the order of the trades matters."
+      },
+      "at": {
+        "course": "sankenbisha-vs-mukaibisha--aifuri",
+        "ply": 25
+      },
+      "theirs": [
+        "8e8d",
+        "8h8d"
+      ],
+      "yours": [
+        "3e3f",
+        "3b3f",
+        "3f3d"
+      ],
+      "detect": [
+        "向かい飛車"
+      ],
+      "practise": "sankenbisha-vs-mukaibisha--aifuri"
+    },
+    {
+      "id": "bishop-strike",
+      "see": {
+        "ja": "まだ囲わないうちに、飛車の前の歩をぶつけてきた",
+        "en": "Before anyone castles, they push the pawn in front of their rook into yours"
+      },
+      "name": {
+        "ja": "早い角の飛び出し",
+        "en": "Early bishop strike"
+      },
+      "coming": {
+        "ja": "歩を取らせて、空いた斜めの線から角であなたの飛車を狙います。",
+        "en": "They let you take the pawn, then use the opened diagonal to aim their bishop at your rook."
+      },
+      "answer": {
+        "ja": "歩は取り、角が出てきたら飛車を横へ逃がし、銀を上げて角に当てます。",
+        "en": "Take the pawn. When the bishop comes out, slide the rook aside and raise a silver to attack the bishop."
+      },
+      "why": {
+        "ja": "一枚で飛び出した角は、追われると帰るのに一手使います。駒を前へ出しながら追えば、その一手がそのまま得になります。",
+        "en": "A bishop that jumps out alone spends a move going home when chased. Chase it with a developing move and that move is your profit."
+      },
+      "at": {
+        "course": "lesson-aifuri-basics-3",
+        "ply": 8
+      },
+      "theirs": [
+        "2b5e",
+        "5e2h"
+      ],
+      "yours": [
+        "3g3f",
+        "2h1h",
+        "6g5f"
+      ],
+      "detect": [],
+      "practise": "lesson-aifuri-basics-3"
+    },
+    {
+      "id": "hayaishida",
+      "see": {
+        "ja": "角道を開けたまま、三手目でもう歩を二つ伸ばした",
+        "en": "With the bishop line open, a pawn has advanced twice by move three"
+      },
+      "name": {
+        "ja": "早石田",
+        "en": "Quick Ishida"
+      },
+      "coming": {
+        "ja": "飛車をその筋へ振り、角の交換と歩の突撃を組み合わせてきます。",
+        "en": "They will swing the rook to that file and combine a bishop trade with a pawn charge."
+      },
+      "answer": {
+        "ja": "飛車を左から４つ目の筋へ振ります。相手も飛車を振ったら、こちらから角を交換します。",
+        "en": "Swing your rook to the fourth file from the left. When they swing theirs, trade bishops yourself."
+      },
+      "why": {
+        "ja": "その飛車は、角を打ち込まれやすい歩を先に守っています。交換は、自分の陣の隙をふさいだ側から仕掛けます。",
+        "en": "From there the rook already guards the pawn where a dropped bishop would land. The side that has closed its gaps should be the one to start the trade."
+      },
+      "at": {
+        "course": "lesson-aifuri-vs-ishida-1",
+        "ply": 3
+      },
+      "theirs": [
+        "2h7h",
+        "7e7d"
+      ],
+      "yours": [
+        "8b4b",
+        "2b8h"
+      ],
+      "detect": [],
+      "practise": "lesson-aifuri-vs-ishida-1"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。相手は金や玉を動かしている",
+        "en": "None of these. They are moving golds and the king"
+      },
+      "name": {
+        "ja": "歩を伸ばしておく時間",
+        "en": "Time to advance your pawn"
+      },
+      "coming": {
+        "ja": "相手からはまだ動きません。あなたがいつ歩をぶつけるかを気にしています。",
+        "en": "No immediate attack. They are watching for the moment you clash pawns."
+      },
+      "answer": {
+        "ja": "飛車の前の歩を二つ伸ばしておき、ぶつける時期は相手の飛車の利きを見て決めます。",
+        "en": "Advance the pawn in front of your rook two steps, and choose the moment to clash by watching what their rook covers."
+      },
+      "why": {
+        "ja": "いつでもぶつけられる歩があると、相手は毎回それに備えます。まだ使っていない攻めも、相手の手を縛ります。",
+        "en": "With a pawn that can clash at any time, they must be ready for it every move. An attack you have not used yet still ties their hands."
+      },
+      "at": {
+        "course": "lesson-aifuri-basics-6",
+        "ply": 14
+      },
+      "theirs": [],
+      "yours": [
+        "8g8f",
+        "8f8e"
+      ],
+      "detect": [],
+      "practise": "lesson-aifuri-basics-6"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "角道の歩を支えずに、飛車を急いで振る",
+        "en": "Hurrying to swing the rook with the bishop-line pawn unsupported"
+      },
+      "because": {
+        "ja": "前へ出た相手の飛車が横へ動き、その歩を取ってきます。",
+        "en": "Their advanced rook slides sideways and takes that pawn."
+      }
+    },
+    {
+      "do": {
+        "ja": "金を二枚並べる囲いで、銀より先に玉を動かす",
+        "en": "Moving the king before the silver when building the two-gold castle"
+      },
+      "because": {
+        "ja": "歩を突き捨てられて角に出られ、玉の近くの受けが間に合わなくなります。",
+        "en": "They sacrifice a pawn, the bishop jumps out, and your defense near the king comes too late."
+      }
+    },
+    {
+      "do": {
+        "ja": "対居飛車と同じ感覚で、横に固い囲いを急ぐ",
+        "en": "Rushing the side-proof castle you use against Static Rook"
+      },
+      "because": {
+        "ja": "相手の飛車は玉の上から来ます。横に固くても、頭の上の歩から崩されます。",
+        "en": "Their rook comes from above. A castle that is solid sideways still falls to pawns over its head."
+      }
+    }
+  ]
+}

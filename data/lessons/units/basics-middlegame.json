@@ -89,12 +89,16 @@
         {
           "moves": ["3c4d"],
           "text": {
-            "ja": "△４四銀で飛車を取られました。先手の金５五は４四へ進めます。",
-            "en": "△４四銀 captures the rook. The attacker’s gold on ５五 can move to ４四."
+            "ja": "△４四銀で飛車を取られました。４四には、先手の駒がもう一枚利いています。",
+            "en": "△４四銀 captures the rook. One more attacking piece still reaches ４四."
           }
         },
         {
           "moves": ["5e4d"],
+          "ask": {
+            "ja": "飛車を取った銀に、もう一枚の駒が利いています。交換の最後の一手を指してください。",
+            "en": "Another of your pieces reaches the silver that took the rook. Play the last capture of the exchange."
+          },
           "text": {
             "ja": "▲４四金で銀を取りました。先手の持駒には角と銀、後手には飛車が入ります。取った枚数だけでなく、駒の価値と玉の安全、次に使える手番も合わせて交換の結果を見ます。",
             "en": "▲４四金 captures the silver. The attacker holds a bishop and silver, while the defender holds a rook. Judge the result by the pieces gained, the kings’ safety, and which side can use the next turn effectively."
@@ -113,8 +117,8 @@
       "steps": [
         {
           "text": {
-            "ja": "後手の飛車１一は１筋を通り、先手玉１九に王手をかけています。金２七を１七へ動かせば飛車の道をふさげます。銀２八はその升を守っているため、飛車が金を取っても銀で取り返せる形です。",
-            "en": "The defender’s rook on １一 checks the attacker’s king on １九 down the open file. Moving the gold from ２七 to １七 blocks the rook’s path. The silver on ２八 protects that square, so it can recapture if the rook takes the gold."
+            "ja": "後手の飛車１一は１筋を通り、先手玉１九に王手をかけています。玉との間に駒を動かせば飛車の道をふさげます。先手の駒が守っている升なら、飛車がその駒を取っても取り返せる形です。",
+            "en": "The defender’s rook on １一 checks the attacker’s king on １九 down the open file. Moving a piece between them blocks the rook’s path. If another attacking piece protects that square, it can recapture when the rook takes the blocker."
           }
         },
         {
@@ -125,6 +129,10 @@
         },
         {
           "moves": ["2g1g"],
+          "ask": {
+            "ja": "玉を動かさず、飛車の道の途中で受けます。取られても銀で取り返せる合駒はどれですか？",
+            "en": "Leave the king where it is and block the rook’s path. Which block could your silver avenge if it were captured?"
+          },
           "text": {
             "ja": "▲１七金で王手を防ぎました。金が取られたときの取り返しも合わせて考えます。",
             "en": "▲１七金 blocks the check. Also account for what can recapture if the gold is taken."
@@ -133,12 +141,16 @@
         {
           "moves": ["1a1g+"],
           "text": {
-            "ja": "△１七飛成と金を取って龍になっても、銀２八が１七へ進んで龍を取れます。",
-            "en": "△１七飛成 takes the gold and promotes to a dragon, but the silver on ２八 can capture the dragon on １七."
+            "ja": "△１七飛成と金を取って龍になりました。それでも１七には先手の利きが残っているので、龍を取れます。",
+            "en": "△１七飛成 takes the gold and promotes to a dragon, but the attacker still covers １七 and can capture the dragon there."
           }
         },
         {
           "moves": ["2h1g"],
+          "ask": {
+            "ja": "龍が目の前まで来て王手をかけています。合駒を支えていた駒で応じてください。",
+            "en": "The dragon has come close and gives check. Answer with the piece that was backing up your block."
+          },
           "text": {
             "ja": "▲１七銀で龍を取り返しました。王手を受ける場面でも、受けに使う駒の守りと、相手が取った後の応手を数えます。",
             "en": "▲１七銀 recaptures the dragon. Even while answering check, check what protects the blocking piece and what reply follows if the opponent captures it."
@@ -157,8 +169,8 @@
       "steps": [
         {
           "text": {
-            "ja": "この盤面にはすぐ取れる駒も王手もありません。先手玉６九は銀７八が守り、金６八は５八に利いています。金７九は６八を斜め前に支えています。次の交換を始める前に、玉を金の利きがある升へ移す余地があります。",
-            "en": "There is no immediate capture or check in this position. The silver on ７八 protects the attacker’s king on ６九, the gold on ６八 controls ５八, and the gold on ７九 supports the gold on ６八 on its forward diagonal. Before starting another exchange, the king can move to a square covered by a gold."
+            "ja": "この盤面にはすぐ取れる駒も王手もありません。先手玉６九は銀７八が守り、金６八は真横にも利いています。金７九は６八を斜め前に支えています。次の交換を始める前に、玉を金の利きがある升へ移す余地があります。",
+            "en": "There is no immediate capture or check in this position. The silver on ７八 protects the attacker’s king on ６九, the gold on ６八 also controls the squares beside it, and the gold on ７九 supports the gold on ６八 on its forward diagonal. Before starting another exchange, the king can move to a square covered by a gold."
           }
         },
         {
@@ -169,6 +181,10 @@
         },
         {
           "moves": ["6i5h"],
+          "ask": {
+            "ja": "玉を一歩寄せます。行き先は金が守り、元の升には銀の利きが残るのはどこですか？",
+            "en": "Shift the king one step. Which square is covered by a gold, with the silver still guarding the square left behind?"
+          },
           "text": {
             "ja": "▲５八玉と寄りました。金６八が新しい位置を守り、銀７八は６九への利きを残しています。明確な攻めがない手番も、守りのつながりを確かめて次の戦いに備えられます。",
             "en": "▲５八玉 moves the king. The gold on ６八 protects its new square, and the silver on ７八 still covers ６九. A turn without a clear attack can strengthen the links in your defence before the next battle."

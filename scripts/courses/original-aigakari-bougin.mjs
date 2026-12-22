@@ -10,38 +10,84 @@ export default {
   goalFormation:
     '先手の銀は３八・２七・３六を通って２五へ進む。後手角３三が２四を守った場合と、後手が別の駒を動かして歩交換を許す例を比べる。銀の進出だけで突破を断定しない。',
   goalLabel: '銀の進路と２四の守備駒を確認する',
+  ideas: [
+    {
+      ja: '相手の飛車先の歩が真ん中の段まで伸びたら、次は歩交換で、飛車があなたの角に当たります。先に角の横へ金を上げておけば、歩を打って追い返せます。',
+      en: 'When the pawn in front of the opponent’s rook reaches the middle rank, a trade comes next and the rook will hit your bishop. Put a gold beside the bishop first, and a dropped pawn can then drive the rook away.',
+    },
+    {
+      ja: '銀と飛車で狙った升を角に守られたら、無理に突っ込まず、自分の角道を開けて交換を迫ります。守りの角が消えれば、同じ攻めがまた通りやすくなります。',
+      en: 'When a bishop steps up to guard the square your silver and rook are aiming at, do not force your way in. Open your own bishop’s line and offer a trade, because the attack gains strength again once that guard is gone.',
+    },
+    {
+      ja: '金が筋を守っていたら、と金を捨てて前へ誘い出します。上がってきた金には飛車に支えられた銀をぶつけられ、銀と金の交換なら得です。',
+      en: 'When a gold is holding a file, give up a promoted pawn to pull it forward. You can then hit the gold with a silver your rook supports, and silver for gold is a good trade.',
+    },
+    {
+      ja: '飛車で歩を取る手と敵陣に成り込む手があるときは、まず成り込みを考えます。守り駒に次々と当たる龍は、歩一枚よりずっと大きな得を生みます。',
+      en: 'When your rook can either take a loose pawn or promote inside the enemy camp, look at promotion first. A dragon that attacks one defender after another is worth far more than a pawn.',
+    },
+  ],
   goalSfen: 'ln1gk1snl/1rs3gb1/p1pppp1p1/6p1p/7S1/9/PPPPPPP1P/1BG4R1/LNS1KG1NL w Pp 1',
   rootComment:
-    '先手の相掛かりで、右銀を２筋の攻めに使う練習です。歩を交換したあと、銀を３八・２七・３六・２五へ運びます。銀が着いたら相手の角が２四を守れるかを調べ、攻め駒の位置と突破の成否を分けて考えましょう。',
+    '互いに飛車先の歩を伸ばし、角道を開けないまま戦う相掛かりです。先手は右の銀を２七、３六、２五と進め、飛車と協力して２四を破ろうとします。後手の角が３三へ上がると２四が守られるので、歩を打つ前に、２四に利く駒を数えてください。',
   rootCommentEn:
-    'Practice using Sente’s right silver in Aigakari. After the pawn exchanges, follow its route through 3h, 2g and 3f to 2e. Then inspect whether Gote’s bishop can defend 2d. Developing an attacking piece and proving a breakthrough are separate tasks.',
+    'In Aigakari both sides push the rook’s pawn before opening the bishop diagonals. Sente brings the right silver through 2g and 3f to 2e and teams it with the rook against 2d. If Gote’s bishop comes to 3c, that square is defended; count who controls 2d before dropping a pawn there.',
   line: {
     moves: '2g2f 8c8d 2f2e',
+    notes: {
+      2: '▲２五歩で飛車先を伸ばし、２四での歩交換を狙います。',
+    },
+    notesEn: {
+      2: '▲2五歩 extends the rook’s pawn and aims for a trade on 2d.',
+    },
     branches: [
       {
         kind: 'main',
         moves: '8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 1c1d 3i3h P*2c 2d2h 8e8f 8g8f 8b8f P*8g 8f8b 3h2g 3c3d 2g3f 7a7b 3f2e',
         notes: {
-          1: '▲７八金。８七の歩を交換したあとも、金は８七を守れます。',
-          5: '▲同飛で２四へ出ます。双方が歩を一枚ずつ持ちました。',
+          1: '▲７八金で８七と８八の角を守ります。これで安心して２筋の歩を交換できます。',
+          2: '△３二金も同じ理由で２三を守る手です。',
+          3: '▲２四歩で歩を交換し、飛車の道を開いて持ち歩を作ります。',
+          5: '▲同飛で歩を取り返し、双方が一歩ずつ持ちました。飛車は２二の角にも当たっています。',
           6: '後手は△１四歩を選びました。２三への歩打ちはまだ指していません。',
-          7: '▲３八銀。飛車を戻す前に銀を動かす、この手順の選択です。',
-          9: '△２三歩に▲２八飛。銀を前へ運ぶため、飛車は後ろへ戻りました。',
-          13: '▲８七歩で後手飛車の前に歩を置きます。歩の交換後、二歩にならずに打てることを確認します。',
-          15: '▲２七銀。２六の歩は交換済みなので、銀は次に３六へ進めます。',
-          17: '▲３六銀。自分の３七の歩は残し、銀がその前へ斜めに出ました。',
-          19: '▲２五銀。２四・３四・１四に利く位置です。２四へ歩を打つ案は、相手の守りを見てから選びます。',
+          7: '▲３八銀で攻めの銀を動かします。まだ飛車が追われていないので、先に銀へ手をかけました。',
+          8: '△２三歩で飛車を追いました。',
+          9: '▲２八飛と元の位置まで引きます。２六に引く形もありますが、銀が前へ出る場所を空けておく選択です。',
+          12: '△同飛で後手も歩を交換し、飛車が８八の角に当たっています。',
+          13: '▲８七歩で角への利きを止め、飛車にも当てます。７八の金が歩を支えています。',
+          15: '▲２七銀と前へ出ます。２筋の歩は交換済みなので、銀の前をふさぐ歩がありません。',
+          17: '▲３六銀は飛車の利きを通しながら前へ出る手です。次に２五へも４五へも進めます。',
+          19: '▲２五銀で２四・３四・１四に利かせます。飛車と縦に並び、２四を攻める準備ができました。',
         },
         notesEn: {
-          1: '▲7八金 can protect 8g after the pawn exchange on the eighth file.',
-          5: '▲同飛 reaches 2d. Both sides now hold one pawn.',
+          1: '▲7八金 guards 8g and the bishop on 8h, so Sente can trade pawns on the second file safely.',
+          2: '△3二金 guards 2c for the same reason.',
+          3: '▲2四歩 trades pawns to open the rook’s file and gain a pawn in hand.',
+          5: '▲同飛 regains the pawn; each side has one in hand. The rook also bears on the bishop on 2b.',
           6: 'Gote chooses △1四歩 and has not yet dropped the pawn on 2c.',
-          7: '▲3八銀 develops the silver before retreating the rook in this move order.',
-          9: 'After △2三歩, ▲2八飛 returns the rook behind the silver’s route.',
-          13: '▲8七歩 places a pawn in front of Gote’s rook. The earlier exchange makes this a legal drop without two unpromoted pawns on the file.',
-          15: '▲2七銀 enters the second file. The pawn formerly on 2f has been exchanged, and the silver can continue to 3f.',
-          17: '▲3六銀 steps diagonally in front of Sente’s pawn, which remains on 3g.',
-          19: '▲2五銀 controls 2d, 3d and 1d. Inspect the defenders before deciding whether to drop a pawn on 2d.',
+          7: '▲3八銀 develops the attacking silver while the rook has not yet been chased.',
+          8: '△2三歩 chases the rook.',
+          9: '▲2八飛 returns all the way. 2f is another post, but this leaves the squares in front free for the silver.',
+          12: '△同飛 completes Gote’s pawn trade, and the rook now hits the bishop on 8h.',
+          13: '▲8七歩 shuts the line to the bishop and attacks the rook. The gold on 7h supports the pawn.',
+          15: '▲2七銀 advances. The second-file pawn is gone, so no Sente pawn blocks the silver.',
+          17: '▲3六銀 reopens the rook’s file while advancing. Next it can go to 2e or 4e.',
+          19: '▲2五銀 covers 2d, 3d and 1d. Lined up with the rook, it is ready to attack 2d.',
+        },
+        asks: {
+          1: '後手の歩も８五まで伸び、８筋の交換が迫っています。自分の攻めを急ぐ前に、８七を守ってください。',
+          9: '飛車が歩に追われました。右の銀がこれから前へ出ることを考え、銀の進路をふさがない位置まで戻してください。',
+          13: '後手の飛車が角をにらんでいます。手に入れた歩を使い、飛車を追いながら受けてください。',
+          17: '銀が飛車の前に立ち、縦の利きを止めています。飛車の道を開けながら、銀をさらに前へ出してください。',
+          19: '次に２四へ歩を打ったとき、すぐ支えられる場所が欲しいところです。銀をそこまで進めてください。',
+        },
+        asksEn: {
+          1: 'Gote’s pawn has also reached 8e, and a trade on the eighth file is coming. Protect 8g before you hurry your own attack.',
+          9: 'A pawn chases your rook. The right silver will be advancing soon, so bring the rook back to where it stays out of its way.',
+          13: 'Gote’s rook is eyeing your bishop. Use a pawn from your hand to defend while chasing the rook.',
+          17: 'Your silver stands in front of the rook and blocks its file. Advance the silver again in a way that reopens it.',
+          19: 'You want your silver where it can support a pawn dropped on 2d. Advance it to that post.',
         },
         comment:
           '銀は２五、飛車は２八、持ち歩は一枚です。後手にはまだ角２二と歩２三があります。ここを攻めの準備ができた局面として観察し、角の展開によって２四の守りが変わる点を次の枝で確かめます。',
@@ -52,12 +98,18 @@ export default {
             kind: 'alt',
             moves: '2b3c 7g7f',
             notes: {
-              0: '△３三角で２四に角の利きが加わります。銀を前へ出す前に、この斜めの守りを数えます。',
-              1: '▲７六歩で自分の角道を開ける例です。銀だけで急いで突破を狙わず、大駒の働きも整えます。',
+              0: '△３三角で２四に利きを足しました。歩を打っても角で取られる形です。',
+              1: '▲７六歩で角道を開き、３三の角と向かい合います。角交換になれば、２四の守りが一枚減ります。',
             },
             notesEn: {
-              0: '△3三角 adds the bishop’s diagonal defense of 2d. Count it before advancing the silver.',
-              1: '▲7六歩 opens Sente’s bishop in this example, developing a major piece alongside the silver.',
+              0: '△3三角 adds a guard to 2d, so a dropped pawn could be taken by the bishop.',
+              1: '▲7六歩 opens the diagonal and faces the bishop on 3c. If the bishops are traded, 2d loses a defender.',
+            },
+            asks: {
+              1: '後手の角が３三へ出て、銀の攻めを受けています。力ずくで進まず、眠っている大駒を働かせてその角に対抗してください。',
+            },
+            asksEn: {
+              1: 'Gote’s bishop on 3c is holding off your silver. Instead of forcing matters, activate a sleeping major piece to oppose it.',
             },
             comment: '後手角３三が２四を守り、先手角８八も角道を開けました。歩を打てることと、そのあと銀で安全に取り返せることは同じではありません。',
             commentEn:
@@ -67,16 +119,22 @@ export default {
             kind: 'deviation',
             moves: '6c6d P*2d 2c2d 2e2d',
             notes: {
-              0: '後手が歩を６四へ進める比較例です。２四の角の守りは増えていません。',
-              1: '▲２四歩。２五の銀が打った歩を守ります。 ▲３四銀で歩を取る別案もあります。ここは持ち歩を使って２四へ進む仕組みの比較です。',
-              2: 'この例では後手が歩で取ります。取る以外の応手がないという意味ではありません。',
-              3: '▲同銀で２四へ進みます。後ろの２八飛が銀を守ります。',
+              0: '△６四歩は飛車先を受けない手です。角も２二にいたままです。',
+              1: '▲２四歩と打ち、２三の歩にぶつけます。２五の銀が支えるので、取られれば銀が前へ出ます。▲３四銀と歩を取る手もあります。',
+              2: '△同歩と取れば、銀が２四へ出る道が開きます。',
+              3: '▲同銀で前線に出ました。後ろの飛車が銀を支え、２三へ進む狙いがあります。',
             },
             notesEn: {
-              0: 'For comparison, Gote advances the pawn to 6d without adding a bishop defender to 2d.',
-              1: '▲2四歩 drops a pawn protected by the silver on 2e. Capturing the pawn with ▲3四銀 is another option. This comparison instead uses the hand pawn to reach 2d.',
-              2: 'Gote chooses to capture with the pawn in this example; the capture is not claimed to be forced.',
-              3: '▲同銀 reaches 2d, supported by the rook on 2h.',
+              0: '△6四歩 does nothing to defend against Sente’s rook, and the bishop is still on 2b.',
+              1: '▲2四歩 drops a pawn against the one on 2c. The silver on 2e supports it and advances if Gote captures. ▲3四銀, taking a pawn, is also possible.',
+              2: '△同歩 captures and lets the silver come to 2d.',
+              3: '▲同銀 reaches the front. The rook supports it from behind, and 2c is the next target.',
+            },
+            asks: {
+              1: '後手は飛車先の守りを増やしませんでした。銀の利きを支えに、持ち駒で攻めの拠点を作ってください。',
+            },
+            asksEn: {
+              1: 'Gote did not add a defender on your rook’s file. Use a piece in hand to build an attacking foothold supported by your silver.',
             },
             comment: '銀が２四まで進みました。後手が選んだ歩の捕獲に応じた一例です。実戦では、相手の角の位置と王手の有無も調べながら続きを読みます。',
             commentEn:
@@ -85,6 +143,12 @@ export default {
               {
                 kind: 'alt',
                 moves: '7b6c 7g7f 9c9d',
+                notes: {
+                  1: '▲７六歩で角道を開き、２二の角と向かい合います。３三の守りの枚数はまだ後手が多いので、突入は急げません。',
+                },
+                notesEn: {
+                  1: '▲7六歩 opens the diagonal to face the bishop on 2b. Gote still has more pieces guarding 3c, so it is too early to break in.',
+                },
                 comment:
                   '先手角８八の道は開きましたが、３三は後手角２二・金３二・桂２一に守られています。角で銀を守るだけでは、この守備駒の組合せを越えられません。',
                 commentEn:
@@ -117,21 +181,31 @@ export default {
             moves: '9c9d P*2d 6a6b 2d2c+ 3b2c 2e2d 2c2d 2h2d',
             notes: {
               0: '△９四歩を選ぶ比較です。',
-              1: '▲２四歩打。銀２五が歩を守ります。',
-              2: '△６二金は歩を取らず、別の守備駒を動かす応手です。',
-              3: '▲２三歩成で歩を取り、と金が金３二へ当たります。',
-              4: '△同金で金が２三へ出る応手を選びます。',
-              5: '▲２四銀は飛車２八に守られます。',
-              6: '△同金▲同飛まで数え、銀と金を交換します。',
+              1: '▲２四歩と、銀の利きに支えられた歩を打ちます。',
+              2: '△６二金は歩の攻めに直接は応じず、玉の横を補強した手です。',
+              3: '▲２三歩成で歩を取り、と金が３二の金と２二の角に当たります。',
+              4: '△同金でと金は消えましたが、金が三段目へ引き出されました。',
+              5: '▲２四銀で金に当てます。飛車が後ろにいるので、△同金なら▲同飛と金を取り返せます。',
+              6: '△同金と銀を取りました。',
+              7: '▲同飛で金を取り返します。銀と金の交換で駒得になり、飛車も敵陣の目前まで出ました。',
             },
             notesEn: {
               0: 'This comparison selects △9四歩.',
-              1: '▲2四歩打 is guarded by silver 2e.',
-              2: '△6二金 develops another defender instead of capturing the pawn.',
-              3: '▲2三歩成 captures a pawn and attacks gold 3b.',
-              4: 'This selects △同金, drawing the gold to 2c.',
-              5: '▲2四銀 is guarded by rook 2h.',
-              6: 'Count △同金 ▲同飛: the silver has been exchanged for a gold.',
+              1: '▲2四歩 drops a pawn supported by the silver.',
+              2: '△6二金 does not answer the pawn directly but strengthens the king’s side.',
+              3: '▲2三歩成 takes a pawn, and the tokin attacks both the gold on 3b and the bishop on 2b.',
+              4: '△同金 removes the tokin, but the gold has been drawn up to the third rank.',
+              5: '▲2四銀 attacks the gold. With the rook behind it, △同金 is met by ▲同飛, winning the gold back.',
+              6: '△同金 takes the silver.',
+              7: '▲同飛 regains the gold. Sente has traded a silver for a gold, and the rook stands at the edge of enemy territory.',
+            },
+            asks: {
+              3: '打った歩は取られずに残りました。この歩を使って、守りの要である金に働きかけてください。',
+              5: '引き出された金が目の前にいます。飛車に支えられた駒をぶつけて、金との交換を迫ってください。',
+            },
+            asksEn: {
+              3: 'Your dropped pawn has survived. Use it to put pressure on the gold, the key defender.',
+              5: 'The gold has been drawn out in front of you. Offer a trade with a piece that your rook supports.',
             },
             comment:
               '飛車２四と金の持ち駒を確認します。歩の成りで金を３二から２三へ動かし、銀を２四へ進めて金と交換しました。相手が歩を放置し、その後金で取る応手を選んだ仕組みの比較で、強制手順ではありません。',
@@ -141,6 +215,16 @@ export default {
               {
                 kind: 'alt',
                 moves: '2a1c 7g7f 2b8h+ 7i8h',
+                notes: {
+                  1: '▲７六歩で角道を開き、２二の角に当てます。２二の角は飛車の利きにも入っています。',
+                  2: '△８八角成と交換し、狙われていた角を逃がしました。',
+                  3: '▲同銀で角を手に入れます。飛車は２四に残り、２一への成り込みが見えています。',
+                },
+                notesEn: {
+                  1: '▲7六歩 opens the diagonal onto the bishop on 2b, which the rook attacks as well.',
+                  2: '△8八角成 trades off the bishop that was under attack.',
+                  3: '▲同銀 gains a bishop in hand. The rook remains on 2d with an open path to promote on 2a.',
+                },
                 comment:
                   '後手が△１三桂を選び、▲７六歩の後に角を交換する比較です。▲同銀で双方が角を持ち、先手銀は８八へ移ります。ここでは飛車２四を残し、持ち角を使う準備をします。',
                 commentEn:
@@ -163,6 +247,14 @@ export default {
                       {
                         kind: 'alt',
                         moves: '2d2a+ 6b6a 2a3a',
+                        notes: {
+                          0: '▲２一飛成で３一の銀に当たる龍ができます。歩を取るより先に、敵陣へ入って王手を狙える形を作ります。',
+                          2: '▲３一龍で銀を取り、王手になります。守りの駒が一枚減りました。',
+                        },
+                        notesEn: {
+                          0: '▲2一飛成 makes a dragon that attacks the silver on 3a. Entering with threats against the king is worth more than taking a pawn.',
+                          2: 'The dragon takes the silver on 3a with check, removing a defender.',
+                        },
                         comment:
                           '▲２一飛成で銀３一へ当てます。この例で後手が△６一金と動かすと、▲３一龍で銀を取り、玉５一へ王手します。成りと相手玉への当たりを優先した比較です。△６一金やこの続きが強制とはせず、詰みも断定しません。',
                         commentEn:
@@ -221,13 +313,13 @@ export default {
         moves: '7a6b 2e2d 2c2d 2h2d',
         notes: {
           0: '後手が銀を６二へ出し、２四を角などで守らない早い比較です。',
-          1: '▲２四歩で飛車先に接触します。この枝は後手が歩で取る応手を選びます。',
-          3: '▲同飛。角２二は２四へ縦には動けず、この飛車を角で取れません。',
+          1: '▲２四歩とすぐ仕掛けます。後手は２三を金で守っていません。',
+          3: '▲同飛で歩を取り返し、２二の角と８四の歩に当たります。守りが一手遅れると、飛車がすぐ働く例です。',
         },
         notesEn: {
           0: 'Compare Gote developing the silver to 6b before adding a defender of 2d.',
-          1: '▲2四歩 creates rook-pawn contact. This branch selects Gote’s pawn capture.',
-          3: '▲同飛 reaches 2d. Bishop 2b cannot move vertically to recapture the rook.',
+          1: '▲2四歩 strikes at once, since Gote has no gold guarding 2c.',
+          3: '▲同飛 regains the pawn and attacks the bishop on 2b and the pawn on 8d. When the defense is one move late, the rook becomes active at once.',
         },
         comment:
           '双方が歩を一枚ずつ持ち、先手飛車が２四へ出ました。後手の選んだ銀の進出と歩の捕獲に対する、守りのない升を使う比較です。歩を取る以外の応手がないという主張ではありません。',

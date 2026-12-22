@@ -9,11 +9,26 @@
  "source": "藤井システムと居飛車穴熊の基本形から、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。右桂と端の応酬はエンジンで検証して独自に構成し、解説は書き下ろし。",
  "goalFormation": "先手は玉を５九に残して６八飛・４七銀・５八金を作り、右桂を３七から２五へ跳ねる。２五桂は後手の３三角と１三歩を見るが、後手が角を４四へかわすと、１三歩を取っても２二銀が桂を取り返す。先手は５六歩で中央を保ち、後手の７四歩にも備える。",
  "goalLabel": "２五桂の標的と４四角の応手",
+ "ideas": [
+  {
+   "ja": "相手の玉が隅に入ったら、次は銀がふたをしに来ます。その銀は端と角のいた升を同時に守るので、桂を跳ねる前から守り駒に数えておきます。",
+   "en": "When their king enters the corner, a silver is coming next to close the lid. It will guard both the edge and the bishop’s square, so count it as a defender before your knight jumps."
+  },
+  {
+   "ja": "桂で二つを狙って片方に逃げられたら、残ったほうへ突っ込む前に守りの枚数を見ます。取り返されるなら、桂はそこに置いたまま圧力として使います。",
+   "en": "When your knight attacks two things and one escapes, count the guards of the other before jumping in. If they can recapture, leave the knight where it is and let the pressure work."
+  },
+  {
+   "ja": "相手の角が中央へ逃げたら、すぐ追わずに、次の行き先を歩で消します。動ける升が減ってから歩を当てれば、受けに手数を使わせながら前へ出られます。",
+   "en": "When their bishop escapes to the center, do not chase it yet; take away its next squares with a pawn. Hit it with another pawn after that, and you gain ground while it looks for a home."
+  }
+ ],
  "goalSfen": "lns4nk/1r2g1gsl/p2p1p1pp/2p1pbp2/1p5NP/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L b - 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "玉を５九に置いたまま、銀・金・桂を使って相手の穴熊の完成手と競争する。桂２五の二つの利きを確認し、後手が角を逃がしたときに端の歩を取る価値と銀の取り返しを数える。",
+  "comment": "居玉のまま銀と桂を繰り出し、穴熊の完成と速さを競う藤井システムです。右の桂を２五まで跳ねると、３三の角と１三の歩を同時に狙えます。ただし片方をかわされた後に桂を突っ込むと銀で取られるので、狙いが残るうちは急がず、中央の歩で支えを作ることを覚えてください。",
+  "commentEn": "In this Fujii System line, Sente keeps the king at home and races the Anaguma with silver and knight. A knight on 2e attacks both the bishop on 3c and the pawn on 1c. If Gote sidesteps one threat, rushing the knight in loses it to the silver, so learn to keep the tension and support the attack with central pawns.",
   "branches": [
    {
     "usi": "7g7f",
@@ -46,7 +61,8 @@
                {
                 "usi": "7i7h",
                 "kind": "main",
-                "note": "左銀を７八へ。後手の８筋を見ながら、角を７七へ引ける形にする。",
+                "note": "▲７八銀で７七を支え、角が上がる準備をします。",
+                "noteEn": "▲7八銀 supports 7g for the bishop.",
                 "child": {
                  "id": "n_4",
                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1BS4R1/LN1GKGSNL w - 1",
@@ -61,7 +77,10 @@
                      {
                       "usi": "8h7g",
                       "kind": "main",
-                      "note": "７七角が８六へ利く。後手８五歩の先を無条件には通さない。",
+                      "note": "▲７七角で８六を守ります。８筋が落ち着けば、右側の攻めに手を回せます。",
+                      "noteEn": "▲7七角 guards 8f. With the eighth file secure, Sente can spend moves on the right.",
+                      "ask": "飛車先の歩が伸びてきました。居玉のまま戦うので、８筋を破られないようにする手が必要です。どれですか？",
+                      "askEn": "Gote’s rook pawn has advanced. Your king will stay at home, so the eighth file must hold. Which move helps?",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2S4R1/LN1GKGSNL w - 1",
@@ -76,7 +95,8 @@
                            {
                             "usi": "2h6h",
                             "kind": "main",
-                            "note": "飛車を６八へ。玉を右へ運ぶ代わりに、右銀と右桂を使う余地を残す。",
+                            "note": "▲６八飛。玉は動かさず、右の銀と桂を攻めに使う形です。",
+                            "noteEn": "▲6八飛 leaves the king alone and keeps the right silver and knight for attack.",
                             "child": {
                              "id": "n_8",
                              "sfen": "lnsgkgsnl/1r7/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR5/LN1GKGSNL w - 1",
@@ -91,7 +111,8 @@
                                  {
                                   "usi": "3i4h",
                                   "kind": "main",
-                                  "note": "右銀を４八へ。４七へ出る前に４六歩で通路を空ける。",
+                                  "note": "▲４八銀で、囲いより先に攻めの銀を動かします。",
+                                  "noteEn": "▲4八銀 moves the attacking silver before any castling.",
                                   "child": {
                                    "id": "n_10",
                                    "sfen": "lnsgkgsn1/1r6l/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR1S3/LN1GKG1NL w - 1",
@@ -120,7 +141,10 @@
                                              {
                                               "usi": "4h4g",
                                               "kind": "main",
-                                              "note": "４七銀で右側に厚みを作る。玉はまだ５九におり、攻める時期と玉の位置を一緒に判断する。",
+                                              "note": "▲４七銀で右側に厚みを作り、次の桂の跳躍を後ろから支える態勢にします。",
+                                              "noteEn": "▲4七銀 builds strength on the right behind the coming knight jump.",
+                                              "ask": "攻めの土台になる右の銀を、もう一段前へ出す手はどれですか？",
+                                              "askEn": "Which move takes your right silver one step further as the base of the attack?",
                                               "child": {
                                                "id": "n_14",
                                                "sfen": "lnsg1gsn1/1r4k1l/p1ppppbpp/6p2/1p7/2PP1P3/PPB1PSPPP/2SR5/LN1GKG1NL w - 1",
@@ -128,7 +152,6 @@
                                                 {
                                                  "usi": "3b2b",
                                                  "kind": "main",
-                                                 "note": "後手玉は２二へ。角３三を盤上に残したまま穴熊へ潜る。",
                                                  "child": {
                                                   "id": "n_15",
                                                   "sfen": "lnsg1gsn1/1r5kl/p1ppppbpp/6p2/1p7/2PP1P3/PPB1PSPPP/2SR5/LN1GKG1NL b - 1",
@@ -136,6 +159,8 @@
                                                    {
                                                     "usi": "4i5h",
                                                     "kind": "main",
+                                                    "note": "▲５八金で中央の５七と４七を守り、居玉の弱点を補います。",
+                                                    "noteEn": "▲5八金 guards 5g and 4g to cover for the uncastled king.",
                                                     "child": {
                                                      "id": "n_16",
                                                      "sfen": "lnsg1gsn1/1r5kl/p1ppppbpp/6p2/1p7/2PP1P3/PPB1PSPPP/2SRG4/LN1GK2NL w - 1",
@@ -143,7 +168,8 @@
                                                       {
                                                        "usi": "2b1a",
                                                        "kind": "main",
-                                                       "note": "後手玉が１一へ。１二香の下に入り、次に２二銀で入口をふさげる。",
+                                                       "note": "△１一玉と入りました。△２二銀で入口をふさぐまでが、先手の攻めの急ぎどころです。",
+                                                       "noteEn": "△1一玉 is in the corner. Sente wants to act before the castle around it becomes solid.",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "lnsg1gsnk/1r6l/p1ppppbpp/6p2/1p7/2PP1P3/PPB1PSPPP/2SRG4/LN1GK2NL b - 1",
@@ -158,7 +184,8 @@
                                                             {
                                                              "usi": "3a2b",
                                                              "kind": "main",
-                                                             "note": "後手銀が２二へ。角３三を守る３二金も続けるが、先手は端の歩を伸ばす。",
+                                                             "note": "△２二銀で入口がふさがりました。この銀は１三と３三にも利いています。",
+                                                             "noteEn": "△2二銀 closes the entrance. The silver also covers 1c and 3c.",
                                                              "child": {
                                                               "id": "n_19",
                                                               "sfen": "lnsg1g1nk/1r5sl/p1ppppbpp/6p2/1p7/2PP1P2P/PPB1PSPP1/2SRG4/LN1GK2NL b - 1",
@@ -166,7 +193,10 @@
                                                                {
                                                                 "usi": "1f1e",
                                                                 "kind": "main",
-                                                                "note": "１五歩で端に接点を作る。まだ１四は空き、後手が端の歩を動かすかが後の桂の狙いを変える。",
+                                                                "note": "▲１五歩と端の位を取ります。次に桂が２五へ来れば、１三への攻めが厚くなります。",
+                                                                "noteEn": "▲1五歩 gains space on the edge. When the knight reaches 2e, the attack on 1c grows stronger.",
+                                                                "ask": "後手玉は隅に入り、端がその頭上になりました。そこへ圧力をかける手はどれですか？",
+                                                                "askEn": "Gote’s king is in the corner, directly behind the edge file. Which move adds pressure there?",
                                                                 "child": {
                                                                  "id": "n_20",
                                                                  "sfen": "lnsg1g1nk/1r5sl/p1ppppbpp/6p2/1p6P/2PP1P3/PPB1PSPP1/2SRG4/LN1GK2NL w - 1",
@@ -181,7 +211,10 @@
                                                                      {
                                                                       "usi": "3g3f",
                                                                       "kind": "main",
-                                                                      "note": "３六歩で３七を空け、右桂が跳ねる道を作る。",
+                                                                      "note": "▲３六歩で３七を空け、桂の通り道を作りました。",
+                                                                      "noteEn": "▲3六歩 clears 3g and opens the knight’s path.",
+                                                                      "ask": "次は桂を使う番です。跳ねるための場所を作ってください。",
+                                                                      "askEn": "Now it is the knight’s turn. Make a square for it to jump to.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "lnsg3nk/1r4gsl/p1ppppbpp/6p2/1p6P/2PP1PP2/PPB1PS1P1/2SRG4/LN1GK2NL w - 1",
@@ -196,7 +229,8 @@
                                                                            {
                                                                             "usi": "2i3g",
                                                                             "kind": "main",
-                                                                            "note": "右桂は３七へ。次の２五桂で３三角と１三歩の二つを同時に見る。",
+                                                                            "note": "▲３七桂で、次の▲２五桂が見えてきました。",
+                                                                            "noteEn": "▲3七桂 puts ▲2五桂 on the agenda.",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "lns4nk/1r2g1gsl/p1ppppbpp/6p2/1p6P/2PP1PP2/PPB1PSNP1/2SRG4/LN1GK3L w - 1",
@@ -204,7 +238,6 @@
                                                                               {
                                                                                "usi": "5c5d",
                                                                                "kind": "main",
-                                                                               "note": "後手５四歩は中央を伸ばす一例。次の桂の利きへの対応を別に考える必要がある。",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "lns4nk/1r2g1gsl/p1pp1pbpp/4p1p2/1p6P/2PP1PP2/PPB1PSNP1/2SRG4/LN1GK3L b - 1",
@@ -212,7 +245,10 @@
                                                                                  {
                                                                                   "usi": "3g2e",
                                                                                   "kind": "main",
-                                                                                  "note": "２五桂と跳ねる。桂は３三の角と１三の歩に届くが、どちらを取れるかは後手の応手次第。",
+                                                                                  "note": "▲２五桂で３三の角に当て、１三の歩も狙います。後手は一手で両方を守りにくい形です。",
+                                                                                  "noteEn": "▲2五桂 hits the bishop on 3c and also aims at the pawn on 1c, which is hard to meet with a single move.",
+                                                                                  "ask": "角と端の歩を一度に狙える跳躍があります。どの手ですか？",
+                                                                                  "askEn": "One jump attacks the bishop and the edge pawn at the same time. Which move is it?",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "lns4nk/1r2g1gsl/p1pp1pbpp/4p1p2/1p5NP/2PP1PP2/PPB1PS1P1/2SRG4/LN1GK3L w - 1",
@@ -220,7 +256,8 @@
                                                                                     {
                                                                                      "usi": "3c4d",
                                                                                      "kind": "main",
-                                                                                     "note": "後手角は４四へかわす。３三角の標的を消し、２二銀は１三への取り返しを残す。",
+                                                                                     "note": "△４四角とかわし、６六の歩に当てました。２二の銀が残っているので、１三は守られています。",
+                                                                                     "noteEn": "△4四角 sidesteps and attacks the pawn on 6f. The silver on 2b still guards 1c.",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "lns4nk/1r2g1gsl/p1pp1p1pp/4pbp2/1p5NP/2PP1PP2/PPB1PS1P1/2SRG4/LN1GK3L b - 1",
@@ -228,7 +265,10 @@
                                                                                        {
                                                                                         "usi": "5g5f",
                                                                                         "kind": "main",
-                                                                                        "note": "先手は５六歩で中央の形を整える。桂が１三を取れば２二銀が取り返せることも確認する。",
+                                                                                        "note": "▲５六歩で５五に利かせ、角の行き場を減らします。次に▲４五歩と突けば角に当たるので、桂を捨てずに攻めを続けられます。",
+                                                                                        "noteEn": "▲5六歩 covers 5e and takes a square from the bishop. ▲4五歩 can hit it next, so the attack continues without giving up the knight.",
+                                                                                        "ask": "角が中央寄りへ逃げました。桂を急いで突っ込まず、角が５五へ出る手を抑えるにはどうしますか？",
+                                                                                        "askEn": "The bishop has moved toward the center. Instead of rushing the knight in, how do you stop it from using 5e?",
                                                                                         "child": {
                                                                                          "id": "n_28",
                                                                                          "sfen": "lns4nk/1r2g1gsl/p1pp1p1pp/4pbp2/1p5NP/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L w - 1",
@@ -236,7 +276,8 @@
                                                                                           {
                                                                                            "usi": "7c7d",
                                                                                            "kind": "main",
-                                                                                           "note": "後手７四歩は７筋からの進出を用意する。先手は端だけを見ず、角４四と８筋の飛車も数える。",
+                                                                                           "note": "△７四歩は、７筋から反撃する準備です。",
+                                                                                           "noteEn": "△7四歩 prepares counterplay on the seventh file.",
                                                                                            "child": {
                                                                                             "id": "n_29",
                                                                                             "sfen": "lns4nk/1r2g1gsl/p2p1p1pp/2p1pbp2/1p5NP/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L b - 1",
@@ -244,7 +285,8 @@
                                                                                              {
                                                                                               "usi": "2e1c+",
                                                                                               "kind": "alt",
-                                                                                              "note": "先手が１三歩を桂で取って成る。端の歩一枚を得る。",
+                                                                                              "note": "▲１三桂成は歩を取る手ですが、１三には銀、桂、香が利いています。",
+                                                                                              "noteEn": "▲1三桂成 takes a pawn, but the silver, knight and lance all cover 1c.",
                                                                                               "child": {
                                                                                                "id": "nb0_0",
                                                                                                "sfen": "lns4nk/1r2g1gsl/p2p1p1p+N/2p1pbp2/1p6P/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L w P 1",
@@ -252,12 +294,14 @@
                                                                                                 {
                                                                                                  "usi": "2b1c",
                                                                                                  "kind": "main",
-                                                                                                 "note": "後手２二銀が１三の成桂を取る。先手は歩、後手は桂を持つ。",
+                                                                                                 "note": "△同銀で成桂を取られ、桂と歩の交換になりました。角に逃げられた後の突進は損になります。",
+                                                                                                 "noteEn": "△同銀 captures the promoted knight, so Sente has traded a knight for a pawn. Charging in after the bishop has escaped loses material.",
                                                                                                  "child": {
                                                                                                   "id": "nb0_1",
                                                                                                   "sfen": "lns4nk/1r2g1g1l/p2p1p1ps/2p1pbp2/1p6P/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L b Pn 1",
                                                                                                   "branches": [],
-                                                                                                  "comment": "端の歩だけを取る桂の投入は、２二銀の取り返しを許す。角が４四へ逃げた後は桂の使い方を変える。"
+                                                                                                  "comment": "端の歩だけを取る桂の投入は、２二銀の取り返しを許します。角が４四へ逃げた後は桂の使い方を変えます。",
+                                                                                                  "commentEn": "Spending the knight just to win the edge pawn allows the silver to recapture. Once the bishop has moved to 4d, use the knight differently."
                                                                                                  }
                                                                                                 }
                                                                                                ]
@@ -266,7 +310,8 @@
                                                                                              {
                                                                                               "usi": "4f4e",
                                                                                               "kind": "alt",
-                                                                                              "note": "先手が４五歩と進め、４四角への接点を作る。次の４四歩も候補になる。",
+                                                                                              "note": "▲４五歩で４四の角に当て、もう一度動かします。",
+                                                                                              "noteEn": "▲4五歩 attacks the bishop on 4d and makes it move again.",
                                                                                               "child": {
                                                                                                "id": "nb1_0",
                                                                                                "sfen": "lns4nk/1r2g1gsl/p2p1p1pp/2p1pbp2/1p3P1NP/2PPP1P2/PPB2S1P1/2SRG4/LN1GK3L w - 1",
@@ -274,19 +319,22 @@
                                                                                                 {
                                                                                                  "usi": "4d5c",
                                                                                                  "kind": "main",
-                                                                                                 "note": "後手角は５三へ引ける。５二金の前に置き、角を直ちに失う形ではない。",
+                                                                                                 "note": "△５三角と引かれました。角は取れませんが、先手は手番を渡さずに４筋の歩を伸ばせました。",
+                                                                                                 "noteEn": "△5三角 retreats. The bishop is not won, but Sente has advanced the fourth-file pawn with tempo.",
                                                                                                  "child": {
                                                                                                   "id": "nb1_1",
                                                                                                   "sfen": "lns4nk/1r2g1gsl/p2pbp1pp/2p1p1p2/1p3P1NP/2PPP1P2/PPB2S1P1/2SRG4/LN1GK3L b - 1",
                                                                                                   "branches": [],
-                                                                                                  "comment": "４筋の歩で角を追えても、後手に退路があれば角得は確定しない。桂と歩を両方前に出す前に、玉の位置も見直す。"
+                                                                                                  "comment": "４筋の歩で角を追えても、後手に退路があれば角得は確定しません。桂と歩を両方前に出す前に、玉の位置も見直します。",
+                                                                                                  "commentEn": "The pawn can chase the bishop, but as long as it has a retreat it has not been won. Check the position of Sente’s king before committing both the knight and the pawns."
                                                                                                  }
                                                                                                 }
                                                                                                ]
                                                                                               }
                                                                                              }
                                                                                             ],
-                                                                                            "comment": "２五桂の二つの標的は同時に取れない。後手が角を４四へかわすと１三の歩は残るが、２二銀の取り返しも残る。先手は桂を急いで捨てず、５筋と４筋の歩を整え、後手の７筋の進出も見て選ぶ。"
+                                                                                            "comment": "２五桂の二つの標的は同時に取れません。後手が角を４四へかわすと１三の歩は残りますが、２二銀の取り返しも残ります。先手は桂を急いで捨てず、５筋と４筋の歩を整え、後手の７筋の進出も見て選びます。",
+                                                                                            "commentEn": "The knight cannot take both targets at once. After the bishop moves to 4d, the pawn on 1c remains but so does the silver’s recapture. Sente should not rush to give up the knight. Use the central pawns and watch Gote’s advance on the seventh file."
                                                                                            }
                                                                                           }
                                                                                          ]

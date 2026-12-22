@@ -40,8 +40,8 @@
       "steps": [
         {
           "text": {
-            "ja": "後手には飛車３三と金５三があります。先手の桂５七は４五へ跳ねると、３三と５三の両方へ利きを向けます。二つを同時に攻めても両方を取れるとは限りません。まず、片方を逃がされた後にもう片方を安全に取れるか調べます。",
-            "en": "Gote has a rook on ３三 and a gold on ５三. From ５七, Sente’s knight can jump to ４五 and attack both squares. Attacking two pieces does not mean you can capture both; first check whether the remaining target is safe to take after one escapes."
+            "ja": "後手には飛車３三と金５三があります。先手の桂５七は一跳ねで３三と５三の両方へ利きを向けられます。二つを同時に攻めても両方を取れるとは限りません。まず、片方を逃がされた後にもう片方を安全に取れるか調べます。",
+            "en": "Gote has a rook on ３三 and a gold on ５三. From ５七, Sente’s knight can attack both squares with a single jump. Attacking two pieces does not mean you can capture both; first check whether the remaining target is safe to take after one escapes."
           }
         },
         {
@@ -52,6 +52,10 @@
         },
         {
           "moves": ["5g4e"],
+          "ask": {
+            "ja": "二つの跳び先のうち、金だけでなく飛車にも同時に当たるのはどちらですか？",
+            "en": "Of the two landing squares, which one hits the rook as well as the gold?"
+          },
           "text": {
             "ja": "▲４五桂で飛車３三と金５三を同時に狙いました。次は後手がどちらを逃がすか、その後に残る駒が守られているかを見ます。",
             "en": "▲４五桂 attacks the rook on ３三 and gold on ５三 at once. Now see which piece Gote moves and whether the other target is protected."
@@ -66,6 +70,10 @@
         },
         {
           "moves": ["4e5c+"],
+          "ask": {
+            "ja": "飛車が逃げた今、金を守る駒は残っていますか？いなければ成りながら取ってください。",
+            "en": "Now that the rook has moved, does anything still guard the gold? If not, take it with promotion."
+          },
           "text": {
             "ja": "▲５三桂成で金を取れます。敵陣の三段目なので成り、金と同じ動きができる成桂にします。ここで得たのは二枚ではなく、飛車を逃がした後に残った金です。狙いを作っただけで得を数えず、実際の応手と捕獲まで続けて読むのが要点です。",
             "en": "▲５三桂成 takes the gold. The capture lands on Gote’s third rank, so the knight promotes and moves like a gold from then on. The gain is the piece left behind after the rook escaped, not both targets. Continue the calculation through the defender’s reply and the capture before counting anything."
@@ -100,12 +108,16 @@
         },
         {
           "text": {
-            "ja": "桂を４五へ跳ねた後、飛車を逃がしながら王手する手があるか確かめてください。",
-            "en": "After jumping the knight to ４五, find whether the rook can escape with check."
+            "ja": "桂で二枚を同時に狙った後、飛車を逃がしながら王手する手があるか確かめてください。",
+            "en": "After the knight attacks both pieces, find whether the rook can escape with check."
           }
         },
         {
           "moves": ["5g4e"],
+          "ask": {
+            "ja": "前の章と同じ両取りをかけて、今度は後手の別の応手を見ます。どこへ跳びますか？",
+            "en": "Set up the same double attack as in the previous chapter to see a different reply. Where do you jump?"
+          },
           "text": {
             "ja": "▲４五桂で二枚を狙いました。後手は逃げるだけでなく、先手に先に応じさせる手を探せます。",
             "en": "▲４五桂 attacks both pieces. Gote can look for a move that makes Sente respond before continuing the attack."
@@ -120,6 +132,10 @@
         },
         {
           "moves": ["9h8i"],
+          "ask": {
+            "ja": "竜の横利きから外れてください。一番下の段へ下がり、しかも隅に入らない逃げ方はどれですか？",
+            "en": "Get off the dragon’s rank. Which escape drops to the bottom rank without going into the corner?"
+          },
           "text": {
             "ja": "▲８九玉と逃げました。王手が解けた後も、桂が金５三を取れるかを改めて見ます。",
             "en": "▲８九玉 escapes the check. Once it is answered, reassess whether the knight can still take the gold on ５三."

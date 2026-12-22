@@ -40,8 +40,8 @@
       "steps": [
         {
           "text": {
-            "ja": "先手の桂３九は、４七へ跳ねると後手の金３五に当たります。４七には先手の銀５八も利いています。狙いの駒だけでなく、その進出先を支える駒があるかを見てください。",
-            "en": "The attacker’s knight on ３九 can jump to ４七 and attack the defender’s gold on ３五. The attacker’s silver on ５八 also protects ４七. Check what supports a piece’s destination as well as which target it attacks."
+            "ja": "先手の桂３九は、二つの跳び先のどちらからでも後手の金３五に当たります。ただし、先手の銀５八が利いているのは片方だけです。狙いの駒だけでなく、その進出先を支える駒があるかを見てください。",
+            "en": "The attacker’s knight on ３九 can attack the defender’s gold on ３五 from either of its two landing squares, but the attacker’s silver on ５八 protects only one of them. Check what supports a piece’s destination as well as which target it attacks."
           }
         },
         {
@@ -52,6 +52,10 @@
         },
         {
           "moves": ["3i4g"],
+          "ask": {
+            "ja": "金に当たる跳び先は二つあります。跳んだあとも銀に守ってもらえるのはどちらですか？",
+            "en": "Both landing squares attack the gold. On which one does your silver protect the piece that jumps?"
+          },
           "text": {
             "ja": "▲４七桂で金３五を攻めました。桂は戻りにくい駒なので、相手の応手だけでなく、進んだ後に逃げ道や支援が残っているかも確かめます。",
             "en": "▲４七桂 attacks the gold on ３五. A knight can have difficulty retreating, so check both the opponent’s reply and whether support or an escape route remains after it advances."
@@ -83,12 +87,16 @@
         },
         {
           "text": {
-            "ja": "銀で金を取り、相手の取り返しの後に飛車が何を取れるかまで読みます。",
-            "en": "Take the gold with the silver, then calculate what the rook can capture after the opponent recaptures."
+            "ja": "まず金を取り、相手の取り返しの後に、残った駒で何を取れるかまで読みます。",
+            "en": "Take the gold first, then calculate what your remaining piece can capture after the opponent recaptures."
           }
         },
         {
           "moves": ["4d5c"],
+          "ask": {
+            "ja": "金を取れる駒は二枚あります。価値の低い方を使い、成らずに交換を始めてください。",
+            "en": "Two pieces can take the gold. How do you start the exchange with the less valuable one, leaving it unpromoted?"
+          },
           "text": {
             "ja": "▲５三銀不成で金を取りました。金は先手の持駒に入りましたが、先手の銀は後手の銀の利きに進んでいます。",
             "en": "▲５三銀不成 captures the gold without promoting. It enters the attacker’s hand, but the silver has moved onto the defender’s silver line."
@@ -103,6 +111,10 @@
         },
         {
           "moves": ["5i5c"],
+          "ask": {
+            "ja": "取り返してきた銀には、もう守りがありません。成らずに取って交換を締めくくってください。",
+            "en": "The silver that recaptured has no defender left. Take it without promoting to finish the exchange."
+          },
           "text": {
             "ja": "▲５三飛不成で後手の銀も取りました。銀は一枚ずつ持駒へ移り、先手は最初に取った金を残します。交換では、守り駒と攻め駒がどう連携するかを最後の取り返しまで追います。",
             "en": "▲５三飛不成 captures the defender’s silver without promoting. Each side gains a silver in hand, and the attacker keeps the gold taken first. Trace the full sequence to see how a supporting rook changes the result."
@@ -121,8 +133,8 @@
       "steps": [
         {
           "text": {
-            "ja": "後手の飛車７二から７筋は空いています。先手の金７七を６六へ動かすと、飛車は７六や７七へ進めるようになります。７六には銀６七、７七には金７八が利き、金７八自身も銀６七が支えています。駒を筋から外すときは、相手の侵入先に利きが残るかも見ます。",
-            "en": "The defender’s rook on ７二 has an open route down the seventh file. If the attacker’s gold on ７七 moves to ６六, the rook could enter ７六 or ７七. The silver on ６七 protects ７六, the gold on ７八 protects ７七, and the silver also protects that gold. When clearing a file, check whether the opponent’s entry squares remain defended."
+            "ja": "後手の飛車７二から７筋は空いています。先手の金７七を筋から外すと、飛車は７六や７七へ進めるようになります。７六には銀６七、７七には金７八が利き、金７八自身も銀６七が支えています。駒を筋から外すときは、相手の侵入先に利きが残るかも見ます。",
+            "en": "The defender’s rook on ７二 has an open route down the seventh file. If the attacker’s gold on ７七 leaves the file, the rook could enter ７六 or ７七. The silver on ６七 protects ７六, the gold on ７八 protects ７七, and the silver also protects that gold. When clearing a file, check whether the opponent’s entry squares remain defended."
           }
         },
         {
@@ -133,6 +145,10 @@
         },
         {
           "moves": ["7g6f"],
+          "ask": {
+            "ja": "７筋を空けても、動いた駒が浮いてはいけません。銀に守られる場所へ移る手はどれですか？",
+            "en": "Clear the seventh file without leaving the moved piece loose. Which move puts it on a square your silver protects?"
+          },
           "text": {
             "ja": "▲６六金で７七が空きました。飛車が縦に進める升は増えますが、筋が開いたことだけで侵入が成功するとは限りません。",
             "en": "▲６六金 clears ７七. More squares along the file are open, but an open route alone does not mean the invasion will succeed."
@@ -141,12 +157,16 @@
         {
           "moves": ["7b7f"],
           "text": {
-            "ja": "後手が△７六飛と７筋へ進んだ場合を見ます。先手は銀６七でこの飛車を取れ、移動した金６六もこの升に利いています。",
-            "en": "Suppose the defender plays △７六飛 down the seventh file. The attacker’s silver on ６七 can capture the rook, and the gold now on ６六 also covers that square."
+            "ja": "後手が△７六飛と７筋へ進んだ場合を見ます。この升には先手の銀６七が利いていて、移動した金６六も利いています。",
+            "en": "Suppose the defender plays △７六飛 down the seventh file. The attacker’s silver on ６七 covers that square, and so does the gold now on ６六."
           }
         },
         {
           "moves": ["6g7f"],
+          "ask": {
+            "ja": "入ってきた飛車は二枚の駒で取れます。真横ではなく、前へ進みながら取る手はどちらですか？",
+            "en": "Two pieces can take the invading rook. Which capture moves forward rather than sideways?"
+          },
           "text": {
             "ja": "▲７六銀で飛車を取りました。７七へ成り込んでも金７八に、７八の金を取っても銀６七に取られます。相手の大駒が筋へ入る前に、守る升とそこへ利かせる駒を確認しておけば、無理な侵入を咎められます。",
             "en": "▲７六銀 captures the rook. Promoting on ７七 would lose the rook to the gold on ７八, and taking that gold would lose it to the silver on ６七. By checking the squares you need to defend and the pieces that cover them before a major piece enters, you can punish an unsupported invasion."
@@ -177,6 +197,10 @@
         },
         {
           "moves": ["5i4i"],
+          "ask": {
+            "ja": "玉を金の真後ろに隠します。もう一枚の金が元の升を守り続けるのは、どこへ移ったときですか？",
+            "en": "Tuck the king directly behind one of its golds while the other still covers the square it leaves. Where should it go?"
+          },
           "text": {
             "ja": "▲４九玉と移りました。金４八が新しい升を真後ろに守り、金６九は５九への横の利きを保っています。玉を囲う形は駒の並びを覚えるだけでは作れません。移動先の守りと、動かした後に生じる穴を同時に確かめます。",
             "en": "▲４九玉 moves the king to a square protected by the gold on ４八 directly ahead of it. The gold on ６九 still covers ５九 sideways. A king shelter is more than memorizing a formation: check the destination's protection and the squares left behind by each move."

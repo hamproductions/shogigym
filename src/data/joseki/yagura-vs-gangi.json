@@ -9,11 +9,26 @@
  "source": "矢倉と雁木の基本配置をもとに、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。玉と角の経路および４筋・８筋の応酬は合法手とエンジンで検証して独自に構成し、解説は書き下ろし。",
  "goalFormation": "先手は玉８八・金７八と６七・銀７七の矢倉を完成させ、角を５七へ出して玉の通路を空けた。後手は銀６二と４二・歩４四の雁木を保ち、飛車８二と歩８五で８筋に圧力を残す。次の歩交換は、角の取り返しと８筋の飛車の縦利きを別々に読んで選ぶ。",
  "goalLabel": "矢倉の玉道を作り、雁木の４筋と８筋を比較",
+ "ideas": [
+  {
+   "ja": "相手の角の前にその歩があり、同じ斜線の先にあなたの歩がいたら、歩を一つ突くだけで角の攻めになります。道が開く前に、狙われる歩の守りを数えておきます。",
+   "en": "When the enemy bishop waits behind its own pawn and your pawn stands further along the same line, one push becomes a bishop attack. Count the guards of your pawn before that diagonal opens."
+  },
+  {
+   "ja": "相手の歩が前へ出てきたら、自分の駒が利いている升で歩をぶつけます。歩を取り返す手で、守っていた角や銀を前の働く場所へ出せます。",
+   "en": "When an enemy pawn pushes ahead, meet it with a pawn on a square one of your pieces covers. The recapture brings that piece out from defense to an active post."
+  },
+  {
+   "ja": "相手の飛車が囲いをにらむ筋では、自分から歩を突かず、相手に突かせて歩で取ります。先に動かすと、玉の前に安全に取れない歩が残ります。",
+   "en": "When the enemy rook faces your castle, do not push the pawn on that file; let the opponent push, then take with the pawn. If you move first, you get an enemy pawn in front of your king that you cannot safely take."
+  }
+ ],
  "goalSfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p7/2PPP2P1/PPSGBPP1P/1KG4R1/LN4SNL b - 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "矢倉の金銀だけを並べても、角８八が残ると玉は８八へ入れない。角を７九・６八・５七と移して通路を作り、後手の雁木銀６二・４二が守る場所と８筋の飛車先を比較する。",
+  "comment": "先手は矢倉に囲い、後手は銀を二枚横に並べる雁木で中央を厚くします。角が８八に残ると玉が入れないので、角を右へ運びながら道を空けるのが序盤の仕事です。後手の８筋と４筋からの動きに、どの駒で取り返すかを確認しながら進めてください。",
+  "commentEn": "Sente builds Yagura while Gote sets up Gangi, two silvers side by side that make the center solid. Sente’s king cannot enter while the bishop sits on 8h, so the opening is about rerouting it to the right. Watch for pushes on the eighth and fourth files, and know which of Sente’s pieces recaptures.",
   "branches": [
    {
     "usi": "7g7f",
@@ -32,6 +47,10 @@
          {
           "usi": "6g6f",
           "kind": "main",
+          "note": "▲６六歩で角道を止めます。角交換がなくなり、金銀をゆっくり組めます。",
+          "noteEn": "▲6六歩 closes the diagonal. Without a bishop trade Sente can arrange the generals calmly.",
+          "ask": "角どうしが直接向かい合っています。交換を避け、矢倉に組む時間を作ってください。",
+          "askEn": "The bishops stand face to face. Avoid the trade and win time to build Yagura.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL w - 1",
@@ -46,6 +65,8 @@
                {
                 "usi": "7i6h",
                 "kind": "main",
+                "note": "▲６八銀で７七へ上がる準備をします。６六の歩を守る駒も必要です。",
+                "noteEn": "▲6八銀 prepares 7g, where it will help protect the pawn on 6f.",
                 "child": {
                  "id": "n_4",
                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B1S3R1/LN1GKGSNL w - 1",
@@ -60,7 +81,10 @@
                      {
                       "usi": "6h7g",
                       "kind": "main",
-                      "note": "先手銀７七。銀６八を前へ上げ、７八金と６七金を置く矢倉の芯を準備する。",
+                      "note": "▲７七銀は６六と８六に利きます。矢倉の壁の中心で、角道が止まっても働く守り駒です。",
+                      "noteEn": "▲7七銀 covers both 6f and 8f. It is the core of the Yagura wall.",
+                      "ask": "６六の歩は後手の角ににらまれ、８筋の歩も伸びてきます。両方に備えられる場所へ、守りの駒を進めてください。",
+                      "askEn": "Gote’s bishop eyes your pawn on 6f, and the eighth-file pawn is coming too. Place a defender where it handles both.",
                       "child": {
                        "id": "n_6",
                        "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/1p4p2/9/2PP5/PPS1PPPPP/1B5R1/LN1GKGSNL w - 1",
@@ -68,7 +92,8 @@
                         {
                          "usi": "4c4d",
                          "kind": "main",
-                         "note": "後手４四歩。４二銀・６二銀と合わせ、４筋に歩を残す雁木の形を目指す。",
+                         "note": "△４四歩で後手も角道を止めました。銀を二枚並べる雁木を目指しています。",
+                         "noteEn": "△4四歩 closes Gote’s diagonal as well. Gote is heading for Gangi, with two silvers side by side.",
                          "child": {
                           "id": "n_7",
                           "sfen": "ln1gkgsnl/1r1s3b1/p1ppp2pp/1p3pp2/9/2PP5/PPS1PPPPP/1B5R1/LN1GKGSNL b - 1",
@@ -76,7 +101,8 @@
                            {
                             "usi": "6i7h",
                             "kind": "main",
-                            "note": "先手金７八。６九金を上げるが、玉が８八へ入るには角８八をどかす必要がある。",
+                            "note": "▲７八金で８七を守ります。玉が８八へ入るには、このあと角がどく必要があります。",
+                            "noteEn": "▲7八金 guards 8g. The bishop still has to leave before the king can enter 8h.",
                             "child": {
                              "id": "n_8",
                              "sfen": "ln1gkgsnl/1r1s3b1/p1ppp2pp/1p3pp2/9/2PP5/PPS1PPPPP/1BG4R1/LN2KGSNL w - 1",
@@ -84,7 +110,8 @@
                               {
                                "usi": "3a4b",
                                "kind": "main",
-                               "note": "後手銀４二。３一銀が中央へ寄り、銀６二と横並びになる。",
+                               "note": "△４二銀で、６二の銀と横に並びました。中央の五段目を争う力がある形です。",
+                               "noteEn": "△4二銀 lines up with the silver on 6b, giving Gote a firm grip on the center.",
                                "child": {
                                 "id": "n_9",
                                 "sfen": "ln1gkg1nl/1r1s1s1b1/p1ppp2pp/1p3pp2/9/2PP5/PPS1PPPPP/1BG4R1/LN2KGSNL b - 1",
@@ -120,7 +147,10 @@
                                              {
                                               "usi": "5h6g",
                                               "kind": "main",
-                                              "note": "先手金６七。５八金が６七へ進み、７八金の前斜めの利きが６七金を支える。",
+                                              "note": "▲６七金で６六を支え、７八の金の利きにも入りました。",
+                                              "noteEn": "▲6七金 supports 6f and stands within reach of the gold on 7h.",
+                                              "ask": "６六の歩を、玉の近くからも支えたいところです。右から来た金を壁の一員にしてください。",
+                                              "askEn": "You want more support for the pawn on 6f. Make the gold from the right part of the wall.",
                                               "child": {
                                                "id": "n_14",
                                                "sfen": "ln1gkg1nl/1r1s1s1b1/p1p4pp/1p1pppp2/9/2PPP4/PPSG1PPPP/1BG4R1/LN2K1SNL w - 1",
@@ -135,7 +165,10 @@
                                                    {
                                                     "usi": "8h7i",
                                                     "kind": "main",
-                                                    "note": "先手角７九。８八から下げ、玉が使う８八を空ける。",
+                                                    "note": "▲７九角で８八を空けます。今度は７九が玉の道をふさぐので、角はさらに右へ運びます。",
+                                                    "noteEn": "▲7九角 vacates 8h. Now the bishop stands on 7i, so it must continue to the right.",
+                                                    "ask": "金銀の壁はできましたが、玉の入る場所がまだ空いていません。居座っている駒を引いてください。",
+                                                    "askEn": "The wall is ready, but the king’s square is still occupied. Withdraw the piece that is sitting there.",
                                                     "child": {
                                                      "id": "n_16",
                                                      "sfen": "ln1gk2nl/1r1s1sgb1/p1p4pp/1p1pppp2/9/2PPP4/PPSG1PPPP/2G4R1/LNB1K1SNL w - 1",
@@ -143,6 +176,8 @@
                                                       {
                                                        "usi": "8d8e",
                                                        "kind": "main",
+                                                       "note": "△８五歩で後手は飛車先を伸ばし、８六での歩交換を見せます。",
+                                                       "noteEn": "△8五歩 advances the rook’s pawn and threatens a trade on 8f.",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "ln1gk2nl/1r1s1sgb1/p1p4pp/3pppp2/1p7/2PPP4/PPSG1PPPP/2G4R1/LNB1K1SNL b - 1",
@@ -150,7 +185,8 @@
                                                          {
                                                           "usi": "7i6h",
                                                           "kind": "main",
-                                                          "note": "先手角６八。角７九から６八へ進め、玉が通る７九を空ける。",
+                                                          "note": "▲６八角は７九を空ける手です。玉が次に６八を通るので、角はもう一度動きます。８六は７七の銀が守っています。",
+                                                          "noteEn": "▲6八角 leaves 7i. The king needs 6h next, so the bishop will move once more. Meanwhile the silver on 7g covers 8f.",
                                                           "child": {
                                                            "id": "n_18",
                                                            "sfen": "ln1gk2nl/1r1s1sgb1/p1p4pp/3pppp2/1p7/2PPP4/PPSG1PPPP/2GB3R1/LN2K1SNL w - 1",
@@ -165,7 +201,10 @@
                                                                {
                                                                 "usi": "6h5g",
                                                                 "kind": "main",
-                                                                "note": "先手角５七。角６八から５七へ進み、玉の次の６八を空ける。",
+                                                                "note": "▲５七角は６八を空け、４六から右側へ利きます。これで玉の道がすべて開きました。",
+                                                                "noteEn": "▲5七角 clears 6h. The bishop looks through 4f toward the right side, and the king’s whole route is now open.",
+                                                                "ask": "玉は５九から左へ向かいます。最初に通る６八を空けながら、角を右側にも利く位置へ移してください。",
+                                                                "askEn": "The king will travel left from 5i. Clear 6h, its first step, and place the bishop where it also works toward the right.",
                                                                 "child": {
                                                                  "id": "n_20",
                                                                  "sfen": "ln2k2nl/1r1sgsgb1/p1p4pp/3pppp2/1p7/2PPP4/PPSGBPPPP/2G4R1/LN2K1SNL w - 1",
@@ -180,7 +219,8 @@
                                                                      {
                                                                       "usi": "5i6h",
                                                                       "kind": "main",
-                                                                      "note": "先手玉６八。角の移動で空いた升に玉を進める。",
+                                                                      "note": "▲６八玉と、角のどいた升から入城を始めます。",
+                                                                      "noteEn": "▲6八玉 starts the walk through the square the bishop left.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "ln1k3nl/1r1sgsgb1/p1p4pp/3pppp2/1p7/2PPP4/PPSGBPPPP/2GK3R1/LN4SNL w - 1",
@@ -195,7 +235,8 @@
                                                                            {
                                                                             "usi": "6h7i",
                                                                             "kind": "main",
-                                                                            "note": "先手玉７九。７八金は残したまま、角が空けた升を通る。",
+                                                                            "note": "▲７九玉と進みます。７八の金はそのまま壁として残ります。",
+                                                                            "noteEn": "▲7九玉 continues, leaving the gold on 7h in the wall.",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "ln1k3nl/1r1sgsgb1/2p4pp/p2pppp2/1p7/2PPP4/PPSGBPPPP/2G4R1/LNK3SNL w - 1",
@@ -210,7 +251,8 @@
                                                                                  {
                                                                                   "usi": "7i8h",
                                                                                   "kind": "main",
-                                                                                  "note": "先手玉８八。金７八・６七、銀７七とともに矢倉の玉の位置に入る。",
+                                                                                  "note": "▲８八玉で矢倉が完成しました。７八と６七の金、７七の銀が玉を守ります。",
+                                                                                  "noteEn": "▲8八玉 completes the castle, guarded by the golds on 7h and 6g and the silver on 7g.",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "ln1k3nl/1r1sgsgb1/2p4p1/p2pppp1p/1p7/2PPP4/PPSGBPPPP/1KG4R1/LN4SNL w - 1",
@@ -218,7 +260,8 @@
                                                                                     {
                                                                                      "usi": "2b3c",
                                                                                      "kind": "main",
-                                                                                     "note": "後手角３三。４四は後手の歩が占めており、角の斜線はそこで止まる。",
+                                                                                     "note": "△３三角は４四の歩の後ろから６六をにらむ位置です。歩が４五へ進むと角道が通ります。",
+                                                                                     "noteEn": "△3三角 lines up behind the pawn on 4d. If that pawn advances, the diagonal toward 6f opens.",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "ln1k3nl/1r1sgsg2/2p3bp1/p2pppp1p/1p7/2PPP4/PPSGBPPPP/1KG4R1/LN4SNL b - 1",
@@ -226,7 +269,8 @@
                                                                                        {
                                                                                         "usi": "2g2f",
                                                                                         "kind": "main",
-                                                                                        "note": "先手２六歩。２筋を進める一手で、４筋と８筋の接点はまだ手をつけていない。",
+                                                                                        "note": "▲２六歩で、囲いのあとの攻めを２筋から用意します。",
+                                                                                        "noteEn": "▲2六歩 prepares play on the second file now that the castle is done.",
                                                                                         "child": {
                                                                                          "id": "n_28",
                                                                                          "sfen": "ln1k3nl/1r1sgsg2/2p3bp1/p2pppp1p/1p7/2PPP2P1/PPSGBPP1P/1KG4R1/LN4SNL w - 1",
@@ -234,7 +278,8 @@
                                                                                           {
                                                                                            "usi": "7c7d",
                                                                                            "kind": "main",
-                                                                                           "note": "後手７四歩。７三歩を進め、次に７五へ出れば先手７六歩と接する。",
+                                                                                           "note": "△７四歩で、後手は７五から歩をぶつける手も作りました。",
+                                                                                           "noteEn": "△7四歩 adds the option of contact on 7e.",
                                                                                            "child": {
                                                                                             "id": "n_29",
                                                                                             "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p7/2PPP2P1/PPSGBPP1P/1KG4R1/LN4SNL b - 1",
@@ -242,7 +287,8 @@
                                                                                              {
                                                                                               "usi": "2f2e",
                                                                                               "kind": "alt",
-                                                                                              "note": "先手２五歩。２筋をさらに進め、４筋にはまだ触れない。",
+                                                                                              "note": "▲２五歩で飛車先を伸ばし、２四での交換を狙います。",
+                                                                                              "noteEn": "▲2五歩 extends the rook’s pawn and aims for a trade on 2d.",
                                                                                               "child": {
                                                                                                "id": "nb0_0",
                                                                                                "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p5P1/2PPP4/PPSGBPP1P/1KG4R1/LN4SNL w - 1",
@@ -250,7 +296,8 @@
                                                                                                 {
                                                                                                  "usi": "4d4e",
                                                                                                  "kind": "main",
-                                                                                                 "note": "後手４五歩。４四歩が前へ進み、先手４七歩に近づく。",
+                                                                                                 "note": "△４五歩で３三の角の道が通り、６六の歩に当たりました。歩を進める手が角の攻めになっています。",
+                                                                                                 "noteEn": "△4五歩 opens the diagonal, so the bishop on 3c now hits the pawn on 6f.",
                                                                                                  "child": {
                                                                                                   "id": "nb0_1",
                                                                                                   "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppp1p1p/1p3p1P1/2PPP4/PPSGBPP1P/1KG4R1/LN4SNL b - 1",
@@ -258,7 +305,10 @@
                                                                                                    {
                                                                                                     "usi": "4g4f",
                                                                                                     "kind": "main",
-                                                                                                    "note": "先手４六歩。４七歩を進めて後手４五歩へ接する。",
+                                                                                                    "note": "▲４六歩とぶつけます。△同歩なら５七の角で取り返せるので、４筋の歩を安全に交換できます。",
+                                                                                                    "noteEn": "▲4六歩 challenges the pawn. If △同歩, the bishop on 5g recaptures, so the trade is safe.",
+                                                                                                    "ask": "後手の歩が前へ出て、角道が開きました。中央の角が利いている場所で、この歩に反発してください。",
+                                                                                                    "askEn": "Gote’s advanced pawn has opened the bishop’s diagonal. Challenge that pawn on a square your central bishop covers.",
                                                                                                     "child": {
                                                                                                      "id": "nb0_2",
                                                                                                      "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppp1p1p/1p3p1P1/2PPPP3/PPSGB1P1P/1KG4R1/LN4SNL w - 1",
@@ -266,7 +316,8 @@
                                                                                                       {
                                                                                                        "usi": "4e4f",
                                                                                                        "kind": "main",
-                                                                                                       "note": "後手４六同歩。４五歩が先手歩を取り、後手は歩を一枚持つ。",
+                                                                                                       "note": "△同歩で歩を取りました。４五の拠点は消えています。",
+                                                                                                       "noteEn": "△同歩 captures, giving up the foothold on 4e.",
                                                                                                        "child": {
                                                                                                         "id": "nb0_3",
                                                                                                         "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppp1p1p/1p5P1/2PPPp3/PPSGB1P1P/1KG4R1/LN4SNL b p 1",
@@ -274,12 +325,16 @@
                                                                                                          {
                                                                                                           "usi": "5g4f",
                                                                                                           "kind": "main",
-                                                                                                          "note": "先手４六同角。５七角が４六の後手歩を取り、先手も歩を一枚持つ。",
+                                                                                                          "note": "▲同角で歩を取り返し、角が６四の歩にも当たります。６二の銀などで守れるため、これだけで攻めが決まるわけではありません。",
+                                                                                                          "noteEn": "▲同角 regains the pawn and attacks the pawn on 6d. Gote can defend it, so this improves Sente’s bishop rather than deciding the game.",
+                                                                                                          "ask": "歩を取り返しながら、守っていた駒を前線の働く位置へ出してください。",
+                                                                                                          "askEn": "Recapture and, with the same move, bring a defending piece out to an active post.",
                                                                                                           "child": {
                                                                                                            "id": "nb0_4",
                                                                                                            "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppp1p1p/1p5P1/2PPPB3/PPSG2P1P/1KG4R1/LN4SNL w Pp 1",
                                                                                                            "branches": [],
-                                                                                                           "comment": "４筋の交換では角５七が４六へ届く。角を前へ出した後も後手銀４二・６二は残るので、これだけで雁木が崩れたとは言えない。"
+                                                                                                           "comment": "４筋の歩を交換し、角が４六へ出ました。後手の二枚の銀は残っているので、角をさらに深く進める前に、桂や銀を攻めに加えます。",
+                                                                                                           "commentEn": "A pawn trade has brought the bishop to 4f. Gote’s two silvers are still in place, so bring up a knight or silver before going deeper."
                                                                                                           }
                                                                                                          }
                                                                                                         ]
@@ -295,52 +350,36 @@
                                                                                               }
                                                                                              },
                                                                                              {
-                                                                                              "usi": "8g8f",
+                                                                                              "usi": "9g9f",
                                                                                               "kind": "alt",
-                                                                                              "note": "先手８六歩。後手８五歩に接する選択。",
+                                                                                              "note": "▲９六歩。８筋は後手が攻めたい場所です。こちらからは触らず、玉の逃げ道を広げて待ちます。",
+                                                                                              "noteEn": "▲9六歩. The eighth file is where Gote wants to attack. Sente leaves it alone, gives the king some air, and waits.",
                                                                                               "child": {
                                                                                                "id": "nb1_0",
-                                                                                               "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p7/1PPPP2P1/P1SGBPP1P/1KG4R1/LN4SNL w - 1",
+                                                                                               "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p7/P1PPP2P1/1PSGBPP1P/1KG4R1/LN4SNL w - 1",
                                                                                                "branches": [
                                                                                                 {
                                                                                                  "usi": "8e8f",
                                                                                                  "kind": "main",
-                                                                                                 "note": "後手８六同歩。ここから先手が何で応じるかを分けて読む。",
+                                                                                                 "note": "△８六歩。後手が攻めてきました。歩を捨てて、飛車の前を開けようとしています。",
+                                                                                                 "noteEn": "△8六歩. Here comes the attack. Gote gives up a pawn to open the rook’s file.",
                                                                                                  "child": {
                                                                                                   "id": "nb1_1",
-                                                                                                  "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/1pPPP2P1/P1SGBPP1P/1KG4R1/LN4SNL b p 1",
+                                                                                                  "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/PpPPP2P1/1PSGBPP1P/1KG4R1/LN4SNL b - 1",
                                                                                                   "branches": [
                                                                                                    {
-                                                                                                    "usi": "7g8f",
-                                                                                                    "kind": "deviation",
-                                                                                                    "note": "先手８六同銀。７七銀を飛車８二の縦の利きへ出す。",
-                                                                                                    "punishNote": "銀の取り返しには飛車８二が届く。８六歩そのものと、銀を失うこの選択を分ける。",
+                                                                                                    "usi": "8g8f",
+                                                                                                    "kind": "main",
+                                                                                                    "note": "▲同歩。壁の中心にいる銀は動かさず、歩で取ります。銀が７七に残っているので、△同飛と来ても▲同銀と飛車を取れます。",
+                                                                                                    "noteEn": "▲同歩. Capture with the pawn and leave the silver, the center of Sente’s wall, in place. Because the silver still covers 8f, △同飛 would lose the rook to ▲同銀.",
+                                                                                                    "ask": "後手は歩を捨てて８筋を開け、飛車で攻め込むつもりです。囲いの中心にいる銀を動かさずに受けるには、どう取りますか？",
+                                                                                                    "askEn": "Gote is giving up a pawn to open the eighth file for the rook. How do you capture without moving the silver at the center of your castle?",
                                                                                                     "child": {
-                                                                                                     "id": "nb1b0_0",
-                                                                                                     "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/1SPPP2P1/P2GBPP1P/1KG4R1/LN4SNL w Pp 1",
-                                                                                                     "branches": [
-                                                                                                      {
-                                                                                                       "usi": "8b8f",
-                                                                                                       "kind": "main",
-                                                                                                       "note": "後手８六同飛。銀を取り、８八玉に王手をかける。",
-                                                                                                       "child": {
-                                                                                                        "id": "nb1b0_1",
-                                                                                                        "sfen": "ln1k3nl/3sgsg2/6bp1/p1ppppp1p/9/1rPPP2P1/P2GBPP1P/1KG4R1/LN4SNL b Psp 1",
-                                                                                                        "branches": [],
-                                                                                                        "comment": "角５七は８六を守らない。先手は銀を失い、王手にも応じる必要がある。"
-                                                                                                       }
-                                                                                                      }
-                                                                                                     ]
-                                                                                                    }
-                                                                                                   },
-                                                                                                   {
-                                                                                                    "usi": "8h7i",
-                                                                                                    "kind": "alt",
-                                                                                                    "child": {
-                                                                                                     "id": "nb1b1_0",
-                                                                                                     "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/1pPPP2P1/P1SGBPP1P/2G4R1/LNK3SNL w p 1",
+                                                                                                     "id": "nb1_2",
+                                                                                                     "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/PPPPP2P1/2SGBPP1P/1KG4R1/LN4SNL w P 1",
                                                                                                      "branches": [],
-                                                                                                     "comment": "玉を７九へ動かす比較枝。銀７七は残るが、後手歩８六への対処はまだ必要で、この一手の優劣までは断定しない。"
+                                                                                                     "comment": "守りの駒がそろっている場所では、自分から歩をぶつけず、相手に攻めさせてから取るほうが得です。歩と銀が一緒に８六を守っているので、後手の飛車は入れません。自分の攻めは、相手の守りが薄い別の場所で始めます。",
+                                                                                                     "commentEn": "Where the defenders are already in place, let the opponent attack and then capture; do not push first. Pawn and silver together keep Gote’s rook out of 8f. Sente’s own attack starts somewhere else, where Gote’s defense is thin."
                                                                                                     }
                                                                                                    }
                                                                                                   ]
@@ -348,9 +387,65 @@
                                                                                                 }
                                                                                                ]
                                                                                               }
+                                                                                             },
+                                                                                             {
+                                                                                              "usi": "8g8f",
+                                                                                              "kind": "deviation",
+                                                                                              "note": "▲８六歩。後手の飛車が待っている筋で、自分から守りの歩を動かしてしまいました。",
+                                                                                              "noteEn": "▲8六歩. Sente moves a guard pawn on the very file where Gote’s rook is waiting.",
+                                                                                              "punishNote": "相手の飛車がいる筋で守りの歩を突くと、安全に取り返せない歩が玉の前に残ります。",
+                                                                                              "punishNoteEn": "Pushing the guard pawn on the enemy rook’s file leaves a pawn in front of Sente’s king that cannot be taken safely.",
+                                                                                              "child": {
+                                                                                               "id": "nb2_0",
+                                                                                               "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/1p7/1PPPP2P1/P1SGBPP1P/1KG4R1/LN4SNL w - 1",
+                                                                                               "branches": [
+                                                                                                {
+                                                                                                 "usi": "8e8f",
+                                                                                                 "kind": "main",
+                                                                                                 "note": "△同歩。先手の８七が空き、後手の歩が玉のすぐ前に残りました。次は８七へ成り込む狙いです。",
+                                                                                                 "noteEn": "△同歩. Sente’s 8g is now empty and Gote’s pawn stands right in front of the king. Its next idea is to promote on 8g.",
+                                                                                                 "child": {
+                                                                                                  "id": "nb2_1",
+                                                                                                  "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/1pPPP2P1/P1SGBPP1P/1KG4R1/LN4SNL b p 1",
+                                                                                                  "branches": [
+                                                                                                   {
+                                                                                                    "usi": "7g8f",
+                                                                                                    "kind": "deviation",
+                                                                                                    "note": "▲同銀は歩を取り返しますが、８六には後手の飛車が直接利いています。守る駒もありません。",
+                                                                                                    "noteEn": "▲同銀 regains the pawn, but the rook on 8b bears directly on 8f and nothing guards the silver there.",
+                                                                                                    "punishNote": "▲８六銀と歩を取ると、８二の飛車に銀を取られ、王手にもなります。",
+                                                                                                    "punishNoteEn": "▲8六銀 takes a pawn, but the rook on 8b takes the silver, with check.",
+                                                                                                    "child": {
+                                                                                                     "id": "nb2b0_0",
+                                                                                                     "sfen": "ln1k3nl/1r1sgsg2/6bp1/p1ppppp1p/9/1SPPP2P1/P2GBPP1P/1KG4R1/LN4SNL w Pp 1",
+                                                                                                     "branches": [
+                                                                                                      {
+                                                                                                       "usi": "8b8f",
+                                                                                                       "kind": "main",
+                                                                                                       "note": "△同飛で銀を取られ、王手にもなりました。５七の角の斜線は、歩のいる６六で止まっています。",
+                                                                                                       "noteEn": "△同飛 takes the silver with check. The bishop on 5g cannot help because Sente’s pawn on 6f blocks its line.",
+                                                                                                       "child": {
+                                                                                                        "id": "nb2b0_1",
+                                                                                                        "sfen": "ln1k3nl/3sgsg2/6bp1/p1ppppp1p/9/1rPPP2P1/P2GBPP1P/1KG4R1/LN4SNL b Psp 1",
+                                                                                                        "branches": [],
+                                                                                                        "comment": "銀を失い、王手まで受けました。取り返す前に、その升に利いている相手の駒と自分の守り駒の数を比べます。",
+                                                                                                        "commentEn": "Sente has lost a silver and is in check. Before recapturing, compare the enemy pieces that reach the square with Sente’s own defenders."
+                                                                                                       }
+                                                                                                      }
+                                                                                                     ]
+                                                                                                    }
+                                                                                                   }
+                                                                                                  ],
+                                                                                                  "comment": "同じ８筋でも、前の枝とは誰から突いたかが違います。相手の飛車がにらむ筋の歩は、玉を守る扉です。自分から開けないようにします。",
+                                                                                                  "commentEn": "It is the same file as in the previous branch, but this time Sente pushed first. The pawn on the enemy rook’s file is the door that protects the king. Sente should not be the one to open it."
+                                                                                                 }
+                                                                                                }
+                                                                                               ]
+                                                                                              }
                                                                                              }
                                                                                             ],
-                                                                                            "comment": "矢倉の玉は８八、雁木の銀は６二と４二にある。後手歩４四が出てきたときの角５七の取り返しと、後手８五歩の背後にある飛車８二を混同しない。"
+                                                                                            "comment": "先手は囲いが完成し、後手は二枚の銀で中央を固めています。後手には４筋を突く手と８筋を突く手があるので、それぞれどの駒で取り返すかを次の枝で確かめます。",
+                                                                                            "commentEn": "Sente’s castle is complete and Gote’s two silvers hold the center. Gote can push on the fourth or the eighth file; the next branches show which piece should answer each push."
                                                                                            }
                                                                                           }
                                                                                          ]

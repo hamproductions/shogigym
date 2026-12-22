@@ -46,12 +46,16 @@
         },
         {
           "text": {
-            "ja": "歩を一つ進めて６七を空け、角の道を通す手を選んでください。",
-            "en": "Advance the pawn one square to clear ６七 and open the bishop’s route."
+            "ja": "６七の升を空け、角の道を通す手を選んでください。",
+            "en": "Choose a move that clears ６七 and opens the bishop’s route."
           }
         },
         {
           "moves": ["6g6f"],
+          "ask": {
+            "ja": "先手の角と後手の金を結ぶ斜線は、味方の駒で止まっています。どう動かせば利きが通りますか？",
+            "en": "Your own piece sits on the diagonal between your bishop and the enemy gold. How do you clear the way?"
+          },
           "text": {
             "ja": "▲６六歩で歩が６七を離れました。角の利きは５六と４五を通り、３四の金まで届きます。駒を進める一手が、別の駒の働く範囲も変えました。",
             "en": "▲６六歩 clears ６七. The bishop now reaches the gold on ３四 through ５六 and ４五. One pawn move has changed the area another piece can influence."
@@ -105,12 +109,16 @@
       "steps": [
         {
           "text": {
-            "ja": "先手の金４六は後手の銀５五を取れます。ただし、その升には後手の飛車５二が利いています。先に取った一枚だけで得かどうかを決めないでください。",
-            "en": "The attacker’s gold on ４六 can capture the defender’s silver on ５五, but the defender’s rook on ５二 controls that square. Do not judge the exchange from the first capture alone."
+            "ja": "先手は後手の銀５五を取れます。ただし、その升には後手の飛車５二が利いています。先に取った一枚だけで得かどうかを決めないでください。",
+            "en": "The attacker can capture the defender’s silver on ５五, but the defender’s rook on ５二 controls that square. Do not judge the exchange from the first capture alone."
           }
         },
         {
           "moves": ["4f5e"],
+          "ask": {
+            "ja": "銀を取れる駒は二枚あります。飛車を後ろに残し、最後の取り返しに使える取り方はどれですか？",
+            "en": "Two pieces can take the silver. Which capture keeps your rook back so it can make the final recapture?"
+          },
           "text": {
             "ja": "▲５五金と銀を取りました。銀は先手の持駒に入りましたが、金は飛車の利きに進んでいます。",
             "en": "▲５五金 captures the silver. It enters the attacker’s hand, while the gold has moved onto the rook’s line."
@@ -119,12 +127,16 @@
         {
           "moves": ["5b5e"],
           "text": {
-            "ja": "△５五飛で金を取り返されました。ここで先手の飛車５九が同じ筋から取り返せるかを見ます。",
-            "en": "△５五飛 recaptures the gold. Now check whether the attacker’s rook on ５九 can take back along the same file."
+            "ja": "△５五飛で金を取り返されました。ここで先手に、同じ筋からもう一度取り返す手があるかを見ます。",
+            "en": "△５五飛 recaptures the gold. Now check whether the attacker can take back along the same file."
           }
         },
         {
           "moves": ["5i5e"],
+          "ask": {
+            "ja": "交換はまだ終わっていません。前に出てきた大駒を取り返せますか？",
+            "en": "The exchange is not over. Can you take the major piece that has just come forward?"
+          },
           "text": {
             "ja": "▲５五飛で後手の飛車も取れます。交換後、先手の持駒には銀と飛車、後手の持駒には金が加わります。駒がぶつかった局面では、最後の取り返しまで進めてから損得を比べます。",
             "en": "▲５五飛 captures the defender’s rook. After the sequence, the attacker holds a silver and a rook, while the defender holds a gold. When pieces collide, compare the result only after tracing the final recapture."
@@ -200,6 +212,10 @@
         },
         {
           "moves": ["G*9b"],
+          "ask": {
+            "ja": "駒得と詰みのどちらを選びますか？相手の応手が残らない方を指してください。",
+            "en": "You could win material or end the game. Choose the move that leaves Gote no reply."
+          },
           "text": {
             "ja": "▲９二金打で詰みです。金は８三の金に守られ、後手の金７二は９二に利きません。後手玉は盤端で逃げられる升も打った金を取る手もありません。",
             "en": "▲９二金打 is checkmate. The gold on ８三 protects the drop, and the defender’s gold on ７二 does not reach ９二. The king at the edge has neither an escape square nor a safe capture of the gold."

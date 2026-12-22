@@ -60,6 +60,10 @@
           "moves": [
             "G*5c"
           ],
+          "ask": {
+            "ja": "色の付いたどちらのマスに打っても、王手は止まります。飛車のすぐ前で攻めの線を断つ手を指してください。",
+            "en": "A drop on either highlighted square stops the check. Play the one that cuts the line right in front of the rook."
+          },
           "text": {
             "ja": "金を５三へ打つと飛車の利きが止まり、玉は安全になります。王手を受けている間は、指した手の後に玉が攻められていないことが条件です。",
             "en": "Dropping the gold on 5c blocks the rook's line and leaves the king safe. While in check, the resulting position must no longer expose your king to attack."
@@ -113,9 +117,6 @@
               "6g",
               "6h",
               "6i"
-            ],
-            "boxes": [
-              "4d"
             ]
           }
         },
@@ -123,6 +124,10 @@
           "moves": [
             "P*4d"
           ],
+          "ask": {
+            "ja": "と金がいる筋は二歩になりません。それを確かめるため、６四の歩と横に並ぶように打ってみましょう。",
+            "en": "A tokin does not count toward nifu. Test this by dropping a pawn on the tokin's file, level with your pawn on 6d."
+          },
           "text": {
             "ja": "４筋に歩を打ちました。二歩になるのは、同じ筋に自分の未成の歩が二枚並ぶときだけです。相手の歩がいる筋も、自分の歩がなければ使えます。",
             "en": "The pawn is dropped on the 4-file. Nifu occurs only when two of your own unpromoted pawns share a file. An enemy pawn on a file does not prevent your drop."
@@ -144,6 +149,10 @@
           "moves": [
             "P*5e"
           ],
+          "ask": {
+            "ja": "相手の歩だけがいる筋に打ったら、二歩になるでしょうか？盤の真ん中のマスで試してください。",
+            "en": "Is it nifu to drop on a file that holds only an enemy pawn? Try it on the center square of the board."
+          },
           "text": {
             "ja": "５五にも歩を打てます。５三に後手の歩がありますが、相手の歩は二歩に数えません。歩を打つたびに、その筋に自分の未成の歩がないかを調べます。",
             "en": "A pawn may also be dropped on 5e. Gote's pawn on 5c does not count toward nifu. Check the file for one of your unpromoted pawns each time you drop."
@@ -168,14 +177,18 @@
       "steps": [
         {
           "text": {
-            "ja": "後手玉は５一です。先手が持ち駒の歩を５二へ打つと、玉への王手になります。",
-            "en": "Gote's king is on 5a. Sente can drop the pawn in hand on 5b to check it."
+            "ja": "後手玉は５一です。先手は持ち駒の歩を打って、玉に王手をかけられます。",
+            "en": "Gote's king is on 5a. Sente can check it by dropping the pawn in hand."
           }
         },
         {
           "moves": [
             "P*5b"
           ],
+          "ask": {
+            "ja": "歩は一マス前にだけ利きます。打ってすぐ王手になる場所はどこですか？",
+            "en": "A pawn attacks only the square directly ahead of it. Where must you drop it to give check at once?"
+          },
           "text": {
             "ja": "持ち駒の歩で王手するだけなら、指してよい手です。後手は玉を４一・６一・４二・６二のどれかへ移すか、玉で５二の歩を取るかして王手を外せます。",
             "en": "Simply giving check with a pawn from hand is a permitted move. Gote can answer by moving the king to 4a, 6a, 4b or 6b, or by taking the pawn on 5b with the king."
@@ -254,6 +267,10 @@
           "moves": [
             "P*1c"
           ],
+          "ask": {
+            "ja": "１二に歩を打つと反則です。次に盤上の歩を突いて詰ませるには、今どこに歩を用意しておきますか？",
+            "en": "Dropping a pawn on 1b is a foul. Where can you place it now so that pushing it next turn gives mate instead?"
+          },
           "text": {
             "ja": "盤上の歩で詰ませる例を見るため、歩を１三へ打ちます。王手ではないので、この打ち方は合法です。",
             "en": "To show mate by a pawn already on the board, Sente drops the pawn on 1c instead. It is not check, so this drop is legal."
@@ -278,6 +295,10 @@
           "moves": [
             "1c1b"
           ],
+          "ask": {
+            "ja": "先ほど打った駒を使います。成らずに動かして、反則にならない詰みを作ってください。",
+            "en": "Use the piece you dropped last turn. Which move, without promoting, gives a legal checkmate?"
+          },
           "text": {
             "ja": "１三の歩を１二へ進めて王手しました。後手に応手はなく詰みです。盤上の歩を突いて詰ませるのは反則ではありません。",
             "en": "Sente advances the pawn from 1c to 1b with check. Gote has no reply, so it is checkmate. Mating by pushing a pawn already on the board is not a foul."
@@ -312,19 +333,18 @@
       "steps": [
         {
           "text": {
-            "ja": "先手の桂は３四にいます。３四から２二へ跳ぶ手では、成桂にしなければなりません。成らずに置くと次の移動先が残らない段へ進むためです。",
-            "en": "Sente's knight is on 3d. A jump from 3d to 2b must promote; otherwise it would land on a rank from which it has no legal move."
-          },
-          "marks": {
-            "arrows": [
-              "3d2b"
-            ]
+            "ja": "先手の桂は３四にいます。ここから二段先へ跳ぶ手では、成桂にしなければなりません。成らずに置くと次の移動先が残らない段へ進むためです。",
+            "en": "Sente's knight is on 3d. A jump two ranks ahead from there must promote; otherwise it would land on a rank from which it has no legal move."
           }
         },
         {
           "moves": [
             "3d2b+"
           ],
+          "ask": {
+            "ja": "二つの跳び先のうち、王手になり、しかも飛車が後ろから守ってくれるのはどちらですか？",
+            "en": "Of the two landing squares, which gives check while your rook protects the piece from behind?"
+          },
           "text": {
             "ja": "桂が２二へ跳び、成りました。歩と香は１段目に未成で残れず、桂は１段目・２段目に未成で残れません。持ち駒から打つ場合も同じ着地点は使えません。打った駒は成れないためです。成桂は１一の玉に王手をかけています。２八の飛車が２二の成桂に利いているので玉は成桂を取れず、この王手は詰みです。",
             "en": "The knight jumps to 2b and promotes. A pawn or lance cannot remain unpromoted on the first rank; a knight cannot remain unpromoted on the first or second. The same destinations are forbidden for drops because a dropped piece cannot promote. The promoted knight checks the king on 1a, and the rook on 2h defends it on 2b, so the king cannot capture it: this check is mate."

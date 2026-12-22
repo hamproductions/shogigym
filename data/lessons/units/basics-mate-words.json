@@ -57,6 +57,10 @@
           "moves": [
             "G*1b"
           ],
+          "ask": {
+            "ja": "次に詰まされる前に、こちらが先に決められます。相手玉の正面に打って詰ませる手はどれですか？",
+            "en": "You can finish before the threat against your own king matters. Which drop, directly in front of the enemy king, is mate?"
+          },
           "text": {
             "ja": "▲１二金打は詰みです。打った金は２三の金に守られ、玉は逃げられず、打った金も取れません。",
             "en": "▲１二金打 is checkmate. The gold is protected by the piece on ２三, and the king can neither escape nor capture the dropped gold."
@@ -122,8 +126,8 @@
       "steps": [
         {
           "text": {
-            "ja": "後手玉１一のすぐそばに、先手の金２三があります。金を１二へ打てば玉に届きますが、取られたり逃げられたりしないかも確認します。",
-            "en": "The attacker’s gold on ２三 is near the defender’s king on １一. A gold drop on １二 reaches the king, but check whether the king can capture it or escape."
+            "ja": "後手玉１一のすぐそばに、先手の金２三があります。持駒の金を玉のそばへ打てば王手になりますが、取られたり逃げられたりしないかも確認します。",
+            "en": "The attacker’s gold on ２三 is near the defender’s king on １一. A gold dropped beside the king gives check, but see whether the king can capture it or escape."
           }
         },
         {
@@ -136,6 +140,10 @@
           "moves": [
             "G*1b"
           ],
+          "ask": {
+            "ja": "玉の頭に打つと、横の２筋にある二つの逃げ道も同時に押さえられます。どこに打ちますか？",
+            "en": "One drop sits right against the front of the king and also covers both escape squares on the second file. Where is it?"
+          },
           "text": {
             "ja": "▲１二金打で王手です。金自身が２一と２二への逃げ道を押さえ、２三の金が打った金を守ります。後手玉には合法な応手がなく、これが詰みです。",
             "en": "▲１二金打 checks. The dropped gold controls the king’s exits at ２一 and ２二, while the gold on ２三 protects it. The defender has no legal reply, so this is checkmate."
@@ -154,14 +162,18 @@
       "steps": [
         {
           "text": {
-            "ja": "後手玉１一はまだ王手ではありません。後手の角４四は斜めに２二まで利いています。先手の金２四を２三へ進めて、持駒の金１二打が詰みになる形を作ってください。",
-            "en": "The defender’s king on １一 is not in check. The defender’s bishop on ４四 reaches diagonally as far as ２二. Move the attacker’s gold from ２四 to ２三 to prepare a mating gold drop on １二."
+            "ja": "後手玉１一はまだ王手ではありません。後手の角４四は斜めに２二まで利いています。先手の金は２四にいて、持駒にも金が一枚あります。次に持駒の金を打てば詰みになる形を作ってください。",
+            "en": "The defender’s king on １一 is not in check. The defender’s bishop on ４四 reaches diagonally as far as ２二. The attacker has a gold on ２四 and another in hand. Prepare a position where dropping the gold in hand will mate next."
           }
         },
         {
           "moves": [
             "2d2c"
           ],
+          "ask": {
+            "ja": "まだ王手はかけません。１二・２二・３二の三マスを一度に押さえ、次の金打ちを支える準備の手はどれですか？",
+            "en": "Do not give check yet. Which quiet move covers １二, ２二 and ３二 together and supports a gold drop next?"
+          },
           "text": {
             "ja": "▲２三金と進みました。後手玉への王手ではありませんが、玉が１一に残れば次の▲１二金打で詰みます。このように、今は王手でなくても次に詰みがある状態を詰めろといいます。",
             "en": "▲２三金 advances without checking the king. If it stays on １一, ▲１二金打 will mate next. A position with no check now but mate threatened on the next move is called a mate threat."
@@ -172,7 +184,7 @@
             "1a2a"
           ],
           "text": {
-            "ja": "△２一玉と先に逃げれば、金１二打の詰み筋から外れます。▲２二金打には角４四が金を取れるので、すぐの詰みもありません。後手の手のうち、次の一手詰みを消すのはこの△２一玉だけです。詰めろは今すぐ負けた状態ではなく、相手に一手の受けを選ばせる脅威です。",
+            "ja": "△２一玉と先に逃げれば、狙われていた金打ちの詰み筋から外れます。▲２二金打には角４四が金を取れるので、すぐの詰みもありません。後手の手のうち、次の一手詰みを消すのはこの△２一玉だけです。詰めろは今すぐ負けた状態ではなく、相手に一手の受けを選ばせる脅威です。",
             "en": "△２一玉 moves before the attack and leaves the planned mating drop behind. ▲２二金打 does not mate either, because the bishop on ４四 can capture the gold. Of all the defender’s moves, only △２一玉 removes the mate on the next move. A mate threat is not an immediate loss; it gives the defender one move to change the position."
           }
         },
@@ -180,6 +192,10 @@
           "moves": [
             "G*1b"
           ],
+          "ask": {
+            "ja": "玉が動いた今も、狙っていた金打ちで詰むでしょうか？同じ打ち方で確かめてください。",
+            "en": "Now that the king has moved, is the gold drop you were threatening still mate? Play it as planned and find out."
+          },
           "text": {
             "ja": "それでも▲１二金打と王手をかけると、△３一玉ともう一升逃げられます。最初の詰めろは受けで消え、同じ金打ちは王手でも詰みにはなりません。",
             "en": "If ▲１二金打 is tried anyway, △３一玉 escapes again. The original threat was answered; the same gold drop now gives check but does not checkmate."
@@ -207,14 +223,18 @@
       "steps": [
         {
           "text": {
-            "ja": "後手玉９一、先手金８四、先手の持金一枚という独立した局面です。後手には１三歩だけがあり、持駒はありません。今は金を８二や９二へ打っても支えがなく、玉に取られるのですぐには詰みません。王手をかけずに金を８三へ進めると、玉の逃げ道と金打ちの支えがどう変わるかを調べます。",
-            "en": "This independent position has Gote king ９一, Sente gold ８四, and one gold in Sente's hand. Gote has only a pawn on １三 and no hand pieces. A gold dropped on ８二 or ９二 now has no support and the king captures it, so there is no immediate mate. Examine how a quiet gold move to ８三 changes the king's exits and supports a gold drop."
+            "ja": "後手玉９一、先手金８四、先手の持金一枚という独立した局面です。後手には１三歩だけがあり、持駒はありません。今は金を８二や９二へ打っても支えがなく、玉に取られるのですぐには詰みません。王手をかけずに盤上の金を近づけると、玉の逃げ道と金打ちの支えがどう変わるかを調べます。",
+            "en": "This independent position has Gote king ９一, Sente gold ８四, and one gold in Sente’s hand. Gote has only a pawn on １三 and no hand pieces. A gold dropped on ８二 or ９二 now has no support and the king captures it, so there is no immediate mate. Examine how bringing the gold on the board closer without check changes the king’s exits and supports a gold drop."
           }
         },
         {
           "moves": [
             "8d8c"
           ],
+          "ask": {
+            "ja": "王手をかけずに玉を追い込みます。８二と９二に加えて、７二まで押さえられる一手はどれですか？",
+            "en": "Tighten the net without giving check. Which move covers ７二 as well as ８二 and ９二?"
+          },
           "text": {
             "ja": "▲８三金は王手ではありません。金８三が８二と９二を押さえ、玉が動ける先は８一だけになります。この表示局面で後手の合法手は△８一玉と△１四歩の二つです。▲９三金と上がっても９二と８二を押さえるので、同じく必至になります。",
             "en": "▲８三金 does not check. The gold on ８三 controls ８二 and ９二, so the king can only move to ８一. In this displayed position Gote has exactly two legal moves: △８一玉 and △１四歩. ▲９三金 also controls ９二 and ８二, and is hisshi in the same way."
@@ -233,6 +253,10 @@
           "moves": [
             "G*9b"
           ],
+          "ask": {
+            "ja": "後手の一手は玉を助けていません。端の筋で玉の目の前をふさぐ詰みを指してください。",
+            "en": "Gote’s last move did not help the king. Deliver the mate that closes the edge file right in front of it."
+          },
           "text": {
             "ja": "▲９二金打で詰みです。金８三が９二の金を支え、打った金は８一と８二も押さえます。玉に合法な応手はありません。必至を判断するには、王手でない準備手の後の全合法な受けを確かめます。",
             "en": "▲９二金打 is mate. The gold on ８三 supports the gold on ９二, and the dropped gold also controls ８一 and ８二. The king has no legal reply. Establishing hisshi requires testing every legal defense after the quiet preparatory move."

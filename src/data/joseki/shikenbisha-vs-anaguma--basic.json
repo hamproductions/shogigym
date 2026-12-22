@@ -9,12 +9,26 @@
  "source": "四間飛車から居飛車穴熊へ向き合う標準的な６四歩・７四歩・７三桂の構想を、新ペタショック定跡（MIT）の候補手と照合して独立に構成。説明はこのアプリ用に新しく執筆。",
  "goalFormation": "後手飛車４二、玉７一・銀７二・金５二。６四歩と７四歩、桂７三を置き、先手玉９九に銀８八の蓋ができる前に４五歩へ進める。",
  "goalLabel": "囲いの残り手数と角道を確認する",
+ "ideas": [
+  {
+   "ja": "玉が隅へ向かったら、香、玉、銀の順に進むと覚えておきます。いまどこまで済んだかを見れば、ふたが閉まるまでの残り手数が分かります。",
+   "en": "When their king heads for the corner, remember the order: lance, king, then silver. See which step they are on, and you know how many moves remain before the lid closes."
+  },
+  {
+   "ja": "相手が囲いに一手使ったら、こちらは攻め駒を一枚前へ出します。固さでは追いつけないので、使える桂や銀の数で差をつけます。",
+   "en": "Each time they spend a move on the castle, bring one attacker forward. You will not match their castle, so build your lead in active knights and silvers."
+  },
+  {
+   "ja": "早く戦いたいときは、玉を一番奥まで入れず、銀と金が隣に来たところで止めます。節約した一手は、相手のふたが閉まる前に使えて初めて生きます。",
+   "en": "When you want an early fight, stop your king once a silver and gold are beside it instead of going all the way. The saved move counts only if you use it before their lid closes."
+  }
+ ],
  "goalSfen": "l1kg3nl/2s1gr3/ppn1psbpp/2pp2p2/5p1P1/2PPP4/PPB1SPP1P/L3G2R1/KNSG3NL b - 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "後手四間飛車から、先手が穴熊へ向かう配置を読みます。相手の玉の移動だけで囲いが完成したとはせず、銀７九がどこに残るかも確認します。こちらは玉と守り駒を運びながら、歩と桂を前へ使う準備をします。",
-  "commentEn": "Play Gote Fourth File Rook as Sente heads toward Anaguma. A king move alone does not complete the castle: also locate the silver that starts on 7i. Develop your king shelter while preparing the pawns and knight for play farther forward.",
+  "comment": "先手が玉を９九の隅へ入れる穴熊を目指すとき、後手四間飛車がどう備えるかを学びます。穴熊は完成すると堅い代わりに手数がかかるので、その間に銀、桂、６筋と７筋の歩を攻めに使える位置へ進めます。先手玉の隣に銀のふたが付いたかどうかに注意してください。",
+  "commentEn": "Learn how Gote’s Fourth File Rook prepares while Sente walks the king into the corner for an Anaguma. That castle is very solid once finished but takes many moves, so Gote uses the time to place the silver, knight and the sixth- and seventh-file pawns for attack. Watch whether the silver lid beside Sente’s king is in place yet.",
   "branches": [
    {
     "usi": "2g2f",
@@ -40,6 +54,8 @@
             {
              "usi": "4c4d",
              "kind": "main",
+             "note": "△４四歩で角交換を避けます。この歩を後で突けば、角道を好きな時に開けます。",
+             "noteEn": "△4四歩 avoids a bishop trade. Pushing it later will open the line at a time of Gote’s choosing.",
              "child": {
               "id": "n_3",
               "sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -54,6 +70,10 @@
                   {
                    "usi": "2b3c",
                    "kind": "main",
+                   "note": "△３三角で２四を守ります。角道が開けば、この角は先手玉のいる隅の方向をにらみます。",
+                   "noteEn": "△3三角 guards 2d. Once the line opens, this bishop will point toward Sente’s king in the corner.",
+                   "ask": "２筋の歩が伸びてきました。▲２四歩からの交換を受ける手はどれですか？",
+                   "askEn": "The second-file pawn has advanced. Which move meets a trade starting with ▲2四歩?",
                    "child": {
                     "id": "n_5",
                     "sfen": "lnsgkgsnl/1r7/ppppp1bpp/5pp2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -68,8 +88,8 @@
                         {
                          "usi": "8b4b",
                          "kind": "main",
-                         "note": "△４二飛で四間飛車です。",
-                         "noteEn": "△4二飛 establishes Fourth File Rook.",
+                         "note": "△４二飛で４四の歩を支え、伸ばした後も後ろから押せるようにします。",
+                         "noteEn": "△4二飛 supports the pawn on 4d and will stay behind it when it advances.",
                          "child": {
                           "id": "n_7",
                           "sfen": "lnsgkgsnl/5r3/ppppp1bpp/5pp2/7P1/2P6/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
@@ -112,8 +132,8 @@
                                           {
                                            "usi": "7a7b",
                                            "kind": "main",
-                                           "note": "△７二銀は玉６二の隣を守ります。",
-                                           "noteEn": "△7二銀 guards beside king 6b.",
+                                           "note": "△７二銀で玉の横に守りを置きます。",
+                                           "noteEn": "△7二銀 places a defender beside the king.",
                                            "child": {
                                             "id": "n_13",
                                             "sfen": "ln1g1g1nl/2sk1rs2/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK2S1R1/LNSG1G1NL b - 1",
@@ -128,8 +148,8 @@
                                                 {
                                                  "usi": "6b7a",
                                                  "kind": "main",
-                                                 "note": "△７一玉。８二へ進める形だけでなく、７一に玉を置く配置をこの例では選びます。",
-                                                 "noteEn": "△7一玉 selects a shelter with the king on 7a rather than continuing to 8b in this example.",
+                                                 "note": "△７一玉。８二まで入らず一手を節約し、攻めの準備に回します。",
+                                                 "noteEn": "△7一玉 stops short of 8b and saves a move for the attack.",
                                                  "child": {
                                                   "id": "n_15",
                                                   "sfen": "lnkg1g1nl/2s2rs2/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
@@ -144,8 +164,8 @@
                                                       {
                                                        "usi": "4a5b",
                                                        "kind": "main",
-                                                       "note": "△５二金で玉側の守りを足します。",
-                                                       "noteEn": "△5二金 adds a king-side defender.",
+                                                       "note": "△５二金で６一の金と連結し、玉の横を固めます。",
+                                                       "noteEn": "△5二金 links with the gold on 6a and firms up the king’s side.",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "lnkg3nl/2s1grs2/ppppp1bpp/5pp2/7P1/2P1P4/PPBP1PP1P/2K1GS1R1/LNSG3NL b - 1",
@@ -160,8 +180,8 @@
                                                             {
                                                              "usi": "6c6d",
                                                              "kind": "main",
-                                                             "note": "△６四歩は６五へ進む候補を作ります。",
-                                                             "noteEn": "△6四歩 leaves a possible advance to 6e.",
+                                                             "note": "△６四歩は、６五で歩をぶつける準備です。桂が跳ねれば、その地点の利きが増えます。",
+                                                             "noteEn": "△6四歩 prepares a contact on 6e. A knight jump will later add control of that square.",
                                                              "child": {
                                                               "id": "n_19",
                                                               "sfen": "lnkg3nl/2s1grs2/ppp1p1bpp/3p1pp2/7P1/2PPP4/PPB2PP1P/2K1GS1R1/LNSG3NL b - 1",
@@ -176,8 +196,10 @@
                                                                   {
                                                                    "usi": "3b4c",
                                                                    "kind": "main",
-                                                                   "note": "△４三銀で４四の歩を守ります。４五を直接守る銀ではありません。",
-                                                                   "noteEn": "△4三銀 guards pawn 4d, not the destination square 4e directly.",
+                                                                   "note": "△４三銀で４四の歩を守り、歩を伸ばした後は４四へ出られるようにします。",
+                                                                   "noteEn": "△4三銀 guards the pawn on 4d and can follow it to 4d after it advances.",
+                                                                   "ask": "角道を開く準備をしながら、４四の歩の守りを増やします。銀をどう使いますか？",
+                                                                   "askEn": "You want to protect the pawn on 4d and get ready to open the bishop line. How do you use the silver?",
                                                                    "child": {
                                                                     "id": "n_21",
                                                                     "sfen": "lnkg3nl/2s1gr3/ppp1psbpp/3p1pp2/7P1/2PPP4/PPB1SPP1P/2K1G2R1/LNSG3NL b - 1",
@@ -185,6 +207,8 @@
                                                                      {
                                                                       "usi": "7h8h",
                                                                       "kind": "main",
+                                                                      "note": "▲８八玉。角が上がって空いた場所を通り、隅へ向かっています。",
+                                                                      "noteEn": "▲8八玉 passes through the square the bishop left on its way to the corner.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "lnkg3nl/2s1gr3/ppp1psbpp/3p1pp2/7P1/2PPP4/PPB1SPP1P/1K2G2R1/LNSG3NL w - 1",
@@ -192,8 +216,10 @@
                                                                         {
                                                                          "usi": "7c7d",
                                                                          "kind": "main",
-                                                                         "note": "△７四歩で７三を空けました。",
-                                                                         "noteEn": "△7四歩 clears 7c.",
+                                                                         "note": "△７四歩で７三を空け、８一の桂が跳ねる場所を作ります。",
+                                                                         "noteEn": "△7四歩 clears 7c for the knight on 8a.",
+                                                                         "ask": "先手の玉は隅へ向かっています。左の桂を攻めに使えるよう、通り道を作る手はどれですか？",
+                                                                         "askEn": "Sente’s king is heading for the corner. Which move makes way for your left knight to join the attack?",
                                                                          "child": {
                                                                           "id": "n_23",
                                                                           "sfen": "lnkg3nl/2s1gr3/pp2psbpp/2pp1pp2/7P1/2PPP4/PPB1SPP1P/1K2G2R1/LNSG3NL b - 1",
@@ -201,6 +227,8 @@
                                                                            {
                                                                             "usi": "9i9h",
                                                                             "kind": "main",
+                                                                            "note": "▲９八香は、玉が９九へ入る場所を作る穴熊特有の手です。",
+                                                                            "noteEn": "▲9八香 clears 9i for the king, the typical Anaguma move.",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "lnkg3nl/2s1gr3/pp2psbpp/2pp1pp2/7P1/2PPP4/PPB1SPP1P/LK2G2R1/1NSG3NL w - 1",
@@ -208,8 +236,10 @@
                                                                               {
                                                                                "usi": "8a7c",
                                                                                "kind": "main",
-                                                                               "note": "△７三桂は６五と８五へ利きます。６四歩と同じ升６五を使える準備です。",
-                                                                               "noteEn": "△7三桂 controls 6e and 8e, preparing to use 6e alongside the pawn on 6d.",
+                                                                               "note": "△７三桂で６五と８五に利かせます。△６五歩と合わせれば、７七の角にも近づけます。",
+                                                                               "noteEn": "△7三桂 covers 6e and 8e. Together with △6五歩 it can press toward the bishop on 7g.",
+                                                                               "ask": "先手は香を上げ、玉が隅に入る場所を作りました。その間に攻め駒を一枚増やす手はどれですか？",
+                                                                               "askEn": "Sente has lifted the lance to let the king into the corner. Which move uses that time to add an attacker?",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "l1kg3nl/2s1gr3/ppn1psbpp/2pp1pp2/7P1/2PPP4/PPB1SPP1P/LK2G2R1/1NSG3NL b - 1",
@@ -217,8 +247,8 @@
                                                                                  {
                                                                                   "usi": "8h9i",
                                                                                   "kind": "main",
-                                                                                  "note": "▲９九玉ですが、銀はまだ７九です。銀８八の蓋はまだありません。",
-                                                                                  "noteEn": "▲9九玉 leaves the silver on 7i. The silver lid on 8h has not been placed yet.",
+                                                                                  "note": "▲９九玉で隅に入りましたが、銀はまだ７九です。▲８八銀とふたをするには、もう一手必要です。",
+                                                                                  "noteEn": "▲9九玉 reaches the corner, but the silver is still on 7i. Closing the lid with ▲8八銀 needs one more move.",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "l1kg3nl/2s1gr3/ppn1psbpp/2pp1pp2/7P1/2PPP4/PPB1SPP1P/L3G2R1/KNSG3NL w - 1",
@@ -226,8 +256,10 @@
                                                                                     {
                                                                                      "usi": "4d4e",
                                                                                      "kind": "main",
-                                                                                     "note": "△４五歩で４四が空き、角３三から４四・５五・６六へ斜線が通ります。６六には先手歩がいます。",
-                                                                                     "noteEn": "△4五歩 clears 4d, opening bishop 3c’s diagonal through 4d and 5e toward Sente’s pawn on 6f.",
+                                                                                     "note": "△４五歩で角道を開き、６六の歩に当てます。６六は角と銀が守っていますが、先手は囲いを仕上げる前に対応を考えることになります。",
+                                                                                     "noteEn": "△4五歩 opens the bishop and attacks the pawn on 6f. The bishop and silver protect it, but Sente now has to respond before finishing the castle.",
+                                                                                     "ask": "先手の玉は隅に入りましたが、隣の銀のふたがまだありません。今のうちに角を働かせる手はどれですか？",
+                                                                                     "askEn": "The king is in the corner, but the silver lid beside it is still missing. Which move activates your bishop now?",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "l1kg3nl/2s1gr3/ppn1psbpp/2pp2p2/5p1P1/2PPP4/PPB1SPP1P/L3G2R1/KNSG3NL b - 1",

@@ -9,11 +9,26 @@
  "source": "四間飛車と舟囲い急戦の基本形をもとに、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。７筋と６筋の接点はエンジンで検証して独自に構成し、解説は書き下ろし。",
  "goalFormation": "後手は３二玉・３一銀・４一金・５二金の舟囲いから左銀を６五へ進める。先手は６八飛を残し、６五歩で自分の角道を開いて角を交換する。次に７五の歩を取って、後手銀が６五にいる間の応手を比べる。",
  "goalLabel": "角道を開き、７五の歩を取る",
+ "ideas": [
+  {
+   "ja": "相手の銀と歩が、どちらも自分の角の頭の前へ利いてきたら、次の仕掛けはそこです。ぶつかる前に、角の後ろへ金を一枚寄せて、取り返す駒を増やします。",
+   "en": "When their silver and pawn both point at the square in front of your bishop, the break will come there. Before contact, bring a gold behind the bishop so that you have one more recapture."
+  },
+  {
+   "ja": "角の交換と歩の取り返しの両方ができるときは、王手になる交換を先にします。玉が囲いから出てきたうえに、歩はその後でも取れます。",
+   "en": "When you can either trade bishops or retake a pawn, choose the one that gives check first. The king is pulled out of its castle, and the pawn can still be taken afterwards."
+  },
+  {
+   "ja": "攻めの銀が一枚だけ前に出てきたら、追いかけるより、支えになっている歩を取ります。進む先に自分の歩や銀が利いていれば、銀は前へ行けなくなります。",
+   "en": "When one attacking silver has come far forward, do not chase it; remove the pawn it relies on. If your pawns and silvers cover the squares ahead, the silver has nowhere to go."
+  }
+ ],
  "goalSfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pPs5/9/PP1SPPPPP/2GRG1SK1/LN5NL w BPbp 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "後手の舟囲い急戦は左銀を６四へ進め、７筋と６筋の二か所に圧力をかける。先手は自分の６六歩が角道をふさぐ点と、銀が進んだ後の取り返しを一緒に数える。",
+  "comment": "後手が舟囲いから銀を６四へ進め、７筋の歩をぶつけてくる急戦に対する指し方です。先手は７筋で受け続けず、６五の歩で角道を開いて角を交換し、その後で攻めの拠点になった歩を払います。前に出た後手の銀が、どの歩や銀の利きに入っているかを確かめてください。",
+  "commentEn": "Gote plays from a Boat Castle, advancing a silver to 6d and striking on the seventh file. Rather than only defending there, Sente opens the bishop line with a pawn push to 6e, trades bishops and then removes the pawn that supports the attack. Check which of Sente’s pawns and silvers cover the squares in front of Gote’s advanced silver.",
   "branches": [
    {
     "usi": "7g7f",
@@ -32,6 +47,8 @@
          {
           "usi": "6g6f",
           "kind": "main",
+          "note": "▲６六歩で角道を閉じます。この歩は、後で角道を開くための手段にもなります。",
+          "noteEn": "▲6六歩 closes the diagonal. Later this same pawn can reopen it.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL w - 1",
@@ -46,7 +63,8 @@
                {
                 "usi": "7i7h",
                 "kind": "main",
-                "note": "７八銀で次の７七角を支え、後で銀を６七へ使う余地も残す。",
+                "note": "▲７八銀は、角が７七へ上がったときの支えになります。",
+                "noteEn": "▲7八銀 will support the bishop once it goes to 7g.",
                 "child": {
                  "id": "n_4",
                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1BS4R1/LN1GKGSNL w - 1",
@@ -61,7 +79,10 @@
                      {
                       "usi": "8h7g",
                       "kind": "main",
-                      "note": "７七角は８六と６六を見ながら、後手が角道を開いたときの交換にも備える。",
+                      "note": "▲７七角で８六を守ります。後手の飛車が歩を取りに来れば、角で取り返せます。",
+                      "noteEn": "▲7七角 guards 8f, so the bishop can recapture if the rook takes a pawn there.",
+                      "ask": "８筋の歩が伸びてきました。角を使って歩の交換を受ける手はどれですか？",
+                      "askEn": "The eighth-file pawn has advanced. Which bishop move prepares for a trade there?",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2S4R1/LN1GKGSNL w - 1",
@@ -76,7 +97,8 @@
                            {
                             "usi": "2h6h",
                             "kind": "main",
-                            "note": "飛車を６八へ移す。６六の自歩がある間は飛車は前へ直進できない。",
+                            "note": "▲６八飛で６六の歩を支えます。歩が進めば、飛車もその後ろから働きます。",
+                            "noteEn": "▲6八飛 supports the pawn on 6f and will back it when it advances.",
                             "child": {
                              "id": "n_8",
                              "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2SR5/LN1GKGSNL w - 1",
@@ -98,7 +120,8 @@
                                     {
                                      "usi": "4b3b",
                                      "kind": "main",
-                                     "note": "後手玉は３二へ。３一銀・４一金が近く、６一金も後で５二へ寄せられる。",
+                                     "note": "△３二玉。後手は囲いを簡単に済ませ、銀を攻めに使います。",
+                                     "noteEn": "△3二玉 keeps the castle simple so that the silver can join the attack.",
                                      "child": {
                                       "id": "n_11",
                                       "sfen": "ln1g1gsnl/1r1s2kb1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2SR1K3/LN1G1GSNL b - 1",
@@ -120,6 +143,8 @@
                                              {
                                               "usi": "3h2h",
                                               "kind": "main",
+                                              "note": "▲２八玉で、７筋の攻めから遠い位置に玉を置きます。",
+                                              "noteEn": "▲2八玉 places the king far from the seventh-file attack.",
                                               "child": {
                                                "id": "n_14",
                                                "sfen": "ln1g1gsnl/1r1s2kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2SR3K1/LN1G1GSNL w - 1",
@@ -127,7 +152,6 @@
                                                 {
                                                  "usi": "6a5b",
                                                  "kind": "main",
-                                                 "note": "後手金は６一から５二へ。玉を囲う金を残したまま、もう一枚の銀が前進する。",
                                                  "child": {
                                                   "id": "n_15",
                                                   "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2SR3K1/LN1G1GSNL b - 1",
@@ -135,6 +159,8 @@
                                                    {
                                                     "usi": "3i3h",
                                                     "kind": "main",
+                                                    "note": "▲３八銀で美濃の形を作り、左側で駒を交換しても玉が耐えられるようにします。",
+                                                    "noteEn": "▲3八銀 forms the Mino, preparing the king for exchanges on the left.",
                                                     "child": {
                                                      "id": "n_16",
                                                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2SR2SK1/LN1G1G1NL w - 1",
@@ -142,7 +168,6 @@
                                                       {
                                                        "usi": "6b5c",
                                                        "kind": "main",
-                                                       "note": "後手の攻め銀が５三へ出る。５三の歩は５四に進んでおり、升が空いている。",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "ln3gsnl/1r2g1kb1/p1ppsp1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2SR2SK1/LN1G1G1NL b - 1",
@@ -150,6 +175,10 @@
                                                          {
                                                           "usi": "7h6g",
                                                           "kind": "main",
+                                                          "note": "▲６七銀で６六と７六に利かせました。後手の銀が出てくる前に、狙われる歩を守ります。",
+                                                          "noteEn": "▲6七銀 covers 6f and 7f, protecting the targets before Gote’s silver arrives.",
+                                                          "ask": "後手の銀が前へ出てきました。６筋と７筋の歩をまとめて守る銀の使い方はどれですか？",
+                                                          "askEn": "Gote’s silver is on its way. How can your silver protect the sixth- and seventh-file pawns together?",
                                                           "child": {
                                                            "id": "n_18",
                                                            "sfen": "ln3gsnl/1r2g1kb1/p1ppsp1pp/4p1p2/1p7/2PP5/PPBSPPPPP/3R2SK1/LN1G1G1NL w - 1",
@@ -157,7 +186,8 @@
                                                             {
                                                              "usi": "5c6d",
                                                              "kind": "main",
-                                                             "note": "後手銀は６四へ。７五と６五に利くため、先手は両方の歩を同時に数える。",
+                                                             "note": "△６四銀は７五と６五に利き、△７五歩の仕掛けを支える位置です。",
+                                                             "noteEn": "△6四銀 covers 7e and 6e and supports a break with △7五歩.",
                                                              "child": {
                                                               "id": "n_19",
                                                               "sfen": "ln3gsnl/1r2g1kb1/p1pp1p1pp/3sp1p2/1p7/2PP5/PPBSPPPPP/3R2SK1/LN1G1G1NL b - 1",
@@ -165,7 +195,10 @@
                                                                {
                                                                 "usi": "6i7h",
                                                                 "kind": "main",
-                                                                "note": "先手金を７八へ寄せる。左側の銀６七を斜め前に守り、飛車６八の周辺を補う。玉は反対側の２八にいる。",
+                                                                "note": "▲７八金で７七と６七を後ろから守ります。角を交換されても、取り返す駒が増えました。",
+                                                                "noteEn": "▲7八金 guards 7g and 6g from behind and adds another recapture if the bishops are traded.",
+                                                                "ask": "攻めは７筋に来そうです。角と銀を後ろから支えられるように、金を寄せる手はどれですか？",
+                                                                "askEn": "The attack is likely to come on the seventh file. Which gold move supports the bishop and silver from behind?",
                                                                 "child": {
                                                                  "id": "n_20",
                                                                  "sfen": "ln3gsnl/1r2g1kb1/p1pp1p1pp/3sp1p2/1p7/2PP5/PPBSPPPPP/2GR2SK1/LN3G1NL w - 1",
@@ -180,6 +213,8 @@
                                                                      {
                                                                       "usi": "4i5h",
                                                                       "kind": "main",
+                                                                      "note": "▲５八金でもう一枚の金を玉へ寄せ、横の守りを補います。",
+                                                                      "noteEn": "▲5八金 moves the other gold toward the king to strengthen its side.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "ln3gsnl/1r2g1kb1/p2p1p1pp/2psp1p2/1p7/2PP5/PPBSPPPPP/2GRG1SK1/LN5NL w - 1",
@@ -187,7 +222,8 @@
                                                                         {
                                                                          "usi": "7d7e",
                                                                          "kind": "main",
-                                                                         "note": "後手７五歩は７六の先手歩と接する。６四銀が７五を支えている。",
+                                                                         "note": "△７五歩が急戦の仕掛けです。▲同歩なら△同銀と、銀が調子よく出てきます。",
+                                                                         "noteEn": "△7五歩 starts the attack. After ▲同歩 △同銀 the silver would advance with tempo.",
                                                                          "child": {
                                                                           "id": "n_23",
                                                                           "sfen": "ln3gsnl/1r2g1kb1/p2p1p1pp/3sp1p2/1pp6/2PP5/PPBSPPPPP/2GRG1SK1/LN5NL b - 1",
@@ -195,7 +231,10 @@
                                                                            {
                                                                             "usi": "6f6e",
                                                                             "kind": "main",
-                                                                            "note": "先手は７筋をすぐ取らず、６五歩で銀６四に当てる。６六が空き、７七角から２二への斜線が通る。",
+                                                                            "note": "▲６五歩は６四の銀に当たり、同時に７七の角から２二まで斜線を通します。後手は両方には応じにくくなりました。",
+                                                                            "noteEn": "▲6五歩 attacks the silver on 6d and opens the line from 7g to 2b. Gote now has two problems at once.",
+                                                                            "ask": "７筋の歩を取ると、後手の銀が前へ出てきます。角道を開きながら、その銀に当てる手はどれですか？",
+                                                                            "askEn": "Taking on the seventh file lets Gote’s silver advance. Which move opens your bishop and attacks that silver?",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "ln3gsnl/1r2g1kb1/p2p1p1pp/3sp1p2/1ppP5/2P6/PPBSPPPPP/2GRG1SK1/LN5NL w - 1",
@@ -203,7 +242,8 @@
                                                                               {
                                                                                "usi": "6d6e",
                                                                                "kind": "main",
-                                                                               "note": "後手銀が６五の歩を取る一例。銀は６五に残り、先手には角道が通る。",
+                                                                               "note": "△同銀と歩を取りましたが、銀の後ろに歩の支えはありません。",
+                                                                               "noteEn": "△同銀 takes the pawn, but the silver now has no pawn supporting it.",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "ln3gsnl/1r2g1kb1/p2p1p1pp/4p1p2/1pps5/2P6/PPBSPPPPP/2GRG1SK1/LN5NL b p 1",
@@ -211,7 +251,10 @@
                                                                                  {
                                                                                   "usi": "7g2b+",
                                                                                   "kind": "main",
-                                                                                  "note": "７七角が２二の角を取って成る。６六・５五・４四・３三が空いている。",
+                                                                                  "note": "▲２二角成は王手です。先に交換したので、後手の玉は囲いから引き出されます。",
+                                                                                  "noteEn": "▲2二角成 is check. Trading first draws Gote’s king out of its castle.",
+                                                                                  "ask": "後手の銀が歩を取りに動きました。角の斜線が通っている今、王手で先に交換してください。",
+                                                                                  "askEn": "Gote’s silver went for the pawn. The diagonal is open, so make the bishop trade first, with check.",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "ln3gsnl/1r2g1k+B1/p2p1p1pp/4p1p2/1pps5/2P6/PP1SPPPPP/2GRG1SK1/LN5NL w Bp 1",
@@ -219,7 +262,8 @@
                                                                                     {
                                                                                      "usi": "3b2b",
                                                                                      "kind": "main",
-                                                                                     "note": "３二玉が２二の成角を取り返す。角を得ても、直ちに玉へ攻め込めるわけではない。",
+                                                                                     "note": "△同玉で取り返し、双方が角を持ちました。玉は２二へ動いています。",
+                                                                                     "noteEn": "△同玉 recaptures. Each side holds a bishop, and the king has moved to 2b.",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pps5/2P6/PP1SPPPPP/2GRG1SK1/LN5NL b Bbp 1",
@@ -227,7 +271,10 @@
                                                                                        {
                                                                                         "usi": "7f7e",
                                                                                         "kind": "main",
-                                                                                        "note": "７六歩が７五の後手歩を取る。６五の後手銀を銀で直接追うと、６六へ出た銀を取られるので歩の位置を先に変える。",
+                                                                                        "note": "▲７五歩で拠点の歩を取りました。６五の銀は７六へも５六へも進みにくく、先手は落ち着いて次の手を選べます。",
+                                                                                        "noteEn": "▲7五歩 removes the key pawn. The silver on 6e cannot safely step to 7f or 5f, so Sente can choose the next plan calmly.",
+                                                                                        "ask": "角交換が済みました。後手の攻めの拠点になっている歩を取り除く手はどれですか？",
+                                                                                        "askEn": "The bishops are off. Which move removes the pawn that anchors Gote’s attack?",
                                                                                         "child": {
                                                                                          "id": "n_28",
                                                                                          "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pPs5/9/PP1SPPPPP/2GRG1SK1/LN5NL w BPbp 1",
@@ -235,7 +282,8 @@
                                                                                           {
                                                                                            "usi": "6e7f",
                                                                                            "kind": "deviation",
-                                                                                           "note": "後手銀が７六へ出る一例。７六は先手６七銀の斜め前にある。",
+                                                                                           "note": "△７六銀は６七の銀に当てる手ですが、逆にその銀から取られる位置です。",
+                                                                                           "noteEn": "△7六銀 attacks the silver on 6g but can be taken by that same silver.",
                                                                                            "child": {
                                                                                             "id": "nb0_0",
                                                                                             "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pP6/2s6/PP1SPPPPP/2GRG1SK1/LN5NL b BPbp 1",
@@ -243,12 +291,16 @@
                                                                                              {
                                                                                               "usi": "6g7f",
                                                                                               "kind": "main",
-                                                                                              "note": "６七銀が７六の銀を取る。後手銀を前へ出すときは、この取り返しを数える。",
+                                                                                              "note": "▲同銀で銀を得しました。６七が空いたので、飛車の縦の利きも６三まで通ります。",
+                                                                                              "noteEn": "▲同銀 wins a silver. It also clears 6g, so the rook now bears down the file to 6c.",
+                                                                                              "ask": "後手の銀が目の前に飛び込んできました。どの手で取りますか？",
+                                                                                              "askEn": "Gote’s silver has jumped right in front of you. How do you capture it?",
                                                                                               "child": {
                                                                                                "id": "nb0_1",
                                                                                                "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pP6/2S6/PP2PPPPP/2GRG1SK1/LN5NL w BSPbp 1",
                                                                                                "branches": [],
-                                                                                               "comment": "後手銀には退路もある。この枝は７六へ進んだ場合だけの具体的な取り返しを示す。"
+                                                                                               "comment": "後手銀には退路もあります。この変化は７六へ進んだ場合だけの具体的な取り返しを示します。",
+                                                                                               "commentEn": "Gote’s silver also has retreat squares. This branch shows only what happens when it steps to 7f."
                                                                                               }
                                                                                              }
                                                                                             ]
@@ -257,7 +309,8 @@
                                                                                           {
                                                                                            "usi": "6e5f",
                                                                                            "kind": "deviation",
-                                                                                           "note": "後手銀が５六へ進む場合。５六は５七の先手歩の正面にある。",
+                                                                                           "note": "△５六銀は中央へ潜り込もうとする手ですが、歩の目の前です。",
+                                                                                           "noteEn": "△5六銀 tries to slip into the center, right in front of a pawn.",
                                                                                            "child": {
                                                                                             "id": "nb1_0",
                                                                                             "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pP6/4s4/PP1SPPPPP/2GRG1SK1/LN5NL b BPbp 1",
@@ -265,19 +318,24 @@
                                                                                              {
                                                                                               "usi": "5g5f",
                                                                                               "kind": "main",
-                                                                                              "note": "５七歩が５六の銀を取る。歩の利きが残っている位置へ銀を出すと損をする。",
+                                                                                              "note": "▲同歩で銀を取りました。一番安い駒で取り、６七の銀は守りに残っています。",
+                                                                                              "noteEn": "▲同歩 captures with the cheapest piece and leaves the silver on 6g to defend.",
+                                                                                              "ask": "銀でも歩でも取れる場所です。守りの銀を動かさずに取るにはどうしますか？",
+                                                                                              "askEn": "Either the silver or a pawn can capture here. How do you take without moving the defending silver?",
                                                                                               "child": {
                                                                                                "id": "nb1_1",
                                                                                                "sfen": "ln3gsnl/1r2g2k1/p2p1p1pp/4p1p2/1pP6/4P4/PP1S1PPPP/2GRG1SK1/LN5NL w BSPbp 1",
                                                                                                "branches": [],
-                                                                                               "comment": "６五銀はすぐにどこへでも出られるわけではない。７六と５六はそれぞれ先手銀・歩の利きに入る。"
+                                                                                               "comment": "６五銀が前へ出られる升は限られています。７六には先手の銀、５六には先手の歩が利いているからです。",
+                                                                                               "commentEn": "The silver on 6e cannot go wherever it likes. A silver covers 7f, and a pawn also covers 5f."
                                                                                               }
                                                                                              }
                                                                                             ]
                                                                                            }
                                                                                           }
                                                                                          ],
-                                                                                         "comment": "６五歩で角道を開いて角を交換し、７五の歩を取った。後手の舟囲いと６五銀は残る。先手は持ち角をどう使うか、後手銀が進む先を歩や銀が守っているかを確認する。"
+                                                                                         "comment": "６五歩で角道を開いて角を交換し、７五の歩を取りました。後手の舟囲いと６五銀は残っています。先手は持ち角をどう使うか、後手銀が進む先を歩や銀が守っているかを確認します。",
+                                                                                         "commentEn": "Sente opened the diagonal with ▲6五歩, traded bishops and captured the pawn on 7e. Gote’s castle and the silver on 6e remain. Decide how to use the bishop in hand, and check which pawns and silvers guard the squares ahead of Gote’s silver."
                                                                                         }
                                                                                        }
                                                                                       ]

@@ -59,6 +59,10 @@
             "8d8e",
             "7h7f"
           ],
+          "ask": {
+            "ja": "浮き飛車を目指す石田流です。角道を開けながら、のちに飛車の前へ伸びる歩を突いてください。",
+            "en": "This is Ishida Style with a floating rook. Open the bishop’s line with the pawn that will later advance in front of the rook."
+          },
           "text": {
             "ja": "石田流本組みは、飛車を７六まで浮かせ、桂と角を使って７筋と６筋を攻める形です。本組みに組む前に、まず玉の守りを固めます。この章では、出発点の石田流の基本形から美濃囲いを組み上げます。",
             "en": "Ishida Honkumi floats the rook and uses the knight and bishop to attack on the seventh and sixth files. Before building it, Sente secures the king. This chapter starts from the basic Ishida shape and builds a Mino castle."
@@ -94,6 +98,10 @@
             "4h3h",
             "6b6c"
           ],
+          "ask": {
+            "ja": "玉はまだ、戦場になる７筋から十分に離れていません。美濃囲いの方へもう一歩進めてください。",
+            "en": "The king is still too close to the seventh file, where the fighting will start. Take it one more step toward the Mino castle."
+          },
           "text": {
             "ja": "▲３八玉と進めている間に、後手は△６三銀と銀を上げて７筋の攻めに備えました。ここで先手は、焦って７筋を動かさずに囲いを続けます。",
             "en": "Sente advances to ▲3八玉 and Gote answers with △6三銀 to guard the seventh file. Sente does not rush the attack there and keeps building the castle."
@@ -110,6 +118,10 @@
           "moves": [
             "6i5h"
           ],
+          "ask": {
+            "ja": "左の金がほかの守り駒から離れています。玉を奥へ入れる前に、４九の金と斜めにつないでください。",
+            "en": "The left gold is cut off from the other defenders. Before the king goes deeper, link it diagonally with the gold on 4i."
+          },
           "text": {
             "ja": "▲５八金左です。そのまま▲２八玉と進めると、ほかの駒との連係が弱い金が浮いたままです。先に金を寄せて、隙のない形で囲いを組みます。",
             "en": "▲5八金左 comes first. Playing ▲2八玉 right away leaves the gold on 6i loose and disconnected. Moving the gold up first builds the castle without gaps."
@@ -171,23 +183,41 @@
           "from": 2,
           "moves": [
             "3h2h",
-            "6d6e",
-            "6f6e",
-            "2b8h+"
+            "6d6e"
           ],
           "text": {
-            "ja": "もし先に▲２八玉と進めると、△６五歩と仕掛ける変化が残ります。▲同歩に△８八角成と角を交換されます。",
-            "en": "If Sente plays ▲2八玉 first, Gote has △6五歩. After ▲同歩, Gote trades bishops with △8八角成."
+            "ja": "もし先に▲２八玉と進めると、△６五歩と仕掛ける変化が残ります。６九の金がまだ離れているので、応手に気をつかいます。ここは▲３八銀と囲いを急げば戦えます。",
+            "en": "If Sente plays ▲2八玉 first, Gote has △6五歩. The gold on 6i is still cut off, so Sente must answer with care. Hurrying the castle with ▲3八銀 still holds."
           },
           "steps": [
             {
               "moves": [
+                "6f6e"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "▲同歩と取るのが失敗です。８八の角の前が開き、角交換を避けられなくなりました。",
+                "en": "Taking with ▲同歩 is the mistake. It opens the line in front of the bishop on 8h, and the bishop trade can no longer be avoided."
+              },
+              "marks": {
+                "last": "6e",
+                "arrows": [
+                  "2b8h+"
+                ],
+                "boxes": [
+                  "8h"
+                ]
+              }
+            },
+            {
+              "moves": [
+                "2b8h+",
                 "7i8h",
                 "B*6g"
               ],
               "text": {
-                "ja": "▲同銀と取ると、△６七角と飛車と金の両取りに打たれます。乱戦になり、初心者には避けたい展開です。",
-                "en": "After ▲同銀, Gote drops △6七角 and forks rook and gold. The game turns into a melee, which beginners should avoid."
+                "ja": "△８八角成▲同銀のあと、△６七角と打たれます。７六の飛車と４九の金が両取りです。先に▲５八金左と寄せておけば、６七に金が利いてこの角打ちはありません。",
+                "en": "After △8八角成 ▲同銀, Gote drops △6七角 and forks the rook on 7f and the gold on 4i. With ▲5八金左 played first, the gold guards 6g and this drop does not exist."
               },
               "marks": {
                 "last": "6g",
@@ -255,6 +285,10 @@
           "moves": [
             "8i7g"
           ],
+          "ask": {
+            "ja": "左の銀を先に動かすと、８八の角を守る駒がなくなります。その前に角筋をふさぎ、のちに攻めにも使える駒を動かしてください。",
+            "en": "If the left silver moves first, nothing defends the bishop on 8h. Before that, block the diagonal with a piece that can join the attack later."
+          },
           "text": {
             "ja": "まず▲７七桂と跳ねます。この順番が大事です。７筋の飛車の後ろに桂が控えます。",
             "en": "First ▲7七桂. The order matters: the knight stands behind the rook on the seventh file."
@@ -277,6 +311,12 @@
             "3a2b",
             "6h6g"
           ],
+          "asks": {
+            "3": {
+              "ja": "７六の飛車には、後ろからの支えがほしいところです。左の銀をもう一歩進めて守ってください。",
+              "en": "The rook on ７六 would like support from behind. Advance the left silver one more step to protect it."
+            }
+          },
           "text": {
             "ja": "桂のあとに銀を動かします。▲６八銀から▲６七銀と、銀は６七が定位置です。銀が前に出て、７六の飛車を斜め前への利きで支えます。",
             "en": "After the knight, the silver moves: ▲6八銀 and ▲6七銀. 6g is the standard post. The silver steps forward and supports the rook on 7f with its forward diagonal."
@@ -296,6 +336,12 @@
             "9c9d",
             "8h9g"
           ],
+          "asks": {
+            "1": {
+              "ja": "７七には桂がいるので、８八の角はそこから出られません。別の出口を作ってください。",
+              "en": "The knight on ７七 blocks that way out for the bishop on ８八. Create a different exit."
+            }
+          },
           "text": {
             "ja": "最後に▲９六歩と▲９七角と、角を端へ上げます。角を７七ではなく９七に置くことで、７七が桂の跳ね場所に空くのです。飛車・角・銀・桂が７筋から６筋へ向かう、攻撃的な石田流本組みの完成です。",
             "en": "Finally ▲9六歩 and ▲9七角 put the bishop on the edge. Placing it on 9g instead of 7g frees 7g for the knight. Rook, bishop, silver and knight all aim at the seventh and sixth files: the aggressive Ishida Honkumi is complete."
@@ -322,14 +368,49 @@
           "from": 0,
           "moves": [
             "7i6h",
-            "6d6e",
-            "6f6e",
-            "2b8h+"
+            "6d6e"
           ],
           "text": {
-            "ja": "桂を跳ねる前に銀を動かすと、△６五歩▲同歩に△８八角成と角を交換され、７九の銀がいなくて取り返せません。角を素抜かれて、いきなり先手が悪くなります。",
-            "en": "If the silver moves before the knight, △6五歩 ▲同歩 △8八角成 trades bishops and Sente has no silver on 7i to recapture. The bishop is lost for nothing and Sente is losing from the start."
-          }
+            "ja": "桂を跳ねる前に銀を動かした場合です。すぐに△６五歩と突かれます。７九の銀がいないため、８八の角を守る駒がありません。▲６七銀と上がれば角のただ取りは避けられますが、受けに回ることになります。",
+            "en": "Here the silver moves before the knight, and Gote pushes △6五歩 at once. With no silver on 7i, nothing guards the bishop on 8h. Stepping up with ▲6七銀 avoids losing the bishop for nothing, but Sente is left defending."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6f6e"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "つい▲同歩と取ると、６六の歩が動いて角道が開いてしまいます。",
+                "en": "Taking with ▲同歩 by reflex moves the pawn off 6f and opens the bishop diagonal."
+              },
+              "marks": {
+                "last": "6e",
+                "arrows": [
+                  "2b8h+"
+                ],
+                "boxes": [
+                  "8h"
+                ]
+              }
+            },
+            {
+              "moves": [
+                "2b8h+"
+              ],
+              "text": {
+                "ja": "△８八角成と取られ、取り返す駒がありません。角を素抜かれて、いきなり先手が大きく悪くなります。桂を先に７七へ跳ねておけば、角筋がふさがれてこの心配はありません。",
+                "en": "△8八角成 captures the bishop and nothing can recapture. Sente has lost it for nothing and is suddenly far behind. With the knight already on 7g the diagonal is blocked and this problem does not arise."
+              },
+              "marks": {
+                "last": "8h",
+                "boxes": [
+                  "8h",
+                  "7i"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

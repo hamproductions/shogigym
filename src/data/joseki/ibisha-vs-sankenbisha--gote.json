@@ -9,12 +9,26 @@
  "source": "先手の通常の三間飛車に対する後手居飛車の標準的な配置から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、説明はこのアプリ用に新しく執筆。",
  "goalFormation": "後手は飛車８二・歩８五、玉３二・金５二、銀４四で構える。先手は飛車７八・角７七、玉２八・銀３八の美濃囲い。７筋の歩は７六のままで、石田流の浮き飛車とは区別する。",
  "goalLabel": "飛車先の守りと中央の銀を確認する",
+ "ideas": [
+  {
+   "ja": "相手の角と自分の銀の間に相手の歩が一枚あるだけなら、次はその歩を突いて角道を開けてきます。銀を歩で守っておけば、角で取られても損をするのは相手なので、突いてきた歩を取れます。",
+   "en": "When only an enemy pawn stands between their bishop and your silver, expect it to be pushed to open the line. Keep the silver protected by a pawn: the bishop cannot afford to take it, so you can take the pushed pawn."
+  },
+  {
+   "ja": "自分の飛車の向かい側で相手の駒組みが進んでいなければ、飛車先の歩を早く伸ばします。相手は角で受けることになり、その角は持ち場を離れにくくなります。",
+   "en": "When the side facing your rook is still undeveloped, advance the rook’s pawn early. The bishop has to step up and guard, and from then on it is tied to that job."
+  },
+  {
+   "ja": "相手がどこから攻めるか決めていなければ、銀を二方向へ進める中央の升に置いて待ちます。相手が決めてから動けば、どちらの攻めにも間に合います。",
+   "en": "When the opponent has not decided where to attack, put your silver on a central square from which it can go two ways. Wait until they commit, and you will be in time for either plan."
+  }
+ ],
  "goalSfen": "ln3g1nl/1r1sg1kb1/p4p1p1/2pppsp1p/1p7/2PPPP2P/PPBS2PP1/2R1G1SK1/LN3G1NL b - 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "後手居飛車で、先手の飛車７八に向き合います。この教材の先手は角道を６六歩で止め、角７七で８六を守る通常の三間飛車です。飛車の位置だけでなく、角と歩の位置も見て作戦を区別してください。",
-  "commentEn": "Play Gote Static Rook against Sente’s rook on 7h. Sente closes the bishop diagonal with a pawn on 6f and places the bishop on 7g to guard 8f. Identify this normal Third File Rook formation from its bishop and pawns as well as its rook.",
+  "comment": "先手が角道を止めて飛車を７八に振る三間飛車に、後手が居飛車の舟囲いで備える形です。先手は石田流に組み替えたり、６筋や７筋から動いたりしてきます。後手は玉を右へ囲い、銀を４四まで出して中央を押さえるので、６五で歩がぶつかったあとの角筋に注意してください。",
+  "commentEn": "Gote meets Sente’s Third File Rook, with its diagonal closed, from a Boat Castle. Sente may regroup or strike on the sixth and seventh files. Gote castles on the right and brings a silver to 4d to hold the center; pay attention to the bishop’s line after pawns meet on 6e.",
   "branches": [
    {
     "usi": "7g7f",
@@ -33,6 +47,8 @@
          {
           "usi": "6g6f",
           "kind": "main",
+          "note": "▲６六歩で角道を止め、角交換のない振り飛車を目指しています。",
+          "noteEn": "▲6六歩 closes the diagonal and aims for Ranging Rook without a bishop trade.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL w - 1",
@@ -40,6 +56,10 @@
             {
              "usi": "8d8e",
              "kind": "main",
+             "note": "△８五歩と伸ばします。先手は▲７七角と受けるので、後で桂や銀がその場所を使いにくくなります。",
+             "noteEn": "△8五歩 advances. Sente answers ▲7七角, and the bishop then occupies a square the knight or silver might want.",
+             "ask": "先手の左側はまだ手つかずです。８六の交換を見せて、先手の角に受けの仕事をさせてください。",
+             "askEn": "Sente’s left side is still undeveloped. Threaten a trade on 8f and give Sente’s bishop a defensive job.",
              "child": {
               "id": "n_3",
               "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
@@ -47,8 +67,8 @@
                {
                 "usi": "8h7g",
                 "kind": "main",
-                "note": "▲７七角で８六を守りました。後手の８五歩をすぐ取れるという意味ではありません。",
-                "noteEn": "▲7七角 guards 8f. It does not immediately capture Gote’s pawn on 8e.",
+                "note": "▲７七角で８六を守りました。飛車が８筋を離れても角が受けています。",
+                "noteEn": "▲7七角 covers 8f, so the bishop holds that side when the rook moves elsewhere.",
                 "child": {
                  "id": "n_4",
                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2PP5/PPB1PPPPP/7R1/LNSGKGSNL w - 1",
@@ -56,6 +76,8 @@
                   {
                    "usi": "3c3d",
                    "kind": "main",
+                   "note": "△３四歩で角道を開き、６六の歩をにらみます。",
+                   "noteEn": "△3四歩 opens the diagonal toward the pawn on 6f.",
                    "child": {
                     "id": "n_5",
                     "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/7R1/LNSGKGSNL b - 1",
@@ -63,8 +85,8 @@
                      {
                       "usi": "2h7h",
                       "kind": "main",
-                      "note": "▲７八飛。７六歩と７七角が残る、通常の三間飛車です。",
-                      "noteEn": "▲7八飛 establishes normal Third File Rook, with the pawn on 7f and bishop on 7g still in place.",
+                      "note": "▲７八飛で三間飛車です。７筋の歩を伸ばして攻める手を狙っています。",
+                      "noteEn": "▲7八飛 is Third File Rook, planning to push the seventh-file pawn.",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2R6/LNSGKGSNL w - 1",
@@ -72,6 +94,8 @@
                         {
                          "usi": "7a6b",
                          "kind": "main",
+                         "note": "△６二銀で７三と６三を守り、７筋の攻めに備えます。",
+                         "noteEn": "△6二銀 guards 7c and 6c against play on the seventh file.",
                          "child": {
                           "id": "n_7",
                           "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2R6/LNSGKGSNL b - 1",
@@ -100,6 +124,10 @@
                                     {
                                      "usi": "5a4b",
                                      "kind": "main",
+                                     "note": "△４二玉で右側へ寄ります。攻め合いになっても、玉が飛車の巻き添えになりにくくなります。",
+                                     "noteEn": "△4二玉 moves right, so attacks on Gote’s rook will not hit the king as well.",
+                                     "ask": "先手の飛車は７筋にいます。自分の飛車からも離れるように、玉を囲いへ向かわせてください。",
+                                     "askEn": "Sente’s rook is on the seventh file. Start your king toward its castle, away from your own rook as well.",
                                      "child": {
                                       "id": "n_11",
                                       "sfen": "ln1g1gsnl/1r1s1k1b1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2R3K2/LNSG1GSNL b - 1",
@@ -114,8 +142,8 @@
                                           {
                                            "usi": "4b3b",
                                            "kind": "main",
-                                           "note": "△３二玉で飛車８二から離れます。角２二はまだ動かしていません。",
-                                           "noteEn": "△3二玉 moves away from the rook on 8b. Gote’s bishop remains on 2b.",
+                                           "note": "△３二玉で舟囲いの位置に着きました。２二の角が玉の横を守っています。",
+                                           "noteEn": "△3二玉 settles in the Boat Castle beside the bishop on 2b.",
                                            "child": {
                                             "id": "n_13",
                                             "sfen": "ln1g1gsnl/1r1s2kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2R4K1/LNSG1GSNL b - 1",
@@ -130,8 +158,10 @@
                                                 {
                                                  "usi": "6a5b",
                                                  "kind": "main",
-                                                 "note": "△５二金で６一を空け、玉側へ金を寄せます。",
-                                                 "noteEn": "△5二金 clears 6a and brings a gold toward the king.",
+                                                 "note": "△５二金で中央を守ります。６三や５三で戦いが起きたときに支える駒です。",
+                                                 "noteEn": "△5二金 guards the center and will support 6c and 5c if fighting breaks out there.",
+                                                 "ask": "玉と中央の間に守りが足りません。使っていない金を、玉の方へ一歩寄せてください。",
+                                                 "askEn": "There is too little protection between king and center. Bring an unused gold one step toward the king.",
                                                  "child": {
                                                   "id": "n_15",
                                                   "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2R3SK1/LNSG1G1NL b - 1",
@@ -160,6 +190,8 @@
                                                             {
                                                              "usi": "7c7d",
                                                              "kind": "main",
+                                                             "note": "△７四歩で７筋の位置を争い、先手の歩が伸びるのを防ぎます。",
+                                                             "noteEn": "△7四歩 contests the seventh file and stops Sente’s pawn from gaining space.",
                                                              "child": {
                                                               "id": "n_19",
                                                               "sfen": "ln3g1nl/1r1sgskb1/p2p1p1pp/2p1p1p2/1p7/2PPP4/PPB2PPPP/2RS2SK1/LN1G1G1NL b - 1",
@@ -174,8 +206,10 @@
                                                                   {
                                                                    "usi": "4b5c",
                                                                    "kind": "main",
-                                                                   "note": "△５三銀。３一の銀が４二を経由して中央へ来ました。もう一枚の銀は６二に残ります。",
-                                                                   "noteEn": "△5三銀 develops the silver from 3a through 4b. The other silver stays on 6b.",
+                                                                   "note": "△５三銀で中央に構えます。先手の出方を見て、進む方向を選べます。",
+                                                                   "noteEn": "△5三銀 takes a central post and can choose its direction once Sente commits.",
+                                                                   "ask": "動き出した銀は、囲いより中央で役に立ちます。次に４四へも６四へも出られる位置へ進めてください。",
+                                                                   "askEn": "This silver is more useful in the center than in the castle. Take it to where it can go on to either 4d or 6d.",
                                                                    "child": {
                                                                     "id": "n_21",
                                                                     "sfen": "ln3g1nl/1r1sg1kb1/p2psp1pp/2p1p1p2/1p7/2PPP4/PPB2PPPP/2RSG1SK1/LN3G1NL b - 1",
@@ -197,6 +231,8 @@
                                                                            {
                                                                             "usi": "6h6g",
                                                                             "kind": "main",
+                                                                            "note": "▲６七銀で６六の歩を支え、６五や５六へ力を加えています。",
+                                                                            "noteEn": "▲6七銀 supports the pawn on 6f and adds weight to 6e and 5f.",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "ln3g1nl/1r1sg1kb1/p2psp1p1/2p1p1p1p/1p7/2PPP3P/PPBS1PPP1/2R1G1SK1/LN3G1NL w - 1",
@@ -204,8 +240,10 @@
                                                                               {
                                                                                "usi": "6c6d",
                                                                                "kind": "main",
-                                                                               "note": "△６四歩。６三が空き、６五で先手の６六歩と接触する候補ができます。",
-                                                                               "noteEn": "△6四歩 clears 6c and makes contact on 6e with Sente’s pawn on 6f a candidate.",
+                                                                               "note": "△６四歩で６五を押さえ、６二の銀が６三へ上がる場所も作りました。",
+                                                                               "noteEn": "△6四歩 controls 6e and makes room for the silver on 6b to reach 6c.",
+                                                                               "ask": "先手は６筋の歩を突く用意をしています。その歩が来たときに取れるように、先に構えてください。",
+                                                                               "askEn": "Sente is preparing to push the sixth-file pawn. Set up in advance so you can capture it when it comes.",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "ln3g1nl/1r1sg1kb1/p3sp1p1/2ppp1p1p/1p7/2PPP3P/PPBS1PPP1/2R1G1SK1/LN3G1NL b - 1",
@@ -220,8 +258,10 @@
                                                                                     {
                                                                                      "usi": "5c4d",
                                                                                      "kind": "main",
-                                                                                     "note": "△４四銀で５五へ利かせます。先手の５六歩と６七銀も含め、中央の接触を読む位置です。",
-                                                                                     "noteEn": "△4四銀 controls 5e. Read future central contact with Sente’s pawn on 5f and silver on 6g in view.",
+                                                                                     "note": "△４四銀で５五と３五に利かせます。自分の角道は止まりますが、４三の歩が銀を支えて崩れにくい形です。",
+                                                                                     "noteEn": "△4四銀 covers 5e and 3e. It blocks Gote’s bishop, but the pawn on 4c supports the silver.",
+                                                                                     "ask": "中央に出した銀をもう一歩働かせます。先手の歩や銀が５五へ出るのを防ぐ位置へ進めてください。",
+                                                                                     "askEn": "Give your central silver a more active post, where it stops Sente’s pawns or silver from reaching 5e.",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "ln3g1nl/1r1sg1kb1/p4p1p1/2pppsp1p/1p7/2PPPP2P/PPBS2PP1/2R1G1SK1/LN3G1NL b - 1",
@@ -229,8 +269,8 @@
                                                                                        {
                                                                                         "usi": "6f6e",
                                                                                         "kind": "alt",
-                                                                                        "note": "先手が▲６五歩と接触する例です。６六が空いて角７七の斜め前が開きます。",
-                                                                                        "noteEn": "Sente chooses ▲6五歩, clearing 6f in front of the bishop on 7g.",
+                                                                                        "note": "▲６五歩とぶつけ、７七の角の斜線も通しました。角は４四の銀に当たっています。",
+                                                                                        "noteEn": "▲6五歩 makes contact and opens the bishop’s line to Gote’s silver on 4d.",
                                                                                         "child": {
                                                                                          "id": "nb0_0",
                                                                                          "sfen": "ln3g1nl/1r1sg1kb1/p4p1p1/2pppsp1p/1p1P5/2P1PP2P/PPBS2PP1/2R1G1SK1/LN3G1NL w - 1",
@@ -238,8 +278,10 @@
                                                                                           {
                                                                                            "usi": "6d6e",
                                                                                            "kind": "main",
-                                                                                           "note": "この枝では△同歩と取ります。後手は歩を一枚持ち、６五には後手歩が残ります。",
-                                                                                           "noteEn": "This branch selects △同歩. Gote gains a pawn in hand and leaves a pawn on 6e.",
+                                                                                           "note": "△同歩と取ります。▲４四角と銀を取られても△同歩と角を取り返せるので、先に歩を得できます。",
+                                                                                           "noteEn": "△同歩 captures. If ▲4四角 takes the silver, △同歩 wins the bishop, so Gote can afford to take the pawn first.",
+                                                                                           "ask": "角の利きが４四の銀まで届きましたが、銀は歩に守られています。落ち着いて、仕掛けの歩に応じてください。",
+                                                                                           "askEn": "The bishop’s line reaches your silver on 4d, but a pawn protects it. Respond calmly to the pawn that started this.",
                                                                                            "child": {
                                                                                             "id": "nb0_1",
                                                                                             "sfen": "ln3g1nl/1r1sg1kb1/p4p1p1/2p1psp1p/1p1p5/2P1PP2P/PPBS2PP1/2R1G1SK1/LN3G1NL b p 1",
@@ -247,8 +289,8 @@
                                                                                              {
                                                                                               "usi": "6g6f",
                                                                                               "kind": "main",
-                                                                                              "note": "▲６六銀で先手銀が６五の歩に当たります。角７七の道は再び６六の自分の銀で止まります。",
-                                                                                              "noteEn": "▲6六銀 attacks the pawn on 6e. Sente’s own silver now blocks the bishop diagonal on 6f again.",
+                                                                                              "note": "▲６六銀は６五の歩を狙う手ですが、銀は歩の正面にいます。次に△同歩と取る手と、角の取り返しを比べてください。",
+                                                                                              "noteEn": "▲6六銀 targets the pawn on 6e but stands right in front of it. Compare capturing the silver next with the bishop’s recapture.",
                                                                                               "child": {
                                                                                                "id": "nb0_2",
                                                                                                "sfen": "ln3g1nl/1r1sg1kb1/p4p1p1/2p1psp1p/1p1p5/2PSPP2P/PPB3PP1/2R1G1SK1/LN3G1NL w p 1",

@@ -51,6 +51,10 @@
           "moves": [
             "S*8b"
           ],
+          "ask": {
+            "ja": "金は手元に残し、銀で王手します。飛車のいる側から、角に守ってもらえる場所に打ってください。",
+            "en": "Keep the gold in hand and check with the silver. Drop it on the side where your rook stands, protected by the bishop."
+          },
           "text": {
             "ja": "▲８二銀打。打つ手なので成りの選択はありません。角７三が銀を守り、玉は銀を取れません。銀は８一も押さえ、６二は角が押さえるため、玉の逃げ先は６一と７二の二つです。",
             "en": "▲８二銀打. A drop has no promotion choice. The bishop on ７三 protects the silver, so the king cannot capture it. The silver covers ８一 and the bishop covers ６二, so the king has two moves: ６一 and ７二."
@@ -69,6 +73,10 @@
           "moves": [
             "G*6b"
           ],
+          "ask": {
+            "ja": "残しておいた駒の出番です。角に守られながら、玉の横の逃げ道もふさぐ詰みを指してください。",
+            "en": "Now use the piece you saved. Which drop is protected by the bishop, covers the sideways escapes and mates?"
+          },
           "text": {
             "ja": "▲６二金で詰みです。金は６一に王手し、５一、７一、５二、７二を押さえます。角７三が金を守るので玉は取れません。銀の利きでは届かない５二と７二を、金の横の利きが塞ぎました。",
             "en": "▲６二金 mates. The gold checks ６一 and covers ５一, ７一, ５二, and ７二. The bishop on ７三 protects the gold, so the king cannot take it. The gold's sideways reach closes ５二 and ７二, which the silver cannot."
@@ -100,14 +108,18 @@
       "steps": [
         {
           "text": {
-            "ja": "この作図では表示した持ち駒を使い、盤上と先手の持ち駒以外の駒はすべて後手の持ち駒です。後手玉９二の横に先手の銀８二がいて、飛車６二が銀を守っています。この局面で持ち駒が金ではなく銀なら、９三に打つ王手の結果が変わります。",
-            "en": "In this composed position use the displayed hands; all pieces not on the board or in Sente’s hand belong to Gote. Gote's king is on ９二 beside Sente's silver on ８二, which the rook on ６二 protects. If the piece in hand is a silver rather than a gold, a checking drop on ９三 has a different result."
+            "ja": "この作図では表示した持ち駒を使い、盤上と先手の持ち駒以外の駒はすべて後手の持ち駒です。後手玉９二の横に先手の銀８二がいて、飛車６二が銀を守っています。この局面で持ち駒が金ではなく銀なら、玉の正面に打つ王手の結果が変わります。",
+            "en": "In this composed position use the displayed hands; all pieces not on the board or in Sente's hand belong to Gote. Gote's king is on ９二 beside Sente's silver on ８二, which the rook on ６二 protects. If the piece in hand is a silver rather than a gold, a checking drop in front of the king has a different result."
           }
         },
         {
           "moves": [
             "S*9c"
           ],
+          "ask": {
+            "ja": "金ではなく銀しかないとき、玉の正面からの王手で詰むでしょうか？打って確かめてください。",
+            "en": "With only a silver instead of a gold, is a check from directly in front of the king mate? Try it and see."
+          },
           "text": {
             "ja": "▲９三銀で王手。銀８二が９三の銀を守るため、玉は９三の銀を取れません。しかし新しい銀は横の８三を押さえません。",
             "en": "▲９三銀 checks. The silver on ８二 protects the new silver on ９三, so the king cannot capture it. The new silver does not cover the sideways square ８三."
@@ -135,14 +147,18 @@
       "steps": [
         {
           "text": {
-            "ja": "この作図では表示した持ち駒を使い、盤上と先手の持ち駒以外の駒はすべて後手の持ち駒です。後手玉４一の前の４二は空いています。先手の角６四は５三を通って４二を守ります。金を後まで残す必要があるかは、今４二へ打ったときの全ての逃げ道で決めます。",
-            "en": "In this composed position use the displayed hands; all pieces not on the board or in Sente’s hand belong to Gote. The square ４二 in front of Gote's king on ４一 is empty. Sente's bishop on ６四 protects it through ５三. Whether to keep the gold for later depends on every king escape after a gold drop there now."
+            "ja": "この作図では表示した持ち駒を使い、盤上と先手の持ち駒以外の駒はすべて後手の持ち駒です。後手玉４一の前の４二は空いています。先手の角６四は５三を通って４二を守ります。金を後まで残す必要があるかは、今すぐ金を打ったときの全ての逃げ道で決めます。",
+            "en": "In this composed position use the displayed hands; all pieces not on the board or in Sente's hand belong to Gote. The square ４二 in front of Gote's king on ４一 is empty. Sente's bishop on ６四 protects it through ５三. Whether to keep the gold for later depends on every king escape after a gold drop now."
           }
         },
         {
           "moves": [
             "G*4b"
           ],
+          "ask": {
+            "ja": "金と銀のどちらを使えば、今すぐ詰みますか？打つ場所も考えてください。",
+            "en": "Which of your two pieces in hand mates right now, and where do you drop it?"
+          },
           "text": {
             "ja": "▲４二金で詰みです。金は玉４一に王手し、３一、５一、３二、５二を押さえます。玉が４二の金を取ることも角６四の利きでできません。金を残すという格言は、すでにある詰みを見送る理由にはなりません。",
             "en": "▲４二金 mates. It checks the king on ４一 and covers ３一, ５一, ３二, and ５二. The bishop on ６四 protects the gold from capture by the king. The proverb is no reason to postpone a mate already on the board."

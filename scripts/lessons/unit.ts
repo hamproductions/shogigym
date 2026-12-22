@@ -3,7 +3,15 @@ import { Position } from 'tsshogi'
 export type Text = { ja: string; en: string }
 export type Marks = { last?: string; arrows?: string[]; ghosts?: string[]; boxes?: string[]; dashed?: string[] }
 export type MoveKind = 'main' | 'alt' | 'deviation'
-export type Step = { moves?: string[]; kind?: MoveKind; text: Text; marks?: Marks; illustration?: { crop?: unknown; pieces?: unknown } }
+export type Step = {
+  moves?: string[]
+  kind?: MoveKind
+  ask?: Text
+  asks?: Record<string, Text>
+  text: Text
+  marks?: Marks
+  illustration?: { crop?: unknown; pieces?: unknown }
+}
 export type Variation = { from: number; moves: string[]; kind?: MoveKind; text: Text; steps?: Step[] }
 export type Chapter = { title: Text; side: 'sente' | 'gote'; kind?: 'opening' | 'position'; start: string; steps: Step[]; variations?: Variation[] }
 export type Reference = { title: string; url: string; license: string; adapted?: boolean }
@@ -18,7 +26,7 @@ export type Unit = {
   practice?: boolean
   chapters: Chapter[]
 }
-export type Branch = { usi: string; kind: MoveKind; child: Node }
+export type Branch = { usi: string; kind: MoveKind; ask?: string; askEn?: string; child: Node }
 export type Node = { id: string; sfen: string; comment?: string; commentEn?: string; figures?: object[]; branches: Branch[] }
 
 export const STARTPOS = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
@@ -29,6 +37,8 @@ export const HANDICAPS = [
   '3gkg3/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
 ]
 export const FREE_LICENSES = ['CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 4.0', 'CC0 1.0', 'MIT', 'Public domain']
+
+export const questionsOf = (step: Step) => Object.entries({ ...(step.ask ? { 0: step.ask } : {}), ...step.asks })
 
 export const provenance = (unit: Unit) =>
   [
@@ -71,7 +81,16 @@ export function buildUnit(unit: Unit) {
     const tips: Node[] = []
     let tip = root
     chapter.steps.forEach((step, n) => {
+      const from = tip
       tip = step.moves?.length ? play(tip, step.moves, step.kind ?? 'main', `${where}.${n}`) : tip
+      for (const [at, question] of questionsOf(step)) {
+        const asked = play(from, step.moves?.slice(0, Number(at)) ?? [], step.kind ?? 'main', `${where}.${n}`)
+        const branch = asked.branches.find((option) => option.usi === step.moves?.[Number(at)])
+        if (!branch || branch.kind !== 'main') throw new Error(`Question without a main move ${where}.${n} move ${at}`)
+        if ((asked.sfen.split(' ')[1] === 'b' ? 'sente' : 'gote') !== chapter.side) throw new Error(`Question on the opponent's move ${where}.${n} move ${at}`)
+        branch.ask = question.ja
+        branch.askEn = question.en
+      }
       annotate(tip, step, `${index + 1}-${n + 1}`)
       tips.push(tip)
     })

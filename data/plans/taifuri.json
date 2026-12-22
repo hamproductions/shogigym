@@ -1,0 +1,394 @@
+{
+  "id": "taifuri",
+  "goal": {
+    "ja": "玉を相手の飛車が去った側へ運び、自分の飛車がいる側から攻めます。",
+    "en": "Take your king to the side their rook has left, then attack on the side where your own rook stands."
+  },
+  "insight": {
+    "ja": "飛車先を破れないのは、相手の角が守っているからです。守られた升を押すより、守っている角を追い払うことを考えます。",
+    "en": "Your rook cannot break through because their bishop guards the way. Stop pushing at the guarded square and go after the guard."
+  },
+  "build": {
+    "at": {
+      "course": "lesson-taifuri-basics-1",
+      "ply": 13
+    },
+    "steps": [
+      {
+        "ja": "角道を開け、飛車の前の歩を一つ突く",
+        "en": "Open the bishop line and push the pawn in front of your rook once"
+      },
+      {
+        "ja": "右の銀を上げ、相手の飛車の行き先を見る",
+        "en": "Raise the right silver and watch where their rook goes"
+      },
+      {
+        "ja": "相手が飛車を振ったら、玉を左へ運ぶ",
+        "en": "Once their rook swings, walk your king to the left"
+      },
+      {
+        "ja": "中央の歩を突き、銀の通り道を作る",
+        "en": "Push the center pawn to make a path for a silver"
+      },
+      {
+        "ja": "右の金を中央へ寄せて舟囲い",
+        "en": "Bring the right gold to the center: the Boat Castle"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "shiken",
+      "see": {
+        "ja": "飛車があなたの右から４つ目の筋へ動き、角道は閉じている",
+        "en": "Their rook moves to the fourth file from your right, bishop line closed"
+      },
+      "name": {
+        "ja": "四間飛車",
+        "en": "Fourth File Rook"
+      },
+      "coming": {
+        "ja": "美濃囲いを作って待ちます。あなたが攻めると、閉じていた角の線を歩を伸ばして通し、大駒の交換を狙います。",
+        "en": "They finish a Mino castle and wait. When you attack, a pawn advance reopens their bishop line and they try to trade big pieces."
+      },
+      "answer": {
+        "ja": "先に銀を前へ出しておき、その支えで、角の前にいる歩へ自分の歩をぶつけます。",
+        "en": "Get a silver forward first. With its support, push a pawn into the one standing in front of the bishop."
+      },
+      "why": {
+        "ja": "角は真正面の升を守れません。駒には必ず利かない場所があるので、そこを攻めれば守りは他の駒に頼るしかなくなります。",
+        "en": "A bishop cannot guard the square straight ahead of it. Every piece has a blind spot. Attack it there and other pieces must come to help."
+      },
+      "at": {
+        "course": "ibisha-vs-shikenbisha--sente",
+        "ply": 26
+      },
+      "theirs": [
+        "4b3b",
+        "4d4e"
+      ],
+      "yours": [
+        "3f3e",
+        "4f3e"
+      ],
+      "detect": [
+        "ノーマル四間飛車"
+      ],
+      "practise": "ibisha-vs-shikenbisha--sente"
+    },
+    {
+      "id": "gokigen",
+      "see": {
+        "ja": "飛車が真ん中へ来て、中央の歩が五段目まで伸びる",
+        "en": "Their rook goes to the center and the center pawn runs to the fifth rank"
+      },
+      "name": {
+        "ja": "ゴキゲン中飛車",
+        "en": "Gokigen Central Rook"
+      },
+      "coming": {
+        "ja": "中央の歩を交換して、飛車を前へ出そうとしています。角道も開いたままなので、急に激しくなります。",
+        "en": "They want to trade the center pawn and bring the rook forward. The bishop line is open too, so things can get sharp quickly."
+      },
+      "answer": {
+        "ja": "囲いは後回しにして右の銀を急いで前へ出し、伸びてきた歩を狙います。もう一枚の銀も続けます。",
+        "en": "Leave the castle for later. Hurry the right silver forward to aim at the advanced pawn, then send the other silver after it."
+      },
+      "why": {
+        "ja": "前に出た歩は、味方から遠く、あなたの駒に近い場所にいます。伸びてきた歩は怖がるより、的として見ます。",
+        "en": "An advanced pawn is far from its friends and close to your pieces. Do not fear it. Treat it as a target."
+      },
+      "at": {
+        "course": "ibisha-vs-gokigen--chousoku",
+        "ply": 10
+      },
+      "theirs": [
+        "5e5f",
+        "5b5f"
+      ],
+      "yours": [
+        "4h3g",
+        "3g4f"
+      ],
+      "detect": [
+        "ゴキゲン中飛車",
+        "5筋位取り中飛車",
+        "先手中飛車"
+      ],
+      "practise": "ibisha-vs-gokigen--chousoku"
+    },
+    {
+      "id": "ishida",
+      "see": {
+        "ja": "歩を五段目まで伸ばし、飛車がその後ろに浮いてくる",
+        "en": "A pawn runs to the fifth rank and their rook floats up behind it"
+      },
+      "name": {
+        "ja": "石田流",
+        "en": "Ishida Style"
+      },
+      "coming": {
+        "ja": "飛車の後ろに桂を跳ね、歩を突いて飛車の道を開けようとしています。",
+        "en": "A knight will jump in behind the rook, and then the pawn moves on to open the rook’s file."
+      },
+      "answer": {
+        "ja": "銀をその歩の正面に構えて、前進を止めます。玉は飛車から遠い側へ寄せます。",
+        "en": "Set a silver in front of that pawn so it cannot advance freely, and move your king away from their rook."
+      },
+      "why": {
+        "ja": "浮いた飛車は強そうでも、後ろを自分の桂がふさぎます。前を止めれば動ける升が減り、今度は飛車が狙われる番です。",
+        "en": "A floating rook looks strong, but its own knight blocks the way back. Stop it in front and it runs short of squares. Then the rook is the target."
+      },
+      "at": {
+        "course": "ibisha-vs-hayaishida--42gyoku",
+        "ply": 9
+      },
+      "theirs": [
+        "8i7g",
+        "7e7d"
+      ],
+      "yours": [
+        "7a6b",
+        "6c6d",
+        "6b6c"
+      ],
+      "detect": [
+        "石田流",
+        "石田流本組み",
+        "早石田",
+        "升田式石田流",
+        "新石田流"
+      ],
+      "practise": "ibisha-vs-hayaishida--42gyoku"
+    },
+    {
+      "id": "sanken",
+      "see": {
+        "ja": "飛車が、上がった角の真後ろの筋へ来る",
+        "en": "Their rook settles on the file right behind their bishop"
+      },
+      "name": {
+        "ja": "三間飛車",
+        "en": "Third File Rook"
+      },
+      "coming": {
+        "ja": "角の前を攻められると、角がどいて後ろの飛車が受けに参加します。",
+        "en": "If you attack in front of the bishop, the bishop steps aside and the rook behind it joins the defense."
+      },
+      "answer": {
+        "ja": "攻める筋を一つ隣へずらします。隣の歩を伸ばし、桂を跳ねて角を狙います。",
+        "en": "Shift your attack one file over. Advance the pawn next door and bring the knight out to aim at the bishop."
+      },
+      "why": {
+        "ja": "強い守り駒の正面からは攻めません。飛車が一つの筋へ寄ると、隣の筋の守りは減っています。",
+        "en": "Do not run into the strongest defender. When a rook moves over to guard one file, the file beside it has one guard fewer."
+      },
+      "at": {
+        "course": "ibisha-vs-sankenbisha--37kei",
+        "ply": 18
+      },
+      "theirs": [
+        "3c2b",
+        "4b4c"
+      ],
+      "yours": [
+        "4g4f",
+        "4f4e",
+        "2i3g"
+      ],
+      "detect": [
+        "三間飛車"
+      ],
+      "practise": "ibisha-vs-sankenbisha--37kei"
+    },
+    {
+      "id": "kakukoukan",
+      "see": {
+        "ja": "早いうちに角を交換して、飛車を振ってくる",
+        "en": "They trade bishops early and swing the rook"
+      },
+      "name": {
+        "ja": "角交換振り飛車",
+        "en": "Bishop-Exchange Ranging Rook"
+      },
+      "coming": {
+        "ja": "飛車をあなたの飛車の正面へ回し、歩と銀を進めて飛車の頭を破ろうとします。",
+        "en": "The rook will move to face yours, and a pawn and silver will climb the file to break through above your rook."
+      },
+      "answer": {
+        "ja": "右の銀を早めに前へ出し、相手の銀が五段目へ進む升を先に押さえます。",
+        "en": "Bring your right silver forward early and take control of the square their silver needs next."
+      },
+      "why": {
+        "ja": "攻めの銀は、次の一歩を止められると働けません。陣地の中で受けるより、その一つ前で止めるほうが角を打たれる隙も増えません。",
+        "en": "An attacking silver is useless once its next step is covered. Stop it before it reaches your camp and you leave fewer holes for a bishop drop."
+      },
+      "at": {
+        "course": "lesson-taifuri-vs-kakukoukan-2",
+        "ply": 18
+      },
+      "theirs": [
+        "4b2b",
+        "2c2d",
+        "3c2d"
+      ],
+      "yours": [
+        "4g4f",
+        "4h4g",
+        "4g3f"
+      ],
+      "detect": [
+        "角道オープン四間飛車",
+        "ダイレクト向かい飛車",
+        "逆棒銀"
+      ],
+      "practise": "lesson-taifuri-vs-kakukoukan-2"
+    },
+    {
+      "id": "fujii",
+      "see": {
+        "ja": "玉を動かさないまま、端の歩を突いてくる",
+        "en": "They push the edge pawn while their king stays at home"
+      },
+      "name": {
+        "ja": "藤井システム",
+        "en": "Fujii System"
+      },
+      "coming": {
+        "ja": "あなたの玉が隅へ入るのを待っています。端の歩、桂、角がそろって隅へ向かいます。",
+        "en": "They are waiting for your king to enter the corner. Edge pawn, knight and bishop will all head there together."
+      },
+      "answer": {
+        "ja": "隅まで行かず、角と桂を上げてできた一つ手前の場所に玉を入れます。",
+        "en": "Do not go all the way. Lift the bishop and knight and put your king in the space they leave, one step short of the corner."
+      },
+      "why": {
+        "ja": "隅は端の筋と角の斜めの線が交わる場所です。囲いは固さだけでなく、相手の攻めがどこへ集まるかで選びます。",
+        "en": "The corner is where the edge file and the bishop’s diagonal meet. Choose a castle by where their attack is heading, not only by how solid it is."
+      },
+      "at": {
+        "course": "lesson-taifuri-millennium-1",
+        "ply": 14
+      },
+      "theirs": [
+        "9d9e",
+        "7c7d",
+        "8a7c"
+      ],
+      "yours": [
+        "8h6f",
+        "8i7g",
+        "7h8i"
+      ],
+      "detect": [
+        "藤井システム"
+      ],
+      "practise": "lesson-taifuri-millennium-1"
+    },
+    {
+      "id": "shikenearly",
+      "see": {
+        "ja": "飛車が右から４つ目の筋にいて、銀はまだ角の横に上がっていない",
+        "en": "Rook on the fourth file from your right, silver not yet up beside the bishop"
+      },
+      "name": {
+        "ja": "四間飛車の組み始め",
+        "en": "Fourth File Rook, still building"
+      },
+      "coming": {
+        "ja": "次に銀を上げて、角の前にいる歩を守るつもりです。",
+        "en": "The silver is about to step up and guard the pawn in front of the bishop."
+      },
+      "answer": {
+        "ja": "銀が上がる前に、その歩へ自分の歩をぶつけます。続けて左から運んだ銀を出します。",
+        "en": "Before it does, push your pawn into that one. Then follow with the silver you brought over from the left."
+      },
+      "why": {
+        "ja": "今は守りのない歩も、一手後には守られます。守り駒を数えるときは、相手の次の一手まで入れて、間に合ううちに動きます。",
+        "en": "A pawn with no guard now may have one a move later. When you count defenders, include their next move, and act while there is still time."
+      },
+      "at": {
+        "course": "ibisha-vs-shikenbisha--yamada",
+        "ply": 24
+      },
+      "theirs": [
+        "3b4c"
+      ],
+      "yours": [
+        "3f3e",
+        "5g4f"
+      ],
+      "detect": [
+        "四間飛車"
+      ],
+      "practise": "ibisha-vs-shikenbisha--yamada"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。角道を閉じて、ゆっくり組んでいる",
+        "en": "None of these. Bishop line closed, and they are building slowly"
+      },
+      "name": {
+        "ja": "相手は待っている",
+        "en": "They are waiting"
+      },
+      "coming": {
+        "ja": "すぐに始まる攻めはありません。角道が閉じているので、急な角交換も起きません。",
+        "en": "No attack is about to start. With their bishop line closed, a sudden bishop trade cannot happen either."
+      },
+      "answer": {
+        "ja": "玉をそのまま隅まで運び、銀で蓋をします。もう一枚の銀は中央に残します。",
+        "en": "Keep walking the king into the corner and close it with a silver. Leave the other silver near the center."
+      },
+      "why": {
+        "ja": "固い玉は、後で駒を交換するたびに役立ちます。時間のかかる囲いは、戦いが遠いと確かめてから選びます。",
+        "en": "A solid king pays you back in every later trade. But a slow castle is a choice to make only after checking that the fight is far away."
+      },
+      "at": {
+        "course": "ibisha-vs-nakabisha--anaguma",
+        "ply": 12
+      },
+      "theirs": [],
+      "yours": [
+        "9i9h",
+        "7h8h",
+        "8h9i"
+      ],
+      "detect": [],
+      "practise": "ibisha-vs-nakabisha--anaguma"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "飛車の前の歩だけで突破しようとする",
+        "en": "Trying to break through with the rook pawn alone"
+      },
+      "because": {
+        "ja": "角が利いている升へ飛車を出すと、そのまま取られます。先に角を動かします。",
+        "en": "A rook that lands on a square the bishop covers is simply lost. Move the bishop first."
+      }
+    },
+    {
+      "do": {
+        "ja": "歩を交換する前に、銀だけ前へ出す",
+        "en": "Sending the silver ahead before trading pawns"
+      },
+      "because": {
+        "ja": "相手の歩が残っている升へ出た銀は、歩で取られます。歩をぶつけてから銀を進めます。",
+        "en": "A silver on a square their pawn still covers is taken by a pawn. Push your pawn in first, then follow with the silver."
+      }
+    },
+    {
+      "do": {
+        "ja": "穴熊を急いで、金銀を全部玉へ寄せる",
+        "en": "Rushing an Anaguma with every gold and silver"
+      },
+      "because": {
+        "ja": "中央に駒がいないと、組んでいる途中の仕掛けを受けられません。",
+        "en": "With nobody in the center, you cannot answer a break that comes before the castle is finished."
+      }
+    }
+  ]
+}

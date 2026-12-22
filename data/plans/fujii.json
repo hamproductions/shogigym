@@ -1,0 +1,346 @@
+{
+  "id": "fujii",
+  "goal": {
+    "ja": "玉を囲う手を後回しにして、相手の囲いが閉じる前に攻めます。",
+    "en": "Postpone your own castling and attack before their castle closes."
+  },
+  "insight": {
+    "ja": "囲いは最初に決めるものではありません。相手の玉がどこへ向かうかを見てから、自分の玉の置き場所を選びます。",
+    "en": "A castle is not something to decide at the start. See where their king is heading, then choose where yours should live."
+  },
+  "build": {
+    "at": {
+      "course": "lesson-fujii-build-1",
+      "ply": 17
+    },
+    "steps": [
+      {
+        "ja": "角道を閉じ、四間飛車に振る",
+        "en": "Close the bishop line and swing to the fourth file from the left"
+      },
+      {
+        "ja": "右端の歩を早めに突き、相手の返事を見る",
+        "en": "Push the right edge pawn early and watch how they reply"
+      },
+      {
+        "ja": "角を一つ上げ、その真後ろに左の銀を置く",
+        "en": "Move the bishop up one step and put the left silver right behind it"
+      },
+      {
+        "ja": "金と銀だけを囲いの位置へ上げ、玉は動かさない",
+        "en": "Place only a gold and a silver on castle squares; leave the king home"
+      },
+      {
+        "ja": "右から４つ目の筋の歩を突く",
+        "en": "Push the pawn on the fourth file from the right"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "anaguma",
+      "see": {
+        "ja": "相手の角が一つ上がり、空いた場所へ玉が向かう",
+        "en": "Their bishop steps up and the king heads for the square it left"
+      },
+      "name": {
+        "ja": "居飛車穴熊",
+        "en": "Static Rook Anaguma"
+      },
+      "coming": {
+        "ja": "あと数手で玉が隅に入り、銀で入口を閉じます。",
+        "en": "In a few moves the king will be in the corner with a silver closing the door."
+      },
+      "answer": {
+        "ja": "玉は囲わず、右の桂を早く跳ね、角と銀を同時に狙う形を作ります。",
+        "en": "Leave your king at home. Bring the right knight out early so it threatens bishop and silver at once."
+      },
+      "why": {
+        "ja": "狙いのある手を指すと、相手は受けに一手使い、囲いが一手遅れます。急ぐとは、自分が速く動くことだけでなく、相手の予定を遅らせることです。",
+        "en": "A move with a threat costs them a move to answer, and the castle falls one move behind. Speed also means slowing down their plan."
+      },
+      "at": {
+        "course": "lesson-fujii-build-2",
+        "ply": 18
+      },
+      "theirs": [
+        "3b2b",
+        "1a1b",
+        "2b1a"
+      ],
+      "yours": [
+        "3g3f",
+        "2i3g",
+        "3g4e"
+      ],
+      "detect": [
+        "居飛車穴熊",
+        "穴熊",
+        "松尾流穴熊",
+        "対振り持久戦"
+      ],
+      "practise": "lesson-fujii-vs-anaguma-1"
+    },
+    {
+      "id": "closed-line",
+      "see": {
+        "ja": "歩を突いて、自分の角の道を止めた",
+        "en": "They push a pawn that closes their own bishop line"
+      },
+      "name": {
+        "ja": "角道を閉じた穴熊",
+        "en": "Anaguma with a closed line"
+      },
+      "coming": {
+        "ja": "桂が跳ぶ先を歩で押さえ、落ち着いて隅へ潜るつもりです。",
+        "en": "The pawn covers the square your knight wanted, so they can enter the corner in peace."
+      },
+      "answer": {
+        "ja": "あなたの角道を開け、端の歩も伸ばして、隅へ向かう道を二本にします。",
+        "en": "Open your own bishop line and advance the edge pawn, so two roads lead to the corner."
+      },
+      "why": {
+        "ja": "相手の角が止まっている間は、こちらが線を開けてもすぐには交換されません。相手が閉じた線は、こちらだけが使える線になります。",
+        "en": "While their bishop is blocked, opening the line does not invite an immediate trade. A line they closed becomes a line only you can use."
+      },
+      "at": {
+        "course": "lesson-fujii-build-2",
+        "ply": 22
+      },
+      "theirs": [
+        "1a1b",
+        "2b1a"
+      ],
+      "yours": [
+        "6f6e",
+        "1f1e"
+      ],
+      "detect": [],
+      "practise": "lesson-fujii-vs-anaguma-2"
+    },
+    {
+      "id": "hidarimino",
+      "see": {
+        "ja": "歩を突いた後ろへ、玉が三段目まで上がった",
+        "en": "Their king climbs to the third rank behind a pushed pawn"
+      },
+      "name": {
+        "ja": "天守閣美濃",
+        "en": "Left Mino with a high king"
+      },
+      "coming": {
+        "ja": "玉の下に金銀を集め、横からの攻めに強い囲いを広げていきます。",
+        "en": "They gather golds and silvers under the king and widen a castle that resists attacks from the side."
+      },
+      "answer": {
+        "ja": "玉を軽く囲ってから、玉の頭へ向かう歩と桂を伸ばし、隣の筋の歩で場所を取ります。",
+        "en": "Castle lightly, advance pawn and knight toward the head of their king, and take space with the pawn on a file nearby."
+      },
+      "why": {
+        "ja": "高い位置の玉には、歩がすぐ届きます。近くの筋を先に押さえれば、相手は守りの歩を伸ばせず、囲いを広げられません。",
+        "en": "Pawns soon reach a king that stands high. Take the space beside it first, and they cannot push the pawns that would widen the castle."
+      },
+      "at": {
+        "course": "lesson-fujii-build-3",
+        "ply": 24
+      },
+      "theirs": [
+        "3a3b",
+        "5c4d"
+      ],
+      "yours": [
+        "2g2f",
+        "2i3g",
+        "4f4e"
+      ],
+      "detect": [
+        "左美濃",
+        "天守閣美濃",
+        "四枚美濃"
+      ],
+      "practise": "lesson-fujii-vs-hidarimino-1"
+    },
+    {
+      "id": "kyusen",
+      "see": {
+        "ja": "飛車先とその隣の歩を、続けて伸ばしてきた",
+        "en": "They advance the rook pawn and then the pawn beside it"
+      },
+      "name": {
+        "ja": "急戦",
+        "en": "Rapid attack"
+      },
+      "coming": {
+        "ja": "囲いは簡単に済ませ、角の前で歩をぶつけて銀を出してきます。",
+        "en": "They keep the castle simple, clash a pawn in front of your bishop and bring out a silver."
+      },
+      "answer": {
+        "ja": "すぐ玉を囲いの中へ入れます。角の前で取った歩が狙われたら、守らずに前へ進めます。",
+        "en": "Get the king into the castle now. If the pawn you took in front of the bishop is attacked, push it on instead of guarding it."
+      },
+      "why": {
+        "ja": "玉を動かさない得は、相手がゆっくり囲うときにしか出ません。先に攻めてくる相手には、玉を一つ寄せる手がいちばん役に立ちます。",
+        "en": "Leaving the king at home pays off only while they castle slowly. Against someone who attacks first, a king move is worth more than an attacking move."
+      },
+      "at": {
+        "course": "lesson-fujii-build-4",
+        "ply": 20
+      },
+      "theirs": [
+        "7d7e",
+        "5c6d"
+      ],
+      "yours": [
+        "4h3i",
+        "3i2h"
+      ],
+      "detect": [
+        "角頭攻め",
+        "▲4六銀右急戦",
+        "▲4六銀左急戦",
+        "▲4五歩早仕掛け",
+        "エルモ急戦",
+        "棒銀"
+      ],
+      "practise": "lesson-fujii-vs-kyusen-2"
+    },
+    {
+      "id": "edge-reply",
+      "see": {
+        "ja": "端の歩を突き返してきた",
+        "en": "They answer your edge pawn with their own"
+      },
+      "name": {
+        "ja": "端を受けた形",
+        "en": "Edge pawn answered"
+      },
+      "coming": {
+        "ja": "隅へ潜る作戦は薄くなりました。早い攻めか、別の囲いを選ぶ気配です。",
+        "en": "The corner castle is now less likely. Expect a quick attack or a different castle."
+      },
+      "answer": {
+        "ja": "攻めを急がず、玉を二つ寄せて、普通の四間飛車として指します。",
+        "en": "Do not hurry the attack. Move the king over two steps and play an ordinary Fourth File Rook."
+      },
+      "why": {
+        "ja": "囲わない玉は、速く攻めるための借りです。急いで攻める理由がなくなったら、借りは先に返します。",
+        "en": "An uncastled king is a debt taken on to attack faster. When the reason to hurry is gone, pay the debt back first."
+      },
+      "at": {
+        "course": "lesson-fujii-build-3",
+        "ply": 18
+      },
+      "theirs": [
+        "8d8e"
+      ],
+      "yours": [
+        "5i4h",
+        "4h3i"
+      ],
+      "detect": [],
+      "practise": "lesson-fujii-build-3"
+    },
+    {
+      "id": "rook-file",
+      "see": {
+        "ja": "玉を隅に入れたあと、飛車先の歩をぶつけてきた",
+        "en": "With the king in the corner, they push the rook pawn into yours"
+      },
+      "name": {
+        "ja": "飛車先の反撃",
+        "en": "Counter on the rook file"
+      },
+      "coming": {
+        "ja": "歩を交換して飛車を浮かせ、角の前の歩も狙ってきます。",
+        "en": "They trade the pawn, float the rook, and then aim at the pawn in front of your bishop."
+      },
+      "answer": {
+        "ja": "歩で取り、左の銀を一つ上げて、角と二枚でその筋を守ります。",
+        "en": "Take with the pawn, raise the left silver, and guard that file with silver and bishop together."
+      },
+      "why": {
+        "ja": "玉を囲っていない間は、一か所破られただけで玉まで響きます。攻めに戻る前に、いちばん危ない筋へ守りを一枚足します。",
+        "en": "While your king is uncastled, one breach reaches it at once. Before you return to the attack, add one defender to the most dangerous file."
+      },
+      "at": {
+        "course": "fujii-system--anaguma-1",
+        "ply": 24
+      },
+      "theirs": [
+        "8b8d",
+        "7c7d"
+      ],
+      "yours": [
+        "8g8f",
+        "7h8g"
+      ],
+      "detect": [],
+      "practise": "fujii-system--anaguma-1"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。玉の行き先をまだ決めていない",
+        "en": "None of these. Their king has not chosen a home yet"
+      },
+      "name": {
+        "ja": "相手の返事を待つ時間",
+        "en": "Waiting for their answer"
+      },
+      "coming": {
+        "ja": "攻めはまだ来ません。次の数手で、玉がどこへ向かうかが分かります。",
+        "en": "No attack yet. The next few moves will show where the king is going."
+      },
+      "answer": {
+        "ja": "どの作戦でも使う歩を突き、玉は動かさずに相手の選択を待ちます。",
+        "en": "Push a pawn you will need in every plan, keep the king still and let them choose."
+      },
+      "why": {
+        "ja": "後で必ず使う手から先に指せば、待っている間も損をしません。大事な選択ほど、相手の答えを見てからにします。",
+        "en": "Play first the moves you will need anyway, and waiting costs nothing. Save the big choice until you have seen theirs."
+      },
+      "at": {
+        "course": "lesson-fujii-build-1",
+        "ply": 16
+      },
+      "theirs": [],
+      "yours": [
+        "4g4f"
+      ],
+      "detect": [],
+      "practise": "lesson-fujii-build-1"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "相手が急戦に来ても、玉を動かさないままにする",
+        "en": "Keeping the king at home even against a rapid attack"
+      },
+      "because": {
+        "ja": "攻めを受けるだけで手いっぱいのところへ、中央の玉まで目標になります。",
+        "en": "You are already busy defending, and the king in the center becomes one more target."
+      }
+    },
+    {
+      "do": {
+        "ja": "角に逃げられたあと、桂で端の歩を取りに行く",
+        "en": "Grabbing the edge pawn with the knight after the bishop escapes"
+      },
+      "because": {
+        "ja": "端には銀・桂・香が利いています。取り返されて、桂と歩の交換になります。",
+        "en": "Silver, knight and lance all guard the edge. They recapture and you have traded a knight for a pawn."
+      }
+    },
+    {
+      "do": {
+        "ja": "穴熊の入口が閉じるまで、準備を続ける",
+        "en": "Preparing until the door of the Anaguma is shut"
+      },
+      "because": {
+        "ja": "入口が閉じると、同じ攻めでも必要な駒と手数が増えます。",
+        "en": "Once the door is shut, the same attack needs more pieces and more moves."
+      }
+    }
+  ]
+}

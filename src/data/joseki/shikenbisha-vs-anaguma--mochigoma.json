@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-anaguma--mochigoma",
  "title": "四間飛車対穴熊：交換で得た歩を使う",
- "titleEn": "Fourth-File Rook vs Anaguma: Spend the Pawn You Earned",
+ "titleEn": "Fourth-File Rook vs Anaguma: Spend the Pawn Gained in the Trade",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "ibisha-anaguma",
  "mySide": "sente",
@@ -9,11 +9,26 @@
  "source": "四間飛車と居飛車穴熊の基本形から、序盤はやねうら王の新ペタショック定跡（MIT）を参照し、その後の交換と持ち駒の使い方はエンジンで検証して独自に構成。解説は書き下ろし。",
  "goalFormation": "先手は２八玉・３八銀・４八金で玉を守り、６八飛から６筋で歩を交換。後手は１一玉・１二香・２二銀の穴熊を作る。双方が角を交換した後、先手の飛車が取った歩を６四に打つ。後手の角打ちと８筋の歩も同時に読む。",
  "goalLabel": "６筋の歩交換から歩打ちへ",
+ "ideas": [
+  {
+   "ja": "取り返せる歩があっても、角どうしが向かい合っていたら先に角を交換します。相手はすぐ応じるしかないので、歩は次の手でも取り返せます。",
+   "en": "When you could retake a pawn but the bishops are facing each other, trade the bishops first. They have to answer at once, so the pawn will still be there on the next move."
+  },
+  {
+   "ja": "飛車の筋から自分の歩が消えて、持ち歩ができたら、守りの銀や金の少し手前に打ちます。次に成る手が狙いになり、安い一枚で高い駒を動かせます。",
+   "en": "When your own pawn is gone from the rook’s file and you hold one, drop it just short of their silver and gold. It threatens to promote, so your cheapest piece makes expensive ones move."
+  },
+  {
+   "ja": "片側で攻めているときほど、反対側で相手の飛車の前の歩を見ます。角を交換すると、その筋を守っていた駒が減るので、次はそこを突いてきます。",
+   "en": "While you attack on one side, keep an eye on the pawn in front of their rook on the other. Trading your bishop removed a guard from that file, so that push is what comes next."
+  }
+ ],
  "goalSfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3P2p2/1p1R5/2P1P2P1/PP3PP1P/2S2GSK1/LN1G3NL w Bbp 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "穴熊ができた後も、持ち駒は交換しただけでは働かない。６筋の歩を取り、角交換で空いた飛車筋を見ながら、歩をどこへ打つか選ぶ。後手の角打ちと８筋の反撃も同じ局面で数える。",
+  "comment": "後手が穴熊を完成させた後に、先手四間飛車が６筋から仕掛ける指し方です。角を交換して６五の歩を飛車で取り返し、手に入れた歩を６四に打って、と金作りの足がかりにします。前に出た飛車は角の打ち込みに狙われやすいので、逃げ場所も一緒に考えてください。",
+  "commentEn": "After Gote completes an Anaguma, Sente’s Fourth File Rook breaks on the sixth file. Trade the bishops, regain the pawn on 6e with the rook and use the pawn in hand on 6d as a base for a promoted pawn. The advanced rook is exposed to bishop drops, so plan its retreat as well.",
   "branches": [
    {
     "usi": "7g7f",
@@ -32,7 +47,8 @@
          {
           "usi": "6g6f",
           "kind": "main",
-          "note": "６六歩で６筋を用意する。飛車を振る前に角筋を閉じ、７七に角を引けるようにする。",
+          "note": "▲６六歩で角交換を避けます。この歩が、後で穴熊への仕掛けに使われます。",
+          "noteEn": "▲6六歩 avoids a bishop trade. The same pawn will later start the attack on the Anaguma.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL w - 1",
@@ -61,7 +77,10 @@
                      {
                       "usi": "8h7g",
                       "kind": "main",
-                      "note": "７七角で８六を守る。後手の飛車先が伸びても、８筋の歩をすぐ失わない。",
+                      "note": "▲７七角で８六を守ります。同じ斜線の先には３三の角がいて、後の交換も見据えています。",
+                      "noteEn": "▲7七角 guards 8f. It also faces the bishop on 3c along the diagonal, ready for a later trade.",
+                      "ask": "８筋に歩が迫っています。歩の交換を受け、角も使いやすくする手はどれですか？",
+                      "askEn": "A pawn is closing in on the eighth file. Which move covers the trade and gives the bishop a useful post?",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2S4R1/LN1GKGSNL w - 1",
@@ -76,7 +95,8 @@
                            {
                             "usi": "2h6h",
                             "kind": "main",
-                            "note": "飛車を６八へ。６筋の歩と飛車を同じ縦線に置き、玉は反対側へ運ぶ。",
+                            "note": "▲６八飛で６六の歩を支えます。歩が進めば、飛車がそのまま攻めに加わります。",
+                            "noteEn": "▲6八飛 supports the pawn on 6f. When it advances, the rook joins the attack.",
                             "child": {
                              "id": "n_8",
                              "sfen": "lnsgkgsnl/1r7/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR5/LN1GKGSNL w - 1",
@@ -84,6 +104,8 @@
                               {
                                "usi": "1a1b",
                                "kind": "main",
+                               "note": "△１二香は、玉を１一へ入れる穴熊の準備です。",
+                               "noteEn": "△1二香 prepares an Anaguma with the king on 1a.",
                                "child": {
                                 "id": "n_9",
                                 "sfen": "lnsgkgsn1/1r6l/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR5/LN1GKGSNL b - 1",
@@ -119,7 +141,8 @@
                                              {
                                               "usi": "3h2h",
                                               "kind": "main",
-                                              "note": "先手玉は２八へ入る。３八銀と４八金を続け、戦いを始める前に退路を確保する。",
+                                              "note": "▲２八玉で囲いを急ぎます。穴熊は堅いので、大駒を交換する前に自玉も整えておきます。",
+                                              "noteEn": "▲2八玉 hurries the castle. Since the Anaguma is solid, Sente’s king must also be ready before major pieces are traded.",
                                               "child": {
                                                "id": "n_14",
                                                "sfen": "lnsg1gsn1/1r4k1l/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR3K1/LN1G1GSNL w - 1",
@@ -141,7 +164,8 @@
                                                       {
                                                        "usi": "2b1a",
                                                        "kind": "main",
-                                                       "note": "後手玉が１一へ。１二香の下に入り、次の２二銀で入口をふさぐ。",
+                                                       "note": "△１一玉。２二に銀が入れば、玉の入口がふさがります。",
+                                                       "noteEn": "△1一玉. Once a silver reaches 2b, the entrance to the king is closed.",
                                                        "child": {
                                                         "id": "n_17",
                                                         "sfen": "lnsg1gsnk/1r6l/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR2SK1/LN1G1G1NL b - 1",
@@ -149,6 +173,8 @@
                                                          {
                                                           "usi": "4i5h",
                                                           "kind": "main",
+                                                          "note": "▲５八金で玉の側へ金を寄せます。",
+                                                          "noteEn": "▲5八金 brings a gold toward the king.",
                                                           "child": {
                                                            "id": "n_18",
                                                            "sfen": "lnsg1gsnk/1r6l/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SRG1SK1/LN1G3NL w - 1",
@@ -163,7 +189,8 @@
                                                                {
                                                                 "usi": "5h4h",
                                                                 "kind": "main",
-                                                                "note": "４八金で３八銀と玉の周囲をつなぐ。６筋を攻めても玉側の金を動かさずに済む。",
+                                                                "note": "▲４八金で３八の銀と並び、玉の横を固めます。左の金を６九に残したので、飛車を打ち込まれる場所には注意が必要です。",
+                                                                "noteEn": "▲4八金 lines up with the silver on 3h to firm up the king’s side. The left gold is still on 6i, so watch for rook drops there.",
                                                                 "child": {
                                                                  "id": "n_20",
                                                                  "sfen": "lnsg1g1nk/1r5sl/p1ppppbpp/6p2/1p7/2PP5/PPB1PPPPP/2SR1GSK1/LN1G3NL w - 1",
@@ -178,6 +205,8 @@
                                                                      {
                                                                       "usi": "2g2f",
                                                                       "kind": "main",
+                                                                      "note": "▲２六歩で玉の上に余裕を作ります。",
+                                                                      "noteEn": "▲2六歩 gains space above the king.",
                                                                       "child": {
                                                                        "id": "n_22",
                                                                        "sfen": "lnsg3nk/1r4gsl/p1ppppbpp/6p2/1p7/2PP3P1/PPB1PPP1P/2SR1GSK1/LN1G3NL w - 1",
@@ -185,6 +214,8 @@
                                                                         {
                                                                          "usi": "6a5b",
                                                                          "kind": "main",
+                                                                         "note": "△５二金で、後手の穴熊は金銀が玉の近くにそろいました。角は３三で６筋の方向をにらんでいます。",
+                                                                         "noteEn": "△5二金 completes Gote’s setup, with the bishop on 3c pointing toward the sixth file.",
                                                                          "child": {
                                                                           "id": "n_23",
                                                                           "sfen": "lns4nk/1r2g1gsl/p1ppppbpp/6p2/1p7/2PP3P1/PPB1PPP1P/2SR1GSK1/LN1G3NL b - 1",
@@ -192,7 +223,6 @@
                                                                            {
                                                                             "usi": "5g5f",
                                                                             "kind": "main",
-                                                                            "note": "５六歩で中央の歩も進める。後の角交換は６六・５五・４四が空くことを別に確かめる。",
                                                                             "child": {
                                                                              "id": "n_24",
                                                                              "sfen": "lns4nk/1r2g1gsl/p1ppppbpp/6p2/1p7/2PPP2P1/PPB2PP1P/2SR1GSK1/LN1G3NL w - 1",
@@ -200,7 +230,8 @@
                                                                               {
                                                                                "usi": "6c6d",
                                                                                "kind": "main",
-                                                                               "note": "後手が６四歩で６筋に接点を作る。先手は歩を進める前に、６筋の取り返しを確認する。",
+                                                                               "note": "△６四歩は６筋で争点を作る手です。ここで先手に仕掛けの機会が来ました。",
+                                                                               "noteEn": "△6四歩 creates a contact point on the sixth file and gives Sente a chance to break.",
                                                                                "child": {
                                                                                 "id": "n_25",
                                                                                 "sfen": "lns4nk/1r2g1gsl/p1p1ppbpp/3p2p2/1p7/2PPP2P1/PPB2PP1P/2SR1GSK1/LN1G3NL b - 1",
@@ -208,7 +239,10 @@
                                                                                  {
                                                                                   "usi": "6f6e",
                                                                                   "kind": "main",
-                                                                                  "note": "６五歩とぶつける。後手が同歩なら６筋の先手歩は盤上から消え、飛車が６五の後手歩を取れる。",
+                                                                                  "note": "▲６五歩とぶつけます。６六が空いて角が向かい合い、歩の後ろでは飛車も利いています。",
+                                                                                  "noteEn": "▲6五歩 makes contact. The bishops now face each other through 6f, and the rook stands behind the pawn.",
+                                                                                  "ask": "後手が６筋の歩を突き、争点ができました。飛車と角を同時に働かせる仕掛けはどれですか？",
+                                                                                  "askEn": "Gote’s pawn move has created a contact point on the sixth file. Which break activates your rook and bishop together?",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "lns4nk/1r2g1gsl/p1p1ppbpp/3p2p2/1p1P5/2P1P2P1/PPB2PP1P/2SR1GSK1/LN1G3NL w - 1",
@@ -216,7 +250,6 @@
                                                                                     {
                                                                                      "usi": "6d6e",
                                                                                      "kind": "main",
-                                                                                     "note": "後手が６五歩と取る一例。角７七と角３三の斜線も６六が空いて通る。",
                                                                                      "child": {
                                                                                       "id": "n_27",
                                                                                       "sfen": "lns4nk/1r2g1gsl/p1p1ppbpp/6p2/1p1p5/2P1P2P1/PPB2PP1P/2SR1GSK1/LN1G3NL b p 1",
@@ -224,7 +257,10 @@
                                                                                        {
                                                                                         "usi": "7g3c+",
                                                                                         "kind": "main",
-                                                                                        "note": "角を３三で交換して成る。６六・５五・４四が空いているため、７七から後手角まで届く。",
+                                                                                        "note": "▲３三角成で先に交換します。相手の駒を３三へ引き寄せ、穴熊の並びを少し崩せます。",
+                                                                                        "noteEn": "▲3三角成 trades first. The recapture pulls a piece to 3c and slightly disturbs the castle.",
+                                                                                        "ask": "すぐ歩を取り返すと、角を先に交換されます。その前に入れておく手はどれですか？",
+                                                                                        "askEn": "If you retake the pawn at once, Gote gets to trade bishops first. Which move should you insert before that?",
                                                                                         "child": {
                                                                                          "id": "n_28",
                                                                                          "sfen": "lns4nk/1r2g1gsl/p1p1pp+Bpp/6p2/1p1p5/2P1P2P1/PP3PP1P/2SR1GSK1/LN1G3NL w Bp 1",
@@ -232,7 +268,8 @@
                                                                                           {
                                                                                            "usi": "3b3c",
                                                                                            "kind": "main",
-                                                                                           "note": "３二金が３三で角を取り返す。双方が角を一枚ずつ持つ。",
+                                                                                           "note": "△同金で取り返すと、玉のそばから金が一枚離れました。",
+                                                                                           "noteEn": "△同金 recaptures and takes a gold one step away from the king.",
                                                                                            "child": {
                                                                                             "id": "n_29",
                                                                                             "sfen": "lns4nk/1r2g2sl/p1p1ppgpp/6p2/1p1p5/2P1P2P1/PP3PP1P/2SR1GSK1/LN1G3NL b Bbp 1",
@@ -240,7 +277,10 @@
                                                                                              {
                                                                                               "usi": "6h6e",
                                                                                               "kind": "main",
-                                                                                              "note": "６五飛で後手歩を取る。先手は歩を一枚持つが、６五の飛車は角打ちの標的にもなる。",
+                                                                                              "note": "▲同飛で歩を取り返しました。持ち角と歩が手に入りましたが、飛車は角で狙われやすい場所にいます。",
+                                                                                              "noteEn": "▲同飛 regains the pawn. Sente now holds a bishop and a pawn, but the rook is exposed to a bishop drop.",
+                                                                                              "ask": "角交換が済みました。攻めの邪魔になる歩を取り、飛車を前へ出してください。",
+                                                                                              "askEn": "The bishops are off. Capture the pawn in your way and bring the rook forward.",
                                                                                               "child": {
                                                                                                "id": "n_30",
                                                                                                "sfen": "lns4nk/1r2g2sl/p1p1ppgpp/6p2/1p1R5/2P1P2P1/PP3PP1P/2S2GSK1/LN1G3NL w BPbp 1",
@@ -248,7 +288,8 @@
                                                                                                 {
                                                                                                  "usi": "7a6b",
                                                                                                  "kind": "main",
-                                                                                                 "note": "後手は７一銀を６二へ上がり、６筋を受ける。飛車がすぐ６一へ入る道をふさぐ。",
+                                                                                                 "note": "△６二銀は６三を守り、６筋からの突破を止める手です。",
+                                                                                                 "noteEn": "△6二銀 guards 6c and blocks a breakthrough on the sixth file.",
                                                                                                  "child": {
                                                                                                   "id": "n_31",
                                                                                                   "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/6p2/1p1R5/2P1P2P1/PP3PP1P/2S2GSK1/LN1G3NL b BPbp 1",
@@ -256,7 +297,10 @@
                                                                                                    {
                                                                                                     "usi": "P*6d",
                                                                                                     "kind": "main",
-                                                                                                    "note": "手にした歩を６四へ打つ。６筋に自分の歩が残っていないので二歩ではない。６三への進出を狙うが、後手には角打ちと８筋の反撃がある。",
+                                                                                                    "note": "▲６四歩で、次の▲６三歩成を狙います。成れば６二の銀や５二の金に当たり、飛車も後ろから支えています。",
+                                                                                                    "noteEn": "▲6四歩 threatens ▲6三歩成, which would hit the silver on 6b and gold on 5b with the rook behind it.",
+                                                                                                    "ask": "歩が一枚手に入りました。と金を作る足がかりになる打ち場所はどこですか？",
+                                                                                                    "askEn": "You now have a pawn in hand. Where can you drop it as a base for making a promoted pawn?",
                                                                                                     "child": {
                                                                                                      "id": "n_32",
                                                                                                      "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3P2p2/1p1R5/2P1P2P1/PP3PP1P/2S2GSK1/LN1G3NL w Bbp 1",
@@ -264,7 +308,8 @@
                                                                                                       {
                                                                                                        "usi": "B*5d",
                                                                                                        "kind": "alt",
-                                                                                                       "note": "後手が角を５四に打つと、６五の飛車に利く。６四の歩はその斜線を止めない。",
+                                                                                                       "note": "△５四角は６五の飛車に当て、７六の歩も斜線の先に見ています。",
+                                                                                                       "noteEn": "△5四角 attacks the rook on 6e and also looks at the pawn on 7f behind it.",
                                                                                                        "child": {
                                                                                                         "id": "nb0_0",
                                                                                                         "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3Pb1p2/1p1R5/2P1P2P1/PP3PP1P/2S2GSK1/LN1G3NL b Bp 1",
@@ -272,12 +317,16 @@
                                                                                                          {
                                                                                                           "usi": "6e6h",
                                                                                                           "kind": "main",
-                                                                                                          "note": "飛車は６八へ退く。歩を６四に打つ手は飛車の安全まで保証しない。",
+                                                                                                          "note": "▲６八飛と引けば角の利きから外れ、縦の利きで６四の歩も支えられます。",
+                                                                                                          "noteEn": "▲6八飛 leaves the bishop’s reach and still supports the pawn on 6d along the file.",
+                                                                                                          "ask": "飛車が角に狙われました。打った歩を後ろから支え続けられる、自陣の定位置はどこですか？",
+                                                                                                          "askEn": "The bishop attacks your rook. Which home post lets it keep supporting the dropped pawn from behind?",
                                                                                                           "child": {
                                                                                                            "id": "nb0_1",
                                                                                                            "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3Pb1p2/1p7/2P1P2P1/PP3PP1P/2SR1GSK1/LN1G3NL w Bp 1",
                                                                                                            "branches": [],
-                                                                                                           "comment": "後手にも角の持ち駒がある。歩打ちが先手飛車への角打ちより急ぐかを確認する。"
+                                                                                                           "comment": "後手にも角の持ち駒があります。歩打ちのほうが先手飛車への角打ちより速いかを確認します。",
+                                                                                                           "commentEn": "Gote holds a bishop too. Check whether Sente’s pawn drop is really faster than the bishop drop against the rook."
                                                                                                           }
                                                                                                          }
                                                                                                         ]
@@ -286,7 +335,8 @@
                                                                                                       {
                                                                                                        "usi": "8e8f",
                                                                                                        "kind": "alt",
-                                                                                                       "note": "後手が８六歩と突く。８筋にも歩の接点ができる。",
+                                                                                                       "note": "△８六歩で反撃です。放っておけば△８七歩成と成り込まれます。",
+                                                                                                       "noteEn": "△8六歩 is the counterattack. If ignored, △8七歩成 follows.",
                                                                                                        "child": {
                                                                                                         "id": "nb1_0",
                                                                                                         "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3P2p2/3R5/1pP1P2P1/PP3PP1P/2S2GSK1/LN1G3NL b Bbp 1",
@@ -294,7 +344,10 @@
                                                                                                          {
                                                                                                           "usi": "8g8f",
                                                                                                           "kind": "main",
-                                                                                                          "note": "先手が８六歩で後手の歩を取る一例。先手も歩を手にする。",
+                                                                                                          "note": "▲同歩で、と金を防ぎます。歩も一枚増えました。",
+                                                                                                          "noteEn": "▲同歩 prevents the promotion and gains another pawn.",
+                                                                                                          "ask": "後手は別の筋で飛車を働かせに来ました。と金を作られないように、どう応じますか？",
+                                                                                                          "askEn": "Gote is activating the rook on another file. How do you respond so that no pawn promotes there?",
                                                                                                           "child": {
                                                                                                            "id": "nb1_1",
                                                                                                            "sfen": "ln5nk/1r1sg2sl/p1p1ppgpp/3P2p2/3R5/1PP1P2P1/P4PP1P/2S2GSK1/LN1G3NL w BPbp 1",
@@ -302,12 +355,14 @@
                                                                                                             {
                                                                                                              "usi": "8b8f",
                                                                                                              "kind": "main",
-                                                                                                             "note": "８二飛が８六の歩を取り返す。後手の飛車は８六まで前進する。",
+                                                                                                             "note": "△同飛で後手の飛車も前に出ました。７六の歩に横から当たっているので、攻め合いの速さを比べる局面です。",
+                                                                                                             "noteEn": "△同飛 brings Gote’s rook forward too. It attacks the pawn on 7f from the side, so compare the speed of both attacks.",
                                                                                                              "child": {
                                                                                                               "id": "nb1_2",
                                                                                                               "sfen": "ln5nk/3sg2sl/p1p1ppgpp/3P2p2/3R5/1rP1P2P1/P4PP1P/2S2GSK1/LN1G3NL b BPb2p 1",
                                                                                                               "branches": [],
-                                                                                                              "comment": "６筋の歩打ちと同時に８筋の接点を数える。歩を取っても飛車が取り返すため、局面全体の手数で判断する。"
+                                                                                                              "comment": "６筋の歩打ちと同時に８筋の接点を数えます。歩を取っても飛車が取り返すため、局面全体の手数で判断します。",
+                                                                                                              "commentEn": "Count the eighth-file contact together with Sente’s pawn drop on the sixth file. Gote’s rook recaptures after Sente takes the pawn, so judge the position by the tempo of the whole board."
                                                                                                              }
                                                                                                             }
                                                                                                            ]
@@ -317,7 +372,8 @@
                                                                                                        }
                                                                                                       }
                                                                                                      ],
-                                                                                                     "comment": "交換後の持ち歩は６四に使える。しかし６三への成り込みだけを読むと、持ち角を５四に打たれる筋や８筋の突破を見落とす。穴熊を崩す前に、攻めと受けの手数を比べる。"
+                                                                                                     "comment": "交換後の持ち歩は６四に使えます。しかし６三への成り込みだけを読むと、持ち角を５四に打たれる筋や８筋の突破を見落とします。穴熊を崩す前に、攻めと受けの手数を比べます。",
+                                                                                                     "commentEn": "The pawn gained in the exchange has found a use on 6d. Do not look only at the promotion on 6c: Gote can drop a bishop on 5d or break through on the eighth file. Compare the speed of attack and defense before trying to dismantle the Anaguma."
                                                                                                     }
                                                                                                    }
                                                                                                   ]

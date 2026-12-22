@@ -2,8 +2,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { detectTesuji } from '../src/app/tesuji'
 import { applyUsi } from '../src/utils/shogi'
 
-type Node = { sfen: string; branches: { usi: string; kind: string; note?: string; child?: Node }[] }
-type Drill = { id: string; tesuji: string; en: string; explain: string; sfen: string; answer: string; from: string; note?: string }
+type Text = { ja: string; en: string }
+type Node = { sfen: string; branches: { usi: string; kind: string; note?: string; noteEn?: string; child?: Node }[] }
+type Drill = { id: string; tesuji: string; sfen: string; answer: string; from: Text; note?: Text }
 
 const out: Drill[] = []
 const seen = new Set<string>()
@@ -22,7 +23,15 @@ for (const dir of ['src/data/joseki', 'vendor/shiryu-joseki/src/data/joseki']) {
       for (const b of n.branches) {
         if (b.kind !== 'deviation') {
           const t = detectTesuji(n.sfen, b.usi)
-          if (t) add({ id: `book-${out.length}`, tesuji: t.ja, en: t.en, explain: t.explain, sfen: n.sfen, answer: b.usi, from: course.title, note: b.note })
+          if (t)
+            add({
+              id: `book-${out.length}`,
+              tesuji: t.ja,
+              sfen: n.sfen,
+              answer: b.usi,
+              from: { ja: course.title, en: course.titleEn ?? course.title },
+              note: b.note && b.noteEn ? { ja: b.note, en: b.noteEn } : undefined,
+            })
         }
         if (b.child) walk(b.child)
       }
@@ -57,7 +66,7 @@ for (const p of tsume) {
           '捨て駒の王手',
         ].includes(t.ja)
       )
-        add({ id: `tsume-${p.id}-${i}`, tesuji: t.ja, en: t.en, explain: t.explain, sfen, answer: usi, from: `詰将棋 ${p.mate}手詰 #${p.id}` })
+        add({ id: `tsume-${p.id}-${i}`, tesuji: t.ja, sfen, answer: usi, from: { ja: `詰将棋 ${p.mate}手詰 #${p.id}`, en: `Tsume in ${p.mate}, no. ${p.id}` } })
     }
     sfen = applyUsi(sfen, usi) ?? sfen
   })

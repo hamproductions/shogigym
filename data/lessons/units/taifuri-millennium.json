@@ -51,6 +51,10 @@
           "moves": [
             "7g7f"
           ],
+          "ask": {
+            "ja": "この囲いでは玉が８九に入るため、角と桂はその前に動きます。角の道を作る手はどれですか？",
+            "en": "In this castle the king ends up on ８九, so the bishop and knight must move first. Which move makes a path for the bishop?"
+          },
           "text": {
             "ja": "まず▲７六歩で角道を開けます。角道を開けるのは、居飛車でも対振り飛車でも共通の最初の一手です。",
             "en": "First ▲7六歩 opens the bishop diagonal. This is the shared first move against both Static and Ranging Rook."
@@ -159,6 +163,12 @@
             "7a7b",
             "8h6f"
           ],
+          "asks": {
+            "1": {
+              "ja": "このあと桂が７七へ跳び、玉が８九へ入ります。その前に角をどう動かしますか？",
+              "en": "A knight will jump to ７七 and the king will go to ８九. How do you move the bishop first?"
+            }
+          },
           "text": {
             "ja": "△７二銀に▲６六角。角を６六へ上げるのが、ミレニアム囲いの第一の特徴です。７七のマスを桂のために空けます。",
             "en": "△7二銀 is met by ▲6六角. Raising the bishop to 6f is the first feature of the Millennium Castle: it clears 7g for the knight."
@@ -224,9 +234,15 @@
             "8a7c",
             "7i8h"
           ],
+          "asks": {
+            "1": {
+              "ja": "８九の玉のすぐ上が空いています。左の銀でそこを守る手はどれですか？",
+              "en": "The square directly above your king on ８九 is empty. How does the left silver cover it?"
+            }
+          },
           "text": {
-            "ja": "△７三桂に▲８八銀。７九の銀を８八へ上げて、玉の斜め上に置きます。",
-            "en": "△7三桂 is met by ▲8八銀, lifting the silver from 7i to 8h, diagonally above the king."
+            "ja": "△７三桂に▲８八銀。７九の銀を８八へ上げて、玉のすぐ上に置きます。",
+            "en": "△7三桂 is met by ▲8八銀, lifting the silver from 7i to 8h, directly above the king."
           },
           "marks": {
             "last": "8h",
@@ -240,6 +256,12 @@
             "3b4c",
             "6i7i"
           ],
+          "asks": {
+            "1": {
+              "ja": "玉の隣の一段目がまだ薄い形です。左の金を使って骨組みを仕上げる手はどれですか？",
+              "en": "The back rank beside your king is still thin. Which move uses the left gold to complete the frame?"
+            }
+          },
           "text": {
             "ja": "△４三銀に▲７九金。金が７九へ入り、ここで囲いの骨組みが整いました。金と銀が斜めに連なる様子は美濃囲いに近く、藤井システムの△８五桂が来ても、素直に▲同桂と取ればよいわけです。",
             "en": "△4三銀 is met by ▲7九金, completing the basic skeleton of the Millennium Castle. The golds and silvers are arranged much like a Mino castle. Against the Fujii System knight jump to 8e, Sente simply takes with ▲同桂."
@@ -275,6 +297,12 @@
             "5a6b",
             "4h5i"
           ],
+          "asks": {
+            "1": {
+              "ja": "右の銀も囲いに加えます。５七へ上がると△６五歩で角の逃げ道がなくなるので、どう遠回りしますか？",
+              "en": "The right silver should join the castle. On ５七 it would leave the bishop without an escape after △６五歩, so which detour does it take?"
+            }
+          },
           "text": {
             "ja": "△６二玉に▲５九銀。５七ではなく５九へ引いた銀を、次に６八へ進めます。",
             "en": "△6二玉 is met by ▲5九銀. Rather than going up to 5g, the silver steps back to 5i and then heads for 6h."
@@ -329,21 +357,32 @@
         {
           "from": 13,
           "moves": [
-            "4c5d",
-            "4h5g",
-            "6d6e"
+            "4c5d"
           ],
           "text": {
-            "ja": "銀を５九ではなく▲５七銀と上げると、△６五歩と突かれた瞬間に６六の角が行き場を失います。銀を囲いへ寄せるときは、必ず５九から回ります。",
-            "en": "If the silver goes up with ▲5七銀 instead, △6五歩 leaves the bishop on 6f with nowhere to go. When adding the silver to the castle, always go via 5i."
+            "ja": "△５四銀と出て、後手は６五の地点をにらんでいます。△６五歩と突かれたときに、６六の角が下がれる道を残しておくことが大切です。",
+            "en": "With △5四銀 Gote is eyeing the square 6e. Sente has to keep a way back for the bishop on 6f in case △6五歩 comes."
           },
-          "marks": {
-            "last": "6e",
-            "boxes": [
-              "6f",
-              "5g"
-            ]
-          }
+          "steps": [
+            {
+              "moves": [
+                "4h5g",
+                "6d6e"
+              ],
+              "kind": "deviation",
+              "marks": {
+                "last": "6e",
+                "boxes": [
+                  "6f",
+                  "5g"
+                ]
+              },
+              "text": {
+                "ja": "銀を５九ではなく▲５七銀と上げると、△６五歩と突かれた瞬間に６六の角が行き場を失います。銀を囲いへ寄せるときは、必ず５九から回ります。",
+                "en": "If the silver goes up with ▲5七銀 instead, △6五歩 leaves the bishop on 6f with nowhere to go. When adding the silver to the castle, always go via 5i."
+              }
+            }
+          ]
         }
       ]
     },
@@ -405,6 +444,12 @@
             "6d6e",
             "6f5g"
           ],
+          "asks": {
+            "3": {
+              "ja": "歩が角に当たりました。次に２四をにらめる場所へ引く手はどれですか？",
+              "en": "A pawn attacks your bishop. Which retreat keeps ２四 in its sights?"
+            }
+          },
           "text": {
             "ja": "△８二玉に▲２五歩、そこで△６五歩と突かれたら、▲５七角と引きます。６六の角を５七へ引き、この位置から攻めに使っていきます。",
             "en": "△8二玉 is met by ▲2五歩, and when Gote pushes △6五歩, Sente retreats ▲5七角. The bishop falls back from 6f to 5g and attacks from there."
@@ -424,6 +469,12 @@
             "4d4e",
             "2e2d"
           ],
+          "asks": {
+            "1": {
+              "ja": "角の利きが飛車先に加わりました。飛車と角を協力させて戦いを始める手はどれですか？",
+              "en": "The bishop now helps on the rook's file. Which move starts a fight where rook and bishop work together?"
+            }
+          },
           "text": {
             "ja": "△４五歩に▲２四歩と仕掛けます。△同歩なら、角で２四の歩を取ります。",
             "en": "△4五歩 is met by the attack ▲2四歩. If Gote takes with △同歩, the bishop recaptures on 2d."

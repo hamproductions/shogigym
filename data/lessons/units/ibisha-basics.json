@@ -66,15 +66,16 @@
             "2f2e",
             "4a3b"
           ],
+          "ask": {
+            "ja": "飛車のいる筋で歩の取り合いを目指します。最初の一歩を進めてください。",
+            "en": "You are aiming for a pawn exchange on the rook’s own file. Take the first step toward it."
+          },
           "text": {
-            "ja": "先手歩は２五、後手金は３二です。後手角２二は２四へ動けません。この配置で２四の歩交換を進めます。",
+            "ja": "先手歩は２五、後手金は３二です。後手角２二は２四へ動けません。この配置で歩交換を進めます。",
             "en": "Sente’s pawn is on 2e and Gote’s gold on 3b. The bishop on 2b cannot move to 2d. Continue the pawn exchange from this position."
           },
           "marks": {
-            "last": "3b",
-            "boxes": [
-              "2d"
-            ]
+            "last": "3b"
           }
         },
         {
@@ -83,6 +84,10 @@
             "2c2d",
             "2h2d"
           ],
+          "ask": {
+            "ja": "後手の角は交換する升を守れません。歩をぶつけて交換を始めてください。",
+            "en": "Gote’s bishop cannot guard the exchange square. Start the trade by putting your pawn in contact with Gote’s."
+          },
           "text": {
             "ja": "▲２四歩、△同歩、▲同飛で、双方が歩を一枚ずつ持ちました。飛車は２四にいます。２四はまだ先手の成れる範囲ではありません。",
             "en": "▲2四歩, △同歩 and ▲同飛 give each side one pawn in hand. The rook reaches 2d, which is still outside Sente’s promotion zone."
@@ -134,6 +139,16 @@
             "2f2e",
             "2b3c"
           ],
+          "ask": {
+            "ja": "もう一度、飛車の筋の歩交換を目指します。先ほどと同じ出だしは何でしたか？",
+            "en": "Aim for the same exchange on the rook’s file once more. How did that opening begin?"
+          },
+          "asks": {
+            "2": {
+              "ja": "後手は角道を開けたところです。２三の歩へ交換を挑める距離まで、飛車の筋の圧力を強めてください。",
+              "en": "Gote has just opened the bishop's diagonal. Increase the pressure on the rook's file until you are close enough to challenge the pawn on 2c."
+            }
+          },
           "text": {
             "ja": "△３三角と上がった局面です。後手の角は３三から２四、１五へと斜めに利いています。この章では、角が２四を守っている点に注目しましょう。",
             "en": "After △3三角, the bishop on 3c covers the diagonal through 2d and 1e. Focus on its control of 2d when considering the pawn exchange."
@@ -150,33 +165,101 @@
         },
         {
           "moves": [
-            "2e2d",
-            "2c2d"
+            "7g7f",
+            "8c8d"
           ],
-          "text": {
-            "ja": "歩を取り合い、２四には後手歩が残りました。先手が飛車で取る前に、角３三から２四への斜めの利きを確認します。",
-            "en": "The pawn captures leave Gote’s pawn on 2d. Before recapturing with the rook, check the diagonal from the bishop on 3c to 2d."
+          "ask": {
+            "ja": "２四には相手の角が利いています。歩をぶつける前に、その角に対抗できる駒を働かせてください。",
+            "en": "The opponent's bishop covers 2d. Before offering the pawn, bring to life the piece that can deal with that bishop."
           },
           "marks": {
-            "last": "2d",
+            "last": "8d",
+            "arrows": [
+              "8h3c"
+            ],
             "boxes": [
               "2d"
             ]
+          },
+          "text": {
+            "ja": "▲７六歩と角道を開けます。２四には角の利きがあるので、今は歩をぶつけません。先手の角が３三の角と向かい合い、次に交換を狙えるようになりました。",
+            "en": "▲7六歩 opens the bishop line. The bishop guards 2d, so Sente does not offer the pawn yet. Sente's bishop now faces the one on 3c and can trade it off next."
           }
         },
         {
           "moves": [
-            "2h2d",
-            "3c2d"
+            "8h3c+",
+            "2a3c",
+            "7i8h",
+            "4a3b"
           ],
-          "text": {
-            "ja": "▲同飛に△同角で後手が飛車を取りました。飛車の移動自体は合法ですが、この取り返しがあります。歩を取る利益だけでなく、移動先で取られる駒も数えて判断します。",
-            "en": "After ▲同飛, △同角 captures the rook. The rook move is legal, but allows this recapture. Count what can be lost on the destination square as well as the pawn gained."
+          "ask": {
+            "ja": "２四を守っている駒を、盤の上から消す方法があります。どう指しますか？",
+            "en": "There is a way to remove the piece that guards 2d from the board. What do you play?"
           },
           "marks": {
-            "last": "2d"
+            "boxes": [
+              "2d"
+            ],
+            "last": "3b"
           },
-          "kind": "deviation"
+          "text": {
+            "ja": "▲３三角成と交換しました。後手は桂で取り返すしかなく、２四を守る駒がいなくなりました。▲８八銀は、角がいなくなった８筋を守る手です。",
+            "en": "▲3三角成 trades the bishops. Gote can recapture only with the knight, and nothing guards 2d any more. ▲8八銀 then looks after the eighth file, which the bishop has left."
+          }
+        },
+        {
+          "moves": [
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "P*2c",
+            "2d2h"
+          ],
+          "ask": {
+            "ja": "２四を見張っていた角はもういません。最初にやりたかったことを実行してください。",
+            "en": "The bishop that watched 2d is gone. Now carry out what you wanted to do at the start."
+          },
+          "marks": {
+            "last": "2h",
+            "boxes": [
+              "2d"
+            ]
+          },
+          "text": {
+            "ja": "守りが消えたので、今度は▲２四歩が成り立ちます。△同歩▲同飛と進んでも飛車を取る駒はなく、△２三歩に▲２八飛と戻って、歩を一枚持ち駒にできました。",
+            "en": "With the guard gone, ▲2四歩 works. After △同歩 ▲同飛 nothing can take the rook. Sente meets △2三歩 with ▲2八飛 and has gained a pawn in hand."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "2e2d",
+            "2c2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "守りを消さずに▲２四歩と突いた場合です。△同歩と取られ、２四には後手の歩が残りました。角３三から２四への利きがあるため、飛車で取り返せず、歩を一枚損しています。",
+            "en": "Here Sente plays ▲2四歩 without removing the guard. After △同歩 a Gote pawn stands on 2d. The bishop on 3c covers that square, so the rook cannot recapture and Sente has simply lost a pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2h2d",
+                "3c2d"
+              ],
+              "text": {
+                "ja": "それでも▲同飛と取ると、△同角で飛車を取られます。歩を取る利益だけでなく、移動先で取られる駒も数えて判断します。",
+                "en": "If Sente recaptures with ▲同飛 anyway, △同角 takes the rook. Count what can be lost on the destination square as well as the pawn gained."
+              },
+              "marks": {
+                "last": "2d"
+              },
+              "kind": "deviation"
+            }
+          ]
         }
       ]
     },
@@ -191,14 +274,18 @@
       "steps": [
         {
           "text": {
-            "ja": "角の道は、自分の歩や銀でも止まります。ここでは７七を空ける手と、その先の６六を歩でふさぐ手を比べます。",
-            "en": "Your own pawns and silvers can block the bishop. Compare clearing 7g with placing a pawn farther along the diagonal on 6f."
+            "ja": "角の道は、自分の歩や銀でも止まります。ここでは目の前の道を空ける手と、その先を歩でふさぐ手を比べます。",
+            "en": "Your own pawns and silvers can block the bishop. Compare clearing the square in front of it with placing a pawn farther along the diagonal."
           }
         },
         {
           "moves": [
             "7g7f"
           ],
+          "ask": {
+            "ja": "８八の角は自分の歩に止められています。盤の中央へ利きを通すには、どの歩を動かしますか？",
+            "en": "Your own pawns shut in the bishop on 8h. Which one must move for it to reach the center?"
+          },
           "text": {
             "ja": "▲７六歩で７七が空き、角８八から７七・６六・５五を通る道が開きました。相手の角２二までは、まだ後手歩３三が道を止めています。",
             "en": "▲7六歩 clears 7g, opening the path from bishop 8h through 7g, 6f and 5e. Gote’s pawn on 3c still blocks the path farther along toward bishop 2b."
@@ -215,6 +302,12 @@
             "3c3d",
             "6g6f"
           ],
+          "asks": {
+            "1": {
+              "ja": "後手も角道を開け、角同士が直接向かい合いました。すぐに角を交換されないよう、斜めの道を歩でふさいでください。",
+              "en": "Gote has opened its line too, and the bishops now face each other directly. Use a pawn to block the diagonal so the bishops cannot be traded at once."
+            }
+          },
           "text": {
             "ja": "後手が３四歩と動いたあと、先手は６六歩で角道を止めました。角８八と角２二は直接取り合えなくなりました。これだけで他の筋の攻めまで防げるわけではありません。",
             "en": "After Gote opens with △3四歩, Sente blocks the diagonal with ▲6六歩. The bishops on 8h and 2b can no longer capture one another directly. This does not prevent attacks on other files."
@@ -250,15 +343,18 @@
             "7g7f",
             "8d8e"
           ],
+          "ask": {
+            "ja": "居飛車らしく、飛車の利きを前へ伸ばす手から始めます。どの歩を突きますか？",
+            "en": "Begin in Static Rook style by giving the rook more room ahead. Which pawn do you push?"
+          },
           "text": {
-            "ja": "先手歩は２六と７六、後手歩は８五です。先手角８八の斜めの道は開きましたが、後手歩３三はまだ残っています。次に金を７八へ置きます。",
-            "en": "Sente has pawns on 2f and 7f, and Gote has a pawn on 8e. Sente’s bishop diagonal has opened, while Gote’s pawn remains on 3c. Next place the gold on 7h."
+            "ja": "先手歩は２六と７六、後手歩は８五です。先手角８八の斜めの道は開きましたが、後手歩３三はまだ残っています。次は、角を守る駒を用意します。",
+            "en": "Sente has pawns on 2f and 7f, and Gote has a pawn on 8e. Sente’s bishop diagonal has opened, while Gote’s pawn remains on 3c. Next prepare a defender for the bishop."
           },
           "marks": {
             "last": "8e",
             "boxes": [
-              "8h",
-              "7h"
+              "8h"
             ]
           }
         },
@@ -269,6 +365,10 @@
             "7i6h",
             "4c4d"
           ],
+          "ask": {
+            "ja": "左の銀が動くと、８八の角の守りが外れます。その前に、別の駒で角を支える手はどれですか？",
+            "en": "Once the left silver moves, the bishop on 8h loses its protector. Which other piece can take over that duty first, and how?"
+          },
           "text": {
             "ja": "▲７八金で角８八を守ってから、▲６八銀と左銀を動かしました。後手が角道を開けた時点でも、△８八角成には金で取り返せます。この例では後手が４四歩で角道を止めます。",
             "en": "▲7八金 protects bishop 8h before ▲6八銀 develops the left silver. After Gote opens the diagonal, the gold can recapture △8八角成. In this line Gote instead closes the diagonal with △4四歩."
@@ -292,6 +392,10 @@
             "6h7g",
             "3b3c"
           ],
+          "ask": {
+            "ja": "左の銀を囲いへ進める前に、自分の歩でも角の斜めの道を閉じておきます。どの歩を突きますか？",
+            "en": "Before the left silver joins the castle, close the bishop diagonal with a pawn of your own. Which one?"
+          },
           "text": {
             "ja": "▲６六歩で道を止め、左銀が６八から７七へ進みました。金７八が銀７七も守ります。玉はまだ５九なので、これは囲いの途中です。完成形の金銀と玉の配置は、矢倉の講座で続けます。",
             "en": "▲6六歩 blocks the diagonal, then the left silver develops from 6h to 7g. Gold 7h also protects that silver. The king is still on 5i, so the castle remains incomplete. Continue with the final gold, silver and king arrangement in the Yagura course."
@@ -330,8 +434,12 @@
             "2f2e",
             "8d8e"
           ],
+          "ask": {
+            "ja": "相居飛車のどの戦型でも、飛車は元の筋で使います。その方針を示す初手を指してください。",
+            "en": "Every Double Static Rook opening uses the rook on its original file. Play a first move that shows this plan."
+          },
           "text": {
-            "ja": "２五と８五に両軍の歩があります。７七・６六・５五を通る角８八の斜めに、自分の駒はありません。次は先手が２二の角を取る例です。ここから角交換以外の手を選ぶこともできます。",
+            "ja": "２五と８五に両軍の歩があります。７七・６六・５五を通る角８八の斜めに、自分の駒はありません。次は先手から角を交換する例です。ここから角交換以外の手を選ぶこともできます。",
             "en": "Both rook pawns have advanced to 2e and 8e, and both bishop diagonals are open. This example continues with Sente exchanging bishops. The current arrangement does not force a single continuation."
           },
           "marks": {
@@ -350,6 +458,10 @@
             "2b3c",
             "8h7g"
           ],
+          "ask": {
+            "ja": "開いた斜めの筋で、角同士が向かい合っています。先手から成って交換を始めてください。",
+            "en": "The two bishops face each other along an open diagonal. Start the exchange yourself, promoting as you take."
+          },
           "text": {
             "ja": "▲２二角成に△同銀で、双方が角を持ちました。そのあと銀を７七と３三へ運びます。盤上から角が消えても、持ち駒から打てるため、自陣の空き升も確認します。",
             "en": "▲2二角成 and △同銀 give both sides a bishop in hand. The silvers then develop to 7g and 3c. Bishops leaving the board can return as drops, so inspect empty squares in your own camp."
@@ -376,17 +488,17 @@
             "2e2d",
             "2c2d",
             "2h2d",
+            "P*2c",
+            "2d2h",
             "8e8f",
             "8g8f",
             "8b8f",
-            "2d2h",
-            "P*2c",
             "P*8g",
             "8f8b"
           ],
           "text": {
-            "ja": "相掛かりの出だしの一例です。２筋と８筋で歩を取り合い、双方の飛車を引きました。双方に歩が一枚ずつあり、角道はまだ開いていません。このあと角道を開く選択もあります。",
-            "en": "This Aigakari example exchanges pawns on the second and eighth files, then retreats both rooks. Each side holds one pawn and neither bishop diagonal has opened yet. Opening those diagonals later remains possible."
+            "ja": "相掛かりの出だしの一例です。先手が２筋で歩を交換し、△２三歩に飛車を引いてから、後手も８筋で歩を交換します。△８六歩には▲同歩と応じ、△同飛には▲８七歩と打って受けます。双方に歩が一枚ずつあり、角道はまだ開いていません。このあと角道を開く選択もあります。",
+            "en": "This is one Aigakari opening. Sente exchanges pawns on the second file and retreats the rook after △2三歩, and then Gote exchanges on the eighth file. Sente answers △8六歩 with ▲同歩, and △同飛 with the drop ▲8七歩. Each side holds one pawn and neither bishop diagonal has opened yet. Opening those diagonals later remains possible."
           },
           "kind": "alt"
         },
@@ -430,6 +542,10 @@
             "2g2f",
             "3c3d"
           ],
+          "ask": {
+            "ja": "後手に作戦を選ばせる出だしです。先手は飛車の筋から攻める意思を見せてください。",
+            "en": "This opening asks Gote to choose a plan. Show that Sente intends to attack along the rook’s file."
+          },
           "text": {
             "ja": "△３四歩で後手の角道を開きました。先手歩は２六、角は８八です。先手が次に何を動かすかで角同士が向かい合う時期も変わります。",
             "en": "△3四歩 opens Gote’s bishop diagonal. Sente’s pawn is on 2f and bishop on 8h. Sente’s next move affects when the bishops face one another."
@@ -443,6 +559,10 @@
             "2f2e",
             "2b3c"
           ],
+          "ask": {
+            "ja": "同じ筋の歩をさらに伸ばすと、次に歩交換を見せられます。後手に受けを問いかけてください。",
+            "en": "Push further on the same file so that a pawn exchange becomes possible next. Make Gote decide how to defend."
+          },
           "text": {
             "ja": "△３三角は２四を守る選択です。先手が２四で歩を取り合ってから飛車を進めると、この角に取られます。後手が別の駒組みを選ぶ手順もあります。",
             "en": "△3三角 is one way to guard 2d. A pawn exchange followed by a rook advance to 2d would allow this bishop to capture. Gote may also choose other development sequences."
@@ -462,6 +582,10 @@
             "7g7f",
             "3a2b"
           ],
+          "ask": {
+            "ja": "今度は自分の角も働かせ、３三の角と向かい合わせます。どの歩を進めますか？",
+            "en": "Now bring your own bishop into play so that it faces the one on 3c. Which pawn move does that?"
+          },
           "text": {
             "ja": "そのあと先手が▲７六歩と角道を開けてきたら△２二銀。角交換の形を受け入れる構えです。先手が角を交換してくれば角換わりになります。",
             "en": "When Sente opens the bishop line with ▲7六歩, Gote plays △2二銀. This accepts a bishop trade. If Sente trades bishops, it becomes Kakugawari."
@@ -547,6 +671,16 @@
             "8b4b",
             "2g2f"
           ],
+          "ask": {
+            "ja": "棒銀では、銀が歩の後ろから飛車の筋を上がっていきます。先頭に立つ歩を進めてください。",
+            "en": "In Climbing Silver, the silver follows a pawn up the rook’s file. Advance the pawn that will lead the way."
+          },
+          "asks": {
+            "4": {
+              "ja": "後手の角が２四を守り、飛車と歩だけでは交換がうまくいきません。２七から攻めに加わる駒を、まずどう動かしますか？",
+              "en": "Gote's bishop guards 2d, so the rook and pawn alone cannot force a good exchange. How do you start moving the piece that will join the attack through 2g?"
+            }
+          },
           "text": {
             "ja": "右銀が３八・２七・２六へ進む棒銀です。歩２五、銀２六、飛車２八が並びました。後手角３三は２四を守り、飛車は４二へ動いています。２五には自分の歩がいるので、銀は今すぐその升へ進めません。",
             "en": "Climbing Silver develops the right silver through 3h and 2g to 2f. Pawn 2e, silver 2f and rook 2h share a file. Gote’s bishop on 3c guards 2d and the rook has moved to 4b. Sente’s own pawn prevents the silver from immediately entering 2e."
