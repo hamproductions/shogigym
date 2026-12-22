@@ -78,10 +78,10 @@ export const PlateBox = styled('div', {
     _compact: {
       '.app-shell[data-drawer-open] &': { display: 'none' },
       '.app-board-wrap[data-eval] &': { left: '2' },
-      '.app-shell[data-drawer-open] .app-board-wrap &': { '&.top': { display: 'flex' } },
+      '.app-shell[data-drawer-open] .app-board-wrap &': { '&.top:has([role=timer])': { display: 'flex' } },
       '.app-board-wrap:has(> [data-banner]) &': { '&.top': { visibility: 'hidden' } },
     },
-    _short: { fontSize: 'xs', py: '0' },
+    _short: { fontSize: 'xs', py: '0', '&:not(:has([role=timer]))': { display: 'none' } },
   },
   variants: {
     placement: {

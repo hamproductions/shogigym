@@ -1,0 +1,205 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { styled } from 'styled-system/jsx'
+import { spellMarks } from '@/utils/notation'
+import { useGlide } from '@/app/hooks/useGlide'
+import { FlipMarks, SideMark } from '@/app/ui/SideMark'
+
+export function ModeBarHeading({
+  seal,
+  title,
+  instruction,
+  note,
+  ply,
+  lastMove,
+  turn,
+  flipped,
+  busy,
+  wideMove,
+  turnCompactOnly,
+  taskBelow,
+}: {
+  seal: ReactNode
+  title: string
+  instruction: string
+  note?: ReactNode
+  ply: string
+  lastMove?: string
+  turn: 'sente' | 'gote'
+  flipped?: boolean
+  busy?: boolean
+  wideMove?: boolean
+  turnCompactOnly?: boolean
+  taskBelow?: boolean
+}) {
+  const { t, i18n } = useTranslation()
+  const [before, after] = t('app.toMove', { side: '\u0001' }).split('\u0001')
+  return (
+    <styled.div
+      className="app-modebar-heading"
+      data-task-below={taskBelow || undefined}
+      display="contents"
+      css={{ '[data-in-panel] > &': { w: '100%', minW: '0', display: 'flex', alignItems: 'center', gap: '2.5' } }}
+      _compact={{
+        order: '-1',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '2',
+        m: 'var(--stage-gutter) var(--stage-gutter) 0',
+        p: '1.5',
+        borderRadius: 'lg',
+        bg: 'overlay',
+        boxShadow: 'inset 0 0 0 1px {colors.border}',
+        '[data-sheet-up] &': { display: 'none' },
+        '&[data-task-below]': { display: 'none' },
+      }}
+    >
+      <styled.span
+        flex="none"
+        display="grid"
+        placeItems="center"
+        minW="48px"
+        h="48px"
+        p="0 {spacing.2}"
+        borderRadius="md"
+        bg="var(--mode, {colors.accent})"
+        color="mode.ink"
+        fontFamily="mincho"
+        fontWeight="heavy"
+        fontSize="lg"
+        letterSpacing="seal"
+        _compact={{ minW: '32px', h: '32px', fontSize: 'sm' }}
+        _short={{ minW: '30px', h: '30px', fontSize: 'sm' }}
+        css={{ '[data-in-panel] &': { minW: '36px', h: '36px', fontSize: 'md' } }}
+      >
+        {seal}
+      </styled.span>
+      <styled.span flex="1" minW="0" display="flex" flexDirection="column" _compact={{ flex: '1 1 0' }}>
+        <styled.strong
+          overflow="hidden"
+          textOverflow="ellipsis"
+          whiteSpace="nowrap"
+          fontFamily="mincho"
+          fontWeight="heavy"
+          fontSize="lg"
+          lineHeight="snug"
+          _compact={{ display: 'block', fontSize: 'sm' }}
+          _short={{ fontSize: 'md' }}
+          css={{ '[data-in-panel] &': { fontSize: 'md', whiteSpace: 'normal', lineClamp: '2' } }}
+        >
+          <FlipMarks flipped={flipped}>{title}</FlipMarks>
+        </styled.strong>
+        <styled.span
+          overflow="hidden"
+          textOverflow="ellipsis"
+          whiteSpace="nowrap"
+          color="fg.muted"
+          fontSize="sm"
+          _compact={{ display: 'none' }}
+          _short={{ display: 'none' }}
+          role="status"
+          aria-busy={busy}
+        >
+          {note ?? <FlipMarks flipped={flipped}>{instruction}</FlipMarks>}
+        </styled.span>
+      </styled.span>
+      <styled.span
+        className="app-lastmove"
+        flex="none"
+        w={wideMove ? 'max-content' : '9em'}
+        maxW={wideMove ? '50%' : undefined}
+        display="flex"
+        flexDirection="column"
+        alignItems="flex-end"
+        lineHeight="tight"
+        _compact={{ gap: '0', w: wideMove ? 'max-content' : '8em', ml: 'auto' }}
+        css={{ '[data-in-panel] &': { w: 'auto', maxW: '45%' } }}
+      >
+        <styled.span
+          color="fg.muted"
+          fontSize="2xs"
+          visibility={lastMove || !turnCompactOnly ? undefined : 'hidden'}
+          _compact={{ display: 'block' }}
+          _short={{ display: 'none' }}
+        >
+          {ply}
+        </styled.span>
+        <styled.strong
+          maxW="100%"
+          overflow={wideMove ? 'visible' : 'hidden'}
+          textOverflow={wideMove ? 'clip' : 'ellipsis'}
+          whiteSpace={wideMove ? 'normal' : 'nowrap'}
+          textAlign={wideMove ? 'right' : undefined}
+          overflowWrap={wideMove ? 'anywhere' : undefined}
+          fontFamily="mincho"
+          fontWeight="heavy"
+          fontSize="xl"
+          color="highlight"
+          _compact={{ fontSize: 'md' }}
+          _short={{ fontSize: 'md' }}
+          title={lastMove && spellMarks(lastMove, i18n.language)}
+        >
+          {lastMove ? <FlipMarks flipped={flipped}>{lastMove}</FlipMarks> : '\u00a0'}
+        </styled.strong>
+        <styled.span
+          color="fg.muted"
+          fontSize="xs"
+          visibility={turnCompactOnly ? 'hidden' : undefined}
+          _compact={{ display: 'block', visibility: 'visible' }}
+          _short={{ display: 'none' }}
+        >
+          {before}
+          <SideMark side={turn} flipped={flipped} />
+          {after}
+        </styled.span>
+      </styled.span>
+    </styled.div>
+  )
+}
+
+export function EvalChip({ rate, barShown, flipped }: { rate: number; barShown: boolean; flipped?: boolean }) {
+  const { t, i18n } = useTranslation()
+  const fill = useGlide<HTMLSpanElement>('width', rate * 100)
+  return (
+    <styled.span
+      display="inline-flex"
+      alignItems="center"
+      gap="2"
+      p="{spacing.1} {spacing.2.5}"
+      borderRadius="md"
+      bg="surface.2"
+      fontSize="sm"
+      whiteSpace="nowrap"
+      _compact={{
+        order: '3',
+        flex: '1',
+        h: '28px',
+        p: '{spacing.1} {spacing.2}',
+        '&[data-bar]': { display: 'inline-flex' },
+        '[data-sheet-up] &': { h: '6px', p: '0', borderRadius: '0', '& > :not([data-meter])': { display: 'none' } },
+      }}
+      css={{ '&[data-bar]': { display: 'none' } }}
+      data-bar={barShown || undefined}
+      title={spellMarks(t('app.winChance', { value: Math.round(rate * 100), value2: 100 - Math.round(rate * 100) }), i18n.language)}
+    >
+      <styled.span color="fg.muted" fontSize="xs" _compact={{ display: 'inline' }}>
+        {t('app.winChanceShort')}
+      </styled.span>
+      <styled.span
+        data-meter
+        position="relative"
+        w="160px"
+        h="14px"
+        borderRadius="full"
+        bg="meter.track"
+        overflow="hidden"
+        _compact={{ flex: '1', w: 'auto', h: '12px', '[data-sheet-up] &': { h: '6px', borderRadius: '0' } }}
+      >
+        <styled.span ref={fill} position="absolute" inset="0 auto 0 0" bg="meter.fill" style={{ width: `${rate * 100}%` }} />
+      </styled.span>
+      <styled.b minW="56px" fontSize="md" fontVariantNumeric="tabular-nums" _compact={{ minW: '0' }}>
+        <SideMark side={rate >= 0.5 ? 'sente' : 'gote'} flipped={flipped} /> {Math.round(Math.max(rate, 1 - rate) * 100)}%
+      </styled.b>
+    </styled.span>
+  )
+}

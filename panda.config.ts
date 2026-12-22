@@ -98,7 +98,7 @@ export default defineConfig({
             md: { value: '32px' },
             lg: { value: '44px' },
           },
-          rail: { value: '76px' },
+          rail: { value: '72px' },
         },
         easings: {
           out: { value: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },

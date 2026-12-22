@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync, realpathSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import pandacss from '@pandacss/vite'
 import { reactRouter } from '@react-router/dev/vite'
@@ -13,6 +14,23 @@ const crossOriginIsolation = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 }
 
+function renderVersion() {
+  const root = fileURLToPath(new URL('.', import.meta.url))
+  const hash = createHash('sha256').update(readFileSync(`${root}node_modules/three/package.json`))
+  const add = (dir: string, content: boolean) => {
+    for (const name of readdirSync(`${root}${dir}`, { recursive: true, encoding: 'utf8' }).sort()) {
+      const file = `${root}${dir}/${name}`
+      const stat = statSync(file)
+      if (stat.isFile()) hash.update(name).update(content ? readFileSync(file) : String(stat.size))
+    }
+  }
+  add('src/rendering', true)
+  add('src/appearance', true)
+  add('public/pieces', false)
+  add('public/boards', false)
+  return hash.digest('hex').slice(0, 12)
+}
+
 const isolationHeaders = (): Plugin => ({
   name: 'cross-origin-isolation',
   enforce: 'pre',
@@ -24,6 +42,14 @@ const isolationHeaders = (): Plugin => ({
   },
 })
 
+const fontFaces = (css: string) => css.split(/(?=\/\*[^*]*\*\/\s*@font-face)/).filter((face) => face.includes('@font-face'))
+
+function interleavedWeights(css: string, file: string) {
+  if (!css.includes('@font-face') || !/@fontsource[\\/]zen-kaku-gothic-new[\\/]400\.css$/.test(file)) return css
+  const weights = [css, ...['500', '700'].map((weight) => readFileSync(file.replace(/400\.css$/, `${weight}.css`), 'utf8'))].map(fontFaces)
+  return weights[0].flatMap((_, index) => weights.map((faces) => faces[index])).join('\n')
+}
+
 const woff2Only = (): Plugin => ({
   name: 'woff2-only',
   enforce: 'pre',
@@ -31,7 +57,7 @@ const woff2Only = (): Plugin => ({
     const file = id.split('?')[0]
     if (!file.includes('@fontsource') || !file.endsWith('.css')) return
     const stable = /@fontsource[\\/](zen-kaku-gothic-new|shippori-mincho-b1)[\\/]/.test(file)
-    const css = code.replace(/,\s*url\([^)]*\.woff\) format\('woff'\)/g, '')
+    const css = interleavedWeights(code, file).replace(/,\s*url\([^)]*\.woff\) format\('woff'\)/g, '')
     return stable ? css.replace(/font-display:\s*swap/g, 'font-display: optional') : css
   },
 })
@@ -52,6 +78,7 @@ type IndexCourse = {
   root: IndexNode & { id: string }
   source?: string
   goalFormation?: string
+  ideas?: unknown
   mySide: string
   userSide?: string
   opponentStrategy: string
@@ -70,7 +97,7 @@ function trainableOf(root: IndexNode, leadIn = 0) {
   return trainable
 }
 
-function indexCourse({ root, source: _source, goalFormation: _goal, ...course }: IndexCourse, file: string, withLine = true) {
+function indexCourse({ root, source: _source, goalFormation: _goal, ideas: _ideas, ...course }: IndexCourse, file: string, withLine = true) {
   const mainLine: string[] = []
   for (let node: IndexNode | null | undefined = withLine ? root : null; node;) {
     const next: (IndexNode['branches'][number] & { usi: string }) | undefined =
@@ -197,6 +224,7 @@ const courseIndex = (): Plugin => {
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
+  define: { __RENDER_VERSION__: JSON.stringify(renderVersion()) },
   resolve: {
     dedupe: ['three'],
     alias: {

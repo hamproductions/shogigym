@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react'
 import { reviewMove } from '@/utils/analysis'
 import { engineSupported, scoreToCp } from '@/utils/engine'
 import { isBookMove, strip } from '@/utils/book'
+import { SUSPECT } from '@/utils/coach/moments'
 import { toSente } from '@/utils/notation'
 import { colorSide, positionOf, type Side } from '@/utils/shogi'
-import { cachedReview, rememberReview } from '@/app/memory'
+import { cachedReview, knownReview, rememberDraft, rememberReview } from '@/app/memory'
 
-export type RatingProgress = { done: number; total: number }
+const QUICK = 90
+const QUICK_FROM = 12
+
+export type RatingProgress = { done: number; total: number; quick?: boolean }
 
 type Options = {
   enabled: boolean
@@ -34,23 +38,32 @@ export function useAutoRate({ enabled, sfens, moves, allSides, userSide, cursor,
     let cancelled = false
     const controller = new AbortController()
     const timer = setTimeout(async () => {
-      for (let n = 0; n < todo.length && !cancelled; n++) {
-        const i = todo[n]
-        setState({ key, progress: { done: n, total: todo.length } })
-        try {
-          const review = await reviewMove(sfens[i], list[i], {
-            movetime: 400,
-            inBook: await isBookMove(sfens[i], list[i]),
-            idle: true,
-            signal: controller.signal,
-          })
-          if (cancelled) return
-          rememberReview(sfens[i], list[i], review)
-          onScore(strip(sfens[i]), scoreToCp(toSente(review.before, colorSide(positionOf(sfens[i]).color))))
-          if (sfens[i + 1]) onScore(strip(sfens[i + 1]), scoreToCp(toSente(review.after, colorSide(positionOf(sfens[i]).color))))
-        } catch {
-          break
+      const rate = async (i: number, movetime: number, remember: typeof rememberReview) => {
+        const review = await reviewMove(sfens[i], list[i], { movetime, inBook: await isBookMove(sfens[i], list[i]), idle: true, signal: controller.signal })
+        if (cancelled) return
+        const mover = colorSide(positionOf(sfens[i]).color)
+        remember(sfens[i], list[i], review)
+        onScore(strip(sfens[i]), scoreToCp(toSente(review.before, mover)))
+        if (sfens[i + 1]) onScore(strip(sfens[i + 1]), scoreToCp(toSente(review.after, mover)))
+      }
+      const loss = (i: number) => {
+        const known = knownReview(sfens[i], list[i])?.loss ?? 0
+        return known >= SUSPECT ? known : 0
+      }
+      try {
+        const quick = allSides && todo.length >= QUICK_FROM ? todo.filter((i) => !knownReview(sfens[i], list[i])) : []
+        for (let n = 0; n < quick.length && !cancelled; n++) {
+          setState({ key, progress: { done: list.length - quick.length + n, total: list.length, quick: true } })
+          await rate(quick[n], QUICK, rememberDraft)
         }
+        const deep = [...todo].sort((a, b) => loss(b) - loss(a) || a - b)
+        for (let n = 0; n < deep.length && !cancelled; n++) {
+          setState({ key, progress: { done: n, total: deep.length } })
+          await rate(deep[n], 400, rememberReview)
+        }
+      } catch {
+        if (!cancelled) setState(null)
+        return
       }
       if (!cancelled) setState(null)
     }, 600)

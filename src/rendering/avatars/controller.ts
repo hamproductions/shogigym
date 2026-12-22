@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { VRMLoaderPlugin, VRMUtils, type VRM } from '@pixiv/three-vrm'
 import { Color } from 'tsshogi'
 import { TABLE_H } from '@/utils/roomMetrics'
@@ -163,6 +163,28 @@ function patchFade(material: THREE.Material, uniforms: Fade) {
   material.customProgramCacheKey = () => `${key()}|avatarFadeProximity`
 }
 
+function decodeEmbeddedImages(parser: GLTFParser) {
+  const load = parser.loadImageSource.bind(parser)
+  const decoded = new Map<number, Promise<THREE.Texture>>()
+  parser.loadImageSource = (index, loader) => {
+    const source = parser.json.images[index]
+    if (!(loader instanceof THREE.ImageBitmapLoader) || source.bufferView === undefined) return load(index, loader)
+    const known = decoded.get(index)
+    if (known) return known.then((texture) => texture.clone())
+    const image = (parser.getDependency('bufferView', source.bufferView) as Promise<ArrayBuffer>)
+      .then((buffer) => createImageBitmap(new Blob([buffer], { type: source.mimeType }), { ...loader.options, colorSpaceConversion: 'none' }))
+      .then((bitmap) => {
+        const texture = new THREE.Texture(bitmap)
+        texture.needsUpdate = true
+        Object.assign(texture.userData, source.extras, { mimeType: source.mimeType })
+        return texture
+      })
+    decoded.set(index, image)
+    return image
+  }
+  return { name: 'decode_embedded_images' }
+}
+
 async function loadVrm(loader: GLTFLoader, url: string, uniforms: Fade) {
   const gltf = await loader.loadAsync(url)
   const vrm = gltf.userData.vrm as VRM
@@ -193,6 +215,7 @@ function seats(options: AvatarOptions): Record<Color, Seat> {
 
 export async function createAvatars(options: AvatarOptions): Promise<AvatarController> {
   const loader = new GLTFLoader()
+  loader.register(decodeEmbeddedImages)
   loader.register((parser) => new VRMLoaderPlugin(parser))
   const { root, camera } = options
   const random = options.random ?? Math.random

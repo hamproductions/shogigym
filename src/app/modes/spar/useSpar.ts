@@ -139,7 +139,7 @@ export function useSpar(
       session.setGame({ start, moves })
       session.setCursor(first)
       openInAnalyze(t('app.yourGameVsTheAi'), moves.join(' '))
-      setTab('moves')
+      setTab('report')
       onOpenAnalyze?.()
     }
     run()

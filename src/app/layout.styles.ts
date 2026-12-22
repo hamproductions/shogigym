@@ -31,7 +31,7 @@ export const ShellBase = styled('div', {
     lineHeight: 'normal',
     overflow: 'hidden',
     _before: { ...seigaiha },
-    _compact: { gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'auto minmax(0, 1fr)' },
+    _compact: { gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'minmax(0, 1fr) auto auto' },
   },
 })
 
@@ -44,9 +44,11 @@ export const AppShell = styled(ShellBase, {
       '&[data-panel-hidden]:not([data-fs])': { gridTemplateColumns: 'minmax(0, 1fr)' },
       '&[data-drawer-open]': { pb: '0' },
       '&[data-drawer-open]:not([data-fs]):not([data-sheet-set])': {
-        gridTemplateRows: 'auto minmax(0, 1fr) max(30dvh, calc(100dvh - 57px - min(516px, 131vw)))',
+        gridTemplateRows: 'minmax(0, 1fr) max(34dvh, calc(100dvh - 62px - 128vw)) auto',
       },
-      '&[data-drawer-open][data-sheet-set]': { gridTemplateRows: 'auto minmax(0, 1fr) calc(var(--sheet-h) * 1dvh)' },
+      '&[data-focus]:not([data-fs]):not([data-sheet-set])': { gridTemplateRows: 'minmax(0, 1fr) max(34dvh, calc(100dvh - 62px - 128vw)) 56px' },
+      '&[data-drawer-open][data-sheet-set]:not([data-focus])': { gridTemplateRows: 'minmax(0, 1fr) calc(var(--sheet-h) * 1dvh) auto' },
+      '&[data-focus][data-sheet-set]': { gridTemplateRows: 'minmax(0, 1fr) calc(var(--sheet-h) * 1dvh) 56px' },
     },
     _short: {
       '--rail-w': '52px',

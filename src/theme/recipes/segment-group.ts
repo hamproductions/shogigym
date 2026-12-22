@@ -37,14 +37,6 @@ export const segmentGroup = defineSlotRecipe({
         focusVisibleRing: 'outside',
       },
       '@media (pointer: coarse)': { minH: '10' },
-      '& [data-part=item-text] span': {
-        color: 'fg.muted',
-        ms: '1',
-      },
-      '&[data-state=checked] [data-part=item-text] span': {
-        color: 'inherit',
-        opacity: '0.75',
-      },
     },
     itemText: {},
     itemControl: {},
@@ -66,12 +58,6 @@ export const segmentGroup = defineSlotRecipe({
           px: '3',
           py: '2',
           textAlign: 'start',
-          '& [data-part=item-text] span': {
-            fontFamily: 'sans',
-            fontSize: '2xs',
-            fontWeight: 'regular',
-            ms: '0',
-          },
         },
       },
     },

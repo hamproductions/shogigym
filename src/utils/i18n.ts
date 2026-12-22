@@ -1,7 +1,10 @@
 import { createInstance, type BackendModule, type ResourceKey } from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import type { Lang } from '@/appearance/settings'
-import ja from '@/locales/ja.json'
+import jaText from '@/locales/ja.json'
+import jaIdeas from '@/locales/ideas.ja.json'
+
+const ja = { ...jaText, ...jaIdeas }
 
 export const SETTINGS_KEY = 'joseki-practice:settings:v1'
 
@@ -27,7 +30,7 @@ export const clientLang = (): Lang => savedLang() ?? navigatorLang()
 let english: Promise<ResourceKey> | null = null
 const loadEnglish = () => {
   if (!english) {
-    english = import('@/locales/en.json').then((module) => module.default)
+    english = Promise.all([import('@/locales/en.json'), import('@/locales/ideas.en.json')]).then(([text, ideas]) => ({ ...text.default, ...ideas.default }))
     english.catch(() => (english = null))
   }
   return english

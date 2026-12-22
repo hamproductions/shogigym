@@ -18,10 +18,13 @@ export type JosekiMove = {
   kind: MoveKind
   note?: string
   noteEn?: string
+  ask?: string
+  askEn?: string
   aim?: string
   openEnded?: boolean
   demos?: MoveDemo[]
   punishNote?: string
+  punishNoteEn?: string
   child: JosekiNode | null
 }
 
@@ -45,6 +48,7 @@ export type RawCourse = {
   source?: string
   goalFormation?: string
   goalLabel?: string
+  ideas?: Text[]
   root: JosekiNode
   mainLine?: string[]
   file?: string
@@ -118,18 +122,22 @@ const changed = () => {
 let trainable: Record<string, Record<Side, string[]>> | null = null
 let trainableLoad: Promise<void> | null = null
 
+export function loadTrainable() {
+  trainableLoad ??= import('virtual:course-trainable').then(
+    (module) => {
+      trainable = module.default
+      changed()
+    },
+    (error) => {
+      trainableLoad = null
+      console.warn('progress index not loaded', error)
+    },
+  )
+  return trainableLoad
+}
+
 export function trainableHashes(course: Course) {
-  if (!trainable)
-    trainableLoad ??= import('virtual:course-trainable').then(
-      (module) => {
-        trainable = module.default
-        changed()
-      },
-      (error) => {
-        trainableLoad = null
-        console.warn('progress index not loaded', error)
-      },
-    )
+  if (!trainable) void loadTrainable()
   return trainable?.[course.baseId]?.[course.userSide]
 }
 
@@ -142,7 +150,7 @@ function fill(raw: RawCourse, lesson = false) {
     if (course.baseId !== raw.id) return
     COURSES[at] = lesson
       ? { ...course, ...raw, mainLine: course.mainLine, file: course.file }
-      : { ...course, root: raw.root, source: raw.source, goalFormation: raw.goalFormation, goalLabel: raw.goalLabel }
+      : { ...course, root: raw.root, source: raw.source, goalFormation: raw.goalFormation, goalLabel: raw.goalLabel, ideas: raw.ideas }
   })
 }
 

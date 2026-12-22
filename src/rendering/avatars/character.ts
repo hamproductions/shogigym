@@ -253,8 +253,9 @@ export function createCharacter(vrm: VRM, seat: Seat, root: THREE.Object3D, heig
     const c = chain.hand.getWorldPosition(a)
     return ab + b.distanceTo(c) + c.distanceTo(pinchAt)
   }
+  const rig = vrm.humanoid.normalizedHumanBonesRoot
   const reachPlan = () => {
-    holder.updateWorldMatrix(true, true)
+    rig.updateWorldMatrix(true, true)
     const target = state.reach.at
     const f = plan.f.set(0, 0, s).applyQuaternion(holder.getWorldQuaternion(plan.q)).setY(0).normalize()
     const axis = plan.axis.crossVectors(UP, f).normalize()
@@ -350,7 +351,7 @@ export function createCharacter(vrm: VRM, seat: Seat, root: THREE.Object3D, heig
       .multiply(qa.setFromAxisAngle(AX, s * pitch * 0.6))
       .multiply(qa.setFromAxisAngle(AZ, s * state.think * rad(8)))
 
-    holder.updateWorldMatrix(true, true)
+    rig.updateWorldMatrix(true, true)
     holder.getWorldQuaternion(worldQ)
     fwd.set(0, 0, s).applyQuaternion(worldQ)
     right.set(rightSign, 0, 0).applyQuaternion(worldQ)
@@ -470,18 +471,18 @@ export function createCharacter(vrm: VRM, seat: Seat, root: THREE.Object3D, heig
       side.chain.hand.updateWorldMatrix(true, true)
       tip.set(0, 0, 0)
       for (const [mid, end] of side.pads) {
-        const a = mid.getWorldPosition(tmp)
-        const b = end.getWorldPosition(tmp2)
+        const a = tmp.setFromMatrixPosition(mid.matrixWorld)
+        const b = tmp2.setFromMatrixPosition(end.matrixWorld)
         tip.add(b).addScaledVector(b.sub(a), 0.7)
       }
       tip.divideScalar(side.pads.length)
       const leg = legs.find((l) => l.out === side.sign)!
-      const hipAt = leg.upper.getWorldPosition(thighA)
-      const thigh = leg.lower.getWorldPosition(thighB).sub(hipAt)
+      const hipAt = thighA.setFromMatrixPosition(leg.upper.matrixWorld)
+      const thigh = thighB.setFromMatrixPosition(leg.lower.matrixWorld).sub(hipAt)
       let sink = -Infinity
       for (const [mid, end] of side.tips) {
-        const a = mid.getWorldPosition(tmp)
-        const p = end.getWorldPosition(tmp2).multiplyScalar(1.7).addScaledVector(a, -0.7)
+        const a = tmp.setFromMatrixPosition(mid.matrixWorld)
+        const p = tmp2.setFromMatrixPosition(end.matrixWorld).multiplyScalar(1.7).addScaledVector(a, -0.7)
         const h = Math.min(1, Math.max(0, p.clone().sub(hipAt).dot(thigh) / thigh.lengthSq()))
         sink = Math.max(sink, THIGH_R * UNITS_PER_M - p.distanceTo(hipAt.clone().addScaledVector(thigh, h)))
       }

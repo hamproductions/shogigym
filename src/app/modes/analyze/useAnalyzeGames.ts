@@ -5,11 +5,12 @@ import { applyUsi } from '@/utils/shogi'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { savedAtLabel, sideMark } from '@/utils/notation'
-import { deleteGame, loadGames, storeGame, type GameResult, type StoredGame } from '@/app/games'
+import { deleteGame, gameRole, loadGames, setGameRole, storeGame, type GameChoice, type GameResult, type StoredGame } from '@/app/games'
 import { STRENGTH, useSettings } from '@/appearance/settings'
 import { allLines, countMoves, mainLine } from '@/app/tree'
 import { positionCorrectionIssue } from '@/utils/positionCorrection'
 import { isGameMode, type Confirm, type Tab } from '@/app/types'
+import { mySide, rememberMe } from './players'
 
 export type GameNotes = { title: string; comments: string[]; ending?: string; moves: string }
 
@@ -72,33 +73,63 @@ export function useAnalyzeGames(
   const [players, setPlayers] = useState<StoredGame['players']>()
   const [slotId, setSlotId] = useState<string | null>(null)
   const [autoRate, setAutoRate] = useState('')
+  const [sideKnown, setSideKnown] = useState(true)
+
+  const alreadySaved = () => {
+    const open = mode === 'analyze' ? { game, tree } : analysisSnapshot()
+    if (!open || (open.tree && countMoves(open.tree) > mainLine(open.tree).length)) return false
+    const moves = open.game.moves.join(' ')
+    return loadGames().some((g) => g.start === open.game.start && g.moves.join(' ').startsWith(moves))
+  }
 
   const importGame = (text: string): string | null => {
     const parsed = parseGame(text)
     if (parsed instanceof Error) return t('app.couldNotReadThatGame', { message: parsed.message })
     const bad = firstIllegalMove(parsed.startSfen, parsed.moves)
     if (bad >= 0) return t('app.moveIsNotLegalIn', { value: bad + 1, value2: parsed.moves[bad] })
-    const run = () => {
-      load(parsed.startSfen, 'sente', 'analyze', null)
-      session.setGame({ start: parsed.startSfen, moves: parsed.moves, detectionPreset: parsed.detectionPreset, detectionResult: parsed.detectionResult })
-      session.setCursor(0)
-      setGameNotes({ title: parsed.title, comments: parsed.comments ?? [], ending: parsed.ending, moves: parsed.moves.join(' ') })
-      setGameTitle(parsed.title || '')
-      setPlayers(parsed.players)
-      setSlotId(null)
-      setTab('moves')
-      onOpen()
-    }
-    const variations = countMoves(tree) - mainLine(tree).length
-    if (mode === 'analyze' && game.moves.length > 0)
-      setConfirm({
-        text: t(variations > 0 ? 'app.loadGameReplaceVariations' : 'app.loadGameReplace', { count: parsed.moves.length, current: game.moves.length }),
-        run,
-        yes: t('app.loadIt'),
-        no: t('app.cancel'),
+    const saved = loadGames().find((g) => g.start === parsed.startSfen && g.moves.join(' ') === parsed.moves.join(' '))
+    if (!alreadySaved() && !preserveAnalysis()) return t('games.couldNotSaveBrowserStorage')
+    const known = saved?.role === 'mine' || saved?.vsAi ? saved.userSide : mySide(parsed.players)
+    const side = known ?? saved?.userSide ?? 'sente'
+    const names = [parsed.players?.sente, parsed.players?.gote]
+    const title = names.some(Boolean) ? `☗${names[0] ?? '?'} ☖${names[1] ?? '?'}` : parsed.title && parsed.title !== IMPORTED ? parsed.title : t('app.analysis')
+    const id = saved?.id ?? crypto.randomUUID()
+    load(parsed.startSfen, side, 'analyze', null)
+    session.setGame({ start: parsed.startSfen, moves: parsed.moves, detectionPreset: parsed.detectionPreset, detectionResult: parsed.detectionResult })
+    session.setCursor(0)
+    setGameNotes({ title: parsed.title, comments: parsed.comments ?? [], ending: parsed.ending, moves: parsed.moves.join(' ') })
+    setGameTitle(title)
+    setPlayers(parsed.players)
+    setSideKnown(!!known)
+    setTab(parsed.moves.length ? 'report' : 'moves')
+    if (parsed.moves.length) {
+      const stored = storeGame({
+        ...saved,
+        id,
+        title: saved?.title ?? `${title} · ${savedAtLabel(new Date())}`,
+        savedAt: saved?.savedAt ?? Date.now(),
+        start: parsed.startSfen,
+        moves: parsed.moves,
+        detectionPreset: parsed.detectionPreset,
+        detectionResult: parsed.detectionResult,
+        userSide: side,
+        players: parsed.players,
+        role: known ? 'mine' : 'study',
       })
-    else run()
+      if (stored) setSlotId(id)
+      else onSaveError()
+    }
+    onOpen()
     return null
+  }
+
+  const chooseSide = (choice: GameChoice) => {
+    const side = choice === 'study' ? 'sente' : choice
+    session.setUserSide(side)
+    session.setFlipped(side === 'gote')
+    if (choice !== 'study') rememberMe(players?.[side])
+    setSideKnown(true)
+    if (slotId) setGameRole(slotId, choice === 'study' ? 'study' : 'mine', side)
   }
 
   const exportKif = () => {
@@ -164,6 +195,7 @@ export function useAnalyzeGames(
       session.setGame({ start: g.start, moves: g.moves, detectionPreset: g.detectionPreset, detectionResult: g.detectionResult })
       if (g.tree) session.setTree(g.tree)
       session.setCursor(g.moves.length)
+      setSideKnown(gameRole(g) === 'mine')
       setGameTitle(g.title)
       setPlayers(g.players)
       setSlotId(g.id)
@@ -211,7 +243,8 @@ export function useAnalyzeGames(
       setPlayers(g.players)
       setSlotId(g.id)
       setAutoRate(g.moves.join(' '))
-      setTab('moves')
+      setSideKnown(true)
+      setTab('report')
       onOpen()
     }
     run()
@@ -290,7 +323,12 @@ export function useAnalyzeGames(
     saveLive,
     forgetLive: () => writeLive(null),
     reviewSlot,
+    players,
+    sideKnown,
+    chooseSide,
     openReview: (title: string, rate: string) => {
+      setSideKnown(true)
+      setPlayers(undefined)
       setGameTitle(title)
       setAutoRate(rate)
     },

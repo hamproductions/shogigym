@@ -19,7 +19,7 @@
     "release:minor": "release-it minor --ci",
     "release:major": "release-it major --ci",
     "release:dry-run": "release-it --dry-run --ci",
-    "lessons": "bun scripts/lessons/build.ts && node scripts/validate-curriculum.mjs"
+    "lessons": "bun scripts/lessons/build.ts && node scripts/validate-curriculum.mjs && bun scripts/lessons/build-plans.ts"
   },
   "dependencies": {
     "@ark-ui/react": "5.39.2",

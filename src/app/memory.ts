@@ -119,6 +119,16 @@ export function rememberReview(sfen: string, usi: string, review: MoveReview) {
   }
 }
 
+const drafts = new Map<string, MoveReview>()
+
+export const knownReview = (sfen: string, usi: string) => cachedReview(sfen, usi) ?? drafts.get(reviewKey(sfen, usi))
+
+export function rememberDraft(sfen: string, usi: string, review: MoveReview) {
+  drafts.set(reviewKey(sfen, usi), review)
+  reviewVersion++
+  reviewListeners.forEach((listener) => listener())
+}
+
 export function useReviewVersion() {
   return useSyncExternalStore(
     (listener) => {

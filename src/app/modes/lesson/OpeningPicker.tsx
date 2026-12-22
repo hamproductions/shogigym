@@ -1,13 +1,14 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRouteParams } from '@/app/hooks/useRouteParams'
-import { SETUPS, prefetchCourses as prefetch, useLoadedCourses, type Course, type Setup } from '@/utils/model'
+import { SETUPS, courseById, prefetchCourses as prefetch, useLoadedCourses, type Course, type Setup } from '@/utils/model'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import { coursesOf } from '@/utils/book'
 import { courseProgress } from '@/app/practice'
+import { nextChapter, nextOpening } from '@/app/path'
 import { useSettings } from '@/appearance/settings'
+import { strategyById } from '@/data/strategies'
 import {
-  PATH_UNITS,
   STAGES,
   STRATEGY_PAGES,
   TUTORIALS,
@@ -26,10 +27,11 @@ import { Marks } from '@/app/ui/SideMark'
 import { Input } from '@/components/ui'
 import { styled, Wrap } from 'styled-system/jsx'
 import { BackLink, Muted, SubHeading } from '@/app/panels/panels.styles'
-import { CrumbLink, LibEn, LibJa, PickerIntro, PickerTitle, ProgressLine, SetupButton, SetupGo } from './lesson.styles'
+import { CrumbLink, LibEn, LibJa, NextCard, PickerIntro, PickerTitle, ProgressLine, SetupButton, SetupGo, StageNumber, Tag } from './lesson.styles'
 import { LessonCard } from './LessonCard'
 import { LessonReferences } from './LessonReferences'
 import { SquareText } from './SquareText'
+import { StrategyPageView, type Entry } from './StrategyPageView'
 import { describedPosition, useDescribedBoard } from './describedPosition'
 import { ORIGIN_KEY, RANDOM_KEY, returnToGame, store, stored } from './reading'
 
@@ -37,50 +39,18 @@ const VIEW_KEY = 'joseki-practice:library-view:v2'
 const PAGE_FROM_KEY = 'joseki-practice:library-page-from:v1'
 const SETUP_FROM_KEY = 'joseki-practice:library-setup-from:v1'
 
-type PickerProps = { onOpen: (c: Course, sub: LessonMode) => void; level: Level; setupId: string | null; setSetupId: (id: string | null) => void }
-type Entry = { setup: Setup; courses: Course[] }
+type PickerProps = {
+  onOpen: (c: Course, sub: LessonMode, path?: string[]) => void
+  level: Level
+  setupId: string | null
+  setSetupId: (id: string | null) => void
+  onPlan: () => void
+}
 
 const lessonId = (unit: string) => `lesson-${unit}`
 const unitOf = (setup: Setup) => (setup.id.startsWith('lesson-') ? setup.id.slice('lesson-'.length) : null)
 
 const lower = (text: string) => text.toLowerCase()
-
-const Tag = styled('em', {
-  base: {
-    display: 'inline-block',
-    ml: '2',
-    whiteSpace: 'nowrap',
-    px: '2',
-    borderRadius: 'full',
-    bg: 'success.fill',
-    color: 'gofun',
-    fontFamily: 'sans',
-    fontStyle: 'normal',
-    fontWeight: 'bold',
-    fontSize: '2xs',
-    verticalAlign: '2px',
-  },
-})
-
-const StageNumber = styled('span', {
-  base: { color: 'accent', fontFamily: 'mincho', fontWeight: 'heavy', mr: '2' },
-})
-
-const NextCard = styled('button', {
-  base: {
-    layerStyle: 'card',
-    position: 'relative',
-    display: 'grid',
-    gridTemplateColumns: '1fr auto',
-    gap: '1',
-    w: '100%',
-    mt: '3',
-    p: '{spacing.3} {spacing.4}',
-    border: '1px solid {colors.accent}',
-    textAlign: 'left',
-    _hover: { bg: 'card.hover' },
-  },
-})
 
 /** Higher is a better match: exact name, name prefix, name contains, then chapter titles only. */
 function matchScore({ setup, courses }: Entry, q: string) {
@@ -102,10 +72,10 @@ function Credits() {
   )
 }
 
-export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProps) {
+export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: PickerProps) {
   const { t } = useTranslation()
   const { main: routeMain } = useRouteParams()
-  const { lang } = useSettings()
+  const { lang, mainStrategy } = useSettings()
   const ja = lang === 'ja'
   const [query, setQuery] = useState('')
   const [view, setView] = useState<string | null>(() => {
@@ -130,6 +100,11 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
   const tutorialEntry = (tutorial: Tutorial) => (tutorial.setup ? byId.get(tutorial.setup) : tutorial.unit ? unitEntry(tutorial.unit) : undefined)
   const text = (value: { ja: string; en: string }) => (ja ? value.ja : value.en)
   const name = (setup: Setup) => (ja ? setup.ja : setup.name)
+  const chapterName = (course: Course, setup: Setup) => {
+    const title = ja ? course.title : (course.titleEn ?? course.title)
+    const prefix = `${name(setup)}: `
+    return title.startsWith(prefix) ? title.slice(prefix.length) : title
+  }
   const fromGame = !!stored(ORIGIN_KEY)
   const finished = finishedChapters()
   const progressOf = (courses: Course[]) => {
@@ -154,14 +129,19 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
     return page ? { view: `strategy:${page.id}`, label: text(page.name) } : { view: null, label: ja ? '将棋を学ぶ' : 'Learn shogi' }
   }
 
-  const setupCard = ({ setup, courses }: Entry, index?: number) => {
+  const fullName = (setup: Setup) => {
+    const strategy = setup.main ? strategyById(setup.main) : undefined
+    return strategy ? `${ja ? strategy.ja : strategy.en} · ${name(setup)}` : name(setup)
+  }
+
+  const setupCard = ({ setup, courses }: Entry, index?: number, label = name(setup)) => {
     const p = progressOf(courses)
     const defending = courses.length > 0 && courses.every((c) => c.notesFromOpponentView)
     return (
       <SetupButton key={setup.id} onPointerEnter={() => prefetch(courses)} onFocus={() => prefetch(courses)} onClick={() => openSetup(setup.id)}>
         <LibJa>
           {index !== undefined && <StageNumber>{index + 1}</StageNumber>}
-          <Marks>{name(setup)}</Marks>
+          <Marks>{label}</Marks>
           {defending && <Tag>{ja ? '受ける側' : 'Defending side'}</Tag>}
         </LibJa>
         <LibEn>{chapters(courses.length)}</LibEn>
@@ -177,7 +157,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
     return (
       <SetupButton key={setup.id} found onClick={() => openSetup(setup.id)}>
         <LibJa>
-          <Marks>{name(setup)}</Marks>
+          <Marks>{fullName(setup)}</Marks>
         </LibJa>
         <LibEn>
           <Marks>{homeOf(setup).label}</Marks>
@@ -230,6 +210,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
     [open?.setup.id, !!loaded],
   )
   useDescribedBoard(describedSfen, described)
+  const page = !open && view?.startsWith('strategy:') ? strategyPage(view.slice('strategy:'.length)) : undefined
   if (open) {
     const resume = open.courses.find((course) => !finished.has(course.id)) ?? open.courses[0]
     const resumeIndex = open.courses.indexOf(resume)
@@ -248,7 +229,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
         {backToGame}
         <CrumbLink onClick={() => (setSetupId(null), openView(cameFrom))}>‹ {viewLabel(cameFrom)}</CrumbLink>
         <PickerTitle>
-          <Marks>{name(open.setup)}</Marks>
+          <Marks>{fullName(open.setup)}</Marks>
         </PickerTitle>
         <PickerIntro data-spaced kind="overview">
           {describedSfen ? <SquareText text={intro} context={described} /> : <Marks>{intro}</Marks>}
@@ -274,8 +255,6 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
             {open.courses.length > 1 && (
               <styled.ol m="{spacing.2} 0 0" pl="5">
                 {open.courses.map((course) => {
-                  const title = ja ? course.title : (course.titleEn ?? course.title)
-                  const prefix = `${name(open.setup)}: `
                   return (
                     <li key={course.id}>
                       <styled.button
@@ -287,7 +266,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
                         _hover={{ color: 'accent' }}
                         onClick={() => (store(RANDOM_KEY, null), onOpen(course, 'study'))}
                       >
-                        <Marks>{title.startsWith(prefix) ? title.slice(prefix.length) : title}</Marks>
+                        <Marks>{chapterName(course, open.setup)}</Marks>
                         {finished.has(course.id) && <Tag>{ja ? '済' : 'Done'}</Tag>}
                       </styled.button>
                     </li>
@@ -385,23 +364,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
     </>
   )
 
-  const page = view?.startsWith('strategy:') ? strategyPage(view.slice('strategy:'.length)) : undefined
   if (page) {
-    const tutorials = TUTORIALS.filter((tut) => tut.page === page.id).flatMap((tut) => {
-      const entry = tutorialEntry(tut)
-      return entry ? [{ tut, entry }] : []
-    })
-    const taught = new Set(tutorials.map(({ tut }) => tut.unit))
-    const lessons = page.units.filter((unit) => !taught.has(unit)).flatMap((unit) => unitEntry(unit) ?? [])
-    const drills = all.filter(
-      (g) =>
-        !g.setup.path &&
-        !g.setup.technique &&
-        g.setup.main &&
-        page.mains.includes(g.setup.main) &&
-        !tutorials.some(({ entry }) => entry.setup.id === g.setup.id),
-    )
-    const against = all.filter((g) => !g.setup.path && !g.setup.technique && g.setup.vs && page.mains.includes(g.setup.vs) && !drills.includes(g))
     const fallback = STAGES.find((stage) => stage.strategies?.includes(page.id))
     const from = stored(PAGE_FROM_KEY)
     const back = from && !from.startsWith('strategy:') ? from : fallback ? `stage:${fallback.id}` : null
@@ -409,32 +372,22 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
       <div>
         {backToGame}
         <CrumbLink onClick={() => openView(back)}>‹ {viewLabel(back)}</CrumbLink>
-        <PickerTitle>{text(page.name)}</PickerTitle>
-        <PickerIntro data-spaced>{text(page.about)}</PickerIntro>
-        {tutorials.length > 0 && (
-          <>
-            <SubHeading data-spaced>{ja ? '戦法ごとの入門' : 'Tutorial for each strategy'}</SubHeading>
-            {tutorials.map(({ tut, entry }) => tutorialCard(tut.name, entry))}
-          </>
-        )}
-        {lessons.length > 0 && (
-          <>
-            <SubHeading data-spaced>{ja ? 'さらに深く' : 'Going further'}</SubHeading>
-            {lessons.map((entry, index) => setupCard(entry, index))}
-          </>
-        )}
-        {drills.length > 0 && (
-          <>
-            <SubHeading data-spaced>{ja ? '定跡を手で覚える（相手の戦法別）' : 'Drill the lines, by opponent'}</SubHeading>
-            {drills.map((entry) => setupCard(entry))}
-          </>
-        )}
-        {against.length > 0 && (
-          <>
-            <SubHeading data-spaced>{ja ? `${page.name.ja}と戦う側の定跡` : `Lines for the side facing ${page.name.en}`}</SubHeading>
-            {against.map((entry) => setupCard(entry))}
-          </>
-        )}
+        <StrategyPageView
+          page={page}
+          entries={all}
+          unitEntry={unitEntry}
+          tutorialEntry={tutorialEntry}
+          setupCard={setupCard}
+          tutorialCard={tutorialCard}
+          fullName={fullName}
+          onPlan={onPlan}
+          onPractise={(id, lead) => {
+            const course = courseById(id)
+            if (!course) return
+            store(RANDOM_KEY, null)
+            onOpen(course, 'study', lead)
+          }}
+        />
       </div>
     )
   }
@@ -482,10 +435,19 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
     const choices = ['bougin-basics', 'kishu-migishiken-hidarimino', 'shiken-basics', 'gokigen-basics']
     return (foundation + Math.max(...choices.map((unit) => progressOf(unitEntry(unit)?.courses ?? [])))) / 2
   }
-  const nextUp = PATH_UNITS.map(unitEntry).find((entry) => entry && progressOf(entry.courses) < 1)
-  const firstStrategy = STAGES.find((s) => s.id === 'first-strategy')
-  const nextIndex = nextUp ? PATH_UNITS.indexOf(unitOf(nextUp.setup) ?? '') : -1
-  const chooseStrategy = firstStrategy && (!nextUp || nextIndex >= PATH_UNITS.indexOf('tesuji-pawn')) && stageProgress(firstStrategy) < 1
+  const nextUp = nextChapter(level)
+  const opening = nextOpening(level, mainStrategy)
+  const nextCard = (label: string, { setup, course }: { setup: Setup; course: Course }) => (
+    <NextCard onClick={() => (store(RANDOM_KEY, null), onOpen(course, 'study'))}>
+      <LibEn>
+        {label} · <Marks>{name(setup)}</Marks>
+      </LibEn>
+      <LibJa>
+        <Marks>{chapterName(course, setup)}</Marks>
+      </LibJa>
+      <SetupGo aria-hidden="true">›</SetupGo>
+    </NextCard>
+  )
   const wings: { id: StrategyPage['wing']; name: string }[] = [
     { id: 'ibisha', name: ja ? '居飛車' : 'Static Rook' },
     { id: 'furibisha', name: ja ? '振り飛車' : 'Ranging Rook' },
@@ -501,37 +463,12 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId }: PickerProp
           : 'Read each explanation beside its board position. Then practise the chapter in a quiz without arrows.'}
       </PickerIntro>
       {level === 'new' && <PickerIntro data-spaced>{t('picker.clickAnyPieceOnThe')}</PickerIntro>}
-      <Wrap gap="2" mt="3" mb="2">
-        <Button minH="11" onClick={() => openView('stage:rules')}>
-          {ja ? '初めて：ルールから学ぶ' : 'New to shogi: learn the rules'}
-        </Button>
-        <Button minH="11" onClick={() => openView('stage:first-strategy')}>
-          {ja ? 'ルールは分かる：戦法を選ぶ' : 'Know the rules: choose an opening'}
-        </Button>
-      </Wrap>
       {search}
       {results}
       {!q && (
         <>
-          {chooseStrategy ? (
-            <NextCard onClick={() => openView('stage:first-strategy')}>
-              <LibEn>{ja ? '次に学ぶ' : 'Up next'}</LibEn>
-              <LibJa>{ja ? '最初の戦法を選ぶ' : 'Choose your first strategy'}</LibJa>
-              <SetupGo aria-hidden="true">›</SetupGo>
-            </NextCard>
-          ) : (
-            nextUp && (
-              <NextCard onClick={() => openSetup(nextUp.setup.id)}>
-                <LibEn>
-                  {ja ? '次に学ぶ' : 'Up next'} · {homeOf(nextUp.setup).label}
-                </LibEn>
-                <LibJa>
-                  <Marks>{name(nextUp.setup)}</Marks>
-                </LibJa>
-                <SetupGo aria-hidden="true">›</SetupGo>
-              </NextCard>
-            )
-          )}
+          {opening && nextCard(t('picker.yourOpening'), opening)}
+          {nextUp && nextCard(ja ? '次に学ぶ' : 'Up next', nextUp)}
           <SubHeading data-spaced>{ja ? '順番に学ぶ' : 'Follow the learning path'}</SubHeading>
           {STAGES.map((s, index) => (
             <SetupButton key={s.id} onClick={() => openView(`stage:${s.id}`)}>

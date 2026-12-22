@@ -1,9 +1,11 @@
+import { compactRendering } from '@/rendering/board3d/dimensions'
 import { useEffect, useRef, useState } from 'react'
 import { Color, PieceType, promotedPieceType } from 'tsshogi'
 import { spriteKey, type Baked, type PromotionAtlas } from '@/rendering/sprites'
+import { forgetStoredBake, likelyStored, storeBake, storedBake } from '@/rendering/bakeStore'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
-import { loadPieceFont, useSettings, type Settings } from '@/appearance/settings'
+import { getSettings, loadPieceFont, PIECE_FONTS, useSettings, type PieceFont, type Settings } from '@/appearance/settings'
 import { useLatest } from './useLatest'
 
 const promotionCache = new Map<string, PromotionAtlas>()
@@ -60,7 +62,7 @@ export function usePromotionFaces(enabled: boolean, canBake = true) {
       return () => controller.abort()
     }
     if (!canBake) return
-    void Promise.all([loadPieceFont(snapshot.pieceFont), loadPieceSet(snapshot.pieceSet, snapshot.pieceGuide), import('@/rendering/board3d/bake')])
+    void Promise.all([loadPieceFont(snapshot.pieceFont), loadPieceSet(snapshot.pieceSet, snapshot.pieceGuide), loadBake()])
       .then(async ([, , { bakePromotionAtlas }]) => {
         if (controller.signal.aborted) return
         const types = promotionTypes.flatMap((type) => [type, promotedPieceType(type)])
@@ -91,6 +93,41 @@ const bakeCache = new Map<string, Baked>()
 type BakeJob = { controller: AbortController; promise: Promise<Baked>; users: number }
 const jobs = new Map<string, BakeJob>()
 
+const loadBake = () => import('@/rendering/board3d/bake')
+
+const fontLoaded = (font: PieceFont) =>
+  [...document.fonts].some((face) => face.status === 'loaded' && face.family.replace(/["']/g, '') === PIECE_FONTS[font].family)
+
+async function bakeBoard(key: string, settings: Settings, scope: 'board' | 'furigoma', signal: AbortSignal) {
+  const [{ bakeFlat }] = await Promise.all([
+    loadBake(),
+    loadBoardStyle(settings.boardStyle),
+    loadPieceFont(settings.pieceFont),
+    loadPieceSet(settings.pieceSet, settings.pieceGuide),
+    loadPieceFont('mincho'),
+  ])
+  signal.throwIfAborted()
+  const baked = await bakeFlat(
+    Math.min(512, Math.round(256 * Math.min(2, window.devicePixelRatio || 1))),
+    signal,
+    settings,
+    scope === 'furigoma' ? [PieceType.PAWN, PieceType.PROM_PAWN] : undefined,
+    scope === 'furigoma' ? [Color.BLACK] : undefined,
+  )
+  if (fontLoaded(settings.pieceFont) && fontLoaded('mincho')) void storeBake(key, baked)
+  return baked
+}
+
+export async function preloadBakedPieces() {
+  const settings = getSettings()
+  const key = bakeKey(settings)
+  if (!likelyStored(key)) void loadBake().catch(() => undefined)
+  if (await storedBake(key)) return
+  void loadPieceFont(settings.pieceFont)
+  const { warmBakeRenderer } = await loadBake()
+  await warmBakeRenderer()
+}
+
 function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma') {
   const existing = jobs.get(key)
   if (existing && !existing.controller.signal.aborted) {
@@ -101,25 +138,14 @@ function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma
   const job: BakeJob = {
     controller,
     users: 1,
-    promise: Promise.all([
-      loadBoardStyle(settings.boardStyle),
-      loadPieceFont(settings.pieceFont),
-      loadPieceSet(settings.pieceSet, settings.pieceGuide),
-      loadPieceFont('mincho'),
-      import('@/rendering/board3d/bake'),
-    ])
-      .then(([, , , , { bakeFlat }]) => {
+    promise: storedBake(key)
+      .then((baked) => {
         controller.signal.throwIfAborted()
-        return bakeFlat(
-          Math.min(512, Math.round(256 * Math.min(2, window.devicePixelRatio || 1))),
-          controller.signal,
-          settings,
-          scope === 'furigoma' ? [PieceType.PAWN, PieceType.PROM_PAWN] : undefined,
-          scope === 'furigoma' ? [Color.BLACK] : undefined,
-        )
+        return baked ?? bakeBoard(key, settings, scope, controller.signal)
       })
       .then((baked) => {
         controller.signal.throwIfAborted()
+        forgetStoredBake(key)
         bakeCache.set(key, baked)
         if (bakeCache.size > 8) bakeCache.delete(bakeCache.keys().next().value!)
         return baked
@@ -133,7 +159,7 @@ function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma
 }
 
 const bakeKey = (settings: Settings) =>
-  `appearance-v17|${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`
+  `appearance-v18|${compactRendering()}|${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`
 
 export function useBakedPieces(enabled = true, scope: 'board' | 'furigoma' = 'board') {
   const settings = useSettings()

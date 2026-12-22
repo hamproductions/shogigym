@@ -6,7 +6,7 @@ import { setSettings, useSettings } from '@/appearance/settings'
 import { useSession } from '@/app/hooks/session'
 import type { CandidateMoves as Candidates } from '@/app/hooks/useCandidateMoves'
 import { moveGloss } from '@/app/pieces'
-import { moveCoaching } from '@/utils/coaching'
+import { ideaOf, ideaText } from '@/utils/coach/ideas'
 import { applyUsi, moveText, positionOf } from '@/utils/shogi'
 import type { BookMove } from '@/utils/book'
 import { useEngineStatus } from '@/utils/engine'
@@ -19,11 +19,11 @@ export function CandidateMoves({ model, error, book }: { model: Candidates; erro
   const settings = useSettings()
   const { sfen, play, ai } = useSession()
   const status = useEngineStatus()
-  const feedback = useMemo(
-    () => (model.selected ? moveCoaching(sfen, model.selected.move, { candidate: model.selected }) : null),
-    [sfen, model.selected, i18n.language],
-  )
-  const explain = feedback ? `${feedback.summary} ${feedback.detail}` : model.selected ? moveGloss(sfen, model.selected.move) : ''
+  const feedback = useMemo(() => {
+    const idea = model.selected && ideaOf(sfen, model.selected.move, { review: { after: model.selected.score } })
+    return idea ? ideaText(idea) : null
+  }, [sfen, model.selected, i18n.language])
+  const explain = feedback ? `${feedback.text} ${feedback.why}` : model.selected ? moveGloss(sfen, model.selected.move) : ''
   const note = model.selected ? book.find((move) => move.usi === model.selected!.move)?.note : null
   const after = model.selected ? applyUsi(sfen, model.selected.move) : null
   const replyUsi = model.selected?.pv[1]

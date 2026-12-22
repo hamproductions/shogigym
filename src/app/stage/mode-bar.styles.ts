@@ -17,6 +17,28 @@ export const ModeBarHeader = styled('header', {
     bg: 'overlay',
     boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.sm}',
     '.app-shell[data-fs] &': { display: 'none' },
+    '&[data-in-panel]': {
+      flex: 'none',
+      gap: '2',
+      m: '0',
+      p: '{spacing.2.5} {spacing.3}',
+      borderRadius: '0',
+      bg: 'transparent',
+      borderBottom: '1px solid {colors.border}',
+      boxShadow: 'none',
+      justifyContent: 'flex-start',
+    },
+    '.app-stage > &&': {
+      position: 'absolute',
+      top: '2',
+      right: '2',
+      w: '244px',
+      m: '0',
+      borderRadius: 'lg',
+      bg: 'surface.1',
+      boxShadow: 'inset 0 0 0 1px {colors.border}',
+      _compact: { position: 'static', w: 'auto' },
+    },
     _compact: { display: 'contents' },
     _short: {
       gap: '2',
@@ -41,7 +63,7 @@ export const ModeBarHeader = styled('header', {
 export const Evaluation = styled('div', {
   base: {
     display: 'contents',
-    _compact: { order: '9', flex: 'none', display: 'flex', m: '0 var(--stage-gutter) {spacing.1}' },
+    _compact: { order: '9', flex: 'none', display: 'flex', m: '0 var(--stage-gutter) {spacing.1}', '[data-sheet-up] > &': { m: '0' } },
   },
 })
 
@@ -62,6 +84,20 @@ export const Controls = styled('div', {
       bg: 'overlay',
       boxShadow: 'inset 0 0 0 1px {colors.border}',
       '@media (max-width: 360px)': { m: '0 {spacing.0.5} var(--stage-gutter)' },
+      '.app-shell[data-focus] &': {
+        position: 'fixed',
+        left: '0',
+        right: '0',
+        bottom: '0',
+        zIndex: 'hud',
+        h: 'calc(56px + env(safe-area-inset-bottom))',
+        m: '0',
+        px: '2',
+        borderRadius: '0',
+        bg: 'surface.1',
+        boxShadow: 'inset 0 1px 0 {colors.border}',
+      },
+      '.app-shell[data-choosing] &': { display: 'none' },
     },
   },
 })
@@ -70,10 +106,12 @@ export const BarButton = styled(Button, {
   base: {
     flex: 'none',
     whiteSpace: 'nowrap',
-    _compact: { w: '38px', minW: '38px', h: '38px', minH: '38px', p: '0', justifyContent: 'center', fontSize: 'xs' },
+    _compact: { w: '40px', minW: '40px', h: '40px', minH: '40px', p: '0', justifyContent: 'center', fontSize: 'xs' },
     _short: { py: '1' },
   },
 })
+
+export const PhoneBack = styled(BarButton, { base: { display: 'none', _compact: { display: 'inline-flex' } } })
 
 export const barIcon = css({ _compact: { w: '18px', h: '18px' } })
 
@@ -90,7 +128,7 @@ export const Tools = styled('div', {
       alignItems: 'center',
       gap: '1',
       minW: '0',
-      h: '38px',
+      h: '40px',
       overflowX: 'auto',
       scrollbarWidth: 'none',
     },
@@ -111,6 +149,8 @@ export const MiniNav = styled('div', { base: { flex: 'none', display: 'flex', ga
 
 export const MiniNavButton = styled(BarButton, { base: { minW: '34px' } })
 
+export const PanelToggle = styled(MiniNavButton, { base: { '.app-panel &': { display: 'none' } } })
+
 export const MiniStep = styled(MiniNavButton, {
   base: {
     _compact: { display: 'inline-flex' },
@@ -118,7 +158,7 @@ export const MiniStep = styled(MiniNavButton, {
   },
 })
 
-export const MiniWideLabel = styled('span', { base: { '@media (max-width: 1300px)': { display: 'none' } } })
+export const MiniWideLabel = styled('span', { base: { display: 'none' } })
 
 export const barSelect = css({ w: 'auto', flex: 'none', '& [data-part=trigger]': { maxW: '11em', fontSize: 'sm' } })
 

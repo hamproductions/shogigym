@@ -2,8 +2,8 @@ import { PieceType, Square, type ImmutablePosition, type Color } from 'tsshogi'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Board3DProps, BoardArrow } from './Board3D'
 import { SQ_D, squareX, squareZ } from '@/rendering/board3d/dimensions'
-import { handSpot } from '@/rendering/board3d/hand'
-import { standCenter } from '@/rendering/board3d/layout'
+import { handCenter } from '@/rendering/board3d/handArrangement'
+import { standPoint } from '@/rendering/board3d/standLayout'
 
 const DROP_TYPE: Record<string, PieceType> = {
   P: PieceType.PAWN,
@@ -84,7 +84,7 @@ function Arrow({ p, u, arrow, position, handPoint }: { p: Project; u: number; ar
   let sz: number
   if (arrow.usi[1] === '*') {
     const slot =
-      handPoint?.(position.color, DROP_TYPE[arrow.usi[0]]) ?? handSpot(position, position.color, DROP_TYPE[arrow.usi[0]]) ?? standCenter(position.color)
+      handPoint?.(position.color, DROP_TYPE[arrow.usi[0]]) ?? handCenter(position, position.color, DROP_TYPE[arrow.usi[0]]) ?? standPoint(position.color)
     sx = slot.x
     sz = slot.z
   } else {
@@ -235,7 +235,7 @@ export function OverMarks({ props, p, u, coordFill, handPoint }: { props: Board3
   const stamped = stamp && Square.newByUSI(stamp.square)
   const handSlot =
     selected !== null && !(selected instanceof Square) && selectedColor !== undefined
-      ? (handPoint?.(selectedColor, selected) ?? handSpot(position, selectedColor, selected) ?? standCenter(selectedColor))
+      ? (handPoint?.(selectedColor, selected) ?? handCenter(position, selectedColor, selected) ?? standPoint(selectedColor))
       : null
   return (
     <g pointerEvents="none">

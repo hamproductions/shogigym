@@ -69,7 +69,10 @@ function ReviewCard({
 }) {
   const { t, i18n } = useTranslation()
   const expected = moveText(startSfen, expectedMoves(item)[0])
-  const lessonNote = item.kind === 'position' ? item.node.branches.find((b) => b.usi === expectedMoves(item)[0])?.note : undefined
+  const taught = item.kind === 'position' ? item.node.branches.find((b) => b.usi === expectedMoves(item)[0]) : undefined
+  const lessonNote = i18n.language === 'ja' ? taught?.note : (taught?.noteEn ?? taught?.note)
+  const asked = item.kind === 'position' ? item.node.branches.find((b) => b.kind === 'main' && b.ask) : undefined
+  const question = i18n.language === 'ja' ? asked?.ask : (asked?.askEn ?? asked?.ask)
   const learning = drill.queue === 'new' && !drill.result && !drill.retry
   const [hint, setHint] = useState(0)
   const session = useSession()
@@ -88,7 +91,7 @@ function ReviewCard({
     : item.kind === 'position'
       ? learning
         ? t('review.newPositionPlayGreenArrow', { move: expected })
-        : t('review.yourMoveAsPlayThe', { side: sideMark(item.course.userSide) })
+        : (question ?? t('review.yourMoveAsPlayThe', { side: sideMark(item.course.userSide) }))
       : t('review.inGameYouPlayed', {
           game: !item.mistake.game ? t('review.thisGame') : item.mistake.game === 'Imported game' ? t('review.anImportedGame') : item.mistake.game,
           move: moveText(item.mistake.sfen, item.mistake.played),

@@ -9,9 +9,9 @@ import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { useSvgBoard } from '@/app/hooks/useSvgBoard'
 import { SPRITE_BOX, spriteKey } from './sprites'
 import { CH, KANJI_NUM, Koma, PAD, U } from './flatBoard'
-import { HALF_D, HALF_W, MARGIN, STAND, STRIP_D, STRIP_W, setBoardDims } from '@/rendering/board3d/dimensions'
-import { handArrangement } from '@/rendering/board3d/hand'
-import { layout, sideStandsFit, standCenter, verticalStripsFit } from '@/rendering/board3d/layout'
+import { HALF_D, HALF_W, MARGIN, setBoardDims, sideStandsFit, type Stands } from '@/rendering/board3d/dimensions'
+import { handArrangement } from '@/rendering/board3d/handArrangement'
+import { arrangeStands, standPoint, standSize } from '@/rendering/board3d/standLayout'
 import { steppedMove } from '@/utils/stepped'
 import { coordinatesVisible, playSound, useSettings } from '@/appearance/settings'
 import { flat, komaLift } from './board.styles'
@@ -19,13 +19,13 @@ import { SvgRect } from '@/app/ui/Svg'
 
 type Drag = { from: Square | PieceType; color: Color; type: PieceType; x: number; y: number; moved: boolean; id: number; handIndex?: number }
 
-function geometry(portrait: boolean, narrow: boolean, vertical: boolean) {
-  layout.portrait = portrait
-  layout.vertical = vertical
-  layout.narrow = narrow
-  const half = vertical ? { x: STRIP_D / 2, z: STRIP_W / 2 } : portrait ? { x: STRIP_W / 2, z: STRIP_D / 2 } : { x: STAND / 2, z: STAND / 2 }
-  const top = standCenter(Color.WHITE)
-  const bottom = standCenter(Color.BLACK)
+const NO_ZONE = { left: 0, top: 0, width: 0, height: 0 }
+
+function geometry(stands: Stands) {
+  const { width, depth } = standSize()
+  const half = stands === 'none' ? { x: 0, z: 0 } : { x: width / 2, z: depth / 2 }
+  const top = stands === 'none' ? { x: 0, z: -HALF_D } : standPoint(Color.WHITE)
+  const bottom = stands === 'none' ? { x: 0, z: HALF_D } : standPoint(Color.BLACK)
   const minX = Math.min(-HALF_W, top.x - half.x, bottom.x - half.x)
   const maxX = Math.max(HALF_W, top.x + half.x, bottom.x + half.x)
   const minZ = Math.min(-HALF_D, top.z - half.z, bottom.z - half.z)
@@ -33,8 +33,9 @@ function geometry(portrait: boolean, narrow: boolean, vertical: boolean) {
   const rect = (x: number, z: number, w: number, h: number) => ({ x: (x - minX) * U, y: (z - minZ) * U, w: w * U, h: h * U })
   const board = rect(-HALF_W, -HALF_D, 2 * HALF_W, 2 * HALF_D)
   return {
-    portrait,
-    vertical,
+    portrait: stands !== 'sides',
+    vertical: stands === 'columns',
+    bare: stands === 'none',
     width: (maxX - minX) * U,
     height: (maxZ - minZ) * U,
     ox: -minX * U,
@@ -118,11 +119,14 @@ export function BoardFlat(props: Board3DProps) {
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
   }, [])
-  const zoned = !!props.onZones && viewport.w >= 1100 && sideStandsFit(viewport.w - 100, viewport.h - 110)
-  const vertical = !zoned && verticalStripsFit(box.w, box.h)
-  const g = geometry(vertical || !(zoned || sideStandsFit(box.w, box.h)), box.w < 560, vertical)
+  const roomForPanels = !!props.onZones && viewport.w >= 1100 && sideStandsFit(viewport.w - 88, viewport.h - 16)
+  const arranged = arrangeStands(box.w, box.h, props.emptyStands)
+  const g = geometry(arranged.stands)
+  const pad = box.w < 560 ? 3 : PAD
   const margin = MARGIN * U
   const { baked, loading, error } = useBakedPieces()
+  const { onReady } = props
+  useEffect(() => onReady?.(!loading), [loading, onReady])
   const gx = g.bx + margin
   const gy = g.by + margin
   const col = (file: number) => (flipped ? file - 1 : 9 - file)
@@ -139,8 +143,9 @@ export function BoardFlat(props: Board3DProps) {
     const m = svg?.getScreenCTM()
     if (!report || !svg || !m) return
     if (g.portrait) {
-      if (zoneKey.current !== 'none') report(null)
-      zoneKey.current = 'none'
+      const key = roomForPanels ? 'docked' : 'none'
+      if (zoneKey.current !== key) report(roomForPanels ? { floatingAvailable: true, board: NO_ZONE, under: NO_ZONE, over: NO_ZONE } : null)
+      zoneKey.current = key
       return
     }
     const rect = svg.getBoundingClientRect()
@@ -167,7 +172,7 @@ export function BoardFlat(props: Board3DProps) {
     if (key === zoneKey.current) return
     zoneKey.current = key
     report(zones)
-  }, [box.w, box.h, zoned, g.portrait, !!props.onZones])
+  }, [box.w, box.h, roomForPanels, g.portrait, !!props.onZones])
   const previous = useRef<ImmutablePosition | null>(null)
   useLayoutEffect(() => {
     svgRef.current?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
@@ -298,7 +303,10 @@ export function BoardFlat(props: Board3DProps) {
                 <image href={baked.pieces.get(spriteKey(spot.type, color, bottom))} x={-size / 2} y={-size / 2} width={size} height={size} />
               </g>
               {spot.count && spot.count > 1 && (
-                <g transform={`rotate(${(spot.rot * 180) / Math.PI}) translate(${U * 0.34} ${-U * 0.36})${bottom ? '' : ' rotate(180)'}`} pointerEvents="none">
+                <g
+                  transform={`rotate(${(spot.rot * 180) / Math.PI}) translate(${U * (g.vertical && bottom ? -0.42 : 0.34)} ${-U * 0.36})${bottom ? '' : ' rotate(180)'}`}
+                  pointerEvents="none"
+                >
                   <circle r={U * 0.17} fill="#2a241e" stroke="#fbf6ec" strokeWidth={2.5} />
                   <text
                     textAnchor="middle"
@@ -337,7 +345,7 @@ export function BoardFlat(props: Board3DProps) {
         userSelect="none"
         touchAction="none"
         xmlns="http://www.w3.org/2000/svg"
-        viewBox={`${-PAD} ${-PAD} ${g.width + 2 * PAD} ${g.height + 2 * PAD}`}
+        viewBox={`${-pad} ${-pad} ${g.width + 2 * pad} ${g.height + 2 * pad}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={i18n.t('board.shogiBoard')}
@@ -347,7 +355,7 @@ export function BoardFlat(props: Board3DProps) {
       >
         <image href={baked.board} x={g.bx} y={g.by} width={g.bw} height={g.bh} preserveAspectRatio="none" />
         <SvgRect stroke="none" x={g.bx - 6} y={g.by - 6} width={g.bw + 12} height={g.bh + 12} rx={10} fill="none" pointerEvents="none" />
-        {[g.stands.top, g.stands.bottom].map((stand, i) => (
+        {(g.bare ? [] : [g.stands.top, g.stands.bottom]).map((stand, i) => (
           <g key={i} pointerEvents="none">
             <image href={baked.stand} x={stand.x} y={stand.y} width={stand.w} height={stand.h} preserveAspectRatio="none" />
             <rect x={stand.x} y={stand.y} width={stand.w} height={stand.h} fill="none" stroke="rgba(60,34,12,0.5)" strokeWidth={2} />
@@ -359,7 +367,7 @@ export function BoardFlat(props: Board3DProps) {
             <g
               key={`c${i}`}
               fill={coordFill}
-              fontSize={U * 0.3}
+              fontSize={Math.min(U * 0.3, margin * 0.74)}
               fontWeight={800}
               fontFamily="'Shippori Mincho B1', serif"
               textAnchor="middle"

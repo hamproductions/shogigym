@@ -14,9 +14,11 @@ import {
   pickProblem,
   problemById,
   recordTsumeAttempt,
+  scheduleTsume,
   type Problem,
   type TsumeResult,
 } from '@/app/practice'
+import { logPractice } from '@/app/daily'
 import { playSound } from '@/appearance/settings'
 import type { Tab } from '@/app/types'
 import { useLatest } from '@/app/hooks/useLatest'
@@ -30,6 +32,7 @@ export type TsumeState = {
   reason?: string
   hint: number
   length: TsumeLength
+  withEasier?: boolean
   good: number
   missed?: boolean
   seen?: boolean
@@ -46,7 +49,10 @@ export type TsumeState = {
 }
 
 const HINT_YELLOW = '#d4a017'
-export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void }) {
+export function useTsume(
+  session: BoardSession,
+  { mistakes, load, setTab, hold }: { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; hold: () => boolean },
+) {
   const { t } = useTranslation()
   const { mode, atEnd, cursor, toMove, userSide, game, liveSfen, sfen, play } = session
   const [tsume, setTsume] = useState<TsumeState | null>(null)
@@ -58,6 +64,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
   const modeNow = useLatest(mode)
   const finish = (current: TsumeState, result: TsumeResult): Partial<TsumeState> => {
     const now = Date.now()
+    if (!current.recorded) scheduleTsume(current.problem.id, result === 'solved')
     if (!current.recorded)
       setHistory(recordTsumeAttempt({ id: current.problem.id, mate: current.problem.mate, result, ms: (current.pausedAt ?? now) - current.startedAt, at: now }))
     return { recorded: true, endedAt: now }
@@ -76,20 +83,20 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
     }
   }, [mode, paused, tsume, atEnd, cursor, toMove, userSide, game.moves, liveSfen, play])
 
-  const begin = (problem: Problem, length: TsumeLength) => {
+  const begin = (problem: Problem, length: TsumeLength, withEasier = false) => {
     attempt.current++
     setPaused(false)
     load(problem.sfen, attackerOf(problem), 'tsume', null)
-    setTsume({ problem, onBook: true, status: 'playing', hint: 0, length, good: 0, startedAt: Date.now() })
+    setTsume({ problem, onBook: true, status: 'playing', hint: 0, length, withEasier, good: 0, startedAt: Date.now() })
   }
 
-  const start = (length: TsumeLength, exclude?: string) => {
+  const start = (length: TsumeLength, exclude?: string, withEasier = false) => {
     const token = ++attempt.current
     const requested = modeNow.current
-    pickProblem(length, exclude).then(
+    pickProblem(length, exclude, withEasier).then(
       (problem) => {
         if (token !== attempt.current || modeNow.current !== requested) return
-        begin(problem, length)
+        begin(problem, length, withEasier)
         setTab('coach')
       },
       (error) => console.warn('tsume problems not loaded', error),
@@ -108,6 +115,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
       markTsume(current.problem.id, clean ? 'solved' : 'failed')
       const done = finish(current, clean ? 'solved' : 'failed')
       setTsume((prev) => prev && { ...prev, status: 'solved', ...done })
+      logPractice('tsume', current.problem.id)
       playSound('complete')
     } else if (verdict.kind === 'wrong') {
       markTsume(current.problem.id, 'failed')
@@ -150,7 +158,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
       markTsume(tsume.problem.id, 'failed')
       finish(tsume, 'failed')
     }
-    start(tsume.length, tsume.problem.id)
+    start(tsume.length, tsume.problem.id, tsume.withEasier)
   }
   const retry = () => {
     if (!tsume) return
@@ -188,6 +196,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
     if (!tsume) return
     attempt.current++
     markTsume(tsume.problem.id, 'failed')
+    logPractice('tsume', tsume.problem.id)
     mistakes.setMistake(null)
     session.setPreview(null)
     session.setGame({ start: tsume.problem.sfen, moves: tsume.problem.pv })
@@ -231,11 +240,12 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab }: { mi
 
   const solvedKey = mode === 'tsume' && !paused && tsume?.status === 'solved' && session.landing === null ? tsume.problem.id : null
   const advance = useLatest(next)
+  const holding = useLatest(hold)
   useEffect(() => {
     if (!solvedKey) return
-    const timer = setTimeout(() => advance.current(), 1200)
+    const timer = setTimeout(() => holding.current() || advance.current(), 1200)
     return () => clearTimeout(timer)
-  }, [solvedKey, advance])
+  }, [solvedKey, advance, holding])
 
   const keys = useLatest({ next, retry, tryAgain, hint, reveal, tsume })
   useEffect(() => {

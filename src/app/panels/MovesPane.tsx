@@ -174,7 +174,10 @@ export function MovesPane({
           {tesuji && (
             <MoveTag
               tone="tesuji"
-              title={t('moves.tesuji', { value: i18n.language === 'ja' ? tesuji.ja : `${tesuji.en} (${tesuji.ja})`, value2: tesuji.explain })}
+              title={t('moves.tesuji', {
+                value: i18n.language === 'ja' ? tesuji.ja : `${tesuji.en} (${tesuji.ja})`,
+                value2: tesuji.explain[i18n.language === 'ja' ? 'ja' : 'en'],
+              })}
             >
               {i18n.language === 'ja' ? tesuji.ja : tesuji.en}
             </MoveTag>

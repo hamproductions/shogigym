@@ -10,6 +10,8 @@ import { addLights, boardTopMaterial, createRenderer, disposeRenderer } from './
 import { boardSurface, boardTexture } from './textures'
 
 import { SPRITE_BOX, spriteKey, type Baked } from '@/rendering/sprites'
+import { createSpriteEncoder } from '@/rendering/spriteUrls'
+import { nextTask } from '@/utils/nextTask'
 
 let queue: Promise<unknown> = Promise.resolve()
 
@@ -25,6 +27,8 @@ export function withBakeRenderer<T>(job: (renderer: THREE.WebGLRenderer, environ
   queue = run.catch(() => undefined)
   return run
 }
+
+export const warmBakeRenderer = () => withBakeRenderer(async () => undefined)
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
 
@@ -86,14 +90,17 @@ async function bakeFlatWith(
   camera.position.set(0, 30, 0)
   camera.up.set(0, 0, -1)
   camera.lookAt(0, 0, 0)
-  const crop = document.createElement('canvas')
-  crop.width = crop.height = px
-  const ctx = crop.getContext('2d')!
-  const pieces = new Map<string, string>()
+  const encoder = createSpriteEncoder()
+  const surfaceUrl = encoder.image(boardSurface(settings.boardStyle, 1024, 1120), 'image/png')
+  const boardMap = boardTexture(settings.boardStyle, 1)
+  const boardUrl = encoder.image(boardMap.image as HTMLCanvasElement, 'image/jpeg', 0.92)
+  const standUrl = encoder.image(grainTexture(512, 512, [180, 128, 66], 120, 21), 'image/jpeg', 0.9)
+  const sheets: Promise<string[]>[] = []
+  const retired: THREE.Object3D[] = []
   let lastYield = performance.now()
   const yieldIfNeeded = async () => {
     if (performance.now() - lastYield < 8) return
-    await nextFrame()
+    await nextTask()
     lastYield = performance.now()
   }
   try {
@@ -109,40 +116,32 @@ async function bakeFlatWith(
         scene.add(mesh)
         meshes.push(mesh)
       }
-      await renderer.compileAsync(scene, camera)
+      await target.compile(renderer, scene, camera)
       signal.throwIfAborted()
-      const atlas = target.render(renderer, scene, camera)
-      for (const [index, type] of types.entries()) {
-        for (const up of [true, false]) {
-          ctx.clearRect(0, 0, px, px)
-          ctx.save()
-          if (!up) {
-            ctx.translate(px, px)
-            ctx.rotate(Math.PI)
-          }
-          ctx.drawImage(atlas, (index % columns) * px, Math.floor(index / columns) * px, px, px, 0, 0, px, px)
-          ctx.restore()
-          pieces.set(spriteKey(type, color, up), crop.toDataURL('image/png'))
-        }
-        await yieldIfNeeded()
-        signal.throwIfAborted()
-      }
-      for (const mesh of meshes) {
-        scene.remove(mesh)
-        disposePiece(mesh)
-      }
+      const pixels = await target.read(renderer, scene, camera)
+      signal.throwIfAborted()
+      sheets.push(encoder.sheet(pixels, columns * px, rows * px, px, types.length))
+      scene.remove(...meshes)
+      retired.push(...meshes)
     }
+    retired.splice(0).forEach((mesh) => disposePiece(mesh))
+    const [surface, board, stand, ...urls] = await Promise.all([surfaceUrl, boardUrl, standUrl, ...sheets])
+    signal.throwIfAborted()
+    const pieces = new Map(
+      colors.flatMap((color, sheet) =>
+        types.flatMap((type, index) => [true, false].map((up, turn): [string, string] => [spriteKey(type, color, up), urls[sheet][index * 2 + turn]])),
+      ),
+    )
+    return { pieces, board, surface, stand }
   } finally {
+    encoder.dispose()
+    boardMap.dispose()
+    retired.forEach((mesh) => disposePiece(mesh))
     target.dispose()
     catcher.geometry.dispose()
     catcher.material.dispose()
     disposeScene(scene)
   }
-  const boardMap = boardTexture(settings.boardStyle, 1)
-  const board = (boardMap.image as HTMLCanvasElement).toDataURL('image/jpeg', 0.92)
-  boardMap.dispose()
-  const stand = grainTexture(512, 512, [180, 128, 66], 120, 21).toDataURL('image/jpeg', 0.9)
-  return { pieces, board, surface: boardSurface(settings.boardStyle, 1024, 1120).toDataURL(), stand }
 }
 
 export function bakePromotionAtlas(settings: PieceAppearance, types: PieceType[], signal: AbortSignal, onProgress: (done: number, total: number) => void) {
@@ -174,7 +173,7 @@ export function bakePromotionAtlas(settings: PieceAppearance, types: PieceType[]
         scene.add(mesh)
         onProgress(index + 1, types.length)
       }
-      await renderer.compileAsync(scene, camera)
+      await target.compile(renderer, scene, camera)
       signal.throwIfAborted()
       return { image: target.render(renderer, scene, camera).toDataURL('image/png'), types, columns, rows }
     } finally {
@@ -248,7 +247,7 @@ async function bakePreviewsWith(
           mesh.position.addScaledVector(up, (((rows - 1) / 2 - Math.floor(cell / columns)) * SPRITE_BOX) / camera.zoom)
           scene.add(mesh)
         }
-        await renderer.compileAsync(scene, camera)
+        await target.compile(renderer, scene, camera)
         signal.throwIfAborted()
         const atlas = target.render(renderer, scene, camera)
         const crop = document.createElement('canvas')

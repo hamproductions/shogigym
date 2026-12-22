@@ -2,10 +2,25 @@ import i18n from '@/utils/i18n'
 import { setupOf } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { analyze, engineSupported } from '@/utils/engine'
-import { COURSES, SETUPS, courseLoaded, loadedCourses, trainableHashes, findPath, sideToMove, walkNodes, type Course, type JosekiNode } from '@/utils/model'
+import {
+  COURSES,
+  SETUPS,
+  courseLoaded,
+  loadCatalog,
+  loadCourse,
+  loadTrainable,
+  loadedCourses,
+  trainableHashes,
+  findPath,
+  sideToMove,
+  walkNodes,
+  type Course,
+  type JosekiNode,
+} from '@/utils/model'
+import { REVIEW_LIMIT } from '@/app/daily'
 import { positionHash } from '@/utils/positionHash'
 import { getSettings } from '@/appearance/settings'
-import { cardStore, getCard, isDifficult, isLearned, positionKey } from '@/utils/srs'
+import { cardKey, cardStore, getCard, isDifficult, isDue, isLearned, positionKey, record } from '@/utils/srs'
 import { loadMistakes, type Mistake } from '@/utils/mistakes'
 import { applyUsi, colorSide, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
 
@@ -83,11 +98,20 @@ export function recordTsumeAttempt(attempt: TsumeAttempt) {
   return next
 }
 
-export async function pickProblem(length: number | 'all', exclude?: string): Promise<Problem> {
+const tsumeKey = (id: string) => cardKey('tsume', id)
+
+export function scheduleTsume(id: string, solved: boolean) {
+  if (!solved || getCard(tsumeKey(id))) record(tsumeKey(id), solved)
+}
+
+export async function pickProblem(length: number | 'all', exclude?: string, withEasier = false): Promise<Problem> {
   const stats = loadTsumeStats()
-  const pool = (await loadProblems()).filter((p) => (length === 'all' || p.mate === length) && p.id !== exclude)
+  const others = (await loadProblems()).filter((p) => p.id !== exclude)
+  const pool = others.filter((p) => length === 'all' || p.mate === length)
+  const again = (withEasier ? others.filter((p) => length === 'all' || p.mate <= length) : pool).find((p) => isDue(tsumeKey(p.id)))
+  if (again) return again
   const solved = new Set(stats.solved)
-  const unsolved = pool.filter((p) => !solved.has(p.id))
+  const unsolved = pool.filter((p) => !solved.has(p.id) && !getCard(tsumeKey(p.id)))
   const from = unsolved.length ? unsolved : pool
   return from[Math.floor(Math.random() * from.length)]
 }
@@ -134,9 +158,9 @@ export async function defenderMove(problem: Problem, line: string[], sfen: strin
 export const mistakeKey = (id: string) => `mistake#${id}`
 
 export type ReviewItem =
-  { kind: 'position'; key: string; course: Course; node: JosekiNode; moves: string[] } | { kind: 'mistake'; key: string; mistake: Mistake }
+  { kind: 'position'; key: string; course: Course; node: JosekiNode; moves: string[]; accept: string[] } | { kind: 'mistake'; key: string; mistake: Mistake }
 
-export type ReviewQueue = 'due' | 'new' | 'difficult' | 'mistakes'
+export type ReviewQueue = 'today' | 'due' | 'new' | 'difficult' | 'mistakes'
 
 type Spot = { key: string; course: Course; node: JosekiNode; depth: number; alts: { course: Course; node: JosekiNode; depth: number }[] }
 const positionsCache = new Map<string, Spot[]>()
@@ -146,13 +170,41 @@ export const coursesForMain = (main: string) => {
   return COURSES.filter((c) => ids.has(c.id))
 }
 
+export const isLesson = (course: Pick<Course, 'setupId'>) => course.setupId.startsWith('lesson-')
+
+const cardHashes = (keep: (key: string) => boolean = () => true) =>
+  new Set(Object.keys(cardStore()).flatMap((key) => (key.startsWith('pos#') && keep(key) ? [positionHash(key.slice(4))] : [])))
+
+const reviewCourses = () => {
+  const taught = new Set(Object.values(cardStore()).flatMap((card) => card.course ?? []))
+  const main = new Set(coursesForMain(getSettings().mainStrategy))
+  return [...main, ...COURSES.filter((course) => !main.has(course) && (isLesson(course) || taught.has(course.id)))]
+}
+
+export async function loadReview() {
+  await Promise.all([loadCatalog(), loadTrainable()])
+  const carded = cardHashes()
+  const needed = reviewCourses().filter((course) => !isLesson(course) || trainableHashes(course)?.some((hash) => carded.has(hash)))
+  await Promise.all(needed.map(loadCourse))
+}
+
+export async function countDue(now = Date.now()) {
+  await Promise.all([loadCatalog(), loadTrainable()])
+  const due = cardHashes((key) => isDue(key, now))
+  const reachable = new Set(due.size ? reviewCourses().flatMap((course) => trainableHashes(course) ?? []) : [])
+  return [...due].filter((hash) => reachable.has(hash)).length + dueMistakes(now).length
+}
+
+const dueMistakes = (now: number) => loadMistakes().filter((m) => (getCard(mistakeKey(m.id))?.due ?? 0) <= now)
+
 function trainablePositions() {
   const main = getSettings().mainStrategy
-  const key = `${main}:${loadedCourses()}`
+  const key = `${main}:${loadedCourses()}:${Object.keys(cardStore()).length}`
   const cached = positionsCache.get(key)
   if (cached) return cached
   const seen = new Map<string, Spot>()
-  for (const course of coursesForMain(main)) {
+  for (const course of reviewCourses()) {
+    if (!courseLoaded(course)) continue
     const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
     walkNodes(course.root, (node, path) => {
       if (path.length < leadIn) return
@@ -202,22 +254,25 @@ export function reviewCounts(now = Date.now()) {
   const all = trainablePositions()
   return {
     due: all.filter((i) => (getCard(i.key)?.due ?? Infinity) <= now).length,
-    new: all.filter((i) => !getCard(i.key)).length,
+    new: all.filter((i) => !getCard(i.key) && !i.alts.every((alt) => isLesson(alt.course))).length,
     difficult: all.filter((i) => {
       const c = getCard(i.key)
       return c && isDifficult(c)
     }).length,
-    mistakes: loadMistakes().filter((m) => (getCard(mistakeKey(m.id))?.due ?? 0) <= now).length,
+    mistakes: dueMistakes(now).length,
     started: all.filter((i) => getCard(i.key)).length + loadMistakes().filter((m) => getCard(mistakeKey(m.id))).length,
     nextDue: Math.min(...all.map((i) => getCard(i.key)?.due ?? Infinity), ...loadMistakes().map((m) => getCard(mistakeKey(m.id))?.due ?? Infinity)),
   }
 }
 
+const rightMoves = (node: JosekiNode) => node.branches.filter((b) => b.kind !== 'deviation').map((b) => b.usi)
+
 export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
-  if (queue === 'mistakes')
-    return loadMistakes()
-      .filter((m) => (getCard(mistakeKey(m.id))?.due ?? 0) <= now)
-      .map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
+  if (queue === 'today') {
+    const mistakes = buildQueue('mistakes', now)
+    return [...mistakes.slice(0, 3), ...buildQueue('due', now), ...mistakes.slice(3)].slice(0, REVIEW_LIMIT)
+  }
+  if (queue === 'mistakes') return dueMistakes(now).map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
   const all = trainablePositions()
   const pick =
     queue === 'due'
@@ -227,7 +282,7 @@ export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
             const opened = openedCourses()
             const rank = (id: string) => (opened.includes(id) ? opened.indexOf(id) : opened.length)
             return all
-              .filter((i) => !getCard(i.key))
+              .filter((i) => !getCard(i.key) && !i.alts.every((alt) => isLesson(alt.course)))
               .map((i) => ({ ...i, ...i.alts.reduce((best, a) => (rank(a.course.id) < rank(best.course.id) ? a : best), i.alts[0]) }))
               .sort((a, b) => rank(a.course.id) - rank(b.course.id) || a.course.id.localeCompare(b.course.id) || a.depth - b.depth)
               .slice(0, 10)
@@ -236,18 +291,21 @@ export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
             const c = getCard(i.key)
             return c && isDifficult(c)
           })
-  return pick.map((i) => ({
-    kind: 'position',
-    key: i.key,
-    course: i.course,
-    node: i.node,
-    moves: (findPath(i.course.root, i.node.id) ?? []).map((b) => b.usi),
-  }))
+  return pick.map((i) => {
+    const taught = i.alts.find((alt) => alt.course.id === getCard(i.key)?.course)
+    const { course, node } = taught ?? i
+    return {
+      kind: 'position',
+      key: i.key,
+      course,
+      node,
+      moves: (findPath(course.root, node.id) ?? []).map((b) => b.usi),
+      accept: [...new Set([node, ...(taught ? [] : i.alts.map((alt) => alt.node))].flatMap(rightMoves))],
+    }
+  })
 }
 
-export function expectedMoves(item: ReviewItem): string[] {
-  return item.kind === 'mistake' ? [item.mistake.best] : item.node.branches.filter((b) => b.kind !== 'deviation').map((b) => b.usi)
-}
+export const expectedMoves = (item: ReviewItem): string[] => (item.kind === 'mistake' ? [item.mistake.best] : item.accept)
 
 const OPENED_KEY = 'joseki-practice:opened:v1'
 

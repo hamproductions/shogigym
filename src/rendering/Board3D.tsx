@@ -7,7 +7,7 @@ import { HALF_D, HALF_W, LEG, THICK, pieceSegments, setBoardDims } from '@/rende
 import { flipCameraOffset, resetTableFlip, saveSnapshot, startTableFlip, stepTableFlip } from '@/rendering/board3d/effects'
 import { createFurigoma3D } from '@/rendering/board3d/furigoma'
 import { bindPointer } from '@/rendering/board3d/interaction'
-import { cameraFit, layout, sideStandsFit, verticalStripsFit, zoneReporter } from '@/rendering/board3d/layout'
+import { arrangeStands, cameraFit, zoneReporter } from '@/rendering/board3d/layout'
 import { drawMarks } from '@/rendering/board3d/marks'
 import { liftSelected, piecePreparation, rebuild, stepAnimations } from '@/rendering/board3d/pieces'
 import { createPower, moveEvent, type Power } from '@/rendering/board3d/power'
@@ -18,10 +18,12 @@ import { disposePiece, pieceMesh } from '@/rendering/board3d/piece'
 import { clearFaceTextures } from '@/rendering/board3d/textures'
 import { disposeUnusedResource } from '@/rendering/board3d/resources'
 import { shadowUpdater } from '@/rendering/board3d/shadows'
+import { warmUp } from '@/rendering/board3d/warm'
 import type { Board3DProps, SceneState } from '@/rendering/board3d/types'
 import { SNAPSHOT_EVENT, TABLE_FLIP_EVENT } from '@/utils/events'
-import { getSettings, playSound, subscribeSettings } from '@/appearance/settings'
+import { getSettings, loadBoardFont, playSound, subscribeSettings } from '@/appearance/settings'
 import { PIECE_CHAR } from '@/utils/shogi'
+import { nextTask } from '@/utils/nextTask'
 
 export type { Board3DProps, BoardArrow, StandZones, ZoneRect } from '@/rendering/board3d/types'
 
@@ -121,13 +123,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       const previousFit = cameraFit(s.camera.aspect, s.tilt, latest.current.sideRoom ?? 0)
       s.camera.aspect = w / h
       s.camera.updateProjectionMatrix()
-      const narrow = w < 560
-      const vertical = verticalStripsFit(w, h)
-      const portrait = vertical || !sideStandsFit(w, h)
-      const relayout = portrait !== layout.portrait || narrow !== layout.narrow || vertical !== layout.vertical
-      layout.portrait = portrait
-      layout.vertical = vertical
-      layout.narrow = narrow
+      const relayout = arrangeStands(w, h).changed
       if (s.controls && !s.tilePov && !s.flip) {
         const ratio = cameraFit(s.camera.aspect, s.tilt, latest.current.sideRoom ?? 0) / previousFit
         s.camera.position.sub(s.controls.target).multiplyScalar(ratio).add(s.controls.target)
@@ -147,11 +143,13 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
 
     let frame = 0
     let rendered = false
+    let warmed = false
     let live = true
     let boardFontReady = false
     let compiling = false
     const compiled = new WeakMap<THREE.Material, number>()
     const programsReady = () => {
+      if (!rendered) s.instances.sync(s.pieces)
       const pending = new Map<THREE.Material, number>()
       s.scene.traverse((object) => {
         const material = (object as THREE.Mesh).material
@@ -160,9 +158,10 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       })
       if (!compiling && pending.size) {
         compiling = true
-        const compilation = renderer.compileAsync(s.scene, s.camera)
+        const compilation = s.instances.compile(s.pieces, () => warmUp(renderer, s.scene, s.camera, () => live))
         pending.forEach((_, material) => pending.set(material, material.version))
-        void compilation.then(() => {
+        const warned = compilation.catch((error) => console.warn('board not prepared ahead', error))
+        void warned.then(() => {
           if (!live) return
           pending.forEach((version, material) => compiled.set(material, version))
           compiling = false
@@ -196,8 +195,9 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       const shake = flipCameraOffset(s, time)
       if (shake) s.camera.position.add(shake)
       const restoreCamera = power.current?.applyCamera()
-      const drew = programsReady()
+      const drew = (piecesReady.current || !warmed) && programsReady()
       if (drew) {
+        warmed = true
         if (bufferPending) {
           renderer.setDrawingBufferSize(width, height, pixelRatio)
           bufferPending = false
@@ -335,10 +335,13 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     window.addEventListener(TABLE_FLIP_EVENT, onFlip)
     window.addEventListener(SNAPSHOT_EVENT, onSnapshot)
 
-    document.fonts.load('800 64px "Shippori Mincho B1"').then(() => {
-      if (!live) return
-      boardFontReady = true
-    })
+    void loadBoardFont()
+      .catch((error) => console.warn('board font not loaded', error))
+      .then(() => {
+        if (!live) return
+        boardFontReady = true
+        drawMarks(s, latest.current)
+      })
 
     return () => {
       live = false
@@ -424,7 +427,6 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       return
     }
     let live = true
-    let frame = 0
     const initial = !piecesReady.current
     if (initial) setReady(false)
     const settings = getSettings()
@@ -455,7 +457,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
           }
       } while (performance.now() < deadline)
       if (uploads.length || pending.length || piece) {
-        frame = requestAnimationFrame(prepare)
+        void nextTask().then(prepare)
         return
       }
       s.avatars?.reset?.()
@@ -468,10 +470,9 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       pieceFactory.current = pieceMesh
       if (!initial) setReady(true)
     }
-    frame = requestAnimationFrame(prepare)
+    void nextTask().then(prepare)
     return () => {
       live = false
-      cancelAnimationFrame(frame)
       if (piece) disposePiece(piece)
       uploaded.forEach(disposeUnusedResource)
     }

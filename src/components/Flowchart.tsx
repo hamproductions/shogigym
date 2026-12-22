@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { sideToMove, verdictFor, type Course, type JosekiMove, type JosekiNode, type Verdict } from '@/utils/model'
+import { lessonText } from '@/utils/book'
 import { moveText } from '@/utils/shogi'
 import { spellMarks } from '@/utils/notation'
 import { Marks } from '@/app/ui/SideMark'
@@ -120,12 +121,14 @@ function firstSentence(text?: string) {
 }
 
 function Diagram({
+  course,
   stages,
   size,
   currentKey,
   currentNodeId,
   onJump,
 }: {
+  course: Course
   stages: Stage[]
   size: { w: number; h: number }
   currentKey: string | null
@@ -133,6 +136,7 @@ function Diagram({
   onJump: (id: string) => void
 }) {
   const { t } = useTranslation()
+  const text = (ja: string | undefined, en: string | undefined) => lessonText(ja, en, i18n.language, course)
   const scroller = useRef<HTMLDivElement>(null)
   const pos = (s: Stage) => ({ left: s.x * (BOX_W + GAP_X), top: s.depth * (BOX_H + GAP_Y) })
 
@@ -177,6 +181,7 @@ function Diagram({
         {stages.map((s) => {
           const { left, top } = pos(s)
           const target = s.steps.length ? s.steps.at(-1)!.move.child?.id : s.end.id
+          const last = s.steps.at(-1)?.move
           const insideAt = s.steps.findIndex((step) => step.move.child?.id === currentNodeId)
           return (
             <StageBox
@@ -188,7 +193,7 @@ function Diagram({
               style={{ left, top, width: BOX_W, height: BOX_H }}
               onClick={() => target && onJump(target)}
               title={spellMarks(
-                [s.steps.map((st) => moveText(st.from.sfen, st.move.usi)).join(' '), s.end.comment].filter(Boolean).join('\n\n'),
+                [s.steps.map((st) => moveText(st.from.sfen, st.move.usi)).join(' '), text(s.end.comment, s.end.commentEn)].filter(Boolean).join('\n\n'),
                 i18n.language,
               )}
             >
@@ -207,7 +212,9 @@ function Diagram({
                 <Moves>{t('lessonMap.initialPosition')}</Moves>
               )}
               <styled.span lineClamp="1" color="fg.muted" fontSize="2xs" lineHeight="snug">
-                <Marks>{firstSentence(s.end.comment ?? s.steps.at(-1)?.move.punishNote ?? s.steps.at(-1)?.move.note)}</Marks>
+                <Marks>
+                  {firstSentence(text(s.end.comment, s.end.commentEn) ?? text(last?.punishNote, last?.punishNoteEn) ?? text(last?.note, last?.noteEn))}
+                </Marks>
               </styled.span>
               {insideAt >= 0 && (
                 <styled.span position="absolute" left="0" bottom="0" h="3px" bg="accent" style={{ width: `${((insideAt + 1) / s.steps.length) * 100}%` }} />
@@ -289,6 +296,7 @@ export function LessonMap({ course, currentNodeId, onJump, onClose }: Props & { 
             {t('lessonMap.everyPointInThisLesson')}
           </styled.p>
           <Diagram
+            course={course}
             stages={stages}
             size={size}
             currentKey={currentKey}

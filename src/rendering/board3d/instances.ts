@@ -8,7 +8,6 @@ type Batch = {
   dirty: boolean
   structural: boolean
   textureRefs: unknown[]
-  signature?: string
   textures?: ReturnType<typeof instanceTextures>
 }
 
@@ -137,7 +136,13 @@ export class PieceInstances {
     let any = false
     for (const batch of this.batches.values()) any = (batch.dirty ||= moving) || any
     if (!any) return
-    for (const [piece, entries] of this.pieces) if (entries) piece.updateWorldMatrix(true, true)
+    let parent: THREE.Object3D | null = null
+    for (const [piece, entries] of this.pieces) {
+      if (!entries) continue
+      if (piece.parent && piece.parent !== parent) piece.parent.updateWorldMatrix(true, false)
+      parent = piece.parent
+      piece.updateWorldMatrix(false, true)
+    }
     this.parent.updateWorldMatrix(true, false)
     const inverse = this.retained ? this.inverse.copy(this.parent.matrixWorld).invert() : null
     const matrix = this.matrix
@@ -153,23 +158,11 @@ export class PieceInstances {
         batch.structural = false
         const source = batch.entries.values().next().value!.mesh
         const meshes = [...batch.entries].map((entry) => entry.mesh)
-        const signature = [
-          ...new Set(
-            meshes.map((mesh) =>
-              materialsOf(mesh)
-                .map((material) => textureProperties.map((key) => (material as unknown as Record<string, THREE.Texture>)[key]?.uuid ?? '').join('/'))
-                .join('/'),
-            ),
-          ),
-        ]
-          .sort()
-          .join('|')
-        if (!batch.mesh || batch.mesh.instanceMatrix.count < batch.entries.size || (this.textureVariants && batch.signature !== signature)) {
+        if (!batch.mesh || batch.mesh.instanceMatrix.count < batch.entries.size || (batch.textures && !meshes.every(batch.textures.covers))) {
           this.release(batch)
           const capacity = Math.max(4, 2 ** Math.ceil(Math.log2(batch.entries.size)))
           if (this.textureVariants) batch.textures = instanceTextures(meshes, capacity)
           const material = batch.textures?.material ?? (Array.isArray(source.material) ? source.material.map((item) => item.clone()) : source.material.clone())
-          batch.signature = signature
           batch.mesh = new THREE.InstancedMesh(batch.textures?.geometry ?? source.geometry, batch.textures?.material ?? material, capacity)
           batch.mesh.castShadow = source.castShadow
           batch.mesh.receiveShadow = source.receiveShadow
@@ -212,7 +205,7 @@ export class PieceInstances {
     }
   }
 
-  render(source: THREE.Group, draw: () => void) {
+  sync(source: THREE.Group) {
     this.parent.visible = source.visible
     const current = this.current
     current.clear()
@@ -220,6 +213,21 @@ export class PieceInstances {
     for (const piece of this.pieces.keys()) if (!current.has(piece)) this.remove(piece)
     for (const piece of current) this.add(piece)
     this.update(true)
+  }
+
+  compile<T>(source: THREE.Group, run: () => T) {
+    this.sync(source)
+    const children = source.children
+    source.children = children.filter((piece) => !this.pieces.get(piece))
+    try {
+      return run()
+    } finally {
+      source.children = children
+    }
+  }
+
+  render(source: THREE.Group, draw: () => void) {
+    this.sync(source)
     const visibility = this.visibility
     visibility.clear()
     for (const entries of this.pieces.values())

@@ -11,9 +11,10 @@ import type { CandidateMoves } from '@/app/hooks/useCandidateMoves'
 import { CandidateMoves as CandidateMoveChoices } from './CandidateMoves'
 import type { RatingProgress } from '@/app/hooks/useAutoRate'
 import type { Mistakes } from '@/app/hooks/useMistake'
-import type { CoachReview } from '@/app/hooks/useMoveReview'
 import type { Reply } from '@/app/hooks/useOpponent'
-import { bookAtPly, strip, type BookHit, type BookMove } from '@/utils/book'
+import { strip, type BookHit, type BookMove } from '@/utils/book'
+import type { Insight } from '@/utils/coach/insight'
+import type { Course } from '@/utils/model'
 import type { Lane } from '@/utils/lanes'
 import { mistakeIsBad } from '@/utils/mistake'
 import type { AnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
@@ -26,17 +27,20 @@ import type { Tsume } from '@/app/modes/tsume/useTsume'
 import { PieceGuide } from '@/app/pieces'
 import { isGameMode, type Confirm, type Level, type Mode, type Tab } from '@/app/types'
 import { Button } from '@/app/ui/Button'
-import type { FixRoute } from '@/app/dialogs/ReportDialog'
+import type { FixRoute } from '@/utils/coach/topics'
 import type { Mistake } from '@/utils/mistakes'
 import { styled } from 'styled-system/jsx'
 import { CountsHeading, CountsSection, Muted, Note, PanelContent, PinnedGraph } from './panels.styles'
 import { PanelSkeleton } from './PanelSkeleton'
 import { MovesTab } from './MovesTab'
+import { PasteGame } from '@/app/modes/analyze/PasteGame'
+import type { GameReviewFlow } from '@/app/modes/analyze/useReview'
 import { KifuNotes } from '@/app/modes/analyze/KifuNotes'
 import { ReviewPane } from '@/app/modes/drill/ReviewPane'
 import { LessonPane } from '@/app/modes/lesson/LessonPane'
 import { TesujiPane } from '@/app/modes/tesuji/TesujiPane'
 import { TsumePane } from '@/app/modes/tsume/TsumePane'
+import { ComingUp } from './ComingUp'
 import { CoachPane } from './CoachPane'
 import { EnginePane } from './EnginePane'
 import { EvalGraph } from './EvalGraph'
@@ -44,6 +48,7 @@ import { FlowPane } from './FlowPane'
 import { Marks } from '@/app/ui/SideMark'
 
 const LessonMap = lazy(() => import('@/components/Flowchart').then((m) => ({ default: m.LessonMap })))
+const GameReview = lazy(() => import('@/app/modes/analyze/GameReview').then((m) => ({ default: m.GameReview })))
 const GameReport = lazy(() => import('@/app/dialogs/ReportDialog').then((m) => ({ default: m.GameReport })))
 
 export type PanelModel = {
@@ -61,7 +66,10 @@ export type PanelModel = {
   mistakes: Mistakes
   evaluation: Evaluation
   candidateMoves: CandidateMoves
-  coach: CoachReview
+  insights: Insight[]
+  flow: GameReviewFlow
+  hintMove: string | null
+  onHintMove: (usi: string) => void
   level: Level
   reply: Reply | null
   spoilerFree: boolean
@@ -77,6 +85,7 @@ export type PanelModel = {
   onReportPractice: (items: Mistake[]) => void
   onReturnTo: (mode: Mode) => void
   onReportLesson: (topicId: string) => void
+  onReportCourse: (course: Course) => void
 }
 
 function EngineSection({ model }: { model: PanelModel }) {
@@ -127,9 +136,8 @@ function EngineSection({ model }: { model: PanelModel }) {
 
 function CoachSection({ model }: { model: PanelModel }) {
   const { t } = useTranslation()
-  const { mode, game, cursor, sfens, sfen, course, assist, ai, userTurn, play, preview } = useSession()
-  const { tesuji, tsume, drill, analyze, mistakes, coach, bookHere, bookLast, onBack, analyzeMoves } = model
-  const { reviewAt } = coach
+  const { mode, game, cursor, sfens, assist, preview } = useSession()
+  const { tesuji, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack, analyzeMoves } = model
   return (
     <>
       {mode === 'tesuji' && tesuji.drill && (
@@ -147,27 +155,22 @@ function CoachSection({ model }: { model: PanelModel }) {
         />
       )}
       {mode === 'view' && <Note>{t('watch.description')}</Note>}
+      {mode === 'analyze' && !game.moves.length && <PasteGame onImport={analyze.importGame} />}
       {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
       {(isGameMode(mode) || mode === 'view') && !assist && <Muted>{t(mode === 'spar' ? 'app.coachAfterGame' : 'app.helpIsOffNoRatings')}</Muted>}
-      {(mode === 'spar' || mode === 'analyze') && assist && (
-        <CandidateMoveChoices model={model.candidateMoves} error={model.evaluation.error} book={bookHere} />
-      )}
       {(isGameMode(mode) || mode === 'view') && assist && (
         <CoachPane
-          review={coach.review}
-          lastMove={reviewAt > 0 ? game.moves[reviewAt - 1] : undefined}
-          prevSfen={reviewAt > 0 ? sfens[reviewAt - 1] : null}
-          you={mode === 'spar'}
-          bookLast={reviewAt === cursor ? bookLast : bookAtPly(sfens, game.moves, reviewAt)}
+          insights={model.insights}
+          best={evaluation.best}
+          hintMove={model.hintMove}
+          onHintMove={model.onHintMove}
+          onLesson={model.onReportLesson}
+          onTakeBack={spar.erred ? spar.takeBack : undefined}
           bookHere={bookHere}
-          sfen={sfen}
-          course={course}
-          onPlay={play}
-          canPlay={userTurn}
-          ai={ai}
-          showBook={mode === 'analyze'}
         />
       )}
+      {mode === 'spar' && assist && <ComingUp />}
+      {isGameMode(mode) && assist && <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />}
       {isGameMode(mode) && assist && <MoveCounts />}
     </>
   )
@@ -243,18 +246,38 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
   const [choice, choose] = useGameChoice(model.analyze)
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
   const endRate = lesson.done && evaluation.evalSente ? (userSide === 'sente' ? evaluation.senteRate : 1 - evaluation.senteRate) : null
+  const report = (
+    <GameReport
+      key={game.start}
+      game={game}
+      userSide={userSide}
+      rate={false}
+      choice={choice}
+      onChoose={choose}
+      progress={model.rating}
+      onShow={(ply) => setCursor(ply - 1)}
+      onRoute={model.onReportRoute}
+      onExpand={model.onReportExpand}
+      onPractice={model.onReportPractice}
+      onLesson={model.onReportLesson}
+    />
+  )
   return (
     <>
-      {(tab === 'moves' || tab === 'report') && ai && assist && game.moves.length > 0 && (isGameMode(mode) || mode === 'view') && (
-        <PinnedGraph>
-          <EvalGraph
-            values={sfens.map((s) => evaluation.evals[strip(s)])}
-            labels={sfens.map((_, i) => (i > 0 ? cachedReview(sfens[i - 1], game.moves[i - 1])?.label : undefined))}
-            ply={cursor}
-            onJump={setCursor}
-          />
-        </PinnedGraph>
-      )}
+      {(tab === 'moves' || (tab === 'report' && !(mode === 'analyze' && (model.flow.moment || !model.analyze.sideKnown)))) &&
+        ai &&
+        assist &&
+        game.moves.length > 0 &&
+        (isGameMode(mode) || mode === 'view') && (
+          <PinnedGraph>
+            <EvalGraph
+              values={sfens.map((s) => evaluation.evals[strip(s)])}
+              labels={sfens.map((_, i) => (i > 0 ? cachedReview(sfens[i - 1], game.moves[i - 1])?.label : undefined))}
+              ply={cursor}
+              onJump={setCursor}
+            />
+          </PinnedGraph>
+        )}
       <PanelContent className="app-panel-body" key={key}>
         {overlays && level === 'new' && selection && !(mode === 'lesson' && course) && <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />}
         {tab === 'engine' && (
@@ -265,20 +288,20 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
         )}
         {tab === 'report' && isGameMode(mode) && game.moves.length > 0 && (
           <Suspense fallback={<PanelSkeleton />}>
-            <GameReport
-              key={game.start}
-              game={game}
-              userSide={userSide}
-              rate={false}
-              choice={choice}
-              onChoose={choose}
-              progress={model.rating}
-              onShow={(ply) => setCursor(ply - 1)}
-              onRoute={model.onReportRoute}
-              onExpand={model.onReportExpand}
-              onPractice={model.onReportPractice}
-              onLesson={model.onReportLesson}
-            />
+            {mode === 'analyze' ? (
+              <GameReview
+                flow={model.flow}
+                games={model.analyze}
+                progress={model.rating}
+                onLesson={model.onReportLesson}
+                onCourse={model.onReportCourse}
+                onPractice={model.onReportPractice}
+              >
+                {report}
+              </GameReview>
+            ) : (
+              report
+            )}
           </Suspense>
         )}
         {tab === 'coach' && mode === 'lesson' && (

@@ -11,21 +11,25 @@ import { coursesOf, lessonText, mainBranch, setupOf } from '@/utils/book'
 import { mistakeHeadline, mistakeIsBad, type ShownMistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveGloss } from '@/app/pieces'
-import type { Level, Score } from '@/app/types'
+import type { Level } from '@/app/types'
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { Kbd } from '@/components/ui'
 import { Box, styled, Wrap } from 'styled-system/jsx'
-import { BackLink, LabelBadge, Muted, NarrowColumn, Note, Result, VerdictHead, VerdictTitle } from '@/app/panels/panels.styles'
+import { BackLink, LabelBadge, Muted, NarrowColumn, Result, VerdictHead, VerdictTitle } from '@/app/panels/panels.styles'
 import { feedback, paneCard } from './lesson.styles'
 import { courseProgress } from '@/app/practice'
 import type { LessonMode } from '@/app/types'
 import { RANDOM_KEY, store, stored } from './reading'
+import { QuestionCard } from './QuestionCard'
 import { OpeningPicker } from './OpeningPicker'
 import { PanelSkeleton } from '@/app/panels/PanelSkeleton'
 import { LessonGuide } from './LessonGuide'
+import { LineDone } from './LineDone'
 import type { Lesson } from './useLesson'
 import { Marks } from '@/app/ui/SideMark'
+import { logPractice } from '@/app/daily'
+import { trackOf } from '@/app/path'
 import { markChapterFinished, nextUnitAfter } from '@/data/curriculum'
 
 const TALLY_KEY = 'joseki-practice:random-quiz:v1'
@@ -47,6 +51,8 @@ function writeTally(tally: Tally | null) {
     void 0
   }
 }
+
+export type LessonSeries = ReturnType<typeof seriesOf>
 
 function seriesOf(course: Course, lesson: Lesson) {
   const setup = setupOf(course)
@@ -90,19 +96,6 @@ function seriesOf(course: Course, lesson: Lesson) {
   }
 }
 
-function quizSummary({ right, wrong, shown = 0, retried = 0 }: Score) {
-  if (right === 0 && retried === 0 && (shown > 0 || wrong > 0)) return i18n.t('lesson.youNeededHelpForEvery')
-  if (wrong === 0 && shown === 0 && retried === 0)
-    return right === 1 ? i18n.t('lesson.yourMoveWasRightNo') : i18n.t('lesson.allMovesRightNoMistakes', { right })
-  const parts = [
-    i18n.t('lesson.firstTry', { count: right }),
-    retried ? i18n.t('lesson.afterWrongTry', { count: retried }) : '',
-    shown ? i18n.t('lesson.answersShown', { count: shown }) : '',
-    wrong ? i18n.t('lesson.wrongTries', { count: wrong }) : '',
-  ].filter(Boolean)
-  return i18n.t('lesson.quizAgainUntilClean', { parts: parts.join(i18n.t('lesson.listSeparator')) })
-}
-
 function nextCourseAfter(course: Course) {
   const setup = setupOf(course)
   if (!setup) return null
@@ -135,22 +128,24 @@ type LessonPaneProps = {
 export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, endRate, onBack }: LessonPaneProps) {
   const { t } = useTranslation()
   const { course, cursor, liveSfen: sfen, userSide, lastMove, prevSfen, playing, preview, atEnd, flipped } = useSession()
-  const { lessonMode, score, justRight, checking, progress, done, asking, offBook, good, showAnswer, jumped } = lesson
+  const { lessonMode, score, justRight, checking, progress, done, asking, offBook, good, showAnswer } = lesson
   useCourseVersion()
   useEffect(() => {
     if (!done || !course || !lesson.readingComplete) return
     let end = course.root
     for (let branch = mainBranch(end); branch?.child; branch = mainBranch(end)) end = branch.child
-    if (lesson.node?.id === end.id) markChapterFinished(course.id)
+    if (lesson.node?.id !== end.id) return
+    markChapterFinished(course.id)
+    logPractice(trackOf(course), course.id)
   }, [done, course, lesson.readingComplete, lesson.node?.id])
   if (!course && !catalogLoaded()) return <PanelSkeleton />
-  if (!course) return <OpeningPicker onOpen={lesson.open} level={level} setupId={lesson.pickerSetup} setSetupId={lesson.setPickerSetup} />
+  if (!course)
+    return <OpeningPicker onOpen={lesson.open} level={level} setupId={lesson.pickerSetup} setSetupId={lesson.setPickerSetup} onPlan={lesson.showBoard} />
   const side = sideMark(userSide)
   const series = seriesOf(course, lesson)
   const nextCourse = series ? null : nextCourseAfter(course)
   const whatIf = preview && !mistake ? preview.title : null
   const theirs = reply ?? mainBranch(lesson.node)
-  const endComment = done ? lessonText(lesson.node?.comment, lesson.node?.commentEn, i18n.language, course) : undefined
   const card = paneCard({ study: lessonMode === 'study' })
   const setup = setupOf(course)
   const courseTitle = i18n.language === 'ja' ? course.title : (course.titleEn ?? course.title)
@@ -158,7 +153,7 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
   if (setupOf(course)?.path && lessonMode === 'study' && !(mistakePreview && mistake) && !offBook && !whatIf)
     return (
       <NarrowColumn>
-        <LessonGuide course={course} lesson={lesson} series={series} />
+        <LessonGuide course={course} lesson={lesson} series={series} mistake={mistake} />
       </NarrowColumn>
     )
   return (
@@ -205,7 +200,7 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
           bg="panel"
           color="fg.default"
           fontSize="sm"
-          _narrow={{ order: '-2' }}
+          _narrow={{ order: '1', mt: '3' }}
           onChange={(event) => lesson.jumpTo(event.target.value)}
         >
           <option value={lesson.node?.id ?? ''}>
@@ -314,52 +309,9 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
           <p>{t('lesson.theAiPlaysTheBest')}</p>
         </Card>
       ) : done ? (
-        <Card tone="good" className={card}>
-          <strong>{t('lesson.lineComplete')}</strong>
-          <Wrap gap="2" align="center">
-            {lessonMode === 'study' && (
-              <Button variant="primary" onClick={() => lesson.open(course, 'quiz')}>
-                {t('lesson.quizThisLine')}
-              </Button>
-            )}
-            {series?.next && (
-              <Button variant={lessonMode === 'quiz' ? 'primary' : 'secondary'} onClick={() => series.next!(series.random ? 'quiz' : lessonMode)}>
-                {series.random ? t('lesson.nextQuestion') : t('lesson.nextSequence')}
-              </Button>
-            )}
-            {nextCourse && (
-              <Button variant={lessonMode === 'quiz' ? 'primary' : 'secondary'} onClick={() => lesson.open(nextCourse, lessonMode)}>
-                {t('lesson.nextLesson')}
-              </Button>
-            )}
-            <Button onClick={() => lesson.open(course, lessonMode)}>{t('lesson.startAgain')}</Button>
-            {series && !series.next && !series.random && series.nextTopic && (
-              <Button variant={lessonMode === 'quiz' ? 'primary' : 'secondary'} onClick={series.nextTopic}>
-                {t('lesson.nextArticle')}
-              </Button>
-            )}
-            <Button onClick={series ? series.back : lesson.leave}>{series ? t('lesson.backToArticle') : t('lesson.otherLessons')}</Button>
-          </Wrap>
-          {endComment && (
-            <Note tone="end">
-              <SquareText text={endComment} />
-            </Note>
-          )}
-          <p>{lessonMode === 'quiz' ? quizSummary(score) : jumped ? t('lesson.endOfThisBranchYou') : t('lesson.youHaveSeenTheWhole')}</p>
-          {endRate !== null && (
-            <styled.p
-              fontWeight="bold"
-              css={{ '&[data-outcome=ahead]': { color: 'success' }, '&[data-outcome=behind]': { color: 'danger' } }}
-              data-outcome={endRate >= 0.55 ? 'ahead' : endRate <= 0.45 ? 'behind' : undefined}
-            >
-              {endRate >= 0.55
-                ? t('lesson.aiSViewOfThe', { value: Math.round(endRate * 100) })
-                : endRate <= 0.45
-                  ? t('lesson.aiSViewOfThe2', { value: Math.round(endRate * 100) })
-                  : t('lesson.aiSViewOfThe3', { value: Math.round(endRate * 100) })}
-            </styled.p>
-          )}
-        </Card>
+        <LineDone lesson={lesson} course={course} series={series} nextCourse={nextCourse} endRate={endRate} className={card} />
+      ) : lesson.questionOpen && !mistakePreview ? (
+        <QuestionCard lesson={lesson} mistake={mistake} />
       ) : asking ? (
         <Card className={card}>
           {lessonMode === 'study' || showAnswer ? (
@@ -436,6 +388,11 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
             <Muted>{theirs ? t('lesson.comingInAMoment') : t('lesson.noBookReply')}</Muted>
           )}
         </Card>
+      )}
+      {lesson.justFound && !lesson.questionOpen && !mistakePreview && (
+        <styled.p m="{spacing.3} 0 0" color="success" fontSize="sm" fontWeight="bold" role="status">
+          {t(lesson.asks.at(-1) === 'found' ? 'lesson.foundIt' : 'lesson.gotThere')}
+        </styled.p>
       )}
       {lastMove && prevSfen && lastNote && !mistakePreview && (
         <Box m="{spacing.3} 0 0" fontFamily="mincho" fontSize="sm" lineHeight="mincho">

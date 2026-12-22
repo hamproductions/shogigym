@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { PieceType, Square, type ImmutablePosition } from 'tsshogi'
-import { coordinatesVisible, getSettings } from '@/appearance/settings'
-import { HALF_D, HALF_W, MARGIN, SQ_D, STRIP_W, standWidth, stripDepth, squareX, squareZ } from './dimensions'
+import { boardFontLoaded, coordinatesVisible, getSettings } from '@/appearance/settings'
+import { HALF_D, HALF_W, MARGIN, SQ_D, squareX, squareZ } from './dimensions'
 import { handSpot, handSurface } from './hand'
-import { standCenter } from './layout'
+import { standCenter, standSize } from './layout'
 import { arrowTag, badgeSprite, coordPlane, coordSprite, faceTextureRevision, labelSprite } from './textures'
 import { layout } from './layout'
 import type { Board3DProps, BoardArrow, SceneState } from './types'
@@ -78,8 +78,9 @@ export function arrowMesh(arrow: BoardArrow, position: ImmutablePosition, stack 
     start = new THREE.Vector3(slot.x, 0.05, slot.z)
     const direction = end.clone().sub(start).setY(0).normalize()
     const center = standCenter(mover)
-    const halfX = (layout.portrait ? (layout.vertical ? stripDepth() : STRIP_W) : standWidth()) / 2
-    const halfZ = (layout.portrait ? (layout.vertical ? STRIP_W : stripDepth()) : standWidth()) / 2
+    const { width, depth } = standSize()
+    const halfX = width / 2
+    const halfZ = depth / 2
     const exit = (value: number, origin: number, middle: number, half: number) => (value === 0 ? Infinity : (middle + Math.sign(value) * half - origin) / value)
     const enter = (value: number, origin: number, half: number) => (value === 0 ? -Infinity : (-Math.sign(value) * half - origin) / value)
     sourceSurface = {
@@ -234,6 +235,7 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     HALF_D,
     HALF_W,
     faceTextureRevision,
+    boardFontLoaded(),
   ])
   if (markKeys.get(s) === key) return
   markKeys.set(s, key)

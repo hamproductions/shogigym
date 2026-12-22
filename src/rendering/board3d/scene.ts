@@ -1,13 +1,14 @@
 import * as THREE from 'three'
-import { createCampFence, CAMP_GROUND } from '@/rendering/historical/camp'
+import { createCampFence } from '@/rendering/historical/camp'
+import { CAMP_GROUND } from '@/rendering/historical/campLayout'
 import { createBattlefield, battlefieldSurface } from '@/rendering/historical/battlefield'
 import { addBattlefieldLighting, disposeBattlefieldLighting } from '@/rendering/historical/lighting'
 import { createBattlefieldEffects } from '@/rendering/historical/effects'
 import { Color } from 'tsshogi'
 import { getSettings, type BoardStyle } from '@/appearance/settings'
 import { furnishFloor, type RoomDims } from '@/rendering/roomFloor'
-import { CASUAL, HALF_D, HALF_W, LEG, STAND, STAND_SLAB, STAND_TOP, STRIP_W, THICK, compactRendering, standWidth, stripDepth } from './dimensions'
-import { layout, standCenter } from './layout'
+import { CASUAL, HALF_D, HALF_W, LEG, STAND, STAND_SLAB, STAND_TOP, THICK, compactRendering } from './dimensions'
+import { layout, standCenter, standSize } from './layout'
 import { surroundings } from './surroundings'
 import { environmentMap, preparePieceEnvironment, releasePieceEnvironment, standMaterial, woodMaterial } from './materials'
 import { boardTexture, clearFaceTextures } from './textures'
@@ -199,11 +200,8 @@ function addStands(root: THREE.Group) {
   const placeStands = () =>
     stands.forEach(({ stand, side, legs }) => {
       const c = standCenter(side === 1 ? Color.BLACK : Color.WHITE)
-      stand.scale.set(
-        layout.portrait ? (layout.vertical ? stripDepth() : STRIP_W) / STAND : standWidth() / STAND,
-        1,
-        layout.portrait ? (layout.vertical ? STRIP_W : stripDepth()) / STAND : standWidth() / STAND,
-      )
+      const size = standSize()
+      stand.scale.set(size.width / STAND, 1, size.depth / STAND)
       const block = CASUAL && !layout.portrait ? (THICK + STAND_TOP) / STAND_SLAB : 1
       stand.scale.y = block
       stand.position.set(c.x, STAND_TOP - (STAND_SLAB * block) / 2, c.z)

@@ -45,6 +45,7 @@ export type Settings = {
   timeControl: TimeControl
   lang: Lang
   engine: EngineKind
+  engineRevision: number
   engineAnalysis: EngineKind | null
   enginePlaying: EngineKind | null
   engineSente: EngineKind | null
@@ -69,6 +70,8 @@ function defaultEnvironment(): Environment {
     return 'traditional'
   }
 }
+
+const ENGINE_REVISION = 11
 
 const DEFAULTS: Settings = {
   sound: true,
@@ -95,7 +98,8 @@ const DEFAULTS: Settings = {
   sparCoach: null,
   timeControl: 'none',
   lang: navigatorLang(),
-  engine: 'yaneuraou',
+  engine: 'tsuyoura-micro',
+  engineRevision: ENGINE_REVISION,
   engineAnalysis: null,
   enginePlaying: null,
   engineSente: null,
@@ -118,7 +122,9 @@ function read(): Settings {
     if (saved.pieceSet === 'sunfish_gothic_dark') Object.assign(saved, { pieceSet: 'sunfish_gothic', pieceColor: saved.pieceColor ?? 'dark' })
     if (saved.pieceFinish === 'insatsu') saved.pieceFinish = 'oshi'
     if (saved.pieceFinish === 'molded' || saved.pieceFinish === 'fukabori') saved.pieceFinish = 'hori'
-    return { ...DEFAULTS, ...saved }
+    if (saved.engineRevision !== ENGINE_REVISION)
+      for (const key of ['engine', 'engineAnalysis', 'enginePlaying', 'engineSente', 'engineGote']) if (saved[key] === 'yaneuraou') delete saved[key]
+    return { ...DEFAULTS, ...saved, engineRevision: ENGINE_REVISION }
   } catch {
     return DEFAULTS
   }
@@ -379,6 +385,15 @@ export const PIECE_FONTS: Record<PieceFont, { label: string; family: string; wei
     weight: 400,
     load: () => import('@fontsource/zen-antique/400.css'),
   },
+}
+
+let boardFont = false
+
+export const boardFontLoaded = () => boardFont
+
+export async function loadBoardFont() {
+  await document.fonts.load('800 64px "Shippori Mincho B1"', '123456789一二三四五六七八九')
+  boardFont = true
 }
 
 export async function loadPieceFont(font: PieceFont) {

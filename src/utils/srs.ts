@@ -9,6 +9,7 @@ export type Card = {
   mistakes: number
   reviews: number
   lastCorrect?: boolean
+  course?: string
 }
 
 const STORAGE_KEY = 'joseki-practice:srs:v2'
@@ -44,7 +45,7 @@ export const positionKey = (sfen: string) => cardKey('pos', sfen.split(' ').slic
 
 export const getCard = (key: string): Card | undefined => cards[key]
 
-export function record(key: string, correct: boolean, now = Date.now()) {
+export function record(key: string, correct: boolean, course?: string, now = Date.now()) {
   const card = cards[key] ?? { key, level: 0, due: now, mistakes: 0, reviews: 0 }
   const level = correct ? Math.min(card.level + 1, LADDER.length) : 1
   cards = {
@@ -56,6 +57,7 @@ export function record(key: string, correct: boolean, now = Date.now()) {
       mistakes: card.mistakes + (correct ? 0 : 1),
       reviews: card.reviews + 1,
       lastCorrect: correct,
+      course: course ?? card.course,
     },
   }
   save()

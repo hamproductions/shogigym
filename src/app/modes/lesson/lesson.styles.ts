@@ -113,3 +113,40 @@ export const Crop = styled('div', {
 })
 
 export const Caption = styled('figcaption', { base: { mt: '1.5', fontSize: 'sm', fontWeight: 'bold', lineHeight: 'snug' } })
+
+export const Tag = styled('em', {
+  base: {
+    display: 'inline-block',
+    ml: '2',
+    whiteSpace: 'nowrap',
+    px: '2',
+    borderRadius: 'full',
+    bg: 'success.fill',
+    color: 'gofun',
+    fontFamily: 'sans',
+    fontStyle: 'normal',
+    fontWeight: 'bold',
+    fontSize: '2xs',
+    verticalAlign: '2px',
+  },
+})
+
+export const StageNumber = styled('span', {
+  base: { color: 'accent', fontFamily: 'mincho', fontWeight: 'heavy', mr: '2' },
+})
+
+export const NextCard = styled('button', {
+  base: {
+    layerStyle: 'card',
+    position: 'relative',
+    display: 'grid',
+    gridTemplateColumns: '1fr auto',
+    gap: '1',
+    w: '100%',
+    mt: '3',
+    p: '{spacing.3} {spacing.4}',
+    border: '1px solid {colors.accent}',
+    textAlign: 'left',
+    _hover: { bg: 'card.hover' },
+  },
+})

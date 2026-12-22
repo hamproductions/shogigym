@@ -1,11 +1,15 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { css } from 'styled-system/css'
-import { Flex, styled, Wrap } from 'styled-system/jsx'
+import { Box, Flex, styled, Wrap } from 'styled-system/jsx'
 import { Icon } from '@/app/icons'
-import { MODES, type Level } from '@/app/types'
+import { SECTIONS } from '@/app/nav'
+import type { Level } from '@/app/types'
+import { setSettings, useSettings } from '@/appearance/settings'
+import { mainStrategies } from '@/data/strategies'
 import { Button } from '@/app/ui/Button'
 import { Dialog } from '@/app/ui/Dialog'
+import { Select } from '@/app/ui/Select'
 import { Text } from '@/components/ui'
 import { WelcomeChoice, WelcomeChoices, WelcomeHint } from './welcome.styles'
 
@@ -33,6 +37,7 @@ function Choice({ primary, title, hint, onClick }: { primary?: boolean; title: R
 type WelcomeProps = {
   level: Level
   onPreviewLevel: (level: Level) => void
+  onTrain: () => void
   onLearnRules: () => void
   onLearnBasics: () => void
   onPlayAi: () => void
@@ -40,8 +45,9 @@ type WelcomeProps = {
   onLookAround: () => void
 }
 
-export function WelcomeDialog({ level, onPreviewLevel, onLearnRules, onLearnBasics, onPlayAi, onTsume, onLookAround }: WelcomeProps) {
+export function WelcomeDialog({ level, onPreviewLevel, onTrain, onLearnRules, onLearnBasics, onPlayAi, onTsume, onLookAround }: WelcomeProps) {
   const { t } = useTranslation()
+  const { mainStrategy, lang } = useSettings()
   const [step, setStep] = useState(0)
   const pickLevel = (next: Level) => {
     onPreviewLevel(next)
@@ -80,11 +86,11 @@ export function WelcomeDialog({ level, onPreviewLevel, onLearnRules, onLearnBasi
       {step === 1 && (
         <>
           <styled.ul my="3" mx="0" p="0" listStyle="none">
-            {MODES.map((m) => (
-              <TourItem key={m.id}>
-                <Icon name={m.icon} size={18} className={tourIcon} />
-                <strong>{t(`modes.${m.id}.name`)}</strong>
-                <WelcomeHint>{t('modes.sentence', { hint: t(`modes.${m.id}.hint`) })}</WelcomeHint>
+            {[{ id: 'today', icon: 'check' as const }, ...SECTIONS].map(({ id, icon }) => (
+              <TourItem key={id}>
+                <Icon name={icon} size={18} className={tourIcon} />
+                <strong>{t(id === 'today' ? 'today.short' : `nav.${id}`)}</strong>
+                <WelcomeHint>{t('modes.sentence', { hint: t(`nav.hint.${id}`) })}</WelcomeHint>
               </TourItem>
             ))}
             <TourItem>
@@ -106,8 +112,22 @@ export function WelcomeDialog({ level, onPreviewLevel, onLearnRules, onLearnBasi
       )}
       {step === 2 && (
         <>
+          {level === 'rules' && (
+            <Box mb="4">
+              <styled.span display="block" mb="1.5" fontSize="sm" fontWeight="bold" aria-hidden="true">
+                {t('app.yourOpening')}
+              </styled.span>
+              <Select
+                label={t('app.yourOpening')}
+                value={mainStrategy}
+                options={mainStrategies().map((strategy) => ({ value: strategy.id, label: lang === 'ja' ? strategy.ja : strategy.en }))}
+                onChange={(id) => setSettings({ mainStrategy: id })}
+              />
+            </Box>
+          )}
           <WelcomeChoices>
-            <Choice primary title={t('app.learnTheRulesFirst')} hint={t('app.learnTheRulesFirstHint')} onClick={onLearnRules} />
+            <Choice primary title={t('app.startTraining')} hint={t('app.startTrainingHint')} onClick={onTrain} />
+            <Choice title={t('app.learnTheRulesFirst')} hint={t('app.learnTheRulesFirstHint')} onClick={onLearnRules} />
             <Choice title={t('app.learnTheBasicFourthFile')} hint={t('app.studyModeWalksYouThrough')} onClick={onLearnBasics} />
             <Choice title={t('app.playTheAi')} hint={t('app.beginnerStrengthTheCoachRates')} onClick={onPlayAi} />
             <Choice title={t('app.solveMateInOne')} hint={t('app.mateInOnePuzzlesTo')} onClick={onTsume} />

@@ -61,6 +61,8 @@ const komaPath = (w: number, h: number) =>
 export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }) {
   const svgRef = useSvgBoard()
   const { baked, loading, error } = useBakedPieces(style === 'broadcast')
+  const { onReady } = props
+  useEffect(() => onReady?.(!loading), [loading, onReady])
   const [, setFontReady] = useState(false)
   useEffect(() => {
     void loadPieceFont('kaisho').then(() => setFontReady(true))

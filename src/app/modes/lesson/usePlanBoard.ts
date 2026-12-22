@@ -1,0 +1,40 @@
+import { useEffect, useRef, useState } from 'react'
+import { useSession } from '@/app/hooks/session'
+import type { Game } from '@/app/types'
+import type { PlanPosition } from '@/utils/plans'
+
+const THEIRS = '#c4442a'
+const YOURS = '#4f8a2a'
+const NONE: string[] = []
+
+export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours = NONE) {
+  const { game, cursor, flipped, setGame, setCursor, setFlipped, setSourceMarks } = useSession()
+  const [opened] = useState({ game, cursor, flipped })
+  const board = useRef<Game | null>(null)
+  useEffect(() => {
+    const shown = { start: sfen, moves: [] }
+    const marks = {
+      at: sfen.split(' ')[0],
+      heat: [],
+      arrows: [...theirs.map((usi) => ({ usi, color: THEIRS })), ...yours.map((usi) => ({ usi, color: YOURS }))],
+    }
+    board.current = shown
+    setGame(shown)
+    setCursor(0)
+    setFlipped(side === 'gote')
+    setSourceMarks(marks)
+    return () => setSourceMarks((current) => (current === marks ? null : current))
+  }, [sfen, side, theirs, yours, setGame, setCursor, setFlipped, setSourceMarks])
+  useEffect(
+    () => () => {
+      let shown = false
+      setGame((current) => {
+        shown = current === board.current
+        return shown ? opened.game : current
+      })
+      setCursor((current) => (shown ? opened.cursor : current))
+      setFlipped((current) => (shown ? opened.flipped : current))
+    },
+    [opened, setGame, setCursor, setFlipped],
+  )
+}

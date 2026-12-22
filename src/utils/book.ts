@@ -1,3 +1,4 @@
+import i18n from '@/utils/i18n'
 import { bookLookup } from './kifu'
 import { strategiesAt } from './catalog'
 import { COURSE_SIDES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
@@ -34,7 +35,7 @@ const lessonNode = (node: JosekiNode, course: Course, lang: string): JosekiNode 
     ...branch,
     note: lessonText(branch.note, branch.noteEn, lang, course),
     aim: lessonText(branch.aim, undefined, lang, course),
-    punishNote: lessonText(branch.punishNote, undefined, lang, course),
+    punishNote: lessonText(branch.punishNote, branch.punishNoteEn, lang, course),
   })),
 })
 
@@ -81,7 +82,7 @@ function strategyNodes(strategyId: string, side: Side, sfen: string) {
   const indexed = loadedBookNodes(sfen)
   return strategyCourses(strategyId, side).flatMap((course) => {
     const node = courseLoaded(course) ? courseNodes(course).get(strip(sfen)) : indexed.find((hit) => hit.baseId === course.baseId)?.node
-    return node ? [node] : []
+    return node ? [lessonNode(node, course, i18n.language)] : []
   })
 }
 
@@ -120,8 +121,15 @@ function neutralNote(note: string | undefined, course: Course) {
   return note.replace(/相手/g, other).replace(/こちら|自分/g, mine)
 }
 
-export function neutralBranch<T extends { note?: string; punishNote?: string }>(branch: T, course: Course): T {
-  return { ...branch, note: neutralNote(branch.note, course), punishNote: neutralNote(branch.punishNote, course) }
+type NotedBranch = { note?: string; noteEn?: string; punishNote?: string; punishNoteEn?: string }
+
+export function neutralBranch<T extends NotedBranch>(branch: T, course: Course): T {
+  const lang = i18n.language
+  return {
+    ...branch,
+    note: neutralNote(lessonText(branch.note, branch.noteEn, lang, course), course),
+    punishNote: neutralNote(lessonText(branch.punishNote, branch.punishNoteEn, lang, course), course),
+  }
 }
 
 const lessonsFirst = (sfen: string) => [...bookLookup(sfen)].sort((a, b) => Number(a.course.notesFromOpponentView) - Number(b.course.notesFromOpponentView))
@@ -132,7 +140,7 @@ function uniqueBook(sfen: string): BookMove[] {
     for (const b of hit.node.branches) {
       if (b.kind === 'deviation' || !b.child) continue
       const existing = seen.get(b.usi)
-      const note = neutralNote(b.note, hit.course)
+      const note = neutralNote(lessonText(b.note, b.noteEn, i18n.language, hit.course), hit.course)
       if (!existing) seen.set(b.usi, { usi: b.usi, note, kind: b.kind })
       else if (!existing.note && note) existing.note = note
     }

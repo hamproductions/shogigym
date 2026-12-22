@@ -1,33 +1,18 @@
 import * as THREE from 'three'
-import { Color } from 'tsshogi'
-import { HALF_D, HALF_W, STAND_TOP, standWidth, stripDepth } from './dimensions'
-import { sideStandsFit, verticalStripsFit } from './dimensions'
-export { sideStandsFit, verticalStripsFit }
+import type { Color } from 'tsshogi'
+import { HALF_D, HALF_W, STAND_TOP, framing, sideStandsFit, standWidth } from './dimensions'
+import { arrangeStands, layout, standPoint, standSize } from './standLayout'
+export { arrangeStands, layout, standSize }
 import type { Latest, SceneState, StandZones } from './types'
 
-export const layout = { portrait: false, narrow: false, vertical: false }
-
-export const stripZ = () => HALF_D + 0.25 + stripDepth() / 2
-export const stripX = () => HALF_W + 0.25 + stripDepth() / 2
-
 export function standCenter(color: Color) {
-  const sign = color === Color.BLACK ? 1 : -1
-  if (layout.portrait && layout.vertical) return new THREE.Vector3(sign * stripX(), STAND_TOP, 0)
-  return layout.portrait
-    ? new THREE.Vector3(0, STAND_TOP, sign * stripZ())
-    : new THREE.Vector3(sign * (HALF_W + 0.4 + standWidth() / 2), STAND_TOP, sign * (HALF_D - standWidth() / 2))
+  const { x, y, z } = standPoint(color)
+  return new THREE.Vector3(x, y, z)
 }
 
 export function cameraFit(aspect: number, tilt: number, sideRoom: number, portrait = layout.portrait, narrow = layout.narrow, vertical = layout.vertical) {
-  return cameraFitFor(
-    aspect,
-    tilt,
-    sideRoom,
-    { halfW: HALF_W, halfD: HALF_D, stand: standWidth(), stripD: stripDepth(), stripZ: stripZ() },
-    portrait,
-    narrow,
-    vertical,
-  )
+  const room = framing(!portrait ? 'sides' : vertical ? 'columns' : 'strips', { narrow, sideRoom })
+  return Math.max(room.width / aspect, room.height + (portrait ? 0 : 1.3 * tilt)) * (1 + (portrait ? 0.06 : 0.16) * tilt)
 }
 
 export function cameraFitFor(
@@ -56,7 +41,7 @@ export function zoneReporter(s: SceneState, latest: Latest) {
     ready: () => !s.flip && Math.abs((latest.current.flipped ? Math.PI : 0) - s.root.rotation.y) <= 0.002,
     sideRoom: () => latest.current.sideRoom ?? 0,
     inputs: () => [...s.board.matrixWorld.elements, ...s.stands.flatMap(({ stand }) => stand.matrixWorld.elements)],
-    fits: (w, h) => sideStandsFit(w, h) && !verticalStripsFit(w, h),
+    fits: sideStandsFit,
     fit: (aspect, sideRoom, narrow) => cameraFit(aspect, 0, sideRoom, false, narrow),
     board: () => new THREE.Box3().setFromObject(s.board),
     stands: () =>

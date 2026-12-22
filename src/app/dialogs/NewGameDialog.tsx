@@ -51,7 +51,7 @@ export function NewGameDialog({
   }))
   const ja = st.lang === 'ja'
   const start = () => {
-    setSettings(draft)
+    setSettings({ ...draft, enginePlaying: draft.enginePlaying === st.engine ? null : draft.enginePlaying })
     onStart(pick === 'random' ? side : pick, pick === 'random')
   }
   const groups = Object.entries(FAMILIES).flatMap(([family, label]) => {

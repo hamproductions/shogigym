@@ -277,7 +277,10 @@
     "skipTour": "Skip",
     "learnShogi": "A training gym for learning shogi openings, from beginner to amateur 1–2 dan: pick your main strategy (Ranging Rook or Static Rook), study sourced opening lines, quiz yourself, solve tsume and play the AI. How well do you know shogi?",
     "learnTheRulesFirst": "Learn the rules first",
-    "learnTheRulesFirstHint": "Board, pieces, moves and captures, step by step with the source diagrams."
+    "learnTheRulesFirstHint": "Board, pieces, moves and captures, step by step with the source diagrams.",
+    "startTraining": "Start today’s training",
+    "startTrainingHint": "A short set of exercises picked for your level, then the next lesson.",
+    "yourOpening": "Your opening"
   },
   "board": {
     "none": "none",
@@ -293,62 +296,8 @@
       "fewer": "The engine has returned fewer than three legal candidates for this position.",
       "play": "Play selected move"
     },
-    "live": {
-      "more": "Explain this move",
-      "patterns": {
-        "defense": "Responding to check",
-        "recapture": "Captures and replies",
-        "promotion": "Promotion",
-        "drop": "Pieces in hand",
-        "control": "Changed control",
-        "capture": "Capture",
-        "check": "Check",
-        "development": "What changed",
-        "mate": "Checkmate"
-      },
-      "block": "{{move}} interposes a piece from hand to block the check.",
-      "blockDetail": "This is a legal interposition from a checked position. Resolving this check does not establish safety against the next attack.",
-      "recapture": "The move captures a {{captured}}, but {{replies}} can recapture the {{piece}} on {{square}}.",
-      "canBeCaptured": "The {{piece}} moved to {{square}} can be captured with {{replies}}.",
-      "replyDetail": "These replies have been checked for legality. They are possible replies, not a forced continuation or proof of a safe material gain.",
-      "captureDetail": "The captured {{captured}} is added to the hand as a {{handPiece}}.",
-      "promote": "{{move}} promotes the piece on {{square}} to a {{piece}}.",
-      "promotionDetail": "Check the promoted movement against the opposing pieces and your own king’s defense.",
-      "drop": "A {{piece}} is dropped from hand on {{square}}.",
-      "dropDetail": "You have {{after}} {{piece}} pieces left in hand after this drop (previously {{before}}).",
-      "control": "This move brings the {{piece}}’s control onto the {{target}} on {{targetSquare}}.",
-      "controlDetail": "The piece did not control that target from its previous square. Controlling a target does not establish that it can be captured safely.",
-      "capture": "{{move}} captures a {{captured}}.",
-      "check": "{{move}} checks the king on {{kingSquare}}.",
-      "checkCaptures": "The check can be answered by capturing the moved piece with {{replies}}.",
-      "evades": "{{move}} answers the check.",
-      "checkRemoved": "Your king is no longer in check after this move.",
-      "continuation": "Engine continuation: {{line}}.",
-      "lineCapture": "In that line, {{move}} captures the {{captured}} on {{square}}.",
-      "lineCheck": "In that line, {{move}} gives check.",
-      "opensLine": "{{move}} opens the {{openedPiece}} on {{from}} toward {{target}}.",
-      "clearsSquare": "Moving away from {{square}} clears that line.",
-      "escapesCapture": "The {{piece}} leaves {{from}}, where {{threats}} could capture it.",
-      "escapeDetail": "On {{square}}, the {{piece}} cannot be captured on the opponent’s next move.",
-      "repositions": "{{move}} moves the {{piece}} from {{from}} to {{square}}.",
-      "fork": "{{move}} attacks the {{first}} on {{firstSquare}} and the {{second}} on {{secondSquare}}.",
-      "defends": "The {{piece}} on {{square}} now defends the {{target}} on {{targetSquare}}.",
-      "checkmate": "{{move}} checkmates the king on {{kingSquare}}.",
-      "mateProtected": "The {{guard}} on {{guardSquare}} protects the {{piece}} on {{square}}, so the king cannot capture it.",
-      "mateBlocker": "The king’s own {{piece}} on {{square}} occupies an adjacent escape square."
-    },
-    "yourMove": "Your move ",
-    "betterWas": "Better was ",
-    "betterWasEnd": ".",
     "bookMove": "Book move",
-    "knownMistake": "Known mistake",
-    "checking": "Checking {{move}}…",
-    "isOffTheBookTurn": "{{move}} is off the book. Turn the AI on (A) to have it rated.",
-    "makeAMoveTheCoach": "Make a move. The coach checks it against the book and the AI and tells you why.",
-    "bookMovesFromTheLessons": "Book moves from the lessons",
-    "yourMoveFindTheBook": "Your move. Find the book move; the coach reveals it after you play.",
-    "matingReply": "Opponent has a mating reply.",
-    "relativeRating": "{{rating}} compared with the alternatives"
+    "bookMovesFromTheLessons": "Book moves from the lessons"
   },
   "common": {
     "sente": "☗ Sente",
@@ -540,6 +489,7 @@
     "preview": "Preview: {{whatIf}}",
     "theAiPlaysTheBest": "The AI plays the best continuation on the board. Use “Keep these moves” to carry on from there, or “Exit preview” to go back to the lesson.",
     "lineComplete": "Line complete",
+    "ideasToKeep": "Ideas to keep from this line",
     "quizThisLine": "Quiz this line",
     "nextLesson": "Next lesson",
     "startAgain": "Start again",
@@ -581,7 +531,17 @@
     "nextQuestion": "Next question",
     "backToArticle": "Back to the lesson contents",
     "nextArticle": "Next lesson",
-    "randomTally": "Random quiz · question {{count}} · ✓{{right}} ✗{{wrong}} so far"
+    "randomTally": "Random quiz · question {{count}} · ✓{{right}} ✗{{wrong}} so far",
+    "showTheMove": "Show me the move",
+    "questionFor": "{{side}} to move",
+    "notThatOne": "{{move}} is not the move here. Look again.",
+    "whichPiece": "Which piece?",
+    "foundOnYourOwn_one": "You found {{found}} of {{count}} move on your own.",
+    "foundOnYourOwn_other": "You found {{found}} of {{count}} moves on your own.",
+    "foundIt": "✓ You found it.",
+    "gotThere": "That is the move.",
+    "theyPlayed": "Your opponent played {{move}}.",
+    "backOne": "Back"
   },
   "lessonMap": {
     "start": "Start",
@@ -759,7 +719,10 @@
     "engineYaneuraouWasmBuildBy": "Engine: YaneuraOu (WASM build by mizar, GPL-3.0). Opening data: Shiryu181/shogi-joseki (GPL-3.0), plus lines from hibitonshi.com, shogijam.com, thirdfilerook.jp and Wikipedia (CC BY-SA). Mate problems: YaneuraOu mate set. Rules and kifu: tsshogi (MIT). Fonts: Shippori Mincho B1, Zen Kaku Gothic New (SIL OFL).",
     "youPlay": "You play {{side}}",
     "lessonCount_one": "1 lesson",
-    "lessonCount_other": "{{count}} lessons"
+    "lessonCount_other": "{{count}} lessons",
+    "yourMainStrategy": "Your main strategy",
+    "makeMainStrategy": "Make this my main strategy",
+    "yourOpening": "Your opening"
   },
   "pieceSets": {
     "drawnLetters": "Drawn letters",
@@ -879,7 +842,8 @@
     "hintPiece": "Move your {{piece}} on {{square}}.",
     "hintDrop": "Drop a {{piece}} from your hand.",
     "backToGame": "Back to the game analysis",
-    "principleSep": ": "
+    "principleSep": ": ",
+    "today": "Today’s review"
   },
   "settings": {
     "analysisAi": "Analysis AI",
@@ -1055,7 +1019,8 @@
     "showAnswer": "Show answer",
     "solvedFirstTryOf": "Solved first try: {{value}} of {{poolCount}}",
     "missesIt": "it misses the tesuji",
-    "hintIdea": "This position calls for {{tesuji}}: {{explain}} Look for where that works here."
+    "hintIdea": "This position calls for {{tesuji}}. What to look for: {{look}}",
+    "look": "Look for this in your own games"
   },
   "tsume": {
     "pieces": "pieces",
@@ -1166,7 +1131,8 @@
     "bestWins": "The best move {{move}} wins material: {{line}}",
     "bestDoes": "{{move}} {{what}}",
     "engineLine": "Engine line: {{line}}",
-    "opponentMate": "The opponent has mate in {{count}} in this position: {{line}}"
+    "opponentMate": "The opponent has mate in {{count}} in this position: {{line}}",
+    "strategyChoice": "Moving the rook here chooses your strategy. Engines rate it a little lower, but players at every level win with it."
   },
   "taikyoku": {
     "hud": "Toggle HUD panel",
@@ -1485,5 +1451,52 @@
     "senderError": "Can't reach the board app. Check both devices are online; retrying…",
     "senderNoTarget": "Couldn't find the board app. Open the camera panel on the computer, or scan its QR code.",
     "phoneLinkError": "Can't reach the connection service. Check the internet connection."
+  },
+  "today": {
+    "title": "Today’s training",
+    "play": "Play the AI",
+    "tsume": "Tsume",
+    "review": "Review",
+    "lesson": "Lesson",
+    "tesuji": "Tesuji",
+    "streak_one": "{{count}} day in a row",
+    "streak_other": "{{count}} days in a row",
+    "skip": "Skip",
+    "nextStep": "Next: {{step}}",
+    "rail": "Today’s training, {{done}} of {{goal}} done",
+    "short": "Today",
+    "opening": "Opening"
+  },
+  "plan": {
+    "title": "Game plan",
+    "insight": "The idea to remember",
+    "build": "Build your shape",
+    "showShape": "Show the shape again",
+    "see": "Look at your opponent. What do you see?",
+    "coming": "What’s coming",
+    "answer": "Your answer",
+    "why": "Why it works",
+    "arrows": "Red: their plan. Green: yours.",
+    "yourArrows": "Green: your plan.",
+    "practise": "Practise this",
+    "mistakes": "What usually goes wrong",
+    "comingNamed": "What’s coming: {{name}}",
+    "yours": "Your plan",
+    "watchFor": "Watch for these signs"
+  },
+  "nav": {
+    "play": "Play",
+    "learn": "Learn",
+    "practice": "Practice",
+    "games": "My games",
+    "vsAi": "Play the AI",
+    "watch": "Watch bots",
+    "hint": {
+      "play": "Play the AI or watch two bots",
+      "learn": "Rules, strategies, joseki and flowcharts",
+      "practice": "Checkmate puzzles, tesuji and spaced review",
+      "games": "Paste, review and analyze games; see your trends",
+      "today": "A short daily set: puzzles, review, your opening and one lesson"
+    }
   }
 }

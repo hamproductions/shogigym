@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Wrap } from 'styled-system/jsx'
+import { Box, styled, Wrap } from 'styled-system/jsx'
 import { moveText, positionOf } from '@/utils/shogi'
 import { sideMark, squareName } from '@/utils/notation'
 import { Square } from 'tsshogi'
@@ -7,6 +7,7 @@ import type { TFunction } from 'i18next'
 import { PIECE_INFO } from '@/app/pieces'
 import { ORIGIN_KEY, returnToGame, stored } from '@/app/modes/lesson/reading'
 import { useSettings } from '@/appearance/settings'
+import { tesujiByName, tesujiLabel, tesujiLook } from '@/app/tesuji'
 import { inTesujiFilter, tesujiDrills, tesujiStats } from '@/app/tesujiDrills'
 import type { TesujiState, TesujiTrainer } from './useTesuji'
 import { Button } from '@/app/ui/Button'
@@ -27,7 +28,9 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
   const stats = tesujiStats()
   const solvedIds = new Set(stats.solved)
   const pool = tesujiDrills().filter((d) => inTesujiFilter(d, drill.filter))
-  const { sfen } = drill.item
+  const { sfen, answer, from, note } = drill.item
+  const kind = tesujiByName(drill.item.tesuji)
+  const look = tesujiLook(kind, sfen, answer)[lang]
   const side = sideMark(positionOf(sfen).color)
   return (
     <NarrowColumn>
@@ -35,7 +38,7 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
       <TaskText css={{ '* + &': { mt: '3' } }}>
         <Marks>{t('tesuji.toMoveFindThe', { side })}</Marks>
         {drill.filter !== 'all' || drill.hint > 0 || drill.status !== 'asking' ? (
-          <strong>{drill.filter === 'all' ? drill.item.tesuji : drill.filter}</strong>
+          <strong>{tesujiLabel(drill.filter === 'all' ? drill.item.tesuji : drill.filter, lang)}</strong>
         ) : (
           t('tesuji.tesuji')
         )}
@@ -53,13 +56,11 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
       {drill.status === 'asking' && drill.hint > 0 && (
         <Note as="div" mt="3">
           <p>
-            <Marks>
-              {t('tesuji.hintIdea', { tesuji: drill.item.tesuji, explain: lang === 'ja' ? (drill.item.explainJa ?? drill.item.explain) : drill.item.explain })}
-            </Marks>
+            <Marks>{t('tesuji.hintIdea', { tesuji: tesujiLabel(kind.ja, lang), look })}</Marks>
           </p>
           {drill.hint > 1 && (
             <p>
-              <Marks>{pieceHint(sfen, drill.item.answer, t)}</Marks>
+              <Marks>{pieceHint(sfen, answer, t)}</Marks>
             </p>
           )}
         </Note>
@@ -68,17 +69,23 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
         <Card tone={drill.status === 'right' ? 'good' : null} mt="3">
           <strong>
             {drill.status === 'right' ? '✓ ' : ''}
-            <Marks>{`${moveText(sfen, drill.item.answer)}: ${drill.item.tesuji}`}</Marks> {lang !== 'ja' && <Muted as="span">({drill.item.en})</Muted>}
+            <Marks>{`${moveText(sfen, answer)}: ${tesujiLabel(kind.ja, lang)}`}</Marks>
           </strong>
           <p>
-            <Marks>{lang === 'ja' ? (drill.item.explainJa ?? drill.item.explain) : drill.item.explain}</Marks>
+            <Marks>{kind.explain[lang]}</Marks>
           </p>
-          {drill.item.note && (
+          <Box my="3" p="3" borderRadius="lg" bg="warning.soft">
+            <styled.span display="block" color="highlight" fontSize="xs" fontWeight="bold">
+              {t('tesuji.look')}
+            </styled.span>
+            {look}
+          </Box>
+          {note && (
             <Note>
-              <Marks>{drill.item.note}</Marks>
+              <Marks>{note[lang]}</Marks>
             </Note>
           )}
-          <Muted>{t('tesuji.from', { from: drill.item.from })}</Muted>
+          <Muted>{t('tesuji.from', { from: from[lang] })}</Muted>
         </Card>
       )}
       {replaying ? (

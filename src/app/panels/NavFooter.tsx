@@ -25,6 +25,8 @@ export function NavFooter({ canAutoplay, watch, lesson }: { canAutoplay: boolean
   const { mode, playing, setPlaying, nav } = session
   const running = mode === 'view' ? watch.running : playing
   const ahead = useLineAhead(session, lesson)
+  const canPlay = mode === 'view' ? watch.canPlay : playing || canAutoplay
+  if (!nav.canBack && !nav.canForward && !ahead && !canPlay) return null
   return (
     <MoveNavigation
       first={nav.first}
@@ -34,7 +36,7 @@ export function NavFooter({ canAutoplay, watch, lesson }: { canAutoplay: boolean
       canBack={nav.canBack}
       canForward={nav.canForward || !!ahead}
       running={running}
-      canPlay={mode === 'view' ? watch.canPlay : playing || canAutoplay}
+      canPlay={canPlay}
       toggle={() => (mode === 'view' ? watch.toggle() : setPlaying((v) => !v))}
       playTitle={mode === 'view' ? t(running ? 'watch.pause' : 'watch.resume') : playing ? t('app.pauseSpace') : t('app.playTheLineForwardSpace')}
     />

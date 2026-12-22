@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { PieceType } from 'tsshogi'
-import { PIECE_FONTS, pieceTone, getSettings, type BoardStyle, type PieceAppearance } from '@/appearance/settings'
+import { PIECE_FONTS, boardFontLoaded, pieceTone, getSettings, type BoardStyle, type PieceAppearance } from '@/appearance/settings'
 import { loadedGuide, twoCharacterGlyph, type LoadedPiece } from '@/appearance/pieceSets'
 import { grainTexture, rng } from '@/rendering/roomFloor'
 import { CASUAL, HALF_D, HALF_W, MARGIN, komaWidth, pieceScale } from './dimensions'
@@ -289,13 +289,13 @@ function normalizeInk(source: HTMLCanvasElement, readback = false) {
   let top = source.height
   let right = 0
   let bottom = 0
-  for (let y = 0; y < source.height; y++)
-    for (let x = 0; x < source.width; x++)
-      if (pixels[(y * source.width + x) * 4 + 3]) {
-        left = Math.min(left, x)
-        top = Math.min(top, y)
-        right = Math.max(right, x + 1)
-        bottom = Math.max(bottom, y + 1)
+  for (let y = 0, alpha = 3; y < source.height; y++)
+    for (let x = 0; x < source.width; x++, alpha += 4)
+      if (pixels[alpha]) {
+        if (x < left) left = x
+        if (y < top) top = y
+        if (x >= right) right = x + 1
+        if (y >= bottom) bottom = y + 1
       }
   const { canvas, ctx } = canvas2d(source.width, source.width, readback)
   if (right <= left || bottom <= top) return canvas
@@ -378,8 +378,8 @@ function coordTexture(text: string) {
     ctx.textBaseline = 'middle'
     ctx.fillText(text, 32, 34)
     texture = srgbTexture(canvas, 8)
-    texture.userData.shared = true
-    coordCache.set(cacheKey, texture)
+    texture.userData.shared = boardFontLoaded()
+    if (boardFontLoaded()) coordCache.set(cacheKey, texture)
   }
   return texture
 }

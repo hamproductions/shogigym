@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EvalBar, EvalSlot } from './EvalBar'
 import { Color } from 'tsshogi'
@@ -9,23 +9,22 @@ import type { useBoardDecor } from '@/app/hooks/useBoardDecor'
 import type { useBoardInput } from '@/app/hooks/useBoardInput'
 import type { Announcement } from '@/app/hooks/useAnnouncements'
 import type { View } from '@/app/hooks/useView'
-import type { ShownMistake } from '@/utils/mistake'
 import { GameOverBanner } from '@/app/modes/spar/GameOverBanner'
 import type { Spar } from '@/app/modes/spar/useSpar'
 import type { Watch } from '@/app/modes/view/useWatch'
 import type { TsumeState } from '@/app/modes/tsume/useTsume'
 import { Plate } from '@/app/panels/Plate'
-import { coordinatesVisible, getSettings, loadPieceFont, STRENGTH, useSettings } from '@/appearance/settings'
+import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, STRENGTH, useSettings } from '@/appearance/settings'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { isGameMode } from '@/app/types'
 import { AnnounceBadge, PromotionPicker, TsumePlate } from './BoardOverlays'
-import { BoardBanners } from './BoardBanners'
 import { BoardLoading } from '@/rendering/BoardLoading'
 import { useHydrated } from '@/utils/hydrated'
 import { SourceIllustration } from '@/app/modes/lesson/SourceIllustration'
 import { Button } from '@/app/ui/Button'
-import { usePromotionFaces } from '@/app/hooks/useBakedPieces'
+import { preloadBakedPieces, usePromotionFaces } from '@/app/hooks/useBakedPieces'
+import { engineSupported, getEngine, holdEngine } from '@/utils/engine'
 import { styled } from 'styled-system/jsx'
 import { BoardScene, BoardWrap, peek } from './stage.styles'
 
@@ -33,10 +32,47 @@ import type { StandZones } from '@/rendering/board3d/types'
 import { Marks } from '@/app/ui/SideMark'
 
 const Board2D = lazy(() => import('@/rendering/Board2D').then((m) => ({ default: m.Board2D })))
-const BoardFlat = lazy(() => import('@/rendering/BoardFlat').then((m) => ({ default: m.BoardFlat })))
+const loadBoardFlat = () => import('@/rendering/BoardFlat')
+const BoardFlat = lazy(() => loadBoardFlat().then((m) => ({ default: m.BoardFlat })))
 const loadBoard3D = () => import('@/rendering/Board3D')
-if (typeof window !== 'undefined' && !['diagram', 'broadcast', 'flat'].includes(getSettings().environment)) void loadBoard3D().catch(() => undefined)
 const Board3D = lazy(() => loadBoard3D().then((m) => ({ default: m.Board3D })))
+
+function preloadBoard() {
+  const { environment, pieceFont } = getSettings()
+  if (environment === 'diagram' || environment === 'broadcast') return
+  if (environment === 'flat') {
+    void Promise.all([loadBoardFlat(), preloadBakedPieces()]).catch(() => undefined)
+    return
+  }
+  void Promise.all([
+    loadBoard3D(),
+    loadPieceFont(pieceFont),
+    loadBoardFont(),
+    import('@/rendering/board3d/scene').then(({ createRenderer, disposeRenderer }) => disposeRenderer(createRenderer())),
+  ]).catch(() => undefined)
+}
+
+function useEnginePreload(boardReady: boolean) {
+  const release = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    release.current = holdEngine()
+    return () => release.current?.()
+  }, [])
+  useEffect(() => {
+    if (boardReady) release.current?.()
+  }, [boardReady])
+  useEffect(() => {
+    const start = () => {
+      if (engineSupported()) getEngine().catch((error) => console.warn('engine preload failed', error))
+    }
+    if (typeof window.requestIdleCallback !== 'function') {
+      const timer = window.setTimeout(start, 200)
+      return () => window.clearTimeout(timer)
+    }
+    const idle = window.requestIdleCallback(start, { timeout: 2000 })
+    return () => window.cancelIdleCallback(idle)
+  }, [])
+}
 
 type BoardStageProps = {
   hideCoordinates?: boolean
@@ -49,8 +85,7 @@ type BoardStageProps = {
   decor: ReturnType<typeof useBoardDecor>
   input: ReturnType<typeof useBoardInput>
   commit: (usi: string) => void
-  mistake: ShownMistake | null
-  onBack: () => void
+  banners: ReactNode
   spar: Spar
   watch: Watch
   tsume: TsumeState | null
@@ -98,8 +133,7 @@ export function BoardStage({
   decor,
   input,
   commit,
-  mistake,
-  onBack,
+  banners,
   spar,
   watch,
   tsume,
@@ -114,14 +148,34 @@ export function BoardStage({
   onMoveLanded,
 }: BoardStageProps) {
   const { t } = useTranslation()
+  useState(preloadBoard)
   const settings = useSettings()
   const { key: assetsKey } = usePieceAssetsKey()
   const hydrated = useHydrated()
   const [boardReady, setBoardReady] = useState(false)
+  const [flatReady, setFlatReady] = useState(false)
+  useEnginePreload(boardReady || flatReady)
   const threeD = settings.environment !== 'diagram' && settings.environment !== 'broadcast' && settings.environment !== 'flat'
   const assetsReady = assetsKey === `${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.boardStyle}`
-  const { mode, course, game, position, flipped, userSide, lastMove, selection, promotion, gameOver, sfen, atEnd, userTurn, toMove, sourceMarks, cursor } =
-    useSession()
+  const {
+    mode,
+    course,
+    game,
+    position,
+    sfens,
+    flipped,
+    userSide,
+    lastMove,
+    selection,
+    promotion,
+    gameOver,
+    sfen,
+    atEnd,
+    userTurn,
+    toMove,
+    sourceMarks,
+    cursor,
+  } = useSession()
   const { faces: promotionFaces } = usePromotionFaces(boardReady || !!promotion, assetsReady)
   const picking = mode === 'lesson' && !course
   const playing = mode === 'spar' || mode === 'view' || (mode === 'lesson' && !!course)
@@ -150,7 +204,9 @@ export function BoardStage({
       }),
     [playing, atEnd, userTurn, gameOver, spar.resigned, spar.aiEnded, userSide, toMove, game.moves.length, game.start, mode, course?.id, lastMove, stamp],
   )
+  const emptyStands = useMemo(() => sfens.every((entry) => entry.split(' ')[2] === '-'), [sfens])
   const board = {
+    emptyStands,
     coordinates: coordinatesVisible(settings, hideCoordinates),
     position,
     flipped,
@@ -239,9 +295,9 @@ export function BoardStage({
             (!assetsKey || assetsKey.startsWith('error:')) ? (
             assetsKey.startsWith('error:') && <BoardLoading error={assetsKey.slice(6)} />
           ) : settings.environment === 'diagram' || settings.environment === 'broadcast' ? (
-            <Board2D style={settings.environment} {...board} tilted={false} />
+            <Board2D style={settings.environment} {...board} tilted={false} onReady={setFlatReady} />
           ) : settings.environment === 'flat' ? (
-            <BoardFlat {...board} tilted={false} onZones={onZones} />
+            <BoardFlat {...board} tilted={false} onZones={onZones} onReady={setFlatReady} />
           ) : (
             <Board3D
               key={`${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`}
@@ -312,7 +368,7 @@ export function BoardStage({
           </styled.div>
         </styled.div>
       )}
-      <BoardBanners mistake={mistake} onBack={onBack} />
+      {banners}
       {phoneTask && (
         <styled.button
           className="app-phone-task"

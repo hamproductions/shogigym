@@ -1,4 +1,3 @@
-import { loadAllJoseki } from '@/utils/model'
 import { useState, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
@@ -7,9 +6,10 @@ import { record } from '@/utils/srs'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
-import { buildQueue, expectedMoves, mistakeKey, reviewCounts, type ReviewItem, type ReviewQueue } from '@/app/practice'
+import { buildQueue, expectedMoves, loadReview, mistakeKey, reviewCounts, type ReviewItem, type ReviewQueue } from '@/app/practice'
 import type { Mistake } from '@/utils/mistakes'
 import type { Mode, Tab } from '@/app/types'
+import { logPractice } from '@/app/daily'
 import { useLatest } from '@/app/hooks/useLatest'
 
 export type DrillState = {
@@ -73,7 +73,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes
   const start = (queue: ReviewQueue) => {
     setOrigin(undefined)
     const requested = modeNow.current
-    return loadAllJoseki().then(
+    return loadReview().then(
       () => modeNow.current === requested && show(queue, buildQueue(queue), 0),
       (error) => console.warn('review queue not loaded', error),
     )
@@ -112,7 +112,10 @@ export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes
     if (!asking || !drill || session.cursor !== drill.base || !item) return false
     const expected = expectedMoves(item)
     const ok = expected.includes(usi)
-    if (!drill.retry) record(item.key, ok)
+    if (!drill.retry) {
+      record(item.key, ok, item.kind === 'position' ? item.course.id : undefined)
+      logPractice('review', item.key)
+    }
     setDrill({ ...drill, result: ok ? 'right' : 'wrong', answered: drill.retry ? drill.answered : drill.answered + 1 })
     if (ok) return false
     void mistakes.show(usi, expected[0], item.kind === 'position' ? item.node.branches.find((b) => b.usi === usi) : undefined)

@@ -2,7 +2,7 @@ import { useHydrated } from '@/utils/hydrated'
 import { useTranslation } from 'react-i18next'
 import type { View } from '@/app/hooks/useView'
 import type { IconName } from '@/app/icons'
-import { useSettings } from '@/appearance/settings'
+import { setSettings, useSettings } from '@/appearance/settings'
 import { spellMarks } from '@/utils/notation'
 
 export type RailTool = {
@@ -46,9 +46,10 @@ export function useRailTools({
 }: ToolActions) {
   const { t, i18n } = useTranslation()
   const hydrated = useHydrated()
-  const ja = useSettings().lang === 'ja'
+  const settingsNow = useSettings()
+  const ja = settingsNow.lang === 'ja'
   const { tilted, setTilted, orbit, setOrbit, flatView, showControl, setShowControl, setHideUi, fullscreen, toggleFullscreen } = view
-  const primary: RailTool[] = [
+  const viewTools: RailTool[] = [
     ...(!flatView
       ? [{ id: 'tilt', icon: 'tilt', label: t('app.tilt'), title: t('app.tiltTheBoardT'), on: tilted, run: () => setTilted((v) => !v) } satisfies RailTool]
       : []),
@@ -66,7 +67,7 @@ export function useRailTools({
         ]
       : []),
   ]
-  const secondary: RailTool[] = [
+  const boardTools: RailTool[] = [
     ...(camera
       ? [
           {
@@ -82,7 +83,7 @@ export function useRailTools({
       : []),
     { id: 'image', icon: 'image', label: t('rail.exportImage'), run: () => onSaveImage(snapshotName) },
   ]
-  const bottom: RailTool[] = [
+  const screenTools: RailTool[] = [
     { id: 'hide', icon: 'panel', label: t('app.hideUiShort'), title: `${t('app.hideUi')} (H)`, run: () => setHideUi(true) },
     ...(!hydrated || document.fullscreenEnabled
       ? [
@@ -97,20 +98,29 @@ export function useRailTools({
           } satisfies RailTool,
         ]
       : []),
-    {
-      id: 'settings',
-      icon: 'gear',
-      label: t('rail.settings'),
-      title: t('app.settingsSoundPiecesBoardAi'),
-      on: settingsOpen,
-      labelClass: ja ? 'app-ja' : 'app-en',
-      run: onSettings,
-    },
-    ...(onInstall ? [{ id: 'install', icon: 'install', label: t('rail.install'), run: onInstall } satisfies RailTool] : []),
   ]
-  const top: RailTool[] = [
+  const settings: RailTool = {
+    id: 'settings',
+    icon: 'gear',
+    label: t('rail.settings'),
+    title: t('app.settingsSoundPiecesBoardAi'),
+    on: settingsOpen,
+    labelClass: ja ? 'app-ja' : 'app-en',
+    run: onSettings,
+  }
+  const audible = settingsNow.sound && settingsNow.volume > 0
+  const sound: RailTool = {
+    id: 'sound',
+    icon: audible ? 'sound' : 'mute',
+    label: t(audible ? 'rail.mute' : 'rail.unmute'),
+    pressed: audible,
+    run: () => setSettings(audible ? { sound: false } : { sound: true, volume: settingsNow.volume || 0.6 }),
+  }
+  const review: RailTool[] = [
     ...(onReport ? [{ id: 'report', icon: 'report', label: t('report.rail'), title: t('report.railTitle'), run: onReport } satisfies RailTool] : []),
     ...(onTrends ? [{ id: 'trends', icon: 'trends', label: t('insights.rail'), title: t('insights.railTitle'), run: onTrends } satisfies RailTool] : []),
+  ]
+  const controlMap: RailTool[] = [
     {
       id: 'control',
       icon: 'control',
@@ -122,8 +132,14 @@ export function useRailTools({
     },
   ]
   const menu: RailTool[] = [
+    ...review,
+    ...controlMap,
+    ...viewTools,
+    ...boardTools,
+    ...screenTools,
     { id: 'palette', icon: 'command', label: t('rail.commands'), title: t('app.searchLinesAndCommandsK'), run: onPalette },
     ...(!flatView ? [{ id: 'tableflip', icon: 'tableflip', label: t('rail.tableFlip'), run: onFlipTable } satisfies RailTool] : []),
+    ...(onInstall ? [{ id: 'install', icon: 'install', label: t('rail.install'), run: onInstall } satisfies RailTool] : []),
   ]
-  return { primary, secondary, top, bottom, menu }
+  return { settings, sound, menu }
 }

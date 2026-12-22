@@ -6,7 +6,7 @@ import type { Announcement } from '@/app/hooks/useAnnouncements'
 import { cx } from '@/app/ui/cx'
 import { Muted, PlateBox, PlateSide } from '@/app/panels/panels.styles'
 import { styled } from 'styled-system/jsx'
-import inkMask from './announcement-ink.png'
+import inkMask from './announcement-ink.webp'
 import { announce as announceStyle, announceName, announceSeal, promoteChoice } from './stage.styles'
 import { Marks } from '@/app/ui/SideMark'
 

@@ -6,12 +6,14 @@ import { courseById, findPath, sideToMove, type Course, type JosekiMove, type Jo
 import { moveText } from '@/utils/shogi'
 import { sideMark } from '@/utils/notation'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import type { ShownMistake } from '@/utils/mistake'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import { useSession } from '@/app/hooks/session'
 import { FlipMarks } from '@/app/ui/SideMark'
 import { Button } from '@/app/ui/Button'
 import { Box, Flex, Grid, styled, Wrap } from 'styled-system/jsx'
 import { BackLink } from '@/app/panels/panels.styles'
+import { QuestionCard } from './QuestionCard'
 import type { Lesson } from './useLesson'
 import { LessonReferences } from './LessonReferences'
 
@@ -34,6 +36,7 @@ const firstFigure = (node: JosekiNode | null | undefined): JosekiNode | undefine
   }
   return undefined
 }
+const stops = (node: JosekiNode | null | undefined) => !!node?.figures?.length || !!node?.branches.some((branch) => branch.kind === 'main' && branch.ask)
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((usi, i) => usi === b[i])
 
 function scriptOf(courses: Course[]) {
@@ -46,7 +49,7 @@ function scriptOf(courses: Course[]) {
         out.push({ course: course.id, path: base, variation: true, pause: true, anchor: 'branch' })
       const hasFigure = (at: JosekiNode | null): boolean => !!at?.figures?.length || !!at?.branches.some((next) => hasFigure(next.child))
       const visit = (at: JosekiNode | null, path: string[]) => {
-        out.push({ course: course.id, path, variation: true, pause: !!at?.figures?.length })
+        out.push({ course: course.id, path, variation: true, pause: stops(at) })
         if (!at) return
         for (const [i, next] of at.branches.entries()) {
           if (i > 0) {
@@ -66,7 +69,7 @@ function scriptOf(courses: Course[]) {
     let node = course.root
     let parent: JosekiNode | undefined
     let path: string[] = []
-    out.push({ course: course.id, path, variation: false, pause: !!node.figures?.length })
+    out.push({ course: course.id, path, variation: false, pause: stops(node) })
     for (;;) {
       const main = node.branches.find((b) => b.kind === 'main')
       if (node.figures?.length) {
@@ -83,7 +86,7 @@ function scriptOf(courses: Course[]) {
       parent = node
       node = main.child
       path = [...path, main.usi]
-      out.push({ course: course.id, path, variation: false, pause: !!node.figures?.length })
+      out.push({ course: course.id, path, variation: false, pause: stops(node) })
     }
     const end = path
     const rest = (at: JosekiNode, base: string[]) => {
@@ -98,12 +101,12 @@ function scriptOf(courses: Course[]) {
   return out
 }
 
-type Props = { course: Course; lesson: Lesson; series: Series | null }
+type Props = { course: Course; lesson: Lesson; series: Series | null; mistake: ShownMistake | null }
 
-export function LessonGuide({ course, lesson, series }: Props) {
-  const { i18n } = useTranslation()
+export function LessonGuide({ course, lesson, series, mistake }: Props) {
+  const { t, i18n } = useTranslation()
   const ja = i18n.language === 'ja'
-  const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, flipped } = useSession()
+  const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, flipped, lastMove, prevSfen } = useSession()
   const setup = setupOf(course)
   const key = setup?.id ?? course.id
   const chapters = setup ? coursesOf(setup.courseIds) : [course]
@@ -161,6 +164,7 @@ export function LessonGuide({ course, lesson, series }: Props) {
     else (series?.back ?? lesson.leave)()
   }
   const forward = () => {
+    if (lesson.questionOpen) return lesson.revealQuestion()
     if (!readingComplete) return lesson.setReadingIndex(readingIndex + 1)
     setHold(false)
     if (nextIndex < 0) return finish()
@@ -221,7 +225,9 @@ export function LessonGuide({ course, lesson, series }: Props) {
       ? ja
         ? figure.comment
         : (figure.commentEn ?? figure.comment)
-      : (lastNote ?? (ja ? '次の解説図まで、一手ずつ進めて駒の動きを確かめましょう。' : 'Follow each move on the board until the next explanation.'))
+      : lesson.questionOpen && lastMove && prevSfen
+        ? t('lesson.theyPlayed', { move: moveText(prevSfen, lastMove) })
+        : (lastNote ?? (ja ? '次の解説図まで、一手ずつ進めて駒の動きを確かめましょう。' : 'Follow each move on the board until the next explanation.'))
   const body = (text ?? '').split('\n').filter(Boolean)
   const chapter = chapters.findIndex((c) => c.id === course.id)
   const end = nextIndex < 0 && readingComplete
@@ -290,8 +296,8 @@ export function LessonGuide({ course, lesson, series }: Props) {
   })
 
   return (
-    <Grid gap="2">
-      <Grid gap="2">
+    <Grid gap="2" _narrow={{ display: 'flex', flexDirection: 'column' }}>
+      <Grid gap="2" _narrow={lesson.questionOpen ? { order: '1', mt: '4' } : undefined}>
         <Flex alignItems="center" justifyContent="space-between">
           <BackLink minH="11" onClick={series?.back ?? lesson.leave}>
             ‹ {ja ? '目次' : 'Contents'}
@@ -341,7 +347,7 @@ export function LessonGuide({ course, lesson, series }: Props) {
       </Grid>
       <Box minHeight="0">
         <styled.h3 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug">
-          {chapterName}
+          {lesson.visibleTitle(chapterName, ja ? `第${chapter + 1}章` : `Chapter ${chapter + 1}`)}
         </styled.h3>
         {leadIn.length > 0 && cursor === leadIn.length && same(played, leadIn) && (
           <Button variant="ghost" minH="11" mb="2" onClick={() => go(script.findIndex((entry) => entry.course === course.id && entry.path.length === 0))}>
@@ -353,6 +359,11 @@ export function LessonGuide({ course, lesson, series }: Props) {
             {ja ? `この局面の説明 ${readingIndex + 1} / ${body.length}` : `This position: ${readingIndex + 1} of ${body.length}`}
           </styled.p>
         )}
+        {lesson.justFound && !lesson.questionOpen && (
+          <styled.p m="0 0 {spacing.2}" color="success" fontSize="sm" fontWeight="bold" role="status">
+            {t(lesson.asks.at(-1) === 'found' ? 'lesson.foundIt' : 'lesson.gotThere')}
+          </styled.p>
+        )}
         <Grid gap="3">
           {body.slice(readingIndex, readingIndex + 1).map((line, i) => (
             <styled.p key={i} m="0" fontSize="md" lineHeight="1.8">
@@ -361,6 +372,12 @@ export function LessonGuide({ course, lesson, series }: Props) {
           ))}
         </Grid>
 
+        {lesson.questionOpen && <QuestionCard lesson={lesson} mistake={mistake} onBack={index === 0 && lesson.readingIndex === 0 ? undefined : back} />}
+        {readingComplete && (!next || next.course !== course.id) && lesson.asks.length > 0 && (
+          <styled.p m="{spacing.3} 0 0" fontWeight="bold" role="status">
+            {t('lesson.foundOnYourOwn', { found: lesson.asks.filter((result) => result === 'found').length, count: lesson.asks.length })}
+          </styled.p>
+        )}
         {readingComplete && (!next || next.course !== course.id) && lesson.progress && lesson.progress.total > 0 && (
           <Grid gap="2" mt="3" p="3" borderRadius="md" bg="card" boxShadow="inset 0 0 0 1px {colors.border}">
             <strong>{ja ? '今の手順を覚えていますか？' : 'Can you play that line yourself?'}</strong>
@@ -407,40 +424,42 @@ export function LessonGuide({ course, lesson, series }: Props) {
           </styled.details>
         )}
       </Box>
-      <Grid position="sticky" bottom="0" zIndex="hud" gap="1.5" py="2" bg="panel" borderTop="1px solid {colors.border}">
-        {hint && (
-          <styled.p minHeight="1.5em" m="0" overflow="hidden" color="fg.muted" fontSize="xs" role="status">
-            <FlipMarks flipped={flipped}>{hint}</FlipMarks>
-          </styled.p>
-        )}
-        <styled.nav display="grid" gridTemplateColumns="1fr 2fr" gap="2" mt="2" aria-label={ja ? '手順の移動' : 'Moves'}>
-          <Button minH="11" disabled={index === 0 && lesson.readingIndex === 0} onClick={back} aria-keyshortcuts="ArrowLeft">
-            ‹ {ja ? '戻る' : 'Back'}
-          </Button>
-          {entering && readingComplete ? (
-            <BackLink minH="11" onClick={forward} aria-keyshortcuts="ArrowRight">
-              {ja ? '別の手順を見る ›' : 'See another line ›'}
-            </BackLink>
-          ) : (
-            <Button minH="11" variant="primary" onClick={end ? finish : forward} aria-keyshortcuts="ArrowRight">
-              <FlipMarks flipped={flipped}>{nextLabel}</FlipMarks>
-            </Button>
+      {!lesson.questionOpen && (
+        <Grid position="sticky" bottom="0" zIndex="hud" gap="1.5" py="2" bg="panel" borderTop="1px solid {colors.border}">
+          {hint && (
+            <styled.p minHeight="1.5em" m="0" overflow="hidden" color="fg.muted" fontSize="xs" role="status">
+              <FlipMarks flipped={flipped}>{hint}</FlipMarks>
+            </styled.p>
           )}
-          {advanceCount > 1 && readingComplete && (
-            <Button
-              variant="ghost"
-              minH="11"
-              gridColumn="1 / -1"
-              onClick={() => {
-                setHold(true)
-                go(index + 1)
-              }}
-            >
-              {ja ? '一手だけ進めて見る' : 'Show just one move'}
+          <styled.nav display="grid" gridTemplateColumns="1fr 2fr" gap="2" mt="2" aria-label={ja ? '手順の移動' : 'Moves'}>
+            <Button minH="11" disabled={index === 0 && lesson.readingIndex === 0} onClick={back} aria-keyshortcuts="ArrowLeft">
+              ‹ {ja ? '戻る' : 'Back'}
             </Button>
-          )}
-        </styled.nav>
-      </Grid>
+            {entering && readingComplete ? (
+              <BackLink minH="11" onClick={forward} aria-keyshortcuts="ArrowRight">
+                {ja ? '別の手順を見る ›' : 'See another line ›'}
+              </BackLink>
+            ) : (
+              <Button minH="11" variant="primary" onClick={end ? finish : forward} aria-keyshortcuts="ArrowRight">
+                <FlipMarks flipped={flipped}>{nextLabel}</FlipMarks>
+              </Button>
+            )}
+            {advanceCount > 1 && readingComplete && (
+              <Button
+                variant="ghost"
+                minH="11"
+                gridColumn="1 / -1"
+                onClick={() => {
+                  setHold(true)
+                  go(index + 1)
+                }}
+              >
+                {ja ? '一手だけ進めて見る' : 'Show just one move'}
+              </Button>
+            )}
+          </styled.nav>
+        </Grid>
+      )}
     </Grid>
   )
 }

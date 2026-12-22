@@ -1,13 +1,13 @@
+import type { Text } from '@/data/strategies'
+import { cardKey, getCard, isDue, record } from '@/utils/srs'
+
 export type TesujiDrill = {
   id: string
   tesuji: string
-  en: string
-  explain: string
-  explainJa?: string
   sfen: string
   answer: string
-  from: string
-  note?: string
+  from: Text
+  note?: Text
 }
 
 let drills: TesujiDrill[] = []
@@ -41,7 +41,10 @@ export function tesujiStats(): { solved: string[]; failed: string[] } {
   }
 }
 
+const tesujiKey = (id: string) => cardKey('tesuji', id)
+
 export function markTesuji(id: string, firstTry: boolean) {
+  if (!firstTry || getCard(tesujiKey(id))) record(tesujiKey(id), firstTry)
   const s = tesujiStats()
   const next = firstTry ? { ...s, solved: [...new Set([...s.solved, id])] } : { ...s, failed: [...new Set([...s.failed, id])] }
   try {
@@ -57,8 +60,10 @@ export const inTesujiFilter = (drill: TesujiDrill, filter: string) => filter ===
 
 export async function pickTesuji(filter: string, exclude?: string): Promise<TesujiDrill | undefined> {
   const pool = (await loadTesujiDrills()).filter((d) => inTesujiFilter(d, filter) && d.id !== exclude)
+  const again = pool.find((d) => isDue(tesujiKey(d.id)))
+  if (again) return again
   const solved = new Set(tesujiStats().solved)
-  const fresh = pool.filter((d) => !solved.has(d.id))
+  const fresh = pool.filter((d) => !solved.has(d.id) && !getCard(tesujiKey(d.id)))
   const from = fresh.length ? fresh : pool
   return from[Math.floor(Math.random() * from.length)]
 }

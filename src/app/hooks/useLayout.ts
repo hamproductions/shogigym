@@ -9,11 +9,16 @@ const PANEL_KEY = 'joseki-practice:panel:v1'
 const SHEET_KEY = 'joseki-practice:sheet:v1'
 const PHONE_QUERY = '(max-width: 820px), (max-width: 1024px) and (orientation: portrait)'
 
+const LIBRARY_SHEET = 68
+export const LESSON_SHEET = 42
+
+const roomyPanel = () => Math.round(Math.min(400, Math.max(330, window.innerWidth * 0.26)))
+
 function loadPanelPrefs(): PanelPrefs {
   try {
-    return { width: 380, hidden: false, ...JSON.parse(localStorage.getItem(PANEL_KEY) ?? '{}') }
+    return { width: roomyPanel(), hidden: false, ...JSON.parse(localStorage.getItem(PANEL_KEY) ?? '{}') }
   } catch {
-    return { width: 380, hidden: false }
+    return { width: roomyPanel(), hidden: false }
   }
 }
 
@@ -64,7 +69,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     if (compact && !welcome && (needsPicking || mode === 'lesson')) {
       setDrawer(true)
       if (mode === 'lesson' && sheetH === null) {
-        setSheetH(needsPicking ? 65 : 45)
+        setSheetH(needsPicking ? LIBRARY_SHEET : LESSON_SHEET)
         setSheetOpen(true)
       }
     }
@@ -141,7 +146,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     sheetOpen,
     setSheetOpen: (open: boolean | null, height?: number) => {
       setSheetOpen(open)
-      setSheetH(height ?? (open === null ? loadSheetHeight() : open ? 65 : 30))
+      setSheetH(height ?? (open === null ? loadSheetHeight() : open ? LIBRARY_SHEET : 30))
     },
   }
 }

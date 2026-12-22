@@ -7,8 +7,10 @@ import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load } from '@/app/hooks/useModeSwitch'
 import { sideMark } from '@/utils/notation'
-import { playSound } from '@/appearance/settings'
+import { getSettings, playSound } from '@/appearance/settings'
+import { tesujiLabel } from '@/app/tesuji'
 import { markTesuji, pickTesuji, type TesujiDrill } from '@/app/tesujiDrills'
+import { logPractice } from '@/app/daily'
 import { useLatest } from '@/app/hooks/useLatest'
 import type { Tab } from '@/app/types'
 
@@ -43,6 +45,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
       playSound('right')
       session.play(usi)
       markTesuji(drill.item.id, !drill.missed)
+      logPractice('tesuji', drill.item.id)
       setDrill({ ...drill, status: 'right' })
     } else {
       playSound('wrong')
@@ -58,7 +61,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     drill,
     hidesAnswer: active && drill?.status === 'asking',
     arrows,
-    title: `${t('app.tesuji')}: ${drill && drill.filter !== 'all' ? drill.filter : t('app.mixed')}`,
+    title: `${t('app.tesuji')}: ${drill && drill.filter !== 'all' ? tesujiLabel(drill.filter, getSettings().lang) : t('app.mixed')}`,
     instruction: () =>
       drill
         ? drill.status === 'asking'
@@ -82,6 +85,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
       if (!drill) return
       setDrill({ ...drill, status: 'shown', missed: true })
       markTesuji(drill.item.id, false)
+      logPractice('tesuji', drill.item.id)
     },
     commit,
   }

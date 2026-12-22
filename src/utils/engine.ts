@@ -98,6 +98,8 @@ const ENGINES: Record<EngineKind, { script: string; factory: () => EngineFactory
   },
 }
 
+const FALLBACK_ENGINE: EngineKind = 'yaneuraou'
+
 let active: { key: string; engine: Promise<UsiModule> } | null = null
 let current: UsiModule | null = null
 let nativeBook: Promise<boolean> | null = null
@@ -203,6 +205,21 @@ export function engineSupported(): boolean {
   return typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated
 }
 
+let held: Promise<void> | null = null
+
+export function holdEngine(limit = 3000) {
+  let release = () => {}
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  held = hold
+  const timer = setTimeout(release, limit)
+  return () => {
+    clearTimeout(timer)
+    release()
+  }
+}
+
 async function boot(kind: EngineKind): Promise<UsiModule> {
   const id = session
   if (!engineSupported()) throw new Error('SharedArrayBuffer unavailable: page must be cross-origin isolated (COOP/COEP)')
@@ -221,6 +238,7 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
     ),
     model ? readEngineModel(model) : null,
   ])
+  await held
   if (id !== session) throw new Error('engine switched')
   const starting = spec.factory()!()
   void starting
@@ -297,7 +315,11 @@ export function getEngine(requested?: EngineKind): Promise<UsiModule> {
   const key = engineKey(kind)
   if (active && active.key !== key) shutdown(true)
   if (!active) {
-    const engine = boot(kind)
+    const engine = boot(kind).catch((error: Error) => {
+      if (kind !== getSettings().engine || active?.engine !== engine) throw error
+      console.warn('default engine not started, using the built-in one', error)
+      return boot(FALLBACK_ENGINE)
+    })
     active = { key, engine }
     setStatus({ kind, name: '', error: '', loading: true })
     engine.catch((error: Error) => {
@@ -322,6 +344,8 @@ subscribeSettings(() => {
   configuredKey = key
   restartEngine()
 })
+
+import.meta.hot?.dispose(() => shutdown())
 
 export function parseInfo(line: string): Candidate | null {
   const tokens = line.split(' ')

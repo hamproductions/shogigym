@@ -1,9 +1,6 @@
 import * as THREE from 'three'
+import { CAMP_GROUND, campFacing } from './campLayout'
 import type { GroundObstacle } from './navigation'
-
-export const CAMP_GROUND = -0.24
-
-export const campFacing = (x: number, z: number) => (Math.abs(x) > Math.abs(z) ? (x > 0 ? Math.PI / 2 : -Math.PI / 2) : z > 0 ? 0 : Math.PI)
 
 export function campEntrance(x: number, z: number, width: number, depth: number) {
   const facing = campFacing(x, z)

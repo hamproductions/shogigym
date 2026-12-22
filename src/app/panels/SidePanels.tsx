@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import type { Layout } from '@/app/hooks/useLayout'
 import { useSettings } from '@/appearance/settings'
-import { TABS, isGameMode, type Tab } from '@/app/types'
+import { TABS, isGameMode, type Mode, type Tab } from '@/app/types'
 import { useSession } from '@/app/hooks/session'
 import { setupOf } from '@/utils/book'
 import { cachedReview, useReviewVersion } from '@/app/memory'
@@ -15,6 +15,8 @@ import { PanelBody, type PanelModel } from './PanelBody'
 import { HeaderButton, PanelHeader, TabLabel, floatingTabs, panelTabs } from './panels.styles'
 
 type SidePanelsProps = {
+  head?: ReactNode
+  notice?: ReactNode
   dock?: ReactNode
   layout: Layout
   tab: Tab
@@ -47,6 +49,7 @@ const PanelAside = styled('aside', {
     },
     '.app-shell[data-fs] > &': { display: 'none' },
     _compact: {
+      gridRow: '2',
       borderLeft: '0',
       borderTop: '1px solid {colors.border}',
       '.app-shell[data-drawer-open][data-panel-side]:not([data-fs]) > &': {
@@ -112,13 +115,19 @@ function LeftPanel({
   )
 }
 
-export function SidePanels({ dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking }: SidePanelsProps) {
+const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
+  mode === 'tsume' || picking || ((mode === 'drill' || mode === 'tesuji') && spoilerFree)
+
+export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking }: SidePanelsProps) {
   const { t } = useTranslation()
   const { mode, game, course, preview } = useSession()
   const reportable = isGameMode(mode) && game.moves.length > 0
   const ja = useSettings().lang === 'ja'
   const { compact, zones, twoPanels, setPanel } = layout
-  const rightTab = mode === 'tsume' || (twoPanels && tab === 'moves') || (tab === 'report' && !reportable) ? 'coach' : tab
+  const rightTab =
+    coachOnly(mode, picking, model.spoilerFree) || (tab === 'engine' && course?.noEngine) || (twoPanels && tab === 'moves') || (tab === 'report' && !reportable)
+      ? 'coach'
+      : tab
   const labelClass = ja ? 'app-ja' : 'app-en'
   const guided =
     mode === 'lesson' &&
@@ -137,18 +146,21 @@ export function SidePanels({ dock, layout, tab, setTab, sheetOpen, model, canAut
         sheetOpen={sheetOpen}
         header={
           <>
+            {head}
             {dock}
             <PanelHeader>
               <Tabs
                 className={panelTabs}
                 flex="1"
                 minW="0"
-                items={TABS.filter((id) => (mode === 'tsume' ? id === 'coach' : !(twoPanels && id === 'moves') && (id !== 'report' || reportable))).map(
-                  (id) => ({
-                    id,
-                    label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
-                  }),
-                )}
+                items={TABS.filter((id) =>
+                  coachOnly(mode, picking, model.spoilerFree)
+                    ? id === 'coach'
+                    : !(id === 'engine' && course?.noEngine) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
+                ).map((id) => ({
+                  id,
+                  label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
+                }))}
                 value={rightTab}
                 onChange={setTab}
               />
@@ -175,10 +187,17 @@ export function SidePanels({ dock, layout, tab, setTab, sheetOpen, model, canAut
                 </HeaderButton>
               )}
             </PanelHeader>
-            <ReviewStatus model={model} />
+            {rightTab !== 'report' && <ReviewStatus model={model} />}
           </>
         }
-        footer={!picking && mode !== 'tsume' && !guided && <NavFooter canAutoplay={canAutoplay} watch={model.watch} lesson={model.lesson} />}
+        footer={
+          <>
+            {notice}
+            {!picking && mode !== 'tsume' && !guided && (!compact || rightTab === 'moves') && (
+              <NavFooter canAutoplay={canAutoplay} watch={model.watch} lesson={model.lesson} />
+            )}
+          </>
+        }
       >
         <PanelBody tab={rightTab} model={model} />
       </SidePanel>

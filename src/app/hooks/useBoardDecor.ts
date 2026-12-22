@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, Square } from 'tsshogi'
-import { figureMarks, mentionedSquares, mentionColor, MENTION_OPACITY } from '@/app/modes/lesson/figureMarks'
-import { moveCoaching } from '@/utils/coaching'
+import { mentionedSquares, mentionColor, MENTION_OPACITY } from '@/app/modes/lesson/figureMarks'
+import type { Insight } from '@/utils/coach/insight'
 import { LABELS, type MoveReview } from '@/utils/analysis'
 import type { Analysis } from '@/utils/engine'
 import { formationName, formationOf } from '@/utils/formation'
@@ -27,6 +27,8 @@ const GOTE_RED = '#d2402a'
 
 type DecorInput = {
   candidateMove: string | null
+  insights: Insight[]
+  coachText: string
   analysis: Analysis | null
   showBest: boolean
   tab: Tab
@@ -76,16 +78,9 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   const focusSquare = peekFrom && !position.board.at(peekFrom) ? peekFrom : null
   const focusCell: ControlCell | null = focusSquare ? (control.get(focusSquare.usi) ?? EMPTY_CELL) : null
   const reading = (mode === 'lesson' || mode === 'drill') && !spoilerFree && !preview && sourceMarks?.at === sfen.split(' ')[0] ? sourceMarks : null
-  const feedback = useMemo(
-    () =>
-      assist && tab === 'coach' && !preview && reviewAt === cursor && reviewAt > 0 && (mode === 'spar' || mode === 'analyze' || mode === 'view')
-        ? moveCoaching(sfens[reviewAt - 1], game.moves[reviewAt - 1], { review })
-        : null,
-    [assist, tab, preview, reviewAt, cursor, mode, sfens, game.moves, review, i18n.language],
-  )
-  const coachText = feedback ? `${feedback.summary}\n${feedback.detail}` : ''
-  const coachMarks = feedback ? figureMarks([], sfen, false, coachText, feedback.moves) : null
-  const mentions = mentionedSquares(coachText)
+  const insight = tab === 'coach' ? input.insights[0] : undefined
+  const threat = insight && !insight.yours && insight.next?.danger ? insight.next.usi : null
+  const mentions = mentionedSquares(input.coachText)
   const heat = [
     ...mentions.map((usi) => ({ square: Square.newByUSI(usi)!, color: mentionColor(mentions, usi)!, opacity: MENTION_OPACITY })),
     ...(reading?.heat ?? []),
@@ -99,7 +94,8 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
     for (const c of analysis!.candidates.slice(1)) if (c.move !== best.move) arrows.push({ usi: c.move, color: SHU, dashed: true })
     arrows.push({ usi: best.move, color: SHU, label: t('app.best') })
   }
-  arrows.push(...modeArrows, ...(reading?.arrows ?? []), ...(coachMarks?.arrows ?? []))
+  arrows.push(...modeArrows, ...(reading?.arrows ?? []))
+  if (threat && !gameOver) arrows.push({ usi: threat, color: GOTE_RED, label: t('ideas.coach.threatMark') })
   if (input.candidateMove && assist && !spoilerFree && !preview && userTurn && atEnd && !gameOver) arrows.push({ usi: input.candidateMove, color: LANE_AMBER })
   if (assist && review && isWeak(review.label) && tab === 'coach' && review.reply && reviewAt === cursor && !preview)
     arrows.push({ usi: review.reply.move, color: REFUTE_BLUE })

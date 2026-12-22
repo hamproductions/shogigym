@@ -268,7 +268,10 @@
     "skipTour": "スキップ",
     "learnShogi": "初心者からアマ初段・二段までの序盤を学ぶ工房です。得意戦法(振り飛車・居飛車)を選び、出典付きの定跡を学習し、クイズで確認し、詰将棋を解き、AIと対局できます。将棋はどのくらい知っていますか？",
     "learnTheRulesFirst": "ルールから学ぶ",
-    "learnTheRulesFirstHint": "盤・駒・動き方・駒の取り方を、図を見ながら順番に学びます。"
+    "learnTheRulesFirstHint": "盤・駒・動き方・駒の取り方を、図を見ながら順番に学びます。",
+    "startTraining": "今日の稽古を始める",
+    "startTrainingHint": "棋力に合わせた短い練習と、次の講座を順番に進めます。",
+    "yourOpening": "得意にしたい戦法"
   },
   "board": {
     "none": "なし",
@@ -284,62 +287,8 @@
       "fewer": "この局面ではエンジンから得られた合法な候補手が3つ未満です。",
       "play": "選んだ手を指す"
     },
-    "live": {
-      "more": "理由を詳しく見る",
-      "patterns": {
-        "defense": "王手への受け",
-        "recapture": "駒取りと応手",
-        "promotion": "成り",
-        "drop": "持駒の活用",
-        "control": "利きの変化",
-        "capture": "駒取り",
-        "check": "王手",
-        "development": "駒の働きの変化",
-        "mate": "詰み"
-      },
-      "block": "{{move}}と持駒を打ち、王手の線を遮りました。",
-      "blockDetail": "王手を受けていた局面での合法な合駒です。今の王手を防いだことと、次の攻めまで防げることは分けて考えます。",
-      "recapture": "{{captured}}を取りましたが、{{replies}}で{{square}}の{{piece}}を取り返せます。",
-      "canBeCaptured": "{{square}}へ動かした{{piece}}は、{{replies}}で取る手があります。",
-      "replyDetail": "ここで挙げた応手は実際に指せる手です。相手が必ず選ぶ手や、取り返した後の駒得が確定した手順という意味ではありません。",
-      "captureDetail": "盤上の{{captured}}を取り、持駒には{{handPiece}}が加わりました。",
-      "promote": "{{move}}と指し、{{square}}の駒は{{piece}}になりました。",
-      "promotionDetail": "成った後の動きで、相手の駒への利きと自玉の守りを確認しましょう。",
-      "drop": "持駒の{{piece}}を{{square}}に打ちました。",
-      "dropDetail": "この駒打ちで、持駒の{{piece}}は{{before}}枚から{{after}}枚になりました。",
-      "control": "この手で{{piece}}の利きが、新たに{{targetSquare}}の{{target}}へ届きました。",
-      "controlDetail": "動かす前の位置からは、この駒へ利いていませんでした。利きが届くことと、安全に取れることは別です。",
-      "capture": "{{move}}と指して{{captured}}を取りました。",
-      "check": "{{move}}で{{kingSquare}}の玉に王手です。",
-      "checkCaptures": "{{replies}}で動いた駒を取る応手があります。",
-      "evades": "{{move}}で王手を受けました。",
-      "checkRemoved": "この手の後、自玉への王手は解消しています。",
-      "continuation": "エンジンの読み筋：{{line}}。",
-      "lineCapture": "この手順では、{{move}}で{{square}}の{{captured}}を取ります。",
-      "lineCheck": "この手順の{{move}}は王手です。",
-      "opensLine": "{{move}}で、{{from}}の{{openedPiece}}から{{target}}への道が開きます。",
-      "clearsSquare": "{{square}}から駒が動き、この利きが通りました。",
-      "escapesCapture": "{{from}}の{{piece}}は{{threats}}で取られる位置でした。この手でその当たりから逃げます。",
-      "escapeDetail": "移動先の{{square}}では、相手の次の一手でこの{{piece}}を取る手はありません。",
-      "repositions": "{{move}}で{{piece}}を{{from}}から{{square}}へ動かしました。",
-      "fork": "{{move}}で{{firstSquare}}の{{first}}と{{secondSquare}}の{{second}}に当てました。",
-      "defends": "{{square}}の{{piece}}が、新たに{{targetSquare}}の{{target}}を守ります。",
-      "checkmate": "{{move}}で{{kingSquare}}の玉が詰みます。",
-      "mateProtected": "{{guardSquare}}の{{guard}}が{{square}}の{{piece}}を守るため、玉では取れません。",
-      "mateBlocker": "{{square}}にある玉側の{{piece}}が、隣の逃げ場所をふさいでいます。"
-    },
-    "yourMove": "あなたの手 ",
-    "betterWas": "より良い手は",
-    "betterWasEnd": "でした。",
     "bookMove": "定跡手",
-    "knownMistake": "定跡にある悪手",
-    "checking": "{{move}}を確認中…",
-    "isOffTheBookTurn": "{{move}}は定跡外の手です。評価するにはAIをオンにしてください (A)。",
-    "makeAMoveTheCoach": "指してみましょう。指導が定跡とAIで手を確認し、理由を説明します。",
-    "bookMovesFromTheLessons": "レッスンの定跡手",
-    "yourMoveFindTheBook": "あなたの手番です。定跡の手を探しましょう。指した後に指導が答えを示します。",
-    "matingReply": "相手に詰ます手があります。",
-    "relativeRating": "他の手と比べた評価：{{rating}}"
+    "bookMovesFromTheLessons": "レッスンの定跡手"
   },
   "common": {
     "sente": "☗ 先手",
@@ -530,6 +479,7 @@
     "preview": "プレビュー: {{whatIf}}",
     "theAiPlaysTheBest": "AIが盤上で最善の続きを指します。「この手順を残す」でそこから続けるか、「プレビューを終了」でレッスンに戻ります。",
     "lineComplete": "手順完了",
+    "ideasToKeep": "この手順から持ち帰る考え方",
     "quizThisLine": "この手順をクイズ",
     "nextLesson": "次のレッスン",
     "startAgain": "もう一度",
@@ -568,7 +518,16 @@
     "nextQuestion": "次の問題",
     "backToArticle": "レッスンの目次に戻る",
     "nextArticle": "次のレッスンへ",
-    "randomTally": "ランダム出題 · {{count}}問目 · これまで ✓{{right}} ✗{{wrong}}"
+    "randomTally": "ランダム出題 · {{count}}問目 · これまで ✓{{right}} ✗{{wrong}}",
+    "showTheMove": "答えの手を見る",
+    "questionFor": "{{side}}の番",
+    "notThatOne": "{{move}}ではありません。もう一度考えてみましょう。",
+    "whichPiece": "どの駒を使う？",
+    "foundOnYourOwn_other": "{{count}}手のうち{{found}}手を自力で見つけました。",
+    "foundIt": "✓ 正解です。",
+    "gotThere": "この手が正解です。",
+    "theyPlayed": "相手は{{move}}と指しました。",
+    "backOne": "戻る"
   },
   "lessonMap": {
     "start": "開始",
@@ -743,7 +702,10 @@
     "charactersCredit": "3D対局者: Sendagaya Shino・Sakurada Fumiriya（pixiv株式会社 VRoid Studio β版サンプルモデル、CC0）、@pixiv/three-vrm（MIT）で表示。",
     "engineYaneuraouWasmBuildBy": "エンジン: やねうら王（mizar氏によるWASM版、GPL-3.0）。定跡データ: Shiryu181/shogi-joseki（GPL-3.0）、hibitonshi.com、shogijam.com、thirdfilerook.jp、Wikipedia（CC BY-SA）の手順。詰将棋: やねうら王の詰将棋集。ルールと棋譜: tsshogi（MIT）。フォント: Shippori Mincho B1、Zen Kaku Gothic New（SIL OFL）。",
     "youPlay": "あなたは{{side}}",
-    "lessonCount_other": "{{count}}レッスン"
+    "lessonCount_other": "{{count}}レッスン",
+    "yourMainStrategy": "メイン戦法に設定中",
+    "makeMainStrategy": "この戦法をメインにする",
+    "yourOpening": "あなたの戦法"
   },
   "pieceSets": {
     "drawnLetters": "書体文字",
@@ -859,7 +821,8 @@
     "hintPiece": "{{square}}の{{piece}}を使います。",
     "hintDrop": "持駒の{{piece}}を打ちます。",
     "backToGame": "対局の分析に戻る",
-    "principleSep": "："
+    "principleSep": "：",
+    "today": "今日の復習"
   },
   "settings": {
     "analysisAi": "解析用AI",
@@ -1034,7 +997,8 @@
     "showAnswer": "答えを見る",
     "solvedFirstTryOf": "一発正解: {{value}} / {{poolCount}}",
     "missesIt": "手筋を逃しています",
-    "hintIdea": "この局面の手筋は「{{tesuji}}」。{{explain}}この局面のどこで使えるか探しましょう。"
+    "hintIdea": "この局面では{{tesuji}}が使えます。目印：{{look}}。",
+    "look": "自分の対局で探す目印"
   },
   "tsume": {
     "pieces": "駒",
@@ -1145,7 +1109,8 @@
     "bestWins": "最善手{{move}}なら駒得できます：{{line}}",
     "bestDoes": "{{move}}：{{what}}",
     "engineLine": "読み筋：{{line}}",
-    "opponentMate": "この局面では相手に{{count}}手の詰みがあります：{{line}}"
+    "opponentMate": "この局面では相手に{{count}}手の詰みがあります：{{line}}",
+    "strategyChoice": "飛車の位置を決めて、戦法を選ぶ一手です。AIの評価は少し下がりますが、どの棋力でも指されている形です。"
   },
   "taikyoku": {
     "hud": "操作パネルの表示切替",
@@ -1460,5 +1425,51 @@
     "senderError": "盤アプリに接続できません。両方の端末がネットにつながっているか確認してください（再試行中）。",
     "senderNoTarget": "盤アプリが見つかりません。パソコンでカメラ画面を開くか、QRコードを読み取ってください。",
     "phoneLinkError": "接続サービスにつながりません。インターネット接続を確認してください。"
+  },
+  "today": {
+    "title": "今日の稽古",
+    "play": "AIと対局",
+    "tsume": "詰将棋",
+    "review": "復習",
+    "lesson": "講座",
+    "tesuji": "手筋",
+    "streak_other": "{{count}}日連続",
+    "skip": "飛ばす",
+    "nextStep": "次へ：{{step}}",
+    "rail": "今日の稽古、{{goal}}のうち{{done}}完了",
+    "short": "今日",
+    "opening": "定跡"
+  },
+  "plan": {
+    "title": "作戦図",
+    "insight": "覚えておきたい考え方",
+    "build": "自分の形を作る",
+    "showShape": "形をもう一度見る",
+    "see": "相手を見る。何が見えますか？",
+    "coming": "これから来る狙い",
+    "answer": "こう応じる",
+    "why": "なぜうまくいくか",
+    "arrows": "赤は相手の狙い、緑はあなたの作戦です。",
+    "yourArrows": "緑はあなたの作戦です。",
+    "practise": "この形を練習する",
+    "mistakes": "よくある失敗",
+    "comingNamed": "これから来る狙い：{{name}}",
+    "yours": "あなたの作戦",
+    "watchFor": "この兆しに注意"
+  },
+  "nav": {
+    "play": "対局",
+    "learn": "学ぶ",
+    "practice": "練習",
+    "games": "棋譜",
+    "vsAi": "AIと対局",
+    "watch": "観戦",
+    "hint": {
+      "play": "AIと指す、AI同士の対局を見る",
+      "learn": "ルール・戦法・定跡・作戦の流れ",
+      "practice": "詰将棋・手筋・復習",
+      "games": "棋譜の貼り付け・振り返り・検討・傾向",
+      "today": "毎日の短い練習：詰将棋・復習・自分の戦法・講座ひとつ"
+    }
   }
 }

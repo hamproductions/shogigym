@@ -1,4 +1,4 @@
-import { Color, PieceType, Square, formatMove, type Move, type Position } from 'tsshogi'
+import { Color, InitialPositionSFEN, PieceType, Square, formatMove, type Move, type Position } from 'tsshogi'
 import { analyze, scoreToCp, type Analysis, type Candidate, type Score } from './engine'
 import { positionOf, type Side } from './shogi'
 import { PIECE_VALUE, pieceName } from './pieceValues'
@@ -297,6 +297,39 @@ function isSacrifice(sfen: string, usi: string): boolean {
   return given >= 3 && isHanging(position, move)
 }
 
+const SWING = /^(2h[1-9]h|8b[1-9]b)$/
+const QUIET_HANDS = /^[bp\d-]+$/i
+const HOME = positionOf(InitialPositionSFEN.STANDARD).board
+const OPENING_MOVED = 16
+const SWING_LIMIT = 0.1
+const PUNISHED_SWING_LIMIT = 0.08
+
+const movedPieces = ({ board }: Position) =>
+  HOME.listNonEmptySquares().filter((square) => {
+    const home = HOME.at(square)!
+    const piece = board.at(square)
+    return piece?.type !== home.type || piece.color !== home.color
+  }).length
+
+function openingChoice(sfen: string, usi: string) {
+  const [, turn, hands] = sfen.split(' ')
+  const position = positionOf(sfen)
+  if (!QUIET_HANDS.test(hands) || movedPieces(position) > OPENING_MOVED) return null
+  const swings = SWING.test(usi) && position.board.at(Square.newByUSI(usi.slice(0, 2))!)?.type === PieceType.ROOK
+  return swings && usi[1] === (turn === 'b' ? 'h' : 'b') ? 'strategy' : 'development'
+}
+
+function strikes(sfen: string, usi: string, answer: string | undefined) {
+  const position = positionOf(sfen)
+  const move = position.createMoveByUSI(usi)
+  if (!answer || !move || !position.doMove(move)) return false
+  const reply = position.createMoveByUSI(answer)
+  if (!reply) return false
+  const { file, rank } = reply.to
+  const facing = position.board.at(new Square(file, rank + (reply.color === Color.BLACK ? -1 : 1)))
+  return !!reply.capturedPieceType || (reply.pieceType === PieceType.PAWN && !!facing && facing.color !== reply.color)
+}
+
 export function classify(params: { sfen: string; usi: string; before: Analysis; after: Analysis | null; inBook: boolean; previousLoss?: number }): MoveReview {
   const { sfen, usi, before, after, inBook } = params
   const best = before.candidates[0]
@@ -308,14 +341,18 @@ export function classify(params: { sfen: string; usi: string; before: Analysis; 
   const second = before.candidates[1]
   const onlyMove = second ? bestWp - scoreWinRate(second.score) >= 0.1 : false
 
+  const choice = openingChoice(sfen, usi)
+  const strategic = choice === 'strategy' && loss < (strikes(sfen, usi, reply?.move) ? PUNISHED_SWING_LIMIT : SWING_LIMIT)
+  const slack = choice === 'development' ? 0.05 : 0
+
   let label: Label
-  if (inBook && loss < 0.1) label = 'book'
+  if (strategic || (inBook && loss < 0.18)) label = 'book'
   else if (loss <= 0.02 && isSacrifice(sfen, usi) && userWp >= 0.45 && bestWp < 0.95) label = 'brilliant'
   else if (best.move === usi && onlyMove && bestWp >= 0.45) label = 'great'
   else if (best.move === usi) label = 'best'
   else if (loss <= 0.02) label = 'excellent'
-  else if (loss <= 0.05) label = 'good'
-  else if (loss <= 0.1) label = 'inaccuracy'
+  else if (loss <= 0.05 + slack) label = 'good'
+  else if (loss <= 0.1 + slack) label = 'inaccuracy'
   else if (loss <= 0.2) label = (params.previousLoss ?? 0) >= 0.1 && bestWp >= 0.6 ? 'miss' : 'mistake'
   else label = (params.previousLoss ?? 0) >= 0.1 && bestWp >= 0.6 && userWp >= 0.4 ? 'miss' : 'blunder'
 
@@ -327,7 +364,7 @@ export function classify(params: { sfen: string; usi: string; before: Analysis; 
     after: afterScore,
     best,
     reply,
-    reasons: reviewReasons(sfen, { usi, label, best, reply }),
+    reasons: [...(strategic ? [i18n.t('moveFacts.strategyChoice')] : []), ...reviewReasons(sfen, { usi, label, best, reply })],
     bestReasons: best.move === usi ? [] : bestMoveReasons(sfen, best),
   }
 }

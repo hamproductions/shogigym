@@ -4,7 +4,7 @@ import type { BoardSession } from './useBoardSession'
 
 export function useLineAhead(session: BoardSession, lesson: Lesson) {
   const { mode, game, preview, course, atEnd, cursor, setGame, setCursor } = session
-  if (!(mode === 'lesson' && course && lesson.lessonMode === 'study' && atEnd && !preview)) return null
+  if (!(mode === 'lesson' && course && lesson.lessonMode === 'study' && !lesson.questionOpen && atEnd && !preview)) return null
   const ahead: string[] = []
   let branch = mainBranch(lesson.node)
   while (branch) {

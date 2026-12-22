@@ -20,6 +20,7 @@ import { useLevel } from '@/app/hooks/useLevel'
 import { useMistake } from '@/app/hooks/useMistake'
 import { useModeSlots, useModeSwitch } from '@/app/hooks/useModeSwitch'
 import { useMoveReview } from '@/app/hooks/useMoveReview'
+import { useInsights } from '@/app/hooks/useInsights'
 import { useOpponent } from '@/app/hooks/useOpponent'
 import { usePersistedSession } from '@/app/hooks/usePersistedSession'
 import { useAutoRate } from '@/app/hooks/useAutoRate'
@@ -33,6 +34,8 @@ import { bookForMove, bookMovesAt } from '@/utils/book'
 import { SNAPSHOT_NAME, VIEWER_EVENT } from '@/utils/events'
 import { mistakeIsBad } from '@/utils/mistake'
 import { moveText, pvText, type Side } from '@/utils/shogi'
+import { coachStrip } from '@/app/modes/coachStrip'
+import { useReview } from '@/app/modes/analyze/useReview'
 import { useAnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
 import { useDrill } from '@/app/modes/drill/useDrill'
 import { useLesson } from '@/app/modes/lesson/useLesson'
@@ -42,10 +45,12 @@ import { useTesuji } from '@/app/modes/tesuji/useTesuji'
 import { firstPieceHint } from '@/app/modes/tsume/firstPiece'
 import { sideMark } from '@/utils/notation'
 import { attackerOf } from '@/app/practice'
+import { TrainingControls, TrainingSteps } from '@/app/modes/today/TrainingBar'
+import { useTraining } from '@/app/modes/today/useTraining'
 import { useTsume } from '@/app/modes/tsume/useTsume'
+import { insightText } from '@/utils/coach/insight'
 import { SidePanels } from '@/app/panels/SidePanels'
 import { AppShell } from '@/app/layout.styles'
-import { styled, Wrap } from 'styled-system/jsx'
 import { useLineAhead } from '@/app/hooks/useLineAhead'
 import { saveMistakes } from '@/utils/mistakes'
 import { useSteadyRate } from '@/app/hooks/useSteadyRate'
@@ -53,13 +58,12 @@ import { say, sayFurigomaResult } from '@/utils/voice'
 import { Rail } from '@/app/rail/Rail'
 import { ORIGIN_KEY, RETURN_EVENT, store } from '@/app/modes/lesson/reading'
 import { BoardStage } from '@/app/stage/BoardStage'
-import { ModeBar, WatchOptions } from '@/app/stage/ModeBar'
-import { FsExit, Stage } from '@/app/stage/stage.styles'
-import { Button } from '@/app/ui/Button'
-import { Marks } from '@/app/ui/SideMark'
-import { dialog } from 'styled-system/recipes'
-import { Dialog } from '@/app/ui/Dialog'
-import { SegmentedField } from '@/app/ui/Segmented'
+import { rememberSection } from '@/app/nav'
+import { BoardBanners } from '@/app/stage/BoardBanners'
+import { ModeBar } from '@/app/stage/ModeBar'
+import { FurigomaNotice } from '@/app/stage/FurigomaNotice'
+import { WatchDialog } from '@/app/dialogs/WatchDialog'
+import { FsExit, Stage, StageTools } from '@/app/stage/stage.styles'
 import { isGameMode, type Confirm, type Mode, type Tab } from './types'
 
 const ConfirmDialog = lazy(() => import('@/app/dialogs/ConfirmDialog').then((m) => ({ default: m.ConfirmDialog })))
@@ -79,9 +83,12 @@ const CAMERA_OPEN = 'joseki-practice:camera-open:v1'
 export function Application({ routeMode, routeMain }: { routeMode?: string; routeMain?: string }) {
   const courseVersion = useCourseVersion()
   useEffect(() => {
-    void loadSounds()
-    void loadFormations()
     loadCatalog().catch((error) => console.warn('lesson catalog not loaded', error))
+    const timer = setTimeout(() => {
+      void loadSounds()
+      void loadFormations()
+    }, 800)
+    return () => clearTimeout(timer)
   }, [])
   const { t } = useTranslation()
   const session = useBoardSession()
@@ -115,7 +122,6 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const [showSettings, setShowSettings] = useState(false)
   const [showViewer, setShowViewer] = useState(false)
   const [watchSetup, setWatchSetup] = useState(false)
-  const [watchOrder, setWatchOrder] = useState<'random' | 'sente' | 'gote'>('random')
   const [pendingFurigoma, setPendingFurigoma] = useState(false)
   const furigomaCompleted = useRef(false)
   const furigomaResult = useRef<boolean[] | null>(null)
@@ -137,7 +143,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     welcome: levels.welcome,
   })
   const lesson = useLesson(session, { mistakes, load, setTab, setSheetOpen: layout.setSheetOpen, compact: layout.compact })
-  const tsume = useTsume(session, { mistakes, load, setTab })
+  const stepFinished = useRef(false)
+  const tsume = useTsume(session, { mistakes, load, setTab, hold: () => stepFinished.current })
   const tesuji = useTesuji(session, { mistakes, load, setTab })
   const analyze = useAnalyzeGames(session, {
     load,
@@ -174,6 +181,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     hold: cameraOpen && cameraLive,
   })
   const board = mode === 'spar' ? { ...session, assist: spar.assist } : session
+  const insights = useInsights(session, board.assist)
+  const [hint, setHint] = useState<{ sfen: string; usi: string } | null>(null)
+  const reviewFlow = useReview(session, analyze.sideKnown)
+  const hintMove = hint?.sfen === sfen ? hint.usi : null
   const rating = useAutoRate({
     enabled: board.ai && board.assist && (mode === 'spar' || (mode === 'analyze' && !ratingPaused)),
     sfens: session.sfens,
@@ -185,6 +196,26 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   })
   const { enterMode, resume } = useModeSwitch(slots, { session, lesson, drill, tsume, tesuji, spar, analyze, mistakes, layout, setTab })
   const restored = usePersistedSession({ session, lesson, tsume, drill, spar, slots, resume })
+  const training = useTraining({
+    mode,
+    level: levels.level,
+    welcome: levels.welcome,
+    atRoot: !routeMode && !routeMain,
+    restored,
+    busy: session.mode === 'spar' && game.moves.length > 0 && !spar.over,
+    lesson,
+    drill,
+    tsume,
+    tesuji,
+    enter: (next, begin) => enterMode(next, undefined, begin),
+    openChapter: (id) => {
+      if (mode === 'lesson') return course?.id === id
+      if (slots.stashed('lesson')?.course?.id !== id) return false
+      enterMode('lesson')
+      return true
+    },
+  })
+  stepFinished.current = training.done
   useRouteMode(mode, enterMode, routeMode, routeMain, restored, lesson.leave)
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(session, mode === 'spar' && !spar.over && !spar.assist)
   const flow = useFlowLanes(session, evaluation.analysis)
@@ -222,26 +253,50 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     }
     if (mode === 'tesuji' && tesuji.drill) return tesuji.commit(usi)
     if (mode === 'tsume' && tsume.tsume) return tsume.commit(usi)
-    if (lesson.commit(usi) || drill.commit(usi)) return
+    if (lesson.commit(usi) || drill.commit(usi) || reviewFlow.commit(usi)) return
     session.play(usi)
   }
   const goBack = () => {
     session.exitPreview()
     tsume.resume()
   }
-  const spoilerFree = lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer
+  const spoilerFree = lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer || reviewFlow.hidesAnswer
   const candidateMoves = useCandidateMoves(
     board,
     evaluation.analysis,
     !spoilerFree && (mode !== 'spar' || (!spar.halted && !spar.newGameOpen && !spar.over)) && !pendingFurigoma,
   )
+  const strip =
+    layout.compact && !layout.drawer && isGameMode(mode) && board.assist && !(mode === 'spar' && spar.over)
+      ? coachStrip({
+          insights,
+          flow: reviewFlow,
+          empty: mode === 'analyze' && !game.moves.length,
+          erred: spar.erred,
+          takeBack: spar.takeBack,
+          paste: () => {
+            const openPanel = () => layout.setDrawer(true)
+            const read = navigator.clipboard?.readText?.() ?? Promise.reject(new Error('no clipboard'))
+            read.then((text) => {
+              const error = text.trim() ? analyze.importGame(text) : t('games.clipboardEmpty')
+              if (error) setNudge(error)
+              openPanel()
+            }, openPanel)
+          },
+          openPanel: () => layout.setDrawer(true),
+          t,
+        })
+      : null
+  const coachText = strip ? strip.text : tab === 'coach' && insights.length ? insightText(insights[0]) : ''
   const decor = useBoardDecor(board, {
-    candidateMove: tab === 'coach' ? (candidateMoves.selected?.move ?? null) : null,
+    candidateMove: tab === 'coach' ? (candidateMoves.selected?.move ?? hintMove) : null,
+    insights,
+    coachText,
     analysis: evaluation.analysis,
-    showBest: evaluation.showBest,
+    showBest: evaluation.showBest && !lesson.questionOpen && !(mode === 'analyze' && tab === 'report'),
     tab,
     spoilerFree,
-    modeArrows: [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows],
+    modeArrows: [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...reviewFlow.arrows],
     review: coach.review,
     reviewAt: coach.reviewAt,
     reply: opponent.reply,
@@ -277,8 +332,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
 
   useEffect(() => {
     const back = (event: Event) => {
-      enterMode((event as CustomEvent<Mode>).detail)
-      setTab('report')
+      const next = (event as CustomEvent<Mode>).detail
+      enterMode(next)
+      setTab(next === 'spar' && !spar.over ? 'coach' : 'report')
     }
     window.addEventListener(RETURN_EVENT, back)
     return () => window.removeEventListener(RETURN_EVENT, back)
@@ -328,7 +384,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     return { text: t('tsume.toPlayAndMateIn', { side: sideMark(attackerOf(state.problem)), mate: state.problem.mate }), ...hintAction }
   })()
   const phoneTask =
-    layout.compact && !layout.drawer && mode === 'tsume'
+    strip ??
+    (layout.compact && !layout.drawer && mode === 'tsume'
       ? tsumeTask
       : layout.compact && !layout.drawer && !isGameMode(mode) && mode !== 'view' && mode !== 'tsume'
         ? spar.erred && coach.review
@@ -351,7 +408,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
                     : t('app.panel'),
               run: () => (studyReply ? session.play(studyReply.usi) : layout.setDrawer(true)),
             }
-        : null
+        : null)
   const autoplayAllowed = isGameMode(mode) || !!preview
   const finished = mode === 'spar' && (session.gameOver || spar.resigned || !!spar.aiEnded || !!spar.flagged)
   const result = !finished
@@ -371,8 +428,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             : 'win'
   useEffect(() => {
     if (mode !== 'spar') return
-    if (!game.moves.length) analyze.forgetLive()
-    else analyze.saveLive(result ?? undefined)
+    if (!game.moves.length) return analyze.forgetLive()
+    analyze.saveLive(result ?? undefined)
+    if (result && game.moves.length >= 20) training.gameFinished(game.moves.join(' '))
   }, [mode, game.start, game.moves, result]) // eslint-disable-line react-hooks/exhaustive-deps
   const speechState = useRef({ mode, finished: !!result || !!watch.result, restored })
   useEffect(() => {
@@ -438,7 +496,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     ),
     overlayOpen: lesson.mapOpen && !!course,
     replyMove: opponent.reply?.usi,
-    studyMove: lesson.asking && lesson.lessonMode === 'study' ? lesson.good[0]?.usi : undefined,
+    studyMove: lesson.asking && !lesson.questionOpen && lesson.lessonMode === 'study' ? lesson.good[0]?.usi : undefined,
     commit,
     autoplayAllowed,
     togglePanel: layout.togglePanel,
@@ -481,6 +539,57 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     />
   )
 
+  const choosing = picking || (mode === 'drill' && !drill.item)
+  const barInPanel = !layout.compact && !layout.panelHidden
+  const banners = !reviewFlow.moment && <BoardBanners mistake={mistake} onBack={goBack} />
+  const bar = (
+    <ModeBar
+      inPanel={!layout.compact}
+      onMode={(next) => {
+        rememberSection(next)
+        enterMode(next)
+      }}
+      onLessonBack={mode === 'lesson' && course ? lesson.leave : undefined}
+      onTrends={() => setShowTrends(true)}
+      training={
+        training.active
+          ? {
+              steps: <TrainingSteps training={training} />,
+              controls: (
+                <TrainingControls
+                  training={training}
+                  onPlay={() => {
+                    enterMode('spar')
+                    spar.openNewGame()
+                  }}
+                />
+              ),
+              stepDone: training.done,
+              finished: training.finished,
+            }
+          : undefined
+      }
+      onFlip={() => session.setFlipped((v) => !v)}
+      title={title}
+      instruction={instruction}
+      lessonMode={lesson.lessonMode}
+      sheetUp={layout.compact && layout.drawer}
+      panelHidden={layout.panelHidden}
+      onPanel={(hidden) => layout.setPanel({ hidden })}
+      spar={spar}
+      watch={watch}
+      onWatchSetup={() => setWatchSetup(true)}
+      evalRate={evalRate}
+      barShown={evalBar}
+      onStartOver={startOver}
+      onOpenGame={() => setShowImport(true)}
+      tsume={tsume}
+      tesuji={tesuji}
+      lesson={lesson}
+      drill={drill}
+    />
+  )
+
   return (
     <SessionContext.Provider value={board}>
       <AppShell
@@ -496,13 +605,18 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         data-panel-hidden={(!layout.zoned && layout.panelHidden) || undefined}
         data-drawer-open={(layout.compact && layout.drawer) || undefined}
         data-panel-side={(layout.compact && layout.panelSide) || undefined}
+        data-focus={(layout.compact && layout.drawer && !choosing) || undefined}
+        data-choosing={(layout.compact && layout.drawer && choosing) || undefined}
         data-sheet-set={!!layout.sheetH || undefined}
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         <Rail
           mode={mode}
-          onLessonBack={mode === 'lesson' && course ? lesson.leave : undefined}
-          onMode={enterMode}
+          training={{ on: !!training.active, start: training.request, ...training.total }}
+          onMode={(next) => {
+            training.end()
+            enterMode(next)
+          }}
           compact={layout.compact}
           view={view}
           settingsOpen={showSettings}
@@ -518,26 +632,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             <Icon name="panel" size={18} />
             <span>{t('app.showUi')} (Esc)</span>
           </FsExit>
-          <ModeBar
-            onFlip={() => session.setFlipped((v) => !v)}
-            title={title}
-            instruction={instruction}
-            lessonMode={lesson.lessonMode}
-            sheetUp={layout.compact && layout.drawer}
-            panelHidden={layout.panelHidden}
-            onPanel={(hidden) => layout.setPanel({ hidden })}
-            spar={spar}
-            watch={watch}
-            onWatchSetup={() => setWatchSetup(true)}
-            evalRate={evalRate}
-            barShown={evalBar}
-            onStartOver={startOver}
-            onOpenGame={() => setShowImport(true)}
-            tsume={tsume}
-            tesuji={tesuji}
-            lesson={lesson}
-            drill={drill}
-          />
+          {layout.compact && bar}
+          {!layout.compact && !barInPanel && (
+            <StageTools className="app-stage-tools">
+              {bar}
+              {banners}
+            </StageTools>
+          )}
           <BoardStage
             hideCoordinates={(mode === 'spar' && atEnd && !spar.over) || (spoilerFree && mode !== 'tsume')}
             furigoma={pendingFurigoma && three}
@@ -555,8 +656,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             decor={decor}
             input={input}
             commit={commit}
-            mistake={mistake}
-            onBack={goBack}
+            banners={layout.compact && banners}
             spar={spar}
             watch={watch}
             tsume={tsume.tsume}
@@ -567,6 +667,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           />
         </Stage>
         <SidePanels
+          head={barInPanel && !picking ? bar : undefined}
+          notice={barInPanel && banners}
           dock={cameraOpen && cameraDocked ? <Suspense fallback={null}>{camera}</Suspense> : undefined}
           layout={layout}
           tab={tab}
@@ -587,10 +689,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             mistakes,
             evaluation,
             candidateMoves,
-            coach,
+            insights,
+            flow: reviewFlow,
+            hintMove,
+            onHintMove: (usi) => setHint({ sfen, usi }),
             level: levels.level,
             reply: opponent.reply,
-            spoilerFree,
+            spoilerFree: spoilerFree || lesson.questionOpen,
             bookHere,
             bookLast,
             lanes: flow.lanes,
@@ -607,6 +712,12 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             onReportExpand: () => setReport(true),
             onReportPractice: (items) => (saveMistakes(items), enterMode('drill', items)),
             onReturnTo: (m) => (enterMode(m), setTab('report')),
+            onReportCourse: (target) => {
+              const from = mode
+              enterMode('lesson')
+              void lesson.open(target, 'study')
+              store(ORIGIN_KEY, from)
+            },
             onReportLesson: (id) => {
               const from = mode
               enterMode('lesson')
@@ -615,46 +726,27 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             },
           }}
           canAutoplay={!!upcoming && autoplayAllowed}
-          picking={picking || (mode === 'drill' && !drill.item)}
+          picking={choosing}
         />
         <Suspense fallback={null}>
           {mode === 'view' && watchSetup && (
-            <Dialog label={t('watch.title')} onBackdrop={() => setWatchSetup(false)}>
-              <styled.h2 mb="2">{t('watch.title')}</styled.h2>
-              <WatchOptions watch={watch} />
-              <SegmentedField
-                label={t('watch.order')}
-                value={watchOrder}
-                options={[
-                  { v: 'random', t: t('watch.furigoma') },
-                  { v: 'sente', t: `${t('watch.kamite')} · ${t('common.sente')}` },
-                  { v: 'gote', t: `${t('watch.shimote')} · ${t('common.sente')}` },
-                ]}
-                onChange={(value) => setWatchOrder(value as typeof watchOrder)}
-              />
-              <Wrap gap="2" align="center" justify="flex-end" mt="4">
-                <Button onClick={() => setWatchSetup(false)}>{t('app.cancel')}</Button>
-                <Button
-                  variant="primary"
-                  autoFocus
-                  onClick={() => {
-                    setWatchSetup(false)
-                    if (watchOrder !== 'random') {
-                      watch.start(watchOrder)
-                      say('よろしくお願いします', true)
-                      return
-                    }
-                    furigomaCompleted.current = false
-                    furigomaResult.current = null
-                    setFurigomaFaces(null)
-                    setPendingFurigoma(true)
-                    if (three) say('振り駒を行います', true)
-                  }}
-                >
-                  {t('newGame.start')}
-                </Button>
-              </Wrap>
-            </Dialog>
+            <WatchDialog
+              watch={watch}
+              onClose={() => setWatchSetup(false)}
+              onStart={(order) => {
+                setWatchSetup(false)
+                if (order !== 'random') {
+                  watch.start(order)
+                  say('よろしくお願いします', true)
+                  return
+                }
+                furigomaCompleted.current = false
+                furigomaResult.current = null
+                setFurigomaFaces(null)
+                setPendingFurigoma(true)
+                if (three) say('振り駒を行います', true)
+              }}
+            />
           )}
           {spar.newGameOpen && (
             <NewGameDialog
@@ -668,42 +760,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             />
           )}
           {pendingFurigoma && !three && <Furigoma spectator={mode === 'view'} onDone={completeFurigoma} />}
-          {pendingFurigoma && three && (
-            <div onClick={() => completeFurigoma()} style={{ position: 'fixed', inset: 0, zIndex: 100, pointerEvents: 'auto', cursor: 'pointer' }}>
-              <div className={`${dialog().content} app-dialog`} style={{ position: 'absolute', bottom: 24, left: '50%', transform: 'translateX(-50%)' }}>
-                <styled.p mt="0" mx="0" mb="4" role="status">
-                  <Marks>
-                    {furigomaFaces
-                      ? mode === 'view'
-                        ? t('watch.furigomaResult', {
-                            pawns: furigomaFaces.filter(Boolean).length,
-                            tokins: furigomaFaces.filter((face) => !face).length,
-                            side: t(furigomaFaces.filter(Boolean).length >= 3 ? 'common.sente' : 'common.gote'),
-                          })
-                        : settings.lang === 'ja'
-                          ? `歩${furigomaFaces.filter(Boolean).length}枚・と金${furigomaFaces.filter((face) => !face).length}枚：あなたは${furigomaFaces.filter(Boolean).length >= 3 ? '先手' : '後手'}`
-                          : `${furigomaFaces.filter(Boolean).length} pawns · ${furigomaFaces.filter((face) => !face).length} tokins: you play ${furigomaFaces.filter(Boolean).length >= 3 ? 'Sente' : 'Gote'}`
-                      : settings.lang === 'ja'
-                        ? '振り駒を行います'
-                        : 'Tossing five pawns…'}
-                  </Marks>
-                </styled.p>
-                <Wrap gap="2" align="center" justify="flex-end" mt="4">
-                  <Button
-                    onClick={(event) => {
-                      event.stopPropagation()
-                      completeFurigoma()
-                    }}
-                  >
-                    {furigomaFaces ? t('newGame.start') : settings.lang === 'ja' ? 'スキップして対局開始' : 'Skip and start game'}
-                  </Button>
-                  {furigomaFaces && (
-                    <span>{mode === 'view' ? t('watch.starting') : settings.lang === 'ja' ? 'どこかをクリックして対局開始' : 'Click anywhere to start'}</span>
-                  )}
-                </Wrap>
-              </div>
-            </div>
-          )}
+          {pendingFurigoma && three && <FurigomaNotice faces={furigomaFaces} spectator={mode === 'view'} onDone={() => completeFurigoma()} />}
           {report && (
             <ReportDialog
               game={game}
@@ -744,6 +801,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             <WelcomeDialog
               level={levels.level}
               onPreviewLevel={levels.previewLevel}
+              onTrain={welcomeDone(training.request)}
               onLearnRules={welcomeDone(() => {
                 load(InitialPositionSFEN.STANDARD, 'sente', 'lesson', null)
                 lesson.setPickerSetup('lesson-rules-game')

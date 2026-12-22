@@ -1,6 +1,6 @@
 import { LocaleProvider } from '@ark-ui/react/locale'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useLocation, useRouteError } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError } from 'react-router'
 import '@/styles/panda.css'
 import { styled } from 'styled-system/jsx'
 import { NotFound } from './routes/not-found'
@@ -9,12 +9,10 @@ import { StatusDetails, StatusSummary, StatusText, statusAction, useDocumentEngl
 
 import minchoFonts from '@fontsource/shippori-mincho-b1/800.css?url'
 import gothicFonts from '@fontsource/zen-kaku-gothic-new/400.css?url'
-import gothicMediumFonts from '@fontsource/zen-kaku-gothic-new/500.css?url'
-import gothicBoldFonts from '@fontsource/zen-kaku-gothic-new/700.css?url'
 
 const base = import.meta.env.BASE_URL
 
-const fontScript = `for (const href of ${JSON.stringify([minchoFonts, gothicFonts, gothicMediumFonts, gothicBoldFonts])}) {
+const fontScript = `for (const href of ${JSON.stringify([minchoFonts, gothicFonts])}) {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
   link.href = href
@@ -101,17 +99,9 @@ export default function Root() {
       unsubscribe?.()
     }
   }, [])
-  // the Taikyoku page brings its own engine; skip the shogi engine preload there
   useEffect(() => {
     void navigator.storage?.persist?.().catch((error) => console.warn('storage not persistent', error))
   }, [])
-  const taikyoku = /\/taikyoku\/?$/.test(useLocation().pathname)
-  useEffect(() => {
-    if (taikyoku) return
-    void import('@/utils/engine').then(({ engineSupported, getEngine }) => {
-      if (engineSupported()) getEngine().catch((error) => console.warn('engine preload failed', error))
-    })
-  }, [taikyoku])
   return (
     <LocaleProvider locale={locale}>
       <Outlet />

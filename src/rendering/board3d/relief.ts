@@ -96,6 +96,20 @@ export function finishProfile(finish: PieceFinish, distance: number) {
   return d
 }
 
+function nearest(distance: Float32Array, i: number, way: number, size: number) {
+  const row = i + way * size
+  let best = distance[i]
+  const beside = distance[i + way] + 1
+  const across = distance[row] + 1
+  const before = distance[row - 1] + Math.SQRT2
+  const after = distance[row + 1] + Math.SQRT2
+  if (beside < best) best = beside
+  if (across < best) best = across
+  if (before < best) best = before
+  if (after < best) best = after
+  return best
+}
+
 export function finishMask(map: THREE.Texture, finish: PieceFinish) {
   let profiles = profileCache.get(map)
   if (!profiles) profileCache.set(map, (profiles = new Map()))
@@ -120,12 +134,12 @@ export function finishMask(map: THREE.Texture, finish: PieceFinish) {
   for (let y = 1; y < size - 1; y++)
     for (let x = 1; x < size - 1; x++) {
       const i = y * size + x
-      distance[i] = Math.min(distance[i], distance[i - 1] + 1, distance[i - size] + 1, distance[i - size - 1] + Math.SQRT2, distance[i - size + 1] + Math.SQRT2)
+      if (distance[i]) distance[i] = nearest(distance, i, -1, size)
     }
   for (let y = size - 2; y > 0; y--)
     for (let x = size - 2; x > 0; x--) {
       const i = y * size + x
-      distance[i] = Math.min(distance[i], distance[i + 1] + 1, distance[i + size] + 1, distance[i + size - 1] + Math.SQRT2, distance[i + size + 1] + Math.SQRT2)
+      if (distance[i]) distance[i] = nearest(distance, i, 1, size)
     }
   if (glyph) glyphDistanceCache.set(glyph, { distance: Float32Array.from(distance, (value) => Math.min(1, value / ((14 * size) / 512))), size })
   const sample: Ink = (u, v) => {
@@ -171,12 +185,17 @@ export function reliefNormal(map: THREE.Texture, relief: number, w: number, h: n
   const ink = finishMask(map, finish)
   const height = new Float32Array(SIZE * SIZE)
   for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) height[y * SIZE + x] = ink(x / (SIZE - 1), 1 - y / (SIZE - 1)) * relief
-  const at = (x: number, y: number) => height[Math.min(SIZE - 1, Math.max(0, y)) * SIZE + Math.min(SIZE - 1, Math.max(0, x))]
   const sx = (2 * w) / SIZE
   const sy = (2 * h) / SIZE
   const texture = dataTexture((data, x, y, o) => {
-    const dx = (at(x + 1, y) - at(x - 1, y)) / sx
-    const dy = (at(x, y - 1) - at(x, y + 1)) / sy
+    const i = y * SIZE + x
+    const dx = (height[x < SIZE - 1 ? i + 1 : i] - height[x ? i - 1 : i]) / sx
+    const dy = (height[y ? i - SIZE : i] - height[y < SIZE - 1 ? i + SIZE : i]) / sy
+    if (!dx && !dy) {
+      data[o] = data[o + 1] = 128
+      data[o + 2] = data[o + 3] = 255
+      return
+    }
     const len = Math.hypot(dx, dy, 1)
     data[o] = Math.round(((-dx / len) * 0.5 + 0.5) * 255)
     data[o + 1] = Math.round(((-dy / len) * 0.5 + 0.5) * 255)

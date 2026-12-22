@@ -31,7 +31,7 @@ import {
 import { EvalBar } from '@/app/stage/EvalBar'
 import { winRate } from '@/utils/analysis'
 import { squareName } from '@/utils/notation'
-import { EvalChip, ModeBarHeading } from '@/app/stage/ModeBar'
+import { EvalChip, ModeBarHeading } from '@/app/stage/ModeBarHeading'
 import {
   BarButton,
   ControlIcon,
@@ -519,7 +519,12 @@ export function TaikyokuPage({ onBack }: { onBack: () => void }) {
         ]}
       />
       <Stage className="app-stage">
-        <ModeBarHeader className="app-modebar" mode={auto ? 'view' : 'spar'} data-sheet-up={(layout.compact && layout.drawer) || undefined}>
+        <ModeBarHeader
+          className="app-modebar"
+          data-in-panel={!layout.compact || undefined}
+          mode={auto ? 'view' : 'spar'}
+          data-sheet-up={(layout.compact && layout.drawer) || undefined}
+        >
           <ModeBarHeading
             seal={lang === 'ja' ? auto ? '観戦' : '対局' : <Icon name={auto ? 'flow' : 'spar'} />}
             title={lang === 'ja' ? '大局将棋' : 'Taikyoku shogi'}

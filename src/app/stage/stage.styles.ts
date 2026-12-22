@@ -4,7 +4,7 @@ import { Button } from '@/app/ui/Button'
 
 export const Stage = styled('section', {
   base: {
-    '--stage-gutter': '{spacing.3}',
+    '--stage-gutter': '{spacing.2}',
     position: 'relative',
     display: 'flex',
     flexDirection: 'column',
@@ -12,10 +12,26 @@ export const Stage = styled('section', {
     minH: '0',
     background: 'radial-gradient(ellipse 65% 75% at 50% 48%, {colors.stage.glow}, transparent 70%)',
     _compact: {
+      gridRow: '1',
       '--stage-gutter': '{spacing.1.5}',
       '.app-shell[data-drawer-open][data-panel-side]:not([data-fs]) > &': { gridColumn: '1', gridRow: '2' },
     },
     _short: { '--stage-gutter': '{spacing.1}' },
+  },
+})
+
+export const StageTools = styled('div', {
+  base: {
+    position: 'absolute',
+    top: '2',
+    right: '2',
+    zIndex: 'hud',
+    w: '244px',
+    borderRadius: 'lg',
+    bg: 'surface.1',
+    boxShadow: 'inset 0 0 0 1px {colors.border}',
+    overflow: 'hidden',
+    '.app-shell[data-fs] &': { display: 'none' },
   },
 })
 
@@ -45,16 +61,18 @@ export const FsExit = styled('button', {
 
 export const BoardWrap = styled('div', {
   base: {
-    '--eval-bar-width': '28px',
+    '--eval-bar-width': '22px',
     position: 'relative',
     flex: '1',
     display: 'flex',
     minH: '0',
     p: 'var(--stage-gutter)',
+    '.app-stage:has(> .app-modebar, > .app-stage-tools) &': { pr: '260px', _compact: { pr: '0' } },
     '.app-shell[data-fs] &': { p: '0' },
     _compact: {
       '--eval-bar-width': '20px',
       flexDirection: 'column',
+      p: '0',
       '.app-shell[data-drawer-open] &': { p: '0' },
     },
     _short: { '--eval-bar-width': '18px', p: '{spacing.1} var(--stage-gutter)' },
@@ -74,7 +92,13 @@ export const BoardScene = styled('div', {
     '[data-previewing] &': {
       _after: { content: '""', position: 'absolute', inset: '0', border: '2px solid {colors.accent}', borderRadius: 'xl', pointerEvents: 'none' },
     },
-    _compact: { '--band': '40px', py: 'var(--band)', '.app-shell[data-drawer-open] &': { pb: '0' } },
+    _compact: {
+      '--band': '36px',
+      py: 'var(--band)',
+      borderRadius: '0',
+      boxShadow: 'none',
+      '.app-shell[data-drawer-open] &': { py: '0', '&:has([role=timer])': { pt: 'var(--band)' } },
+    },
   },
 })
 
@@ -148,7 +172,22 @@ export const banner = cva({
       whiteSpace: 'nowrap',
       overflowX: 'auto',
     },
-    _compact: { top: 'calc(var(--stage-gutter) + 3px)', '.app-shell[data-drawer-open] &': { top: '3px' } },
+    _compact: {
+      top: 'calc(var(--stage-gutter) + 3px)',
+      '.app-shell[data-focus] &': { position: 'fixed', top: 'auto', bottom: 'calc(62px + env(safe-area-inset-bottom))' },
+    },
+    '.app-panel &, .app-stage-tools &': {
+      position: 'static',
+      transform: 'none',
+      flexWrap: 'wrap',
+      gap: '2',
+      w: 'auto',
+      maxW: 'none',
+      p: '{spacing.2.5} {spacing.3}',
+      borderRadius: '0',
+      borderTop: '1px solid {colors.border}',
+      boxShadow: 'none',
+    },
   },
   variants: {
     tone: {

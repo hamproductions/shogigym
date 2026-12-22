@@ -15,7 +15,7 @@ import type { TesujiTrainer } from '@/app/modes/tesuji/useTesuji'
 import type { AiEnd, Spar } from '@/app/modes/spar/useSpar'
 import type { AnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
 import type { SparGame } from '@/appearance/settings'
-import type { Layout } from './useLayout'
+import { LESSON_SHEET, type Layout } from './useLayout'
 
 export type Load = (start: string, side: Side, mode: Mode, course: Course | null) => void
 export type Snapshot = {
@@ -107,15 +107,17 @@ export function useModeSwitch(
     if (m === 'spar' && back.sparGame) spar.restoreConfig(back.sparGame)
   }
 
-  const enterMode = (m: Mode, practice?: Mistake[]) => {
+  const enterMode = (m: Mode, practice?: Mistake[], begin?: () => void) => {
     store(ORIGIN_KEY, null)
+    if (m === mode && begin) return begin()
     if (m === mode && m === 'lesson' && course && !preview) return lesson.leave()
     if (m === mode && !practice) return
     if (mode !== 'view' && m !== mode) stash(mode, snapshot())
     tsume.setShowEscape(false)
     session.setPeekFrom(null)
     setTab('coach')
-    if (layout.compact && mode === 'lesson' && (m === 'analyze' || m === 'spar')) layout.setSheetOpen(true, 45)
+    if (layout.compact && mode === 'lesson' && (m === 'analyze' || m === 'spar')) layout.setSheetOpen(true, LESSON_SHEET)
+    if (begin) return begin()
     const back = stashed(m)
     if (back && (m === 'spar' || m === 'analyze' || (m === 'lesson' && back.course))) {
       resume(m, back)

@@ -132,6 +132,14 @@ export function instanceTextures(meshes: THREE.Mesh[], capacity: number) {
       }
       return changed
     },
+    covers: (mesh: THREE.Mesh) =>
+      (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).every((material, index) =>
+        textureProperties.every((property) => {
+          const texture = (material as TexturedMaterial)[property]
+          const layer = layers.find((candidate) => candidate.material === index && candidate.property === property)
+          return layer ? layer.indices.has(texture!) : texture === (materials[index] as TexturedMaterial)[property]
+        }),
+      ),
     upload: () => layers.forEach((layer) => (layer.attribute.needsUpdate = true)),
     dispose: () => {
       geometry.dispose()

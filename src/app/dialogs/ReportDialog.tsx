@@ -8,7 +8,9 @@ import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { LABELS, reviewMove } from '@/utils/analysis'
 import { isBookMove } from '@/utils/book'
 import { engineSupported, useEngineSupported } from '@/utils/engine'
-import { buildReport, PHASES, playerMoves, type GameLike, type Weakness } from '@/utils/learning'
+import { practiceItems } from '@/utils/coach/moments'
+import { FIX_ROUTE, LESSONS, type FixRoute } from '@/utils/coach/topics'
+import { buildReport, PHASES, playerMoves, type GameLike } from '@/utils/learning'
 import { SETUPS } from '@/utils/model'
 import { moveText, type Side } from '@/utils/shogi'
 import { MistakeDetail } from '@/app/ui/MistakeDetail'
@@ -32,42 +34,10 @@ import {
   ReportShow,
 } from './report.styles'
 
-export type FixRoute = 'tsume' | 'tesuji' | 'lesson'
-export const FIX_ROUTE: Partial<Record<Weakness, FixRoute>> = { missedMate: 'tsume', allowedTactic: 'tesuji', openingSlip: 'lesson' }
 const MIN_MOVES = 4
-export const LESSONS: Record<Weakness, string[]> = {
-  missedMate: ['basics-mate-words', 'endgame-mate-tesuji'],
-  allowedMate: ['basics-attack-defense', 'endgame-tsumero'],
-  hangs: ['basics-value'],
-  allowedTactic: ['basics-forks'],
-  slippedWin: ['endgame-yose'],
-  openingSlip: ['basics-opening'],
-  other: [],
-}
 
 function ReportText(props: TextProps) {
   return <Text m="0" lineHeight="snug" {...props} />
-}
-
-type Problem = ReturnType<typeof buildReport>['problems'][number]
-
-function practiceItems(game: GameLike, problems: Problem[]): Mistake[] {
-  const id = [game.start, ...game.moves]
-    .join(' ')
-    .split('')
-    .reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)
-    .toString(36)
-  return problems.map((p) => ({
-    id: `${id}-${p.ply}`,
-    sfen: p.sfen,
-    played: p.usi,
-    best: p.review.best.move,
-    bestPv: p.review.best.pv,
-    label: p.review.label,
-    reasons: p.review.reasons,
-    game: '',
-    ply: p.ply,
-  }))
 }
 
 type ReportProps = { game: GameLike; userSide: Side; onShow: (ply: number) => void; onRoute: (route: FixRoute) => void; onClose: () => void }

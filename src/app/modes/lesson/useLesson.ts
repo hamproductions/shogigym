@@ -1,6 +1,7 @@
+import { LESSON_SHEET } from '@/app/hooks/useLayout'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { InitialPositionSFEN } from 'tsshogi'
+import { InitialPositionSFEN, Square } from 'tsshogi'
 import { usiPosition } from '@/utils/analysis'
 import { analyze, engineSupported } from '@/utils/engine'
 import { courseTitle, findPath, loadCourse, sideToMove, type Course, type JosekiNode } from '@/utils/model'
@@ -12,17 +13,36 @@ import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { courseNodeAt, goodBranches, lessonText, mainBranch, setupOf, strip } from '@/utils/book'
 import { isWeak } from '@/utils/mistake'
-import { sideMark } from '@/utils/notation'
+import { sideMark, squareName } from '@/utils/notation'
 import { markOpened } from '@/app/practice'
 import { playSound } from '@/appearance/settings'
 import { freshScore, type LessonMode, type Score, type Tab } from '@/app/types'
 import { moveGloss } from '@/app/pieces'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import type { LessonFigure } from '@/utils/curriculum'
 import { figureMarks, type MentionMove } from './figureMarks'
 
 const LESSON_GREEN = '#4f8a2a'
 
 type LessonDeps = { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; setSheetOpen: (open: boolean, height?: number) => void; compact: boolean }
+
+function withoutAnswer(figure: LessonFigure, usi: string): LessonFigure {
+  const marks = figure.marks
+  if (!marks) return figure
+  const target = usi.slice(2, 4)
+  const keep = (squares?: string[]) => squares?.filter((square) => square !== target)
+  return {
+    ...figure,
+    marks: {
+      ...marks,
+      last: marks.last === target ? undefined : marks.last,
+      arrows: marks.arrows?.filter((arrow) => arrow.slice(2, 4) !== target),
+      ghosts: keep(marks.ghosts),
+      boxes: keep(marks.boxes),
+      dashed: keep(marks.dashed),
+    },
+  }
+}
 
 export function useLesson(session: BoardSession, { mistakes, load, setTab, setSheetOpen, compact }: LessonDeps) {
   const { t, i18n } = useTranslation()
@@ -36,6 +56,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const [pickerSetup, setPickerSetup] = useState<string | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
   const [reading, setReading] = useState({ position: '', index: 0 })
+  const [asks, setAsks] = useState<Record<string, 'found' | 'helped'>>({})
+  const [foundAt, setFoundAt] = useState<number | null>(null)
   const missedHere = useRef(new Set<string>())
   const answeredHere = useRef(new Set<string>())
   const shownHere = useRef(new Set<string>())
@@ -77,10 +99,18 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const guided = lessonMode === 'study' && !!course && !!setupOf(course)?.path
   const readingComplete = !guided || readingIndex >= readingParts.length - 1
   const figures = node?.figures
+  const askedBranch = lessonMode === 'study' && readingComplete ? node?.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined
   const asking = active && !preview && toMove === userSide && good.length > 0
   const offBook = active && !preview && !node
   const done = active && atEnd && !preview && !!node && node.branches.filter((b) => b.kind !== 'deviation').length === 0
   const waitingForReply = active && lessonMode === 'study' && !asking && !done && !preview && !mistakes.mistake
+  const question = asking && askedBranch && !asks[answerKey] ? (i18n.language === 'ja' ? askedBranch.ask : (askedBranch.askEn ?? askedBranch.ask)) : undefined
+  const questionOpen = !!question
+  const titleNamesAnswer = (title: string) => {
+    const target = askedBranch && Square.newByUSI(askedBranch.usi.slice(2, 4))
+    return !!target && title.normalize('NFKC').includes(squareName(target))
+  }
+  const visibleTitle = (title: string, fallback: string) => (questionOpen && titleNamesAnswer(title) ? fallback : title)
   const hidesAnswer = asking && lessonMode === 'quiz' && !showAnswer
   const lastBranch = useMemo(
     () =>
@@ -91,7 +121,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   )
   const annotationText = [
     guided ? readingParts[readingIndex] : course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined,
-    ...(!hidesAnswer ? good.map((branch) => branch.note) : []),
+    ...(!hidesAnswer && !questionOpen ? good.map((branch) => branch.note) : []),
     lastBranch?.note,
   ]
     .filter(Boolean)
@@ -103,13 +133,15 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     if (lastBranch && session.sfens[cursor - 1]) moves.push({ sfen: session.sfens[cursor - 1], usi: lastBranch.usi })
     const walk = (at: JosekiNode) => {
       for (const branch of at.branches) {
+        if (questionOpen && at === node && branch.usi === askedBranch?.usi) continue
         moves.push({ sfen: at.sfen, usi: branch.usi })
         if (branch.child) walk(branch.child)
       }
     }
     if (node) walk(node)
     if (course && node !== course.root) walk(course.root)
-    const selected = guided && figures?.length === readingParts.length ? figures.slice(readingIndex, readingIndex + 1) : figures
+    const visible = questionOpen && askedBranch ? figures?.map((figure) => withoutAnswer(figure, askedBranch.usi)) : figures
+    const selected = guided && visible?.length === readingParts.length ? visible.slice(readingIndex, readingIndex + 1) : visible
     setSourceMarks(selected || annotationText ? figureMarks(selected ?? [], liveSfen, cursor === 0, annotationText, moves) : null)
   }, [
     active,
@@ -126,6 +158,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     readingParts.length,
     readingIndex,
     hidesAnswer,
+    questionOpen,
+    askedBranch,
   ])
   const quizTask = (() => {
     if (course?.quizPrompt) return i18n.language === 'ja' ? course.quizPrompt.ja : course.quizPrompt.en
@@ -139,7 +173,12 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     return moveGloss(liveSfen, usi) + (decline ? (i18n.language === 'ja' ? ' 成らずに指してください。' : ' Do not promote.') : '')
   })()
   const arrows: BoardArrow[] =
-    asking && (lessonMode === 'study' || showAnswer) ? good.map((b) => ({ usi: b.usi, color: LESSON_GREEN, dashed: b.kind !== 'main' })) : []
+    asking && !questionOpen && (lessonMode === 'study' || showAnswer) ? good.map((b) => ({ usi: b.usi, color: LESSON_GREEN, dashed: b.kind !== 'main' })) : []
+
+  const setupTitle = (target: Course) => {
+    const setup = setupOf(target)
+    return (i18n.language === 'ja' ? setup?.ja : setup?.name) ?? ''
+  }
 
   const reset = () => {
     setJustRight(false)
@@ -150,6 +189,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     answeredHere.current = new Set()
     shownHere.current = new Set()
     setJumped(false)
+    setAsks({})
+    setFoundAt(null)
   }
 
   const restore = (snapshot: Snapshot) => {
@@ -191,20 +232,24 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     setLessonMode(sub)
     setPickerSetup(setupOf(c)?.id ?? null)
     setTab('coach')
-    setSheetOpen(compact, compact ? (sub === 'study' ? 50 : 45) : undefined)
+    setSheetOpen(compact, compact ? LESSON_SHEET : undefined)
   }
 
   const leave = () => {
     load(InitialPositionSFEN.STANDARD, 'sente', 'lesson', null)
     setPickerSetup(null)
-    if (compact) setSheetOpen(true, 65)
+    if (compact) setSheetOpen(true)
+  }
+
+  const showBoard = () => {
+    if (compact) setSheetOpen(true, LESSON_SHEET)
   }
 
   const switchLessonMode = (m: LessonMode) => {
     if (m === lessonMode) return
     if (m === 'quiz' && course) return void open(course, 'quiz')
     setLessonMode(m)
-    if (compact) setSheetOpen(true, 50)
+    if (compact) setSheetOpen(true, LESSON_SHEET)
     setAnswerAt(null)
   }
 
@@ -266,7 +311,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     const answered = answeredHere.current.has(key)
     const shown = showAnswer || shownHere.current.has(key)
     const assisted = shown || missedHere.current.has(key)
-    if (lessonMode === 'quiz' && !answered && !(ok && assisted)) record(positionKey(liveSfen), ok)
+    if ((lessonMode === 'quiz' || question) && !answered && !(ok && assisted)) record(positionKey(liveSfen), ok, course?.id)
+    if (question && ok) {
+      setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
+      setFoundAt(cursor + 1)
+    }
     if (!ok) missedHere.current.add(key)
     setJustRight(ok && !answered && !assisted && lessonMode === 'quiz')
     if (ok && !answered) {
@@ -299,6 +348,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     if (!course) return t('app.pickATechniqueOrAn')
     if (offBook) return t('app.offTheLessonLineGo')
     if (done) return t('app.lineComplete')
+    if (questionOpen) return question!
     if (asking)
       return lessonMode === 'study'
         ? good[0]?.note
@@ -319,11 +369,31 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       shownHere.current.add(answerKey)
       setAnswerAt(answerKey)
     },
+    visibleTitle,
+    question,
+    questionOpen,
+    asks: Object.values(asks),
+    justFound: foundAt !== null && (cursor === foundAt || cursor === foundAt + 1),
+    hintQuestion: () => {
+      const usi = askedBranch?.usi
+      const move = usi && positionOf(liveSfen).createMoveByUSI(usi)
+      if (!move) return
+      shownHere.current.add(answerKey)
+      session.setSelection({ from: move.from, color: move.color })
+    },
+    revealQuestion: () => {
+      if (!shownHere.current.has(answerKey) && !missedHere.current.has(answerKey)) record(positionKey(liveSfen), false, course?.id)
+      shownHere.current.add(answerKey)
+      mistakes.setMistake(null)
+      setAsks((seen) => ({ ...seen, [answerKey]: 'helped' }))
+      setFoundAt(null)
+    },
     jumped,
     justRight,
     checking,
     pickerSetup,
     setPickerSetup,
+    showBoard,
     mapOpen,
     setMapOpen,
     readingIndex,
@@ -340,7 +410,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     quizTask,
     annotationText,
     arrows,
-    title: course ? `${lessonMode === 'study' ? t('app.study') : t('app.quiz')}: ${courseTitle(course, i18n.language)}` : t('app.openingsPickALesson'),
+    title: course
+      ? `${lessonMode === 'study' ? t('app.study') : t('app.quiz')}: ${visibleTitle(courseTitle(course, i18n.language), setupTitle(course))}`
+      : t('app.openingsPickALesson'),
     instruction,
     reset,
     restore,

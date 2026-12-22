@@ -48,7 +48,6 @@ export function SoundButton({ compact }: { compact: boolean }) {
         kind="sound"
         className="app-rail-btn"
         data-tool="sound"
-        data-on={!muted || undefined}
         onClick={toggle}
         onWheel={(e) => nudge(e.deltaY < 0 ? 0.05 : -0.05)}
         aria-pressed={!muted}

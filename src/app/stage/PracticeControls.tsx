@@ -4,10 +4,13 @@ import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { TesujiTrainer as Tesuji } from '@/app/modes/tesuji/useTesuji'
 import type { Tsume, TsumeLength } from '@/app/modes/tsume/useTsume'
 import { reviewCounts, type ReviewQueue } from '@/app/practice'
+import { useSettings } from '@/appearance/settings'
+import { tesujiLabel } from '@/app/tesuji'
 import { tesujiKinds } from '@/app/tesujiDrills'
 import type { LessonMode } from '@/app/types'
 import { Segmented } from '@/app/ui/Segmented'
 import { Select } from '@/app/ui/Select'
+import type { BarTraining } from './ModeBar'
 import { BarButton, ControlIcon, ControlLabel, barIcon, barSegments, barSelect } from './mode-bar.styles'
 import { Icon } from '@/app/icons'
 import { TsumeClock } from '@/app/modes/tsume/TsumeClock'
@@ -15,11 +18,17 @@ import { styled } from 'styled-system/jsx'
 
 const LENGTHS: TsumeLength[] = [1, 3, 5, 7, 'all']
 
-export function TsumeControls({ trainer }: { trainer: Tsume }) {
+export function TsumeControls({ trainer, training }: { trainer: Tsume; training?: BarTraining }) {
   const { t } = useTranslation()
   const tsume = trainer.tsume
   if (!tsume) return null
   const done = tsume.status === 'solved' || tsume.status === 'shown'
+  if (training && !training.finished)
+    return done && tsume.status === 'shown' && !training.stepDone ? (
+      <BarButton size="sm" variant="primary" onClick={trainer.next}>
+        {t('tsume.nextProblem')}
+      </BarButton>
+    ) : null
   return (
     <>
       <Select
@@ -75,17 +84,24 @@ export function TsumeControls({ trainer }: { trainer: Tsume }) {
   )
 }
 
-export function TesujiControls({ trainer }: { trainer: Tesuji }) {
+export function TesujiControls({ trainer, training }: { trainer: Tesuji; training?: BarTraining }) {
   const { t } = useTranslation()
+  const { lang } = useSettings()
   const drill = trainer.drill
   if (!drill) return null
+  if (training && !training.finished)
+    return drill.status !== 'asking' && !training.stepDone ? (
+      <BarButton size="sm" variant="primary" onClick={trainer.next}>
+        {t('tesuji.next')}
+      </BarButton>
+    ) : null
   return (
     <>
       <Select
         className={barSelect}
         value={drill.filter}
         label={t('tesuji.tesujiType')}
-        options={['all', ...tesujiKinds()].map((k) => ({ value: k, label: k === 'all' ? t('tesuji.mixed') : k }))}
+        options={['all', ...tesujiKinds()].map((k) => ({ value: k, label: k === 'all' ? t('tesuji.mixed') : tesujiLabel(k, lang) }))}
         onChange={(value) => trainer.start(value)}
       />
       <BarButton size="sm" variant={drill.status === 'asking' ? 'secondary' : 'primary'} onClick={trainer.next}>
@@ -130,6 +146,7 @@ export function ReviewControls({ drill }: { drill: Drill }) {
       label={t('review.reviewQueue')}
       options={[
         ...(drill.drill ? [] : [{ value: '', label: t('review.reviewQueue') }]),
+        ...(drill.drill?.queue === 'today' ? [{ value: 'today', label: t('review.today') }] : []),
         ...queues.map((q) => ({ value: q.id, label: `${q.label} (${q.n > 99 ? '99+' : q.n})` })),
       ]}
       onChange={(value) => value && drill.start(value as ReviewQueue)}

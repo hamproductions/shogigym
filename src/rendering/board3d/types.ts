@@ -14,6 +14,7 @@ export type StandZones = { under: ZoneRect; over: ZoneRect; board: ZoneRect; flo
 
 export type Board3DProps = {
   coordinates?: boolean
+  emptyStands?: boolean
   assetsReady?: boolean
   loadingState?: BoardLoadingState
   appearanceKey?: string

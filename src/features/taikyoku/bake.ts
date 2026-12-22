@@ -67,7 +67,7 @@ export function bakeTaikyoku(cells: Cell[], signal: AbortSignal, onPiece: (key: 
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
           signal.throwIfAborted()
         }
-        await renderer.compileAsync(scene, camera)
+        await target.compile(renderer, scene, camera)
         signal.throwIfAborted()
         const atlas = target.render(renderer, scene, camera)
         for (const [index, cell] of batch.entries()) {

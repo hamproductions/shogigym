@@ -4,9 +4,9 @@ import { prepareSpirit, poseSpirit, prepareRevival, poseRevival } from '@/render
 import { campEntrance, campWalls } from '@/rendering/historical/camp'
 import { groundPath, groundPathLength, groundPathPoint, walkGroundPath, type GroundObstacle } from '@/rendering/historical/navigation'
 import { Color, PieceType, Square, unpromotedPieceType, type ImmutablePosition } from 'tsshogi'
-import { HALF_W, HALF_D, STAND_TOP, komaDepth, pieceScale, pieceSegments, squareX, squareZ, setCampLoad, standWidth, stripDepth, STRIP_W } from './dimensions'
+import { HALF_W, HALF_D, STAND_TOP, komaDepth, pieceScale, pieceSegments, squareX, squareZ, setCampLoad } from './dimensions'
 import { handLayout, handSpot, handSurface } from './hand'
-import { layout, standCenter } from './layout'
+import { layout, standCenter, standSize } from './layout'
 import { preparePieceEnvironment } from './materials'
 import { drawMarks, flushMarks } from './marks'
 import { disposePiece, pieceMesh } from './piece'
@@ -20,13 +20,6 @@ let spiritId = 0
 
 const squarePoint = (sq: Square) => new THREE.Vector3(squareX(sq.file), 0, squareZ(sq.rank))
 
-function campDimensions() {
-  return {
-    width: layout.portrait ? (layout.vertical ? stripDepth() : STRIP_W) : standWidth(),
-    depth: layout.portrait ? (layout.vertical ? STRIP_W : stripDepth()) : standWidth(),
-  }
-}
-
 function actorObstacle(mesh: THREE.Object3D): GroundObstacle {
   const sin = Math.abs(Math.sin(mesh.rotation.y))
   const cos = Math.abs(Math.cos(mesh.rotation.y))
@@ -36,7 +29,7 @@ function actorObstacle(mesh: THREE.Object3D): GroundObstacle {
 }
 
 function dropGroundPath(s: SceneState, mesh: THREE.Object3D, from: THREE.Vector3, to: THREE.Vector3, color: Color) {
-  const { width, depth } = campDimensions()
+  const { width, depth } = standSize()
   const center = standCenter(color)
   const exit = campEntrance(center.x, center.z, width, depth)
   const obstacles = s.pieces.children
@@ -145,7 +138,6 @@ export function piecePreparation(s: SceneState, position: ImmutablePosition) {
 }
 
 export function rebuild(s: SceneState, props: Board3DProps, animate: boolean, prev: ImmutablePosition | null = null, placed = false, relayout = false) {
-  s.instances.dispose()
   const { position, lastMove } = props
   if (getSettings().environment === 'battlefield') {
     const load = Math.max(
@@ -191,6 +183,7 @@ export function rebuild(s: SceneState, props: Board3DProps, animate: boolean, pr
       (mesh.userData.pieceFactory !== pieceMesh || mesh.userData.appearance !== appearance || mesh.userData.type !== type || mesh.userData.color !== color)
     ) {
       const next = scenePiece(s, type, color, mesh.userData.grainSeed ?? seed)
+      s.instances.remove(mesh)
       disposePiece(mesh)
       mesh.clear()
       ;(mesh as THREE.Mesh).geometry = next.geometry
@@ -338,7 +331,7 @@ export function rebuild(s: SceneState, props: Board3DProps, animate: boolean, pr
           s.pieces.add(label)
         } else {
           badge.position.set(
-            spot.x + (layout.portrait ? sign * 0.3 : 0),
+            spot.x + (layout.vertical ? -sign * 0.46 : layout.portrait ? sign * 0.3 : 0),
             layout.portrait ? 0.4 : STAND_TOP + 0.45,
             spot.z - sign * (layout.portrait ? 0.3 : 0.5),
           )
@@ -449,7 +442,7 @@ export function rebuild(s: SceneState, props: Board3DProps, animate: boolean, pr
           motion.camp.visible = false
           motion.camp.userData.arriving = true
           const center = standCenter(move!.color)
-          const { width, depth } = campDimensions()
+          const { width, depth } = standSize()
           const candidates: THREE.Vector3[] = []
           for (let x = center.x - width / 2 + 0.95; x <= center.x + width / 2 - 0.95; x += 0.35)
             for (let z = center.z - depth / 2 + 0.95; z <= center.z + depth / 2 - 0.95; z += 0.35) candidates.push(new THREE.Vector3(x, handSurface(), z))
@@ -766,8 +759,7 @@ export function stepAnimations(s: SceneState, time: number) {
       const body = piece.userData.figure.userData.spec.body as string
       const vehicle = body.endsWith('cart') || body === 'chariot' || body === 'horse'
       const center = standCenter(piece.userData.color)
-      const width = layout.portrait ? (layout.vertical ? stripDepth() : STRIP_W) : standWidth()
-      const depth = layout.portrait ? (layout.vertical ? STRIP_W : stripDepth()) : standWidth()
+      const { width, depth } = standSize()
       const margin = vehicle ? 0.7 : 0.55
       const neighbours = s.pieces.children.filter(
         (other) =>
