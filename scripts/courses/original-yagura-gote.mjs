@@ -10,7 +10,7 @@ export default {
     '後手矢倉の24手の基本配置、角６四と銀による３筋の取り返しを新ペタショック定跡（MIT）の収録候補と照合。入城後の比較、角交換と持ち歩の役割を独立した短い段階に分け、解説を新しく執筆。',
   goalFormation:
     '24手で後手の金３二・５二、銀３三、角３一、玉４一を整える。その後は金４三を経て玉が３二・２二へ入り、角６四による対抗、銀３四での取り返し、角交換後の３五歩打の働きを読む。',
-  goalLabel: '相手銀の前進を合法手と利きで区別する',
+  goalLabel: '囲いの骨組みができ、次は玉を２二へ運ぶ形',
   ideas: [
     {
       ja: '相手の右銀が歩のすぐ後ろまで上がったら、次はその筋の歩を突き、銀が続いて出てきます。歩がぶつかる前の数手で、玉を囲いに入れておきます。',
@@ -27,9 +27,9 @@ export default {
   ],
   goalSfen: 'ln3kbnl/1r1sg1g2/p2p2spp/1pp1ppp2/9/2PPP1P2/PPSG1P1PP/2G2S1R1/LNBK3NL b - 1',
   rootComment:
-    '先手と同じ矢倉に組み、玉を２二へ入れて先手の攻めを受け止める戦い方です。先手は３筋の歩をぶつけ、銀を前へ出して攻めてきます。角と持ち歩を使って、その銀が前へ出る升を押さえられるかに注目してください。',
+    '金銀を玉の前に並べる「矢倉」に先手と同じように組み、玉を２二へ入れて先手の攻めを受け止める戦い方です。先手は３筋の歩をぶつけ、銀を前へ出して攻めてきます。角と持ち歩を使って、その銀が前へ出る升を押さえられるかに注目してください。',
   rootCommentEn:
-    'Gote builds the same Yagura as Sente, brings the king to 2b, and absorbs the attack. Sente will strike on the third file and try to push a silver forward. Watch for ways to use Gote’s bishop and a pawn in hand to control the square that silver needs.',
+    'Gote builds the same Yagura as Sente, a castle with golds and silver in front of the king, brings the king to 2b, and absorbs the attack. Sente will strike on the third file and try to push a silver forward. Watch for ways to use Gote’s bishop and a pawn in hand to control the square that silver needs.',
   line: {
     moves: '7g7f 8c8d 6g6f 3c3d 7i6h 7a6b 5g5f 5c5d 6i7h 3a4b 3i4h 4a3b 4i5h 5a4a 5h6g 7c7d 6h7g 6a5b 8h7i 4b3c 5i6i 2b3a 3g3f 4c4d',
     notes: {
@@ -43,7 +43,7 @@ export default {
       15: '△７四歩で７三を空けます。後で銀や桂が前へ出る場所になります。',
       17: '△５二金で二枚目の金を寄せ、４三へ上がる準備をします。',
       19: '△３三銀で２四を守り、飛車先の歩交換を簡単には許しません。角道は止まりますが、角は次に３一から使えます。',
-      21: '△３一角で２二を空け、角を６四へ出る斜線に乗せます。入城と反撃を兼ねた引き方です。',
+      21: '△３一角で２二を空け、角を６四へ出る斜線に乗せます。玉を入れる準備と反撃を兼ねた引き方です。',
       23: '△４四歩で４筋を伸ばし、金が４三へ上がったときの前の壁を作ります。',
     },
     notesEn: {
@@ -80,7 +80,7 @@ export default {
           0: '▲３七銀で、先手は３筋の歩を突いて銀を前へ出す準備をしています。',
           1: '△４三金で３二を空けます。金は４四の歩と３三の銀を支えるので、守りの働きも残ります。',
           3: '△３二玉と、空いた升を通ります。',
-          5: '△２二玉で入城しました。先手が３筋から動く前に間に合ったことが大切です。',
+          5: '△２二玉で、玉が囲いに入りました。先手が３筋から動く前に間に合ったことが大切です。',
           6: '▲３五歩は３筋の歩をぶつける仕掛けです。後手は取らずに角を活用する余裕があります。',
           7: '△６四角は５五と４六を通して３七の銀に当たります。先手の角が４六へ出てくれば、角どうしの交換にもなります。',
           8: '▲３四歩と取り込み、３三の銀に当ててきました。',
@@ -263,8 +263,8 @@ export default {
                   0: '▲３五歩打で３四の銀に当て、力ずくで３筋を破ろうとしています。',
                   1: '△３六歩打。逃げずに、こちらも銀に歩を当て返します。後手の角も同じ銀をにらんでいます。',
                   2: '▲３四歩と銀を取られましたが、次は後手の番です。',
-                  3: '△３七歩成で銀を取り返し、と金で飛車にも当てます。',
-                  5: '△同角成で桂も取り、馬が２八の飛車に当たりました。',
+                  3: '△３七歩成で銀を取り返します。成った歩は金と同じ動きの「と金」で、飛車にも当たっています。',
+                  5: '△同角成で桂も取りました。角が成った「馬」が、２八の飛車に当たっています。',
                 },
                 notesEn: {
                   0: '▲3五歩打 attacks the silver on 3d and tries to break the third file by force.',

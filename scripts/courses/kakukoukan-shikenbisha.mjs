@@ -123,12 +123,12 @@ export default {
                 asks: {
                   0: '左側には、まだ角を打ち込まれる升があります。銀の後ろを一枚で埋めてください。',
                   2: '後手は△８六歩から歩を交換したがっています。その升に利きを足してください。',
-                  4: '形はほとんど完成です。金や銀を動かさずに、玉のためになる手で一手待ってください。',
+                  4: '形はほとんど完成です。金や銀は動かさず、端に玉の逃げ道を作りながら一手待ってください。',
                 },
                 asksEn: {
                   0: 'There are still squares on the left where a bishop could land. Fill the space behind your silver with one piece.',
                   2: 'Gote would like to trade a pawn with △8六歩. Add control of that square.',
-                  4: 'Your formation is almost ready. Wait one move without touching a gold or a silver, and make it useful for your king.',
+                  4: 'Your formation is almost ready. Wait one move without touching a gold or a silver, and give your king a way out at the edge.',
                 },
                 notes: {
                   0: '▲７八金。８七、７七、６七を一枚で守ります。角を打たれる升が減り、銀が前へ出ても後ろに金が残ります。',
@@ -178,12 +178,12 @@ export default {
                             moves: '6h6e P*6d 6e6i 7c7d 7g6f',
                             asks: {
                               0: '銀の行き先は空きました。でも、相手の歩がそこに利いています。銀より先に、何を片づけますか？',
-                              2: '大きな駒が追われました。帰れる場所は一つではありません。角を打ち込まれる場所も減らせる段を選んでください。',
+                              2: '大きな駒が追われました。角を打ち込まれにくいように、いちばん下の段を横に見張れる場所まで帰ってください。',
                               4: '邪魔な歩はもうありません。最初から出たかった場所へ、攻めの駒を進めてください。',
                             },
                             asksEn: {
                               0: 'The square for your silver is empty, but an enemy pawn covers it. What do you clear away before the silver moves?',
-                              2: 'Your big piece is being chased, and there is more than one way home. Pick the rank where it also leaves fewer squares for a bishop drop.',
+                              2: 'Your big piece is being chased. Bring it home to where it watches the bottom rank sideways, so that a bishop is harder to drop there.',
                               4: 'The pawn in the way is gone. Move your attacker to the square it wanted from the start.',
                             },
                             notes: {
@@ -332,12 +332,12 @@ export default {
             kind: 'main',
             moves: '3i3h 5a4b 4g4f 4e5d 8h7g',
             asks: {
-              0: '角が二か所で成ろうとしています。もう守られているのはどちらですか？残ったほうに一手使ってください。',
+              0: '角が二か所で成ろうとしています。もう守られているほうは放っておき、残ったほうを、金は動かさずに３筋から守ってください。',
               2: '前に出てきた強い駒は、安い駒に追われるのが苦手です。追い払ってください。',
               4: '下がった角の、斜めの先を見てください。次に取られそうなものを、駒を前へ使いながら守ってください。',
             },
             asksEn: {
-              0: 'The bishop wants to promote in two places. Which one is already guarded? Spend your move on the other.',
+              0: 'The bishop wants to promote in two places. Leave the one that is already guarded, and guard the other from the third file without moving a gold.',
               2: 'A strong piece that comes forward hates being chased by a cheap one. Drive it away.',
               4: 'Look along the diagonal of the bishop that stepped back. Protect what it would take next, and develop a piece while doing so.',
             },

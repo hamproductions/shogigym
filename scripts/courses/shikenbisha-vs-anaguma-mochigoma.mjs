@@ -26,7 +26,7 @@ export default {
   ],
   goalSfen: 'ln5nk/1r1sg2sl/p1p1ppgpp/3Pb1p2/1p7/3RP2P1/PP3PP1P/2S2GSK1/LN1G3NL b B2p 1',
   rootComment:
-    '後手が穴熊を完成させた後に、先手四間飛車が６筋から仕掛ける指し方です。角を交換して６五の歩を飛車で取り返し、手に入れた歩を６四に打って、と金作りの足がかりにします。前に出た飛車は角の打ち込みに狙われやすいので、逃げ場所も一緒に考えてください。',
+    '後手が穴熊を完成させた後に、先手四間飛車が６筋から仕掛ける指し方です。角を交換して６五の歩を飛車で取り返し、手に入れた歩を６四に打って、「と金」（歩が成った、金と同じ動きの駒）を作る足がかりにします。前に出た飛車は角の打ち込みに狙われやすいので、逃げ場所も一緒に考えてください。',
   rootCommentEn:
     'After Gote completes an Anaguma, Sente’s Fourth File Rook breaks on the sixth file. Trade the bishops, regain the pawn on 6e with the rook and use the pawn in hand on 6d as a base for a promoted pawn. The advanced rook is exposed to bishop drops, so plan its retreat as well.',
   line: {

@@ -42,10 +42,10 @@ export default {
       2: '▲8六歩 starts advancing the eighth-file pawn. The rook has not moved, so Gote cannot tell where it is going.',
     },
     asks: {
-      2: '飛車をどこへ振るかは、まだ見せません。飛車があとで来るかもしれない筋で、先に歩を進めてください。',
+      2: '飛車をどこへ振るかは、まだ見せません。角がいる筋で、先に歩を進めてください。',
     },
     asksEn: {
-      2: 'Do not show where your rook is going. First advance a pawn on a file the rook might use later.',
+      2: 'Do not show where your rook is going. First advance the pawn on the file where your bishop stands.',
     },
     branches: [
       {
@@ -88,11 +88,11 @@ export default {
                   8: '▲1六歩 prepares a way out for a king that will castle on the right.',
                 },
                 asks: {
-                  0: '飛車があとで横へ大きく動けるようにします。通り道に立っている自分の駒を、役に立つ場所へ動かしてください。',
+                  0: '飛車があとで横へ大きく動けるようにします。通り道に立っている自分の駒を、一升だけ前へ出してください。',
                   2: '８筋のほかに、もう一つの筋でも戦えるようにしてください。角の交換を防ぐ役にも立つ手です。',
                 },
                 asksEn: {
-                  0: 'You want your rook to be able to swing right across later. One of your own pieces stands on that road. Move it somewhere useful.',
+                  0: 'You want your rook to be able to swing right across later. One of your own pieces stands on that road. Move it just one step forward.',
                   2: 'Prepare a second file to fight on, besides the eighth. The same move can also prevent a bishop trade.',
                 },
                 branches: [
@@ -123,13 +123,13 @@ export default {
                     },
                     asks: {
                       1: '相手は３筋で動き始めました。にらみ合っている歩を後ろから支え、玉を囲う場所も空けてください。',
-                      9: '相手の飛車が、玉のすぐ横の筋をにらんでいます。その筋を守る駒を、玉のそばへ上げてください。',
-                      11: '戦いが始まる前に、中央と玉をつないで囲いを仕上げてください。',
+                      9: '相手の飛車が、玉のすぐ横の筋をにらんでいます。金はまだ動かさず、その筋を守る駒を玉のそばへ上げてください。',
+                      11: '戦いが始まる前に、玉に近いほうの守りの駒で中央をつなぎ、囲いを仕上げてください。',
                     },
                     asksEn: {
                       1: 'They are moving on the third file. Support the pawn that faces theirs and make room for your king to castle.',
-                      9: 'Their rook looks down the file right next to your king. Bring up a piece beside the king that guards it.',
-                      11: 'Before the fight starts, link the center with your king and finish the castle.',
+                      9: 'Their rook looks down the file right next to your king. Leave the golds for now, and bring up a piece beside the king that guards it.',
+                      11: 'Before the fight starts, link the center with the defender nearer your king and finish the castle.',
                     },
                     branches: [
                       {
@@ -191,12 +191,12 @@ export default {
                     asks: {
                       1: '相手は静かに玉を固めました。いちばん遠くまで伸ばした歩を、後ろから生かしてください。',
                       3: '準備はできました。強い駒が後ろにいる歩で、戦いを始めてください。',
-                      7: '守りの付いた歩に追われました。無理をせず、いったん下がってください。',
+                      7: '守りの付いた歩に追われました。無理をせず、出発した升まで下がってください。',
                     },
                     asksEn: {
                       1: 'They quietly strengthened the king. Get behind the pawn you have advanced the farthest.',
                       3: 'You are ready. Start the fight with the pawn that has a strong piece behind it.',
-                      7: 'A protected pawn is chasing you. Do not force it, step back for now.',
+                      7: 'A protected pawn is chasing you. Do not force it. Step back to where you started.',
                     },
                     comment: '相手が３筋を急げば６筋、静かなら８筋と、見てから選べるのがこの指し方の良さです。持ち歩は次の攻めに使います。',
                     commentEn:
@@ -275,11 +275,11 @@ export default {
                 },
                 asks: {
                   0: '取り返し方は二つあります。飛車の行き先を、まだ見せずにすむのはどちらですか？',
-                  2: '角が二か所をねらっています。片方にはもう守りがあります。残りを守ってください。',
+                  2: '角が二か所をねらっています。片方にはもう守りがあります。８八の銀も支えながら、残りを守ってください。',
                 },
                 asksEn: {
                   0: 'There are two ways to recapture. Which one still hides where your rook is going?',
-                  2: 'The bishop aims at two places. One of them is already protected. Guard the other.',
+                  2: 'The bishop aims at two places. One of them is already protected. Guard the other with a piece that also supports your silver on 8h.',
                 },
                 comment: '後手は角を盤に打ってしまい、先手の角は持ち駒のままです。次は４五の角を追い払いながら、玉を囲います。',
                 commentEn: 'Gote has already spent the bishop, while Sente’s is still in hand. Next, chase the bishop on 4e away while castling the king.',

@@ -219,29 +219,35 @@ export default {
                                       },
                                       {
                                         kind: 'alt',
-                                        moves: '2e2d 5e2h+ 2d2c+ 3b3a',
+                                        moves: '2e2d 5e2h+ 2d2c+ 3b4b 2c3c 4b4e',
                                         notes: {
                                           0: '▲２四歩。飛車を助けず、攻め合いにきました。',
                                           1: '△２八角成。飛車を取り、馬（成った角）を作ります。',
                                           2: '▲２三歩成。と金（成った歩）が、飛車と桂の両方に当たっています。',
-                                          3: '△３一飛。飛車を逃がします。３三の桂を取られても、この飛車で取り返せます。',
+                                          3: '△４二飛。飛車を逃がしながら、開いた４筋の先にいる４八の銀をにらみます。',
+                                          4: '▲３三と。桂を取り、もう一度飛車に当ててきました。',
+                                          5: '△４五飛。と金の届かない中央へ出ます。ここなら縦にも横にも働けます。',
                                         },
                                         notesEn: {
                                           0: '▲2四歩 does not save the rook and races instead.',
                                           1: '△2八角成 takes the rook and makes a horse, a promoted bishop.',
                                           2: '▲2三歩成 makes a tokin, a promoted pawn. It attacks both the rook and the knight.',
-                                          3: '△3一飛 saves the rook, which can still recapture if the knight on 3c is taken.',
+                                          3: '△4二飛 saves the rook and points it down the open fourth file at the silver on 4h.',
+                                          4: '▲3三と takes the knight and attacks the rook once more.',
+                                          5: '△4五飛 comes out to the middle, beyond the tokin’s reach, where the rook works in every direction.',
                                         },
                                         asks: {
                                           1: '相手はどちらの駒も助けませんでした。大きいほうをもらってください。',
-                                          3: '二つの駒を同時にねらわれました。大きいほうを、あとで取り返しもできる升へ逃がしてください。',
+                                          3: '二つの駒を同時にねらわれました。大きいほうを、前が先手陣まで開いている筋へ逃がしてください。',
                                         },
                                         asksEn: {
                                           1: 'They saved neither piece. Take the bigger one.',
-                                          3: 'Now two of your pieces are attacked at once. Move the bigger one to a square where it can still recapture.',
+                                          3: 'Now two of your pieces are attacked at once. Move the bigger one to a file that is open all the way to Sente’s camp.',
                                         },
-                                        comment: '銀と引き換えに飛車を手に入れました。次は持ち駒の飛車を、先手の陣地へ打ち込みます。',
-                                        commentEn: 'Gote has a rook for a silver. Next, drop that rook inside Sente’s camp.',
+                                        comment:
+                                          '銀と桂を渡しましたが、飛車を丸ごと手に入れ、馬も先手陣に残りました。次は持ち駒の飛車を、先手の陣地へ打ち込みます。',
+                                        commentEn:
+                                          'Gote gave a silver and a knight but won a whole rook, and the horse is still in Sente’s camp. Next, drop the rook inside that camp.',
                                       },
                                     ],
                                   },

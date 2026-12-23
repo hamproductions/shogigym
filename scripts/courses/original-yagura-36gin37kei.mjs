@@ -27,9 +27,9 @@ export default {
   ],
   goalSfen: 'l6nl/1r3bgk1/2ns1gspp/pppppp3/9/P1PPPBSP1/1PSG1PN1P/1KG4R1/LN6L w Pp 1',
   rootComment:
-    '矢倉に囲ったあと、右の銀を３六、桂を３七に並べて２筋と３筋から攻める戦い方です。攻めには持ち歩が欠かせないので、先に３筋で歩を交換しておきます。後手も桂や飛車で反撃してくるため、玉が８八へ入るまで攻めを急がないようにします。',
+    '金銀を玉の前に並べる「矢倉」に囲ったあと、右の銀を３六、桂を３七に並べて２筋と３筋から攻める戦い方です。攻めには持ち歩が欠かせないので、先に３筋で歩を交換しておきます。後手も桂や飛車で反撃してくるため、玉が８八へ入るまで攻めを急がないようにします。',
   rootCommentEn:
-    'After castling in Yagura, line up the silver on 3f and the knight on 3g and attack on the second and third files. The attack needs a pawn in hand, so trade one on the third file first. Gote has counterplay with the knight and rook; do not rush before Sente’s king reaches 8h.',
+    'After castling in Yagura, with golds and silver in front of the king, line up the silver on 3f and the knight on 3g and attack on the second and third files. The attack needs a pawn in hand, so trade one on the third file first. Gote has counterplay with the knight and rook; do not rush before Sente’s king reaches 8h.',
   line: {
     moves:
       '7g7f 8c8d 6g6f 3c3d 7i6h 7a6b 5g5f 5c5d 6i7h 3a4b 3i4h 4a3b 4i5h 5a4a 5h6g 7c7d 6h7g 6a5b 8h7i 4b3c 5i6i 2b3a 3g3f 4c4d 4h3g 5b4c 3f3e 3d3e 7i3e 9c9d 3e4f',
@@ -86,7 +86,7 @@ export default {
         notes: {
           0: '△７三桂で飛車への斜線を止めました。後手の桂も使える形になっています。',
           1: '▲７九玉と、角のいなくなった升を通ります。',
-          3: '▲８八玉で入城しました。これで右側の駒を前へ出しても、玉が中央に取り残されません。',
+          3: '▲８八玉で、玉が囲いに入りました。これで右側の駒を前へ出しても、玉が中央に取り残されません。',
           5: '▲２六歩で飛車の前の歩を動かします。２五まで伸ばすと、２四での戦いに飛車が加わります。',
           7: '▲３六銀で銀を前へ出し、桂に３七を譲ります。銀は２五と４五にも出られるようになりました。',
           8: '△６四歩は４六の角の道を止め、６三へ銀を上げる準備にもなります。',
@@ -225,7 +225,7 @@ export default {
                 kind: 'alt',
                 moves: '4b5c 2d2c+ 3b2c',
                 notes: {
-                  1: '▲２三歩成で歩を取り、王手になります。と金は取られますが、後手の金が２三へつり出されます。',
+                  1: '▲２三歩成で歩を取り、王手になります。成った歩（と金）は取られますが、後手の金が２三へつり出されます。',
                   2: '△同金で飛車の前に金が立ちました。金が３二を離れ、玉の横が空いています。',
                 },
                 notesEn: {
@@ -249,7 +249,7 @@ export default {
               6: '△同角▲同角△同銀まで数え、双方が角を持ちます。',
               7: '▲４一角は３二の金に当たります。反対側では、７四の歩を取って成る道も開いています。',
               8: '△１五歩と、後手は端の歩を伸ばしました。角が成る手を受けていません。',
-              9: '▲７四角成で歩を取り、馬を作ります。すぐ隣の６四の銀に当たっています。７三の桂は、今はその銀が守っています。',
+              9: '▲７四角成で歩を取り、角が強い「馬」に成ります。すぐ隣の６四の銀に当たっています。７三の桂は、今はその銀が守っています。',
               10: '△６五銀は銀取りを避ける手ですが、桂の守りも外れました。△５三金と受ける手もあるところです。',
               11: '▲７三馬で桂を取り、８二の飛車にも当てます。守り駒が動いた直後に、何が浮いたかを見る習慣が役立ちます。',
               12: '△９二飛で馬の利きから逃げました。',

@@ -27,9 +27,9 @@ export default {
   ],
   goalSfen: 'ln3kbnl/1r1sg1g2/p2p2spp/1pp1ppp2/9/2PPP1P2/PPSG1P1PP/2G2S1R1/LNBK3NL b - 1',
   rootComment:
-    '金銀を左に集め、玉を８八へ入れてから右の飛車と桂で攻める戦い方です。相手も同じように固めてくるので、先に組み上げることより、駒を動かす順番で道をふさがないことが大切です。角がどこにいると玉の邪魔になるかを見ながら進めてください。',
+    '金銀を左に集めて「矢倉」という囲いを作り、玉を８八へ入れてから、右の飛車と桂で攻める戦い方です。相手も同じように固めてくるので、先に組み上げることより、駒を動かす順番で道をふさがないことが大切です。角がどこにいると玉の邪魔になるかを見ながら進めてください。',
   rootCommentEn:
-    'Gather the golds and silver on the left, bring the king to 8h, then attack with the rook and knight on the right. Gote builds the same wall, so the order of moves matters: a piece in the wrong place blocks its own king. Keep asking where Sente’s bishop stands in the king’s way.',
+    'Gather the golds and silver on the left in a castle called Yagura, bring the king to 8h, then attack with the rook and knight on the right. Gote builds the same wall, so the order of moves matters: a piece in the wrong place blocks its own king. Keep asking where Sente’s bishop stands in the king’s way.',
   line: {
     moves: '7g7f 8c8d 6g6f 3c3d 7i6h 7a6b 5g5f 5c5d 6i7h 3a4b 3i4h 4a3b 4i5h 5a4a',
     notes: {
@@ -88,7 +88,7 @@ export default {
             moves: '6a5b 8h7i 4b3c 5i6i 2b3a 3g3f 4c4d',
             notes: {
               1: '▲７九角で８八を空け、角を右側の斜線へ向けます。ただし７九も玉の通り道なので、角はもう一度動く必要があります。',
-              3: '▲６九玉で一歩入城に近づきます。７九の角がどくまで、玉はここで待ちます。',
+              3: '▲６九玉で、玉が囲いへ一歩近づきます。７九の角がどくまで、玉はここで待ちます。',
               4: '△３一角も２二を空ける手です。後手玉は２二へ向かいます。',
               5: '▲３六歩で３七を空け、銀や桂が出る道を作ります。囲いのあとに攻める準備です。',
             },
@@ -115,9 +115,9 @@ export default {
                   0: '▲９六歩で９七を空けます。８八へ入った玉が攻められたときの逃げ道になります。',
                   2: '▲４六歩で４七を空けます。右の銀が上がれるようになり、４筋から攻める準備にもなります。',
                   4: '▲５七角で７九を空けます。今は４六と６六の自分の歩で角道が止まっていますが、玉が通れることを優先します。',
-                  5: '後手も玉を２二へ運んでいます。先に攻められる心配がないうちに、先手も入城を済ませます。',
+                  5: '後手も玉を２二へ運んでいます。先に攻められる心配がないうちに、先手も玉を囲いに入れます。',
                   6: '▲７九玉。角がどいた升を通り、次に８八へ入ります。',
-                  8: '▲８八玉で入城が完了しました。７八・６七の金と７七の銀が、横と前からの攻めを受け止めます。',
+                  8: '▲８八玉で、玉が囲いに入りました。７八・６七の金と７七の銀が、横と前からの攻めを受け止めます。',
                 },
                 notesEn: {
                   0: '▲9六歩 empties 9g, an escape square for the king once it has reached 8h.',

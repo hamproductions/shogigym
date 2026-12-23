@@ -79,10 +79,10 @@ export default {
             kind: 'main',
             moves: '7a8b B*6f',
             asks: {
-              0: '相手は角を持っています。飛車がいなくなって、打ち込まれやすくなった場所を守ってください。',
+              0: '相手は角を持っています。飛車がいた升へ別の駒を入れて、打ち込まれやすくなった側を守ってください。',
             },
             asksEn: {
-              0: 'Sente has a bishop in hand. Guard the area your rook left, where a drop would hurt most.',
+              0: 'Sente has a bishop in hand. Move another piece to the square your rook left and guard that side against a drop.',
             },
             notes: {
               0: '△８二銀。空いていた８三を、すぐ銀で守ります。飛車がいなくなった側に角を打ち込まれる心配が減りました。',
@@ -114,11 +114,11 @@ export default {
                     moves: '6f3c 2a3c 9g9f 9c9d B*5f 3a4b 5f3d 5a6b 3d5f',
                     asks: {
                       1: '角を取られて王手です。取り返した駒が、次に相手の歩を狙えるようにしてください。',
-                      5: '離れた歩が角に狙われました。歩を守るのと、自分の形を進めるのと、どちらが得か考えてください。',
+                      5: '離れた歩が角に狙われました。歩はあきらめて、３三の桂を支える駒を中央側へ上げてください。',
                     },
                     asksEn: {
                       1: 'Your bishop was taken with check. Take back with a piece that will then aim at one of Sente’s pawns.',
-                      5: 'The bishop attacks a lonely pawn. Is it better to guard it, or to use the time for your own position?',
+                      5: 'The bishop attacks a lonely pawn. Let it go, and support your knight on 3c with a piece that steps up toward the center.',
                     },
                     notes: {
                       0: '▲同角不成。角を取り、４二が空いているので５一の玉への王手にもなりました。すぐ取り返されるので、成らなくても同じです。',
@@ -252,11 +252,11 @@ export default {
                     kind: 'alt',
                     moves: '6f8d 3a4b 8d6f 5a6b',
                     asks: {
-                      1: '離れた歩を取られました。取り返せない歩を追うより、角が留守の間にできることを探してください。',
+                      1: '離れた歩を取られました。歩は追わず、角が留守の間に、３三の角を支える駒を中央側へ上げてください。',
                       3: '相手の角は、出て帰るだけで二手を使いました。もらった時間で、いちばん大事な駒を戦いの場所から離してください。',
                     },
                     asksEn: {
-                      1: 'A lonely pawn was taken. You cannot win it back, so find something useful to do while the bishop is away.',
+                      1: 'A lonely pawn was taken. Do not chase it. While the bishop is away, support your own bishop on 3c with a piece that steps up toward the center.',
                       3: 'The bishop spent two moves going out and coming home. Use the time you got to move your most precious piece away from the fight.',
                     },
                     notes: {
@@ -327,13 +327,13 @@ export default {
         asks: {
           1: '歩がぶつかりました。取ったあと、２筋で何が起きるかを最後まで数えて応じてください。',
           3: '先手の強い駒が目の前まで来ました。それを守っている駒はありますか？',
-          5: '角が飛車を狙い、その後ろにはあなたの玉がいます。取った駒を使って、飛車を守りながら角にも当ててください。',
+          5: '角が飛車を狙い、その後ろにはあなたの玉がいます。取った駒を２四の飛車のすぐ前に打ち、飛車を守りながら角にも当ててください。',
           7: '大事な駒を一枚取られました。隣に置いた駒の仕事を思い出してください。',
         },
         asksEn: {
           1: 'A pawn has run into yours. Count the captures on this file to the end, then answer.',
           3: 'Sente’s strongest piece has come right up to yours. Does anything protect it?',
-          5: 'The bishop attacks your rook, and your king stands behind it. Use the piece you won to protect the rook and hit the bishop.',
+          5: 'The bishop attacks your rook, and your king stands behind it. Drop the piece you won right in front of the rook on 2d, so that it protects the rook and hits the bishop.',
           7: 'You lost a strong piece. Remember why you put another one next to it.',
         },
         notes: {

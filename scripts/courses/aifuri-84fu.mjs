@@ -114,11 +114,11 @@ export default {
                   3: '△同歩 takes, but nothing supports this pawn.',
                 },
                 asks: {
-                  0: '道を閉じた歩には守りが付いています。無理をせず、次の攻めに移れる場所を選んでください。',
+                  0: '道を閉じた歩には守りが付いています。無理をせず、出発した升まで戻って、次の攻めを用意してください。',
                   2: '６筋は止まりました。角が見張っている升を使って、別の筋で戦いを始めてください。',
                 },
                 asksEn: {
-                  0: 'The pawn that shuts you out is protected. Do not force it. Go where you can start the next attack.',
+                  0: 'The pawn that shuts you out is protected. Do not force it. Go back to where you started and get ready for the next attack.',
                   2: 'The sixth file is closed. Start a fight on another file, on a square your bishop watches.',
                 },
                 branches: [
@@ -274,11 +274,11 @@ export default {
           3: '▲6四歩 takes the pawn that was still in contact. Next, ▲6三歩成 pries the file open for the rook.',
         },
         asks: {
-          1: '斜めの道が開きました。相手が先に動くとどうなるかを考えて応じてください。',
+          1: '斜めの道が開き、角どうしが向かい合いました。相手に取られる前に、こちらから交換してください。',
           3: '交換は終わりました。ぶつかったままの場所が、まだ残っています。',
         },
         asksEn: {
-          1: 'A diagonal has opened. Think about what happens if they move first, then answer.',
+          1: 'A diagonal has opened and the bishops face each other. Start the trade yourself before they do.',
           3: 'The trade is over. There is still a place where two pieces are touching.',
         },
         comment: '歩を一枚得し、６筋の歩が後手陣の入口まで進みました。次は歩を成って、飛車も一緒に攻めます。',

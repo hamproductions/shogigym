@@ -30,9 +30,9 @@ export default {
   ],
   goalSfen: 'ln2b1s2/1r2g1gkl/p1pps2pp/4pPp2/1p1P3N1/2P3P1P/PPB1P2P1/3S1RS2/LN1G1GK1L w Pn 1',
   rootComment:
-    '後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七や１七へ成り込む斜線を、攻める前に必ず確かめてください。',
+    '後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七へ成り込む斜線を、攻める前に必ず確かめてください。',
   rootCommentEn:
-    'This Fourth File Rook attacks with the right knight and a rook on the fourth file before Gote can finish an Anaguma in the corner. Sente’s king stops on 3i, and the saved moves go into the attack. The defense is thin in return, so before each attacking move check whether Gote’s bishop can break in from 2d toward 5g or 1g.',
+    'This Fourth File Rook attacks with the right knight and a rook on the fourth file before Gote can finish an Anaguma in the corner. Sente’s king stops on 3i, and the saved moves go into the attack. The defense is thin in return, so before each attacking move check whether Gote’s bishop can break in from 2d toward 5g.',
   line: {
     moves: '7g7f 8c8d 6g6f 8d8e 8h7g 3c3d 2h6h 5a4b 5i4h 4b3b 3i3h 5c5d 4h3i 7a6b 1g1f 6b5c 4g4f 2b3c 3g3f 3b2b 2i3g 4c4d 6f6e',
     asks: {
@@ -51,7 +51,7 @@ export default {
       0: '▲７六歩で角の道を開けます。角は７七へ上がり、守りにも攻めにも使います。',
       2: '▲６六歩で角交換を避け、攻めの形を作る時間を得ます。',
       4: '▲７七角で８六を守ります。△８六歩の交換を気にせず、右側の攻めを進められます。',
-      6: '▲６八飛で四間飛車を選びます。後で４筋へ回ることも見ています。',
+      6: '▲６八飛と、飛車を左から四つ目の筋で使う四間飛車を選びます。後で４筋へ回ることも見ています。',
       8: '▲４八玉。飛車のいる左側から、玉を離し始めます。',
       10: '▲３八銀。玉を隣に寄せるための、守りの銀を置きます。',
       12: '▲３九玉で止め、２八まで入る一手を攻めに使います。３八の銀と４九の金がすぐ近くにいます。',
@@ -235,17 +235,17 @@ export default {
                           },
                           {
                             kind: 'deviation',
-                            moves: 'P*4e 4d5e',
-                            punishNote: '歩で追うと、銀は５五へかわします。そこは３三の角と５四の歩に守られていて、もう取れません。',
+                            moves: 'P*4e 4d5c',
+                            punishNote: '歩で追うと、銀は５三へ戻ります。打った４五の歩が自分の飛車の道をふさぎ、もう銀は取れません。',
                             punishNoteEn:
-                              'Chased by a pawn, the silver sidesteps to 5e, where the bishop on 3c and the pawn on 5d protect it. You can no longer win it.',
+                              'Chased by a pawn, the silver goes home to 5c. Your own pawn on 4e now blocks the rook, and you can no longer win the silver.',
                             notes: {
                               0: '▲４五歩と打って銀を追いました。飛車で銀を取る機会を逃しています。',
-                              1: '△５五銀とかわされ、７七の角の道まで止められました。',
+                              1: '△５三銀と戻られました。取れるはずだった銀が、安全な場所へ帰っています。',
                             },
                             notesEn: {
                               0: '▲4五歩 chases the silver and misses the chance to take it with the rook.',
-                              1: '△5五銀 sidesteps and also blocks the bishop on 7g.',
+                              1: '△5三銀 goes back. The silver that could have been taken is safe at home.',
                             },
                             comment: '銀と角を取れるはずが、何も取れませんでした。追う前に、取れる駒がないかを先に見ます。',
                             commentEn: 'Sente could have won a silver and a bishop but got nothing. Before chasing a piece, look whether you can take it.',

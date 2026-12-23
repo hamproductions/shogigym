@@ -130,12 +130,12 @@ export default {
                 },
                 asks: {
                   0: '後手の角がどきました。あなたの角を、隅の玉まで届く線で働かせてください。',
-                  2: '桂が跳ねると、玉の近くの守りが一枚減ります。跳ねる前に補ってください。',
+                  2: '桂が跳ねると、玉の近くの守りが一枚減ります。跳ねる前に、３六の歩も支えられる場所へ守りを上げてください。',
                   4: '相手の銀は、線の外へ出ると玉を取られます。守りが一枚足りない端をねらってください。',
                 },
                 asksEn: {
                   0: 'Gote’s bishop has stepped aside. Make your own bishop work on the line that reaches the cornered king.',
-                  2: 'When the knight jumps, your king loses one defender. Repair that before it goes.',
+                  2: 'When the knight jumps, your king loses one defender. Before it goes, bring up a guard that also supports the pawn on 3f.',
                   4: 'If their silver leaves its line, the king is lost. Aim at the edge, which is one guard short.',
                 },
                 branches: [
@@ -264,8 +264,8 @@ export default {
                                   1: 'A pawn was dropped right in front of you. Pull one more defender forward.',
                                   3: 'The knight has come to the edge. Attack it from a square it cannot capture.',
                                 },
-                                comment: '桂は逃げるしかありません。次は▲１九香と打って歩を支え、端を破りにいきます。',
-                                commentEn: 'The knight can only run. Next, drop the lance on 1i to support the pawn and break through on the edge.',
+                                comment: '桂は逃げるしかありません。逃げたら▲１三歩成と進み、端を破ります。',
+                                commentEn: 'The knight can only run. When it does, break through on the edge with ▲1三歩成.',
                               },
                             ],
                           },
