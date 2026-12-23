@@ -1,6 +1,6 @@
 # Current task: a novice learns shogi by playing
 
-Status: **in progress** (started 2026-12-23). Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` from `origin/main` c1adee0. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched.
+Status: **done** on 2026-12-24 (started 2026-12-23), ten releases, all live. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` from `origin/main` c1adee0. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched.
 
 ## Goal
 
@@ -38,9 +38,9 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 07:05)
+## State (2026-12-24 07:55)
 
-Nine releases are live (`main` at c5d04f5; the ninth carries wave two, 104 lessons). The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
+Ten releases are live. The ninth carries wave two (104 lessons), the tenth the last four joseki courses. The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
 
 | Track | State |
 | --- | --- |
@@ -61,11 +61,11 @@ How the work is organised:
 
 ## Next action
 
-1. Release ten (`.cache/swarm/RELEASE.md`): four new joseki courses (Yuuki, Double Side Pawn, Sparrow Attack, meeting the Duck), read by someone who did not write them and played as quizzes; answers to surprise openings filed under surprise openings; マス instead of 升 everywhere (only the name 升田 stays). Push account: codex until 14:00.
-2. After that the list at the top of this file is complete. Remove the scratch folders of the release scripts and `.cache/swarm/tmp`.
+Nothing is open. New work starts from `main` in this checkout; the steps for a release are in `.cache/swarm/RELEASE.md`.
 
 Done on 2026-12-24:
 
+- Joseki courses for the last four strategies without one (Yuuki, Double Side Pawn, Sparrow Attack, meeting the Duck), read by someone who did not write them and solved as quizzes. Answers to surprise openings are filed under surprise openings. One word for a square (マス) in lessons, courses, charts and app texts; only the name 升田 stays.
 - Wave two: the 104 strategy lessons outside the beginner path went from 1,049 of 2,445 steps with something to do (43%) to 2,638 of 3,089 (85%), in 458 chapters. Nine writers, five readers who did not write them (every unit read twice, notes in `.cache/swarm/reports/wave2-*.md`), all chapters played at phone size. A few asked moves stay 200 to 530 below the best move because the opening or a flow chart rests on them; a better move is accepted there with an honest note.
 - After a strategy quiz the result card shows the line to remember, and the notebook saves it.
 - Memory: a helper script opened a new engine per position, took 22 GB and nearly filled the disk. `.cache/swarm/slot` ends a job above 3 GB, `.cache/swarm/watch6.sh` reports memory too, and the briefs demand one engine per process.
@@ -74,7 +74,7 @@ Done on 2026-12-24:
 - All 103 joseki courses solved as quizzes from start to end at phone size, against 96 varied replies: no failure, no right answer turned down.
 - Phone size (390 x 844): the button bar covered the explanation after a solved task and under longer texts. Fixed in `LessonGuide.tsx` and `TaskCard.tsx`. All 471 chapters played on the fixed version: 3,982 steps, no error, no covered text except at chapter ends, where only the result card below the text needs a scroll.
 
-## Before shipping
+## Known limits
 
-- Wire: notebook (Learn page, beside a running game), sheets, first minute, opponents, play-out. Looking something up may never change a running game or puzzle (`usePlanBoard` only acts in Learn without an open course).
-- Click through on desktop and phone size, independent review, then lint, types, format, build, push.
+- Phones use two engine threads instead of four, so the two strongest opponents are weaker there; how much is not measured.
+- A few asked moves stay 200 to 530 below the engine's best move because the opening or a flow chart rests on them. A better move is accepted at most of them, with a note. Known exceptions: `new-ahiru-uke` 18 (about 270), `original-ibisha-shiken-sente` 33 (the best move changes from search to search) and `kuzushi-mino-36kei` 1 (the question asks for exactly that fork).
