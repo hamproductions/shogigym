@@ -38,16 +38,24 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 00:05)
+## State (2026-12-24 01:15)
 
 | Track | State |
 | --- | --- |
-| Existing joseki (86 courses, workflow of 8 agents) | running, 0 finished; engine queue was the bottleneck (3 slots, now 6) |
-| Notebook | code finished, not wired, not seen in a browser |
-| Cheat sheets (viewer, 28 sheets), flow charts, opponents, play-out, board tasks, beginner lessons (21 units), new joseki (2 workers), first minute | running |
-| Tactics practice for beginners, speed | not started |
+| Beginner lessons (21 units) | rebuilt: 439 of 487 steps ask for an action. Independent reader found 39 defects in 15 units; a writer fixes them |
+| Existing joseki (86 courses) | 32 pass the course gate; four lanes check those and write the rest, a second crew owns 29 (`.cache/swarm/claims`) |
+| New joseki | 8 strategies finished and wired; 9 more (traps, handicaps) being written, not wired yet |
+| Cheat sheets (28) | finished, 34 reader findings fixed. Flow charts for 20 strategies |
+| Tactics practice | ten tricks one at a time, wired |
+| First minute, tasks on the board, play-out against the AI, notebook, recall | finished. Design review: 17 must-fixes applied |
+| Small first games, sheet collection, welcome as a move | being written |
+| Opponents, speed | being written |
 
-Workers write only their own files; briefs and the course gate are in `.cache/swarm/`. Shell files are wired by the coordinator.
+How the work is organised:
+
+- Workers write only their own files; briefs, reports and the course gate are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
+- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs are ended, TypeScript jobs run under node because bun needs 1.2 GB per engine and sometimes hangs).
+- A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
 
 ## Before shipping
 
