@@ -249,8 +249,10 @@ export default {
                                       3: '△同角成 trades.',
                                       4: '▲同桂 takes the bishop back, and the lance is safe.',
                                     },
-                                    asks: { 2: '遠くから隅の香を狙われました。同じ斜めの道に、対抗できる駒を置いてください。' },
-                                    asksEn: { 2: 'A bishop aims at your corner lance from afar. Put a piece on the same diagonal that can stand up to it.' },
+                                    asks: { 2: '遠くから隅の香を狙われました。同じ種類の駒を手から出し、取られても桂で取り返せる場所で道をふさいでください。' },
+                                    asksEn: {
+                                      2: 'A bishop aims at your corner lance from afar. Block its path with the same kind of piece from your hand, on a square where your knight can take back.',
+                                    },
                                     comment:
                                       '桂を得したうえに龍もできました。▲２八飛より踏み込んだ、いちばん強い手です。次は▲１一龍と香も取り、持ち駒の角と合わせて攻めます。',
                                     commentEn:
@@ -275,11 +277,11 @@ export default {
                                 },
                                 asks: {
                                   1: '飛車の前に歩が打たれました。その歩に守りがあるか、先に確かめてください。',
-                                  3: '敵陣に入った駒が狙われました。取られず、２筋にも利き続ける場所へ動かしてください。',
+                                  3: '敵陣に入った駒が狙われました。２筋に残ったまま、前へ出ている銀を真横から守れる場所へ動かしてください。',
                                 },
                                 asksEn: {
                                   1: 'A pawn was dropped in front of your rook. First check whether anything protects it.',
-                                  3: 'The piece you brought into Gote’s camp is under attack. Move it where it cannot be taken and still controls the second file.',
+                                  3: 'The piece you brought into Gote’s camp is under attack. Stay on the second file, and move it where it guards your advanced silver from the side.',
                                 },
                                 comment: '先手は龍を作り、後手は持ち駒の銀を守りに使いました。次は持ち駒の角と銀を、龍と同じ側から後手陣へ打ち込みます。',
                                 commentEn:

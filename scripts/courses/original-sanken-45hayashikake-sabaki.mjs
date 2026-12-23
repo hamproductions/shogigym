@@ -134,11 +134,11 @@ export default {
                         moves: '2i3g 5e5f',
                         notes: {
                           0: '▲３七桂。前に出た４五の歩を取るつもりです。',
-                          1: '△５六歩。４五の歩は守らず、もっと大きなねらいを作ります。次に△５七歩成とすれば、金と銀に当たります。',
+                          1: '△５六歩。４五の歩は守らず、先手の金と銀のすぐ前へ進めます。いつでも成れる歩が残り、角の道も開きました。',
                         },
                         notesEn: {
                           0: '▲3七桂 wants to jump and take the advanced pawn on 4e.',
-                          1: '△5六歩 leaves the pawn on 4e alone and makes a bigger threat: △5七歩成 would attack a gold and a silver.',
+                          1: '△5六歩 leaves the pawn on 4e alone and steps right in front of Sente’s gold and silver. It can promote at any time, and the bishop’s line is open too.',
                         },
                         asks: {
                           1: '前に出た歩が一枚ねらわれています。守るより速く、先手の玉の近くに迫る手を探してください。',
@@ -308,9 +308,10 @@ export default {
                                 asksEn: {
                                   1: 'A knight cannot move backward. Challenge the one that has jumped too far.',
                                 },
-                                comment: '桂どうしの交換になれば、銀が３三に戻って２筋の守りも固まります。次のねらいは、飛車に当てる△５五角です。',
+                                comment:
+                                  '桂どうしの交換になれば、銀が３三に戻って２筋の守りも固まります。次は、△４五桂と桂を取る手と、飛車に当てる△５五角がねらいです。',
                                 commentEn:
-                                  'If the knights are traded, the silver lands on 3c and the second file is solid again. The next idea is △5五角, which hits the rook.',
+                                  'If the knights are traded, the silver lands on 3c and the second file is solid again. The next ideas are △4五桂, taking the knight, and △5五角, which hits the rook.',
                               },
                               {
                                 kind: 'alt',
@@ -346,13 +347,13 @@ export default {
                         kind: 'alt',
                         moves: '8h5e 3c5e 2h2f 5e9i+',
                         notes: {
-                          0: '▲５五同角。ただの歩に見えて取りました。でも４四が空いているので、後手の角も５五に届きます。',
+                          0: '▲同角。ただの歩に見えて取りました。でも４四が空いているので、後手の角も５五に届きます。',
                           1: '△同角。歩一枚と引き換えに角を取りました。５五の角は、２八の飛車と９九の香も同時にねらっています。',
                           2: '▲２六飛。飛車を逃がしましたが、香は助けられません。',
                           3: '△９九角成。残ったほうの香を取り、馬（成った角）を作ります。',
                         },
                         notesEn: {
-                          0: '▲5五同角 grabs a pawn that looks free. But 4d is empty, so Gote’s bishop reaches 5e as well.',
+                          0: '▲同角 grabs a pawn that looks free. But 4d is empty, so Gote’s bishop reaches 5e as well.',
                           1: '△同角 wins a bishop for a pawn. From 5e this bishop also attacks the rook on 2h and the lance on 9i together.',
                           2: '▲2六飛 saves the rook, but not the lance.',
                           3: '△9九角成 takes the piece that was left and makes a horse, a promoted bishop.',

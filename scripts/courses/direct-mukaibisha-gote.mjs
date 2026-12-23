@@ -121,7 +121,7 @@ export default {
                       5: 'The bishop attacks a lonely pawn. Is it better to guard it, or to use the time for your own position?',
                     },
                     notes: {
-                      0: '▲３三角。角を取り、４二が空いているので５一の玉への王手にもなりました。すぐ取り返されるので、成らなくても同じです。',
+                      0: '▲同角不成。角を取り、４二が空いているので５一の玉への王手にもなりました。すぐ取り返されるので、成らなくても同じです。',
                       1: '△同桂。王手の角を取り返し、桂が前へ出ました。次は２五の歩を狙える位置です。',
                       2: '▲９六歩。端の歩を突いて、後手の出方を見ました。',
                       3: '△９四歩。端の歩には端の歩で応じます。▲９五歩まで伸ばされると、玉がそちらへ寄ったときに狭くなります。',
@@ -132,7 +132,7 @@ export default {
                       8: '▲５六角。角が戻りました。今度は斜めの先に２三の歩があります。',
                     },
                     notesEn: {
-                      0: '▲3三角 takes the bishop and checks the king on 5a through the empty square 4b. Gote takes back at once, so promoting would change nothing.',
+                      0: '▲同角不成 takes the bishop and checks the king on 5a through the empty square 4b. Gote takes back at once, so promoting would change nothing.',
                       1: '△同桂 removes the checking bishop and brings the knight forward, where it aims at the pawn on 2e.',
                       2: '▲9六歩 pushes the edge pawn and waits to see what Gote does.',
                       3: '△9四歩 answers on the edge. If Sente gets ▲9五歩 as well, Gote’s king will be cramped when it moves to that side.',

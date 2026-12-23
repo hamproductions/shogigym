@@ -27,7 +27,7 @@
  "root": {
   "id": "n0",
   "sfen": "1nsgkgsn1/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1",
-  "comment": "四枚落ちの上手には、飛車・角・香がありません。桂と金銀は残っているので、端よりも中央に近い４筋を攻めます。右の銀を５六へ運び、飛車を４八へ回して、銀の交換から敵陣に入ります。上手から先に指します。",
+  "comment": "四枚落ちの上手（強いほうの相手）には、飛車・角・香がありません。桂と金銀は残っているので、端よりも中央に近い４筋を攻めます。右の銀を５六へ運び、飛車を４八へ回して、銀の交換から敵陣に入ります。上手から先に指します。",
   "commentEn": "In a four-piece handicap Gote has no rook, bishop or lances, but keeps knights, golds and silvers. Instead of the edge, attack the fourth file: silver to 5f, rook to 4h, then trade silvers and break in. Gote moves first.",
   "branches": [
    {
@@ -176,8 +176,8 @@
                                                 {
                                                  "usi": "5f4e",
                                                  "kind": "main",
-                                                 "note": "▲同銀と前へ出ます。４筋に相手の歩がなくなったので、銀が歩で取られる心配はありません。",
-                                                 "noteEn": "▲同銀 comes forward. No enemy pawn is left on this file, so nothing cheap can chase it.",
+                                                 "note": "▲同銀と前へ出ます。４筋に相手の歩がなくなったので、すぐに歩で取られることはありません。",
+                                                 "noteEn": "▲同銀 comes forward. Gote’s pawn is gone from this file, so no pawn can take the silver right away.",
                                                  "child": {
                                                   "id": "nb0b0_3",
                                                   "sfen": "1n1g2sn1/4kg3/ppp1s1ppp/3pp4/5S3/2P6/PP1PP1PPP/1B3R3/LNSGKG1NL w Pp 1",
@@ -408,10 +408,10 @@
                                                       {
                                                        "usi": "4e3d",
                                                        "kind": "deviation",
-                                                       "note": "▲３四銀と歩を取ってよけると、今度は別の歩に取られます。",
-                                                       "noteEn": "▲3四銀 dodges and grabs a pawn, but another pawn is waiting.",
-                                                       "punishNote": "３三の歩が３四に利いています。支えのない場所へ銀を動かすと、歩一枚と交換になります。",
-                                                       "punishNoteEn": "The pawn on 3c covers 3d. Move a silver where nothing supports it and you trade it for a pawn.",
+                                                       "note": "▲３四銀と斜めによけると、今度は別の歩に取られます。",
+                                                       "noteEn": "▲3四銀 dodges diagonally, but another pawn is waiting.",
+                                                       "punishNote": "３三の歩が３四に利いています。歩の前へ銀を動かすと、ただで取られます。",
+                                                       "punishNoteEn": "The pawn on 3c covers 3d. Step a silver in front of a pawn and it is lost for nothing.",
                                                        "child": {
                                                         "id": "nb0b0b1b1_0",
                                                         "sfen": "1n1g2sn1/4kg3/ppp1s1ppp/3pppS2/9/2P6/PP1PP1PPP/1B3R3/LNSGKG1NL w P 1",
@@ -459,70 +459,70 @@
                                           {
                                            "usi": "4f4e",
                                            "kind": "main",
-                                           "note": "▲４五歩と、位を取って迫ります。",
-                                           "noteEn": "▲4五歩 gains space on the file.",
+                                           "note": "▲４五歩と進め、４筋で自分の場所を広げます。",
+                                           "noteEn": "▲4五歩 gains space on the fourth file.",
                                            "child": {
                                             "id": "nb0b1_1",
                                             "sfen": "1n1g3n1/4kgs2/ppp1spppp/3pp4/5P3/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL w - 1",
                                             "branches": [
                                              {
-                                              "usi": "7c7d",
+                                              "usi": "4c4d",
                                               "kind": "main",
-                                              "note": "△７四歩。",
-                                              "noteEn": "△7四歩 waits.",
+                                              "note": "△４四歩と、歩をぶつけて押し返してきました。",
+                                              "noteEn": "△4四歩 pushes back and makes contact.",
                                               "child": {
                                                "id": "nb0b1_2",
-                                               "sfen": "1n1g3n1/4kgs2/pp2spppp/2ppp4/5P3/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL b - 1",
+                                               "sfen": "1n1g3n1/4kgs2/ppp1s1ppp/3ppp3/5P3/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL b - 1",
                                                "branches": [
                                                 {
                                                  "usi": "4e4d",
                                                  "kind": "main",
-                                                 "note": "▲４四歩と歩を交換します。",
-                                                 "noteEn": "▲4四歩 trades pawns.",
+                                                 "note": "▲同歩と取ります。取り返されても、その升には飛車と角が利いています。",
+                                                 "noteEn": "▲同歩 takes. Even if Gote takes back, rook and bishop both bear on that square.",
                                                  "child": {
                                                   "id": "nb0b1_3",
-                                                  "sfen": "1n1g3n1/4kgs2/pp2spppp/2pppP3/9/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL w - 1",
+                                                  "sfen": "1n1g3n1/4kgs2/ppp1s1ppp/3ppP3/9/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL w P 1",
                                                   "branches": [
                                                    {
-                                                    "usi": "4c4d",
+                                                    "usi": "5c4d",
                                                     "kind": "main",
-                                                    "note": "△同歩で、４四にまた上手の歩がいます。",
-                                                    "noteEn": "△同歩 puts a Gote pawn on 4d again.",
+                                                    "note": "△同銀と取り返しましたが、出てきた銀を守る駒がありません。",
+                                                    "noteEn": "△同銀 takes back, but nothing guards the silver that stepped out.",
                                                     "child": {
                                                      "id": "nb0b1_4",
-                                                     "sfen": "1n1g3n1/4kgs2/pp2s1ppp/2pppp3/9/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL b p 1",
+                                                     "sfen": "1n1g3n1/4kgs2/ppp3ppp/3pps3/9/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL b Pp 1",
                                                      "branches": [
                                                       {
-                                                       "usi": "3g3f",
+                                                       "usi": "4h4d",
                                                        "kind": "main",
-                                                       "note": "▲３六歩で、桂が３七へ跳ねる道を作ります。",
-                                                       "noteEn": "▲3六歩 makes room for the knight to jump to 3g.",
-                                                       "ask": "４五はまだ歩に守られています。その升を支える駒をもう一枚用意してください。",
-                                                       "askEn": "A pawn still covers 4e. Prepare one more piece to support that square.",
+                                                       "note": "▲同飛で銀をただで取れます。飛車の前の歩がなくなり、道が通っていました。",
+                                                       "noteEn": "▲同飛 takes the silver for free. With its own pawn gone, the rook’s road was open.",
+                                                       "ask": "前へ出てきた銀を守る駒はありますか？なければ、同じ筋に並ぶ大駒を使ってください。",
+                                                       "askEn": "Does anything guard the silver that came forward? If not, use your big piece on the same file.",
                                                        "child": {
                                                         "id": "nb0b1b0_0",
-                                                        "sfen": "1n1g3n1/4kgs2/pp2s1ppp/2pppp3/9/2P1S1P2/PP1PP2PP/1B3R3/LNSGKG1NL w p 1",
+                                                        "sfen": "1n1g3n1/4kgs2/ppp3ppp/3ppR3/9/2P1S4/PP1PP1PPP/1B7/LNSGKG1NL w SPp 1",
                                                         "branches": [
                                                          {
-                                                          "usi": "6a7b",
+                                                          "usi": "3b4c",
                                                           "kind": "main",
-                                                          "note": "△７二金。",
-                                                          "noteEn": "△7二金 develops.",
+                                                          "note": "△４三銀と飛車に当ててきますが、",
+                                                          "noteEn": "△4三銀 attacks the rook, but",
                                                           "child": {
                                                            "id": "nb0b1b0_1",
-                                                           "sfen": "1n5n1/2g1kgs2/pp2s1ppp/2pppp3/9/2P1S1P2/PP1PP2PP/1B3R3/LNSGKG1NL b p 1",
+                                                           "sfen": "1n1g3n1/4kg3/ppp2sppp/3ppR3/9/2P1S4/PP1PP1PPP/1B7/LNSGKG1NL b SPp 1",
                                                            "branches": [
                                                             {
-                                                             "usi": "2i3g",
+                                                             "usi": "4d4g",
                                                              "kind": "main",
-                                                             "note": "▲３七桂。これで４五に銀と桂が利きます。",
-                                                             "noteEn": "▲3七桂. Silver and knight both control 4e now.",
+                                                             "note": "▲４七飛と引けば安全です。取った銀は持ち駒に残ります。",
+                                                             "noteEn": "▲4七飛 steps back to safety, and the silver stays in hand.",
                                                              "child": {
                                                               "id": "nb0b1b0_2",
-                                                              "sfen": "1n5n1/2g1kgs2/pp2s1ppp/2pppp3/9/2P1S1P2/PP1PP1NPP/1B3R3/LNSGKG2L w p 1",
+                                                              "sfen": "1n1g3n1/4kg3/ppp2sppp/3pp4/9/2P1S4/PP1PPRPPP/1B7/LNSGKG1NL w SPp 1",
                                                               "branches": [],
-                                                              "comment": "次に▲４五銀と出て歩で取られても、桂で取り返せます。支えを足してから進むと、同じ手が良い手に変わります。",
-                                                              "commentEn": "Now if ▲4五銀 is met by the pawn, the knight recaptures. The same move becomes good once it has support."
+                                                              "comment": "銀を一枚得しました。守る駒のない場所へ出てきた駒は、いつでも目標になります。次は持ち駒の銀を、相手の守りの後ろに打ちます。",
+                                                              "commentEn": "You are a silver ahead. A piece that steps out without a guard is always a target. Next, drop your silver behind their defenders."
                                                              }
                                                             }
                                                            ]
@@ -532,27 +532,27 @@
                                                        }
                                                       },
                                                       {
-                                                       "usi": "5f4e",
+                                                       "usi": "P*4e",
                                                        "kind": "deviation",
-                                                       "note": "▲４五銀と急ぐと、４四の歩が待っています。",
-                                                       "noteEn": "▲4五銀 hurries into the pawn on 4d.",
-                                                       "punishNote": "４四に歩がいる間、４五は歩の利きの中です。銀をただで渡してしまいます。",
-                                                       "punishNoteEn": "While a pawn stands on 4d, it controls 4e. You give a silver away.",
+                                                       "note": "▲４五歩と打って追うと、銀に逃げる時間を与えます。",
+                                                       "noteEn": "▲4五歩 drops a pawn to chase the silver and gives it time to leave.",
+                                                       "punishNote": "４四の銀は、もう飛車と角で取れました。追う前に、今すぐ取れないかを見ます。",
+                                                       "punishNoteEn": "The silver on 4d could already be taken by rook or bishop. Before you chase a piece, check whether you can take it now.",
                                                        "child": {
                                                         "id": "nb0b1b1_0",
-                                                        "sfen": "1n1g3n1/4kgs2/pp2s1ppp/2pppp3/5S3/2P6/PP1PP1PPP/1B3R3/LNSGKG1NL w p 1",
+                                                        "sfen": "1n1g3n1/4kgs2/ppp3ppp/3pps3/5P3/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL w p 1",
                                                         "branches": [
                                                          {
-                                                          "usi": "4d4e",
+                                                          "usi": "4d5c",
                                                           "kind": "main",
-                                                          "note": "△同歩で銀を取られました。",
-                                                          "noteEn": "△同歩 takes the silver.",
+                                                          "note": "△５三銀と戻られ、銀を取る機会がなくなりました。",
+                                                          "noteEn": "△5三銀 goes home, and the chance to take it is gone.",
                                                           "child": {
                                                            "id": "nb0b1b1_1",
-                                                           "sfen": "1n1g3n1/4kgs2/pp2s1ppp/2ppp4/5p3/2P6/PP1PP1PPP/1B3R3/LNSGKG1NL b sp 1",
+                                                           "sfen": "1n1g3n1/4kgs2/ppp1s1ppp/3pp4/5P3/2P1S4/PP1PP1PPP/1B3R3/LNSGKG1NL b p 1",
                                                            "branches": [],
-                                                           "comment": "本線では、相手の歩が消えてから銀が出ました。同じ升でも、歩がいるかどうかで結果が変わります。",
-                                                           "commentEn": "In the main line the silver advanced after their pawn was gone. The same square gives a different result while the pawn is there."
+                                                           "comment": "形は悪くありませんが、銀一枚の得を逃しました。追う手より先に、取る手を探します。",
+                                                           "commentEn": "The position is still good, but a free silver got away. Look for a capture before you look for a chase."
                                                           }
                                                          }
                                                         ]

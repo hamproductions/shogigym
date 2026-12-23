@@ -126,12 +126,12 @@ export default {
                   4: '▲3六飛 steps back to a safer height and attacks the pawn on 8f from the side. A pawn cannot step sideways.',
                 },
                 asks: {
-                  0: '逃げた飛車が、今度は右側から入ろうとしています。入口をふさいでください。',
+                  0: '逃げた飛車が、今度は右側から入ろうとしています。銀が後ろから支える場所で、入口をふさいでください。',
                   2: '後手が残していった歩を、後で横から取りたいところです。横の道をふさいでいる自分の駒を動かしてください。',
                   4: '横の道が開きました。前へ出た駒を安全な高さまで戻しながら、残された歩に当ててください。',
                 },
                 asksEn: {
-                  0: 'The rook that ran away now wants to enter from the right. Close the entrance.',
+                  0: 'The rook that ran away now wants to enter from the right. Close the entrance on a square your silver supports.',
                   2: 'You would like to take the pawn Gote left behind, from the side. Move the piece of yours that blocks the way.',
                   4: 'The way is open. Bring your advanced piece back to a safer height so that it attacks the pawn left behind.',
                 },
@@ -153,11 +153,11 @@ export default {
                     },
                     asks: {
                       1: '横の道の先に、支えを失った歩が残っています。',
-                      3: '駒の得ができました。慌てて攻めず、玉のそばで働いていない駒を寄せてください。',
+                      3: '駒の得ができました。慌てて攻めず、左側でまだ働いていない駒を、玉の隣へ寄せてください。',
                     },
                     asksEn: {
                       1: 'At the far end of the open rank stands a pawn that has lost its support.',
-                      3: 'You are ahead in material. Do not rush. Bring an idle piece closer to your king.',
+                      3: 'You are ahead in material. Do not rush. Bring the idle piece on your left right next to your king.',
                     },
                     comment:
                       '歩を二枚得し、玉の左右に金と銀がそろってきました。２五の後手の飛車には、もう入口がありません。次は▲３八金と右側も固め、それから攻める場所を選びます。',
@@ -266,10 +266,10 @@ export default {
           2: '△7二金 tidies up Gote’s camp.',
         },
         asks: {
-          1: '後手の飛車が、桂を跳ねる前に右側へ回ってきました。計画はいったん置き、今の狙いを止めてください。',
+          1: '後手の飛車が、桂を跳ねる前に右側へ回ってきました。計画はいったん置き、銀が支える場所で飛車の道をふさいでください。',
         },
         asksEn: {
-          1: 'Gote’s rook has crossed to the right before your knight moved. Put your plan aside and stop the threat you see now.',
+          1: 'Gote’s rook has crossed to the right before your knight moved. Put your plan aside and close the rook’s road on a square your silver supports.',
         },
         branches: [
           {

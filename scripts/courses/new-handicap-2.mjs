@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'l2g2s2/2k6/p1n1sp+Rpp/1pppp4/5P3/2P6/PP1PP1NPP/5S3/LNSGKG2L w GNLPbp 1',
   rootComment:
-    '二枚落ちの上手には飛車と角だけがありません。守りの駒は全部そろっているので、一か所に力を集めます。歩を４五と３五まで伸ばし、飛車と桂を添えてから、３筋の歩をぶつけて角の道を隅まで通します。上手から先に指します。',
+    '二枚落ちの上手（強いほうの相手）には、飛車と角だけがありません。守りの駒は全部そろっているので、一か所に力を集めます。歩を４五と３五まで伸ばし、飛車と桂を添えてから、３筋の歩をぶつけて角の道を隅まで通します。上手から先に指します。',
   rootCommentEn:
     'In a two-piece handicap Gote is missing only the rook and bishop, so every defender is there and you must concentrate your forces. Advance pawns to 4e and 3e, add rook and knight, then use the third-file pawn to open the bishop’s road to the corner. Gote moves first.',
   line: {
@@ -106,7 +106,7 @@ export default {
                         moves: '3c3d 8h1a+ 2a3c 3f3d 6c7b 3i4h 8a7c 1a3c 3b3c 3d3c+',
                         notes: {
                           0: '△同歩と取りました。',
-                          1: '▲１一角成と隅へ飛び込みます。香を取って馬ができました。',
+                          1: '▲１一角成と隅へ飛び込みます。香を取り、角が一回り強い「馬」になりました。',
                           2: '△３三桂と、馬が帰る道をふさぎます。',
                           3: '▲３四飛と歩を取り、３三の桂に当てます。馬と飛車の両方がこの桂を狙っています。',
                           4: '△７二玉と、さらに遠くへ逃げます。',
@@ -114,7 +114,7 @@ export default {
                           6: '△７三桂。',
                           7: '▲３三馬と、馬で桂を取ります。',
                           8: '△同金に、',
-                          9: '▲同飛成で金を取り、竜ができました。角一枚で、香・桂・金を取っています。',
+                          9: '▲同飛成で金を取り、飛車が一番強い駒の「竜」になりました。角一枚で、香・桂・金を取っています。',
                         },
                         notesEn: {
                           0: '△同歩 captures.',
@@ -138,7 +138,7 @@ export default {
                           3: 'Your promoted bishop waits in the corner. Bring the other big piece closer and attack the same target twice.',
                           7: 'Two of your pieces aim at the same knight, and one gold guards it. Count through the recapture, then act.',
                         },
-                        comment: '竜ができ、上手の右側に金がいなくなりました。次は竜で２筋の銀や歩を取りながら、持ち駒の金と桂で玉を攻めます。',
+                        comment: '竜ができ、上手の右側に金がいなくなりました。次は竜で３一の銀や２筋の歩を取りながら、持ち駒の金と桂で玉を攻めます。',
                         commentEn:
                           'You have a promoted rook, and no gold is left on that side. Next, pick up what remains there and attack the king with the gold and knight in hand.',
                       },
@@ -220,30 +220,26 @@ export default {
             ],
           },
           {
-            kind: 'alt',
-            moves: '4e4d 4c4d',
-            notes: { 0: '▲４四歩とすぐ突くのは早すぎます。後ろに応援がないので、歩を一枚渡すだけになります。', 1: '△同歩と取られ、角の道も止まりました。' },
-            notesEn: { 0: '▲4四歩 is too early. With nothing behind it, you only give a pawn away.', 1: '△同歩 takes, and your bishop is blocked.' },
-            branches: [
-              {
-                kind: 'main',
-                moves: '2g2f',
-                notes: { 0: '▲２六歩と、別の場所から駒を使います。歩一枚の損なら、まだ十分に戦えます。' },
-                notesEn: { 0: '▲2六歩 brings another piece into play. One pawn down is nothing to worry about here.' },
-                comment: '取り返さずに我慢しました。次は飛車先の歩を交換し、４四の歩は駒を集めてから狙います。',
-                commentEn: 'You held back. Trade the pawn in front of your rook next, and go after the pawn on 4d once more pieces are ready.',
-              },
-              {
-                kind: 'deviation',
-                moves: '8h4d 5c4d',
-                notes: { 0: '▲同角と取り返すと、５三の銀が待っています。', 1: '△同銀で角を取られました。' },
-                notesEn: { 0: '▲同角 recaptures, but the silver on 5c is waiting.', 1: '△同銀 takes the bishop.' },
-                punishNote: '５三の銀が４四を守っています。歩を取り返すつもりで、角を失います。',
-                punishNoteEn: 'The silver on 5c covers 4d. You wanted a pawn back and lose the bishop.',
-                comment: '一番大事な角がなくなりました。取り返す前に、その升を守っている駒を数えてください。',
-                commentEn: 'Your most important piece is gone. Before recapturing, count who guards that square.',
-              },
-            ],
+            kind: 'deviation',
+            moves: '4e4d 4c4d 8h4d 5c4d',
+            punishNote:
+              '▲４四歩は早すぎます。△同歩で歩を一枚渡し、角の道も止まります。▲同角と取り返すと、５三の銀に角まで取られます。先に▲３六歩と隣の歩を進めます。',
+            punishNoteEn:
+              '▲4四歩 is too early. △同歩 wins a pawn and blocks the bishop, and if ▲同角 takes it back, the silver on 5c takes the bishop. Advance the next pawn with ▲3六歩 first.',
+            notes: {
+              0: '▲４四歩と、応援がそろう前に突きました。',
+              1: '△同歩と取られ、角の道も止まりました。',
+              2: '▲同角と取り返すと、５三の銀が待っています。',
+              3: '△同銀で角を取られました。',
+            },
+            notesEn: {
+              0: '▲4四歩 pushes before any help has arrived.',
+              1: '△同歩 takes, and the bishop is blocked.',
+              2: '▲同角 recaptures, but the silver on 5c is waiting.',
+              3: '△同銀 takes the bishop.',
+            },
+            comment: '一番大事な角がなくなりました。取り返す前に、その升を守っている駒を数えてください。',
+            commentEn: 'Your most important piece is gone. Before recapturing, count who guards that square.',
           },
         ],
       },

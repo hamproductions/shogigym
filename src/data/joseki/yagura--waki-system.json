@@ -89,8 +89,8 @@
                       "kind": "main",
                       "note": "▲７七銀。８六を守ります。飛車が前へ出てきても、銀で取り返せます。",
                       "noteEn": "▲7七銀 guards 8f. If the rook comes forward, the silver can take back.",
-                      "ask": "後手の飛車の前の歩は、まだ伸びてきます。飛車が来る升を先に守れる場所へ、駒を進めてください。",
-                      "askEn": "The pawn in front of Gote’s rook will keep coming. Get a piece to where it guards the rook’s landing square first.",
+                      "ask": "後手の飛車の前の歩は、まだ伸びてきます。動き始めた守りの駒をもう一つ進め、飛車が来る升を先に守ってください。",
+                      "askEn": "The pawn in front of Gote’s rook will keep coming. Move the guard you already started one more step, so that it covers the rook’s landing square in time.",
                       "child": {
                        "id": "n_6",
                        "sfen": "lnsgkgsnl/1r5b1/p2ppp1pp/1pp3p2/9/2PP5/PPS1PPPPP/1B5R1/LN1GKGSNL w - 1",
@@ -317,8 +317,8 @@
                                                                                                     "kind": "main",
                                                                                                     "note": "▲３七銀。４六の角を支える駒が二枚になりました。交換になれば、銀が前へ出られます。",
                                                                                                     "noteEn": "▲3七銀. Two pieces now support the bishop on 4f. If the bishops are traded, the silver can step forward.",
-                                                                                                    "ask": "角どうしがにらみ合っています。交換されたときに前へ出られる駒を、近くに用意してください。",
-                                                                                                    "askEn": "The bishops are staring at each other. Bring up a piece that can step forward if they are traded.",
+                                                                                                    "ask": "角どうしがにらみ合っています。歩を突いて空けた升へ、交換されたら取り返しながら前へ出られる駒を進めてください。",
+                                                                                                    "askEn": "The bishops are staring at each other. Use the square your pawn move cleared for a piece that can take back and step forward if they are traded.",
                                                                                                     "child": {
                                                                                                      "id": "nb0_19",
                                                                                                      "sfen": "ln5nl/1r1s2gk1/p2p1gspp/1ppbppp2/9/2PPPBPP1/PPSG1PS1P/1KG4R1/LN5NL w - 1",
@@ -440,18 +440,18 @@
                                                                                                                                 "sfen": "l6nl/1r4gk1/p1n+Bg1spp/2ppppp2/1p5P1/2PPP1P2/PPSG1PS1P/1KG4R1/LN5NL b Sb 1",
                                                                                                                                 "branches": [
                                                                                                                                  {
-                                                                                                                                  "usi": "6c7c",
+                                                                                                                                  "usi": "6c5c",
                                                                                                                                   "kind": "main",
-                                                                                                                                  "note": "▲７三馬。逃げながら桂も取り、今度は８二の飛車に当たっています。",
-                                                                                                                                  "noteEn": "▲7三馬 escapes, takes a knight as well, and now attacks the rook on 8b.",
-                                                                                                                                  "ask": "追われました。ただ逃げずに、逃げながら取れるものを探してください。",
-                                                                                                                                  "askEn": "You are being chased. Running is not enough: find something to take on the way.",
+                                                                                                                                  "note": "▲同馬。追ってきた金にも守りがいません。逃げずに、そのまま取ります。",
+                                                                                                                                  "noteEn": "▲同馬. The gold that came to chase has no protection either, so the horse takes it instead of running.",
+                                                                                                                                  "ask": "追われました。逃げる前に、追ってきた駒を守っている味方が後手にいるか確かめてください。",
+                                                                                                                                  "askEn": "You are being chased. Before you run, check whether any Gote piece protects the one that is chasing you.",
                                                                                                                                   "child": {
                                                                                                                                    "id": "nb0b0b0b0b1_3",
-                                                                                                                                   "sfen": "l6nl/1r4gk1/p1+B1g1spp/2ppppp2/1p5P1/2PPP1P2/PPSG1PS1P/1KG4R1/LN5NL w SNb 1",
+                                                                                                                                   "sfen": "l6nl/1r4gk1/p1n1+B1spp/2ppppp2/1p5P1/2PPP1P2/PPSG1PS1P/1KG4R1/LN5NL w GSb 1",
                                                                                                                                    "branches": [],
-                                                                                                                                   "comment": "銀と桂を得しました。道をふさぐ駒にも守りが必要です。次は飛車を狙いながら、馬の安全も確かめて進めます。",
-                                                                                                                                   "commentEn": "Sente has won a silver and a knight. A piece that blocks a line needs protection too. Next, keep attacking the rook while making sure the horse stays safe."
+                                                                                                                                   "comment": "銀と金を得しました。道をふさぐ駒にも、追いかける駒にも守りが必要です。△３一角と馬に当てられたら、▲６三馬と寄って７三の桂も狙います。",
+                                                                                                                                   "commentEn": "Sente has won a silver and a gold. A piece that blocks a line or gives chase needs protection too. If △3一角 attacks the horse, step over with ▲6三馬 and aim at the knight on 7c."
                                                                                                                                   }
                                                                                                                                  }
                                                                                                                                 ]
@@ -754,8 +754,8 @@
                                                                                                                       "kind": "main",
                                                                                                                       "note": "▲同金。角をただで取りました。先手の持ち駒は角二枚です。",
                                                                                                                       "noteEn": "▲同金 takes the bishop for nothing. Sente now holds two bishops.",
-                                                                                                                      "ask": "成られても慌てません。飛び込んできた升を守っているのはだれですか？",
-                                                                                                                      "askEn": "It promoted, but stay calm. Who guards the square it jumped to?",
+                                                                                                                      "ask": "成られても慌てません。前へ出た銀はそのまま残して、飛び込んできた駒を取ってください。",
+                                                                                                                      "askEn": "It promoted, but stay calm. Leave your advanced silver where it is, and take the intruder.",
                                                                                                                       "child": {
                                                                                                                        "id": "nb0b2_5",
                                                                                                                        "sfen": "ln5nl/1r1s2gk1/p2p1gspp/1pp1ppp2/9/2PPPSPP1/PPS1GP2P/1KG3R2/LN5NL w 2B 1",

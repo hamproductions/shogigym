@@ -37,10 +37,10 @@ export default {
   line: {
     moves: '7g7f 3c3d 6g6f 8c8d 7i7h 8d8e 8h7g',
     asks: {
-      6: '後手は次に８筋の歩をぶつけ、飛車を前へ出すつもりです。飛車が出てきたら取り返せる形にしてください。',
+      6: '後手は次に８筋の歩をぶつけ、飛車を前へ出すつもりです。飛車が出てきたら取り返せるように、７八の銀は残して、別の駒を使ってください。',
     },
     asksEn: {
-      6: 'They want to trade pawns on the eighth file and bring the rook forward. Set things up so that you can take that rook if it comes.',
+      6: 'They want to trade pawns on the eighth file and bring the rook forward. Leave the silver on 7h and use another piece, so that you can take that rook if it comes.',
     },
     notes: {
       0: '▲７六歩。角の前の歩を突いて、角の通り道を作ります。',
@@ -66,11 +66,11 @@ export default {
         moves: '2b3c 2h6h 5a4b 5i4h 4b3b 4h3h 3b2b 3h2h 6a5b 3i3h 3a3b 4g4f 4c4d',
         asks: {
           9: '玉が隅に着きました。戦いを始める前に、玉の横に守りを足してください。',
-          11: '後手の玉は囲いに入りました。その玉に近い筋で、攻めの準備を始めてください。',
+          11: '後手の玉は囲いに入りました。その玉に近い４筋で、攻めの準備を始めてください。',
         },
         asksEn: {
           9: 'Your king has reached its corner. Before you start a fight, add a defender beside it.',
-          11: 'Gote’s king has settled in. Start preparing an attack on a file close to it.',
+          11: 'Gote’s king has settled in. Start preparing an attack on the fourth file, close to it.',
         },
         notes: {
           0: '△３三角。角が２二から離れ、玉が入る場所ができました。',
@@ -145,10 +145,10 @@ export default {
                         kind: 'main',
                         moves: '4e4h',
                         asks: {
-                          0: '前に出た駒が歩に追われました。その歩を取っても安全かどうか、後ろの守りを確かめてから動いてください。',
+                          0: '前に出た駒が歩に追われました。その歩の後ろの守りを確かめ、取れないなら元の場所まで引いてください。',
                         },
                         asksEn: {
-                          0: 'A pawn chases your advanced piece. Check what stands behind that pawn before you decide to take it.',
+                          0: 'A pawn chases your advanced piece. Check what stands behind that pawn. If you cannot take it, go all the way back to where you came from.',
                         },
                         notes: {
                           0: '▲４八飛。元の場所まで引きます。盤上の歩が持ち駒の歩に変わったので、好きな場所に打てる歩が一枚できました。',
@@ -187,9 +187,9 @@ export default {
                               5: '▲3七桂 covers 4e. When pawns meet on the fourth file again, rook and knight attack together.',
                             },
                             comment:
-                              '飛車は無事に戻り、歩を一枚持ち、銀と桂も前へ出ました。次は▲１六歩や▲５八金で玉のまわりを整えます。４筋が開くと後手の角も動けるようになるので、角の行き先を確かめてから、もう一度攻めます。',
+                              '飛車は無事に戻り、歩を一枚持ち、銀と桂も前へ出ました。次は▲１六歩や▲５八金左で玉のまわりを整えます。４筋が開くと後手の角も動けるようになるので、角の行き先を確かめてから、もう一度攻めます。',
                             commentEn:
-                              'The rook is safely home, Sente has a pawn in hand, and the silver and knight have come forward. Next, tidy up around the king with ▲1六歩 and ▲5八金. Opening the fourth file also frees Gote’s bishop, so check where it could jump before attacking again.',
+                              'The rook is safely home, Sente has a pawn in hand, and the silver and knight have come forward. Next, tidy up around the king with ▲1六歩 and ▲5八金左. Opening the fourth file also frees Gote’s bishop, so check where it could jump before attacking again.',
                           },
                           {
                             kind: 'alt',
@@ -242,11 +242,11 @@ export default {
                     moves: '3c6f 7g6f P*4d 6f4d',
                     asks: {
                       1: '歩を一枚取られました。その歩を見張っていた駒を思い出してください。',
-                      3: '王手をさえぎった歩が、強い駒にも当たっています。この歩を守る駒は残っていますか？',
+                      3: '王手をさえぎった歩が、強い駒にも当たっています。守る駒が残っていないのを確かめ、もう一度王手になるように取ってください。',
                     },
                     asksEn: {
                       1: 'A pawn was taken. Remember which piece was watching over it.',
-                      3: 'The pawn that blocked your check also attacks a strong piece. Does anything still protect that pawn?',
+                      3: 'The pawn that blocked your check also attacks a strong piece. Make sure nothing protects it, then take it so that you give check again.',
                     },
                     notes: {
                       0: '△６六角。道が開いたので、角で歩を取りに来ました。でも、この歩は７七の角が守っています。',
@@ -278,13 +278,13 @@ export default {
                 },
                 notes: {
                   0: '△７四歩。４筋の歩には構わず、７筋で攻める準備をしました。',
-                  1: '▲４四歩。歩を取りました。次は▲４三歩成と、と金（金と同じ動きになった歩）を作る狙いです。',
+                  1: '▲４四歩。歩を取り、後手玉の近くまで進みました。後ろには飛車がいるので、取り返しにきた駒を狙えます。',
                   2: '△同角。角で取り返したつもりですが、４筋の奥には先手の飛車がいます。',
                   3: '▲同飛。角を取りました。先に飛車を４筋へ回しておいた効果です。',
                 },
                 notesEn: {
                   0: '△7四歩 ignores the contact on the fourth file and prepares play on the seventh.',
-                  1: '▲4四歩 takes a pawn. The next idea is ▲4三歩成, making a tokin, a promoted pawn that moves like a gold.',
+                  1: '▲4四歩 takes a pawn and stands close to Gote’s king. The rook is behind it, so whatever recaptures becomes a target.',
                   2: '△同角 recaptures with the bishop, but Sente’s rook stands on the same file.',
                   3: '▲同飛 takes the bishop. This is why the rook moved to the fourth file first.',
                 },

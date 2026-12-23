@@ -302,9 +302,9 @@ export default {
               4: '△8三飛 saves the rook but cannot guard 5c as well.',
               5: '▲5三角成 takes a pawn and makes a horse, a promoted bishop, close to the king.',
             },
-            comment: '玉の近くに馬ができ、歩も得しました。金で追われたら、馬を７五や３五へ引きます。広い場所にいる馬は、攻めにも守りにも働きます。',
+            comment: '玉の近くに馬ができ、歩も得しました。金で追われたら、馬を７五へ引きます。広い場所にいる馬は、攻めにも守りにも働きます。',
             commentEn:
-              'Sente has a horse close to the king and an extra pawn. If a gold chases it, bring the horse back to 7e or 3e. In open space it works for attack and defense.',
+              'Sente has a horse close to the king and an extra pawn. If a gold chases it, bring the horse back to 7e. In open space it works for attack and defense.',
           },
         ],
       },

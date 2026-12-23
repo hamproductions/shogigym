@@ -64,13 +64,13 @@ export default {
     },
     asks: {
       2: '角どうしが向かい合っています。まだ交換はしたくありません。ゆっくり囲う時間を作ってください。',
-      6: '後手は８筋から来ます。飛車が出てくる前に、その筋と６筋の歩を一枚で守れる場所を探してください。',
+      6: '後手は８筋から来ます。動き始めた守りの駒をもう一つ進め、その筋と６筋の歩を一枚で守ってください。',
       14: '前に出ている６筋の歩を、玉の近くからも支えたいところです。右から来た駒を壁に加えてください。',
       16: '壁はできましたが、玉の部屋に先客がいます。その駒にどいてもらってください。',
     },
     asksEn: {
       2: 'The bishops stand face to face. You do not want a trade yet. Buy time to build your castle.',
-      6: 'Gote will come down the eighth file. Before the rook arrives, find one spot that guards that file and your sixth-file pawn together.',
+      6: 'Gote will come down the eighth file. Move the guard you already started one more step, so that it covers that file and your sixth-file pawn together.',
       14: 'Your advanced pawn on the sixth file wants support from near the king. Add the piece that came from the right to the wall.',
       16: 'The wall is up, but someone is sitting in the king’s room. Ask that piece to move out.',
     },
@@ -407,12 +407,12 @@ export default {
         asks: {
           1: 'いきなり歩がぶつかりました。後手の角がこちらまで届くかを見て、届かないなら得をしてください。',
           3: '角道が開き、銀に当たりました。守りの数を数えてください。足りていれば、自分の攻めを進める番です。',
-          5: '王手です。でも、さっき数えた守りの駒が残っています。',
+          5: '王手です。さっき数えた守りの駒のうち、壁の金を動かさずに取れるのはどれですか？',
         },
         asksEn: {
           1: 'Pawns meet all of a sudden. See whether Gote’s bishop reaches your side. If it does not, go ahead and gain something.',
           3: 'The diagonal opened and your silver is attacked. Count its guards. If there are enough, spend your turn on your own attack.',
-          5: 'Check! But the guards you counted a moment ago are still there.',
+          5: 'Check! Of the guards you counted, which one can take back without moving a gold of your wall?',
         },
         comment: '歩を一枚得し、銀と引き換えに角も手に入れました。次は▲５七角から玉を囲いに入れ、安全になってから持ち駒の角を使います。',
         commentEn:

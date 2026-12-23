@@ -69,10 +69,10 @@ export default {
         kind: 'main',
         moves: '2b3c',
         asks: {
-          0: '先手は次に２筋の歩をぶつけ、飛車を前へ出すつもりです。飛車が出てきたら取り返せる形にしてください。',
+          0: '先手は次に２筋の歩をぶつけ、飛車を前へ出すつもりです。銀は動かさずに、飛車が出てきたら取り返せる形にしてください。',
         },
         asksEn: {
-          0: 'Sente will push a pawn into yours on the second file and bring the rook forward. Set things up so that you can take that rook.',
+          0: 'Sente will push a pawn into yours on the second file and bring the rook forward. Leave your silver where it is, and set things up so that you can take that rook.',
         },
         notes: {
           0: '△３三角。２四に角を利かせます。▲２四歩△同歩▲同飛と来たら、△同角で飛車を取れます。',
@@ -139,10 +139,10 @@ export default {
                         kind: 'main',
                         moves: '4i5h 6a5b 6g6f 7c7d 3i4h 6c6d 5g5f 9c9d 4h5g 5c5d 9g9f 1c1d 1g1f 8c8d',
                         asks: {
-                          9: '先手の銀が中央に並びました。真ん中へ出てこられないように抑えてください。',
+                          9: '先手の銀が中央に並びました。いちばん安い駒で、真ん中へ出てこられないように抑えてください。',
                         },
                         asksEn: {
-                          9: 'Sente’s silver has lined up in the center. Keep it from stepping into the middle of the board.',
+                          9: 'Sente’s silver has lined up in the center. Use your cheapest piece to keep it from stepping into the middle of the board.',
                         },
                         notes: {
                           0: '▲５八金。金を中央へ寄せて守りを固めました。',
@@ -224,12 +224,12 @@ export default {
                         moves: '7g3c+ 2a3c 2e2d 2c2d 2h2d P*2c 2d2h 5a6b',
                         asks: {
                           1: '角を取り返してください。今度は、さっき上げた守りの駒が、打ち込まれやすい升を見張っています。',
-                          5: '飛車が目の前まで来ました。手に入れたいちばん安い駒で壁を作り、これ以上近寄らせないでください。',
+                          5: '飛車が目の前まで来ました。手に入れたいちばん安い駒を、飛車のすぐ前に打って止めてください。',
                           7: '攻めは止まりました。後回しにしていた仕事を始めてください。',
                         },
                         asksEn: {
                           1: 'Take the bishop back. This time the defender you moved up last watches the square where a bishop could be dropped.',
-                          5: 'The rook has come right up to your camp. Build a wall with the cheapest piece you have won, so it cannot come any closer.',
+                          5: 'The rook has come right up to your camp. Drop the cheapest piece you have won right in front of it, so it cannot come any closer.',
                           7: 'The attack has stopped. Start the job you had put off until now.',
                         },
                         notes: {

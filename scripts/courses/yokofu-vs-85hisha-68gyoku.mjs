@@ -86,10 +86,10 @@ export default {
           0: '▲6八玉 moves next to the gold on 7h and firms up the left. The right side gets thinner, so a pawn and the bishop will guard it. ▲2四飛 first is a safer choice.',
         },
         asks: {
-          0: '後手の飛車が動き出す前に、いちばん大事な駒を、左の守りの駒へ近づけてください。',
+          0: '後手の飛車が動き出す前に、いちばん大事な駒を、左の守りの駒のすぐ横へ寄せてください。',
         },
         asksEn: {
-          0: 'Before Gote’s rook starts moving, bring your most important piece closer to the defender on your left.',
+          0: 'Before Gote’s rook starts moving, bring your most important piece right beside the defender on your left.',
         },
         branches: [
           {
@@ -106,10 +106,10 @@ export default {
               2: '△2七歩 drops another pawn against the block. The threat is △2八歩成.',
             },
             asks: {
-              1: '飛車が、あなたの陣地の奥まで見通しています。得した駒で道をふさいでください。',
+              1: '飛車が、あなたの陣地の奥まで見通しています。得した駒を使い、銀が後ろから支える場所で道をふさいでください。',
             },
             asksEn: {
-              1: 'The rook sees deep into your camp. Block the road with the piece you won.',
+              1: 'The rook sees deep into your camp. Block the road with the piece you won, on a square your silver supports.',
             },
             branches: [
               {
@@ -140,10 +140,10 @@ export default {
                       1: '▲1六角 hits the rook on 2e and the pawn on 2g together, the two pieces that came to attack.',
                     },
                     asks: {
-                      1: '強い駒が手に入りました。攻めてきた二枚を、一度に狙える場所へ打ってください。',
+                      1: '強い駒が手に入りました。飛車があとで引く３六は空けたまま、攻めてきた二枚を一度に狙える場所へ打ってください。',
                     },
                     asksEn: {
-                      1: 'You have a strong piece in hand. Drop it where it hits both of the attackers at once.',
+                      1: 'You have a strong piece in hand. Drop it where it hits both of the attackers at once, but keep 3f free for your rook to retreat to later.',
                     },
                     branches: [
                       {
@@ -178,13 +178,13 @@ export default {
                               6: '▲2七角 takes the pawn that had been aiming at 2h all along. The right side is safe now.',
                             },
                             asks: {
-                              0: '飛車は逃げながら、角のいなくなった側を狙っています。欲しい歩がありますが、先に道を閉じてください。',
+                              0: '飛車は逃げながら、角のいなくなった側を狙っています。欲しい歩がありますが、持ち駒は使わずに、先に道を閉じてください。',
                               2: '強い駒が銀に追われました。味方の斜めの道をふさがない場所まで引いてください。',
                               4: '左側の守りはできています。まだ働いていない駒を使って、もう一度飛車を追ってください。',
                               6: '飛車が離れ、あなたの番です。ずっと邪魔だった駒を、ここで片づけてください。',
                             },
                             asksEn: {
-                              0: 'The rook ran, and now it aims at the side your bishop left. You want that pawn, but close the road first.',
+                              0: 'The rook ran, and now it aims at the side your bishop left. You want that pawn, but close the road first, without spending anything from your hand.',
                               2: 'A silver chases your strong piece. Step back to a square where it does not block your own diagonal.',
                               4: 'Your left side is firm. Chase the rook once more with a piece that has not worked yet.',
                               6: 'The rook has backed off and it is your turn. Now clear away the piece that has been bothering you all along.',
@@ -353,12 +353,12 @@ export default {
                 },
                 asks: {
                   0: '守りのない歩が目の前にいます。でも、後手の飛車は何を狙っていますか？先にその道を閉じてください。',
-                  2: '今度は反対側へ回ってきました。同じように入口をふさいでください。',
+                  2: '今度は反対側へ回ってきました。同じように、銀が支える場所で入口をふさいでください。',
                   4: '左右とも入口が閉じました。待たせておいた獲物を取ってください。',
                 },
                 asksEn: {
                   0: 'A pawn stands there with no protection. But what is Gote’s rook aiming at? Close that road first.',
-                  2: 'Now the rook has swung to the other side. Shut the entrance there too.',
+                  2: 'Now the rook has swung to the other side. Shut the entrance there too, on a square a silver supports.',
                   4: 'Both entrances are closed. Collect the prize that has been waiting for you.',
                 },
                 comment: '歩を二枚得し、どちらの入口も閉じています。次は▲７七桂と、左側で眠っている桂を使います。',
@@ -410,11 +410,11 @@ export default {
             },
             asks: {
               1: '後手は守りを固めました。取った歩を持ったまま、前へ出た駒を安全な場所へ帰してください。',
-              3: '右側は、もう強い駒が見張っています。いちばん大事な駒を、左の守りの駒へ近づけてください。',
+              3: '右側は、もう強い駒が見張っています。いちばん大事な駒を、左の守りの駒のすぐ横へ寄せてください。',
             },
             asksEn: {
               1: 'Gote has strengthened the defense. Keep the pawn you won and bring your advanced piece back to safety.',
-              3: 'A strong piece already watches your right side. Now bring your most important piece closer to the defender on your left.',
+              3: 'A strong piece already watches your right side. Now bring your most important piece right beside the defender on your left.',
             },
             comment:
               '同じ▲６八玉でも、飛車が２八にいれば右側は手薄になりません。歩を一枚得した先手が、少し指しやすい形です。次は▲３八銀と、右の銀も使い始めます。',
@@ -426,13 +426,13 @@ export default {
             moves: 'P*2c 2d2c+ 2b8h+ 7i8h',
             notes: {
               0: '△２三歩。飛車の前に歩を打って、止めにきました。でも、この歩を守る駒がいません。',
-              1: '▲２三飛成。歩を取って、龍（成った飛車）ができました。すぐ前の２二の角にも当たっています。',
+              1: '▲同飛成。歩を取って、龍（成った飛車）ができました。すぐ前の２二の角にも当たっています。',
               2: '△８八角成。取られそうな角を、先に交換しました。',
               3: '▲同銀。角を取り返します。先手の龍だけが、相手の陣地の中で働いています。',
             },
             notesEn: {
               0: '△2三歩 drops a pawn in front of the rook to stop it. But nothing protects this pawn.',
-              1: '▲2三飛成 takes the pawn and makes a dragon, a promoted rook. It also attacks the bishop right in front of it on 2b.',
+              1: '▲同飛成 takes the pawn and makes a dragon, a promoted rook. It also attacks the bishop right in front of it on 2b.',
               2: '△8八角成 trades off the bishop that was about to be lost.',
               3: '▲同銀 takes back. Only Sente has a dragon, and it works inside Gote’s camp.',
             },

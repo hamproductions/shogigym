@@ -138,22 +138,22 @@ export default {
                     moves: '6f6e 6d5c 8h7g 3c4d',
                     notes: {
                       0: '▲６五歩と、銀に狙われた歩を逃がしながら角を追ってきました。',
-                      1: '△５三角と引きます。飛車の前に入りますが、５四の歩と一緒に中央の銀を後ろから支えます。',
+                      1: '△５三角と引きます。飛車の前に入りますが、６四と４四に利き、次に４四へ出る銀を支えられます。',
                       2: '▲７七銀と、玉の横にいた銀を前へ使ってきました。',
                       3: '△４四銀上。３三の銀も中央へ出て、５五の銀を支えます。３三が空いても、２筋は３二の金が見ています。',
                     },
                     notesEn: {
                       0: '▲6五歩 saves the attacked pawn and chases the bishop.',
-                      1: '△5三角 steps back. It stands in front of the rook, but behind the pawn on 5d it backs up the center.',
+                      1: '△5三角 steps back. It stands in front of the rook, but it covers 6d and 4d and can support a second silver coming to 4d.',
                       2: '▲7七銀 brings the silver beside the king into play.',
                       3: '△4四銀上 sends the other silver to the center to support the one on 5e. The gold on 3b still watches the second file.',
                     },
                     asks: {
-                      1: '大駒が歩で追われました。中央へ出た味方を後ろから支えられる場所はどこですか？',
+                      1: '大駒が歩で追われました。中央の銀のすぐ後ろ、６四と４四の両方に利く引き場所はどこですか？',
                       3: '中央を押さえました。２筋にいる駒も使って、この形をさらに厚くするには？',
                     },
                     asksEn: {
-                      1: 'A pawn chases your big piece. Where can it stand behind the piece you sent to the center?',
+                      1: 'A pawn chases your big piece. Where can it step back and still cover both 6d and 4d, just behind your central silver?',
                       3: 'You hold the center. How do you use a piece from the second file side to make it stronger?',
                     },
                     comment: '歩を一枚得して、二枚の銀が中央で支え合っています。次は△５一飛や△７二金で陣形を整え、△６四歩と６筋でもぶつけます。',
@@ -323,10 +323,10 @@ export default {
           3: '△3三銀 guards the second file as planned. Gote still holds a bishop in hand.',
         },
         asks: {
-          1: '打たれた角は、左側の歩を取って成ろうとしています。その場所を守る手はどれですか？',
+          1: '打たれた角は、左側の歩を取って成ろうとしています。金を玉のそばに残したまま、その場所を守る手はどれですか？',
         },
         asksEn: {
-          1: 'The dropped bishop wants to take a pawn on the left and promote. Which move guards that square?',
+          1: 'The dropped bishop wants to take a pawn on the left and promote. Keep your golds beside the king. Which move guards that square?',
         },
         comment: '相手の狙いを一手で受けました。角を持っているのは後手だけなので、先手の駒組みにすきができたら打ち込めます。',
         commentEn: 'One move stopped the threat. Only Gote still has a bishop to drop, so any hole in Sente’s camp becomes a target.',

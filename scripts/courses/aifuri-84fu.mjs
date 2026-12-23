@@ -143,11 +143,11 @@ export default {
                         moves: '6b7a 8h8f',
                         notes: {
                           0: '△７一玉。玉を銀のそばへ逃がしました。８六の歩は助けられません。',
-                          1: '▲同飛。歩を取りながら前へ出て、持ち歩が二枚になりました。角は７七に残っています。',
+                          1: '▲８六飛。歩を取りながら前へ出て、持ち歩が二枚になりました。角は７七に残っています。',
                         },
                         notesEn: {
                           0: '△7一玉 tucks the king beside the silver. The pawn on 8f cannot be saved.',
-                          1: '▲同飛 takes the pawn while moving forward. Sente has two pawns in hand, and the bishop is still on 7g.',
+                          1: '▲8六飛 takes the pawn while moving forward. Sente has two pawns in hand, and the bishop is still on 7g.',
                         },
                         asks: {
                           1: '相手は玉を逃がしました。待っていた歩を取りながら、前へ出てください。',

@@ -58,12 +58,12 @@ export default {
       12: '▲5六歩 chases the bishop with a pawn. It also empties 5g, so the bishop on 7i gets an open line.',
     },
     asks: {
-      6: '後手の飛車の前の歩は、まだ伸びてきます。飛車が来る升を先に守れる場所へ、駒を進めてください。',
+      6: '後手の飛車の前の歩は、まだ伸びてきます。動き始めた守りの駒をもう一つ進め、飛車が来る升を先に守ってください。',
       10: '玉の部屋を空けたいところです。奥で動けない駒を、右側へ出られる斜めの道に乗せ替えてください。',
       12: '後手の角が中央まで出てきました。安い駒で追い払い、自分の角の道も同じ手で開けてください。',
     },
     asksEn: {
-      6: 'The pawn in front of Gote’s rook will keep coming. Get a piece to where it guards the rook’s landing square first.',
+      6: 'The pawn in front of Gote’s rook will keep coming. Move the guard you already started one more step, so that it covers the rook’s landing square in time.',
       10: 'Free the king’s room. Move the piece stuck in the corner onto a diagonal that leads to the right side.',
       12: 'Gote’s bishop has come to the center. Chase it with something cheap, and open your own bishop’s line in the same move.',
     },
@@ -105,13 +105,13 @@ export default {
           1: '左側に玉の部屋ができてきました。通り道が味方の駒でふさがる前に、出発してください。',
           11: '壁の最後の一枚です。前へ出ている６筋の歩を支えながら、銀と並ぶ場所へ進めてください。',
           13: '囲いは先手のほうが先にできました。後手の角とにらみ合い、いつでも交換できる立場になってください。',
-          19: '角どうしがにらみ合っています。交換されたときに前へ出られる駒を、近くに用意してください。',
+          19: '角どうしがにらみ合っています。歩を突いて空けた升へ、交換されたら取り返しながら前へ出られる駒を進めてください。',
         },
         asksEn: {
           1: 'A room for the king is taking shape on the left. Set off before one of your own pieces blocks the way.',
           11: 'One last piece for the wall. Support the advanced pawn on the sixth file and line up with the silver.',
           13: 'Your castle is finished first. Stand up to Gote’s bishop, so that you can trade whenever you like.',
-          19: 'The bishops are staring at each other. Bring up a piece that can step forward if they are traded.',
+          19: 'The bishops are staring at each other. Use the square your pawn move cleared for a piece that can take back and step forward if they are traded.',
         },
         branches: [
           {
@@ -196,30 +196,31 @@ export default {
                       },
                       {
                         kind: 'alt',
-                        moves: '6b6c 5b6c+ 4c5c 6c7c',
+                        moves: '6b6c 5b6c+ 4c5c 6c5c',
                         notes: {
                           0: '△６三銀。銀で７四への道をふさぎました。でも、この銀を守っている駒がいません。',
                           1: '▲同角成。守りのない銀をただで取り、馬（成った角）ができました。',
                           2: '△５三金。金で馬を追い払いにきました。',
-                          3: '▲７三馬。逃げながら桂も取り、今度は８二の飛車に当たっています。',
+                          3: '▲同馬。追ってきた金にも守りがいません。逃げずに、そのまま取ります。',
                         },
                         notesEn: {
                           0: '△6三銀 blocks the way to 7d. But nothing protects this silver.',
                           1: '▲同角成 takes the unprotected silver for nothing and becomes a horse, a promoted bishop.',
                           2: '△5三金 tries to chase the horse away with a gold.',
-                          3: '▲7三馬 escapes, takes a knight as well, and now attacks the rook on 8b.',
+                          3: '▲同馬. The gold that came to chase has no protection either, so the horse takes it instead of running.',
                         },
                         asks: {
                           1: '道をふさがれました。ふさいだ駒を守っている味方が、後手にいるか確かめてください。',
-                          3: '追われました。ただ逃げずに、逃げながら取れるものを探してください。',
+                          3: '追われました。逃げる前に、追ってきた駒を守っている味方が後手にいるか確かめてください。',
                         },
                         asksEn: {
                           1: 'Your way out was blocked. Check whether any Gote piece protects the blocker.',
-                          3: 'You are being chased. Running is not enough: find something to take on the way.',
+                          3: 'You are being chased. Before you run, check whether any Gote piece protects the one that is chasing you.',
                         },
-                        comment: '銀と桂を得しました。道をふさぐ駒にも守りが必要です。次は飛車を狙いながら、馬の安全も確かめて進めます。',
+                        comment:
+                          '銀と金を得しました。道をふさぐ駒にも、追いかける駒にも守りが必要です。△３一角と馬に当てられたら、▲６三馬と寄って７三の桂も狙います。',
                         commentEn:
-                          'Sente has won a silver and a knight. A piece that blocks a line needs protection too. Next, keep attacking the rook while making sure the horse stays safe.',
+                          'Sente has won a silver and a gold. A piece that blocks a line or gives chase needs protection too. If △3一角 attacks the horse, step over with ▲6三馬 and aim at the knight on 7c.',
                       },
                     ],
                   },
@@ -342,12 +343,12 @@ export default {
             asks: {
               1: '角を取られました。取り返せる駒は二枚あります。取り返しながら前へ出て得をするのは、どちらですか？',
               3: '大きな駒が狙われました。逃げる場所を選べば、打ち込んできた駒を逆に攻められます。相手の逃げ道も見てください。',
-              5: '成られても慌てません。飛び込んできた升を守っているのはだれですか？',
+              5: '成られても慌てません。前へ出た銀はそのまま残して、飛び込んできた駒を取ってください。',
             },
             asksEn: {
               1: 'Your bishop was taken. Two pieces can take back. Which one also gains a step forward?',
               3: 'A big piece of yours is attacked. Pick an escape that attacks the intruder in return, and look at where it could run.',
-              5: 'It promoted, but stay calm. Who guards the square it jumped to?',
+              5: 'It promoted, but stay calm. Leave your advanced silver where it is, and take the intruder.',
             },
             comment: '角を一枚得しました。角を交換したあとは、自分の陣地で打ち込まれそうな場所を見ておきます。入られても、出口をふさげば捕まえられます。',
             commentEn:

@@ -89,12 +89,12 @@ export default {
               5: '▲4六歩 empties 4g for the silver. Later this pawn can go on to 4e and lead the attack.',
             },
             asks: {
-              1: '角がいなくなり、左側の守りが薄くなりました。後手の飛車が来る前に、止める駒を用意してください。',
-              5: '右の銀を真ん中へ運びたいのに、通り道がふさがっています。先に道を空けてください。',
+              1: '角がいなくなり、左側の守りが薄くなりました。後手の飛車が来る前に、８六を見張る駒を用意してください。',
+              5: '右の銀を４七から真ん中へ運びたいのに、通り道がふさがっています。先に道を空けてください。',
             },
             asksEn: {
-              1: 'Your bishop is gone and your left side is thin. Bring up a piece that will stop Gote’s rook before it comes.',
-              5: 'You want the right silver in the middle, but its path is blocked. Clear the way first.',
+              1: 'Your bishop is gone and your left side is thin. Bring up a piece that watches 8f before Gote’s rook comes.',
+              5: 'You want to bring the right silver to the middle by way of 4g, but its path is blocked. Clear the way first.',
             },
             branches: [
               {
@@ -146,12 +146,12 @@ export default {
                     },
                     asks: {
                       0: '形ができて、攻めたくなる場面です。でも後手は角を打てます。先に、いちばん大事な駒を戦場から離してください。',
-                      2: '角を打たれそうな隙間が、玉のそばに残っています。守りの駒で埋めてください。',
+                      2: '角を打たれそうな隙間が、玉の左側に残っています。守りの駒で埋めてください。',
                       6: '守りは整いました。右側で眠っている駒のために、前へ出る場所を作ってください。',
                     },
                     asksEn: {
                       0: 'Your pieces are ready and you want to attack. But Gote can drop a bishop. First move your most important piece away from the battle.',
-                      2: 'There is still a gap beside your king where a bishop could land. Fill it with a defender.',
+                      2: 'There is still a gap to the left of your king where a bishop could land. Fill it with a defender.',
                       6: 'Your defense is ready. One piece on the right is still asleep: make room for it to come out.',
                     },
                     comment: '攻めの銀が真ん中に座り、玉と金も整いました。ここからは、桂を加えて４筋を攻める手と、先に２筋の歩を交換する手があります。',
@@ -168,10 +168,10 @@ export default {
                           0: '▲3七桂. A pawn, a silver and a knight now all reach 4e. When pieces meet there, the side with more support comes out ahead.',
                         },
                         asks: {
-                          0: '次は４筋で歩をぶつけたいところです。その前に、応援に来られる駒を一枚増やしてください。',
+                          0: '次は４筋で歩をぶつけたいところです。その前に、ぶつかる４五へ力が届く駒を一枚増やしてください。',
                         },
                         asksEn: {
-                          0: 'You want pawns to meet on the fourth file next. Before that, add one more piece that can support you there.',
+                          0: 'You want pawns to meet on the fourth file next. Before that, add one more piece that reaches 4e, where they will meet.',
                         },
                         branches: [
                           {
@@ -240,7 +240,7 @@ export default {
                                   3: '△２三歩。後手は、その歩をすぐ守りに使いました。',
                                   4: '▲２九飛。桂が跳ねて空いた、いちばん下まで引きます。ここなら、角を打たれて追い回されにくくなります。',
                                   5: '△７三桂。後手も桂を使い始めました。',
-                                  6: '▲４五歩。銀と桂に支えられた歩が前へ出ました。次に▲４四歩とぶつければ、玉の正面から攻められます。',
+                                  6: '▲４五歩。銀と桂に支えられた歩が前へ出ました。後手玉の正面に、攻めの足場ができました。',
                                 },
                                 notesEn: {
                                   0: '▲2四歩. Before the armies meet, Sente picks up a pawn to keep in hand.',
@@ -249,7 +249,7 @@ export default {
                                   3: '△2三歩. Gote spends that pawn on defense at once.',
                                   4: '▲2九飛 drops to the bottom rank, which the knight has left. A dropped bishop finds it hard to chase the rook there.',
                                   5: '△7三桂 brings Gote’s knight into play.',
-                                  6: '▲4五歩 advances with a silver and a knight behind it. Next, ▲4四歩 can strike right in front of Gote’s king.',
+                                  6: '▲4五歩 advances with a silver and a knight behind it. Sente has a foothold right in front of Gote’s king.',
                                 },
                                 asks: {
                                   0: '同じ形で向かい合いました。ぶつかる前に、後で攻めに使える小さな駒を手に入れておいてください。',
@@ -259,9 +259,9 @@ export default {
                                   0: 'You face each other with the same setup. Before the clash, pick up a small piece that will help the attack later.',
                                   6: 'You have something in hand and your rook is safe. Send your front runner to the square that three of your pieces support.',
                                 },
-                                comment: '同じ形でも、歩を持っているのは先手だけです。次は▲４四歩と玉の正面でぶつけ、持ち歩を続けて使います。',
+                                comment: '同じ形でも、歩を持っているのは先手だけです。次は▲７五歩と桂の前の歩にぶつけ、桂を攻めながら持ち歩を使います。',
                                 commentEn:
-                                  'The setups match, but only Sente holds a pawn. Next, strike in front of the king with ▲4四歩 and follow up with the pawn in hand.',
+                                  'The setups match, but only Sente holds a pawn. Next, strike with ▲7五歩 at the pawn in front of Gote’s knight, then use the pawn in hand against that knight.',
                               },
                               {
                                 kind: 'deviation',
@@ -334,10 +334,10 @@ export default {
                           4: '▲2八飛 goes home. Only Sente still has a pawn in hand, and from here the rook also guards its own camp.',
                         },
                         asks: {
-                          4: '前へ出た駒が歩に当てられました。攻めにも守りにも使える、安全な場所へ戻してください。',
+                          4: '進みすぎた駒が歩に追われています。途中で止まらず、初めにいた升まで一気に帰してください。',
                         },
                         asksEn: {
-                          4: 'A pawn attacks your advanced piece. Bring it back to a safe place where it helps both attack and defense.',
+                          4: 'A pawn attacks your advanced piece. Bring it all the way back to where it started, so that it helps both attack and defense.',
                         },
                         comment:
                           'どちらも歩を交換しましたが、歩を持っているのは先手だけです。次は▲３七桂と跳ね、４五で戦いが始まったら、この歩を攻めに使います。',
@@ -368,10 +368,10 @@ export default {
                           0: '▲6八玉 steps off the open diagonal, so a bishop on 1e is no longer check.',
                         },
                         asks: {
-                          0: '歩が動いて、斜めの道が一本通りました。その先に何があるかを見て、必要な手を選んでください。',
+                          0: '歩が動いて、斜めの道が一本通りました。その先にいる大事な駒を、道の上からどけてください。',
                         },
                         asksEn: {
-                          0: 'Your pawn move opened a diagonal. Look at what stands at its end, then make the move that is needed.',
+                          0: 'Your pawn move opened a diagonal. Take the important piece at its end off that line.',
                         },
                         comment: 'この後は▲７八金、▲６六歩と進めれば、本線と同じ形になります。玉を動かすのは、飛車を前へ出す前です。',
                         commentEn: 'With ▲7八金 and ▲6六歩 next, Sente reaches the same setup as the main line. The king moves before the rook goes forward.',

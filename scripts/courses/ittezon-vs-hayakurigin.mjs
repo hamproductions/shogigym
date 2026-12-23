@@ -99,13 +99,13 @@ export default {
               15: '△同歩 takes and puts a pawn in hand. That pawn will be the tool for the counterattack.',
             },
             asks: {
-              3: '先手の右の銀が動き始めました。２筋と３筋のどちらから来ても役に立つ守りを、先に入れてください。',
+              3: '先手の右の銀が動き始めました。自分の銀はまだ動かさず、２筋にも３筋にも役立つ守りを先に入れてください。',
               5: '先手の銀は３筋から来そうです。２筋も３筋も見張れる場所へ、守りの駒を上げてください。',
               9: '先手の銀が中央まで出てきました。まっすぐ前へ進ませないように、安い駒で見張ってください。',
               15: '先手が仕掛けました。反撃に使える道具が手に入る答えを選んでください。',
             },
             asksEn: {
-              3: 'Sente’s right silver has set off. Put in a guard that helps against both the second and the third file.',
+              3: 'Sente’s right silver has set off. Leave your own silver where it is for now, and put in a guard that helps on both the second and the third file.',
               5: 'The silver seems to be coming up the third file. Raise a defender to where it watches the second and third files.',
               9: 'The silver has reached the center. Use something cheap to stop it from walking straight ahead.',
               15: 'Sente has started the fight. Choose the answer that gives you a tool for a counterattack.',

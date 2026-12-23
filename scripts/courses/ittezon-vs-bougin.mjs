@@ -161,11 +161,11 @@ export default {
                       4: '△2三銀. With the silver gone, Sente’s rook can see down its file again, so Gote protects the pawn on 2d.',
                     },
                     asks: {
-                      0: '歩を一枚得しています。急いで攻めずに、まだ働いていない駒を使える場所へ出してください。',
+                      0: '歩を一枚得しています。急いで攻めずに、前に作っておいた出口から、働いていない駒を出してください。',
                       4: '先手の銀が下がり、飛車の前が空きました。次に何を取られそうかを見て、先に守ってください。',
                     },
                     asksEn: {
-                      0: 'You are a pawn up. Do not rush: bring out a piece that is not working yet.',
+                      0: 'You are a pawn up. Do not rush: bring out the idle piece you made an exit for earlier.',
                       4: 'The silver went back and the rook’s file is open. See what Sente could take next, and protect it first.',
                     },
                     comment:
@@ -282,7 +282,7 @@ export default {
           3: '△同歩。まず取ります。',
           4: '▲同銀。銀が端へ出ました。後ろで香が支えています。',
           5: '△同香。香で銀を取ります。香は取り返されますが、銀のほうが高い駒です。',
-          6: '▲同香。先手も香を取りました。銀がいなくなって飛車の道が開き、▲２四飛が狙いです。',
+          6: '▲同香。先手も香を取りました。銀がいなくなって飛車の道が開き、端でも▲１二香成が狙いです。',
           7: '△２三銀打。取った銀をすぐ守りに使います。２四の歩と、端の１二を一枚で守れます。',
         },
         notesEn: {
@@ -292,7 +292,7 @@ export default {
           3: '△同歩 takes first.',
           4: '▲同銀 brings the silver to the edge, with the lance behind it.',
           5: '△同香 takes the silver with the lance. The lance will be lost, but a silver is worth more.',
-          6: '▲同香 takes the lance. With the silver gone the rook’s file is open, and ▲2四飛 is the threat.',
+          6: '▲同香 takes the lance. With the silver gone the rook’s file is open, and ▲1二香成 threatens to break in on the edge.',
           7: '△2三銀打 uses the captured silver for defense at once. One piece guards the pawn on 2d and the edge square 1b.',
         },
         asks: {

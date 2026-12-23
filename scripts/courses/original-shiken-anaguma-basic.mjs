@@ -58,14 +58,14 @@ export default {
           {
             moves: '3i4h 8b4b 5g5f 3a3b 5i6h 5a6b 6h7h 7a7b 4i5h 6b7a 8h7g',
             notes: {
-              1: '△４二飛で４四の歩を支え、伸ばした後も後ろから押せるようにします。',
+              1: '△４二飛と、飛車を４筋へ移すのが「四間飛車」です。４四の歩を支え、伸ばした後も後ろから押せます。',
               3: '△３二銀は、銀を前へ出す第一歩です。次に４三へ上がれば、４四の歩を守れます。',
               5: '△６二玉と、飛車のいる４筋から玉を遠ざけます。戦いが起きる場所に玉を置かないためです。',
               7: '△７二銀で玉の横に守りを置きます。',
               9: '△７一玉。８二まで入らず一手を節約し、攻めの準備に回します。',
             },
             notesEn: {
-              1: '△4二飛 supports the pawn on 4d and will stay behind it when it advances.',
+              1: '△4二飛 moves the rook to the fourth file: Fourth File Rook. It supports the pawn on 4d and stays behind it when it advances.',
               3: '△3二銀 is the silver’s first step forward. From 4c it will guard the pawn on 4d.',
               5: '△6二玉 moves the king away from the rook’s file, where the fighting will start.',
               7: '△7二銀 places a defender beside the king.',

@@ -33,14 +33,14 @@ export default {
   line: {
     moves: '7g7f 3c3d 6g6f 8c8d 7i7h 8d8e 8h7g 2b3c 2h6h 5a4b 5i4h 4b3b 4h3h 3b2b 3h2h 6a5b 3i3h 3a3b 4i5h 8e8f',
     asks: {
-      6: '後手は次に８筋の歩をぶつけてきます。飛車が前へ出てきたら取り返せるように、利きを足してください。',
+      6: '後手は次に８筋の歩をぶつけてきます。７八の銀は残して別の駒を使い、飛車が前へ出てきたら取り返せるようにしてください。',
       16: '玉が隅に着きました。戦いになる前に、玉の横を固めてください。',
-      18: '玉と真ん中の間が空いています。戦いが始まる前に、まだ動いていない駒で間を埋めてください。',
+      18: '玉と真ん中の間が空いています。戦いが始まる前に、まだ動いていない駒のうち、玉に近いほうで埋めてください。',
     },
     asksEn: {
-      6: 'Gote will push a pawn into yours on the eighth file. Add control there, so that you can take the rook if it comes forward.',
+      6: 'Gote will push a pawn into yours on the eighth file. Leave the silver on 7h and use another piece, so that you can take the rook if it comes forward.',
       16: 'Your king has reached its corner. Strengthen its side before the fight begins.',
-      18: 'There is a gap between your king and the center. Before the fight starts, fill it with a piece that has not moved yet.',
+      18: 'There is a gap between your king and the center. Before the fight starts, fill it with the unmoved piece that stands nearer your king.',
     },
     notes: {
       0: '▲７六歩。角が外へ出る道を作ります。',
@@ -170,13 +170,13 @@ export default {
                             moves: '7d7e 7f7e 5c5d 6d6h 4d4e 6i7h',
                             asks: {
                               1: '逃げた歩が、今度はこちらの歩にぶつかりました。取ったあとに取り返されるかどうかを確かめて応じてください。',
-                              3: '後手の銀が、もうすぐ前へ出てきます。得をした強い駒を、追われる前にどうしますか？',
-                              5: '角どうしがぶつかり、いつ交換されてもおかしくありません。角を打ち込まれやすい側を、まだ動いていない駒で固めてください。',
+                              3: '後手の銀が、もうすぐ前へ出てきます。得をした強い駒を、追われる前に元の場所まで帰してください。',
+                              5: '角どうしがぶつかり、いつ交換されてもおかしくありません。まだ動いていない駒で、８七の銀を支えながら左側を固めてください。',
                             },
                             asksEn: {
                               1: 'The pawn dodged your rook and ran into your pawn. Check whether anything can take back, then answer.',
-                              3: 'Gote’s silver is about to come forward. Your strong piece has made its profit. What do you do before it gets chased?',
-                              5: 'The bishops face each other and could be traded at any moment. Use a piece that has not moved yet to fill the side where a bishop could land.',
+                              3: 'Gote’s silver is about to come forward. Your strong piece has made its profit. Bring it back to where it started before it gets chased.',
+                              5: 'The bishops face each other and could be traded at any moment. Use a piece that has not moved yet to firm up the left side and support the silver on 8g.',
                             },
                             notes: {
                               0: '△７五歩。飛車に狙われた歩が逃げながら、７六の歩にぶつかってきました。',

@@ -27,7 +27,7 @@
  "root": {
   "id": "n0",
   "sfen": "2sgkgs2/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1",
-  "comment": "六枚落ちの上手には、飛車・角・桂・香がありません。桂と香がないので、端がいちばん薄い場所です。このコースでは、飛車を１筋へ回し、桂と香を加えた三枚で端を破ります。上手から先に指します。",
+  "comment": "六枚落ちの上手（強いほうの相手）には、飛車・角・桂・香がありません。桂と香がないので、端がいちばん薄い場所です。このコースでは、飛車を１筋へ回し、桂と香を加えた三枚で端を破ります。上手から先に指します。",
   "commentEn": "In a six-piece handicap Gote has no rook, bishop, knights or lances, so the edges are the thinnest places. Here the rook goes to the first file and breaks through together with knight and lance. Gote moves first.",
   "branches": [
    {
@@ -214,7 +214,7 @@
                                                             {
                                                              "usi": "1d1c+",
                                                              "kind": "main",
-                                                             "note": "▲同飛成で銀を取り、竜ができました。桂と銀の交換で得をしています。",
+                                                             "note": "▲同飛成で銀を取り、飛車が一番強い駒の「竜」になりました。桂と銀の交換で得をしています。",
                                                              "noteEn": "▲同飛成 takes the silver and promotes. A knight for a silver is a good trade.",
                                                              "ask": "続けて取り返せば、駒の得と飛車の成りが同時に手に入ります。",
                                                              "askEn": "Recapture and you gain material and a promoted rook at the same time.",
@@ -341,7 +341,7 @@
                                                             {
                                                              "usi": "8h3c+",
                                                              "kind": "main",
-                                                             "note": "▲同角成で金を取り、馬もできました。",
+                                                             "note": "▲同角成で金を取り、角も一回り強い「馬」になりました。",
                                                              "noteEn": "▲同角成 wins the gold and promotes the bishop.",
                                                              "child": {
                                                               "id": "nb0b0b0b1_5",
@@ -614,11 +614,9 @@
                         },
                         {
                          "usi": "1e1d",
-                         "kind": "deviation",
-                         "note": "▲１四歩と、桂も飛車も加わる前に仕掛けると、",
-                         "noteEn": "▲1四歩 attacks before knight or rook has joined in.",
-                         "punishNote": "香が先頭だと、△１三歩の一枚で捕まります。▲１七桂と▲１八飛で駒を集めてから仕掛けます。",
-                         "punishNoteEn": "With the lance in front, a single pawn on 1c catches it. Bring knight and rook over first, then attack.",
+                         "kind": "alt",
+                         "note": "▲１四歩とすぐにぶつけることもできます。大事なのは、次にどの駒で取り返すかです。",
+                         "noteEn": "▲1四歩 can be played right away. What matters is which piece takes back next.",
                          "child": {
                           "id": "nb1_0",
                           "sfen": "2s6/2g1k1gs1/ppppppppp/8P/9/2P6/PP1PPPPP1/1B5R1/LNSGKGSNL w - 1",
@@ -626,19 +624,84 @@
                            {
                             "usi": "1c1d",
                             "kind": "main",
-                            "note": "△同歩、",
-                            "noteEn": "△同歩,",
+                            "note": "△同歩と取ります。",
+                            "noteEn": "△同歩 captures.",
                             "child": {
                              "id": "nb1_1",
                              "sfen": "2s6/2g1k1gs1/pppppppp1/8p/9/2P6/PP1PPPPP1/1B5R1/LNSGKGSNL b p 1",
                              "branches": [
                               {
-                               "usi": "1i1d",
+                               "usi": "2h1h",
                                "kind": "main",
-                               "note": "▲同香と走ったところで、",
-                               "noteEn": "▲同香 rushes out, and",
+                               "note": "▲１八飛と、香の前に飛車を回します。すぐに取り返さなくても、１四の歩は逃げられません。",
+                               "noteEn": "▲1八飛 puts the rook in front of the lance. There is no hurry: the pawn on 1d cannot run away.",
+                               "ask": "端の歩をすぐに取り返す必要はありません。歩を打たれても戻れる駒を、先頭に立ててください。",
+                               "askEn": "You do not have to take back at once. Which piece could lead on the edge and still come back if a pawn is dropped?",
                                "child": {
-                                "id": "nb1_2",
+                                "id": "nb1b0_0",
+                                "sfen": "2s6/2g1k1gs1/pppppppp1/8p/9/2P6/PP1PPPPP1/1B6R/LNSGKGSNL w p 1",
+                                "branches": [
+                                 {
+                                  "usi": "6c6d",
+                                  "kind": "main",
+                                  "note": "△６四歩。",
+                                  "noteEn": "△6四歩 plays elsewhere.",
+                                  "child": {
+                                   "id": "nb1b0_1",
+                                   "sfen": "2s6/2g1k1gs1/ppp1pppp1/3p4p/9/2P6/PP1PPPPP1/1B6R/LNSGKGSNL b p 1",
+                                   "branches": [
+                                    {
+                                     "usi": "1h1d",
+                                     "kind": "main",
+                                     "note": "▲同飛と、飛車で歩を取ります。",
+                                     "noteEn": "▲同飛 takes the pawn with the rook.",
+                                     "child": {
+                                      "id": "nb1b0_2",
+                                      "sfen": "2s6/2g1k1gs1/ppp1pppp1/3p4R/9/2P6/PP1PPPPP1/1B7/LNSGKGSNL w Pp 1",
+                                      "branches": [
+                                       {
+                                        "usi": "P*1c",
+                                        "kind": "main",
+                                        "note": "△１三歩と打たれても、",
+                                        "noteEn": "△1三歩 is dropped, but",
+                                        "child": {
+                                         "id": "nb1b0_3",
+                                         "sfen": "2s6/2g1k1gs1/ppp1ppppp/3p4R/9/2P6/PP1PPPPP1/1B7/LNSGKGSNL b P 1",
+                                         "branches": [
+                                          {
+                                           "usi": "1d1h",
+                                           "kind": "main",
+                                           "note": "▲１八飛と戻れます。香も失わず、歩が一枚手に入りました。",
+                                           "noteEn": "▲1八飛 can go back. The lance is safe, and there is a pawn in hand.",
+                                           "child": {
+                                            "id": "nb1b0_4",
+                                            "sfen": "2s6/2g1k1gs1/ppp1ppppp/3p5/9/2P6/PP1PPPPP1/1B6R/LNSGKGSNL w P 1",
+                                            "branches": [],
+                                            "comment": "飛車が先頭なら、歩で止められても戻れます。次は▲１七桂から▲２五桂と跳ね、攻め駒を増やして端を破ります。",
+                                            "commentEn": "With the rook in front, a dropped pawn only sends it home. Next, bring the knight to 1g and 2e and break the edge with more attackers."
+                                           }
+                                          }
+                                         ]
+                                        }
+                                       }
+                                      ]
+                                     }
+                                    }
+                                   ]
+                                  }
+                                 }
+                                ]
+                               }
+                              },
+                              {
+                               "usi": "1i1d",
+                               "kind": "deviation",
+                               "note": "▲同香と、香が先頭で走ると、",
+                               "noteEn": "▲同香 rushes out with the lance in front, and",
+                               "punishNote": "香が先頭だと、△１三歩の一枚で捕まります。▲１八飛と飛車を先に回せば、香を失わずに攻められます。",
+                               "punishNoteEn": "With the lance in front, a single pawn on 1c catches it. Bring the rook over first with ▲1八飛 and the lance stays safe.",
+                               "child": {
+                                "id": "nb1b1_0",
                                 "sfen": "2s6/2g1k1gs1/pppppppp1/8L/9/2P6/PP1PPPPP1/1B5R1/LNSGKGSN1 w Pp 1",
                                 "branches": [
                                  {
@@ -647,7 +710,7 @@
                                   "note": "△１三歩と打たれます。香は後ろへ戻れません。",
                                   "noteEn": "△1三歩 is dropped. The lance cannot go back.",
                                   "child": {
-                                   "id": "nb1_3",
+                                   "id": "nb1b1_1",
                                    "sfen": "2s6/2g1k1gs1/ppppppppp/8L/9/2P6/PP1PPPPP1/1B5R1/LNSGKGSN1 b P 1",
                                    "branches": [
                                     {
@@ -656,7 +719,7 @@
                                      "note": "▲１八飛と応援しても、",
                                      "noteEn": "▲1八飛 comes to help, but",
                                      "child": {
-                                      "id": "nb1_4",
+                                      "id": "nb1b1_2",
                                       "sfen": "2s6/2g1k1gs1/ppppppppp/8L/9/2P6/PP1PPPPP1/1B6R/LNSGKGSN1 w P 1",
                                       "branches": [
                                        {
@@ -665,7 +728,7 @@
                                         "note": "△同歩で香を取られました。",
                                         "noteEn": "△同歩 takes the lance.",
                                         "child": {
-                                         "id": "nb1_5",
+                                         "id": "nb1b1_3",
                                          "sfen": "2s6/2g1k1gs1/pppppppp1/8p/9/2P6/PP1PPPPP1/1B6R/LNSGKGSN1 b Pl 1",
                                          "branches": [],
                                          "comment": "まだ攻められますが、香を一枚損しました。戻れない駒を走らせるのは、応援がそろってからです。",

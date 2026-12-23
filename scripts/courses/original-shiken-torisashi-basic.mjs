@@ -114,8 +114,8 @@ export default {
                   {
                     kind: 'main',
                     moves: '6c6d',
-                    asks: { 0: 'ぶつかった歩には、もう銀の守りが付いています。取りに行かず、この一手を玉のまわりのために使ってください。' },
-                    asksEn: { 0: 'The pawn in contact already has a silver behind it. Do not take: spend this move on the area around your king.' },
+                    asks: { 0: 'ぶつかった歩には、もう銀の守りが付いています。取りに行かず、次に金が玉の上へ出られる場所を作ってください。' },
+                    asksEn: { 0: 'The pawn in contact already has a silver behind it. Do not take: make room for a gold to step up above your king next.' },
                     notes: { 0: '△６四歩。３四は銀が守っているので、慌てて取りません。金が上がる場所を作り、囲いを広げます。' },
                     notesEn: { 0: '△6四歩. The silver guards 3d, so there is no need to take. This makes room for the gold to step up.' },
                     branches: [
@@ -210,11 +210,11 @@ export default {
             kind: 'alt',
             moves: '2e2d 2c2d 2h2d 3c2d',
             asks: {
-              1: '先手が２筋で歩をぶつけてきました。引いた角は、本当にそこまで届いていますか？道をたどってから応じてください。',
+              1: '先手が２筋で歩をぶつけてきました。引いた角は、本当にそこまで届いていますか？道をたどってから、いちばん安い駒で応じてください。',
               3: '飛車が前へ出てきました。その飛車を後ろから守っている駒はありますか？',
             },
             asksEn: {
-              1: 'Sente makes contact on the second file. Does the bishop really reach that far? Trace its path, then answer.',
+              1: 'Sente makes contact on the second file. Does the bishop really reach that far? Trace its path, then answer with your cheapest piece.',
               3: 'The rook has come forward. Does anything protect it from behind?',
             },
             notes: {

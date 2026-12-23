@@ -97,16 +97,16 @@ export default {
           29: '▲3七銀 can go to 4f next, where it reaches 5e.',
         },
         asks: {
-          3: '後手は次に８筋で歩をぶつけ、飛車を前へ出そうとしています。飛車が来る升で取り返せる駒を用意してください。',
+          3: '後手は次に８筋で歩をぶつけ、飛車を前へ出そうとしています。動き始めた守りの駒をもう一つ進め、飛車が来る升で取り返せるようにしてください。',
           9: '玉の部屋を空けたいところです。奥にいる駒を、右側まで見渡せる場所へ動かしてください。',
           17: '玉の旅はあと二手です。味方の駒でふさがる前に、いま空いている道を通ってください。',
-          29: '後手は中央で歩をぶつける準備を終えました。右の駒を、中央へ応援に出られる位置まで進めてください。',
+          29: '後手は中央で歩をぶつける準備を終えました。歩を突いて空けておいた升を使い、次に４六へ出られる駒を進めてください。',
         },
         asksEn: {
-          3: 'Gote wants to make contact on the eighth file and bring the rook forward. Prepare a piece that can take back where the rook will land.',
+          3: 'Gote wants to make contact on the eighth file and bring the rook forward. Move the guard you already started one more step, so that it can take back where the rook will land.',
           9: 'Free the king’s room. Move the piece sitting there to a spot from which it sees the right side.',
           17: 'The king needs two more moves. Use the open path now, before one of your own pieces blocks it.',
-          29: 'Gote is ready to make contact in the center. Bring a piece from the right close enough to help there.',
+          29: 'Gote is ready to make contact in the center. Use the square your pawn move cleared, and bring up the piece that can go on to 4f from there.',
         },
         branches: [
           {
@@ -307,11 +307,11 @@ export default {
                       3: '▲同金 takes the bishop with the gold instead of moving the king. The silvers were traded, and Sente has won a bishop on top.',
                     },
                     asks: {
-                      1: '銀が飛び込んできました。その升は何枚の味方が守っているか、数えてから取ってください。',
+                      1: '銀が飛び込んできました。その升を守る味方を数えてから、囲いの金をまだ動かさずに取ってください。',
                       3: '今度は角の王手です。さっき数えた守りは、まだ残っていますか？',
                     },
                     asksEn: {
-                      1: 'The silver jumped in. Count how many of your pieces guard that square, then take.',
+                      1: 'The silver jumped in. Count how many of your pieces guard that square, then take without moving a gold yet.',
                       3: 'Now the bishop gives check. Is one of the guards you counted still there?',
                     },
                     comment:

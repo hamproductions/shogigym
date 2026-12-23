@@ -9,8 +9,8 @@ export default {
   source:
     '基本形をもとに、やねうら王の新ペタショック定跡（MIT）の候補手とエンジン検証で手順を構成。後手の早い仕掛けと、取り返し方を誤る例もエンジンで検証。解説はこのアプリのために書き下ろし。',
   goalFormation:
-    '先手は飛車を６八、玉を２八、金を４七に置いた美濃囲いで、後手の６筋の仕掛けを待つ。歩と銀で攻めてきたところへ角を５五に出し、９一の香と６五の銀を同時に狙う。',
-  goalLabel: '６筋の攻めを受け止め、角で二つの駒を狙う',
+    '先手は飛車を６八、玉を２八、銀３八と金４七で囲い、後手の６筋の仕掛けを待つ。歩と銀で攻めてきたところへ角を５五に出し、９一の香を狙う。６五の銀には６八の飛車が当たっている。',
+  goalLabel: '６筋の攻めを受け止め、角で隅の香を狙う',
   ideas: [
     {
       ja: '歩がぶつかったら、取る前に、その歩がどけたあとの角の道を見ます。自分の角に守りがなければ、歩を取り返しただけで角をただで取られます。',
@@ -25,7 +25,7 @@ export default {
       en: 'When one square is attacked, compare the number of attackers and defenders. While you are short of defenders, do not take the pawn yet: bring a silver or gold closer first.',
     },
   ],
-  goalSfen: 'ln4knl/2r2ggb1/p3psp1p/2pp1ppp1/3sB4/2P1PPPPP/PP3G3/2SR2SK1/LN1G3NL w Pp 1',
+  goalSfen: 'ln4knl/3rg1gb1/p3ps1p1/1pp2pp1p/3sB4/2P1PPPPP/PP3G3/2SR2SK1/LN1G3NL w Pp 1',
   rootComment:
     '後手は飛車を６二に置き、６筋の歩、銀、桂をそこへ集めて攻めてきます。この作戦を右四間飛車と呼びます。先手は飛車を６六の歩の後ろに置き、玉を囲って待ちます。歩がぶつかると角の道も開くので、取る前に必ず斜めを見てください。',
   rootCommentEn:
@@ -112,18 +112,18 @@ export default {
                 moves: '4b3a 1g1f 1c1d 2g2f 4c4d 4i5h 3b4c 5g5f 4a3b',
                 asks: {
                   1: '後手はまだ攻めてきません。その間に、終盤で玉が逃げ込める道を一つ作ってください。',
-                  5: '後手が自分の角の道を閉じました。攻めが少し遠のいた今、囲いにもう一枚加えてください。',
+                  5: '後手が自分の角の道を閉じました。左の金は飛車のそばに残したまま、玉の側の守りを中央へ一つ広げてください。',
                 },
                 asksEn: {
                   1: 'Gote is not attacking yet. Use the time to make an escape route for your king.',
-                  5: 'Gote has closed the bishop line, so the attack is a little further away. Add one more piece to your castle.',
+                  5: 'Gote has closed the bishop line. Leave the left gold near your rook, and widen the guard on your king’s side by one step toward the center.',
                 },
                 notes: {
                   0: '△３一玉。後手も攻める前に、玉を６筋から遠ざけました。',
                   1: '▲１六歩で、玉が１七へ逃げられるようになります。６筋の受けは整ったので、囲いに手を回せます。',
                   3: '▲２六歩で玉の上を広げます。上から攻められても、すぐには詰まされません。',
                   4: '△４四歩で後手の角道が閉じました。６五で歩がぶつかっても、すぐには角交換になりません。',
-                  5: '▲５八金と寄せ、４九の金と合わせて玉の横を厚くします。美濃囲いの完成です。',
+                  5: '▲５八金で、玉の側の守りを中央へ広げます。６九の金は左側の守りに残ります。',
                   7: '▲５六歩で５五を見張ります。後手の銀に中央へ出られにくくなり、自分の角が出る場所にもなります。',
                   8: '△３二金で後手も玉を固めました。そろそろ６筋で動いてきます。',
                 },
@@ -132,13 +132,13 @@ export default {
                   1: '▲1六歩 lets the king escape to 1g later. The sixth file is covered, so there is time for the castle.',
                   3: '▲2六歩 gives the king more room above it, so an attack from above will not mate at once.',
                   4: '△4四歩 closes Gote’s bishop line, so a pawn contact on 6e no longer leads straight to a bishop trade.',
-                  5: '▲5八金 thickens the king’s side together with the gold on 4i. The Mino castle is complete.',
+                  5: '▲5八金 widens the king’s guard toward the center. The gold on 6i stays to protect the left side.',
                   7: '▲5六歩 watches 5e. It keeps Gote’s silver out of the center and prepares a square for Sente’s own bishop.',
                   8: '△3二金 strengthens Gote’s king too. A break on the sixth file is coming soon.',
                 },
-                comment: '守りの形ができました。飛車が６筋、角が７七、玉は美濃囲いの中です。ここからは、後手の仕掛けを待って反撃します。',
+                comment: '守りの形ができました。飛車が６筋、角が７七、玉は銀と金のそばです。ここからは、後手の仕掛けを待って反撃します。',
                 commentEn:
-                  'The defense is ready: rook on the sixth file, bishop on 7g, king in its Mino castle. From here, wait for Gote’s attack and hit back.',
+                  'The defense is ready: rook on the sixth file, bishop on 7g, king behind its silver and gold. From here, wait for Gote’s attack and hit back.',
                 branches: [
                   {
                     kind: 'main',
@@ -154,7 +154,7 @@ export default {
                     notes: {
                       0: '▲４六歩で４五を見張り、金が４七へ上がる場所も作ります。',
                       1: '△６三銀。後手の銀が攻めに近づきました。',
-                      2: '▲４七金。玉の斜め上に金が立ち、上からの攻めに強くなります。この形を高美濃囲いと呼びます。',
+                      2: '▲４七金。玉の斜め上に金が立ち、上からの攻めに強くなります。高美濃囲いに似た形です。',
                       3: '△５四銀で６五に利かせました。飛車、銀、歩の三枚で６筋を攻める形です。',
                       4: '▲３六歩で、桂が跳ねる３七を空けます。玉の周りも広くなりました。',
                       5: '△６五歩。後手がいよいよ攻めてきました。',
@@ -163,7 +163,7 @@ export default {
                     notesEn: {
                       0: '▲4六歩 watches 4e and makes room for the gold on 4g.',
                       1: '△6三銀 brings the silver closer to the attack.',
-                      2: '▲4七金 stands diagonally above the king and makes the castle strong against attacks from above. This shape is called High Mino.',
+                      2: '▲4七金 stands diagonally above the king and makes the castle strong against attacks from above. The shape resembles a High Mino.',
                       3: '△5四銀 covers 6e. Rook, silver and pawn now attack on the sixth file together.',
                       4: '▲3六歩 clears 3g for the knight and gives the king more room.',
                       5: '△6五歩. Gote finally attacks.',
@@ -186,10 +186,10 @@ export default {
                               0: 'The sixth-file pawns are gone and a diagonal is open. Use a piece from your defense to aim at the corner of Gote’s camp.',
                             },
                             notes: {
-                              0: '▲５五角と飛び出します。左上の９一の香に当たり、角がどいた６筋では飛車も６五の銀に当たります。',
+                              0: '▲５五角と飛び出します。左上の９一の香に当たります。６八の飛車も、６五の銀に当たったままです。',
                             },
                             notesEn: {
-                              0: '▲5五角 jumps out. It attacks the lance on 9a, and with the bishop gone from 7g the rook also bears on the silver on 6e.',
+                              0: '▲5五角 jumps out. It attacks the lance on 9a, while the rook on 6h still bears on the silver on 6e.',
                             },
                             comment:
                               '後手の攻めを受け止め、角が中央へ出ました。次は▲９一角成と香を取り、馬（成った角）を作ります。角の道を△４五歩で開けられても、先に香を取れるので大丈夫です。',
@@ -317,13 +317,13 @@ export default {
                 kind: 'main',
                 moves: '7h6g 6e6f 8h6f 2b6f 6g6f',
                 asks: {
-                  0: 'この歩を取ると角の道が開きます。取らずに、狙われた歩を守る駒を増やしてください。',
-                  2: '後手の歩が中へ入ってきました。角の道も見ながら、取り返す駒を選んでください。',
+                  0: 'この歩を取ると角の道が開きます。取らず、自分の角の斜めの道もふさがずに、狙われた歩を守る駒を増やしてください。',
+                  2: '後手の歩が中へ入ってきました。銀と飛車を後ろに残したまま、交換されても取り返せる取り方を選んでください。',
                   4: '角を取られました。先に近づけておいた駒を使って取り返してください。',
                 },
                 asksEn: {
-                  0: 'Taking this pawn would open the bishop line. Do not take: add a defender to the pawn under attack.',
-                  2: 'Gote’s pawn has come inside. Look along the diagonal too, and choose which piece takes it.',
+                  0: 'Taking this pawn would open the bishop line. Do not take, and keep your own bishop’s diagonal clear. Add a defender to the pawn under attack.',
+                  2: 'Gote’s pawn has come inside. Take it so that your silver and rook stay behind and can recapture after a trade.',
                   4: 'Your bishop was taken. Take back with the piece you moved closer in advance.',
                 },
                 notes: {

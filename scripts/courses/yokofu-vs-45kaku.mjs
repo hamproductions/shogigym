@@ -108,10 +108,10 @@ export default {
               1: '▲2八歩 spends the extra pawn to block the file. The silver on 3i supports it.',
             },
             asks: {
-              1: '後手の飛車が、あなたの陣地の奥まで見通しています。得した駒を使って、道をふさいでください。',
+              1: '後手の飛車が、あなたの陣地の奥まで見通しています。得した駒を使い、銀が後ろから支える場所で道をふさいでください。',
             },
             asksEn: {
-              1: 'Gote’s rook sees all the way into your camp. Use the piece you won to close the road.',
+              1: 'Gote’s rook sees all the way into your camp. Use the piece you won to close the road on a square your silver supports.',
             },
             branches: [
               {
@@ -239,9 +239,10 @@ export default {
                       3: 'Your pawn was taken, but Gote’s rook still stands on an easy square to hit. Keep up the pressure.',
                       5: 'Your rook was taken. Take back with the move you prepared.',
                     },
-                    comment: '飛車どうしの交換ですが、と金が残ったのは先手だけです。次は▲２二とや▲３二とと寄せながら、取った飛車を打ち込む場所を探します。',
+                    comment:
+                      '飛車どうしの交換ですが、と金が残ったのは先手だけです。と金は急いで寄せると銀に取られます。２三に残したまま、取った飛車を打ち込む場所を探します。',
                     commentEn:
-                      'The rooks were traded, but only Sente has a tokin left in the enemy camp. Next, bring it closer to the king and look for a square to drop the captured rook.',
+                      'The rooks were traded, but only Sente has a tokin left in the enemy camp. Do not rush it forward, because a silver would take it. Leave it on 2c and look for a square to drop the captured rook.',
                   },
                 ],
               },
@@ -273,12 +274,12 @@ export default {
                       4: '▲5八玉 puts the king in the middle with a gold on each side. Sente is still a pawn ahead.',
                     },
                     asks: {
-                      0: '強い駒が歩に当てられました。後手は角を手に持っています。玉と一緒に狙われない逃げ場所を選んでください。',
-                      4: '大きい駒は安全になりました。左右どちらから攻められてもよいように、いちばん大事な駒を整えてください。',
+                      0: '強い駒が歩に当てられました。後手は角を手に持っています。玉と一緒に狙われず、味方の歩が支えてくれる場所へ引いてください。',
+                      4: '大きい駒は安全になりました。左右どちらから攻められてもよいように、いちばん大事な駒を真ん中の筋のまま整えてください。',
                     },
                     asksEn: {
-                      0: 'A pawn attacks your strong piece, and Gote has a bishop in hand. Choose an escape where it cannot be hit together with your king.',
-                      4: 'Your big piece is safe. Now settle your most important piece so that an attack from either side is no problem.',
+                      0: 'A pawn attacks your strong piece, and Gote has a bishop in hand. Step back to a square that one of your pawns supports and where it cannot be hit together with your king.',
+                      4: 'Your big piece is safe. Now settle your most important piece, and keep it on the center file so that an attack from either side is no problem.',
                     },
                     comment: '飛車は安全で、歩も一枚得しています。次は▲３八金と右側も固め、８筋へ回る機会を待ちます。',
                     commentEn:

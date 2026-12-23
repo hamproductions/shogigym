@@ -190,9 +190,10 @@ export default {
                               2: 'Their king can be seen along a diagonal. Find a square that gives check and also attacks something on the other side.',
                               4: 'They answered the check. Do not forget your second target.',
                             },
-                            comment: '６筋の攻めを止め、香を取って馬も作りました。持ち駒には飛車もあります。次は▲８一馬と桂を取るか、飛車を後手陣へ打ちます。',
+                            comment:
+                              '６筋の攻めを止め、香を取って馬も作りました。持ち駒には飛車もあります。８一の桂は７二の銀が守っているので、馬では取りません。次は持ち駒の飛車と香で攻めます。',
                             commentEn:
-                              'Sente stopped the sixth-file attack, won a lance and has a horse, with a rook in hand as well. Next, take the knight with ▲8一馬 or drop the rook into Gote’s camp.',
+                              'Sente stopped the sixth-file attack, won a lance and has a horse, with a rook in hand as well. Leave the knight on 8a alone, because the silver on 7b guards it. Next, attack with the rook and lance in hand.',
                           },
                         ],
                       },

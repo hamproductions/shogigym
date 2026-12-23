@@ -23,7 +23,7 @@
    "en": "A bishop in hand can wait until a hole appears in their camp. Watch the squares behind the pawns they push."
   }
  ],
- "goalSfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp2+b2/4p4/2PP1PP2/PPS1PBNPP/5S1R1/LNG1KG2L b P 1",
+ "goalSfen": "ln2k2nl/1r2g1g2/p1ps1pspp/1p1p2+b2/4p4/2PP1PP2/PPS1PB1PP/5S1R1/LNG1KG1NL b P 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
@@ -78,10 +78,10 @@
                   {
                    "usi": "6a5b",
                    "kind": "main",
-                   "note": "△５二金右で、成り込める６三と４三を一度に守ります。３四の歩は渡します。",
-                   "noteEn": "△5二金右 guards both 6c and 4c, the squares where the bishop could promote. The pawn on 3d can go.",
-                   "ask": "角が成れそうな場所を全部探し、一枚でまとめて守れる駒を選んでください。",
-                   "askEn": "Find every square where the bishop could promote, then choose one piece that guards them all.",
+                   "note": "△５二金右で、今成られる６三と、３四へ来られた後の４三を一度に守ります。３四の歩は渡します。",
+                   "noteEn": "△5二金右 guards 6c, where the bishop could promote now, and 4c, which it could reach from 3d. The pawn on 3d can go.",
+                   "ask": "角が今成れる場所と、右の歩を取った後に成れる場所を探してください。両方の守りに役立つ一枚はどれですか？",
+                   "askEn": "Find where the bishop can promote now, and where it could after taking the pawn on the right. Which one piece helps guard both?",
                    "child": {
                     "id": "nb0_0",
                     "sfen": "lns1kg1nl/1r2g2s1/pppppp1pp/6p2/5B3/2P6/PP1PPPPPP/7R1/LNSGKGSNL b b 1",
@@ -192,8 +192,8 @@
                                                       {
                                                        "usi": "7a6b",
                                                        "kind": "main",
-                                                       "note": "△６二銀。",
-                                                       "noteEn": "△6二銀 brings the other silver up.",
+                                                       "note": "△６二銀と上がり、次に６三から中央を支える準備をします。",
+                                                       "noteEn": "△6二銀 heads for 6c, where it will back up the center.",
                                                        "child": {
                                                         "id": "nb0b0b0b0b0_5",
                                                         "sfen": "ln2k2nl/1r1sg1g2/p1p2pspp/1p1pp4/9/2P1BPP2/PPSPP2PP/7R1/LN1GKGSNL b Pb 1",
@@ -246,62 +246,38 @@
                                                                        "sfen": "ln2k2nl/1r2g1g2/p1ps1pspp/1p1p5/4p4/2PP1PP2/PPS1PB1PP/5S1R1/LN1GKG1NL w Pb 1",
                                                                        "branches": [
                                                                         {
-                                                                         "usi": "7c7d",
+                                                                         "usi": "B*6g",
                                                                          "kind": "main",
-                                                                         "note": "△７四歩で、７筋からも攻められる形にします。",
-                                                                         "noteEn": "△7四歩 opens another way to attack.",
+                                                                         "note": "△６七角と、空いた升に打ち込みます。先手の駒は、どれもこの角を取れません。",
+                                                                         "noteEn": "△6七角 drops into the hole. No Sente piece can take it.",
+                                                                         "ask": "相手が歩を突いた後ろを見てください。持ち駒が、取られずに入れる升があります。",
+                                                                         "askEn": "Look behind the pawns they pushed. There is a square where a piece from your hand can land without being taken.",
                                                                          "child": {
                                                                           "id": "nb0b0b0b0b0_11",
-                                                                          "sfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp5/4p4/2PP1PP2/PPS1PB1PP/5S1R1/LN1GKG1NL b Pb 1",
+                                                                          "sfen": "ln2k2nl/1r2g1g2/p1ps1pspp/1p1p5/4p4/2PP1PP2/PPSbPB1PP/5S1R1/LN1GKG1NL b P 1",
                                                                           "branches": [
                                                                            {
-                                                                            "usi": "2i3g",
+                                                                            "usi": "6i7i",
                                                                             "kind": "main",
-                                                                            "note": "▲３七桂。６七を守る駒がないままです。",
-                                                                            "noteEn": "▲3七桂, still leaving 6g unguarded.",
+                                                                            "note": "▲７九金と、成り込みを避けます。",
+                                                                            "noteEn": "▲7九金 dodges the promotion.",
                                                                             "child": {
                                                                              "id": "nb0b0b0b0b0_12",
-                                                                             "sfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp5/4p4/2PP1PP2/PPS1PBNPP/5S1R1/LN1GKG2L w Pb 1",
+                                                                             "sfen": "ln2k2nl/1r2g1g2/p1ps1pspp/1p1p5/4p4/2PP1PP2/PPSbPB1PP/5S1R1/LNG1KG1NL w P 1",
                                                                              "branches": [
                                                                               {
-                                                                               "usi": "B*6g",
+                                                                               "usi": "6g3d+",
                                                                                "kind": "main",
-                                                                               "note": "△６七角と、空いた升に打ち込みます。先手の駒は、どれもこの角を取れません。",
-                                                                               "noteEn": "△6七角 drops into the hole. No Sente piece can take it.",
-                                                                               "ask": "相手が歩を突いた後ろを見てください。持ち駒が、取られずに入れる升があります。",
-                                                                               "askEn": "Look behind the pawns they pushed. There is a square where a piece from your hand can land without being taken.",
+                                                                               "note": "△３四角成で角が一回り強い「馬」になり、安全な場所へ戻りました。",
+                                                                               "noteEn": "△3四角成 promotes and returns to safety.",
+                                                                               "ask": "敵陣から出る駒も成れます。取られない場所へ戻りながら、その駒を強くしてください。",
+                                                                               "askEn": "A piece leaving their camp can promote too. Make it stronger while bringing it back to safety.",
                                                                                "child": {
                                                                                 "id": "nb0b0b0b0b0_13",
-                                                                                "sfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp5/4p4/2PP1PP2/PPSbPBNPP/5S1R1/LN1GKG2L b P 1",
-                                                                                "branches": [
-                                                                                 {
-                                                                                  "usi": "6i7i",
-                                                                                  "kind": "main",
-                                                                                  "note": "▲７九金と、成り込みを避けます。",
-                                                                                  "noteEn": "▲7九金 dodges the promotion.",
-                                                                                  "child": {
-                                                                                   "id": "nb0b0b0b0b0_14",
-                                                                                   "sfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp5/4p4/2PP1PP2/PPSbPBNPP/5S1R1/LNG1KG2L w P 1",
-                                                                                   "branches": [
-                                                                                    {
-                                                                                     "usi": "6g3d+",
-                                                                                     "kind": "main",
-                                                                                     "note": "△３四角成で馬ができ、安全な場所へ戻りました。",
-                                                                                     "noteEn": "△3四角成 promotes and returns to safety.",
-                                                                                     "ask": "敵陣から出る駒も成れます。取られない場所へ戻りながら、その駒を強くしてください。",
-                                                                                     "askEn": "A piece leaving their camp can promote too. Make it stronger while bringing it back to safety.",
-                                                                                     "child": {
-                                                                                      "id": "nb0b0b0b0b0_15",
-                                                                                      "sfen": "ln2k2nl/1r2g1g2/p2s1pspp/1ppp2+b2/4p4/2PP1PP2/PPS1PBNPP/5S1R1/LNG1KG2L b P 1",
-                                                                                      "branches": [],
-                                                                                      "comment": "先手の角は４七で動きにくく、後手の角は馬になりました。歩一枚の損は十分に取り返しています。次は玉を４一から３一へ囲います。",
-                                                                                      "commentEn": "Sente’s bishop is cramped on 4g, and Gote’s has promoted. That is worth far more than one pawn. Next, castle toward 3a."
-                                                                                     }
-                                                                                    }
-                                                                                   ]
-                                                                                  }
-                                                                                 }
-                                                                                ]
+                                                                                "sfen": "ln2k2nl/1r2g1g2/p1ps1pspp/1p1p2+b2/4p4/2PP1PP2/PPS1PB1PP/5S1R1/LNG1KG1NL b P 1",
+                                                                                "branches": [],
+                                                                                "comment": "先手の角は４七で動きにくく、後手の角は馬になりました。歩一枚の損は十分に取り返しています。次は玉を４一から３一へ囲います。",
+                                                                                "commentEn": "Sente’s bishop is cramped on 4g, and Gote’s has promoted. That is worth far more than one pawn. Next, castle toward 3a."
                                                                                }
                                                                               }
                                                                              ]
@@ -357,7 +333,7 @@
                                            "kind": "main",
                                            "note": "△５五歩で角に当てます。",
                                            "noteEn": "△5五歩 attacks the bishop.",
-                                           "ask": "角の退路がまだありません。今すぐ使える一番安い駒で追ってください。",
+                                           "ask": "角のよい退路がまだありません。今すぐ使える一番安い駒で追ってください。",
                                            "askEn": "The bishop has no good retreat yet. Chase it with the cheapest piece that is ready.",
                                            "child": {
                                             "id": "nb0b0b0b0b1_1",
@@ -570,8 +546,8 @@
                               {
                                "usi": "6c6d",
                                "kind": "main",
-                               "note": "△６四歩と、角が帰る道の一つを狭めます。",
-                               "noteEn": "△6四歩 narrows one of the bishop’s ways home.",
+                               "note": "△６四歩で、銀が６三から５四へ出て角を追う道を作ります。",
+                               "noteEn": "△6四歩 makes a road for a silver to reach 6c and 5d and chase the bishop.",
                                "child": {
                                 "id": "nb0b1_3",
                                 "sfen": "lns1kg1nl/1r2g4/ppp1ppspp/3p2p2/5B2P/2P6/PP1PPPPP1/7R1/LNSGKGSNL b b 1",
@@ -588,8 +564,8 @@
                                     {
                                      "usi": "7a6b",
                                      "kind": "main",
-                                     "note": "△６二銀と駒を進めます。",
-                                     "noteEn": "△6二銀 develops.",
+                                     "note": "△６二銀と、その銀を一つ進めます。",
+                                     "noteEn": "△6二銀 starts that silver on its way.",
                                      "child": {
                                       "id": "nb0b1_5",
                                       "sfen": "ln2kg1nl/1r1sg4/ppp1ppspp/3p2p2/5B2P/2P6/PP1PPPPP1/3R5/LNSGKGSNL b b 1",

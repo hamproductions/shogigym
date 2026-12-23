@@ -7,8 +7,8 @@
  "mySide": "sente",
  "userSide": "sente",
  "source": "基本形をもとに、やねうら王の新ペタショック定跡（MIT）の候補手とエンジン検証で手順を構成。後手の早い仕掛けと、取り返し方を誤る例もエンジンで検証。解説はこのアプリのために書き下ろし。",
- "goalFormation": "先手は飛車を６八、玉を２八、金を４七に置いた美濃囲いで、後手の６筋の仕掛けを待つ。歩と銀で攻めてきたところへ角を５五に出し、９一の香と６五の銀を同時に狙う。",
- "goalLabel": "６筋の攻めを受け止め、角で二つの駒を狙う",
+ "goalFormation": "先手は飛車を６八、玉を２八、銀３八と金４七で囲い、後手の６筋の仕掛けを待つ。歩と銀で攻めてきたところへ角を５五に出し、９一の香を狙う。６五の銀には６八の飛車が当たっている。",
+ "goalLabel": "６筋の攻めを受け止め、角で隅の香を狙う",
  "ideas": [
   {
    "ja": "歩がぶつかったら、取る前に、その歩がどけたあとの角の道を見ます。自分の角に守りがなければ、歩を取り返しただけで角をただで取られます。",
@@ -23,7 +23,7 @@
    "en": "When one square is attacked, compare the number of attackers and defenders. While you are short of defenders, do not take the pawn yet: bring a silver or gold closer first."
   }
  ],
- "goalSfen": "ln4knl/2r2ggb1/p3psp1p/2pp1ppp1/3sB4/2P1PPPPP/PP3G3/2SR2SK1/LN1G3NL w Pp 1",
+ "goalSfen": "ln4knl/3rg1gb1/p3ps1p1/1pp2pp1p/3sB4/2P1PPPPP/PP3G3/2SR2SK1/LN1G3NL w Pp 1",
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
@@ -253,10 +253,10 @@
                                                                            {
                                                                             "usi": "4i5h",
                                                                             "kind": "main",
-                                                                            "note": "▲５八金と寄せ、４九の金と合わせて玉の横を厚くします。美濃囲いの完成です。",
-                                                                            "noteEn": "▲5八金 thickens the king’s side together with the gold on 4i. The Mino castle is complete.",
-                                                                            "ask": "後手が自分の角の道を閉じました。攻めが少し遠のいた今、囲いにもう一枚加えてください。",
-                                                                            "askEn": "Gote has closed the bishop line, so the attack is a little further away. Add one more piece to your castle.",
+                                                                            "note": "▲５八金で、玉の側の守りを中央へ広げます。６九の金は左側の守りに残ります。",
+                                                                            "noteEn": "▲5八金 widens the king’s guard toward the center. The gold on 6i stays to protect the left side.",
+                                                                            "ask": "後手が自分の角の道を閉じました。左の金は飛車のそばに残したまま、玉の側の守りを中央へ一つ広げてください。",
+                                                                            "askEn": "Gote has closed the bishop line. Leave the left gold near your rook, and widen the guard on your king’s side by one step toward the center.",
                                                                             "child": {
                                                                              "id": "nb0b0b0_5",
                                                                              "sfen": "ln3gknl/2srg1sb1/p3p2p1/1ppp1pp1p/9/2PP3PP/PPB1PPP2/2SRG1SK1/LN1G3NL w - 1",
@@ -307,8 +307,8 @@
                                                                                              {
                                                                                               "usi": "5h4g",
                                                                                               "kind": "main",
-                                                                                              "note": "▲４七金。玉の斜め上に金が立ち、上からの攻めに強くなります。この形を高美濃囲いと呼びます。",
-                                                                                              "noteEn": "▲4七金 stands diagonally above the king and makes the castle strong against attacks from above. This shape is called High Mino.",
+                                                                                              "note": "▲４七金。玉の斜め上に金が立ち、上からの攻めに強くなります。高美濃囲いに似た形です。",
+                                                                                              "noteEn": "▲4七金 stands diagonally above the king and makes the castle strong against attacks from above. The shape resembles a High Mino.",
                                                                                               "ask": "４七の升が空きました。玉の斜め上に守りを足して、囲いをもう一段強くしてください。",
                                                                                               "askEn": "A square above your king is free now. Add a defender there and make the castle one step stronger.",
                                                                                               "child": {
@@ -365,8 +365,8 @@
                                                                                                                {
                                                                                                                 "usi": "7g5e",
                                                                                                                 "kind": "main",
-                                                                                                                "note": "▲５五角と飛び出します。左上の９一の香に当たり、角がどいた６筋では飛車も６五の銀に当たります。",
-                                                                                                                "noteEn": "▲5五角 jumps out. It attacks the lance on 9a, and with the bishop gone from 7g the rook also bears on the silver on 6e.",
+                                                                                                                "note": "▲５五角と飛び出します。左上の９一の香に当たります。６八の飛車も、６五の銀に当たったままです。",
+                                                                                                                "noteEn": "▲5五角 jumps out. It attacks the lance on 9a, while the rook on 6h still bears on the silver on 6e.",
                                                                                                                 "ask": "６筋の歩が消え、斜めの道が開いています。守りに使っていた駒で、相手の陣地の隅を狙ってください。",
                                                                                                                 "askEn": "The sixth-file pawns are gone and a diagonal is open. Use a piece from your defense to aim at the corner of Gote’s camp.",
                                                                                                                 "child": {
@@ -429,8 +429,8 @@
                                                                                         }
                                                                                        }
                                                                                       ],
-                                                                                      "comment": "守りの形ができました。飛車が６筋、角が７七、玉は美濃囲いの中です。ここからは、後手の仕掛けを待って反撃します。",
-                                                                                      "commentEn": "The defense is ready: rook on the sixth file, bishop on 7g, king in its Mino castle. From here, wait for Gote’s attack and hit back."
+                                                                                      "comment": "守りの形ができました。飛車が６筋、角が７七、玉は銀と金のそばです。ここからは、後手の仕掛けを待って反撃します。",
+                                                                                      "commentEn": "The defense is ready: rook on the sixth file, bishop on 7g, king behind its silver and gold. From here, wait for Gote’s attack and hit back."
                                                                                      }
                                                                                     }
                                                                                    ]
@@ -635,8 +635,8 @@
                                                           "kind": "main",
                                                           "note": "▲６七銀。歩を取らずに、６六を守る駒を増やします。角の道は閉じたままです。",
                                                           "noteEn": "▲6七銀 does not take. It adds a defender to 6f and keeps the bishop line closed.",
-                                                          "ask": "この歩を取ると角の道が開きます。取らずに、狙われた歩を守る駒を増やしてください。",
-                                                          "askEn": "Taking this pawn would open the bishop line. Do not take: add a defender to the pawn under attack.",
+                                                          "ask": "この歩を取ると角の道が開きます。取らず、自分の角の斜めの道もふさがずに、狙われた歩を守る駒を増やしてください。",
+                                                          "askEn": "Taking this pawn would open the bishop line. Do not take, and keep your own bishop’s diagonal clear. Add a defender to the pawn under attack.",
                                                           "child": {
                                                            "id": "nb0b1b0_0",
                                                            "sfen": "ln3g1nl/2srgksb1/p1p1pp1pp/1p4p2/3p5/2PP5/PP1SPPPPP/1B1R2SK1/LN1G1G1NL w - 1",
@@ -655,8 +655,8 @@
                                                                 "kind": "main",
                                                                 "note": "▲同角と、角で取ります。後ろに銀と飛車がいるので、角を交換されても取り返せます。",
                                                                 "noteEn": "▲同角 takes with the bishop. Silver and rook stand behind it, so Sente can recapture after a trade.",
-                                                                "ask": "後手の歩が中へ入ってきました。角の道も見ながら、取り返す駒を選んでください。",
-                                                                "askEn": "Gote’s pawn has come inside. Look along the diagonal too, and choose which piece takes it.",
+                                                                "ask": "後手の歩が中へ入ってきました。銀と飛車を後ろに残したまま、交換されても取り返せる取り方を選んでください。",
+                                                                "askEn": "Gote’s pawn has come inside. Take it so that your silver and rook stay behind and can recapture after a trade.",
                                                                 "child": {
                                                                  "id": "nb0b1b0_2",
                                                                  "sfen": "ln3g1nl/2srgksb1/p1p1pp1pp/1p4p2/9/2PB5/PP1SPPPPP/3R2SK1/LN1G1G1NL w Pp 1",

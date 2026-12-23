@@ -141,10 +141,10 @@ export default {
                         kind: 'alt',
                         moves: '8e8f 8g8f 8b8f B*9g 8f8b 9g5c+',
                         asks: {
-                          3: '後手の大駒が前へ出てきました。当てながら、相手が逃げた後に敵陣へ成り込める打ち場所はどこですか？',
+                          3: '後手の大駒が前へ出てきました。前に端の歩を突いて空けておいた升を使い、当てながら成り込みも狙うには？',
                         },
                         asksEn: {
-                          3: 'A big piece has come forward. Where can you drop something that attacks it and can promote once it runs away?',
+                          3: 'A big piece has come forward. Use the square your edge pawn opened earlier. What attacks it from there and can promote once it runs away?',
                         },
                         notes: {
                           0: '△８六歩で反撃です。角が７七からいなくなったので、８筋は手薄になっています。',
@@ -152,7 +152,7 @@ export default {
                           2: '△同飛と走り、７六や９六の歩にも横から当てています。',
                           3: '▲９七角打。端の歩を突いておいたので、ここに角を打てます。飛車の後ろには７五、６四、５三と空いた斜線が続きます。',
                           4: '△８二飛と自陣へ戻りました。飛車がどいたので、角の道が開いています。',
-                          5: '▲５三角成。歩を取って馬を作り、後手陣の中央に攻めの拠点ができました。',
+                          5: '▲５三角成。歩を取って角が強い「馬」になり、後手陣の中央に攻めの拠点ができました。',
                         },
                         notesEn: {
                           0: '△8六歩 counterattacks. With the bishop gone from 7g, the eighth file is thinly defended.',
@@ -160,7 +160,7 @@ export default {
                           2: '△同飛 rushes forward and attacks the pawns on 7f and 9f from the side.',
                           3: '▲9七角打. The edge pawn moved earlier, so this square is free. Behind the rook the diagonal runs through 7e and 6d to 5c.',
                           4: '△8二飛 goes home, and that opens the bishop’s line.',
-                          5: '▲5三角成 takes a pawn and makes a horse, giving Sente a base in the middle of Gote’s camp.',
+                          5: '▲5三角成 takes a pawn and becomes a horse, a promoted bishop, giving Sente a base in the middle of Gote’s camp.',
                         },
                         comment:
                           '飛車は取れませんが、逃げた後に馬ができました。▲７七角打も飛車に当たりますが、△８二飛と引かれると続く狙いが乏しくなります。角を打つときは、当てた駒が逃げた後に何が残るかで場所を選びます。',

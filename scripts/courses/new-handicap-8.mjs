@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: '9/2kg1+R3/pp2pp2p/2pp3p1/9/2P6/PP1PPP1PP/1B7/LNSGKGS1L w G2Pn 1',
   rootComment:
-    '八枚落ちでは、上手に玉と金二枚と歩しかありません。上手から先に指します。あなたは下手（先手）です。飛車・角・桂の三枚で３三の一点を狙い、金一枚の守りを数で破って竜を作るところまで進めます。',
+    '八枚落ちでは、強いほうの「上手」に玉と金二枚と歩しかありません。上手から先に指します。あなたは「下手」（先手）です。飛車・角・桂の三枚で３三の一点を狙い、金一枚の守りを数で破って竜を作るところまで進めます。',
   rootCommentEn:
     'In an eight-piece handicap the stronger player (Gote) has only a king, two golds and pawns, and moves first. You are Sente with everything. Aim rook, bishop and knight at the single square 3c, outnumber the one gold that guards it, and make a promoted rook.',
   line: {
@@ -120,7 +120,7 @@ export default {
                           2: '△７二玉と、玉はさらに遠くへ逃げます。',
                           3: '▲３三桂成と飛び込みます。取られても、後ろに飛車と角が控えています。',
                           4: '△同金と取るしかありません。',
-                          5: '▲同飛成で金を取り、竜ができました。桂一枚を渡して金を取っています。',
+                          5: '▲同飛成で金を取り、飛車が一番強い駒の「竜」になりました。桂一枚を渡して金を取っています。',
                           6: '△２四歩。上手には受ける駒が残っていません。',
                           7: '▲４二竜と敵陣の奥へ入ります。横の利きが６二の金まで届き、角の道も通りました。',
                         },
@@ -160,7 +160,7 @@ export default {
                               1: '△６五歩。',
                               2: '▲３三桂成と飛び込みます。',
                               3: '△同金に、',
-                              4: '▲同角成で金を取り、馬もできました。',
+                              4: '▲同角成で金を取り、角も一回り強い「馬」になりました。',
                             },
                             notesEn: {
                               0: '▲4五桂 jumps the other way. From 4e it reaches 3c just as well.',
@@ -233,7 +233,7 @@ export default {
             kind: 'alt',
             moves: '4c4d 2h3h 3b4c 2i3g 6c6d 3g2e 5b6b 2e3c+ 4c3c 3e3d',
             notes: {
-              0: '△４四歩。金を四段目へ出して、３筋を手厚く守るつもりです。',
+              0: '△４四歩。金を４三へ出して、３筋を手厚く守るつもりです。',
               1: '▲３八飛と、同じように３筋へ回します。',
               2: '△４三金と上がり、３四と３三の両方に利かせました。',
               3: '▲３七桂。角の道は４四の歩で止まったので、先に桂を足します。',

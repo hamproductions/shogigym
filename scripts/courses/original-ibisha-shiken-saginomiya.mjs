@@ -144,13 +144,13 @@ export default {
                           1: '打たれた角は、あなたの駒と当たり合っています。取り返されることも計算して、得になる手を選んでください。',
                           3: '３筋に銀がいなくなり、飛車の前が空きました。真正面を取れない駒を、いちばん安い駒で攻めてください。',
                           7: 'と金が飛車に取られました。取り返して、強い駒どうしの交換にしてください。',
-                          9: 'いちばん強い駒が手に入りました。後手陣で守りのいない場所を探してください。',
+                          9: 'いちばん強い駒が手に入りました。破ったばかりの筋の一番奥に、守りのいない場所があります。',
                         },
                         asksEn: {
                           1: 'The dropped bishop and one of your pieces attack each other. Count the recapture too, and choose the profitable move.',
                           3: 'The silvers have left the third file, and your rook has an open road. Use your cheapest piece against the one that cannot capture straight ahead.',
                           7: 'A rook took your tokin. Take back, so that the strong pieces are traded.',
-                          9: 'You now hold the strongest piece. Look for a part of Gote’s camp that nobody guards.',
+                          9: 'You now hold the strongest piece. At the far end of the file you just broke open, nobody is on guard.',
                         },
                         notes: {
                           0: '△４四角。持ち駒の角で銀に当ててきました。でも、そこは先手の銀が進める場所です。',

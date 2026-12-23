@@ -84,7 +84,7 @@ export default {
             notes: {
               1: '△６二玉と、戦いが起きる５筋から玉を外します。中央の守りが先に済んだので、安心して動けます。',
               3: '△７二玉と、もう一つ遠ざけます。先手が左の銀を運ぶ間に、こちらは囲いを進めます。',
-              5: '△８二玉。争点の中央と２筋から遠い位置まで玉を運びました。',
+              5: '△８二玉。戦いになる中央と２筋から、遠い位置まで玉を運びました。',
               6: '▲６六銀。左右の銀が５五に利きます。この銀は角８八の斜線を止めているので、動いた瞬間に角も攻めに加わります。',
               7: '△７二銀。８二の玉の横を固めます。中央で駒を交換する前に、玉の守りを一枚増やしました。',
               9: '△３二金。３三の角と２三の歩を支え、銀と飛車が離れた２筋と３筋を金で守ります。',
@@ -247,13 +247,13 @@ export default {
                 },
                 asks: {
                   1: '中央の足場が取られました。取り返しながら、先手のもう一枚の攻め駒にも当てるにはどうしますか？',
-                  3: '大きな駒を渡しても、最後に取り返せるなら得になることがあります。中央で交換を続けるには？',
+                  3: 'どちらの大駒でも銀を取れます。取り合いの最後に残る駒が、二か所を狙える順はどちらですか？',
                   5: '斜めの道が通っています。取り返したあと、いくつの駒に当たるか数えてください。',
                   7: '片方の道は止められました。もう片方には何がありますか？',
                 },
                 asksEn: {
                   1: 'Your foothold was taken. Which recapture also attacks Sente’s other attacker?',
-                  3: 'Giving up a big piece can pay if you take back last. How do you continue the exchange in the center?',
+                  3: 'Either big piece can take the silver. Which order leaves your last piece aiming at two targets when the captures end?',
                   5: 'A diagonal is open. Take back, and count how many pieces you attack from there.',
                   7: 'One line is blocked. What stands at the end of the other?',
                 },

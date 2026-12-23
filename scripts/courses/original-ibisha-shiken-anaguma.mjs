@@ -68,7 +68,7 @@ export default {
             moves: '5i6h 3a3b 6h7h 5a6b 9i9h 7a7b 7h8h 6b7a 8h9i 6c6d 7i8h 7c7d 6i7i 3b4c 5g5f 8a7c 3i4h',
             notes: {
               0: '▲６八玉から左の隅を目指します。７八、８八と一つずつ進みます。',
-              2: '▲７八玉と進みました。ここで止まれば急戦の形、さらに進めば穴熊です。',
+              2: '▲７八玉と進みました。ここで止まれば早く攻める形（急戦）、さらに進めば穴熊です。',
               4: '▲９八香で９九を空けます。これが穴熊に組む意思表示で、香は玉の前の守りになります。',
               6: '▲８八玉と隅の手前まで来ました。',
               8: '▲９九玉で最も遠い場所に入りました。ただし、まだ周りに守りの金銀がいません。',
@@ -134,13 +134,13 @@ export default {
                     kind: 'alt',
                     moves: '4g4f 4d4e 4f4e 4c4d',
                     notes: {
-                      0: '▲４六歩は、次に４五で歩をぶつける準備です。玉が固いうちに、自分から戦いを起こします。',
+                      0: '▲４六歩は、次に４五で歩をぶつける準備です。△６五桂と角に当てられたら、▲６八角とよけます。',
                       1: '△４五歩と後手から先にぶつけ、同時に角道も開いてきました。',
                       2: '▲同歩で歩を取ります。角を交換されても、玉が遠いので慌てる必要がありません。',
                       3: '△４四銀は歩を取り返しに来た手ですが、先手の歩のすぐ前に出てしまいました。',
                     },
                     notesEn: {
-                      0: '▲4六歩 prepares contact on 4e. The king is solid, so Sente can start the fight.',
+                      0: '▲4六歩 prepares contact on 4e. If △6五桂 hits the bishop, it steps back with ▲6八角.',
                       1: '△4五歩 makes contact first and opens the bishops’ diagonal.',
                       2: '▲同歩 wins the pawn. Even if bishops are traded, Sente’s distant king is in no hurry.',
                       3: '△4四銀 wants the pawn back, but the silver has stepped right in front of Sente’s pawn.',
@@ -247,7 +247,7 @@ export default {
                     notes: {
                       0: '▲８六角とよけながら、６四の歩をにらみます。桂は後ろへ戻れません。',
                       1: '△５四銀で桂を支えに来ました。',
-                      2: '▲６六歩と突いて桂に当てます。桂は斜め前の決まった場所にしか進めないので、逃げられません。',
+                      2: '▲６六歩と突いて桂に当てます。桂は前へしか跳べず、どちらへ跳んでも取れるので、もう助かりません。',
                       3: '△６二飛と回り、取られた後に取り返す用意をしました。',
                       4: '▲６五歩で桂を取りました。歩と桂の交換なら、先手の得です。',
                       5: '△同銀と歩を取り返しましたが、後手は桂を一枚損しています。',
