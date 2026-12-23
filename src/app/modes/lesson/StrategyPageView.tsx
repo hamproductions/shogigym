@@ -5,7 +5,7 @@ import { setSettings, useSettings } from '@/appearance/settings'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
 import { Muted, SubHeading } from '@/app/panels/panels.styles'
-import { TUTORIALS, type StrategyPage, type Tutorial } from '@/data/curriculum'
+import { TUTORIALS, pageForSetup, type StrategyPage, type Tutorial } from '@/data/curriculum'
 import { mainStrategies } from '@/data/strategies'
 import type { Course, Setup } from '@/utils/model'
 import { usePlan } from '@/utils/plans'
@@ -54,7 +54,7 @@ export function StrategyPageView({ page, entries, unitEntry, tutorialEntry, setu
   const taught = new Set(tutorials.map(({ tut }) => tut.unit))
   const lessons = page.units.filter((unit) => !taught.has(unit)).flatMap((unit) => unitEntry(unit) ?? [])
   const played = entries.filter((g) => !g.setup.path && !g.setup.technique)
-  const drills = played.filter((g) => g.setup.main && page.mains.includes(g.setup.main) && !tutorials.some(({ entry }) => entry.setup.id === g.setup.id))
+  const drills = played.filter((g) => g.setup.main && pageForSetup(g.setup)?.id === page.id && !tutorials.some(({ entry }) => entry.setup.id === g.setup.id))
   const against = played.filter((g) => g.setup.vs && page.mains.includes(g.setup.vs) && !drills.includes(g))
   const choosable = page.mains.find((id) => mainStrategies().some((strategy) => strategy.id === id))
   const count = tutorials.length + lessons.length + drills.length + against.length

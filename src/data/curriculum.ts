@@ -27,7 +27,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '矢倉', en: 'Yagura' },
     about: { ja: '金銀３枚の矢倉囲いに組む相居飛車の本格派。', en: 'The classical Double Static Rook game built around the three-general Yagura castle.' },
     units: ['yagura-build', 'yagura-bougin', 'yagura-aiyagura', 'yagura-37gin', 'yagura-suzume', 'yagura-waki', 'yagura-vs-bougin', 'yagura-vs-migishiken', 'yagura-vs-hidarimino', 'tutorial-kyusen-yagura'],
-    mains: ['yagura', 'kyusen-yagura'],
+    mains: ['yagura', 'kyusen-yagura', 'suzume'],
   },
   {
     id: 'gangi',
@@ -67,7 +67,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '横歩取り', en: 'Side Pawn Capture' },
     about: { ja: '先手が飛車で３四の歩を取る激しい相居飛車。', en: "A sharp Double Static Rook line where Sente's rook takes the pawn on 3d." },
     units: ['yokofu-basics', 'yokofu-23fu', 'yokofu-45kaku', 'aiyokofu', 'yokofu-85hisha', 'tutorial-yoko-85hi', 'yokofu-aono', 'yokofu-yuuki', 'yokofu-avoid'],
-    mains: ['yokofudori', 'yoko-85hi', 'yoko-45kaku', 'yoko-aono'],
+    mains: ['yokofudori', 'yoko-85hi', 'yoko-45kaku', 'yoko-aono', 'yoko-yuuki', 'yoko-aiyoko'],
   },
   {
     id: 'taifuri',
@@ -167,7 +167,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '奇襲戦法と対策', en: 'Surprise openings and answers' },
     about: { ja: '鬼殺し・筋違い角・パックマン・アヒルなど、早い罠と正しい受け方。', en: 'Oni-goroshi, Wrong-diagonal Bishop, Pac-Man, Duck and others: the early traps and how to meet them.' },
     units: ['tutorial-onigoroshi', 'kishu-onigoroshi', 'tutorial-sujichigai', 'kishu-sujichigai', 'kishu-pacman', 'tutorial-ahiru', 'kishu-ahiru'],
-    mains: ['sujichigai', 'onigoroshi', 'pacman'],
+    mains: ['sujichigai', 'onigoroshi', 'pacman', 'ahiru'],
   },
   {
     id: 'ureshino',
@@ -340,6 +340,11 @@ export const TUTORIALS: Tutorial[] = [
 export const strategyPage = (id: string) => STRATEGY_PAGES.find((page) => page.id === id)
 
 export const pageForMain = (main: string) => STRATEGY_PAGES.find((page) => page.mains.includes(main))
+
+export const pageForSetup = ({ main, vs }: { main: string | null; vs: string | null }) => {
+  const trap = main === 'ibisha' && vs ? strategyPage('kishu') : undefined
+  return trap?.mains.includes(vs!) ? trap : main ? pageForMain(main) : undefined
+}
 
 export const stageUnits = (stage: Stage) => [...stage.units, ...(stage.strategies ?? []).flatMap((id) => strategyPage(id)?.units ?? [])]
 

@@ -7,7 +7,6 @@ import { coursesOf } from '@/utils/book'
 import { courseProgress } from '@/app/practice'
 import { nextChapter, nextOpening } from '@/app/path'
 import { useSettings } from '@/appearance/settings'
-import { strategyById } from '@/data/strategies'
 import {
   STAGES,
   STRATEGY_PAGES,
@@ -35,6 +34,7 @@ import { SquareText } from './SquareText'
 import { StrategyPageView, type Entry } from './StrategyPageView'
 import { describedPosition, useDescribedBoard } from './describedPosition'
 import { ORIGIN_KEY, RANDOM_KEY, returnToGame, store, stored } from './reading'
+import { setupNames, unitOf } from './setupNames'
 
 const VIEW_KEY = 'joseki-practice:library-view:v2'
 const PAGE_FROM_KEY = 'joseki-practice:library-page-from:v1'
@@ -49,7 +49,6 @@ type PickerProps = {
 }
 
 const lessonId = (unit: string) => `lesson-${unit}`
-const unitOf = (setup: Setup) => (setup.id.startsWith('lesson-') ? setup.id.slice('lesson-'.length) : null)
 
 const lower = (text: string) => text.toLowerCase()
 
@@ -100,7 +99,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
   const unitEntry = (unit: string) => byId.get(lessonId(unit))
   const tutorialEntry = (tutorial: Tutorial) => (tutorial.setup ? byId.get(tutorial.setup) : tutorial.unit ? unitEntry(tutorial.unit) : undefined)
   const text = (value: { ja: string; en: string }) => (ja ? value.ja : value.en)
-  const name = (setup: Setup) => (ja ? setup.ja : setup.name)
+  const { name, fullName, homeOf } = setupNames(ja)
   const chapterName = (course: Course, setup: Setup) => {
     const title = ja ? course.title : (course.titleEn ?? course.title)
     const prefix = `${name(setup)}: `
@@ -115,26 +114,6 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
   }
   const percent = (value: number) => `${value * 100}%`
   const chapters = (n: number) => (ja ? `${n} 章` : `${n} ${n === 1 ? 'chapter' : 'chapters'}`)
-  const pageOfSetup = (setup: Setup) => {
-    const unit = unitOf(setup)
-    return unit ? STRATEGY_PAGES.find((page) => page.units.includes(unit)) : setup.main ? pageForMain(setup.main) : undefined
-  }
-  const stageOfSetup = (setup: Setup) => {
-    const unit = unitOf(setup)
-    return unit ? STAGES.find((stage) => stage.units.includes(unit)) : setup.technique ? STAGES.find((stage) => stage.id === 'tesuji') : undefined
-  }
-  const homeOf = (setup: Setup) => {
-    const stage = stageOfSetup(setup)
-    if (stage) return { view: `stage:${stage.id}`, label: text(stage.name) }
-    const page = pageOfSetup(setup)
-    return page ? { view: `strategy:${page.id}`, label: text(page.name) } : { view: null, label: ja ? '将棋を学ぶ' : 'Learn shogi' }
-  }
-
-  const fullName = (setup: Setup) => {
-    const strategy = setup.main ? strategyById(setup.main) : undefined
-    return strategy ? `${ja ? strategy.ja : strategy.en} · ${name(setup)}` : name(setup)
-  }
-
   const setupCard = ({ setup, courses }: Entry, index?: number, label = name(setup)) => {
     const p = progressOf(courses)
     const defending = courses.length > 0 && courses.every((c) => c.notesFromOpponentView)
