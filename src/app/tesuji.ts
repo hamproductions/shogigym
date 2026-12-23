@@ -65,7 +65,7 @@ const T = {
     ja: '底歩',
     en: 'Bottom pawn',
     explain: {
-      ja: '自陣の一番下に打つ歩。横からの飛車や竜の利きを止めます。「金底の歩、岩より堅し」といいます。',
+      ja: '自陣の一番下に打つ歩。横からの飛車や龍の利きを止めます。「金底の歩、岩より堅し」といいます。',
       en: 'A pawn dropped on your own back rank stops a rook attacking from the side. The proverb calls a pawn under a gold harder than rock.',
     },
     look: [
@@ -301,13 +301,13 @@ const T = {
     ja: '一間竜',
     en: 'Dragon one gap away',
     explain: {
-      ja: '玉から一マスあけて、竜で王手をする形。玉は竜を取れず、間に駒を打っても狙われ続けます。',
+      ja: '玉から一マスあけて、龍で王手をする形。玉は龍を取れず、間に駒を打っても狙われ続けます。',
       en: 'A dragon giving check from two squares away. The king cannot attack it, and the gap is hard to block.',
     },
     look: [
       {
         when: ({ moved }) => moved === PieceType.DRAGON,
-        ja: '竜が玉と同じ筋か段に入れて、間が一マスになる',
+        ja: '龍が玉と同じ筋か段に入れて、間が一マスになる',
         en: 'Your dragon can reach the king’s file or rank with exactly one square between them.',
       },
       {
