@@ -6,21 +6,21 @@
     "囲い崩し"
   ],
   "title": {
-    "ja": "美濃のコビンは斜めの利きと逃げ道で読む",
-    "en": "Read Mino's Diagonal with Pins and King Exits"
+    "ja": "美濃くずし：斜めから攻める",
+    "en": "Breaking the Mino on the diagonal"
   },
   "intro": {
-    "ja": "コビンは玉の斜め前のマスです。角がその線を見ていても、間の歩を取る駒と、取られた後の応手がなければ攻めは続きません。ここでは角で歩を釘付けにして香を使う方法、飛車の横利きで銀を動かしにくくする方法を別々に学びます。最後に美濃側が玉を斜め筋から外す受けを検討します。教材図の後手の応手は一例で、詰みを断定するものではありません。",
-    "en": "The kobin is a diagonal square beside the king. A bishop on that line still needs a way to remove the intervening pawn and a response to the defender's recapture. First use a bishop pin with a lance, then combine a bishop capture with a rook pin. Finally, examine a Mino defender stepping off the diagonal. Gote's replies in these examples are choices, and none of the lines claims mate."
+    "ja": "美濃囲いは横に強く、斜めに弱い囲いです。玉の斜め前を「コビン」といいます。ここへ角の線が通ると、前の歩が動けなくなります。その形を使う詰まし方と、自分の美濃での受け方を練習します。詰みの問題では、相手の持ち駒はありません。",
+    "en": "The Mino is strong from the side and weak on the diagonal. The square diagonally in front of its king is called the kobin. When a bishop’s line runs through it, the pawn there cannot move. Practise the mates this gives, and the defence for your own Mino. In the mating problems Gote has nothing in hand."
   },
   "check": {
     "question": {
-      "ja": "角が玉のコビンを見ているとき、間の歩を動かせない理由は何ですか？",
-      "en": "Why might a pawn between a bishop and the king be unable to advance?"
+      "ja": "角が、玉とその斜め前の歩を一直線に見ています。何が起きていますか？",
+      "en": "A bishop lines up the king and the pawn diagonally in front of it. What does that mean?"
     },
     "answer": {
-      "ja": "歩が去ると角の斜めの利きが玉へ直通し、自玉を王手にさらすなら、その歩の移動は合法ではありません。ただし玉を筋から外す、間に駒を置くなどの受けは局面によって残ります。",
-      "en": "If moving the pawn would expose its own king to the bishop, that pawn move is illegal. The defender may still have a king move or an interposition, depending on the position."
+      "ja": "その歩は動けません。動くと、自分の玉が角に取られるからです。だから、その歩の前に打った桂は取られません。",
+      "en": "That pawn cannot move, because the bishop would take its king. So a knight dropped in front of the pawn cannot be taken by it."
     }
   },
   "references": [
@@ -34,81 +34,729 @@
   "chapters": [
     {
       "title": {
-        "ja": "角が止めた歩を香で攻める",
-        "en": "Use a lance against a pawn held by a bishop pin"
+        "ja": "１　角の線を、玉まで通す",
+        "en": "1. Point the bishop at the king"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lns1g2nl/1r1g1skb1/ppppppppp/9/9/2B6/PPPPP1PPP/4G4/KNSG1RSN1 b Llp 1",
+      "start": "ln1g5/1ks1g4/ppp6/9/9/9/5PPPP/1B4SK1/5G1NL b - 1",
       "steps": [
         {
-          "text": {
-            "ja": "後手玉３二の斜め前に歩４三があり、角７六は６五・５四を通ってその歩と玉を一直線に見ています。歩４三を動かすと角が玉を王手するため、後手は歩を自由に突けません。先手は飛車４九と持ち香を使い、この歩を狙います。",
-            "en": "The pawn on ４三 stands diagonally in front of Gote's king on ３二. Sente's bishop on ７六 sees the pawn and king along ６五 and ５四. Advancing that pawn would expose the king to the bishop, so Gote cannot move it freely. Sente has a rook on ４九 and a lance in hand to challenge the pawn."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の斜め前に歩が二枚います。盤の真ん中に近い方をタップしよう。",
+              "en": "Two pawns stand diagonally in front of the king. Tap the one nearer the middle of the board."
+            },
+            "squares": [
+              "7c"
+            ],
+            "done": {
+              "ja": "玉の斜め前を「コビン」といいます。美濃の弱点です。",
+              "en": "The square diagonally in front of the king is the kobin, the Mino’s weak point."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角をそこに置くと、歩と玉を一直線に見るマスは？空いた三つをタップしよう。",
+              "en": "From which empty squares would a bishop line up the pawn and the king? Tap all three."
+            },
+            "squares": [
+              "4f",
+              "5e",
+              "6d"
+            ],
+            "done": {
+              "ja": "この線に角を乗せるのが、最初の一歩です。",
+              "en": "Putting your bishop on this line is the first step."
+            }
           }
         },
         {
           "moves": [
-            "L*4f",
-            "1c1d",
-            "4f4c+",
-            "4b4c",
-            "4i4c"
+            "8h5e"
+          ],
+          "ask": {
+            "ja": "見つけた線の上へ、遠くの駒を一手で動かしてください。",
+            "en": "Bring your long-range piece onto that line in one move."
+          },
+          "text": {
+            "ja": "歩の向こうに玉がいます。覚えよう：美濃を見たら、角を斜めの線へ。",
+            "en": "Behind the pawn stands the king. Remember: against a Mino, put your bishop on that diagonal."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "１　動けない歩（自分で）",
+        "en": "1. The pawn that cannot move, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g5/1ks1g4/ppp6/9/4B4/9/5PPPP/6SK1/5G1NL b N 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "動くと自分の玉が角に取られてしまう、相手の歩をタップしよう。",
+              "en": "Tap the enemy pawn that would expose its own king if it moved."
+            },
+            "squares": [
+              "7c"
+            ],
+            "done": {
+              "ja": "この歩は、角にしばられています。",
+              "en": "The bishop has pinned this pawn."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*7d"
+          ],
+          "ask": {
+            "ja": "この歩が動けないことを使って、取られない王手をしてください。",
+            "en": "Use the fact that this pawn cannot move, and give a check that cannot be taken."
+          },
+          "text": {
+            "ja": "歩で取ると、玉が角に取られます。だから、この桂は取れません。",
+            "en": "If the pawn takes, the bishop takes the king. So this knight cannot be taken."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉が逃げられるマスを、二つタップしよう。",
+              "en": "Tap the two squares the king can run to."
+            },
+            "squares": [
+              "7a",
+              "9b"
+            ],
+            "done": {
+              "ja": "覚えよう：しばられた歩の前は、桂の特等席。",
+              "en": "Remember: the best seat for a knight is right in front of a pinned pawn."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "N*9d"
+          ],
+          "text": {
+            "ja": "反対側から桂で王手しました。",
+            "en": "You gave the knight check from the other side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9c9d"
+              ],
+              "text": {
+                "ja": "こちらの歩は動けます。取られました。",
+                "en": "This pawn is free to move. It takes the knight."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　角と桂で詰ます",
+        "en": "2. Mate with bishop and knight"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g5/1ks1g4/ppp6/9/4B4/9/5PPPP/6SK1/5G1NL b GN 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "持ち駒は金と桂。守りがそろった美濃でも、三手で詰みます。",
+            "en": "You hold a gold and a knight. Even a complete Mino is mated in three."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角にしばられて動けない、相手の歩をタップしよう。",
+              "en": "Tap the enemy pawn your bishop has pinned."
+            },
+            "squares": [
+              "7c"
+            ],
+            "done": {
+              "ja": "この歩の前なら、打った駒を歩に取られません。",
+              "en": "Drop a piece in front of it, and the pawn cannot take it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*7d"
+          ],
+          "ask": {
+            "ja": "取られない王手から始めてください。",
+            "en": "Begin with a check that cannot be taken."
+          },
+          "text": {
+            "ja": "玉の逃げ道は二つ。どちらにも、同じ金が待っています。",
+            "en": "The king has two exits. The same gold waits for both."
+          }
+        },
+        {
+          "moves": [
+            "8b9b",
+            "G*8b"
           ],
           "asks": {
-            "4": {
-              "ja": "成香は取られましたが、後手の銀が前へ出てきました。角は遠くから支えに使い、もう一枚の大駒で４筋を突破してください。",
-              "en": "The promoted lance was taken, but Gote's silver had to come forward. Let the bishop support from afar and break through the fourth file with your other major piece."
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
             }
           },
-          "ask": {
-            "ja": "４三の歩は、角に止められて前へ動けません。４筋の歩が並ぶ段より一つ前から、香でこの歩を狙ってください。",
-            "en": "The bishop pins the pawn on ４三. Target it with the lance, dropped one rank in front of your own row of pawns."
-          },
           "text": {
-            "ja": "▲４六香と据え、後手が△１四歩で端に空間を作った例です。▲４三香成は歩を取りながら玉へ王手し、△同銀なら▲同飛で銀を取って４筋へ進入します。角７六は飛車４三を斜めに支え、金５一はこの飛車を一手で取れません。後手は端歩以外の受けも選べるため、この交換を強制手順とは扱いません。",
-            "en": "Sente drops the lance on ４六, and this example has Gote play △１四歩 to make edge space. ▲４三香成 takes the pawn with check. If Gote chooses △同銀, ▲同飛 captures the silver and enters on the fourth file, supported by the bishop on ７六. The gold on ５一 cannot recapture that rook in one move. Gote has defenses other than the edge-pawn advance, so this exchange is conditional."
+            "ja": "詰みです。桂が金を支えています。覚えよう：角が見て、桂が跳んで、金で詰み。",
+            "en": "Checkmate. The knight supports the gold. Remember: the bishop looks, the knight checks, the gold mates."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8b7a",
+            "G*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "下の段へ逃げても、同じマスで詰みです。",
+            "en": "If it goes back a row, the same square mates."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "5e7c+"
+          ],
+          "text": {
+            "ja": "角で歩を取りました。",
+            "en": "You took the pawn with the bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7b7c"
+              ],
+              "text": {
+                "ja": "銀に取り返されました。角は、にらんでいる方が強い。",
+                "en": "The silver takes back. The bishop is stronger when it only looks."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "G*9b"
+          ],
+          "text": {
+            "ja": "先に金を打ちました。",
+            "en": "You dropped the gold first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9a9b"
+              ],
+              "text": {
+                "ja": "香に取られました。",
+                "en": "The lance takes it."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "飛車で銀を釘付けにして角を入れる",
-        "en": "Pin the silver with a rook before taking the diagonal pawn"
+        "ja": "２　角と桂（自分で）",
+        "en": "2. Bishop and knight, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg1g1nl/r1R3sk1/ppppppppp/7G1/b8/9/PPPPPPP1P/9/KNSG2SNL b Blp 1",
+      "start": "ln7/1ks6/ppp6/9/4B4/9/5PPPP/6SK1/5G1NL b GN 1",
       "steps": [
         {
-          "text": {
-            "ja": "後手玉２二の前に銀３二と歩３三があります。飛車７二は銀３二を横から見ており、銀が動くと２二の玉へ飛車筋が通ります。先手金２四は３三を守っています。持ち角を歩３三の斜め筋に据える案を調べます。",
-            "en": "Gote has a king on ２二, silver on ３二, and pawn on ３三. Sente's rook on ７二 looks along the rank through the silver toward the king. If the silver moves without another block, that rook line opens. Sente's gold on ２四 protects ３三. Consider placing the bishop on the pawn's diagonal."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "7a",
+              "9b"
+            ],
+            "done": {
+              "ja": "二つです。今度は、一段目の金がいません。",
+              "en": "Two. This time the first-rank gold is missing."
+            }
           }
         },
         {
           "moves": [
-            "B*6f",
-            "4a3a",
-            "6f3c+",
-            "2b1b"
+            "N*7d"
           ],
           "ask": {
-            "ja": "２四の金が守る３三へ、角も利かせます。７二の飛車を生かしたまま、歩に支えられた場所へ打ってください。",
-            "en": "Point the bishop at ３三, which your gold on ２四 already covers. Leave the rook on ７二 in place and choose a drop square supported by a pawn."
+            "ja": "三手で詰ませてください。",
+            "en": "Mate in three moves."
           },
           "text": {
-            "ja": "▲６六角の後、後手が△３一金で銀を支えた例では、▲３三角成で歩を取りながら王手します。銀３二が馬を取ろうと３三へ動けば、飛車７二から玉２二への横筋を開けるため取れません。玉２二も金２四が守る馬３三を取れません。△１二玉なら王手を外せます。馬は銀３二を狙いますが、金３一も銀を支えており、銀を取れるとは限りません。",
-            "en": "After ▲６六角, this sample has Gote support the silver with △３一金. ▲３三角成 takes the pawn with check. The silver on ３二 cannot capture the horse on ３三 without exposing the king on ２二 to the rook on ７二. The king cannot take the horse either, because Sente's gold on ２四 protects ３三. △１二玉 evades the check. The horse attacks the silver, but the gold on ３一 supports it; winning the silver is not assured."
+            "ja": "歩は動けないので、桂を取れません。",
+            "en": "The pawn is pinned, so it cannot take the knight."
           }
+        },
+        {
+          "moves": [
+            "8b7a",
+            "G*6b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "一段目へ逃げました。詰ませてください。",
+              "en": "It ran to the first rank. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。桂が、こちらのマスも支えています。覚えよう：桂は、左右どちらの金も支える。",
+            "en": "Checkmate. The knight supports this square too. Remember: a knight supports a gold on either side."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8b9b",
+            "G*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "端へ逃げたら、こちらに金です。",
+            "en": "If it runs to the edge, the gold goes here."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "N*9d"
+          ],
+          "text": {
+            "ja": "端の側から桂を打ちました。",
+            "en": "You dropped the knight on the edge side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9c9d"
+              ],
+              "text": {
+                "ja": "この歩はしばられていません。取られました。",
+                "en": "This pawn is not pinned. It takes the knight."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "玉を角筋から外して受ける",
-        "en": "Defend by moving the king off the bishop's diagonal"
+        "ja": "３　控えの桂が跳ぶ",
+        "en": "3. The waiting knight jumps"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g5/1ks1g4/ppp6/9/4B4/1N7/5PPPP/6SK1/5G1NL b G 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂はもう盤の上にいます。持ち駒は金だけです。",
+            "en": "Your knight is already on the board. You hold only a gold."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの桂が次に跳べるマスを、二つタップしよう。",
+              "en": "Tap the two squares your knight can jump to."
+            },
+            "squares": [
+              "7d",
+              "9d"
+            ],
+            "done": {
+              "ja": "片方は、しばられた歩の前です。",
+              "en": "One of them is right in front of the pinned pawn."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8f7d"
+          ],
+          "ask": {
+            "ja": "相手の歩に取られない方へ跳んでください。",
+            "en": "Jump to the one where no pawn can take it."
+          },
+          "text": {
+            "ja": "打たなくても、跳べば同じ形です。",
+            "en": "You do not have to drop it. A jump gives the same shape."
+          }
+        },
+        {
+          "moves": [
+            "8b9b",
+            "G*8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：桂は一歩手前で待たせて、いい時に跳ぶ。",
+            "en": "Checkmate. Remember: let the knight wait one jump away, then strike."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8b7a",
+            "G*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "下の段へ逃げても、同じマスで詰みです。",
+            "en": "If it goes back a row, the same square mates."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8f9d"
+          ],
+          "text": {
+            "ja": "反対側へ跳びました。",
+            "en": "You jumped to the other side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9c9d"
+              ],
+              "text": {
+                "ja": "こちらの歩は動けます。取られました。",
+                "en": "This pawn can move. It takes the knight."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　控えの桂（自分で）",
+        "en": "3. Waiting knight, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g5/1ks1g4/ppp6/9/9/3N1B3/5PPPP/6SK1/5G1NL b G 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "7a",
+              "9b"
+            ],
+            "done": {
+              "ja": "二つです。桂と角の位置が、少し変わりました。",
+              "en": "Two. The knight and the bishop stand elsewhere this time."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6f7d"
+          ],
+          "ask": {
+            "ja": "三手で詰ませてください。",
+            "en": "Mate in three moves."
+          },
+          "text": {
+            "ja": "角は一つ下がった所からでも、歩をしばっています。",
+            "en": "Even from one square further back, the bishop pins the pawn."
+          }
+        },
+        {
+          "moves": [
+            "8b7a",
+            "G*8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が一段目へ逃げました。詰ませてください。",
+              "en": "The king ran to the first rank. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：角は遠くても働く。桂は近くで働く。",
+            "en": "Checkmate. Remember: a bishop works from afar, a knight works up close."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8b9b",
+            "G*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "端へ逃げても、同じマスで詰みです。",
+            "en": "If it runs to the edge, the same square mates."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "4f7c+"
+          ],
+          "text": {
+            "ja": "角で歩を取りました。",
+            "en": "You took the pawn with the bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7b7c"
+              ],
+              "text": {
+                "ja": "銀に取り返されて、角の線も消えました。",
+                "en": "The silver takes back, and the bishop’s line is gone."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　横から？斜めから？",
+        "en": "4. From the side, or on the diagonal?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3+R3/1ks1g4/ppp6/9/9/9/5PPPP/6SK1/5G1NL b GSN 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "持ち駒は、金と銀と桂。使う二枚を選びます。",
+            "en": "You hold a gold, a silver and a knight. Choose the two you need."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、龍の利きが届いている空いたマスをタップしよう。",
+              "en": "Next to the king, tap the empty square the dragon reaches."
+            },
+            "squares": [
+              "7a"
+            ],
+            "done": {
+              "ja": "ここに支えがあります。角は、いません。",
+              "en": "This square is supported. There is no bishop here."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*7a"
+          ],
+          "ask": {
+            "ja": "三手で詰ませてください。",
+            "en": "Mate in three moves."
+          },
+          "text": {
+            "ja": "一段目の金がいないので、横から攻めました。",
+            "en": "The first-rank gold is missing, so you attacked from the side."
+          }
+        },
+        {
+          "moves": [
+            "8b9b",
+            "G*8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。桂は余りました。覚えよう：龍がいれば、横から銀。",
+            "en": "Checkmate, with the knight to spare. Remember: with a dragon, the silver from the side."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "N*7d"
+          ],
+          "text": {
+            "ja": "桂を打ちました。",
+            "en": "You dropped the knight."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7c7d"
+              ],
+              "text": {
+                "ja": "角がいないので、歩は動けます。取られました。",
+                "en": "Without a bishop the pawn can move. It takes the knight."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　横か斜めか（自分で）",
+        "en": "4. Side or diagonal, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g5/1ks1g4/ppp6/9/4B4/9/5PPPP/6SK1/5G1NL b GSN 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "7a",
+              "9b"
+            ],
+            "done": {
+              "ja": "二つです。相手の守りと、あなたの大駒を見くらべましょう。",
+              "en": "Two. Compare Gote’s guards with your big piece."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*7d"
+          ],
+          "ask": {
+            "ja": "三手で詰ませてください。",
+            "en": "Mate in three moves."
+          },
+          "text": {
+            "ja": "一段目に金がいます。だから、斜めから攻めました。",
+            "en": "The first-rank gold is there. So you attacked on the diagonal."
+          }
+        },
+        {
+          "moves": [
+            "8b9b",
+            "G*8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：龍なら銀、角なら桂。",
+            "en": "Checkmate. Remember: silver with a dragon, knight with a bishop."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8b7a",
+            "G*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "下の段へ逃げても、金で詰みです。",
+            "en": "If it goes back a row, the gold mates."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "8b7a",
+            "S*8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "ここでは、銀を打っても詰みです。",
+            "en": "Here the silver mates as well."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "S*7a"
+          ],
+          "text": {
+            "ja": "一段目に銀を打ちました。",
+            "en": "You dropped the silver on the first rank."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6a7a"
+              ],
+              "text": {
+                "ja": "金が守っていました。取られました。",
+                "en": "The gold was guarding it. It is taken."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "５　受け：玉を線から外す",
+        "en": "5. Defend: step off the line"
       },
       "side": "sente",
       "kind": "position",
@@ -116,8 +764,22 @@
       "steps": [
         {
           "text": {
-            "ja": "先手の美濃型は玉２八・銀３八・金４九です。後手角６四の斜め筋は歩３七で止まり、その先に玉２八がいます。歩３七を不用意に進めると角筋が玉へ通るため、玉の位置を変える受けも候補になります。",
-            "en": "Sente's Mino core has king ２八, silver ３八, and gold ４九. Gote's bishop on ６四 is stopped by the pawn on ３七, with the king on ２八 behind it. Moving that pawn carelessly would expose the king, so changing the king's square is one defensive option."
+            "ja": "今度は、あなたの美濃がねらわれています。相手は桂を持っています。",
+            "en": "Now your own Mino is the target. Gote holds a knight."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "動くとあなたの玉が角に取られる、自分の歩をタップしよう。",
+              "en": "Tap your own pawn that would expose your king to the bishop if it moved."
+            },
+            "squares": [
+              "3g"
+            ],
+            "done": {
+              "ja": "今、この歩の前に桂を打たれても、取れません。",
+              "en": "Right now, you could not take a knight dropped in front of it."
+            }
           }
         },
         {
@@ -125,134 +787,87 @@
             "2h2i"
           ],
           "ask": {
-            "ja": "３七の歩は、玉への角筋をふさいでいるので動けません。右の銀に守られた場所へ玉を移し、この歩を自由にしてください。",
-            "en": "The pawn on ３七 cannot move because it blocks the bishop’s line to your king. Free it by moving the king to a square your silver protects."
+            "ja": "先に一歩よけて、この歩を自由にしてください。行き先は、銀が守るマスです。",
+            "en": "Step aside first and free this pawn. Go where your silver protects you."
           },
           "text": {
-            "ja": "▲２九玉で玉は角の斜め筋から外れ、銀３八が２九を斜め後ろに守ります。これで歩３七の玉に対する釘付けは解けますが、歩が去れば角筋は香１九まで延び得ます。玉を引く一手の間に相手がほかの攻めを進める可能性も含め、受けと手番の価値を比べます。",
-            "en": "▲２九玉 leaves the bishop's diagonal; the silver on ３八 protects ２九 diagonally behind it. The pawn on ３七 is no longer pinned to the king, but moving it could extend the bishop's line toward the lance on １九. The king move also spends a turn, so compare this defense with Gote's other available threats."
+            "ja": "玉が角の線から外れ、歩が自由になりました。",
+            "en": "The king left the bishop’s line, and the pawn is free."
+          }
+        },
+        {
+          "moves": [
+            "N*3f",
+            "3g3f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は桂を打ってきました。どうしますか？",
+              "en": "Gote drops the knight. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "桂がただで取れました。覚えよう：角ににらまれたら、玉が先に一歩ずれる。",
+            "en": "You win the knight for free. Remember: when a bishop stares at your king, step aside first."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "角筋で歩を縛り桂で王手",
-        "en": "Pin the pawn with a bishop and check with a knight"
+        "ja": "５　線から外す（自分で）",
+        "en": "5. Step off, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lns1g2nl/1r1g1skb1/ppppppppp/9/9/2B6/PPPPP1PPP/4G4/KNSG1RS1L b Nlp 1",
+      "start": "lnsg1gsnk/5l1r1/ppppppppp/5b3/9/9/PPPPPPPPP/1KS1R2B1/L2G1GSNL b n 1",
       "steps": [
         {
-          "text": {
-            "ja": "角７六の斜めの先には後手の歩４三、その後ろには玉３二がいます。先手は桂を一枚持っています。",
-            "en": "On the bishop’s diagonal from ７六, Gote’s pawn on ４三 stands in front of the king on ３二. Sente holds a knight in hand."
-          },
-          "marks": {
-            "boxes": [
-              "7f",
-              "4c",
-              "4d",
-              "3b"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角にしばられて動けない、あなたの歩をタップしよう。",
+              "en": "Tap your pawn that the enemy bishop has pinned."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "今度は左側の美濃です。",
+              "en": "This time your Mino is on the left."
+            }
           }
         },
         {
           "moves": [
-            "N*4d"
+            "8h8i"
           ],
           "ask": {
-            "ja": "３二の玉に桂で王手をかけます。４三の歩が動けないことを生かせる打ち場所はどこですか？",
-            "en": "Check the king on ３二 with a knight. Which drop square makes use of the fact that the pawn on ４三 cannot move?"
+            "ja": "銀に守られたマスを使って、この歩を動けるようにしてください。",
+            "en": "Use the square your silver protects, and let this pawn move again."
           },
           "text": {
-            "ja": "▲４四桂。後手が歩４三で桂を取ると、角７六から玉３二への斜めが開いて王手が残るため、その取りは不合法です。",
-            "en": "▲４四桂 checks. The pawn cannot capture it: leaving ４三 would open the bishop’s diagonal to the king."
+            "ja": "歩のしばりが解けました。",
+            "en": "The pawn is no longer pinned."
           }
         },
         {
           "moves": [
-            "3b3a"
+            "N*7f",
+            "7g7f"
           ],
+          "asks": {
+            "1": {
+              "ja": "桂を打ってきました。どうしますか？",
+              "en": "The knight drops. What do you do?"
+            }
+          },
           "text": {
-            "ja": "△３一玉と逃げられます。この位置では桂と角を組み合わせても詰みではありません。",
-            "en": "△３一玉 escapes. In this position the bishop and knight combination is check, not mate."
-          }
-        },
-        {
-          "text": {
-            "ja": "コビンへの桂打ちは、歩の釘付けと玉の逃げ先を一緒に調べます。",
-            "en": "For a knight check on the diagonal side of the king, verify the pawn pin and the king’s escape squares."
+            "ja": "取れました。覚えよう：桂を打たれる前に、玉を線から外す。",
+            "en": "You could take it. Remember: step off the line before the knight comes."
           }
         }
-      ],
-      "variations": []
-    },
-    {
-      "title": {
-        "ja": "継ぎ桂でコビンに王手を重ねる",
-        "en": "Use a supporting knight for a second check"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns1g2nl/1r1g1skb1/ppppppppp/9/9/3BN4/PPPPP1PPP/4G4/K1SG1RS1L b Nlp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手玉３二に対し、桂５六が控えています。先に打った桂を歩に取られても、控えた桂で取り返せる形を考えます。",
-            "en": "Against the king on ３二, Sente’s knight on ５六 is waiting in reserve. Look for a drop where this knight can recapture if a pawn takes the first one."
-          },
-          "marks": {
-            "boxes": [
-              "3b",
-              "4c",
-              "4d",
-              "5f",
-              "6f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "N*4d"
-          ],
-          "ask": {
-            "ja": "５六の桂が次に跳べる場所を使います。取り返しの利く王手を、持ち桂でかけてください。",
-            "en": "Use a square the knight on ５六 can jump to next. Give a check with the knight in hand that you can back up with a recapture."
-          },
-          "text": {
-            "ja": "▲４四桂打は玉３二への王手です。角６六は５五を通して４四を支えますが、後手の歩４三も桂を取れます。",
-            "en": "▲４四桂打 checks the king. The bishop on ６六 supports ４四 through ５五, but Gote’s pawn on ４三 can capture the knight."
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "5f4d"
-          ],
-          "text": {
-            "ja": "△同歩、▲同桂と控えた桂で取り返し、再び玉３二へ王手します。後手には取る以外の応手もあります。",
-            "en": "After △同歩, ▲同桂 recaptures with the waiting knight and checks again. Gote can answer the first check in other ways."
-          }
-        },
-        {
-          "moves": [
-            "3b3a"
-          ],
-          "text": {
-            "ja": "△３一玉と逃げられます。この例では二度の王手が詰みを意味するわけではありません。",
-            "en": "△３一玉 escapes. Two checks in succession do not by themselves establish mate."
-          }
-        },
-        {
-          "text": {
-            "ja": "継ぎ桂では後ろの桂が打った地点を守るか、王手への全応手と玉の逃げ道を確かめます。",
-            "en": "For a supporting knight, verify that the waiting knight reaches the drop square and examine all replies and escapes."
-          }
-        }
-      ],
-      "variations": []
+      ]
     }
   ]
 }

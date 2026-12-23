@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "中住まいの仲間：初手からの組み方と強さ・弱点",
-    "en": "The Nakazumai family: build order, strengths and weaknesses"
+    "ja": "中住まいの仲間：玉を真ん中で守る",
+    "en": "The Nakazumai family: guard the king in the middle"
   },
   "intro": {
-    "ja": "横歩取りや相掛かりは、飛車と角が序盤から大きく動くので、玉を深く囲う時間がありません。そこで使うのが、玉を中央の五八に置く中住まいと、その仲間の中原囲い、いちご囲いです。横歩取りの流れで中住まいを、角を交換した形で中原囲いを、角を残した形でいちご囲いを、初手から組んで確かめます。",
-    "en": "In Aigakari and Yokofu-dori the rook and bishop move early, so there is no time to castle the king deeply. The answer is Nakazumai, with the king on 5h, and its relatives the Nakahara castle and the Ichigo castle. Build Nakazumai along a Yokofu-dori line, the Nakahara castle in a bishop-trade line, and the Ichigo castle with the bishop kept, all from move one."
+    "ja": "飛車と角が早くから動く対局では、玉を遠くへ運ぶ時間がありません。そこで、玉を真ん中の近くに置いたまま、金と銀を左右に広げます。三つの形を組み、銀が一枚欠けるとどうなるかも確かめましょう。",
+    "en": "When rooks and bishops move early, there is no time to walk the king far away. So the king stays near the middle, and the golds and silvers spread out on both sides. Build three shapes and see what happens when one silver is missing."
   },
   "check": {
     "question": {
-      "ja": "中住まいが、堅くないのに攻めにくいといわれるのはなぜですか？",
-      "en": "Why is Nakazumai hard to attack even though it is not solid?"
+      "ja": "中住まいは玉のまわりが薄いのに、なぜ攻めにくいのですか？",
+      "en": "A Nakazumai has few guards around the king. Why is it still hard to attack?"
     },
     "answer": {
-      "ja": "玉が中央にいて、金銀が左右に分かれて守るため、どの方向の攻めにも対応でき、バランスがよいからです。囲いの形はないものの、打ち込める隙が少なくなっています。",
-      "en": "The king is in the center with golds and silvers on both sides, so it can answer an attack from any direction. The shape is not a fortress, but it leaves few gaps for drops."
+      "ja": "金と銀が左右に広がっていて、飛車や角を打ちこむすき間が少ないからです。玉も左右のどちらへも逃げられます。",
+      "en": "The golds and silvers are spread out, so there are few gaps for dropping a rook or bishop. The king can also run to either side."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "中住まい：玉を五八に置く横歩取りの形",
-        "en": "Nakazumai: the king on 5h in a Yokofu-dori setup"
+        "ja": "中住まい：玉は真ん中に一つ上がる",
+        "en": "Nakazumai: the king steps up in the middle"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,8 +49,110 @@
       "steps": [
         {
           "text": {
-            "ja": "中住まいは、玉を動かさず五八まで上げるだけの囲いです。堅さはありませんが、全体のバランスがよく、横歩取りでよく使われます。ここでは飛車先の歩を突いて、飛車を交換するように見せながら飛車を二六へ戻す流れを、一手ずつ追います。",
-            "en": "Nakazumai simply lifts the king to 5h. It is not firm, but the whole position is balanced, and it is common in Yokofu-dori. Here the rook-pawn is pushed, the pawns are traded on the second file and the rook returns to 2f, move by move."
+            "ja": "玉を真ん中に残す囲いです。矢印の先が、金二枚と右の銀の席です。",
+            "en": "This castle keeps the king in the middle. The arrows point to the seats of the two golds and the right silver."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉は一つ上がるだけです。玉が座るマスをタップしてください。",
+              "en": "The king takes one step straight up. Tap the square where it will sit."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "真ん中に住むので「中住まい」です。",
+              "en": "The name Nakazumai means living in the middle."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "7h",
+              "4h",
+              "3h"
+            ],
+            "arrows": [
+              "6i7h",
+              "3i4h",
+              "4i3h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "8c8d",
+            "2f2e",
+            "8d8e",
+            "6i7h",
+            "4a3b",
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "8e8f",
+            "8g8f",
+            "8b8f",
+            "2d3d",
+            "2b3c",
+            "3d3f",
+            "3a2b",
+            "P*8g",
+            "8f8d",
+            "3f2f",
+            "7a7b"
+          ],
+          "asks": {
+            "6": {
+              "ja": "飛車の前の歩がぶつかりそうです。先に左の金を上げて、角の横を守ってください。",
+              "en": "The rook pawns are about to clash. First raise the left gold to guard beside the bishop."
+            },
+            "8": {
+              "ja": "準備ができました。飛車の前の歩を、相手の歩にぶつけてください。",
+              "en": "You are ready. Push the pawn in front of your rook against the enemy pawn."
+            },
+            "20": {
+              "ja": "飛車が横を向いたままです。元の筋へ戻して、前から働かせてください。",
+              "en": "Your rook has wandered sideways. Bring it back to its own file, where it works up the board."
+            }
+          },
+          "text": {
+            "ja": "飛車も角も自由に動ける、広い局面になりました。玉を遠くへ運ぶひまはありません。",
+            "en": "Rooks and bishops now move freely on an open board. There is no time for a long king walk."
+          },
+          "marks": {
+            "boxes": [
+              "5i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "5i5h",
+            "5a5b",
+            "3i4h",
+            "6a5a",
+            "4i3h"
+          ],
+          "ask": {
+            "ja": "玉を、真ん中の席に着けてください。",
+            "en": "Take the king to its seat in the middle."
+          },
+          "asks": {
+            "2": {
+              "ja": "右の銀を、玉のとなりへ上げてください。",
+              "en": "Raise the right silver to stand beside the king."
+            },
+            "4": {
+              "ja": "飛車がいた場所のあたりが空いています。右の金を上げて、見張らせてください。",
+              "en": "The area your rook left is empty. Raise the right gold to watch over it."
+            }
+          },
+          "text": {
+            "ja": "中住まいの完成です。金が左右に分かれて、広く守っています。",
+            "en": "Nakazumai is complete. The golds stand on both wings and cover a wide area."
           },
           "marks": {
             "boxes": [
@@ -62,349 +164,221 @@
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左右に分かれて見張っている、金を二枚タップしてください。",
+              "en": "Tap the two golds that keep watch on the two wings."
+            },
+            "squares": [
+              "3h",
+              "7h"
+            ],
+            "done": {
+              "ja": "このおかげで、飛車や角を打たれるすき間が少なくなります。",
+              "en": "Thanks to them there are few gaps where a rook or bishop can be dropped."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の下で、金も銀も守っていない空きマスを二つタップしてください。",
+              "en": "Below the king, tap the two empty squares that no gold or silver covers."
+            },
+            "squares": [
+              "4i",
+              "6i"
+            ],
+            "done": {
+              "ja": "覚えよう：中住まいは広く守る。玉の下は手薄。",
+              "en": "Remember: Nakazumai guards widely. The squares under the king are thin."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀がいない中住まいを破る",
+        "en": "Break a Nakazumai without its silver"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "l+R4snl/2g1k1g2/p1pp1pp1p/4p4/5N3/2P6/PP1PPPP1P/2G1KS3/L1S4NL b Gr2bsn3p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたが攻める番です。龍が、玉の下の段を止めています。",
+            "en": "You attack. Your dragon already shuts the row behind the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "本当なら玉のとなりに銀がいます。その空席をタップしてください。",
+              "en": "A silver should stand right beside the king. Tap its empty seat."
+            },
+            "squares": [
+              "6b"
+            ],
+            "done": {
+              "ja": "銀がいれば、玉の頭も守っていました。今は玉だけです。",
+              "en": "The silver would also guard the king’s head. Now only the king does."
+            }
+          },
+          "marks": {
+            "arrows": [
+              "8a4a"
+            ]
+          }
+        },
+        {
           "moves": [
-            "7g7f"
+            "G*5c"
           ],
           "ask": {
-            "ja": "中住まいは大駒の交換が起こりやすい戦いで使います。角をいつでも使えるようにする手はどれですか？",
-            "en": "Nakazumai is used in games where major pieces are often traded. Which move makes the bishop available at any time?"
+            "ja": "桂が支えている、玉の頭のマスに金を打って詰ませてください。",
+            "en": "Your knight supports the square at the king’s head. Drop the gold there for mate."
           },
           "text": {
-            "ja": "▲７六歩。角の通り道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
+            "ja": "詰みです。覚えよう：中住まいは、玉のとなりの銀を動かすと頭があく。",
+            "en": "Checkmate. Remember: move the silver beside a Nakazumai king, and its head is open."
           },
           "marks": {
-            "last": "7f"
+            "arrows": [
+              "4e5c"
+            ]
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
           "moves": [
-            "3c3d",
-            "2g2f"
+            "G*6b",
+            "7b6b"
           ],
           "text": {
-            "ja": "▲２六歩。飛車の前の歩を一つ進めます。",
-            "en": "▲2六歩 advances the pawn in front of the rook one step."
-          },
-          "marks": {
-            "last": "2f"
+            "ja": "銀の空席に打ったので、横にいた金に取られました。玉の頭なら、どの金も届きません。",
+            "en": "You dropped the gold on the silver’s empty seat, so the enemy gold beside it took it. No enemy gold reaches the king’s head."
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "中原囲い：玉が左下に低く座る",
+        "en": "Nakahara castle: the king sits low on the left"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
         {
           "moves": [
+            "2g2f",
             "8c8d",
-            "2f2e"
-          ],
-          "text": {
-            "ja": "▲２五歩。さらに進めて、相手の陣に近づけます。",
-            "en": "▲2五歩 pushes it further toward the opponent's camp."
-          },
-          "marks": {
-            "last": "2e"
-          }
-        },
-        {
-          "moves": [
+            "2f2e",
             "8d8e",
-            "2e2d"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手も飛車先を伸ばし、互いに歩がぶつかる寸前です。先に歩を手持ちにするには、どう仕掛けますか？",
-              "en": "Gote has advanced on the rook's file too, and the pawns are about to meet. How do you start the exchange that puts a pawn in your hand first?"
-            }
-          },
-          "text": {
-            "ja": "▲２四歩。歩を二四へ突き出します。相手の歩に取らせるのが狙いです。",
-            "en": "▲2四歩 thrusts the pawn to 2d. The aim is to make the opponent's pawn take it."
-          },
-          "marks": {
-            "boxes": [
-              "2d"
-            ],
-            "last": "2d"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "2h2d"
-          ],
-          "text": {
-            "ja": "▲同飛。相手が△同歩と取ったので、飛車で取り返します。飛車が相手の陣に近づいて、歩の交換が済みました。",
-            "en": "▲同飛 recaptures with the rook after the opponent took the pawn. The pawn exchange is done and the rook stands close to the enemy camp."
-          },
-          "marks": {
-            "boxes": [
-              "2d"
-            ],
-            "last": "2d"
-          }
-        },
-        {
-          "moves": [
+            "6i7h",
             "4a3b",
-            "2d2f"
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "P*2c",
+            "2d2h",
+            "8e8f",
+            "8g8f",
+            "8b8f",
+            "P*8g",
+            "8f8b"
           ],
+          "text": {
+            "ja": "飛車の前の歩を交換した局面です。印は、玉と右の金の席です。",
+            "en": "The rook pawns have been traded. The marks are the seats of the king and the right gold."
+          },
+          "marks": {
+            "boxes": [
+              "6i",
+              "5i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "3c3d",
+            "5i6i",
+            "7a7b",
+            "4i5i"
+          ],
+          "ask": {
+            "ja": "右の銀を、玉のほうへななめに上げてください。",
+            "en": "Move the right silver diagonally up, toward the king."
+          },
           "asks": {
-            "1": {
-              "ja": "歩の交換を終え、飛車を引く場所を選びます。７六の歩にも横から利かせられるのはどこですか？",
-              "en": "The pawn exchange is done, and the rook needs a place to retreat. From which square does it also support the pawn on ７六 along the rank?"
+            "2": {
+              "ja": "玉を、下の段のまま、左の金のほうへ一つ寄せてください。",
+              "en": "Slide the king toward the left gold, along the bottom row."
+            },
+            "4": {
+              "ja": "右の金を、下の段のまま玉のとなりへ寄せてください。",
+              "en": "Slide the right gold next to the king, still on the bottom row."
             }
           },
           "text": {
-            "ja": "▲２六飛。飛車を元の筋へ戻します。飛車は二六にいて、すぐ働けます。",
-            "en": "▲2六飛 returns the rook along the file. On 2f it can go back into action at once."
+            "ja": "中原囲いの完成です。棋士の中原誠さんが指したことで、この名がつきました。",
+            "en": "The Nakahara castle is complete. It is named after the professional player Makoto Nakahara."
           },
           "marks": {
             "boxes": [
-              "2f"
-            ],
-            "last": "2f"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。左の金を上げます。",
-            "en": "▲7八金 lifts the left gold."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "飛車が前へ出たため、２七と２八に打ち込まれる隙があります。その両方を見張る守り駒の位置はどこですか？",
-              "en": "The rook's advance has left ２七 and ２八 open to drops. Where can a defender watch over both?"
-            }
-          },
-          "text": {
-            "ja": "▲３八金。右の金を斜めに上げます。玉の右を守る位置です。",
-            "en": "▲3八金 lifts the right gold diagonally to guard the king's right."
-          },
-          "marks": {
-            "boxes": [
-              "3h"
-            ],
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "3i4h"
-          ],
-          "text": {
-            "ja": "▲４八銀。右の銀を上げて、玉の隣に置きます。",
-            "en": "▲4八銀 lifts the right silver next to the king."
-          },
-          "marks": {
-            "boxes": [
+              "6i",
+              "5i",
+              "7h",
               "4h"
-            ],
-            "last": "4h"
+            ]
           }
         },
         {
-          "moves": [
-            "5a4b",
-            "5i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "金銀は左右に分かれました。その間で全体の釣り合いを保つために、玉をどこへ置きますか？",
-              "en": "The generals are split between left and right. Where does the king go to keep the balance between them?"
-            }
-          },
-          "text": {
-            "ja": "▲５八玉。玉を一つ上げて、中央に置きます。中住まいの完成です。金銀が左右に分かれて、玉を支えます。",
-            "en": "▲5八玉 lifts the king one step into the center. Nakazumai is complete, with golds and silvers split to either side of the king."
-          },
-          "marks": {
-            "boxes": [
-              "5h",
-              "4h",
-              "3h",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉にくっついて守っている金と銀を、三枚タップしてください。",
+              "en": "Tap the three golds and silvers that stand right next to the king."
+            },
+            "squares": [
+              "5i",
               "7h",
               "7i"
             ],
-            "last": "5h"
+            "done": {
+              "ja": "下の段に飛車を打たれても、中住まいより玉が落ち着いています。",
+              "en": "If a rook is dropped on the bottom row, this king is calmer than in a Nakazumai."
+            }
           }
         },
         {
-          "text": {
-            "ja": "中住まいは、金銀を左右に配ったバランス型です。どの方向からの攻めにも対応しやすく、打ち込める隙が少ないので、飛車と角が動く将棋で粘り強く戦えます。ただし、堅さではほかの囲いに劣ります。駒の交換が進んで持ち駒が増えると、玉の近くへの打ち込みが怖くなります。",
-            "en": "Nakazumai spreads gold and silver on both sides for balance. It answers an attack from any direction and gives few drop squares, so it holds up in games where rooks and bishops move freely. In solidity it loses to other castles, and once trades give the opponent pieces in hand, drops near the king become dangerous."
-          },
-          "marks": {
-            "boxes": [
-              "6h",
-              "5i"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "中住まいなら玉がいる、今は空いたマスをタップしてください。",
+              "en": "Tap the square, empty now, where a Nakazumai king would sit."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "覚えよう：中住まいは真ん中に高く、中原囲いは左に低く。",
+              "en": "Remember: Nakazumai is high in the middle, Nakahara is low on the left."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "中原囲い：相掛かりで使う形",
-        "en": "Nakahara castle: the shape used in Aigakari"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "中原囲いは、相掛かりで使う囲いで、中原誠十六世名人が使ったことで知られます。玉を六九に置き、金二枚と銀を周りに並べます。ここでは角を交換した形から組みます。",
-            "en": "The Nakahara castle is used in Aigakari and is named for the sixteenth Meijin Nakahara, who played it. The king goes to 6i with golds and silver around it. Here it is built after a bishop trade."
-          },
-          "marks": {
-            "boxes": [
-              "6i",
-              "5i",
-              "7i",
-              "7h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "この章では、角を交換してから囲いを作ります。角どうしの筋を通す最初の手はどれですか？",
-            "en": "In this chapter the castle comes after a bishop trade. What is the first move toward opening the bishops' line?"
-          },
-          "text": {
-            "ja": "▲７六歩。角の通り道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "3c3d",
-            "8h2b+"
-          ],
-          "asks": {
-            "1": {
-              "ja": "角どうしの筋が通りました。角を持ち合う形にしてから囲うために、どう指しますか？",
-              "en": "The bishops now face each other. What do you play so that both sides hold a bishop before you build the castle?"
-            }
-          },
-          "text": {
-            "ja": "▲２二角成。角を交換します。",
-            "en": "▲2二角成 trades the bishops."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "2b"
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。左の金を上げます。",
-            "en": "▲7八金 lifts the left gold."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を左へ一つ寄せます。",
-            "en": "▲6九玉 moves the king one step left."
-          },
-          "marks": {
-            "boxes": [
-              "6i"
-            ],
-            "last": "6i"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "4i5i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は６九に寄りました。右の金を前へ上げず、下の段で玉に寄り添わせてください。",
-              "en": "The king has moved to ６九. Keep the right gold on the bottom rank and bring it close to the king."
-            }
-          },
-          "text": {
-            "ja": "▲５九金。右の金を横へ寄せて、玉の隣に置きます。",
-            "en": "▲5九金 slides the right gold sideways beside the king."
-          },
-          "marks": {
-            "boxes": [
-              "5i"
-            ],
-            "last": "5i"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "3i4h"
-          ],
-          "text": {
-            "ja": "▲４八銀。右の銀を上げて完成です。玉、金、銀が下の段に並び、七八の金と七九の銀が左を守ります。",
-            "en": "▲4八銀 lifts the right silver and finishes the castle. King, gold and silver stand along the bottom rank, and the gold on 7h and silver on 7i guard the left."
-          },
-          "marks": {
-            "boxes": [
-              "6i",
-              "5i",
-              "4h",
-              "7h"
-            ],
-            "last": "4h"
-          }
-        },
-        {
-          "text": {
-            "ja": "中原囲いは、玉と金銀が下の段に集まっていて、横歩取りの激しい攻め合いとは違う、腰の入った構えです。金銀が玉の近くにまとまり、打ち込みに強くなります。弱点は、玉が飛車の横利きに入りやすいことと、攻めに使える駒がやや少なくなることです。",
-            "en": "In the Nakahara castle king, gold and silver gather on the bottom rank, a steadier stance than the sharp exchanges of Yokofu-dori. The pieces are close together, so it resists drops. The king is easily caught in the rook's lateral line, and fewer pieces are free to attack."
-          },
-          "marks": {
-            "boxes": [
-              "4i",
-              "5g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "いちご囲い：玉を金二枚ではさむ形",
+        "ja": "いちご囲い：玉を金二枚ではさむ",
         "en": "Ichigo castle: the king between two golds"
       },
       "side": "sente",
@@ -412,107 +386,96 @@
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "2g2f",
+            "8c8d",
+            "2f2e",
+            "8d8e",
+            "6i7h",
+            "4a3b",
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "P*2c",
+            "2d2h",
+            "8e8f",
+            "8g8f",
+            "8b8f",
+            "P*8g",
+            "8f8b",
+            "3i4h",
+            "3c3d"
+          ],
           "text": {
-            "ja": "いちご囲いは、玉の左右に金を一枚ずつ置き、下に銀を添えた形です。囲いの形がいちごに似ているからという説もありますが、由来ははっきりしません。角を動かさず、相掛かりで使います。",
-            "en": "The Ichigo castle places a gold on each side of the king and adds a silver below. One explanation of the name is that the shape resembles a strawberry, but the origin is uncertain. The bishop stays home and it is used in Aigakari."
+            "ja": "今度は、玉と金が同じ段に並びます。印は、玉と右の金の席です。",
+            "en": "This time king and golds stand in the same row. The marks are the seats of the king and the right gold."
           },
           "marks": {
             "boxes": [
               "6h",
-              "7h",
               "5h"
             ]
           }
         },
         {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "角は８八に置いたまま、遠くまで利かせておきます。その筋をふさぐ歩を進める手はどれですか？",
-            "en": "The bishop stays on ８八 but should see a long way. Which move advances the pawn that blocks its line?"
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。左の金を上げます。玉の左を守る位置です。",
-            "en": "▲7八金 lifts the left gold to guard the king's left."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "5i6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左の金が７八に上がりました。この金の隣で守られるように、玉を一手で動かしてください。",
-              "en": "The left gold has risen to ７八. Move the king in one step so that it is protected right beside that gold."
-            }
-          },
-          "text": {
-            "ja": "▲６八玉。玉を斜めに上げます。",
-            "en": "▲6八玉 lifts the king diagonally."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
+            "5i6h",
+            "7a7b",
             "4i5h"
           ],
+          "ask": {
+            "ja": "玉を、左の金のとなりの席へ上げてください。",
+            "en": "Move the king up to the seat next to the left gold."
+          },
           "asks": {
-            "1": {
-              "ja": "玉の左側は金が守っています。右側にも同じ高さの守りを付けて完成させてください。",
-              "en": "A gold guards the king's left. Complete the castle by adding a defender at the same height on the right."
+            "2": {
+              "ja": "玉の反対側にも、金をつけてください。",
+              "en": "Put a gold on the other side of the king too."
             }
           },
           "text": {
-            "ja": "▲５八金。右の金を上げて完成です。玉の左右に金が並び、銀が下から支えます。",
-            "en": "▲5八金 lifts the right gold and finishes the castle. Golds stand on both sides of the king and a silver supports from below."
+            "ja": "いちご囲いの完成です。たった二手で、玉の両側に金がつきました。",
+            "en": "The Ichigo castle is complete. Two moves, and the king has a gold on each side."
           },
           "marks": {
             "boxes": [
               "7h",
               "6h",
-              "5h",
-              "7i"
-            ],
-            "last": "5h"
+              "5h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "いちご囲いは、金が玉の両側を守るので、横からの攻めに対応しやすい形です。角がそのまま使え、手数も少なく済みます。弱点は、玉の頭と、銀がいない右下が薄いことです。持ち駒を渡す展開では、そこへ打ち込まれないよう気をつけます。",
-            "en": "The Ichigo castle puts golds on both sides, so it deals easily with lateral attacks, keeps the bishop usable and takes few moves. The weak points are the head of the king and the thin lower right without a silver. When pieces go to the opponent, make sure drops cannot land there."
-          },
-          "marks": {
-            "boxes": [
-              "5i",
-              "6g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を両側からはさんでいる金を、二枚タップしてください。",
+              "en": "Tap the two golds that stand on both sides of the king."
+            },
+            "squares": [
+              "5h",
+              "7h"
+            ],
+            "done": {
+              "ja": "横からの攻めを、どちら側でも金が受けます。",
+              "en": "A gold meets an attack from either side."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、金も銀も守っていない空きマスをタップしてください。",
+              "en": "Tap the empty square next to the king that no gold or silver covers."
+            },
+            "squares": [
+              "6i"
+            ],
+            "done": {
+              "ja": "覚えよう：いちご囲いは金・玉・金。玉の真下が空く。",
+              "en": "Remember: Ichigo is gold, king, gold. The square under the king is open."
+            }
           }
         }
       ]

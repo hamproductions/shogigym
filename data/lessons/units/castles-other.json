@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "変わった囲い七種：初手からの組み方と強さ・弱点",
-    "en": "Seven unusual castles: build order, strengths and weaknesses"
+    "ja": "めずらしい囲い七つ：見て、組んで、弱点を知る",
+    "en": "Seven unusual castles: see them, build them, know the hole"
   },
   "intro": {
-    "ja": "実戦ではあまり見かけない、変わった囲いを七つ組んでみます。金銀を使わず大駒を切って攻めるアヒル囲い、角道を止めたまま潜る音無しの構え、二枚落ちの下手が使う銀多伝、香の上に玉を置く串カツ囲い、美濃から変形したちょんまげ美濃と坊主美濃、そして初心者が自己流で組みがちな無敵囲いです。珍しい形でも、組み方と強さ、弱点がはっきり分かると、戦いの中で出会ったときに慌てません。",
-    "en": "Here are seven unusual castles that rarely appear in real games: the Duck castle that attacks by throwing away major pieces, the silent stance that dives with the bishop line closed, the silver Taden that the weaker side uses in a two-piece handicap game, the skewer castle with the king above the lance, the two Mino variants called Chonmage and Bozu, and the so-called invincible castle that beginners tend to build by themselves. Even rare shapes are less of a surprise in play once you know how they are built, and what they resist or lack."
+    "ja": "あまり見かけない囲いを七つ組みます。名前のおもしろいものばかりですが、どれも弱いところがはっきりしています。最初の「無敵囲い」は、本当に無敵かどうか、攻める側でも確かめましょう。",
+    "en": "You will build seven castles that are seldom seen. Their names are fun, and each one has a clear weak spot. The first is called Invincible. Attack it yourself and see if that is true."
   },
   "check": {
     "question": {
-      "ja": "ちょんまげ美濃で、二六に残った歩が弱点とされるのはなぜですか？",
-      "en": "Why is the pawn left on 2f a weakness in Chonmage Mino?"
+      "ja": "変わった囲いを相手が組んできました。まず何を見ますか？",
+      "en": "Your opponent builds a castle you do not know. What do you look at first?"
     },
     "answer": {
-      "ja": "二六の歩は玉の頭に突き出していて、守りの金銀から離れています。相手に狙われたり、取られて空いた場所へ駒を打たれたりする傷になります。銀冠などへ組み替えて消すのがふつうです。",
-      "en": "The pawn on 2f sticks out above the king, away from the golds and silvers. It becomes a target, and if it is taken the vacated area invites drops. It is usually removed by converting to Gin Kanmuri or a similar form."
+      "ja": "玉のとなりで守りのいないマスと、玉の前にいて動けない駒です。どちらも、攻めの目標になります。",
+      "en": "The unguarded squares next to the king, and pieces near the king that cannot move. Both are targets."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "アヒル囲い：金銀を使わず大駒で攻める",
-        "en": "Duck castle: attack with major pieces, no gold or silver at the front"
+        "ja": "無敵囲い：飛車が玉の前に立つ",
+        "en": "Invincible castle: the rook stands before the king"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,200 +49,472 @@
       "steps": [
         {
           "text": {
-            "ja": "アヒル囲いは、玉を中央の五八に置いた、中住まいに似た形です。金銀の打ち込みを受けにくい代わりに、大駒を切ってでも攻めをつなげる奇襲戦法で使います。ここでは飛車を二六に構え、角を九七へ移します。",
-            "en": "The Duck castle puts the king on 5h like Nakazumai. It is used in a surprise attack where major pieces are sacrificed to keep the attack going. Here the rook stands on 2f and the bishop moves to 9g."
+            "ja": "名前は強そうですが、おすすめしにくい囲いです。矢印の先が、飛車と銀二枚の席です。",
+            "en": "The name sounds strong, but it is hard to recommend. The arrows point to the seats of the rook and both silvers."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の真ん前に来る駒をタップしてください。",
+              "en": "Tap the piece that will come to stand right in front of the king."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "いちばん攻めの強い飛車を、守りに使います。",
+              "en": "The rook, your best attacker, is used as a guard."
+            }
           },
           "marks": {
             "boxes": [
               "5h",
               "6h",
               "4h"
+            ],
+            "arrows": [
+              "7i6h",
+              "3i4h"
             ]
           }
         },
         {
           "moves": [
-            "9g9f"
+            "2h5h",
+            "8c8d",
+            "7i6h",
+            "4a3b",
+            "3i4h"
           ],
           "ask": {
-            "ja": "端から遠くをにらむ角を作ります。角が左の端へ出られるように、どの歩を突きますか？",
-            "en": "You want a bishop that looks far across the board from the edge. Which pawn move lets it come out on the left side?"
+            "ja": "飛車を、玉の真ん前へ動かしてください。",
+            "en": "Move the rook right in front of the king."
+          },
+          "asks": {
+            "4": {
+              "ja": "飛車の片側に銀がつきました。反対側にもつけてください。",
+              "en": "A silver stands on one side of the rook. Put one on the other side too."
+            }
           },
           "text": {
-            "ja": "▲９六歩。端の歩を突いて、角が九七へ入る場所を空けます。",
-            "en": "▲9六歩 pushes the edge pawn and empties 9g for the bishop."
+            "ja": "無敵囲いの完成です。玉のまわりが、自分の駒でいっぱいになりました。",
+            "en": "The Invincible castle is complete. The king is surrounded by its own pieces."
           },
           "marks": {
             "boxes": [
-              "9g"
+              "5h",
+              "6h",
+              "4h",
+              "6i",
+              "4i"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の前で、攻めにも守りにも動きにくい大駒をタップしてください。",
+              "en": "Tap the big piece in front of the king that can hardly move."
+            },
+            "squares": [
+              "5h"
             ],
-            "last": "9f"
+            "done": {
+              "ja": "覚えよう：飛車は攻めの駒。玉のとなりに置くと働かない。",
+              "en": "Remember: the rook is an attacker. Beside your own king it does nothing."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "無敵囲いは本当に無敵？",
+        "en": "Is the Invincible castle really invincible?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1gkg1nl/3srs1b1/pp2ppppp/2p6/9/2P1P2P1/PP1P1PP1P/1BKSG2R1/LNSG4L b NP 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたが攻める番です。相手は無敵囲いで、持ち駒の桂が一枚あります。",
+            "en": "You attack. Your opponent has an Invincible castle, and you hold a knight."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車のとなりで、逃げ道をふさいでいる銀を二枚タップしてください。",
+              "en": "Tap the two silvers that block the enemy rook on both sides."
+            },
+            "squares": [
+              "4b",
+              "6b"
+            ],
+            "done": {
+              "ja": "後ろは玉、前は歩。この飛車は一歩も動けません。",
+              "en": "The king is behind it and a pawn ahead. This rook cannot move at all."
+            }
           }
         },
         {
           "moves": [
-            "8c8d",
-            "2g2f"
+            "N*6d",
+            "6b7c"
           ],
-          "marks": {
-            "last": "2f"
+          "ask": {
+            "ja": "動けない飛車を、桂でねらってください。歩に取られない側から打ちます。",
+            "en": "Aim your knight at the rook that cannot move. Drop it on the side where no pawn can take it."
           },
           "text": {
-            "ja": "▲２六歩。角を動かす前に、飛車の前の歩を突いておきます。",
-            "en": "▲2六歩 pushes the pawn in front of the rook before the bishop moves."
+            "ja": "銀が動いても、もう間に合いません。飛車はまだ桂の前にいます。",
+            "en": "The silver moved, but it is too late. The rook is still in the knight’s sights."
+          },
+          "marks": {
+            "arrows": [
+              "6d5b"
+            ]
           }
         },
         {
           "moves": [
-            "7a6b",
-            "2f2e"
+            "6d5b+",
+            "5a5b"
           ],
+          "ask": {
+            "ja": "飛車を取ってください。",
+            "en": "Take the rook."
+          },
+          "text": {
+            "ja": "桂一枚が飛車に変わりました。覚えよう：動けない大駒は、桂のまと。",
+            "en": "One knight became a rook. Remember: a big piece that cannot move is a target for a knight."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "N*4d",
+            "4c4d"
+          ],
+          "text": {
+            "ja": "歩がいる側に打ったので、桂を取られました。反対の側には歩がいません。",
+            "en": "You dropped the knight on the side with a pawn, so the pawn took it. There is no pawn on the other side."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "ちょんまげ美濃：頭の歩が出たまま",
+        "en": "Chonmage Mino: the pawn above the king sticks out"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "2g2f",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "はじめは飛車の前の歩を進めて、相手に作戦を隠します。",
+            "en": "At first you push the rook’s pawn and hide your plan."
+          },
+          "marks": {
+            "boxes": [
+              "2f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "2h6h",
+            "9c9d",
+            "5i4h",
+            "1c1d",
+            "4h3h",
+            "7a6b",
+            "3h2h",
+            "5c5d",
+            "3i3h"
+          ],
+          "ask": {
+            "ja": "ここで作戦を変えます。飛車を、左から四つ目の筋へ動かしてください。",
+            "en": "Now change the plan. Swing the rook to the fourth file from the left."
+          },
+          "asks": {
+            "2": {
+              "ja": "玉を、飛車と反対の側へ歩かせてください。",
+              "en": "Start walking the king away from the rook."
+            },
+            "8": {
+              "ja": "玉の横に、銀をつけてください。",
+              "en": "Put the silver beside the king."
+            }
+          },
+          "text": {
+            "ja": "完成です。頭の上の歩が、ちょんまげのように見えます。",
+            "en": "Complete. The pawn above the king looks like a chonmage, a samurai’s topknot."
+          },
+          "marks": {
+            "boxes": [
+              "2f",
+              "2h",
+              "3h",
+              "4i"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "美濃囲いとの違いは一か所です。ちょんまげの歩をタップしてください。",
+              "en": "One thing differs from a Mino. Tap the topknot pawn."
+            },
+            "squares": [
+              "2f"
+            ],
+            "done": {
+              "ja": "相手の歩とぶつかりやすく、玉の頭から戦いが始まります。",
+              "en": "It clashes easily with an enemy pawn, and the fight starts above your king."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩が出たあとに空いた、玉のすぐ上のマスをタップしてください。",
+              "en": "Tap the empty square right above the king that the pawn left behind."
+            },
+            "squares": [
+              "2g"
+            ],
+            "done": {
+              "ja": "覚えよう：ちょんまげは玉の頭が弱い。銀を上げて銀冠にすると直る。",
+              "en": "Remember: a topknot means a weak head. Raise the silver to make a Silver Crown and it is fixed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "坊主美濃：頭の歩がない",
+        "en": "Bozu Mino: no pawn above the king"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "4a3b",
+            "2g2f",
+            "1c1d",
+            "2f2e",
+            "9c9d"
+          ],
+          "text": {
+            "ja": "今度は、飛車の前の歩がもっと先まで進みました。",
+            "en": "This time the rook’s pawn has gone even further."
+          },
           "marks": {
             "boxes": [
               "2e"
-            ],
-            "last": "2e"
-          },
-          "text": {
-            "ja": "▲２五歩。さらに進めて、２四での歩交換を準備します。",
-            "en": "▲2五歩 pushes it further and prepares a pawn exchange on 2d."
+            ]
           }
         },
         {
           "moves": [
-            "4a3b",
-            "8h9g"
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "P*2c",
+            "2d2h",
+            "7a6b",
+            "2h6h",
+            "8c8d"
           ],
+          "ask": {
+            "ja": "相手の角の道は閉じています。飛車の前の歩をぶつけて、交換してください。",
+            "en": "The enemy bishop’s line is closed. Push your rook’s pawn and trade it."
+          },
+          "asks": {
+            "6": {
+              "ja": "歩の交換が終わりました。飛車を、左から四つ目の筋へ動かしてください。",
+              "en": "The trade is over. Swing the rook to the fourth file from the left."
+            }
+          },
+          "text": {
+            "ja": "交換した歩は、あなたの持ち駒になりました。玉の入る側には、歩が一枚足りません。",
+            "en": "The traded pawn is now in your hand. One pawn is missing on the side where the king will live."
+          }
+        },
+        {
+          "moves": [
+            "5i4h",
+            "5a4b",
+            "4h3h",
+            "6a5b",
+            "3h2h",
+            "5c5d",
+            "3i3h"
+          ],
+          "asks": {
+            "6": {
+              "ja": "玉が席に着きました。横に銀をつけてください。",
+              "en": "The king is seated. Put the silver beside it."
+            }
+          },
+          "text": {
+            "ja": "坊主美濃の完成です。頭の上に歩がないので、坊主頭に見立てた名前です。",
+            "en": "Bozu Mino is complete. With no pawn above, it is named after a shaved head."
+          },
           "marks": {
             "boxes": [
-              "9g"
-            ],
-            "last": "9g",
-            "arrows": [
-              "9g5c"
+              "2h",
+              "3h",
+              "4i"
             ]
-          },
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の頭を守る歩があるはずのマスをタップしてください。",
+              "en": "Tap the square where the pawn that guards the king’s head should stand."
+            },
+            "squares": [
+              "2g"
+            ],
+            "done": {
+              "ja": "覚えよう：坊主美濃は玉の頭に歩がない。正面の攻めに弱い。",
+              "en": "Remember: a Bozu Mino has no pawn above the king. It is weak from the front."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "アヒル囲い：銀が翼、金が足",
+        "en": "Duck castle: silvers as wings, golds as feet"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
           "text": {
-            "ja": "▲９七角。角を端へ移します。ここから角は、８六、７五、６四を通して遠くの敵陣を狙います。５三には後手の銀が利いているので、すぐに成り込むことはできません。",
-            "en": "▲9七角 moves the bishop to the edge, where it aims at the far side of the enemy camp through 8f, 7e and 6d. Gote's silver guards 5c, so the bishop cannot promote there yet."
+            "ja": "玉を真ん中に置き、飛車と角で思い切り攻める形です。矢印の先が、金と銀の席です。",
+            "en": "The king stays in the middle while rook and bishop attack with all their force. The arrows point to the seats of golds and silvers."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉はどのマスに立つでしょう。銀二枚の席の真ん中をタップしてください。",
+              "en": "Where will the king stand? Tap the middle square between the two silver seats."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "左右が同じ形になります。",
+              "en": "Both sides will look the same."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "6h",
+              "4h",
+              "7i",
+              "3i"
+            ],
+            "arrows": [
+              "7i6h",
+              "3i4h",
+              "6i7i",
+              "4i3i"
+            ]
           }
         },
         {
           "moves": [
+            "9g9f",
+            "8c8d",
+            "2g2f",
+            "7a6b",
+            "2f2e",
+            "4a3b",
+            "8h9g",
             "1c1d",
             "2e2d",
             "2c2d",
             "2h2d",
             "P*2c",
-            "2d2f"
+            "2d2f",
+            "9c9d"
           ],
           "asks": {
-            "1": {
-              "ja": "後手の角道は閉じていて、２四を守る駒がありません。飛車の前を軽くして、持ち歩を作るにはどう始めますか？",
-              "en": "Gote's bishop line is closed, and nothing guards 2d. How do you start to clear the way for your rook and get a pawn in hand?"
+            "6": {
+              "ja": "角を、端の歩の後ろへ出してください。そこから遠くまで利きます。",
+              "en": "Bring the bishop out behind the edge pawn. It sees far from there."
+            },
+            "8": {
+              "ja": "相手の角の道は閉じています。飛車の前の歩をぶつけてください。",
+              "en": "The enemy bishop’s line is closed. Push the pawn in front of your rook."
             }
           },
+          "text": {
+            "ja": "飛車と角が、囲いより先に攻めの位置につきました。",
+            "en": "Rook and bishop reached their attacking posts before the castle was built."
+          },
           "marks": {
             "boxes": [
-              "2f"
-            ],
-            "last": "2f"
-          },
-          "text": {
-            "ja": "▲２四歩から歩を交換し、△２三歩に▲２六飛と引きます。飛車が２六に構え、持ち歩も一枚できました。飛車は横にも利き、歩は攻めの材料になります。",
-            "en": "Sente trades pawns with ▲2四歩 and answers △2三歩 with ▲2六飛. The rook takes its post on 2f, where it also works sideways, and the pawn in hand is there for the attack."
+              "2f",
+              "9g"
+            ]
           }
         },
         {
           "moves": [
-            "9c9d",
-            "7i6h"
-          ],
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6h"
-          },
-          "text": {
-            "ja": "▲６八銀。左の銀を上げて、玉の隣に置きます。",
-            "en": "▲6八銀 lifts the left silver next to the king."
-          }
-        },
-        {
-          "moves": [
+            "7i6h",
             "5c5d",
-            "3i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左の銀は玉の斜め前に付きました。反対側の銀も使って、左右対称の形にしてください。",
-              "en": "The left silver stands diagonally in front of the king. Use the other silver to make the formation symmetrical."
-            }
-          },
-          "text": {
-            "ja": "▲４八銀。右の銀も上げます。",
-            "en": "▲4八銀 lifts the right silver too."
-          },
-          "marks": {
-            "boxes": [
-              "4h"
-            ],
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
+            "3i4h",
             "6a5b",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九金。左の金を端へ寄せて、八九、七九の守りに使います。",
-            "en": "▲7九金 shifts the left gold aside to guard the left corner area."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
+            "6i7i",
             "6b5c",
-            "4i3i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この囲いの金は、玉から離して最下段に低く構えます。右の金も左と同じように動かしてください。",
-              "en": "In this castle the golds stay low on the back rank, away from the king. Move the right gold in the same way as the left one."
-            }
-          },
-          "text": {
-            "ja": "後手は先に５二へ動かした金で５三を守ってから、△５三銀と進めます。先手は▲３九金と右の金を寄せます。角９七で銀５三を取っても金で取り返せるので、銀をただで取れる配置とは違います。",
-            "en": "Gote first moved the gold to 5b, guarding 5c, and now develops △5三銀. Sente shifts the right gold with ▲3九金. If bishop 9g captures silver 5c, the gold can recapture; the silver is not left undefended."
-          },
-          "marks": {
-            "boxes": [
-              "3i"
-            ],
-            "last": "3i"
-          }
-        },
-        {
-          "moves": [
+            "4i3i",
             "5a4b",
             "5i5h"
           ],
           "asks": {
-            "1": {
-              "ja": "二枚の銀の間が、まだ空いています。最後の一手で囲いの形を完成させてください。",
-              "en": "The space between the two silvers is still empty. Complete the castle with one last move."
+            "2": {
+              "ja": "左の銀が上がりました。右の銀も、同じ形に上げてください。",
+              "en": "The left silver is up. Raise the right one to match."
+            },
+            "6": {
+              "ja": "左の金は外へ開きました。右の金も、同じように開いてください。",
+              "en": "The left gold stepped outward. Do the same with the right gold."
+            },
+            "8": {
+              "ja": "最後に、銀二枚の間へ玉を上げてください。",
+              "en": "Last, raise the king between the two silvers."
             }
           },
           "text": {
-            "ja": "▲５八玉。玉を上げて、アヒル囲いの完成です。銀二枚が玉の左右に並び、金は下の段で控えます。",
-            "en": "▲5八玉 lifts the king, completing the Duck castle. Two silvers stand to the king's sides and the golds wait on the bottom rank."
+            "ja": "アヒル囲いの完成です。銀が翼、低い金が水かきの足に見えますか？",
+            "en": "The Duck is complete. Can you see the silvers as wings and the low golds as webbed feet?"
           },
           "marks": {
             "boxes": [
@@ -251,188 +523,68 @@
               "4h",
               "7i",
               "3i"
-            ],
-            "last": "5h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "アヒル囲いは、金銀を前に出さないので、持ち駒を打ち込まれても金銀が玉の近くにいます。そのうえで、飛車と角を働かせて、速攻で攻めます。弱点は、守りの形が薄く、攻めが止まると一気に不利になることです。奇襲として、相手が受け方を知らないときに使います。",
-            "en": "The Duck castle keeps gold and silver near the king instead of advancing them, so drops are less damaging, and the rook and bishop carry a fast attack. The weakness is a thin shape that suffers badly as soon as the attack stalls. It is a surprise weapon for opponents who do not know the answer."
-          },
-          "marks": {
-            "boxes": [
-              "5g",
-              "6g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉から離れて、下の段にいる金を二枚タップしてください。",
+              "en": "Tap the two golds on the bottom row, away from the king."
+            },
+            "squares": [
+              "3i",
+              "7i"
+            ],
+            "done": {
+              "ja": "覚えよう：アヒル囲いは飛車打ちに強い。でも、攻めが止まると苦しい。",
+              "en": "Remember: the Duck copes with rook drops, but it suffers once your attack stops."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "音無しの構え：角道を止めて隅へ潜る",
-        "en": "Otonashi stance: diving into the corner with the bishop line closed"
+        "ja": "音無しの構え：角の道を閉じて静かに",
+        "en": "Silent stance: quietly, with the bishop’s line closed"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "音無しの構えは、見た目は銀冠穴熊に近いものの、角道を最後まで開けない点が違います。道を閉じていれば、相手に仕掛けの足がかりを与えません。角は後ろへ引いて、玉の近くで働かせます。ここでは、後手が飛車を４筋へ振る例で組みます。",
-            "en": "The Otonashi (silent) stance looks close to Gin Kanmuri Anaguma, but the bishop line is never opened. With the line closed the opponent gets no foothold for an attack, and the bishop is pulled back to work near the king. In this example Gote swings the rook to the fourth file."
-          },
-          "marks": {
-            "boxes": [
-              "9i",
-              "8g",
-              "7i"
-            ]
-          }
-        },
-        {
           "moves": [
-            "9g9f"
-          ],
-          "ask": {
-            "ja": "角道は閉じたままにして、左の隅に囲います。隅の玉に余裕を作る歩から始めてください。",
-            "en": "Castle in the left corner without opening the bishop’s line. Begin with the pawn that will give the cornered king some room."
-          },
-          "text": {
-            "ja": "▲９六歩。端の歩を突いておきます。",
-            "en": "▲9六歩 pushes the edge pawn first."
-          },
-          "marks": {
-            "last": "9f"
-          }
-        },
-        {
-          "moves": [
+            "9g9f",
             "3c3d",
-            "5g5f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "角道は開けず、角はあとで７九へ引きます。引いた角の利きが右上へ通るように、先に突いておく歩はどれですか？",
-              "en": "The bishop line stays closed, and the bishop will retreat to 7i later. Which pawn do you push now so that it can look out toward the upper right from there?"
-            }
-          },
-          "marks": {
-            "last": "5f"
-          },
-          "text": {
-            "ja": "▲５六歩。七七の歩は動かしません。角はこのあと７九へ引く予定で、５六の歩が進んでいれば、引いた角の利きが右上へ通ります。",
-            "en": "▲5六歩. The pawn on 7g will stay where it is. The bishop is going to retreat to 7i, and with this pawn advanced it will look out toward the upper right from there."
-          }
-        },
-        {
-          "moves": [
+            "5g5f",
             "4c4d",
-            "4i5h"
-          ],
-          "marks": {
-            "boxes": [
-              "5h"
-            ],
-            "last": "5h"
-          },
-          "text": {
-            "ja": "▲５八金。右の金を中央へ寄せて、相手の出方を見ます。この金はあとで玉の近くまで運びます。",
-            "en": "▲5八金 brings the right gold to the center while Sente waits to see what Gote does. This gold will travel to the king later."
-          }
-        },
-        {
-          "moves": [
+            "4i5h",
             "8b4b",
-            "8g8f"
-          ],
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8f"
-          },
-          "text": {
-            "ja": "後手は飛車を４筋へ振りました。左の隅は飛車の正面から外れたので、玉を運ぶのに向いています。▲８六歩と突いて、銀が入る八七を空けます。",
-            "en": "Gote swings the rook to the fourth file. The left corner is now out of the rook's line and is a good place for the king. ▲8六歩 clears 8g for the silver."
-          }
-        },
-        {
-          "moves": [
-            "5a6b",
             "7i7h",
-            "6b7b",
-            "7h8g"
+            "5a6b"
           ],
-          "asks": {
-            "3": {
-              "ja": "玉の行き先の頭を覆い、８六の歩も支える位置へ、守り駒を進めてください。",
-              "en": "Move a defender to where it covers the head of the king's future home and supports the pawn on 8f."
-            }
+          "text": {
+            "ja": "角の前の歩を一度も動かさず、静かに左のすみへもぐる囲いです。",
+            "en": "You never move the pawn by the bishop, and slip quietly into the left corner."
           },
           "marks": {
             "boxes": [
-              "8g",
-              "7i"
-            ],
-            "last": "8g"
-          },
-          "text": {
-            "ja": "▲７八銀から▲８七銀と上がります。銀は玉が入る場所の頭を覆い、８六の歩も支えます。七九も空いて、角が入る場所になりました。",
-            "en": "The silver goes ▲7八銀 and ▲8七銀. It covers the head of the king's future square and supports the pawn on 8f. This also empties 7i, where the bishop will go."
-          }
-        },
-        {
-          "moves": [
-            "7b8b",
-            "9i9h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左の隅を玉の定位置にします。最初に、そこにいる駒を一つ上げてください。",
-              "en": "The left-hand corner will be the king's home. First move up the piece that stands there."
-            }
-          },
-          "text": {
-            "ja": "▲９八香。香を一つ上げて、隅を空けます。",
-            "en": "▲9八香 lifts the lance and clears the corner."
-          },
-          "marks": {
-            "boxes": [
+              "7g",
               "9i"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "7a7b",
-            "8h7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は８八を通って隅へ向かいます。角道は閉じたまま、その通り道を空けてください。",
-              "en": "The king will pass through ８八 on its way to the corner. Clear that square without opening the bishop line."
-            }
-          },
-          "text": {
-            "ja": "▲７九角。角を引いて、七九に置きます。七七の歩は動かないので角道は止まったままですが、５六の歩を突いてあるため、角は右上の２四まで利きます。",
-            "en": "▲7九角 retreats the bishop to 7i. The pawn on 7g never moves, so the original bishop line stays closed, but with the pawn on 5f the bishop now reaches as far as 2d."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "7g"
-            ],
-            "last": "7i",
-            "arrows": [
-              "7i2d"
             ]
           }
         },
         {
           "moves": [
+            "8g8f",
+            "6b7b",
+            "7h8g",
+            "7b8b",
+            "9i9h",
+            "7a7b",
+            "8h7i",
             "3a3b",
             "5i6h",
             "5c5d",
@@ -442,59 +594,55 @@
             "4a5b",
             "8h9i"
           ],
+          "asks": {
+            "2": {
+              "ja": "空いたマスへ、左の銀を上げてください。すみの玉の頭を守ります。",
+              "en": "Raise the left silver to the free square. It will guard above the corner."
+            },
+            "4": {
+              "ja": "玉が入るすみの部屋を空けてください。",
+              "en": "Empty the corner room for the king."
+            },
+            "6": {
+              "ja": "玉の通り道に、角がいます。道を閉じたまま、後ろへ引いてください。",
+              "en": "The bishop is on the king’s path. Pull it back, with its old line still closed."
+            }
+          },
           "text": {
-            "ja": "玉を、▲６八玉、▲７八玉、▲８八玉と進め、▲９九玉と隅へ入れます。",
-            "en": "The king goes ▲6八玉, ▲7八玉, ▲8八玉 and enters the corner with ▲9九玉."
+            "ja": "玉が、すみの部屋に入りました。まだ入口が開いています。",
+            "en": "The king is in the corner room, but the door is still open."
           },
           "marks": {
             "boxes": [
-              "9i"
-            ],
-            "last": "9i"
+              "9i",
+              "8g"
+            ]
           }
         },
         {
           "moves": [
             "9c9d",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。金を上げます。",
-            "en": "▲7八金 lifts a gold."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
+            "6i7h",
             "7c7d",
-            "7h8h"
-          ],
-          "text": {
-            "ja": "▲８八金。金を横へ動かして、玉の斜め前を固めます。",
-            "en": "▲8八金 slides the gold sideways to seal the diagonal in front of the king."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
+            "7h8h",
             "6c6d",
             "5h6h",
             "1c1d",
             "6h7h"
           ],
+          "asks": {
+            "3": {
+              "ja": "入口を、金でふさいでください。",
+              "en": "Close the door with a gold."
+            },
+            "7": {
+              "ja": "もう一枚の金を、そのとなりへ寄せてください。",
+              "en": "Bring the other gold next to it."
+            }
+          },
           "text": {
-            "ja": "右の金も、▲６八金、▲７八金と寄せます。金二枚が並んで音無しの構えの完成です。",
-            "en": "The other gold goes ▲6八金 and ▲7八金. With two golds in a row the stance is complete."
+            "ja": "音無しの構えの完成です。元の道が閉じているので、角をすぐには交換されません。",
+            "en": "The Silent stance is complete. The bishop’s old line is closed, so no quick bishop trade can happen."
           },
           "marks": {
             "boxes": [
@@ -503,28 +651,132 @@
               "7h",
               "8g",
               "7i"
-            ],
-            "last": "7h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "音無しの構えは、七七の歩で角道を止めたまま組むので、正面から角交換を迫られず、静かに堅くなります。引いた角は、玉の近くを守りながら、必要なときに攻めに加えます。弱点は、手数がかかることと、右側の駒の動き出しが遅れることです。相手が飛車を振ったときに選びます。飛車が８筋に残っている相手には、玉を飛車の正面へ運ぶことになり、組む間に攻められます。組む順番も大切です。相手の飛車が動いたのを見てから８六の歩を突き、銀を八七へ上げてから玉を動かします。じっくりした将棋に向きます。",
-            "en": "Because the pawn on 7g keeps the bishop line closed, Gote cannot force a bishop exchange, and the stance hardens quietly. The retreated bishop protects the king and can join the attack when needed. The costs are the many moves needed and the slow start on the right side. Choose it when the opponent's rook has swung away. If the rook stays on the eighth file, the king walks straight into its line and is attacked before the castle is ready. The order matters too: push the pawn to 8f only after the opponent's rook has moved, and bring the silver to 8g before the king sets off. It suits a patient game."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の元の道を、最後まで閉じている歩をタップしてください。",
+              "en": "Tap the pawn that keeps the bishop’s old line closed to the end."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：音無しは、角の道を閉じたまま穴熊。固いけれど遅い。",
+              "en": "Remember: the Silent stance is an Anaguma with a closed bishop. It is firm but slow."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀多伝：二枚落ちで使う囲い",
-        "en": "Silver Taden: the castle for two-piece handicap games"
+        "ja": "串カツ囲い：もう一度、香の上に玉",
+        "en": "Kushikatsu castle: once more, the king on the lance"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "8h7g",
+            "7b8b",
+            "7h8h",
+            "7a7b"
+          ],
+          "text": {
+            "ja": "玉が、角のいた席まで来た局面です。穴熊なら、ここで香を上げます。",
+            "en": "The king has reached the seat the bishop left. In an Anaguma, the lance would move up now."
+          },
+          "marks": {
+            "boxes": [
+              "9i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8h9h",
+            "3a3b",
+            "7i8h",
+            "3b4c",
+            "6i7i"
+          ],
+          "ask": {
+            "ja": "香は動かさず、玉を端の列へ寄せてください。",
+            "en": "Leave the lance alone and move the king to the edge file."
+          },
+          "asks": {
+            "2": {
+              "ja": "玉のとなりに、銀をつけてください。",
+              "en": "Put the silver next to the king."
+            }
+          },
+          "text": {
+            "ja": "串カツ囲いの完成です。穴熊より一手早く組めます。",
+            "en": "The Kushikatsu castle is complete, one move faster than an Anaguma."
+          },
+          "marks": {
+            "boxes": [
+              "9h",
+              "9i",
+              "8h",
+              "7i"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりの銀を、下の段から支えている金をタップしてください。",
+              "en": "Tap the gold on the bottom row that supports the silver beside the king."
+            },
+            "squares": [
+              "7i"
+            ],
+            "done": {
+              "ja": "横は銀と金で固まりました。手薄なのは別の側です。",
+              "en": "Silver and gold make the side firm. The thin part is elsewhere."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手がこの囲いなら、どこから攻めますか？ 最初にぶつける歩をタップしてください。",
+              "en": "How would you attack this castle? Tap the pawn the attacker hits first."
+            },
+            "squares": [
+              "9g"
+            ],
+            "done": {
+              "ja": "覚えよう：串カツを見たら、端から攻める。",
+              "en": "Remember: when you see a Kushikatsu, attack from the edge."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀多伝：二枚落ちで銀を重ねる",
+        "en": "Silver Taden: stacked silvers in a two-piece handicap"
       },
       "side": "sente",
       "kind": "opening",
@@ -532,14 +784,28 @@
       "steps": [
         {
           "text": {
-            "ja": "銀多伝は、二枚落ちの下手が使う囲いです。二枚落ちでは、上手が飛車と角を持たないので、下手は四筋に銀を二枚並べ、桂と金を使って玉を右側で守ります。定跡として整理された形で、この講座は二枚落ちの局面から始めます。",
-            "en": "Silver Taden is the castle used by the weaker side in a two-piece handicap game. The stronger side has no rook or bishop, and the weaker side lines two silvers on the fourth file and defends the king on the right with knight and gold. It is part of established theory, so this chapter starts from the two-piece handicap position."
+            "ja": "強い人が飛車と角を外して指す「二枚落ち」の囲いです。印のマスに、銀を二枚縦に重ねます。",
+            "en": "This castle is for a handicap game, where the stronger player removes rook and bishop. Two silvers will stack on the marked squares."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手には、いつもの大駒が二枚ありません。自分の飛車と角をタップしてください。",
+              "en": "Two of the opponent’s big pieces are missing. Tap your own rook and bishop."
+            },
+            "squares": [
+              "2h",
+              "8h"
+            ],
+            "done": {
+              "ja": "大駒が二枚多いので、あせらず形を作ってから攻めます。",
+              "en": "You have two extra big pieces, so take your time and build before you attack."
+            }
           },
           "marks": {
             "boxes": [
               "4f",
-              "4g",
-              "3h"
+              "4g"
             ]
           }
         },
@@ -548,76 +814,39 @@
             "8c8d",
             "4g4f",
             "9c9d",
-            "4f4e"
-          ],
-          "asks": {
-            "1": {
-              "ja": "上手には飛車も角もいません。銀を二枚並べる予定の筋で、先に歩を伸ばし始めてください。",
-              "en": "The stronger side has neither rook nor bishop. Start advancing the pawn on the file where your two silvers will line up."
-            }
-          },
-          "text": {
-            "ja": "▲４六歩、▲４五歩。４筋の歩を二つ進めます。この歩が、後で銀が出る場所を決めます。",
-            "en": "▲4六歩, ▲4五歩. The fourth-file pawn goes two steps. It decides where the silvers will stand."
-          },
-          "marks": {
-            "boxes": [
-              "4e"
-            ],
-            "last": "4e"
-          }
-        },
-        {
-          "moves": [
+            "4f4e",
             "1c1d",
             "3g3f",
             "7a6b",
             "2g2f",
             "6a5b",
-            "1g1f"
-          ],
-          "text": {
-            "ja": "▲３六歩、▲２六歩、▲１六歩。右の歩をそろえて突き、桂馬と銀が出る道を空けます。",
-            "en": "▲3六歩, ▲2六歩, ▲1六歩. The right-side pawns advance together, clearing paths for the knight and silvers."
-          },
-          "marks": {
-            "boxes": [
-              "3f",
-              "2f",
-              "1f"
-            ],
-            "last": "1f"
-          }
-        },
-        {
-          "moves": [
+            "1g1f",
             "5a4b",
-            "5g5f"
-          ],
-          "text": {
-            "ja": "▲５六歩。真ん中の歩も突きます。左の銀が通る道です。",
-            "en": "▲5六歩 pushes the center pawn, which is the route the left silver will take."
-          },
-          "marks": {
-            "last": "5f"
-          }
-        },
-        {
-          "moves": [
+            "5g5f",
             "3a3b",
             "5i4h",
             "2c2d",
             "4h3h"
           ],
+          "asks": {
+            "1": {
+              "ja": "印の筋の歩を、進め始めてください。",
+              "en": "Start pushing the pawn on the file of the marked squares."
+            },
+            "13": {
+              "ja": "玉も右側へ歩かせてください。銀のすぐそばが席です。",
+              "en": "Walk the king to the right as well. Its seat is close to the silvers."
+            }
+          },
           "text": {
-            "ja": "玉を、▲４八玉、▲３八玉と右へ運びます。",
-            "en": "The king goes ▲4八玉, ▲3八玉 to the right."
+            "ja": "歩が前に並び、玉が席に着きました。",
+            "en": "The pawns are lined up in front, and the king is seated."
           },
           "marks": {
             "boxes": [
+              "4e",
               "3h"
-            ],
-            "last": "3h"
+            ]
           }
         },
         {
@@ -627,27 +856,7 @@
             "2a1c",
             "4h4g",
             "7c7d",
-            "4g4f"
-          ],
-          "asks": {
-            "5": {
-              "ja": "４五の歩は前に出たままで、銀の支えがまだ届いていません。４七の銀を、その歩の真後ろまで進めてください。",
-              "en": "The pawn on ４五 stands out in front without silver support. Bring the silver on ４七 up to the square directly behind it."
-            }
-          },
-          "text": {
-            "ja": "右の銀を、▲４八銀、▲４七銀、▲４六銀と前へ出します。",
-            "en": "The right silver goes forward, ▲4八銀, ▲4七銀, ▲4六銀."
-          },
-          "marks": {
-            "boxes": [
-              "4f"
-            ],
-            "last": "4f"
-          }
-        },
-        {
-          "moves": [
+            "4g4f",
             "6c6d",
             "7i6h",
             "5c5d",
@@ -655,654 +864,55 @@
             "6b5c",
             "5i4h",
             "4a3a",
-            "4h4g"
-          ],
-          "asks": {
-            "7": {
-              "ja": "左から運んできた銀が４八に着きました。前線の銀を同じ筋の後ろから支えて、二枚を重ねてください。",
-              "en": "The silver from the left has arrived on ４八. Stack the two by supporting the front silver from behind on the same file."
-            }
-          },
-          "text": {
-            "ja": "左の銀も、▲６八銀、▲５九銀、▲４八銀、▲４七銀と遠回りで運び、四六の銀の後ろにつけます。",
-            "en": "The left silver takes the long way, ▲6八銀, ▲5九銀, ▲4八銀, ▲4七銀, to stand behind the silver on 4f."
-          },
-          "marks": {
-            "boxes": [
-              "4g"
-            ],
-            "last": "4g"
-          }
-        },
-        {
-          "moves": [
+            "4h4g",
             "9a9b",
-            "4i4h"
-          ],
-          "text": {
-            "ja": "▲４八金。金を銀の後ろに上げます。",
-            "en": "▲4八金 lifts a gold behind the silvers."
-          },
-          "marks": {
-            "boxes": [
-              "4h"
-            ],
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
+            "4i4h",
             "1a1b",
             "2i3g"
           ],
           "asks": {
-            "1": {
-              "ja": "４五の歩にもう一枚の支えを加え、銀二枚の攻めを厚くします。まだ初期位置にいる、跳べる駒を使ってください。",
-              "en": "Add another supporter for the pawn on ４五 and strengthen the two-silver attack. Use the jumping piece that is still on its starting square."
+            "5": {
+              "ja": "先頭の歩のすぐ後ろへ、銀を進めてください。",
+              "en": "Advance the silver right behind the leading pawn."
+            },
+            "13": {
+              "ja": "遠回りしてきた左の銀を、前の銀の真後ろへ重ねてください。",
+              "en": "The left silver has come the long way round. Stack it right behind the front silver."
+            },
+            "17": {
+              "ja": "最後に、銀のとなりへ跳ぶ駒を出してください。",
+              "en": "Last, bring out the jumping piece next to the silver."
             }
           },
           "text": {
-            "ja": "▲３七桂。桂馬を跳ねて、銀の隣に置きます。銀多伝の完成です。",
-            "en": "▲3七桂 jumps the knight beside the silver, completing Silver Taden."
+            "ja": "銀多伝の完成です。歩の後ろに銀が二枚重なり、桂も加わりました。",
+            "en": "Silver Taden is complete. Two silvers stack behind the pawn, and the knight joins in."
           },
           "marks": {
             "boxes": [
               "4f",
               "4g",
               "3g",
-              "4h"
-            ],
-            "last": "3g"
-          }
-        },
-        {
-          "text": {
-            "ja": "銀多伝は、銀を四筋に二枚重ねて前に出し、桂と金が後ろから支える攻めの形です。二枚落ちでは、飛車と角のない上手に対して、銀の厚みで押しつぶせます。玉は三八で守られ、駒を渡さなければ崩れません。普通の将棋ではあまり使いません。",
-            "en": "Silver Taden stacks two silvers on the fourth file with knight and gold behind them, an attacking shape. In a two-piece game the weight of the silvers can overwhelm a side without rook and bishop. The king on 3h stays safe as long as no pieces are given away. It is rarely used in normal games."
-          },
-          "marks": {
-            "boxes": [
-              "5g",
-              "5h"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "串カツ囲い：香の上に玉を置く",
-        "en": "Kushikatsu castle: the king above the lance"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "串カツ囲いは、居飛車穴熊で下にいる玉と上にいる香を、入れ替えた形です。玉を敵の角の筋から外せますが、そのかわり端への攻めが怖くなります。玉が香の真上に重なる姿から、この名で呼ばれます。",
-            "en": "The Kushikatsu castle swaps the king and lance of the Static Rook Anaguma. It keeps the king out of the enemy bishop line but makes an edge attack frightening. The king stacked directly on the lance gives it its name."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "9i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "玉は８八を通って端へ向かいます。そこにいる角が前へ動けるように、最初の歩を突いてください。",
-            "en": "The king will travel through 8h to the edge. Push the pawn that lets the bishop on that square move forward."
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "8h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の通り道には、まだ別の駒がいます。前方への利きを残したまま、一つ前へ動かしてください。",
-              "en": "Another piece still stands on the king's route. Move it one step forward so that it keeps its view ahead."
-            }
-          },
-          "text": {
-            "ja": "▲７七角。角を上げて、八八を空けます。",
-            "en": "▲7七角 lifts the bishop and empties 8h."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "5i6h",
-            "9c9d",
-            "6h7h",
-            "1c1d",
-            "7h8h",
-            "7a6b",
-            "8h9h"
-          ],
-          "text": {
-            "ja": "玉を、▲６八玉、▲７八玉、▲８八玉と進め、▲９八玉と香の上へ入れます。",
-            "en": "The king goes ▲6八玉, ▲7八玉, ▲8八玉 and steps onto ▲9八玉 above the lance."
-          },
-          "marks": {
-            "boxes": [
-              "9h"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "7i8h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は香の上に収まりました。空いている右隣に、左の銀を付けてください。",
-              "en": "The king has settled above the lance. Put the left silver on the empty square to its right."
-            }
-          },
-          "text": {
-            "ja": "▲８八銀。銀を玉の隣へ。",
-            "en": "▲8八銀 puts the silver beside the king."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6i7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８八の銀を支えているのは角だけです。左の金を最下段のまま寄せて、支えを増やしてください。",
-              "en": "Only the bishop supports the silver on ８八. Slide the left gold along the back rank to add another supporter."
-            }
-          },
-          "text": {
-            "ja": "▲７九金。金を左へ寄せます。",
-            "en": "▲7九金 shifts a gold left."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "4i5h",
-            "6a5b",
-            "5h6h"
-          ],
-          "text": {
-            "ja": "右の金を、▲５八金、▲６八金と寄せて、完成です。",
-            "en": "The other gold goes ▲5八金, ▲6八金 to finish."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "8h",
-              "7i",
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "text": {
-            "ja": "串カツ囲いは、穴熊より手数が少なく、玉が角の筋から外れます。ただし、香が取られると玉の下が空き、端攻めに崩されます。実戦ではほとんど見かけません。形を知っておき、相手に組まれたら端から攻める、と覚えておけば十分です。",
-            "en": "It needs fewer moves than Anaguma and the king is off the bishop line. If the lance is taken, though, the space below the king opens and an edge attack breaks it. It is hardly ever seen. Knowing the shape and remembering to attack from the edge when an opponent builds it is enough."
-          },
-          "marks": {
-            "boxes": [
-              "9i",
-              "9g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "ちょんまげ美濃：二六の歩を残した美濃",
-        "en": "Chonmage Mino: a Mino with the pawn left on 2f"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "ちょんまげ美濃は、玉の頭にあたる二筋の歩を、二六まで突いたままにした美濃囲いです。最初は居飛車らしく見せ、あとで飛車を振る陽動の作戦に現れます。この歩は欠点になるので、のちに処理します。",
-            "en": "Chonmage Mino is a Mino with the pawn above the king left pushed up to 2f. It shows up in the decoy approach where the player first looks like Static Rook and swings the rook afterwards. That pawn is a flaw and is dealt with later."
-          },
-          "marks": {
-            "boxes": [
-              "2f",
-              "2h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "居飛車か振り飛車かは、まだ隠しておきます。どちらでも役立つように、角の道を開けてください。",
-            "en": "Keep it secret whether your rook will stay or swing. Open the bishop’s line, which is useful either way."
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "2g2f"
-          ],
-          "text": {
-            "ja": "▲２六歩。居飛車らしく飛車先の歩を突きます。これが、のちにちょんまげになる歩です。",
-            "en": "▲2六歩 pushes the rook pawn like a Static Rook player. This is the pawn that later forms the topknot."
-          },
-          "marks": {
-            "boxes": [
-              "2f"
-            ],
-            "last": "2f"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "2h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "居飛車らしく見せる作戦は、ここまでです。左から４本目の筋へ大駒を振ってください。",
-              "en": "The Static Rook disguise ends here. Swing a major piece to the fourth file from your left."
-            }
-          },
-          "text": {
-            "ja": "▲６八飛。飛車を四間に振ります。相手には、居飛車だと思わせておいた形です。",
-            "en": "▲6八飛 swings the rook to the fourth file, after leading the opponent to expect Static Rook."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "5i4h",
-            "1c1d",
-            "4h3h",
-            "7a6b",
-            "3h2h"
-          ],
-          "text": {
-            "ja": "玉を、▲４八玉、▲３八玉、▲２八玉と右へ運びます。",
-            "en": "The king walks ▲4八玉, ▲3八玉, ▲2八玉 to the right."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "3i3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は２八に着きました。４九の金とつながる守り駒を隣に加えて、美濃の形にしてください。",
-              "en": "The king has arrived on ２八. Add a defender beside it, connected to the gold on ４九, to form the Mino."
-            }
-          },
-          "text": {
-            "ja": "▲３八銀。銀を上げて完成です。端歩は突いていません。二六の歩が、玉の頭にぽつんと残ります。",
-            "en": "▲3八銀 lifts the silver. The edge pawn is not pushed, and the pawn on 2f stands alone above the king."
-          },
-          "marks": {
-            "boxes": [
-              "2f",
-              "3h",
-              "2h"
-            ],
-            "last": "3h"
-          }
-        },
-        {
-          "text": {
-            "ja": "ちょんまげ美濃は、居飛車に見せかけて飛車を振るのに便利な形です。弱点は、二六の歩が玉の頭の傷になっていることです。相手に狙われたり、取られたあとに駒を打たれたりします。そこで、銀冠などに組み替えて歩の傷を消すのが一般的です。",
-            "en": "Chonmage Mino is handy for pretending to be Static Rook and then swinging. The pawn on 2f is a flaw at the head of the king: it can be attacked, or a piece can be dropped after it is taken. The usual remedy is to convert to Gin Kanmuri and erase the flaw."
-          },
-          "marks": {
-            "boxes": [
-              "2f",
-              "2g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "坊主美濃：二筋の歩がなくなった美濃",
-        "en": "Bozu Mino: a Mino without its second-file pawn"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "坊主美濃は、ちょんまげ美濃の二六の歩がなくなった形です。頭の毛がない坊主頭のように見えるので、この名前がつきました。陽動振り飛車で使われますが、玉の頭が裸になるので、細かい注意が必要です。",
-            "en": "Bozu Mino is Chonmage Mino after the pawn on 2f has disappeared. The bare top looks like a shaved head, which gives the name. It appears in the decoy Ranging Rook strategy, but with the head of the king bare it demands careful play."
-          },
-          "marks": {
-            "boxes": [
-              "2g",
-              "2f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "2g2f"
-          ],
-          "text": {
-            "ja": "▲２六歩。飛車先の歩を突きます。",
-            "en": "▲2六歩 pushes the rook pawn."
-          },
-          "marks": {
-            "boxes": [
-              "2f"
-            ],
-            "last": "2f"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "2f2e"
-          ],
-          "marks": {
-            "boxes": [
-              "2e"
-            ],
-            "last": "2e"
-          },
-          "text": {
-            "ja": "▲２五歩。さらに進めて、２四での歩交換を準備します。",
-            "en": "▲2五歩 pushes the pawn further and prepares an exchange on 2d."
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "2e2d",
-            "2c2d",
-            "2h2d"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この囲いには、最後に２筋の歩が残りません。後手の角道は閉じていて、２四は守られていません。歩の交換を始めてください。",
-              "en": "This castle ends up without a pawn on the second file. Gote's bishop line is closed and 2d is unguarded. Start the pawn exchange."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "2d"
-            ],
-            "last": "2d"
-          },
-          "text": {
-            "ja": "▲２四歩、△同歩、▲同飛と歩を交換しました。２筋から先手の歩がなくなり、代わりに持ち歩が一枚できました。",
-            "en": "After ▲2四歩, △同歩 and ▲同飛 the pawns are exchanged. Sente has no pawn left on the second file and holds one in hand instead."
-          }
-        },
-        {
-          "moves": [
-            "P*2c",
-            "2d2h"
-          ],
-          "marks": {
-            "boxes": [
-              "2g",
-              "2f"
-            ],
-            "last": "2h"
-          },
-          "text": {
-            "ja": "後手は△２三歩と打って受け、先手は▲２八飛と飛車を元の位置へ戻します。後手は持ち歩を使ったので、２筋へすぐに歩を打たれる心配も減りました。",
-            "en": "Gote defends by dropping △2三歩, and Sente brings the rook back with ▲2八飛. Gote has used up the pawn in hand, so there is less to fear from an immediate drop on the second file."
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "2h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "２筋の歩の交換は済みました。玉の入る場所を空けながら、四間飛車へ切り替えてください。",
-              "en": "The pawn exchange on the second file is over. Switch to a Fourth File Rook while vacating the square for the king."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "6h"
-          },
-          "text": {
-            "ja": "▲６八飛。飛車を四間に振り、玉の入る場所を空けます。",
-            "en": "▲6八飛 swings the rook to the fourth file and makes room for the king."
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "5i4h",
-            "5a4b",
-            "4h3h",
-            "6a5b",
-            "3h2h"
-          ],
-          "text": {
-            "ja": "玉を、▲４八玉、▲３八玉、▲２八玉と運びます。",
-            "en": "The king walks ▲4八玉, ▲3八玉, ▲2八玉."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "3i3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の頭に歩がないので、せめて横の守りは固めたいところです。４九の金に支えられる駒を、玉の隣へ上げてください。",
-              "en": "With no pawn above the king, you at least want the side to be solid. Raise a piece to the square beside the king, supported by the gold on ４九."
-            }
-          },
-          "text": {
-            "ja": "▲３八銀。銀を上げて、完成です。玉の頭には歩が一枚もありません。",
-            "en": "▲3八銀 lifts the silver, finishing the shape. Not a single pawn stands above the king."
-          },
-          "marks": {
-            "boxes": [
-              "2g",
-              "2f",
-              "3h",
-              "2h"
-            ],
-            "last": "3h"
-          }
-        },
-        {
-          "text": {
-            "ja": "坊主美濃は、玉の頭の歩がないぶん、上からの攻めに非常に弱くなります。相手に歩を打たれたり、角や飛車で頭を狙われたりすると、守りの駒が足りません。ちょんまげ美濃以上に弱体化した形なので、銀冠のように玉の頭に駒を足す組み替えを急ぎます。",
-            "en": "With no pawn above the king, Bozu Mino is very weak against attacks from above. A pawn drop or a rook or bishop aimed at the head finds too few defenders. It is weaker than Chonmage Mino, so hurry to add a piece above the king, as in Gin Kanmuri."
-          },
-          "marks": {
-            "boxes": [
-              "2g",
-              "2f",
-              "2e"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "無敵囲い：玉の前に飛車を置く形",
-        "en": "Invincible castle: a rook in front of the king"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "この章では、飛車も守りに加え、左右に金銀を置く「無敵囲い」を組みます。名前だけで安全とは判断せず、飛車がどこへ動けるかと、玉の退路にどの駒がいるかを確かめましょう。",
-            "en": "Here we build the so-called invincible castle by adding the rook to the defense, with golds and silvers on either side. Assess its safety from the board: check the rook's available moves and which pieces occupy the king's escape routes."
-          },
-          "marks": {
-            "boxes": [
-              "5h",
-              "6h",
-              "4h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "2h5h"
-          ],
-          "ask": {
-            "ja": "この囲いは、飛車を玉の盾として使います。５九の玉を正面から守る形にしてください。",
-            "en": "This castle uses the rook as a shield. Set it up so that it protects the king on 5i from the front."
-          },
-          "text": {
-            "ja": "▲５八飛。飛車を玉の前の五八まで動かします。玉の真上に大駒が居座る形です。",
-            "en": "▲5八飛 moves the rook to 5h, directly in front of the king. A major piece now sits on top of the king."
-          },
-          "marks": {
-            "boxes": [
-              "5h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八銀。左の銀を飛車の隣に上げます。",
-            "en": "▲6八銀 lifts the left silver beside the rook."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "3i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "飛車の左側には銀が付きました。反対側にも同じ守りを加えて、囲いを完成させてください。",
-              "en": "A silver now stands to the left of the rook. Add the same protection on the other side to complete the castle."
-            }
-          },
-          "text": {
-            "ja": "▲４八銀。右の銀も上げて、完成です。玉の周りを、金・銀・飛が囲みます。",
-            "en": "▲4八銀 lifts the right silver, completing it. Gold, silver and rook surround the king."
-          },
-          "marks": {
-            "boxes": [
-              "6i",
-              "5i",
-              "4i",
-              "6h",
               "4h",
-              "5h"
-            ],
-            "last": "4h"
+              "3h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "無敵囲いは、一見すると金銀が玉を囲んでいて堅そうですが、飛車が玉のすぐ前にいて、攻めの働きをしません。囲いの中に大駒を抱えたまま、攻める駒が足りなくなります。飛車を使って戦う将棋にするなら、早めにほかの囲いへ組み替えます。",
-            "en": "At a glance the golds and silvers look firm around the king, but the rook right in front of it does no attacking work. A major piece is tied up inside the castle and attackers run short. If you want a game that uses the rook, change to another castle early."
-          },
-          "marks": {
-            "boxes": [
-              "5h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "縦に重なった銀を、二枚タップしてください。",
+              "en": "Tap the two stacked silvers."
+            },
+            "squares": [
+              "4f",
+              "4g"
+            ],
+            "done": {
+              "ja": "覚えよう：銀多伝は、銀を二枚重ねて真ん中寄りから押す。",
+              "en": "Remember: Silver Taden stacks two silvers and pushes near the centre."
+            }
           }
         }
       ]

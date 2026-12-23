@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "左美濃の仲間：初手からの組み方と強さ・弱点",
-    "en": "The Left Mino family: build order, strengths and weaknesses"
+    "ja": "左美濃の仲間：美濃を左に組む",
+    "en": "The Left Mino family: a Mino on the left side"
   },
   "intro": {
-    "ja": "左美濃は、美濃囲いを左右逆にして左側に組む、居飛車の囲いです。主に振り飛車と戦うときに使い、角道を止めずに組めるのが特徴です。基本の左美濃から、角の頭を銀で補う銀冠、さらに穴熊へ進む形、玉を一段上げる天守閣美濃、金銀四枚の四枚美濃、玉を端へ寄せる端玉銀冠、角を動かさない居角左美濃、端美濃までを、初手から組んで確かめます。",
-    "en": "Left Mino is the Mino castle mirrored onto the left wing for Static Rook play. It is used mainly against a Ranging Rook and keeps the bishop line open. From the basic form, build and compare Gin Kanmuri, which covers the bishop's head with a silver, the Anaguma version, the Tenshukaku with the king one step up, the four-piece Mino, the edge-king version, the bishop-at-home version and Hashi Mino, all from move one."
+    "ja": "左美濃は、美濃囲いを左右逆にした囲いです。飛車を右に置いたまま、角の道も開けたまま組めます。基本形の弱点を攻める側で確かめてから、玉や銀の席を変えて七つの仲間を作ります。",
+    "en": "Left Mino is the Mino castle turned around. You can build it with the rook on the right and the bishop’s line open. Attack its weak spot once yourself, then move the king or a silver to get seven relatives."
   },
   "check": {
     "question": {
-      "ja": "左美濃で、振り飛車の美濃より角の頭が弱点になるのはなぜですか？",
-      "en": "Why is the bishop's head a weak point in Left Mino, more so than in the Ranging Rook's Mino?"
+      "ja": "左美濃を組みました。相手はどの歩をねらってきますか？",
+      "en": "Your Left Mino is ready. Which pawn will your opponent go for?"
     },
     "answer": {
-      "ja": "左美濃では、角が七七にいて、その前の七六に歩がいます。この歩が相手の銀や桂の狙いになり、取られると角の頭に穴があきます。銀冠にして銀で補えば、この弱点が薄まります。",
-      "en": "In Left Mino the bishop sits on 7g with a pawn ahead on 7f. That pawn becomes a target for silvers and knights, and if it falls the bishop's head is exposed. Converting to Gin Kanmuri and putting a silver there reduces this weakness."
+      "ja": "角の前の歩です。角は前へ進めないので、この歩がなくなると急所があきます。銀を玉の頭へ上げて銀冠にすると、銀がこの歩も守ります。",
+      "en": "The pawn in front of the bishop. A bishop cannot step forward, so losing that pawn opens a hole. Raise the silver above the king to make a Silver Crown, and the silver guards that pawn too."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "左美濃：舟囲いから組み替える基本形",
-        "en": "Left Mino: the basic form, rebuilt from a Boat castle"
+        "ja": "左美濃：舟囲いから一段深く",
+        "en": "Left Mino: one step deeper than the Boat"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,195 +49,73 @@
       "steps": [
         {
           "text": {
-            "ja": "左美濃は、まず舟囲いの形を作り、そこから角と玉の位置を入れ替えて組みます。角を七七へ上げ、玉を八八へ運び、銀を七八につければ完成です。後手は四間飛車に振る想定で進めます。",
-            "en": "Left Mino is built by first making a Boat castle and then swapping the places of bishop and king: the bishop goes to 7g, the king to 8h, and a silver joins on 7h. Gote swings to Fourth File Rook in this example."
+            "ja": "相手が飛車を横へ動かしたときに使う、左側の美濃です。矢印の先が、玉と銀と右の金の席です。",
+            "en": "A Mino on the left, for when your opponent swings the rook across. The arrows point to the seats of the king, the silver and the right gold."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "動かないまま、銀の席を支える金をタップしてください。",
+              "en": "Tap the gold that supports the silver’s seat without moving."
+            },
+            "squares": [
+              "6i"
+            ],
+            "done": {
+              "ja": "左の金です。美濃囲いの４九の金と、同じ役目をします。",
+              "en": "The left gold. It does the job that the gold on 4i does in a Mino."
+            }
           },
           "marks": {
             "boxes": [
               "8h",
               "7h",
-              "7g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "左美濃では、玉が８八、角が７七に入れ替わります。角の筋を開き、その準備になる手はどれですか？",
-            "en": "In a Left Mino the king takes ８八 and the bishop goes to ７七. Which move opens the bishop's line and prepares for that?"
-          },
-          "text": {
-            "ja": "▲７六歩。角の通り道を開けます。左美濃は角道を止めない囲いなので、最初に歩を突いておきます。",
-            "en": "▲7六歩 opens the bishop line. Left Mino keeps that line open, so the pawn goes first."
-          },
-          "marks": {
+              "5h"
+            ],
             "arrows": [
-              "8h4d"
-            ],
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "9g9f"
-          ],
-          "text": {
-            "ja": "▲９六歩。端の歩を突きます。玉の逃げ道を作り、のちの端攻めにも備えます。",
-            "en": "▲9六歩 pushes the edge pawn. It gives the king room and prepares against an edge attack later."
-          },
-          "marks": {
-            "last": "9f"
-          }
-        },
-        {
-          "moves": [
-            "8b4b",
-            "5i6h"
-          ],
-          "text": {
-            "ja": "▲６八玉。玉を左へ動かします。舟囲いに向かう手順です。",
-            "en": "▲6八玉 starts the king moving left, on the way to the Boat castle."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "5a6b",
-            "6h7h"
-          ],
-          "text": {
-            "ja": "▲７八玉。もう一つ左へ。",
-            "en": "▲7八玉, one more step left."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "6b7b",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉はひとまず７八に着きました。左の金銀はまだ使わず、右側から一枚寄せて舟囲いの形にしてください。",
-              "en": "The king has reached ７八 for now. Leave the left gold and silver alone and bring one piece over from the right to form a Boat castle."
-            }
-          },
-          "text": {
-            "ja": "▲５八金。右の金を上げて舟囲いの形になります。ここから左美濃へ組み替えます。",
-            "en": "▲5八金 lifts the right gold and makes the Boat castle. The switch to Left Mino starts from here."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "5h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "7b8b",
-            "8h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "ここから玉を８八へ深く入れます。そこにいる駒を、斜めの利きを残せる位置へ動かしてください。",
-              "en": "From here the king will go deeper, to ８八. Move the piece standing there to a square where it keeps its diagonal reach."
-            }
-          },
-          "text": {
-            "ja": "▲７七角。角を上げて、玉が八八に入る場所を空けます。",
-            "en": "▲7七角 lifts the bishop to empty 8h for the king."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "7a7b",
-            "7h8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。玉が角のいた場所に入りました。",
-            "en": "▲8八玉 puts the king where the bishop was."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "3a3b",
-            "7i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の横が空いています。左に残る守り駒のうち、６九の金に支えられるほうを加えて完成させてください。",
-              "en": "The square beside the king is open. Complete the castle by adding the left-side defender that the gold on ６九 can support."
-            }
-          },
-          "text": {
-            "ja": "▲７八銀。銀を玉の隣に上げて、左美濃の完成です。金銀が斜めに連なり、横から押されても耐えやすい形になりました。",
-            "en": "▲7八銀 lifts the silver beside the king, finishing Left Mino. Gold and silver link diagonally and stand firm against pressure from the side."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7h",
-              "6i",
-              "5h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "text": {
-            "ja": "左美濃は、矢倉より少ない手数で組め、角の利きを残せるので、積極的に攻める作戦によく合います。金銀が斜めにつながるので、横から押されても簡単には崩れません。急所は七六の歩の周りで、角の上や玉の真上を突かれると苦しくなります。そこで、銀冠などへ組み替えて穴を埋めていきます。",
-            "en": "Left Mino is quicker than Yagura and leaves the bishop line open, so it pairs well with attack-minded strategies. It stands firm against lateral pressure but has a soft spot at the pawn on 7f; attacks on the bishop's head and directly above the king can break it. Converting to Gin Kanmuri and similar forms patches that spot."
-          },
-          "marks": {
-            "boxes": [
-              "7f",
-              "8g"
+              "5i8h",
+              "7i7h",
+              "4i5h"
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "銀冠：角の頭を銀でおおう",
-        "en": "Gin Kanmuri: a silver covers the bishop's head"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
+        },
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
             "6h7h",
             "6b7b",
-            "4i5h",
+            "4i5h"
+          ],
+          "asks": {
+            "6": {
+              "ja": "相手の飛車が横へ動きました。玉を、反対の側へ歩かせてください。",
+              "en": "The enemy rook swung across. Start walking the king the other way."
+            },
+            "10": {
+              "ja": "右の金を、左の金とつながるマスへ上げてください。",
+              "en": "Bring the right gold up to where it links with the left gold."
+            }
+          },
+          "text": {
+            "ja": "まず舟囲いになりました。ここから、玉をもう一段深く入れます。",
+            "en": "First you get a Boat. From here the king goes one step deeper."
+          },
+          "marks": {
+            "boxes": [
+              "7h",
+              "5h"
+            ]
+          }
+        },
+        {
+          "moves": [
             "7b8b",
             "8h7g",
             "7a7b",
@@ -245,119 +123,152 @@
             "3a3b",
             "7i7h"
           ],
-          "text": {
-            "ja": "左美濃の形から始めます。弱点だった角の頭に、銀を回す手順を追います。",
-            "en": "Start from Left Mino and follow how a silver is routed to the weak spot above the bishop."
-          },
-          "marks": {
-            "boxes": [
-              "8g",
-              "7f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "8g8f"
-          ],
           "asks": {
             "1": {
-              "ja": "角の頭を守るため、７八の銀を８七へ上げる計画です。その場所を先に空けてください。",
-              "en": "To protect the head of the bishop, the silver on ７八 will rise to ８七. Clear that square first."
+              "ja": "玉の席に、角がいます。遠くへの利きを残したまま、一つだけ上へどかしてください。",
+              "en": "The bishop sits on the king’s seat. Move it up just one step, so that it keeps its long line."
+            },
+            "3": {
+              "ja": "角のいた席に、玉を入れてください。",
+              "en": "Take the king to the seat the bishop left."
+            },
+            "5": {
+              "ja": "玉の横があいています。金に支えられた銀で、ふさいでください。",
+              "en": "The square beside the king is open. Fill it with the silver that the gold supports."
             }
           },
           "text": {
-            "ja": "▲８六歩。玉の前の歩を突いて、銀が入る八七を空けます。",
-            "en": "▲8六歩 pushes the pawn in front of the king to empty 8g for the silver."
+            "ja": "左美濃の完成です。角の道を開けたまま、しっかり囲えました。",
+            "en": "Left Mino is complete. The king is safe and the bishop’s line is still open."
           },
           "marks": {
             "boxes": [
-              "8g"
-            ],
-            "last": "8f"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "7h8g"
-          ],
-          "text": {
-            "ja": "▲８七銀。銀が玉の頭に上がりました。これが「冠」で、角の頭と玉の上を守ります。",
-            "en": "▲8七銀 puts the silver on the head of the king. This is the crown that guards the bishop's head and the space above the king."
-          },
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8g"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀が玉の頭へ上がり、玉の右隣が空きました。左に残った守り駒で埋めてください。",
-              "en": "The silver has risen above the king, leaving the square to the king's right empty. Fill it with the defender still on the left."
-            }
-          },
-          "text": {
-            "ja": "▲７八金。左の金を上げて、空いた七八に入れます。",
-            "en": "▲7八金 lifts the left gold into the vacated 7h."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "5h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "５八の守り駒は、まだ仲間から離れています。左の金と並べて銀冠を完成させてください。",
-              "en": "The defender on ５八 is still apart from the others. Line it up with the left gold to complete the Gin Kanmuri."
-            }
-          },
-          "text": {
-            "ja": "▲６八金。右の金を横に寄せて、金二枚を玉の隣に並べます。銀冠の完成です。",
-            "en": "▲6八金 slides the right gold over so that two golds stand beside the king. The Gin Kanmuri is complete."
-          },
-          "marks": {
-            "boxes": [
-              "8g",
+              "8h",
               "7h",
-              "6h"
-            ],
-            "last": "6h"
+              "6i",
+              "5h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "銀冠は、左美濃の弱点だった角の頭を、銀で補った形です。上からの攻めや端攻めに強く、終盤の粘りも効きます。反面、下の段が薄く、横に飛車を打たれると苦しくなります。必要なら、この先で穴熊へ進む道も残っています。",
-            "en": "Gin Kanmuri fixes the bishop's head, the weakness of Left Mino, with a silver. It resists attacks from above and from the edge and holds up in the endgame. The bottom is thin, though, and a rook drop from the side is dangerous. From here you can also continue toward Anaguma."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "6i"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角は前へ進めません。相手がねらう、角の前の歩をタップしてください。",
+              "en": "A bishop cannot step forward. Tap the pawn in front of it, the opponent’s target."
+            },
+            "squares": [
+              "7f"
+            ],
+            "done": {
+              "ja": "ここを「角の頭」と呼びます。左美濃のいちばん弱いところです。",
+              "en": "This spot is called the bishop’s head. It is the weakest point of a Left Mino."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "美濃の急所には歩がいました。左美濃で、同じ場所にいる駒をタップしてください。",
+              "en": "In a Mino, a pawn stood on the sore spot. Tap the piece that stands there in a Left Mino."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：左美濃は美濃の左右逆。急所に角がいる。",
+              "en": "Remember: Left Mino is a mirrored Mino, with the bishop on the sore spot."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀冠穴熊：左美濃の最終形",
-        "en": "Gin Kanmuri Anaguma: the final form of Left Mino"
+        "ja": "角の頭が破れた左美濃を攻める",
+        "en": "Attack a Left Mino with a broken bishop’s head"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "l4g1nl/1r2g1sk1/p1ppsp1pp/4p4/1p6B/2P2P3/PP1PP1PPP/3R2SK1/LNS2G1NL b GNbp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたが攻める番です。持ち駒は金と桂です。",
+            "en": "You attack. You hold a gold and a knight."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の左美濃で、本当なら角がいるマスをタップしてください。",
+              "en": "Tap the square where the bishop of your opponent’s Left Mino should be."
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "角も、その前の歩もいません。しかも、あなたの角が見張っています。",
+              "en": "The bishop and the pawn in front of it are gone, and your own bishop watches this square."
+            }
+          },
+          "marks": {
+            "arrows": [
+              "1e3c"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "N*3d",
+            "2b1b"
+          ],
+          "ask": {
+            "ja": "美濃を破ったときと同じです。歩に取られないマスから、桂で王手してください。",
+            "en": "It works like breaking a Mino. Check with the knight from a square where no pawn can take it."
+          },
+          "text": {
+            "ja": "玉は端へ逃げました。端の歩が動いていないので、行き止まりです。",
+            "en": "The king ran to the edge. The edge pawn never moved, so it is a dead end."
+          }
+        },
+        {
+          "moves": [
+            "G*2b"
+          ],
+          "ask": {
+            "ja": "桂が支えているマスに金を打って、詰ませてください。",
+            "en": "Drop the gold on a square your knight supports. It is mate."
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：左美濃は、角の頭の歩がなくなると桂打ちがこわい。",
+            "en": "Checkmate. Remember: once the pawn at the bishop’s head is gone, a Left Mino fears the knight."
+          },
+          "marks": {
+            "boxes": [
+              "2b"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "N*1d",
+            "1c1d"
+          ],
+          "text": {
+            "ja": "端の側に打ったので、桂が歩に取られました。歩がいなくなったのは、反対の側です。",
+            "en": "You dropped the knight on the edge side, so a pawn took it. The missing pawn is on the other side."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀冠：角の頭に銀をかぶせる",
+        "en": "Silver Crown: cover the bishop’s head"
       },
       "side": "sente",
       "kind": "opening",
@@ -366,8 +277,10 @@
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
@@ -380,89 +293,93 @@
             "7h8h",
             "3a3b",
             "7i7h",
-            "9c9d",
+            "3b4c"
+          ],
+          "text": {
+            "ja": "左美濃の局面です。印の銀を玉の頭へ上げて、弱点を消します。",
+            "en": "This is a Left Mino. The marked silver goes above the king and removes the weak spot."
+          },
+          "marks": {
+            "boxes": [
+              "7h"
+            ]
+          }
+        },
+        {
+          "moves": [
             "8g8f",
-            "1c1d",
+            "4a5b",
             "7h8g",
-            "2c2d",
+            "6c6d",
             "6i7h",
-            "6a5b",
+            "5b6c",
             "5h6h"
           ],
+          "ask": {
+            "ja": "銀の新しい席に、歩がいます。一つ進めて空けてください。",
+            "en": "A pawn stands on the silver’s new seat. Push it one step."
+          },
+          "asks": {
+            "2": {
+              "ja": "印の銀を、玉の真上へ上げてください。",
+              "en": "Raise the marked silver to the square right above the king."
+            },
+            "4": {
+              "ja": "銀が動いて、玉の横に穴があきました。左の金でふさいでください。",
+              "en": "The silver left a hole beside the king. Fill it with the left gold."
+            }
+          },
           "text": {
-            "ja": "銀冠の形から始めます。ここから玉を一番隅へ潜らせます。",
-            "en": "Start from Gin Kanmuri. The king now dives into the corner."
+            "ja": "銀冠の完成です。玉の上に銀の冠、横に金が二枚並びました。",
+            "en": "Silver Crown is complete: a silver crown above and two golds beside the king."
           },
           "marks": {
             "boxes": [
-              "9i"
+              "8h",
+              "8g",
+              "7h",
+              "6h"
             ]
           }
         },
         {
-          "moves": [
-            "1a1b",
-            "9i9h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀冠からさらに深く潜ります。玉の新しい行き先を作るために、隅の駒をどう動かしますか？",
-              "en": "From the Gin Kanmuri the king will burrow deeper. How do you move the corner piece to create its new destination?"
-            }
-          },
-          "text": {
-            "ja": "▲９八香。端の香を一つ上げて、玉の入る隅を空けます。",
-            "en": "▲9八香 lifts the corner lance to empty the corner for the king."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "8h9i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "隅が空きました。横や斜めからの王手が届きにくい場所へ玉を収め、完成させてください。",
-              "en": "The corner is free. Complete the castle by settling the king where checks from the side and the diagonal have trouble reaching."
-            }
-          },
-          "text": {
-            "ja": "▲９九玉。玉が隅に入り、銀冠穴熊の完成です。",
-            "en": "▲9九玉 puts the king into the corner, finishing Gin Kanmuri Anaguma."
-          },
-          "marks": {
-            "boxes": [
-              "9i",
-              "9h",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の前の歩を守っている銀をタップしてください。",
+              "en": "Tap the silver that protects the pawn in front of the bishop."
+            },
+            "squares": [
               "8g"
             ],
-            "last": "9i"
+            "done": {
+              "ja": "左美濃の弱点だった角の頭が、これで固くなりました。",
+              "en": "The weak spot of the Left Mino, the bishop’s head, is firm now."
+            }
           }
         },
         {
-          "text": {
-            "ja": "銀冠穴熊は、銀冠の上の守りに、穴熊の隅の堅さが加わった、左美濃の最終形といえる囲いです。銀冠から二手で組めるうえ、玉が飛車から離れていて、終盤の寄せ合いに強くなります。さらに八八に金や銀を足せば、一層堅くなります。ただし、囲いを崩されると逃げ場がありません。",
-            "en": "This is the final form of Left Mino: the upper guard of Gin Kanmuri combined with the corner hardness of Anaguma. It takes only two moves from Gin Kanmuri, and the king is far from the rook, which helps in the final race. A gold or silver on 8h makes it harder still. If the shelter is broken, though, there is nowhere to run."
-          },
-          "marks": {
-            "boxes": [
-              "9i",
-              "8h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左美濃の土台だった金は、もういません。いたマスをタップしてください。",
+              "en": "The base gold of the Left Mino has left. Tap the square where it was."
+            },
+            "squares": [
+              "6i"
+            ],
+            "done": {
+              "ja": "覚えよう：銀冠は、玉と角の頭が固い。下の段は空く。",
+              "en": "Remember: Silver Crown guards the heads of king and bishop. The bottom row is empty."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "天守閣美濃：玉を一段上げる",
-        "en": "Tenshukaku Mino: the king one step higher"
+        "ja": "天守閣美濃：玉が角の上に登る",
+        "en": "Tenshukaku Mino: the king climbs above the bishop"
       },
       "side": "sente",
       "kind": "opening",
@@ -471,106 +388,101 @@
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
             "6h7h",
             "6b7b",
-            "4i5h"
+            "4i5h",
+            "7b8b"
           ],
           "text": {
-            "ja": "舟囲いの形から始めます。ここから、角を動かさずに玉を上へ動かします。",
-            "en": "Start from the Boat castle. This time the bishop stays put and the king moves up."
+            "ja": "舟囲いの局面です。今度は角を動かさず、玉のほうが角の上まで登ります。",
+            "en": "This is a Boat. This time the bishop stays, and the king climbs above it."
           },
           "marks": {
             "boxes": [
-              "7h",
-              "8h"
+              "8h",
+              "7h"
             ]
           }
         },
         {
           "moves": [
-            "7b8b",
-            "8g8f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "角は８八に残し、玉をその真上まで進める構想です。先にどの歩を動かしますか？",
-              "en": "The plan is to leave the bishop on ８八 and bring the king directly above it. Which pawn has to move first?"
-            }
-          },
-          "text": {
-            "ja": "▲８六歩。玉が進む八七の場所を空けます。",
-            "en": "▲8六歩 clears 8g for the king to step into."
-          },
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8f"
-          }
-        },
-        {
-          "moves": [
+            "8g8f",
             "7a7b",
-            "7h8g"
-          ],
-          "text": {
-            "ja": "▲８七玉。玉が角の上に出ました。天守閣のように、高い場所に構える形です。",
-            "en": "▲8七玉 puts the king on top of the bishop. Like a castle keep it stands on high ground."
-          },
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8g"
-          }
-        },
-        {
-          "moves": [
+            "7h8g",
             "3a3b",
             "7i7h"
           ],
+          "ask": {
+            "ja": "玉が登るマスに、歩がいます。一つ進めて空けてください。",
+            "en": "A pawn stands where the king wants to go. Push it one step."
+          },
           "asks": {
-            "1": {
-              "ja": "高い位置へ出た玉には、足元の支えがありません。斜め下から玉のいる升に利く守り駒を加えてください。",
-              "en": "The king stands high with nothing supporting it from below. Add a defender that covers the king's square from diagonally underneath."
+            "2": {
+              "ja": "玉を、角の真上へ登らせてください。",
+              "en": "Let the king climb to the square right above the bishop."
+            },
+            "4": {
+              "ja": "高いところの玉を、ななめ下から支える銀を上げてください。",
+              "en": "Raise the silver that supports the high king from diagonally below."
             }
           },
           "text": {
-            "ja": "▲７八銀。銀を玉の横に上げて、完成です。",
-            "en": "▲7八銀 lifts the silver beside the king and finishes the shape."
+            "ja": "天守閣美濃の完成です。城のてっぺんにいるような玉なので、この名前です。",
+            "en": "Tenshukaku Mino is complete. The name means castle tower: the king sits at the top."
           },
           "marks": {
             "boxes": [
               "8g",
-              "8h",
-              "7h"
-            ],
-            "last": "7h"
+              "7h",
+              "6i"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "天守閣美濃は、角を動かさずに組めるので、手数が少なく、玉が相手の角の通り道から外れます。角頭の弱点を、玉が先に上へ逃げて避けた形です。ただし玉の頭が薄く、相居飛車ではまず使えません。振り飛車相手に向きます。ここから四枚美濃や端玉銀冠に発展します。",
-            "en": "Tenshukaku Mino keeps the bishop at home, so it takes few moves, and the king steps out of the opponent's bishop line. It avoids the weak bishop's head by moving the king up first. The head of the king is thin, so it is almost never used in Static Rook mirrors, only against Ranging Rook. It can grow into the four-piece Mino or the edge-king Gin Kanmuri."
-          },
-          "marks": {
-            "boxes": [
-              "8f",
-              "9g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のすぐ前で、たった一枚で玉を守る歩をタップしてください。",
+              "en": "Tap the single pawn that shields the king from the front."
+            },
+            "squares": [
+              "8f"
+            ],
+            "done": {
+              "ja": "玉が高い分、頭が相手に近くなりました。ここを攻められると弱い形です。",
+              "en": "The king is high up, so its head is close to the enemy. Attacks there hurt."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左美濃なら玉がいるマスに、今いる駒をタップしてください。",
+              "en": "Tap the piece that stands where the king sits in a Left Mino."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "覚えよう：天守閣美濃は、角の上に玉。角は動かない。",
+              "en": "Remember: in a Tenshukaku Mino the king sits above a bishop that never moved."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "四枚美濃：金銀四枚で守る",
-        "en": "Four-piece Mino: four pieces guard the king"
+        "ja": "四枚美濃：右の銀と金も呼ぶ",
+        "en": "Four-piece Mino: call the right silver and gold"
       },
       "side": "sente",
       "kind": "opening",
@@ -579,8 +491,10 @@
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
@@ -592,183 +506,104 @@
             "7a7b",
             "7h8g",
             "3a3b",
-            "7i7h"
+            "7i7h",
+            "3b4c",
+            "5g5f",
+            "4a5b",
+            "6g6f",
+            "6c6d"
           ],
           "text": {
-            "ja": "天守閣美濃の形から始めます。ここから、右の銀と金を囲いに寄せていきます。",
-            "en": "Start from Tenshukaku Mino. The right silver and gold are now drawn into the castle."
+            "ja": "天守閣美濃の局面です。矢印のように、右の銀と金も玉のそばへ来ます。",
+            "en": "This is a Tenshukaku Mino. The arrows show how the right silver and gold join the king."
           },
           "marks": {
-            "boxes": [
-              "3i",
-              "5h"
+            "arrows": [
+              "4h7g",
+              "5h6g"
             ]
           }
         },
         {
           "moves": [
+            "4h5g",
+            "5b6c",
+            "5g6h",
             "9c9d",
-            "6g6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "５八の金は、あとで６七へ上がって囲いに加わります。その場所を今のうちに空けてください。",
-              "en": "The gold on ５八 will later rise to ６七 and join the castle. Vacate that square now."
-            }
-          },
-          "text": {
-            "ja": "▲６六歩。金が前へ出る場所を空けます。",
-            "en": "▲6六歩 clears a square for the gold to advance."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
+            "6h7g",
             "1c1d",
-            "5g5f"
-          ],
-          "text": {
-            "ja": "▲５六歩。もう一つ歩を伸ばします。",
-            "en": "▲5六歩 advances one more pawn."
-          },
-          "marks": {
-            "last": "5f"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "8h7i"
-          ],
-          "text": {
-            "ja": "▲７九角と角を引きます。７七はすでに空いており、この手で新しく空いたのは８八です。銀を回す手順と角の斜線を確認します。",
-            "en": "▲7九角 retreats the bishop. Square 7g was already empty; this move newly vacates 8h. Track the silver’s route and the bishop’s diagonal separately."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "3i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "攻めに使うことの多い右の駒も、この囲いでは玉のそばへ運びます。左への長い移動を始めてください。",
-              "en": "In this castle even a right-side piece that usually attacks travels to the king. Begin its long journey to the left."
-            }
-          },
-          "text": {
-            "ja": "▲４八銀。右の銀を左へ回し始めます。",
-            "en": "▲4八銀 starts the right silver on its trip to the left."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
-            "4h5i"
-          ],
-          "text": {
-            "ja": "▲５九銀。斜め後ろへ戻ります。",
-            "en": "▲5九銀 steps back diagonally."
-          },
-          "marks": {
-            "boxes": [
-              "5i"
-            ],
-            "last": "5i"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "5i6h"
-          ],
-          "text": {
-            "ja": "▲６八銀。斜め前へ。",
-            "en": "▲6八銀 steps forward diagonally."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "遠回りしてきた駒が６八まで来ました。玉の右隣に並べ、上からの攻めに備えてください。",
-              "en": "The piece that took the long route has reached ６八. Place it at the king's right to prepare for attacks from above."
-            }
-          },
-          "text": {
-            "ja": "▲７七銀。銀は玉８七の隣に、同じ七段目で並びました。",
-            "en": "▲7七銀 places the silver beside king 8g on the same rank."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "2a1c",
             "5h6g"
           ],
+          "ask": {
+            "ja": "右の銀を、玉のほうへ、ななめ前に出発させてください。",
+            "en": "Send the right silver off toward the king, one step diagonally forward."
+          },
           "asks": {
-            "1": {
-              "ja": "守りに使う四枚のうち、５八の一枚だけが離れています。前の銀と肩を並べて完成させてください。",
-              "en": "Of the four defenders, only the one on ５八 is still apart. Bring it shoulder to shoulder with the front silver to finish."
+            "4": {
+              "ja": "旅をしてきた銀を、玉のとなりに並べてください。",
+              "en": "Line up the travelling silver right beside the king."
+            },
+            "6": {
+              "ja": "右の金も、銀のとなりへ上げてください。",
+              "en": "Bring the right gold up next to that silver."
             }
           },
           "text": {
-            "ja": "▲６七金。金も前へ出して、四枚美濃の完成です。玉の周りを金銀が囲みます。",
-            "en": "▲6七金 puts the gold forward and completes Four-piece Mino. Gold and silver surround the king."
+            "ja": "四枚美濃の完成です。玉の横に、銀と金の列ができました。",
+            "en": "Four-piece Mino is complete. A silver and a gold line up beside the king."
           },
           "marks": {
             "boxes": [
               "8g",
               "7g",
               "6g",
-              "7h"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "text": {
-            "ja": "四枚美濃は、攻めに使うはずの右の銀も守りに回した、とても堅い形です。そのかわり、攻めに使える駒が減り、攻めが細くなります。持久戦になるときや、堅く守って相手の攻めをかわしたいときに向きます。",
-            "en": "Four-piece Mino even uses the right silver, normally an attacker, for defense, making it very sturdy. The cost is fewer attackers and a thin offense. It suits a long game or a plan to defend firmly and counterattack."
-          },
-          "marks": {
-            "boxes": [
               "7h",
               "6i"
             ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "守りについた金と銀を、四枚ともタップしてください。",
+              "en": "Tap all four golds and silvers that are guarding."
+            },
+            "squares": [
+              "6g",
+              "6i",
+              "7g",
+              "7h"
+            ],
+            "done": {
+              "ja": "全部が守りなので、攻めは飛車と角と桂が頼りです。",
+              "en": "All of them defend, so the attack rests on rook, bishop and knights."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "天守閣美濃に、あとから足した二枚をタップしてください。",
+              "en": "Tap the two pieces you added to the Tenshukaku Mino."
+            },
+            "squares": [
+              "6g",
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：四枚美濃は、天守閣美濃に銀と金を足した形。",
+              "en": "Remember: Four-piece Mino is a Tenshukaku Mino plus a silver and a gold."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "端玉銀冠：玉を九筋まで寄せる",
-        "en": "Edge-king Gin Kanmuri: the king on the ninth file"
+        "ja": "端玉銀冠：玉が端に隠れる",
+        "en": "Edge King Crown: the king hides at the edge"
       },
       "side": "sente",
       "kind": "opening",
@@ -777,8 +612,10 @@
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
@@ -790,443 +627,398 @@
             "7a7b",
             "7h8g",
             "3a3b",
-            "7i7h"
+            "7i7h",
+            "3b4c"
           ],
           "text": {
-            "ja": "天守閣美濃の形から始めます。ここから、玉を端まで寄せて、銀を冠にかぶせます。",
-            "en": "Start from Tenshukaku Mino. The king shifts to the edge and a silver is placed above it as a crown."
+            "ja": "天守閣美濃の局面です。玉を端へ引いて、今いる場所は銀にゆずります。",
+            "en": "This is a Tenshukaku Mino. The king drops back to the edge and gives its place to the silver."
           },
           "marks": {
             "boxes": [
-              "9h"
+              "8g"
             ]
           }
         },
         {
           "moves": [
-            "9c9d",
-            "8g9h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この形では８七を銀に任せ、玉は端の低い位置に構えます。角を動かさずに玉をどこへ寄せますか？",
-              "en": "Here a silver will take over ８七, and the king will sit low on the edge. Where does the king go without moving the bishop?"
-            }
-          },
-          "text": {
-            "ja": "▲９八玉。玉を端へ寄せます。端は王手がかかりにくい場所です。",
-            "en": "▲9八玉 moves the king to the edge, where it is hard to check."
-          },
-          "marks": {
-            "boxes": [
-              "9h"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "7h8g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉が離れて、角の頭が空きました。玉の斜め前にも当たるその場所へ、守り駒を上げてください。",
-              "en": "The king's departure has exposed the head of the bishop. That square is also diagonally in front of the king, so raise a defender there."
-            }
-          },
-          "text": {
-            "ja": "▲８七銀。銀を玉の斜め前につけます。",
-            "en": "▲8七銀 puts the silver diagonally in front of the king."
-          },
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8g"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
+            "8g9h",
+            "4a5b",
+            "7h8g",
+            "6c6d",
             "6i7h"
           ],
+          "ask": {
+            "ja": "玉を、香のすぐ上へ引いてください。",
+            "en": "Drop the king back to the square right above the lance."
+          },
           "asks": {
-            "1": {
-              "ja": "銀が上がった跡に隙ができました。そこを埋めながら、８八の角も横から支える手はどれですか？",
-              "en": "The silver has left a gap behind it. Which move fills it and also supports the bishop on ８八 from the side?"
+            "2": {
+              "ja": "玉がいた印のマスへ、銀を上げてください。",
+              "en": "Raise the silver to the marked square the king left."
+            },
+            "4": {
+              "ja": "銀の抜けた穴を、左の金でふさいでください。",
+              "en": "Fill the hole behind the silver with the left gold."
             }
           },
           "text": {
-            "ja": "▲７八金。金を上げます。",
-            "en": "▲7八金 lifts a gold."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "5h6h"
-          ],
-          "text": {
-            "ja": "▲６八金。金二枚が角の隣に並びました。端玉銀冠の完成です。",
-            "en": "▲6八金 completes the shape with two golds next to the bishop. This is the edge-king Gin Kanmuri."
+            "ja": "端玉銀冠の完成です。銀が、玉のななめ前に立っています。",
+            "en": "Edge King Crown is complete. The silver stands diagonally in front of the king."
           },
           "marks": {
             "boxes": [
               "9h",
               "8g",
-              "7h",
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "text": {
-            "ja": "端玉銀冠は、玉が端にいて、周りの駒が玉への王手をさえぎるので、終盤の寄せ合いに強い囲いです。この形を愛用した棋士にちなんで、米長玉の別名もあります。弱点は、玉が端にいるぶん、横の逃げ道が少なく、端攻めを受けると弱くなることです。",
-            "en": "The king on the edge cannot be checked easily, so this castle shines in the final race. It was a favorite of the late Yonenaga, hence the name Yonenaga Gyoku. The weakness is that the edge leaves few escape squares, so an edge attack is dangerous."
-          },
-          "marks": {
-            "boxes": [
-              "9g",
-              "9i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "居角左美濃：角を動かさずに組む",
-        "en": "Ikaku Left Mino: built with the bishop at home"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "居角左美濃は、角を八八に置いたまま玉を七九へ入れて組む、手数の少ない左美濃です。主に矢倉戦法で使い、角のラインを活かして素早く攻めます。後手は居飛車のまま駒組みを進める想定です。",
-            "en": "Ikaku Left Mino keeps the bishop on 8h and puts the king on 7i, which saves moves. It is used mainly in Yagura games and exploits the bishop line to attack quickly. Gote builds a Static Rook setup in this example."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "角を一度も動かさずに攻めへ使う囲いです。８八から遠くまで利きを通す手はどれですか？",
-            "en": "This castle uses the bishop in the attack without ever moving it. Which move gives it a long view from ８八?"
-          },
-          "text": {
-            "ja": "▲７六歩。角の通り道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "arrows": [
-              "8h4d"
-            ],
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "7i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手は居飛車で、角は８八に残します。玉が入る７九を空けながら守りを作るには、どう指しますか？",
-              "en": "Gote keeps the rook on its original file, and your bishop stays on ８八. How do you vacate ７九 for the king while building a defense?"
-            }
-          },
-          "text": {
-            "ja": "▲７八銀。銀を一つ上げて、七九を空けます。玉がそこへ入ります。",
-            "en": "▲7八銀 lifts the silver one step and empties 7i, where the king will go."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左側の骨組みはできました。右側の守り駒を一枚、中央の備えにも役立つ位置へ寄せてください。",
-              "en": "The frame on the left is ready. Bring one defender from the right to a square where it also helps to guard the center."
-            }
-          },
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "5i6h"
-          ],
-          "text": {
-            "ja": "▲６八玉。玉を左へ寄せます。",
-            "en": "▲6八玉 moves the king left."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "6h7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。玉が七九に入って完成です。角は八八にいたままなので、右の角のラインが開いています。",
-            "en": "▲7九玉 settles the king on 7i, finishing the castle. The bishop is still on 8h, so its line stays open."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "8h",
               "7h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端を攻められたとき、最初に受け止める歩をタップしてください。",
+              "en": "Tap the pawn that takes the first hit when the edge is attacked."
+            },
+            "squares": [
+              "9g"
             ],
-            "last": "7i"
-          }
-        },
-        {
-          "text": {
-            "ja": "居角左美濃は、角が動かないので手数が省け、八六の地点が争いの焦点になりにくいのが長所です。すぐに角を使った速攻に移れます。弱点は、玉と角が近く、角の筋を相手に使われると守りの駒が足りなくなることです。右四間飛車などの攻撃的な戦法と相性が良い形です。",
-            "en": "With the bishop staying home, moves are saved and 8f rarely becomes the focus of a fight, so a quick bishop attack is available. The weakness is that king and bishop sit close, so if the opponent uses that line, defenders run short. It pairs well with aggressive strategies such as Right Fourth File Rook."
-          },
-          "marks": {
-            "boxes": [
-              "8f",
-              "7i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "端美濃：香の上に玉を置く",
-        "en": "Hashi Mino: the king above the lance"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "端美濃は、玉を九八に置いて、その下の香と並べる形です。名前に美濃とつきますが、穴熊に近い囲いです。串に刺さったように見えるので、串カツ囲いとも呼ばれます。",
-            "en": "Hashi Mino puts the king on 9h directly above the lance. It carries Mino in its name but is closer to Anaguma. The king above the lance looks like food on a skewer, so it is also called Kushikatsu."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "9i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "玉は９八まで進むので、手前の角が動けないと道がふさがります。まず指しておく手はどれですか？",
-            "en": "The king walks to ９八, and the bishop on the way must be able to move. What do you play first?"
-          },
-          "text": {
-            "ja": "▲７六歩。角の通り道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "8h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は８八を通って端へ向かいます。角の斜めの利きを残したまま、通り道を空けてください。",
-              "en": "The king will pass through ８八 on its way to the edge. Clear the path while keeping the bishop's diagonal in use."
+            "done": {
+              "ja": "端の玉は王手されにくいかわりに、端攻めには弱くなります。",
+              "en": "A king at the edge is hard to check, but it is weak when the edge itself is attacked."
             }
-          },
-          "text": {
-            "ja": "▲７七角。角を上げて、玉の通る八八を空けます。",
-            "en": "▲7七角 lifts the bishop and empties 8h for the king's path."
-          },
-          "marks": {
-            "boxes": [
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ふつうの銀冠なら玉がいるマスに、今いる駒をタップしてください。",
+              "en": "Tap the piece that stands where the king sits in a normal Silver Crown."
+            },
+            "squares": [
               "8h"
             ],
-            "last": "7g"
+            "done": {
+              "ja": "覚えよう：端玉銀冠は、香の上に玉、そのとなりに角。",
+              "en": "Remember: here the king sits above the lance, with the bishop next to it."
+            }
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀冠穴熊：銀冠からさらに奥へ",
+        "en": "Silver Crown Anaguma: deeper than the crown"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
         {
           "moves": [
-            "4a3b",
-            "5i6h"
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "4i5h",
+            "7b8b",
+            "8h7g",
+            "7a7b",
+            "7h8h",
+            "3a3b",
+            "7i7h",
+            "3b4c",
+            "8g8f",
+            "4a5b",
+            "7h8g",
+            "6c6d",
+            "6i7h",
+            "5b6c",
+            "5h6h",
+            "9c9d",
+            "9g9f",
+            "7c7d"
           ],
           "text": {
-            "ja": "▲６八玉。玉を左へ進めます。",
-            "en": "▲6八玉 starts the king moving left."
+            "ja": "銀冠の局面です。時間があるなら、玉を印のすみまで運べます。",
+            "en": "This is a Silver Crown. If you have time, the king can go to the marked corner."
           },
           "marks": {
-            "last": "6h"
+            "boxes": [
+              "9i"
+            ]
           }
         },
         {
           "moves": [
-            "9c9d",
+            "9i9h",
+            "8a7c",
+            "8h9i",
+            "8c8d",
+            "7h8h",
+            "1c1d",
             "6h7h"
           ],
-          "text": {
-            "ja": "▲７八玉。",
-            "en": "▲7八玉."
+          "ask": {
+            "ja": "まず、すみの部屋を空けてください。",
+            "en": "First, empty the corner room."
           },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "7h8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。",
-            "en": "▲8八玉."
-          },
-          "marks": {
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "8h9h"
-          ],
-          "text": {
-            "ja": "▲９八玉。玉が端の香の上に入りました。",
-            "en": "▲9八玉 puts the king above the lance on the edge."
-          },
-          "marks": {
-            "boxes": [
-              "9h"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "7i8h"
-          ],
           "asks": {
-            "1": {
-              "ja": "玉は端に着きましたが、横には守り駒がいません。角が通り過ぎて空いた升を使って守ってください。",
-              "en": "The king has reached the edge, but there is no defender beside it. Protect it by using the square the bishop vacated."
+            "2": {
+              "ja": "玉を部屋に入れてください。",
+              "en": "Take the king into the room."
+            },
+            "4": {
+              "ja": "部屋の入口を、となりの金でふさいでください。",
+              "en": "Close the door with the nearest gold."
             }
           },
           "text": {
-            "ja": "▲８八銀。銀を玉の隣に上げます。",
-            "en": "▲8八銀 lifts the silver beside the king."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6i7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８八の銀には、金の支えがまだありません。左の金を下の段のまま使って支えてください。",
-              "en": "The silver on ８八 has no gold supporting it yet. Support it with the left gold, staying on the bottom rank."
-            }
-          },
-          "text": {
-            "ja": "▲７九金。金を一つ左へ寄せます。",
-            "en": "▲7九金 shifts a gold one step left."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "5h6h"
-          ],
-          "text": {
-            "ja": "▲６八金。金を横へ動かして完成です。玉、銀、金が下の段へ連なります。",
-            "en": "▲6八金 slides the gold over to finish. King, silver and golds line up along the bottom."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "8h",
-              "7i",
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "text": {
-            "ja": "端美濃は、穴熊より手数が一手少なく、玉が相手の角の筋から外れます。ただし、端攻めには大変弱く、香が取られると玉が丸裸になります。そのため、実戦で見ることはあまりありません。左美濃の仲間として、形だけ覚えておく囲いです。",
-            "en": "Hashi Mino needs one move fewer than Anaguma and the king stays out of the opponent's bishop line. It is very weak to an edge attack, though, and once the lance falls the king is bare, so it is rarely seen in real games. Remember it as a member of the Left Mino family."
+            "ja": "銀冠穴熊の完成です。上は銀、入口は金が守ります。",
+            "en": "Silver Crown Anaguma is complete. The silver guards above and a gold guards the door."
           },
           "marks": {
             "boxes": [
               "9i",
-              "9g"
+              "8h",
+              "7h",
+              "8g"
             ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "部屋の入口をふさいだ金をタップしてください。",
+              "en": "Tap the gold that closes the door."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "玉はもう動けません。ここを破られる前に、攻め勝つ作戦です。",
+              "en": "The king cannot move any more. The plan is to win the attack before this door breaks."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の部屋を空けるために、一つ上がった駒をタップしてください。",
+              "en": "Tap the piece that stepped up to free the king’s room."
+            },
+            "squares": [
+              "9h"
+            ],
+            "done": {
+              "ja": "覚えよう：銀冠穴熊は、香を上げて玉がもぐり、金でふた。",
+              "en": "Remember: lance up, king down into the corner, gold as the lid."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "居角左美濃：角を動かさず五手で",
+        "en": "Bishop-at-home Left Mino: five moves"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "手数を節約して、早く攻めたいときの左美濃です。矢印の先が、玉と守り駒の席です。",
+            "en": "A Left Mino that saves moves, for when you want to attack soon. The arrows point to the seats."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この囲いで、一度も動かさない角をタップしてください。",
+              "en": "Tap the bishop. In this castle it never moves."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "最初のマスのまま、ななめに遠くをにらみ続けます。",
+              "en": "It stays at home and looks far along the diagonal."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "7i",
+              "7h",
+              "5h"
+            ],
+            "arrows": [
+              "5i7i",
+              "7i7h",
+              "4i5h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "7i7h",
+            "4a3b",
+            "5i6h",
+            "7a6b",
+            "4i5h",
+            "5c5d",
+            "6h7i"
+          ],
+          "asks": {
+            "2": {
+              "ja": "左の銀をまっすぐ上げて、玉の席を空けてください。",
+              "en": "Move the left silver straight up to free the king’s seat."
+            },
+            "8": {
+              "ja": "玉を、銀の真下の席に入れてください。",
+              "en": "Take the king to its seat, right under the silver."
+            }
+          },
+          "text": {
+            "ja": "居角左美濃の完成です。角が最初のマスにいるので「居角」と呼びます。",
+            "en": "The Bishop-at-home Left Mino is complete. It is named for the bishop that stays on its first square."
+          },
+          "marks": {
+            "boxes": [
+              "7i",
+              "7h",
+              "6i",
+              "5h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の道を開けた歩をタップしてください。",
+              "en": "Tap the pawn that opened the bishop’s line."
+            },
+            "squares": [
+              "7f"
+            ],
+            "done": {
+              "ja": "覚えよう：居角左美濃は、角は動かず、玉は銀の下。",
+              "en": "Remember: here the bishop stays home and the king sits under the silver."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "端美濃：左美濃からもう一歩端へ",
+        "en": "Edge Mino: one more step toward the edge"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "8h7g",
+            "7b8b",
+            "7h8h",
+            "7a7b"
+          ],
+          "text": {
+            "ja": "玉が左美濃の席に着いた局面です。今度は、もう一歩だけ端へ寄ります。",
+            "en": "The king has reached its Left Mino seat. This time it goes one more step to the edge."
+          },
+          "marks": {
+            "boxes": [
+              "8h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8h9h",
+            "3a3b",
+            "7i8h",
+            "3b4c",
+            "6i7i"
+          ],
+          "ask": {
+            "ja": "玉を、香の真上へ寄せてください。",
+            "en": "Move the king right above the lance."
+          },
+          "asks": {
+            "2": {
+              "ja": "玉がいた印のマスへ、左の銀を上げてください。",
+              "en": "Raise the left silver to the marked square the king left."
+            }
+          },
+          "text": {
+            "ja": "端美濃の完成です。穴熊の仲間として「串カツ囲い」とも呼ばれます。",
+            "en": "Edge Mino is complete. As a cousin of the Anaguma it is also called Kushikatsu."
+          },
+          "marks": {
+            "boxes": [
+              "9h",
+              "8h",
+              "7i"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を後ろから支えている香をタップしてください。",
+              "en": "Tap the lance that supports the king from behind."
+            },
+            "squares": [
+              "9i"
+            ],
+            "done": {
+              "ja": "この香を取られると、玉の足元が空きます。",
+              "en": "If this lance is captured, the ground under the king is gone."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端玉銀冠なら玉の前にいる銀が、今はどこにいますか？",
+              "en": "In the Edge King Crown the silver stood ahead of the king. Where is it now?"
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "覚えよう：端美濃は玉の横に銀。前は歩だけなので、端攻めに弱い。",
+              "en": "Remember: Edge Mino has a silver beside the king but only a pawn ahead, so the edge is weak."
+            }
           }
         }
       ]

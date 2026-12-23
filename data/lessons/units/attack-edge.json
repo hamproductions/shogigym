@@ -6,21 +6,21 @@
     "囲い崩し"
   ],
   "title": {
-    "ja": "端攻め：歩の補充と後続の利きを読む",
-    "en": "Edge attacks: count pawns and follow-up support"
+    "ja": "端攻め：囲いの一番うすい所",
+    "en": "Edge attacks: where a castle is thinnest"
   },
   "intro": {
-    "ja": "端は一筋か九筋だけですが、歩・香・桂・銀の取り方で続きが変わります。突き捨てで手持ちの歩を増やしたとは限りません。両玉と持ち駒を含む局面で、残る持ち歩、端を取る駒、その後ろの攻め駒を一手ずつ確認します。応手は比較のための例で、突破や最善を保証する順ではありません。",
-    "en": "On the first and ninth files, pawn, lance, knight, and silver recaptures lead to different continuations. Sacrificing a pawn does not necessarily replenish your own hand. Use these positions to track the pawns remaining in hand, the piece taking on the edge, and the attacker behind it. Replies illustrate comparisons rather than guaranteeing a breakthrough or best play."
+    "ja": "端は、守る駒が少ない場所です。そして、玉の逃げ道にもなります。端の穴をふさぐ、駒を一点に集める、歩を捨ててから打つ、損の少ない駒から入る、自分の端を守る。この五つを二問ずつ練習します。",
+    "en": "The edge has few guards, and it is also the king’s way out. Practise five ideas, two problems each: close the hole on the edge, gather your pieces on one point, give a pawn and then drop one, go in with the cheaper piece, and look after your own edge."
   },
   "check": {
     "question": {
-      "ja": "端歩を突き捨てた後、歩を打つ前に何を数えますか？",
-      "en": "After sacrificing the edge pawn, what should you count before a drop?"
+      "ja": "端の歩をぶつける前に、何を数えますか？",
+      "en": "Before you push the edge pawn into contact, what do you count?"
     },
     "answer": {
-      "ja": "歩を取ったのはどちらか、手持ちに歩が残るか、二歩にならないかを確認します。香・桂・銀のどれが取るかで、次に開く筋も変わります。",
-      "en": "Check who captured the pawn, whether you still hold a pawn, and whether the drop would be nifu. A lance, knight, or silver capture opens different lines."
+      "ja": "端に利いている自分の駒と、相手の守りの駒です。自分の駒の方が多ければ、攻めの始めどきです。持ち駒の歩を打てるかも確かめます。",
+      "en": "Your pieces that bear on the edge, and their guards. If you have more, it is time to start. Also check whether you can drop a pawn there."
     }
   },
   "references": [
@@ -34,69 +34,60 @@
   "chapters": [
     {
       "title": {
-        "ja": "突き捨てた歩は相手の手に入る",
-        "en": "The sacrificed pawn enters the opponent’s hand"
+        "ja": "１　端の穴をふさぐ",
+        "en": "1. Close the hole on the edge"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg1k1nl/1r1b2gs1/ppppppppp/9/8P/2B6/PP1PPPPP1/4R4/LKSG1GSNL b Pn 1",
+      "start": "ln3+R3/1ks1g4/1pp6/p8/1N7/9/5PPPP/6SK1/5G1NL b GS 1",
       "steps": [
         {
           "text": {
-            "ja": "先手歩１五と後手歩１三は一升空いています。先手は歩を一枚持ちます。端の歩を進めて接触させても、その時点では後手の歩をまだ取っていません。",
-            "en": "Sente’s pawn on １五 and Gote’s pawn on １三 have one empty square between them. Sente holds one pawn. Pushing the edge pawn into contact captures nothing yet."
+            "ja": "美濃囲いの端の歩が、一つ突いてあります。",
+            "en": "In this Mino, the edge pawn has moved up one square."
           },
-          "marks": {
-            "boxes": [
-              "1e",
-              "1c"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端の歩が前に出てできた、玉の逃げ道になるマスをタップしよう。",
+              "en": "The edge pawn has moved up. Tap the empty square it left, a way out for the king."
+            },
+            "squares": [
+              "9c"
+            ],
+            "done": {
+              "ja": "でも、あなたの桂がここを見張っています。",
+              "en": "But your knight is watching this square."
+            }
           }
         },
         {
           "moves": [
-            "1e1d",
-            "1c1d"
+            "S*7a"
           ],
           "ask": {
-            "ja": "盤上に自分の歩がある間は、１筋に持ち歩を打てません。その制約を外すには、どう始めますか？",
-            "en": "You cannot drop a pawn on the first file while your own pawn stands there. How do you begin to remove that restriction?"
+            "ja": "横から一段目を攻める形です。三手で詰ませてください。",
+            "en": "Attack along the first rank and mate in three."
           },
           "text": {
-            "ja": "▲１四歩△同歩。先手の持ち歩は一枚のまま、後手にも歩が一枚入りました。先手の１筋の歩は盤上から消えたので、二歩を避けてこの筋へ歩を打てます。",
-            "en": "After ▲１四歩 △同歩, Sente still holds one pawn and Gote has gained one. Sente’s on-board pawn has disappeared from this file, allowing a pawn drop there without nifu."
-          },
-          "marks": {
-            "boxes": [
-              "1d"
-            ],
-            "arrows": [
-              "1c1d"
-            ]
+            "ja": "玉は端へ逃げるしかありません。",
+            "en": "The king can only run to the edge."
           }
         },
         {
           "moves": [
-            "P*1c"
+            "8b9b",
+            "G*8b"
           ],
-          "ask": {
-            "ja": "１筋に歩を打てるようになりました。次に成り込みを狙える、相手に一番近い場所へ使ってください。",
-            "en": "A pawn drop on the first file is now legal. Use it close to Gote’s pieces, where it threatens to promote next."
+          "asks": {
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
+            }
           },
           "text": {
-            "ja": "▲１三歩は手持ちの一枚を使います。次の１二歩成を狙いますが、後手には香・桂・銀でこの歩を取る選択があります。持ち歩が零なら、この同じ続きは指せません。",
-            "en": "▲１三歩 spends that pawn from hand and aims at １二歩成. Gote can capture it with the lance, knight, or silver. With no pawn in hand, this continuation would be unavailable."
-          },
-          "marks": {
-            "boxes": [
-              "1c",
-              "1a",
-              "2a",
-              "2b"
-            ],
-            "arrows": [
-              "P*1c"
-            ]
+            "ja": "詰みです。桂がいなければ、玉は端の穴へ逃げていました。覚えよう：端歩が突いてあったら、先に穴をふさぐ。",
+            "en": "Checkmate. Without your knight the king would slip out through the hole. Remember: if the edge pawn has moved, close the hole first."
           }
         }
       ],
@@ -104,78 +95,79 @@
         {
           "from": 0,
           "moves": [
-            "5h6h",
-            "1c1d"
+            "8e9c+"
           ],
           "text": {
-            "ja": "先に▲６八飛とすると△１四歩で端歩が向かい合います。この場合の▲同歩は相手歩を取る手です。最初から駒を取る接触と、空升へ突き捨てる順を分けて数えます。",
-            "en": "After the preparatory ▲６八飛 △１四歩, the pawns face each other directly. Here ▲同歩 would capture an enemy pawn. Distinguish immediate contact from a sacrifice onto an empty square."
-          }
+            "ja": "桂で端に飛びこみました。",
+            "en": "You jumped into the edge with the knight."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8b9c"
+              ],
+              "text": {
+                "ja": "取られて、穴を見張る駒もなくなりました。",
+                "en": "It is taken, and nothing watches the hole any more."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "歩を取る三種類の駒を追う",
-        "en": "Follow three different pawn capturers"
+        "ja": "１　端の穴（自分で）",
+        "en": "1. The hole, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg1k1nl/1r1b2gs1/ppppppppp/9/8P/2B6/PP1PPPPP1/4R4/LKSG1GSNL b Pn 1",
+      "start": "ln1g5/1ks1g4/1pp6/p8/1N2B4/9/5PPPP/6SK1/5G1NL b GN 1",
       "steps": [
         {
-          "text": {
-            "ja": "前章と同じ配置です。１三への歩打ちの後、取った駒の元の升が空きます。取る駒を変えた三つの局面を比べます。",
-            "en": "Use the same arrangement. After a pawn drop on １三, the capturer vacates its original square. Compare the positions reached by three different capturers."
-          },
-          "marks": {
-            "boxes": [
-              "1a",
-              "2a",
-              "2b"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの桂が見張っているマスを、二つタップしよう。",
+              "en": "Tap the two squares your knight watches."
+            },
+            "squares": [
+              "7c",
+              "9c"
+            ],
+            "done": {
+              "ja": "端の穴は、もうふさがっています。",
+              "en": "The hole on the edge is already closed."
+            }
           }
         },
         {
           "moves": [
-            "1e1d",
-            "1c1d",
-            "P*1c"
+            "N*7d"
           ],
           "ask": {
-            "ja": "取る駒による違いを比べるため、同じ端攻めをもう一度始めます。どの歩から動かしますか？",
-            "en": "Start the same edge attack again so that you can compare the three recaptures. Which pawn moves first?"
+            "ja": "斜めの弱点を使って、三手で詰ませてください。",
+            "en": "Use the weak diagonal and mate in three."
           },
           "text": {
-            "ja": "▲１四歩△同歩▲１三歩まで。次の分岐はすべてこの局面からです。",
-            "en": "After ▲１四歩 △同歩 ▲１三歩, all three capture branches begin from this position."
-          },
-          "marks": {
-            "boxes": [
-              "1c"
-            ],
-            "arrows": [
-              "P*1c"
-            ]
+            "ja": "歩は角にしばられていて、桂を取れません。",
+            "en": "The bishop pins the pawn, so it cannot take the knight."
           }
         },
         {
           "moves": [
-            "1a1c"
+            "8b9b",
+            "G*8b"
           ],
-          "text": {
-            "ja": "△同香では香が１一から１三へ出ます。１二は空いたままですが、１三には相手の香が残ります。端が空いたと数えず、残る駒を確認します。",
-            "en": "△同香 moves the lance from １一 to １三. Although １二 remains empty, Gote’s lance now occupies １三. Do not count the edge as cleared."
+          "asks": {
+            "1": {
+              "ja": "玉が端へ逃げました。詰ませてください。",
+              "en": "The king ran to the edge. Checkmate."
+            }
           },
-          "marks": {
-            "arrows": [
-              "1a1c"
-            ],
-            "boxes": [
-              "1a",
-              "1c",
-              "1b"
-            ]
+          "text": {
+            "ja": "詰みです。覚えよう：端の桂は、玉の逃げ道の見張り番。",
+            "en": "Checkmate. Remember: a knight near the edge guards the king’s way out."
           }
         }
       ],
@@ -183,46 +175,390 @@
         {
           "from": 1,
           "moves": [
-            "2a1c"
+            "8b7a",
+            "G*8b"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "△同桂なら２一が空き、桂が１三へ出ます。香１一は残っています。桂が動いたことと、香の道が開いたことは同じではありません。",
-            "en": "△同桂 vacates ２一 and brings the knight to １三. The lance remains on １一; moving the knight does not also clear the lance’s file."
+            "ja": "下の段へ逃げても、同じマスで詰みです。",
+            "en": "If it goes back a row, the same square mates."
           }
         },
         {
-          "from": 1,
+          "from": 0,
           "moves": [
-            "2b1c"
+            "G*9c"
           ],
           "text": {
-            "ja": "△同銀なら銀が２二を離れます。玉４一に近い金３二は動かず、銀１三は香１一に支えられています。守備駒が出てもただ取りとは限りません。",
-            "en": "△同銀 removes the silver from ２二. The gold on ３二 near the king on ４一 stays in place, and the lance on １一 supports the silver on １三. Displacing a defender does not automatically win it."
+            "ja": "端の穴に、先に金を打ちました。",
+            "en": "You dropped the gold into the hole first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9a9c"
+              ],
+              "text": {
+                "ja": "香に取られました。穴は、桂が見ているだけで十分です。",
+                "en": "The lance takes it. The knight’s watch was enough."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　四枚を一点に集める",
+        "en": "2. Four pieces on one point"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lns4nl/1r1b2gk1/p1pp1gspp/1p2ppp2/7NP/2P1PB3/PPSPGPP1L/1KGS4R/LN7 b P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手は矢倉囲いです。金と銀は、端の筋に利いていません。",
+            "en": "Gote is in a Yagura castle. Its golds and silver do not cover the edge file."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "１三のマスに直接利いている、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that bear directly on 1c."
+            },
+            "squares": [
+              "2e",
+              "4f"
+            ],
+            "done": {
+              "ja": "うしろに香と飛車もならんでいます。四枚が同じ端をねらう形です。",
+              "en": "Lance and rook line up behind. Four pieces aim at the same edge."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1e1d"
+          ],
+          "ask": {
+            "ja": "四枚の攻めを始める一手はどれですか？",
+            "en": "Which move starts the four-piece attack?"
+          },
+          "text": {
+            "ja": "端の歩がぶつかりました。攻めの始まりです。",
+            "en": "The edge pawns meet. The attack begins."
+          }
+        },
+        {
+          "moves": [
+            "1c1d",
+            "1g1d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が取りました。すぐうしろの駒で、取り返してください。",
+              "en": "The pawn took. Take it back with the piece right behind."
+            }
+          },
+          "text": {
+            "ja": "歩を取り返しながら、香が前に出ました。",
+            "en": "The lance takes the pawn back and moves up."
+          }
+        },
+        {
+          "moves": [
+            "1a1d",
+            "1h1d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "香どうしの交換です。ここも、うしろの駒で取り返してください。",
+              "en": "Lance for lance. Take back with the piece behind once more."
+            }
+          },
+          "text": {
+            "ja": "端が破れました。覚えよう：端は守りが少ない。駒を集めてから開戦。",
+            "en": "The edge is broken. Remember: few pieces guard the edge, so gather yours first and then start."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1c1d"
+          ],
+          "text": {
+            "ja": "歩が取ったところで、持ち駒の歩を使ってみます。",
+            "en": "The pawn has taken. Now try using the pawn in your hand."
+          },
+          "steps": [
+            {
+              "moves": [
+                "P*1c",
+                "3c2d"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "銀が前に出て、角の道を止めました。先に香で取り返すほうが強い攻めです。",
+                "en": "The silver steps up and blocks your bishop’s line. Taking back with the lance first is stronger."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　一点に集める（自分で）",
+        "en": "2. One point, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln4snl/1kg2b1r1/ppsg1pp1p/2ppp2p1/PN7/3BP1P2/L1PPGPSPP/R4SGK1/7NL b P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は左の端です。",
+            "en": "This time it is the left edge."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端の歩のうしろで、縦に力をためている駒を二枚タップしよう。",
+              "en": "Behind your edge pawn, tap the two pieces lined up on the file."
+            },
+            "squares": [
+              "9g",
+              "9h"
+            ],
+            "done": {
+              "ja": "桂と角も端をねらっています。準備はできました。",
+              "en": "Knight and bishop aim at the edge as well. You are ready."
+            }
+          }
+        },
+        {
+          "moves": [
+            "9e9d"
+          ],
+          "ask": {
+            "ja": "一番うすい所から、攻めを始めてください。",
+            "en": "Start the attack where the castle is thinnest."
+          },
+          "text": {
+            "ja": "端から開戦しました。",
+            "en": "You opened the fight on the edge."
+          }
+        },
+        {
+          "moves": [
+            "9c9d",
+            "9g9d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が取りました。すぐうしろの駒で、取り返してください。",
+              "en": "The pawn took. Take it back with the piece right behind."
+            }
+          },
+          "text": {
+            "ja": "香が走って、端の歩を取り返しました。",
+            "en": "The lance ran up and took the pawn back."
+          }
+        },
+        {
+          "moves": [
+            "9a9d",
+            "9h9d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "香が取りました。うしろの駒を使ってください。",
+              "en": "The lance took. Use the piece behind."
+            }
+          },
+          "text": {
+            "ja": "飛車まで端に出て、突破しました。覚えよう：前の駒が取られたら、うしろの駒が進む。",
+            "en": "The rook joins in and breaks through. Remember: when the front piece is taken, the one behind moves up."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "端の取り返しを角で支える",
-        "en": "Support an edge recapture with a bishop"
+        "ja": "３　歩を捨ててから、歩を打つ",
+        "en": "3. Give a pawn, then drop a pawn"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln5nl/1br1ggks1/ppspppppp/2p6/7NP/5B1S1/PPPPPP3/1KS1G2R1/LN1G4L b 2P 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "持ち駒の歩を１筋に打てない理由になっている、自分の歩をタップしよう。",
+              "en": "Tap your own pawn that stops you from dropping another one on file 1."
+            },
+            "squares": [
+              "1e"
+            ],
+            "done": {
+              "ja": "同じ筋に自分の歩が二枚あると「二歩」の反則です。",
+              "en": "Two of your own pawns on one file is a foul called nifu."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1e1d"
+          ],
+          "ask": {
+            "ja": "この筋を、歩を打てる筋に変える手はどれですか？",
+            "en": "Which move makes this file open for a pawn drop?"
+          },
+          "text": {
+            "ja": "相手の歩に取らせます。",
+            "en": "You let Gote’s pawn take it."
+          }
+        },
+        {
+          "moves": [
+            "1c1d",
+            "P*1c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "これで打てます。香と桂と銀が、どれも取れる所に打ってください。",
+              "en": "Now you can drop. Choose the square where lance, knight and silver could all take."
+            }
+          },
+          "text": {
+            "ja": "だれが取っても、持ち場をはなれます。覚えよう：捨てて、打って、守りを動かす。",
+            "en": "Whoever takes it leaves its post. Remember: give one, drop one, and make the guards move."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "2a1c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂が取ると、２一があきます。",
+            "en": "If the knight takes, 2a is empty."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "1a1c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "香が取ると、すみの１一があきます。",
+            "en": "If the lance takes, the corner 1a is empty."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2b1c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀が取ると、玉の近くの２二があきます。",
+            "en": "If the silver takes, 2b near the king is empty."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　捨てて打つ（自分で）",
+        "en": "3. Give and drop, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln5nl/1skgg1rb1/ppppppspp/6p2/PN7/2SB5/3PPPPPP/R3G1SK1/L4G1NL b 2P 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "９三のマスに利いている、相手の守りの駒を三枚タップしよう。",
+              "en": "Tap the three enemy pieces that guard 9c."
+            },
+            "squares": [
+              "9a",
+              "8a",
+              "8b"
+            ],
+            "done": {
+              "ja": "三枚の利きが重なる所を「焦点」といいます。",
+              "en": "A square where several guards overlap is called a focal point."
+            }
+          }
+        },
+        {
+          "moves": [
+            "9e9d"
+          ],
+          "ask": {
+            "ja": "持ち駒の歩を端に打てるように、準備してください。",
+            "en": "Prepare the edge so that you can drop your pawn there."
+          },
+          "text": {
+            "ja": "これで、９筋に歩を打てるようになります。",
+            "en": "Now file 9 will be open for a pawn drop."
+          }
+        },
+        {
+          "moves": [
+            "9c9d",
+            "P*9c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "準備ができました。焦点に打ってください。",
+              "en": "You are ready. Drop on the focal point."
+            }
+          },
+          "text": {
+            "ja": "放っておけば成られ、取れば守りが一枚動きます。覚えよう：焦点に歩を打つと、守りが乱れる。",
+            "en": "Ignored, it promotes. Taken, it pulls a guard away. Remember: a pawn on the focal point upsets the guards."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　損の少ない駒から入る",
+        "en": "4. Go in with the cheaper piece"
       },
       "side": "sente",
       "kind": "position",
       "start": "lnsg2kn1/1rsb3g1/ppppppppl/9/7N1/5B3/PPPPPPPPP/7R1/KNSG1GS1L b lp 1",
       "steps": [
         {
-          "text": {
-            "ja": "後手香１三は金２二に守られています。先手桂２五は１三を取れますが、取り返しを読まずに香得とは数えません。角４六は３五・２四を通して１三へ利いています。 後手桂２一も１三へ利いています。角で取り返した後も、この桂の取り返しが残る配置です。",
-            "en": "Gote’s lance on １三 is protected by the gold on ２二. Sente’s knight on ２五 can capture it, but that alone is not a free lance. The bishop on ４六 reaches １三 through ３五 and ２四. Gote’s knight on 2a also controls 1c. Its recapture remains available after Sente’s bishop takes there."
-          },
-          "marks": {
-            "boxes": [
-              "1c",
-              "2b",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端に上がった香を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can take the lance on the edge."
+            },
+            "squares": [
               "2e",
               "4f"
-            ]
+            ],
+            "done": {
+              "ja": "相手は取り返せます。だから、どちらを渡すかを考えます。",
+              "en": "Gote can take back. So think about which one you give up."
+            }
           }
         },
         {
@@ -230,122 +566,118 @@
             "2e1c+"
           ],
           "ask": {
-            "ja": "端へ上がった香には、桂と角の両方が利いています。取り返されることを考えると、どちらから先に入りますか？",
-            "en": "Both the knight and the bishop can take the lance that has moved up the edge. Since Gote can recapture, which one goes in first?"
+            "ja": "取り返されても損の少ない方で、香を取ってください。",
+            "en": "Take the lance with the piece that costs you less."
           },
           "text": {
-            "ja": "▲１三桂成。桂は香を取って成れます。ここでは後手が金で取り返す選択を比較します。",
-            "en": "▲１三桂成 captures the lance and promotes the knight. Examine Gote’s optional gold recapture."
-          },
-          "marks": {
-            "arrows": [
-              "2e1c+"
-            ],
-            "boxes": [
-              "1c"
-            ]
+            "ja": "桂と香は、ほぼ同じ値打ちです。渡しても痛くありません。",
+            "en": "A knight and a lance are worth about the same. You can afford it."
           }
         },
         {
           "moves": [
-            "2b1c",
-            "4f1c+",
-            "2a1c"
+            "2b1c"
           ],
           "text": {
-            "ja": "△同金▲同角成だけで止めず、△同桂まで進めます。先手は桂と角を使って香と金を得ましたが、馬は残りません。角の通り道が開いていても、着地点１三を守る桂２一まで数えないと交換を誤ります。",
-            "en": "Continue past △同金 ▲同角成 to △同桂. Sente spends a knight and bishop for a lance and gold; no horse remains. An open bishop diagonal does not settle the exchange: include the knight on 2a defending the landing square, 1c."
-          },
-          "marks": {
-            "boxes": [
-              "1c",
+            "ja": "金が取り返しました。角でも取れそうに見えます。",
+            "en": "The gold took back. It looks as if your bishop could take, too."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角がそこで取ったら、取り返してくる相手の駒は？",
+              "en": "If your bishop takes there, which enemy piece takes it back?"
+            },
+            "squares": [
               "2a"
             ],
-            "arrows": [
-              "2a1c"
-            ]
+            "done": {
+              "ja": "覚えよう：入る前に、そのマスを守る駒を最後まで数える。",
+              "en": "Remember: before you go in, count every guard of that square."
+            }
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
+          "from": 2,
           "moves": [
-            "3a4a"
+            "4f1c+"
           ],
           "text": {
-            "ja": "△４一玉と取らない応手なら、金２二と成桂１三が盤上に残ります。交換の収支は、実際に金が取った順にだけ当てはまります。",
-            "en": "After △４一玉 declines the recapture, the gold on ２二 and promoted knight on １三 remain. The stated exchange balance applies only when Gote actually captures."
-          }
+            "ja": "角で金を取りました。",
+            "en": "You took the gold with the bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2a1c"
+              ],
+              "text": {
+                "ja": "桂に馬を取られました。桂と角で、香と金をもらった勘定です。",
+                "en": "The knight takes your horse. You gave knight and bishop for lance and gold."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "二枚目の香が届く道を残す",
-        "en": "Leave a route for the second lance"
+        "ja": "４　入る順番（自分で）",
+        "en": "4. The cheaper piece, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnk2gsnl/1g2r2b1/spppppppp/9/L8/9/1PPPPPPPP/1B5R1/1NSG1GSNK b L2p 1",
+      "start": "1nk2gsnl/1g3bsr1/lpppppppp/9/1N7/3B5/PPPPPPPPP/1R7/L1SG1GSNK b lp 1",
       "steps": [
         {
-          "text": {
-            "ja": "香９五の前に銀９三、その支えに金８二があります。先手は香をもう一枚持ちます。縦に重ねた香は前の香に遮られますが、その香が取られると道が開きます。",
-            "en": "Ahead of the lance on ９五 are a silver on ９三 and its supporting gold on ８二. Sente holds another lance. A second lance behind the first is initially blocked, but its path opens if the first is captured."
-          },
-          "marks": {
-            "boxes": [
-              "9e",
-              "9c",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "端の香を守っている、相手の駒を二枚タップしよう。",
+              "en": "Tap the two enemy pieces that guard the lance on the edge."
+            },
+            "squares": [
+              "8a",
               "8b"
-            ]
+            ],
+            "done": {
+              "ja": "一枚入っても、取り返されます。渡しても痛くない駒を選びます。",
+              "en": "Whatever goes in gets taken. Choose a piece you can afford to give."
+            }
           }
         },
         {
           "moves": [
-            "L*9g",
-            "7a6a"
+            "8e9c+"
           ],
           "ask": {
-            "ja": "９五の香の後ろに、二枚目の香を控えさせます。角と桂の両方に守られる場所を選んでください。",
-            "en": "Place a second lance in reserve behind the one on ９五. Choose the square that both your bishop and knight protect."
+            "ja": "端の香を取ってください。どちらの駒で入りますか？",
+            "en": "Take the lance on the edge. Which piece goes in?"
           },
           "text": {
-            "ja": "▲９七香と重ねます。△６一玉は仕組みを見るための一例で、後手が受けずに玉を動かした場合です。準備の一手には相手にも応手があります。",
-            "en": "▲９七香 stacks the lances. The illustrative △６一玉 lets us examine what happens when Gote moves the king instead of changing the defense. The preparation also gives Gote a turn."
-          },
-          "marks": {
-            "boxes": [
-              "9g",
-              "9e"
-            ],
-            "arrows": [
-              "7a6a"
-            ]
+            "ja": "香を取って、桂を渡します。",
+            "en": "You take the lance and give the knight."
           }
         },
         {
-          "moves": [
-            "9e9c+",
-            "8b9c",
-            "9g9c+"
-          ],
-          "ask": {
-            "ja": "香が縦に二枚並び、端の銀を狙っています。後ろの香の道が開くように、交換を始めてください。",
-            "en": "Two lances are lined up against the silver on the edge. Start the exchange so that the path opens for the one behind."
-          },
-          "text": {
-            "ja": "▲９三香成△同金▲同香成。前の香を渡した後、後ろの香が同じ９三へ届きます。この応手なら香一枚と銀・金の交換ですが、後手の取り返しは強制ではありません。",
-            "en": "After ▲９三香成 △同金 ▲同香成, the rear lance reaches ９三 once the front lance is captured. This chosen line trades one lance for a silver and gold; Gote is not forced to accept it."
-          },
-          "marks": {
-            "arrows": [
-              "9g9c+"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この成桂を取れる、相手の駒を二枚タップしよう。",
+              "en": "Tap the two enemy pieces that can take this promoted knight."
+            },
+            "squares": [
+              "8a",
+              "8b"
             ],
-            "boxes": [
-              "9c"
-            ]
+            "done": {
+              "ja": "覚えよう：守りが二枚なら、角は後ろで待つ。",
+              "en": "Remember: with two guards there, the bishop waits behind."
+            }
           }
         }
       ],
@@ -353,75 +685,84 @@
         {
           "from": 0,
           "moves": [
-            "9e9c+",
-            "8b9c"
+            "6f9c+"
           ],
           "text": {
-            "ja": "準備なしに▲９三香成△同金と進めると、持駒の香をそのまま９三へ打って金を取ることはできません。駒打ちは空升だけです。先に盤上へ置く意味を確認します。",
-            "en": "Without the preparation, ▲９三香成 △同金 leaves a gold on ９三. A lance in hand cannot drop onto that occupied square to capture it; drops require an empty square. This is why placing the lance on the board first matters."
-          }
+            "ja": "角の方から入りました。",
+            "en": "You used the bishop first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8a9c"
+              ],
+              "text": {
+                "ja": "角と香の交換になりました。大きな損です。",
+                "en": "You gave a bishop for a lance. That is a big loss."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "受ける側は歩の再投入を数える",
-        "en": "As defender, count the recycled pawn"
+        "ja": "５　自分の端歩を突いておく",
+        "en": "5. Push your own edge pawn"
       },
-      "side": "gote",
+      "side": "sente",
       "kind": "position",
-      "start": "lnsg1k1nl/1r1b2gs1/pppppppp1/8p/9/2B6/PP1PPPPPP/4R4/KNSG1GSNL w Pl 1",
+      "start": "kn7/lgs6/ppp6/9/9/6+B2/4GPPPP/4G1SK1/3+r3NL b gs 1",
       "steps": [
         {
           "text": {
-            "ja": "後手番です。歩１四と先手歩１七は離れています。先手は持ち歩がありますが、盤上の１筋にも歩があるため、今は１三へ歩を打てません。まず二歩の制約を数えます。",
-            "en": "It is Gote’s turn. The pawn on １四 is separated from Sente’s pawn on １七. Sente holds a pawn, but its on-board pawn on this file currently prevents a drop on １三 through nifu."
+            "ja": "相手の龍が、下の段に入ってきました。次に詰まされる形です。",
+            "en": "Gote’s dragon is on your back rank. You would be mated next."
           },
-          "marks": {
-            "boxes": [
-              "1d",
-              "1g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square your king can move to now."
+            },
+            "squares": [
+              "1h"
+            ],
+            "done": {
+              "ja": "一つだけです。上は、自分の歩でふさがっています。",
+              "en": "Only one. Your own pawns block the way up."
+            }
           }
         },
         {
           "moves": [
-            "1d1e",
-            "1g1f",
-            "1e1f"
+            "1g1f"
           ],
           "ask": {
-            "ja": "先手は１筋に自分の歩があり、持ち歩を打てません。こちらから歩をぶつけにいくと、その制約がどう変わるか確かめてください。",
-            "en": "Sente cannot drop a pawn on the first file because one already stands there. Advance to force contact and see what happens to that restriction."
+            "ja": "端に、玉の逃げ道を作ってください。",
+            "en": "Make a way out for your king on the edge."
           },
           "text": {
-            "ja": "△１五歩▲１六歩△同歩と接触した例です。後手の歩が先手歩を取り、先手の１筋が歩打ちのできる筋へ変わりました。",
-            "en": "In the illustrative sequence △１五歩 ▲１六歩 △同歩, Gote captures Sente’s on-board pawn. That capture changes the first file into one where Sente can legally drop a pawn."
-          },
-          "marks": {
-            "boxes": [
-              "1f"
-            ],
-            "arrows": [
-              "1e1f"
-            ]
+            "ja": "端に、玉の通り道ができました。",
+            "en": "Your king now has a way through on the edge."
           }
         },
         {
           "moves": [
-            "P*1c"
+            "S*3i",
+            "2h1h",
+            "G*2h",
+            "1h1g"
           ],
-          "text": {
-            "ja": "▲１三歩が可能になりました。自分が歩を取る手でも、相手の二歩の制約を外している場合があります。端では取った駒と、空いた筋の両方を見直します。",
-            "en": "▲１三歩 is now legal. Your own capture can remove the opponent’s nifu restriction. At the edge, recheck both the material gained and the file that was cleared."
+          "asks": {
+            "3": {
+              "ja": "銀と金で追われました。まだ詰みではありません。",
+              "en": "Silver and gold chase your king. It is not mate yet."
+            }
           },
-          "marks": {
-            "boxes": [
-              "1c"
-            ],
-            "arrows": [
-              "P*1c"
-            ]
+          "text": {
+            "ja": "助かりました。覚えよう：平和なうちに、端歩を突いておく。",
+            "en": "You are safe. Remember: push your edge pawn while it is quiet."
           }
         }
       ],
@@ -429,12 +770,124 @@
         {
           "from": 0,
           "moves": [
-            "3b4b"
+            "4g4f"
           ],
           "text": {
-            "ja": "△４二金と端の歩を残す応手なら、先手にはまだ二歩の制約があります。端を突くかどうかは相手の持ち歩と合わせて考えます。この手を局面全体の最善と断定してはいません。",
-            "en": "After △４二金 leaves the edge pawn in place, Sente still has the nifu restriction. Consider the opponent’s pawn in hand before advancing the edge. This move is not asserted to be the overall best choice."
+            "ja": "別の歩を突きました。",
+            "en": "You pushed a different pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*3i"
+              ],
+              "text": {
+                "ja": "龍に支えられた銀の王手です。",
+                "en": "A silver check, supported by the dragon."
+              }
+            },
+            {
+              "moves": [
+                "2h1h",
+                "G*2h"
+              ],
+              "text": {
+                "ja": "すみに追いつめられて、詰みです。",
+                "en": "Your king is driven into the corner and mated."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "５　端歩で助かる（自分で）",
+        "en": "5. Saved by the edge pawn, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/4b4/9/P4PPPP/4G1SK1/5G1NL b gn 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角にしばられて動けない、あなたの歩をタップしよう。",
+              "en": "Tap your pawn that the enemy bishop has pinned."
+            },
+            "squares": [
+              "3g"
+            ],
+            "done": {
+              "ja": "この前に桂を打たれると、取れません。",
+              "en": "If a knight drops in front of it, you cannot take it."
+            }
           }
+        },
+        {
+          "moves": [
+            "1g1f"
+          ],
+          "ask": {
+            "ja": "端に逃げ道を作って、次の詰みを防いでください。",
+            "en": "Make a way out on the edge and stop the mate."
+          },
+          "text": {
+            "ja": "すみに追われても、上へ抜けられます。",
+            "en": "Even if you are driven into the corner, you can slip out upwards."
+          }
+        },
+        {
+          "moves": [
+            "N*3f",
+            "2h1h",
+            "G*2h",
+            "1h1g"
+          ],
+          "asks": {
+            "3": {
+              "ja": "桂と金で追われました。どうしますか？",
+              "en": "Knight and gold chase your king. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "詰みません。覚えよう：端歩一つで、美濃は長生きする。",
+            "en": "No mate. Remember: one edge pawn gives a Mino a longer life."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "9g9f"
+          ],
+          "text": {
+            "ja": "反対の端を突きました。",
+            "en": "You pushed the other edge pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "N*3f"
+              ],
+              "text": {
+                "ja": "歩で取れない桂の王手です。",
+                "en": "A knight check that your pawn cannot take."
+              }
+            },
+            {
+              "moves": [
+                "2h1h",
+                "G*2h"
+              ],
+              "text": {
+                "ja": "すみに逃げて、金で詰まされました。",
+                "en": "You run into the corner, and the gold mates you."
+              }
+            }
+          ]
         }
       ]
     }

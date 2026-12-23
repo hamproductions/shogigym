@@ -88,8 +88,8 @@
           ],
           "asks": {
             "2": {
-              "ja": "角と角が向かい合いました。今は交換したくないので、角の道を閉じてください。",
-              "en": "The bishops face each other. You do not want a trade yet, so close the line."
+              "ja": "角と角が向かい合いました。今は交換したくないので、歩で角の道を閉じてください。",
+              "en": "The bishops face each other. You do not want a trade yet, so close the line with a pawn."
             },
             "4": {
               "ja": "玉の席に、まだ大きな駒がいます。左から四つ目の筋へ動かしてください。",
@@ -159,7 +159,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉のとなりで、金も銀も守っていない空き升をタップしてください。",
+              "ja": "玉のとなりで、金も銀も守っていない空きマスをタップしてください。",
               "en": "Tap the empty square next to the king that no gold or silver covers."
             },
             "squares": [
@@ -234,8 +234,8 @@
             "1g1f"
           ],
           "ask": {
-            "ja": "左の金を囲いに入れます。右の金に支えられる升へ動かしてください。",
-            "en": "Bring the left gold into the castle. Move it to a square that the right gold supports."
+            "ja": "左の金を囲いに入れます。右の金に支えられるマスへ、ななめに上げてください。",
+            "en": "Bring the left gold into the castle. Raise it diagonally to a square that the right gold supports."
           },
           "asks": {
             "2": {
@@ -378,7 +378,7 @@
             "G*8b"
           ],
           "ask": {
-            "ja": "桂が支えている升に金を打って、詰ませてください。",
+            "ja": "桂が支えているマスに金を打って、詰ませてください。",
             "en": "Drop the gold on a square your knight supports. It is mate."
           },
           "text": {
@@ -396,12 +396,12 @@
         {
           "from": 0,
           "moves": [
-            "5e7c+",
-            "8a7c"
+            "N*9d",
+            "9c9d"
           ],
           "text": {
-            "ja": "角で歩を取ると、桂に取り返されます。角は遠くから、にらんだままにしましょう。",
-            "en": "If the bishop takes the pawn, the knight takes it back. Keep the bishop far away and let it stare."
+            "ja": "歩が動ける側に打ったので、桂を取られました。動けないのは、角がにらんでいる歩だけです。",
+            "en": "You dropped the knight in front of a pawn that can move, so it was taken. Only the pawn on your bishop’s line is stuck."
           }
         }
       ]
@@ -423,7 +423,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉が逃げられる升を、全部タップしてください。",
+              "ja": "玉が逃げられるマスを、全部タップしてください。",
               "en": "Tap every square the king can run to."
             },
             "squares": [
@@ -447,7 +447,7 @@
             "2h1g"
           ],
           "ask": {
-            "ja": "端の歩が空けてくれた升へ、玉を逃がしてください。",
+            "ja": "端の歩が空けてくれたマスへ、玉を逃がしてください。",
             "en": "Take the king to the square that the edge pawn opened for it."
           },
           "text": {
@@ -469,8 +469,8 @@
             "G*2h"
           ],
           "text": {
-            "ja": "下へ逃げると、玉のいた升に金を打たれて詰みです。",
-            "en": "Step down, and a gold lands on the king’s old square. It is mate."
+            "ja": "下へ逃げたので、玉のいたマスに金を打たれて詰みました。",
+            "en": "You stepped down, so a gold landed on the king’s old square. It is mate."
           }
         }
       ]
@@ -530,7 +530,7 @@
           },
           "asks": {
             "2": {
-              "ja": "空いた升へ、印の金を上げてください。",
+              "ja": "空いたマスへ、印の金を上げてください。",
               "en": "Raise the marked gold onto the free square."
             }
           },
@@ -574,7 +574,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "高い金が守っている前の段の升を、三つタップしてください。",
+              "ja": "高い金が守っている前の段のマスを、三つタップしてください。",
               "en": "Tap the three squares in the row ahead that the high gold covers."
             },
             "squares": [
@@ -592,7 +592,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "その代わり、金がいなくなった升をタップしてください。",
+              "ja": "その代わり、金がいなくなったマスをタップしてください。",
               "en": "The price: tap the square that lost its gold."
             },
             "squares": [
@@ -757,7 +757,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "美濃囲いの土台だった金は、もういません。いた升をタップしてください。",
+              "ja": "美濃囲いの土台だった金は、もういません。いたマスをタップしてください。",
               "en": "The base gold of the Mino has left. Tap the square where it used to be."
             },
             "squares": [
@@ -824,16 +824,16 @@
             "5f4g"
           ],
           "ask": {
-            "ja": "銀が入る升に、歩がいます。先に空けておいてください。",
+            "ja": "銀が入るマスに、歩がいます。先に空けておいてください。",
             "en": "A pawn stands on the silver’s seat. Clear it first."
           },
           "asks": {
             "2": {
-              "ja": "左の銀を、右へ向けて出発させてください。",
-              "en": "Send the left silver off toward the right."
+              "ja": "左の銀を、右ななめ前へ出発させてください。",
+              "en": "Send the left silver off: one step diagonally forward, to the right."
             },
             "6": {
-              "ja": "旅の終わりです。銀を、右の銀と金に支えられた升へ下げてください。",
+              "ja": "旅の終わりです。銀を、右の銀と金に支えられたマスへ下げてください。",
               "en": "The trip ends here. Drop the silver back to the square that your silver and gold support."
             }
           },
@@ -1046,7 +1046,7 @@
           },
           "asks": {
             "2": {
-              "ja": "右の金に支えられる升へ、銀をななめに下げてください。",
+              "ja": "右の金に支えられるマスへ、銀をななめに下げてください。",
               "en": "Drop the silver back diagonally, to a square that the right gold supports."
             }
           },
@@ -1067,7 +1067,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "囲いの中で、真横の升を守れない駒を二枚タップしてください。",
+              "ja": "囲いの中で、真横のマスを守れない駒を二枚タップしてください。",
               "en": "Tap the two castle pieces that cannot guard the squares right beside them."
             },
             "squares": [
@@ -1152,8 +1152,8 @@
             }
           },
           "text": {
-            "ja": "金美濃の完成です。いつもの美濃と、金と銀の席が逆になりました。",
-            "en": "Gold Mino is complete. Gold and silver have swapped the seats they have in a Mino."
+            "ja": "金美濃の完成です。いつもの美濃と、金と銀の役目が入れかわりました。",
+            "en": "Gold Mino is complete. Gold and silver have swapped the jobs they have in a Mino."
           },
           "marks": {
             "boxes": [
@@ -1167,7 +1167,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉のとなりで、金も銀も守っていない空き升をタップしてください。",
+              "ja": "玉のとなりで、金も銀も守っていない空きマスをタップしてください。",
               "en": "Tap the empty square next to the king that no gold or silver covers."
             },
             "squares": [
