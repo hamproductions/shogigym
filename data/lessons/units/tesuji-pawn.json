@@ -86,8 +86,8 @@
             "4h4i"
           ],
           "ask": {
-            "ja": "金の真下に来た竜を、取り返してください。",
-            "en": "The dragon landed right under your gold. Take it back."
+            "ja": "竜がすぐ近くまで来ました。取り返してください。",
+            "en": "The dragon has come within reach. Take it back."
           },
           "text": {
             "ja": "歩一枚で竜が取れました。金の下に打つこの歩を「底歩」といいます。覚えよう：横から来たら、金の下に歩。",
@@ -126,39 +126,41 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "9/6sk1/5pppp/9/9/4S4/P1P6/LK1G5/L7+r b P2g 1",
+      "start": "9/1ks6/pppp5/9/9/2+R1S4/6P2/5GGS1/3r2KNL b Ps 1",
       "steps": [
         {
           "text": {
-            "ja": "今度は右から竜が来ました。持ち駒は歩が一枚だけです。",
-            "en": "This time the dragon comes from the right. All you hold is one pawn."
+            "ja": "今度は王手です。飛車が横からねらっていて、持ち駒は歩が一枚だけです。",
+            "en": "This time you are in check. A rook attacks from the side, and all you hold is one pawn."
           }
         },
         {
           "moves": [
-            "P*6i",
-            "1i6i"
+            "P*4i"
           ],
           "ask": {
-            "ja": "横からの攻めを、一手で止めてください。",
-            "en": "Stop the attack from the side in one move."
+            "ja": "持ち駒一枚で、しっかり止めてください。",
+            "en": "Stop it for good with the one piece in your hand."
           },
           "text": {
-            "ja": "また竜が取ってきました。",
-            "en": "The dragon takes it again."
+            "ja": "金の真下です。取られても、金か玉で取り返せます。",
+            "en": "Right under a gold. If it is taken, the gold or the king takes back."
           }
         },
         {
           "moves": [
-            "6h6i"
+            "6i4i+",
+            "4h4i"
           ],
-          "ask": {
-            "ja": "その竜を逃がさないでください。",
-            "en": "Do not let that dragon get away."
+          "asks": {
+            "1": {
+              "ja": "飛車がかまわず取ってきました。どうしますか？",
+              "en": "The rook takes it anyway. What do you do?"
+            }
           },
           "text": {
-            "ja": "歩は金に守られていました。昔から「金底の歩、岩より堅し」といいます。覚えよう：金の下の歩は、岩より堅い。",
-            "en": "The gold was protecting the pawn. An old shogi saying compares it to rock. Remember: a pawn under a gold is harder than rock."
+            "ja": "歩一枚で飛車が取れました。昔から「金底の歩、岩より堅し」といいます。覚えよう：金の下の歩は、岩より堅い。",
+            "en": "One pawn won a rook. An old shogi saying compares this pawn to rock. Remember: a pawn under a gold is harder than rock."
           }
         }
       ],
@@ -175,14 +177,26 @@
           "steps": [
             {
               "moves": [
-                "1i5i"
+                "6i5i+"
               ],
               "text": {
-                "ja": "守る駒がいないので、ただで取られました。",
-                "en": "Nothing protects it, so the dragon takes it for free."
+                "ja": "守る駒がいないので、ただで取られて、また王手です。",
+                "en": "Nothing protects it. The rook takes it for free, and you are in check again."
               }
             }
           ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6i4i+",
+            "3i4i"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉で取り返しても正解です。",
+            "en": "Taking back with the king is right too."
+          }
         }
       ]
     },
@@ -193,7 +207,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "1kg6/4l4/ppp6/9/4p4/9/3P2PPP/4S1K2/9 b Pp 1",
+      "start": "9/1kg6/pppl5/9/3p5/9/2P1P2PP/3S2GK1/9 b Pp 1",
       "steps": [
         {
           "text": {
@@ -207,7 +221,7 @@
               "en": "Tap the square this pawn steps to next."
             },
             "squares": [
-              "5f"
+              "6f"
             ],
             "done": {
               "ja": "ここに歩を打つと、相手の番なので先に取られます。",
@@ -217,29 +231,100 @@
         },
         {
           "moves": [
-            "P*5g",
-            "5e5f"
+            "P*6g"
           ],
           "ask": {
             "ja": "相手の歩が進んできたら、あなたが先に取れる形を作ってください。",
             "en": "Set up so that you take first when the enemy pawn steps forward."
           },
           "text": {
-            "ja": "相手はかまわず進めてきました。",
-            "en": "Your opponent pushes on regardless."
+            "ja": "間を一マスあけました。このまま進めば、相手の歩はただで取られます。",
+            "en": "You left one empty square between them. If the enemy pawn steps into it, you take it."
           }
         },
         {
           "moves": [
-            "5g5f"
+            "6e6f",
+            "6g6f"
           ],
-          "ask": {
-            "ja": "待っていた歩の出番です。",
-            "en": "This is what your pawn was waiting for."
+          "asks": {
+            "1": {
+              "ja": "それでも進んできました。どうしますか？",
+              "en": "It steps forward anyway. What do you do?"
+            }
           },
           "text": {
             "ja": "先に取ったのは、あなたの歩です。一マスあけて待つ歩を「控えの歩」といいます。覚えよう：歩どうしは、先に近づいたほうが取られる。",
-            "en": "Your pawn got there first. A pawn that waits one square back is called a reserve pawn. Remember: between two pawns, the one that steps closer is taken."
+            "en": "Your pawn took first. A pawn that waits one square back is called a reserve pawn. Remember: between two pawns, the one that steps closer is taken."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*6f"
+          ],
+          "text": {
+            "ja": "くっつけて打ってみます。歩と歩がぶつかりました。",
+            "en": "Drop it right against the enemy pawn. The two pawns touch."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6e6f"
+              ],
+              "text": {
+                "ja": "先に取られました。相手の歩は、一つ前に進んでいます。",
+                "en": "You are taken first, and the enemy pawn is one step closer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "控えの歩（自分で）",
+        "en": "Reserve pawn, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/6gk1/4l1ppp/9/4p4/9/PP3P3/1KG1S4/9 b Pp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は、玉が左にいます。真ん中の歩が、あなたの銀へ向かってきます。",
+            "en": "Now your king is on the left. The pawn in the middle is heading for your silver."
+          }
+        },
+        {
+          "moves": [
+            "P*5g"
+          ],
+          "ask": {
+            "ja": "次に進んできたら、あなたが先に取れるようにしてください。",
+            "en": "Arrange it so that you take first if the enemy pawn steps forward."
+          },
+          "text": {
+            "ja": "ぶつけずに、一マスあけて待ちました。銀も歩を守っています。",
+            "en": "You kept one square between them, and your silver protects the pawn."
+          }
+        },
+        {
+          "moves": [
+            "5e5f",
+            "5g5f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "進んできました。どうしますか？",
+              "en": "Here it comes. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "歩を一枚もらいました。覚えよう：守りの歩は、ぶつけずに待つ。",
+            "en": "You won a pawn. Remember: a defending pawn waits, it does not bump."
           }
         }
       ],
@@ -250,8 +335,8 @@
             "P*5f"
           ],
           "text": {
-            "ja": "くっつけて打ってみます。歩と歩がぶつかりました。",
-            "en": "Drop it right against the enemy pawn. The two pawns touch."
+            "ja": "すぐにぶつけてみます。",
+            "en": "Bump it right away."
           },
           "steps": [
             {
@@ -259,8 +344,8 @@
                 "5e5f"
               ],
               "text": {
-                "ja": "先に取られました。相手の歩は、一つ前に進んでいます。",
-                "en": "You are taken first, and the enemy pawn is one step closer."
+                "ja": "相手が先に取りました。",
+                "en": "Your opponent takes first."
               }
             }
           ]
@@ -302,8 +387,8 @@
             "P*4d"
           ],
           "ask": {
-            "ja": "桂が見張っているマスで、次に歩が成れるようにしてください。",
-            "en": "Get a pawn ready to promote next turn on a square your knight watches."
+            "ja": "桂が見張っているマスで、次の番に成れる準備をしてください。",
+            "en": "Get ready to promote next turn on a square your knight watches."
           },
           "text": {
             "ja": "歩は、相手の陣地に入ると成れます。その一歩手前で待たせました。",
@@ -317,8 +402,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "玉が出てきました。待たせていた歩を成ってください。",
-              "en": "The king steps up. Promote the pawn you kept waiting."
+              "ja": "玉が出てきました。待たせていた一枚を成ってください。",
+              "en": "The king steps up. Promote the piece you kept waiting."
             }
           },
           "text": {
@@ -335,55 +420,69 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "3s5/2k4l1/4p2pp/9/9/9/PPPPPP1PP/1KG6/9 b P 1",
+      "start": "9/2r3k1s/4pp3/9/9/3B5/PPPPPP1PP/1KG6/9 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "相手の玉は左にいます。右のほうは、守りの駒が少なめです。",
-            "en": "The enemy king stands on the left. Few pieces guard the right side."
+            "ja": "角が、玉のほうをにらんでいます。",
+            "en": "Your bishop looks toward the enemy king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の道の上で、玉のすぐ前にあるマスをタップしてください。",
+              "en": "Tap the square on the bishop’s road that is right in front of the king."
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "角が守っているので、ここで成れば取られません。",
+              "en": "Your bishop protects it, so a piece that promotes there is safe."
+            }
           }
         },
         {
           "moves": [
-            "P*3d",
-            "6a6b"
+            "P*3d"
           ],
           "ask": {
-            "ja": "次の番で成れる場所に、歩を待たせてください。",
-            "en": "Park a pawn where it can promote on your next turn."
+            "ja": "次の番に、そこで成れるように準備してください。",
+            "en": "Get ready to promote there on your next turn."
           },
           "text": {
-            "ja": "相手はこの歩を止められません。",
-            "en": "Your opponent has no way to stop this pawn."
+            "ja": "成る一歩手前で待たせました。",
+            "en": "Your pawn waits one step before the enemy camp."
           }
         },
         {
           "moves": [
+            "3b2a",
             "3d3c+"
-          ],
-          "ask": {
-            "ja": "予定どおり、成ってください。",
-            "en": "Go ahead and promote."
-          },
-          "text": {
-            "ja": "と金ができました。となりの列の香をねらっています。",
-            "en": "You have a tokin. It attacks the lance on the next file."
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "3c2b"
           ],
           "asks": {
             "1": {
-              "ja": "と金は金と同じ動きです。香を取ってください。",
-              "en": "A tokin moves like a gold. Take the lance."
+              "ja": "玉が逃げはじめました。予定どおり進めてください。",
+              "en": "The king starts to run. Carry on as planned."
             }
           },
           "text": {
-            "ja": "１点の歩が、香まで取りました。覚えよう：守りのうすい所に、歩を一枚待たせる。",
-            "en": "A 1-point pawn has won a lance. Remember: park a pawn where the enemy is thin."
+            "ja": "と金が玉のそばに立ちました。角が守っています。覚えよう：味方が見ている所に、歩を一枚待たせる。",
+            "en": "A tokin now stands close to the king, and your bishop protects it. Remember: let a pawn wait where a friend is watching."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "7b5b",
+            "3d3c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が別の手を指せば、と金が王手になります。",
+            "en": "If your opponent plays elsewhere, the new tokin gives check."
           }
         }
       ]
@@ -437,8 +536,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "金が歩を取って、一歩前に出ました。もう玉の守りは届きません。",
-              "en": "The gold took the pawn and stepped forward. The king no longer protects it."
+              "ja": "金が歩を取って、玉の守りから離れました。取ってください。",
+              "en": "The gold took the pawn and left its king’s protection. Take it."
             }
           },
           "text": {
@@ -590,8 +689,8 @@
             "P*5d"
           ],
           "ask": {
-            "ja": "二枚のどちらでも取れる所に、歩をさし出してください。",
-            "en": "Offer a pawn where either of the two can take it."
+            "ja": "二枚のどちらでも取れる所に、安い駒をさし出してください。",
+            "en": "Offer something cheap where either of the two can take it."
           },
           "text": {
             "ja": "相手は、どちらで取るか決めなければいけません。",
@@ -605,8 +704,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "飛車が取りました。飛車が守っていた駒は、もう一人ぼっちです。",
-              "en": "The rook took. The piece it was protecting is now alone."
+              "ja": "飛車が取りました。飛車が守っていた駒を取ってください。",
+              "en": "The rook took. Now take the piece it was protecting."
             }
           },
           "text": {
@@ -650,8 +749,8 @@
             "P*2d"
           ],
           "ask": {
-            "ja": "どちらに取られても得をする所に、歩を打ってください。",
-            "en": "Drop the pawn where you gain whichever one takes it."
+            "ja": "どちらに取られても得をする所に、持ち駒を打ってください。",
+            "en": "Drop your piece where you gain whichever one takes it."
           },
           "text": {
             "ja": "銀も飛車も、この歩を取れます。",
@@ -728,8 +827,8 @@
             "en": "Pull that pawn off the bishop’s road."
           },
           "text": {
-            "ja": "歩のすぐ前に、もう一枚打ちました。",
-            "en": "You dropped another pawn right in front of it."
+            "ja": "相手の歩のすぐ前に打つ歩を「合わせの歩」といいます。",
+            "en": "A pawn dropped right in front of an enemy pawn is called a matching pawn."
           }
         },
         {
@@ -739,8 +838,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "歩が取りに出て、道が開きました。",
-              "en": "The pawn came out to take, and the road is open."
+              "ja": "歩が取りに出て、道が開きました。使ってください。",
+              "en": "The pawn came out to take, and the road is open. Use it."
             }
           },
           "text": {
@@ -779,8 +878,8 @@
           ],
           "kind": "alt",
           "text": {
-            "ja": "相手が取らなければ、あなたが歩を取ります。次は金の前まで進めます。",
-            "en": "If they leave it, you take the pawn, and your own pawn keeps marching."
+            "ja": "相手が取らなければ、あなたが歩を取れます。次に成ることもできます。",
+            "en": "If they leave it, you take the pawn, and next turn yours can promote."
           }
         }
       ]
@@ -792,7 +891,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/2s1p4/3p5/4B4/9/PPP1PPPPP/1KGR5/9 b Pp 1",
+      "start": "9/5s1k1/p1p1p2p1/9/9/1B7/PPPP1PPPP/1KG6/9 b Pp 1",
       "steps": [
         {
           "text": {
@@ -802,26 +901,26 @@
         },
         {
           "moves": [
-            "P*6e"
+            "P*5d"
           ],
           "ask": {
             "ja": "角の道を開けてください。",
             "en": "Clear the road for your bishop."
           },
           "text": {
-            "ja": "取れば道が開き、取らなければ歩がぶつかります。",
-            "en": "If it takes, the road opens. If not, your pawn takes next."
+            "ja": "取れば道が開きます。取らなければ、次にあなたが歩を取ります。",
+            "en": "If it takes, the road opens. If not, you take the pawn next."
           }
         },
         {
           "moves": [
-            "6d6e",
-            "5e7c+"
+            "5c5d",
+            "8f4b+"
           ],
           "asks": {
             "1": {
-              "ja": "道が開きました。",
-              "en": "The road is open."
+              "ja": "道が開きました。どうしますか？",
+              "en": "The road is open. What do you do?"
             }
           },
           "text": {
@@ -838,7 +937,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "8l/4g1k2/p1ppp1p2/9/9/9/PPP1B4/1KG6/9 b 2P 1",
+      "start": "ln6l/4g1k2/ppppp1p2/9/9/9/PPP1B4/1KG6/9 b 2P 1",
       "steps": [
         {
           "text": {
@@ -848,8 +947,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "二つの道が交わるマスをタップしてください。",
-              "en": "Tap the square where the two roads cross."
+              "ja": "角の道と香の道が交わるマスをタップしてください。",
+              "en": "Tap the square where the bishop’s road meets the lance’s road."
             },
             "squares": [
               "1c"
@@ -885,8 +984,8 @@
             }
           },
           "text": {
-            "ja": "これで交わるマスまで来させます。",
-            "en": "Now it has to come to the crossing."
+            "ja": "取れば、交わるマスまで来ます。",
+            "en": "If it takes, it lands on the crossing."
           }
         },
         {
@@ -937,12 +1036,12 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "l1g6/4k4/2pp1pp2/9/9/3B5/6PPP/6GK1/9 b 2P 1",
+      "start": "l6nl/2k6/2ssppppp/9/9/9/4B1PPP/6GK1/9 b 2P 1",
       "steps": [
         {
           "text": {
-            "ja": "左すみの香が相手です。今度は一人で呼び出しましょう。",
-            "en": "Now it is the lance in the left corner. Pull it out on your own."
+            "ja": "今度は左すみの香です。角の道は、左の端まで続いています。",
+            "en": "Now it is the lance in the left corner. Your bishop’s road runs all the way to the left edge."
           }
         },
         {
@@ -965,8 +1064,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "あと一つで、角の道に入ります。",
-              "en": "One more step and it stands on your bishop’s road."
+              "ja": "あと一つで、角の道に入ります。もう一度呼び出してください。",
+              "en": "One more step and it stands on your bishop’s road. Pull it again."
             }
           },
           "text": {
@@ -977,7 +1076,7 @@
         {
           "moves": [
             "9b9c",
-            "6f9c+"
+            "5g9c+"
           ],
           "asks": {
             "1": {
@@ -989,6 +1088,29 @@
             "ja": "歩二枚で、香と馬が手に入りました。覚えよう：香は下がれない。歩で呼べば、つかまる。",
             "en": "Two pawns got you a lance and a horse. Remember: a lance cannot step back, so pawns can catch it."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5g9c+"
+          ],
+          "text": {
+            "ja": "先に角で飛びこんでみます。",
+            "en": "Jump in with the bishop first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9a9c"
+              ],
+              "text": {
+                "ja": "香に角を取られました。",
+                "en": "The lance takes your bishop."
+              }
+            }
+          ]
         }
       ]
     }

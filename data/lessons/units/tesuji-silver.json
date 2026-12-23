@@ -10,8 +10,8 @@
     "en": "Silver tricks: eyes in the back"
   },
   "intro": {
-    "ja": "銀は、前の三マスとななめ後ろの二マスに動けます。この「ななめ後ろ」を使えると、銀は急に強くなります。五つの手筋を、二回ずつ指して身につけましょう。",
-    "en": "A silver steps to the three squares in front and to the two diagonally behind. Learn to use those back corners and the piece becomes much stronger. Play each of five tricks twice."
+    "ja": "銀は、前の三マスとななめ後ろの二マスに動けます。この「ななめ後ろ」を使えると、銀は急に強くなります。六つの手筋を、二回ずつ指して身につけましょう。",
+    "en": "A silver steps to the three squares in front and to the two diagonally behind. Learn to use those back corners and the piece becomes much stronger. Play each of six tricks twice."
   },
   "check": {
     "question": {
@@ -70,8 +70,8 @@
             "5e6f"
           ],
           "ask": {
-            "ja": "ただで取れる大きな駒があります。",
-            "en": "A big piece is there for free."
+            "ja": "ただで取れる大きな駒があります。取ってください。",
+            "en": "A big piece is there for free. Take it."
           },
           "text": {
             "ja": "角が取れました。相手の横をすり抜けた銀は、後ろからも取れます。覚えよう：銀の目は、ななめ後ろにもある。",
@@ -123,8 +123,8 @@
             "2e3f"
           ],
           "ask": {
-            "ja": "銀を一歩動かして、その二枚を同時にねらってください。",
-            "en": "Move your silver one step so that it attacks both of them."
+            "ja": "一歩動くだけで、その二枚を同時にねらってください。",
+            "en": "Attack both of them with a single step."
           },
           "text": {
             "ja": "飛車はななめ前、金はななめ後ろ。両方に当たっています。",
@@ -232,12 +232,24 @@
             }
           },
           "text": {
-            "ja": "銀一枚が金に変わりました。この形を「割り打ちの銀」といいます。覚えよう：金と飛車が並んだら、後ろに銀。",
-            "en": "Your silver became a gold. This is called the splitting silver. Remember: gold and rook on one row, silver behind them."
+            "ja": "金がただで取れました。この形を「割り打ちの銀」といいます。覚えよう：金と飛車が並んだら、後ろに銀。",
+            "en": "The gold was free. This is called the splitting silver. Remember: gold and rook on one row, silver behind them."
           }
         }
       ],
       "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "3c3g+",
+            "4b5c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "成らずに取っても正解です。",
+            "en": "Taking without promoting is right too."
+          }
+        },
         {
           "from": 0,
           "moves": [
@@ -281,8 +293,8 @@
             "S*3b"
           ],
           "ask": {
-            "ja": "二枚を同時にねらってください。取られない場所を選びましょう。",
-            "en": "Attack both at once. Choose a square where you cannot be taken."
+            "ja": "取られないマスから、二枚を同時にねらってください。",
+            "en": "Attack both at once from a square where nothing can take you."
           },
           "text": {
             "ja": "後ろに回れば、金も飛車も手を出せません。",
@@ -301,8 +313,8 @@
             }
           },
           "text": {
-            "ja": "また銀が金になりました。覚えよう：一つおきに並んだ二枚は、銀の的。",
-            "en": "Another silver turned into a gold. Remember: two pieces with one square between them are a target for a silver."
+            "ja": "また金がただで取れました。覚えよう：一つおきに並んだ二枚は、銀の的。",
+            "en": "Another gold for free. Remember: two pieces with one square between them are a target for a silver."
           }
         }
       ],
@@ -441,8 +453,8 @@
       "steps": [
         {
           "text": {
-            "ja": "銀の前に歩、その先に飛車。となりには金もいます。",
-            "en": "A pawn stands in front of your silver, a rook beyond it, and a gold right beside it."
+            "ja": "銀の前に歩、そのななめ先に飛車。となりには金もいます。",
+            "en": "A pawn stands in front of your silver, a rook diagonally beyond it, and a gold right beside you."
           }
         },
         {
@@ -518,7 +530,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "9/2k6/3p2np1/9/9/9/PPP6/1KG6/9 b S 1",
+      "start": "9/1kg6/ppp3np1/9/9/9/PPP6/1KG6/9 b S 1",
       "steps": [
         {
           "text": {
@@ -581,7 +593,7 @@
           "kind": "alt",
           "text": {
             "ja": "反対側へ跳んでも、同じように取れます。",
-            "en": "If it jumps the other way, you take it as easily."
+            "en": "If it jumps the other way, you catch it in the same way."
           }
         }
       ]
@@ -593,7 +605,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "9/8k/2np3p1/9/9/9/PPP6/1KG6/9 b S 1",
+      "start": "9/5gk2/1pn2ppp1/9/9/9/6PPP/6GK1/9 b S 1",
       "steps": [
         {
           "text": {
@@ -621,8 +633,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "桂が跳びました。",
-              "en": "The knight jumps."
+              "ja": "桂が跳びました。つかまえてください。",
+              "en": "The knight jumps. Catch it."
             }
           },
           "text": {
@@ -725,8 +737,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉が今動けるマスを、全部タップしてください。",
-              "en": "Tap every square the king can move to now."
+              "ja": "玉が今動けるマスを、三つともタップしてください。",
+              "en": "Tap all three squares the king can move to now."
             },
             "squares": [
               "1a",
@@ -787,6 +799,140 @@
               "text": {
                 "ja": "玉はすきまから逃げました。金も使ってしまいました。",
                 "en": "The king slips out through a gap, and your gold is spent."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "肩銀：玉のななめ前から",
+        "en": "Shoulder silver: check from the corner"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6gk1/9/7S1/9/9/9/PPP6/1KG6/9 b S 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "玉のななめ前の二マスを、玉の「肩」といいます。",
+            "en": "The two squares diagonally in front of a king are its shoulders."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の金が届かないほうの肩をタップしてください。",
+              "en": "Tap the shoulder that the enemy gold cannot reach."
+            },
+            "squares": [
+              "1b"
+            ],
+            "done": {
+              "ja": "そこは、あなたの銀が守っています。",
+              "en": "Your silver protects that square."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*1b"
+          ],
+          "ask": {
+            "ja": "一手で詰ませてください。",
+            "en": "Checkmate in one move."
+          },
+          "text": {
+            "ja": "詰みです。王手をしながら、玉のとなりの逃げ道も消しました。この手を「肩銀」といいます。覚えよう：玉の肩に、守られた銀。",
+            "en": "Checkmate. The silver gives check and closes the square beside the king. This is called a shoulder silver. Remember: a protected silver on the king’s shoulder."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "S*3b"
+          ],
+          "text": {
+            "ja": "もう一方の肩に打ってみます。",
+            "en": "Try the other shoulder."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a3b"
+              ],
+              "text": {
+                "ja": "金に取られました。",
+                "en": "The gold takes it."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "肩銀（自分で）",
+        "en": "Shoulder silver, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "1ks6/3R5/9/N8/9/9/6PPP/6GK1/9 b S 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車が、玉の前の段を横からおさえています。桂も近くにいます。",
+            "en": "Your rook controls the row in front of the king, and a knight is close by."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉が今動けるマスをタップしてください。",
+              "en": "Tap the square the king can still move to."
+            },
+            "squares": [
+              "9a"
+            ],
+            "done": {
+              "ja": "奥のすみだけです。",
+              "en": "Only the corner behind it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*9b"
+          ],
+          "ask": {
+            "ja": "その逃げ道もふさいで、一手で詰ませてください。",
+            "en": "Close that way out too, and checkmate in one move."
+          },
+          "text": {
+            "ja": "詰みです。遠くの飛車が銀を守っています。覚えよう：肩の銀は、王手と逃げ道ふさぎを一度にする。",
+            "en": "Checkmate. The rook protects the silver from far away. Remember: a silver on the shoulder gives check and shuts the exit at the same time."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "S*7b"
+          ],
+          "text": {
+            "ja": "もう一方の肩に打ってみます。",
+            "en": "Try the other shoulder."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7a7b"
+              ],
+              "text": {
+                "ja": "相手の銀に取られました。",
+                "en": "The enemy silver takes it."
               }
             }
           ]

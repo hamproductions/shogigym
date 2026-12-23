@@ -6,21 +6,21 @@
     "手筋"
   ],
   "title": {
-    "ja": "三枚の歩を一枚ずつ判断する",
-    "en": "Make Each of Three Pawns Count"
+    "ja": "三歩あれば攻めになる",
+    "en": "Three pawns make an attack"
   },
   "intro": {
-    "ja": "「三歩持ったら継ぎ歩に垂れ歩」は、持ち歩が増えると歩を続けて使う攻めも選べるという格言です。三枚を必ず同じ筋で使い切る意味ではありません。一枚で駒を動かす手、成りを予告する手、二歩を避けて待つ手を確認し、続いて二枚を使って飛車の道を開け、残る一枚を別の筋へ垂らします。最後に、二枚を取らせた後で三枚目を同じ筋へ垂らす場合を比べ、その歩が取られる条件を確かめます。歩を相手が取るとは限らないので、応手を条件として読みます。",
-    "en": "The proverb about holding three pawns points to the options that several pawn drops can create, including successive and dangling pawns. It does not require spending all three on one file. First examine a pawn that draws a piece, a promotion threat, and a drop delayed by nifu. Next, use two pawns to open a rook's file and dangle the third on another file. Finally, compare dangling the third pawn on the same file after two accepted offers, where it can still be captured. Each illustrated capture depends on the defender's reply."
+    "ja": "手に歩が三枚。それだけで攻めが作れます。相手の駒を呼び出す、成る手前で待たせる、もう一枚足して道を開ける。使い方を一つずつ指して、最後に昔からの格言につなげましょう。",
+    "en": "Three pawns in your hand are enough to build an attack. One calls an enemy piece out, one waits outside the camp, one opens a road. Play each idea in turn. The last one is an old shogi saying."
   },
   "check": {
     "question": {
-      "ja": "二枚の継ぎ歩で相手の歩を動かした後、三枚目を垂らす前に何を確認しますか？",
-      "en": "After two successive pawn offers move an enemy pawn, what should you check before dangling the third pawn?"
+      "ja": "持ち駒の歩を打つ前に、何を見ますか？",
+      "en": "What do you check before you drop a pawn from your hand?"
     },
     "answer": {
-      "ja": "飛車が進む道が本当に空いたかを調べ、三枚目を打つ筋の二歩を確認します。垂れ歩の次には相手の応手があるため、と金で狙う駒が残るかも読みます。",
-      "en": "Verify that the rook's route is clear and that the third drop is legal under nifu. The defender moves before the dangling pawn can promote, so check whether its target remains available."
+      "ja": "その筋に自分の歩がいないか、相手が取ったらどこが空くか、成るマスを味方が守っているかです。",
+      "en": "Is your own pawn already on that file? What opens up if they take? Does a friend protect the square where it will promote?"
     }
   },
   "references": [
@@ -34,8 +34,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "一枚の歩で銀を角筋に誘う",
-        "en": "Use one pawn to draw a silver onto the bishop diagonal"
+        "ja": "一枚目：呼び出す歩",
+        "en": "First pawn: call a piece out"
       },
       "side": "sente",
       "kind": "position",
@@ -43,14 +43,22 @@
       "steps": [
         {
           "text": {
-            "ja": "持ち歩は三枚。角２八は３七・４六を通って中央へ利き、後手の銀５四はその筋のすぐそばにいます。",
-            "en": "Sente holds three pawns. The bishop on ２八 reaches the center through ３七 and ４六, and Gote’s silver on ５四 stands right next to that diagonal."
+            "ja": "相手の銀が、真ん中まで出てきました。",
+            "en": "An enemy silver has come out to the middle."
           },
-          "marks": {
-            "boxes": [
-              "2h",
-              "5d"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの角が届いていて、その銀のすぐ前にあるマスをタップしてください。",
+              "en": "Tap the square right in front of that silver that your bishop reaches."
+            },
+            "squares": [
+              "5e"
+            ],
+            "done": {
+              "ja": "銀がここへ来れば、角で取れます。",
+              "en": "If the silver steps here, your bishop takes it."
+            }
           }
         },
         {
@@ -58,366 +66,74 @@
             "P*5e"
           ],
           "ask": {
-            "ja": "銀を角の筋へ誘い込みます。銀が前へ一歩出て取れる場所に、歩を差し出してください。",
-            "en": "Lure the silver onto the bishop’s diagonal. Offer a pawn that it can take with one step straight ahead."
+            "ja": "銀を、角の道の上へ呼び出してください。",
+            "en": "Call the silver onto your bishop’s diagonal."
           },
           "text": {
-            "ja": "▲５五歩と一枚を銀の前に打ちます。銀が取ると角の線に入ります。",
-            "en": "▲５五歩 offers one pawn in front of the silver. Capturing it moves the silver onto the bishop’s diagonal."
+            "ja": "歩が銀に当たっています。取れば、角の道に入ります。",
+            "en": "The pawn attacks the silver. If the silver takes it, it steps onto the diagonal."
           }
         },
         {
           "moves": [
-            "5d5e"
-          ],
-          "text": {
-            "ja": "△同銀と歩を取る弱い応手を見ます。後手は銀を逃がすこともできます。",
-            "en": "Examine the weak capture △同銀. Gote can also move the silver away."
-          }
-        },
-        {
-          "moves": [
+            "5d5e",
             "2h5e"
           ],
-          "ask": {
-            "ja": "誘いに乗った銀が、斜めの利きに入りました。取ってください。",
-            "en": "The silver accepted the offer and now stands on your diagonal. Capture it."
+          "asks": {
+            "1": {
+              "ja": "銀が歩を取りました。どうしますか？",
+              "en": "The silver took the pawn. What do you do?"
+            }
           },
           "text": {
-            "ja": "▲同角で銀を取ります。三枚のうち一枚を使った例で、相手の取りは強制ではありません。",
-            "en": "▲同角 captures the silver. This uses one of the three pawns; Gote was not forced to capture it."
-          }
-        },
-        {
-          "text": {
-            "ja": "歩を打つ前に、相手の駒が取った先で何に狙われるかを確認します。",
-            "en": "Before offering a pawn, check what attacks the opponent’s piece after it captures."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "5d4e"
-          ],
-          "text": {
-            "ja": "△４五銀と逃げる手もあり、その場合は角で銀を取り返せません。",
-            "en": "△４五銀 moves the silver away, so the bishop cannot capture it as in the main line."
+            "ja": "歩一枚で銀が取れました。覚えよう：来てほしいマスに、歩を置く。",
+            "en": "One pawn won a silver. Remember: put a pawn where you want them to come."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "垂れ歩の成り先を調べる",
-        "en": "Check the dangling pawn’s promotion square"
+        "ja": "呼び出す歩（自分で）",
+        "en": "Call a piece out, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg2snl/1k1r3b1/ppppgp1pp/9/9/9/PPPPP3P/1B3R3/LNSGKGSNL b 3P2p 1",
+      "start": "6k2/4s4/3s5/9/9/9/PPP1R4/1KG6/9 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "先手は持ち歩三枚。３筋に先手の歩がなく、この筋に打てます。３三で成れば、と金は角２二に利きますが、後手の桂２一も３三を守っています。",
-            "en": "Sente holds three pawns and has no pawn on the third file, so a drop on that file is legal. A tokin on ３三 would attack the bishop on ２二, but Gote’s knight on ２一 also protects ３三."
-          },
-          "marks": {
-            "boxes": [
-              "3c",
-              "2b",
-              "2a"
-            ]
+            "ja": "二枚の銀が、おたがいを守っています。",
+            "en": "The two silvers protect each other."
           }
         },
         {
           "moves": [
-            "P*3d"
+            "P*6d"
           ],
           "ask": {
-            "ja": "次に３三で成る狙いを作ります。今はどこに歩を待たせておきますか？",
-            "en": "You want to threaten a promotion on ３三. Where should the pawn wait for now?"
+            "ja": "片方の銀を、持ち場から離れさせてください。",
+            "en": "Make one of the silvers leave its post."
           },
           "text": {
-            "ja": "▲３四歩と垂らし、次の３三歩成を狙います。",
-            "en": "▲３四歩 prepares to promote on ３三."
+            "ja": "取りにくれば、もう一枚の守りがなくなります。",
+            "en": "If it takes the pawn, the other silver loses its protector."
           }
         },
         {
           "moves": [
-            "8b9b"
+            "6c6d",
+            "5g5b+"
           ],
-          "text": {
-            "ja": "△９二玉と別の場所を動く協力的な応手を例にします。",
-            "en": "The cooperative reply △９二玉 moves elsewhere."
-          }
-        },
-        {
-          "moves": [
-            "3d3c+",
-            "2a3c"
-          ],
-          "ask": {
-            "ja": "後手は受けませんでした。成って角に迫り、桂の守りがどう働くかを確かめてください。",
-            "en": "Gote did not defend. Promote to attack the bishop, and see what the defending knight does."
+          "asks": {
+            "1": {
+              "ja": "銀が取りにいきました。守りのなくなった駒を取ってください。",
+              "en": "The silver went for it. Take the piece that lost its guard."
+            }
           },
           "text": {
-            "ja": "▲３三歩成は角を狙いますが、△同桂とと金を取られます。打つ前に成り先の守りまで確認します。",
-            "en": "▲３三歩成 attacks the bishop, but △同桂 captures the tokin. Check the promotion square’s defenders before dropping."
-          }
-        },
-        {
-          "text": {
-            "ja": "垂れ歩は次のと金作りを狙う手であり、成りや駒得が自動的に決まるわけではありません。",
-            "en": "A dangling pawn threatens a tokin; promotion and material gain are not automatic."
-          }
-        }
-      ],
-      "variations": []
-    },
-    {
-      "title": {
-        "ja": "二歩が消えてから持ち歩を使う",
-        "en": "Wait until the file is clear of your pawn"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsg2snl/1k1r3b1/ppppg1ppp/9/5p3/9/PPPPPP3/1B3R3/LNSGKGSNL b 3Pp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手は歩三枚を持っていますが、４七に未成の歩があるため４筋に別の歩は打てません。飛車４八がその後ろにいます。",
-            "en": "Sente has three pawns in hand, but the unpromoted pawn on ４七 prevents another pawn drop on the fourth file. The rook on ４八 stands behind it."
-          },
-          "marks": {
-            "boxes": [
-              "4g",
-              "4f",
-              "4e",
-              "4h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "4g4f",
-            "4e4f"
-          ],
-          "ask": {
-            "ja": "４筋に自分の歩がいる間は、同じ筋に打てません。相手に取らせて、その制限をなくしてください。",
-            "en": "You cannot drop on the fourth file while your own pawn is there. Get it captured so that the restriction disappears."
-          },
-          "text": {
-            "ja": "▲４六歩、△同歩と取る応手を見ます。先手の未成の歩が４筋からなくなります。",
-            "en": "Examine ▲４六歩, △同歩. Sente’s unpromoted pawn leaves the fourth file."
-          }
-        },
-        {
-          "moves": [
-            "4h4f"
-          ],
-          "ask": {
-            "ja": "前へ出てきた歩を、後ろに控えていた大駒で取り返してください。",
-            "en": "Recapture the pawn that came forward with the major piece waiting behind it."
-          },
-          "text": {
-            "ja": "▲同飛と取り返します。取った歩が持ち駒に加わります。",
-            "en": "▲同飛 recaptures the pawn, which joins Sente’s hand."
-          }
-        },
-        {
-          "moves": [
-            "8b9b",
-            "P*4d"
-          ],
-          "text": {
-            "ja": "△９二玉という協力的な応手なら、▲４四歩と打っても二歩ではありません。後手の金５三が４四を狙うことも確認します。",
-            "en": "After the cooperative reply △９二玉, ▲４四歩 is legal under nifu. Gote’s gold on ５三 also attacks ４四."
-          }
-        },
-        {
-          "text": {
-            "ja": "持ち歩を使う前に、その筋に自分の未成の歩が残っていないかと、打ち場所への利きを確かめます。",
-            "en": "Before a pawn drop, check for an unpromoted pawn of your own on that file and attacks on the destination."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 4,
-          "moves": [
-            "5c4d",
-            "4f4d"
-          ],
-          "text": {
-            "ja": "△同金と歩を取る弱い応手には、▲同飛と金を取り返せます。",
-            "en": "The weak capture △同金 can be answered by ▲同飛, capturing the gold."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "継ぎ歩で飛車を通し、別の筋に歩を使う",
-        "en": "Open the rook file, then use another pawn"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsg2snl/1k1r3b1/ppppgpppp/9/9/9/PPPPP3P/1B3R3/LNSGKGSNL b 3Pp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "持ち歩三枚で４筋を攻めます。後手の歩４三は４四へ進むと金５三に守られるため、すぐ飛車で取り返すと金に取られます。",
-            "en": "Sente has three pawns in hand. If Gote’s pawn on ４三 advances to ４四, the gold on ５三 protects it, so an immediate rook capture can be recaptured."
-          },
-          "marks": {
-            "boxes": [
-              "4c",
-              "4d",
-              "4e",
-              "4h",
-              "5c"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "P*4d",
-            "4c4d"
-          ],
-          "ask": {
-            "ja": "後手の歩４三は金の近くにいます。まず前へ誘う一枚目を、その歩が取れる場所に打ってください。",
-            "en": "The pawn on ４三 stays close to its gold. Drop the first pawn where it can be taken, to draw the enemy pawn forward."
-          },
-          "text": {
-            "ja": "▲４四歩、△同歩と一枚目を取る応手を見ます。４四の歩は金５三の利きの中です。",
-            "en": "Examine ▲４四歩, △同歩. The pawn on ４四 is protected by the gold on ５三."
-          }
-        },
-        {
-          "moves": [
-            "P*4e",
-            "4d4e"
-          ],
-          "ask": {
-            "ja": "歩はまだ金に守られています。もう一枚差し出し、金の利きの外まで引き出してください。",
-            "en": "The gold still guards the pawn. Offer another one to pull it beyond the gold’s reach."
-          },
-          "text": {
-            "ja": "▲４五歩と二枚目を継ぎ、△同歩と取らせます。後手の歩が４五へ進むと金５三の利きから外れます。",
-            "en": "▲４五歩 offers a second pawn; after △同歩, Gote’s pawn on ４五 is outside the gold’s reach."
-          }
-        },
-        {
-          "moves": [
-            "4h4e"
-          ],
-          "ask": {
-            "ja": "歩から金の守りが外れました。飛車の筋を使って取り返してください。",
-            "en": "The gold no longer protects the pawn. Recapture it along the rook’s file."
-          },
-          "text": {
-            "ja": "▲同飛で歩を取り返します。二枚使って一枚を取ったので、持ち歩は二枚です。",
-            "en": "▲同飛 recaptures the pawn. After spending two pawns and capturing one, Sente holds two pawns."
-          }
-        },
-        {
-          "moves": [
-            "8b9b",
-            "P*3d"
-          ],
-          "text": {
-            "ja": "△９二玉と別の場所を動く協力的な応手に、▲３四歩と別の筋へ打ちます。３筋に先手の未成の歩はなく、二歩ではありません。",
-            "en": "Against the cooperative reply △９二玉, ▲３四歩 drops a pawn on another file. Sente has no unpromoted pawn on that file, so the drop is legal."
-          }
-        },
-        {
-          "moves": [
-            "9b8b",
-            "3d3c+",
-            "2a3c"
-          ],
-          "text": {
-            "ja": "△８二玉と再び協力的に動いた場合、▲３三歩成で歩を取りつつ角２二を狙えます。しかし△同桂でと金を取られ、角は取れません。",
-            "en": "If Gote cooperates again with △８二玉, ▲３三歩成 captures a pawn and attacks the bishop on ２二. But △同桂 captures the tokin, so the bishop is not won."
-          }
-        },
-        {
-          "text": {
-            "ja": "継ぎ歩は相手が取るとは限りません。後続の歩も、成り先の守りと相手の応手まで確認します。",
-            "en": "The opponent need not accept successive pawns. For the follow-up pawn, check the promotion square’s defenders and the opponent’s replies."
-          }
-        }
-      ],
-      "variations": []
-    },
-    {
-      "title": {
-        "ja": "同じ筋に三枚目を打つ前に",
-        "en": "Before dropping a third pawn on the same file"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsg2snl/1k3r1b1/ppppgpppp/9/9/9/PPPPP3P/1B3R3/LNSGKGSNL b 3Pp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手は歩三枚を持ち、４筋に自分の未成の歩はありません。後手の歩４三を二度前に動かし、その裏側に三枚目を打てるか調べます。",
-            "en": "Sente holds three pawns and has no unpromoted pawn on the fourth file. Examine two pawn offers followed by a third drop behind Gote’s advanced pawn."
-          },
-          "marks": {
-            "boxes": [
-              "4b",
-              "4c",
-              "4d",
-              "4e",
-              "4h",
-              "5c"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "P*4d",
-            "4c4d",
-            "P*4e",
-            "4d4e"
-          ],
-          "ask": {
-            "ja": "今度は後手の飛車も４筋にいます。同じ継ぎ歩を試すなら、一枚目はどこに打ちますか？",
-            "en": "This time Gote’s rook is on the fourth file too. If you try the same successive pawns, where does the first one go?"
-          },
-          "text": {
-            "ja": "▲４四歩、△同歩、▲４五歩、△同歩と二枚を取る応手を見ます。後手の歩は４五に移りました。",
-            "en": "Examine ▲４四歩, △同歩, ▲４五歩, △同歩. Gote’s pawn reaches ４五 after accepting both offers."
-          }
-        },
-        {
-          "moves": [
-            "P*4d"
-          ],
-          "ask": {
-            "ja": "後手の歩は４五まで出てきました。敵陣のすぐ手前に最後の一枚を垂らし、次の成りを狙ってください。",
-            "en": "Gote’s pawn has come out to ４五. Leave your last pawn just outside the enemy camp, threatening to promote next."
-          },
-          "text": {
-            "ja": "▲４四歩と三枚目を打てます。先手の未成の歩は４筋に残っていないので二歩ではありません。",
-            "en": "▲４四歩 is a legal third drop because no Sente unpromoted pawn remains on that file."
-          }
-        },
-        {
-          "moves": [
-            "4b4d"
-          ],
-          "text": {
-            "ja": "△同飛と後手は三枚目を取れます。４五の後手歩が先手飛車４八の通路を塞ぐため、先手はその飛車で取り返せません。",
-            "en": "△同飛 captures the third pawn. Gote’s pawn on ４五 blocks Sente’s rook on ４八, preventing that rook from recapturing."
-          }
-        },
-        {
-          "text": {
-            "ja": "三枚使えたことと、垂れた歩が残ることは別です。相手が取らない応手も含めて読みます。",
-            "en": "Being able to spend three pawns does not ensure the last pawn survives. Also examine replies that decline an offer."
+            "ja": "残った銀が取れて、竜もできました。覚えよう：守り合う二枚は、片方を呼び出す。",
+            "en": "You won the other silver and made a dragon. Remember: two pieces protect each other? Call one of them away."
           }
         }
       ],
@@ -425,13 +141,619 @@
         {
           "from": 0,
           "moves": [
-            "P*4d",
-            "5c5b"
+            "5g5b+"
           ],
           "text": {
-            "ja": "後手は最初の歩を取らず△５二金と動く手もあります。先手の歩が４四に残るので、４五への次の歩打ちは二歩です。",
-            "en": "Gote can decline the first pawn with △５二金. The pawn remains on ４四, making another drop on ４五 illegal under nifu."
+            "ja": "すぐに飛車で取ってみます。",
+            "en": "Take with the rook at once."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6c5b"
+              ],
+              "text": {
+                "ja": "もう一枚の銀に取り返されました。",
+                "en": "The other silver takes back."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二枚目：待たせる歩",
+        "en": "Second pawn: let it wait"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5sk2/4g4/3pp4/9/4B4/9/PPPPP2PP/1KG6/9 b P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "歩は、相手の陣地に入ると成れます。入ったマスを味方が守っていれば安全です。",
+            "en": "A pawn can promote when it enters the enemy camp. It is safe if a friend protects that square."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の陣地の入口（上から三段目）で、角が守っているマスを二つタップしてください。",
+              "en": "On the third row from the top, tap the two squares your bishop protects."
+            },
+            "squares": [
+              "3c",
+              "7c"
+            ],
+            "done": {
+              "ja": "左の筋には自分の歩がいます。右の筋なら歩を打てます。",
+              "en": "Your own pawn is on the left file. On the right file you may drop one."
+            }
           }
+        },
+        {
+          "moves": [
+            "P*3d"
+          ],
+          "ask": {
+            "ja": "次の番に安全に成れるよう、準備してください。",
+            "en": "Get ready to promote safely on your next turn."
+          },
+          "text": {
+            "ja": "一歩手前で待つ歩を「垂れ歩」といいます。",
+            "en": "A pawn that waits one step outside is called a dangling pawn."
+          }
+        },
+        {
+          "moves": [
+            "4a4b",
+            "3d3c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "準備ができました。成ってください。",
+              "en": "Everything is ready. Now promote."
+            }
+          },
+          "text": {
+            "ja": "と金ができました。銀に取られても、角が取り返します。覚えよう：成るマスを、味方が見ているか確かめる。",
+            "en": "You have a tokin. If the silver takes it, your bishop takes back. Remember: check that a friend is watching the square where you promote."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "待たせる歩（自分で）",
+        "en": "Let it wait, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7kg/2l3g2/2p1p1ppp/9/9/9/PPP1P1PPP/1KG6/9 b 3P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "自分の歩がいない筋は、二つだけです。相手の守りを見比べてください。",
+            "en": "Only two files are free of your own pawns. Compare how well they are guarded."
+          }
+        },
+        {
+          "moves": [
+            "P*6d"
+          ],
+          "ask": {
+            "ja": "成ったあとに取られないほうの筋で、準備してください。",
+            "en": "Get ready on the file where you will not be taken after promoting."
+          },
+          "text": {
+            "ja": "この先には、守りの駒がいません。",
+            "en": "No enemy piece guards the square ahead."
+          }
+        },
+        {
+          "moves": [
+            "1a2b",
+            "6d6c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は玉のまわりを固めました。予定どおり成ってください。",
+              "en": "Your opponent strengthens the king’s side. Promote as planned."
+            }
+          },
+          "text": {
+            "ja": "と金が、となりの香をねらっています。覚えよう：歩は、守りのいない筋で待つ。",
+            "en": "The tokin attacks the lance beside it. Remember: let your pawn wait where nobody is on guard."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*4d"
+          ],
+          "text": {
+            "ja": "もう一つの筋で待ってみます。",
+            "en": "Wait on the other free file instead."
+          },
+          "steps": [
+            {
+              "moves": [
+                "1a2b",
+                "4d4c+",
+                "3b4c"
+              ],
+              "text": {
+                "ja": "成ったとたん、金に取られました。",
+                "en": "The moment it promotes, the gold takes it."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "じゃまな自分の歩を捨てる",
+        "en": "Give up your own pawn first"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5rk2/9/3pppp2/9/6P2/4L4/PPPPPP1PP/1KG3L2/9 b GP 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "自分の歩がいる筋に、もう一枚の歩は打てません。",
+            "en": "You may not drop a second pawn on a file where your own pawn stands."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の前の筋で、じゃまをしている自分の歩をタップしてください。",
+              "en": "On the file in front of the enemy king, tap your own pawn that is in the way."
+            },
+            "squares": [
+              "3e"
+            ],
+            "done": {
+              "ja": "この歩がいなくなれば、もっと奥に歩を打てます。",
+              "en": "Once it is gone, you can drop a pawn much deeper."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3e3d"
+          ],
+          "ask": {
+            "ja": "それを、相手に取らせてください。",
+            "en": "Let your opponent take it."
+          },
+          "text": {
+            "ja": "自分から捨てるこの手を「突き捨て」といいます。",
+            "en": "You offered it on purpose, to clear the file."
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
+            "P*3c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "取ってきました。あいた筋を使ってください。",
+              "en": "They took it. Use the free file."
+            }
+          },
+          "text": {
+            "ja": "相手の歩の裏側、玉の近くに打てました。",
+            "en": "Your new pawn is behind theirs, close to the king."
+          }
+        },
+        {
+          "moves": [
+            "3a2a",
+            "G*3b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。逃がさず攻めてください。",
+              "en": "The king runs. Keep up the attack."
+            }
+          },
+          "text": {
+            "ja": "歩が金を支えています。となりの飛車にも当たりました。覚えよう：じゃまな自分の歩は、先に捨てる。",
+            "en": "The pawn protects the gold, and the rook beside it is attacked too. Remember: your own pawn is in the way? Give it up first."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "自分の歩を捨てる（自分で）",
+        "en": "Give up your own pawn, alone"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "k8/9/pp1pp4/9/1P7/9/P1PPPPPPP/1L4GK1/9 b GP 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "すみの玉を攻めます。香の前には、自分の歩がいます。",
+            "en": "You attack the king in the corner. Your own pawn stands in front of your lance."
+          }
+        },
+        {
+          "moves": [
+            "8e8d",
+            "8c8d"
+          ],
+          "ask": {
+            "ja": "この筋に新しく歩を打てるように、準備してください。",
+            "en": "Prepare this file so that you can drop a new pawn on it."
+          },
+          "text": {
+            "ja": "歩がぶつかり、相手が取りました。これで、この筋に打てます。",
+            "en": "The pawns met, and they took yours. Now you may drop on this file."
+          }
+        },
+        {
+          "moves": [
+            "P*8c"
+          ],
+          "ask": {
+            "ja": "あいた筋の、いちばん奥まで使ってください。",
+            "en": "Use the free file, as deep as you can."
+          },
+          "text": {
+            "ja": "次に金を打てば詰みです。この歩が金を支えます。",
+            "en": "Next comes a gold and mate, with this pawn protecting it."
+          }
+        },
+        {
+          "moves": [
+            "9a9b",
+            "G*8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が動きました。一手で詰ませてください。",
+              "en": "The king moved. Checkmate in one move."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：一枚捨てて、奥にもう一枚。",
+            "en": "Checkmate. Remember: give one pawn up, then drop another one deeper."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8h8d"
+          ],
+          "text": {
+            "ja": "香で歩を取り返してみます。悪い手ではありません。",
+            "en": "Take the pawn back with the lance. It is not a bad move."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9a9b"
+              ],
+              "text": {
+                "ja": "でも、玉が一歩動いて、詰みが遠のきました。",
+                "en": "But the king takes a step, and the mate is further away."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "継ぎ歩：もう一枚で道を開ける",
+        "en": "Add a pawn to open the road"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "2n1k4/9/4p1s1p/5p3/9/3B5/PPPPP1PPP/1KG2R3/9 b Pp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "一枚目の歩は、もう取らせました。角の道の先には銀がいます。",
+            "en": "Your first pawn has already been taken. A silver stands on your bishop’s road."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の道をふさいでいる相手の駒をタップしてください。",
+              "en": "Tap the enemy piece that blocks the bishop’s road."
+            },
+            "squares": [
+              "4d"
+            ],
+            "done": {
+              "ja": "前に出てきた歩です。もう一歩、前へ引っぱれば道が開きます。",
+              "en": "The pawn that came forward. Pull it one more step and the road is open."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*4e"
+          ],
+          "ask": {
+            "ja": "その歩を、角の道の外へ引っぱり出してください。",
+            "en": "Pull that pawn off the bishop’s road."
+          },
+          "text": {
+            "ja": "一枚目に続けて打つので「継ぎ歩」といいます。",
+            "en": "You add it to the first one, so it is called a follow-up pawn."
+          }
+        },
+        {
+          "moves": [
+            "4d4e",
+            "6f3c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が出てきて、道が開きました。使ってください。",
+              "en": "The pawn came out, and the road is open. Use it."
+            }
+          },
+          "text": {
+            "ja": "銀を取って、馬ができました。覚えよう：一枚で動かなければ、もう一枚つなぐ。",
+            "en": "You won the silver and made a horse. Remember: if one pawn is not enough, add another."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4h4d"
+          ],
+          "text": {
+            "ja": "じゃまな歩を、飛車で取ってみます。",
+            "en": "Take the pawn with your rook."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3c4d"
+              ],
+              "text": {
+                "ja": "銀に飛車を取られました。",
+                "en": "The silver takes your rook."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "継ぎ歩（自分で）",
+        "en": "Add a pawn, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/3k3g1/3pp1p2/9/9/3B5/PPPPPP1PP/1KG6/9 b Pp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "角の先に金がいます。でも、歩が道をふさいでいます。",
+            "en": "A gold stands ahead of your bishop, but a pawn blocks the road."
+          }
+        },
+        {
+          "moves": [
+            "P*3d"
+          ],
+          "ask": {
+            "ja": "角の道を開けてください。",
+            "en": "Open the road for your bishop."
+          },
+          "text": {
+            "ja": "取れば、歩が角の道から外れます。",
+            "en": "If the pawn takes, it leaves your bishop’s road."
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
+            "6f2b+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "道が開きました。どうしますか？",
+              "en": "The road is open. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "金がただで取れて、馬もできました。覚えよう：じゃまな歩の前に、もう一枚。",
+            "en": "The gold was free, and you made a horse. Remember: a pawn in the way? Offer it another pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6f3c+"
+          ],
+          "text": {
+            "ja": "角でじゃまな歩を取ってみます。",
+            "en": "Take the pawn with your bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b3c"
+              ],
+              "text": {
+                "ja": "金に角を取られました。",
+                "en": "The gold takes your bishop."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "三枚目：進んだ歩の裏へ",
+        "en": "Third pawn: behind the one that moved up"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/5gsk1/2pp1p1pp/9/3Np4/9/PPPP1PPPP/1KG6/9 b P2p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "二枚の歩を取らせて、相手の歩を前へ誘いました。その裏側は空いています。",
+            "en": "You gave up two pawns to lure an enemy pawn forward. The squares behind it are empty now."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの桂が跳べるマスを、二つタップしてください。",
+              "en": "Tap the two squares your knight can jump to."
+            },
+            "squares": [
+              "5c",
+              "7c"
+            ],
+            "done": {
+              "ja": "真ん中のマスは、守りの歩がいなくなった所です。",
+              "en": "The one in the middle is where the enemy pawn used to stand."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*5d"
+          ],
+          "ask": {
+            "ja": "最後の一枚を、いちばん働く所で待たせてください。",
+            "en": "Let your last pawn wait where it does the most."
+          },
+          "text": {
+            "ja": "相手の歩がまだこの筋にいるので、相手は歩を打って防げません。",
+            "en": "Their own pawn is still on this file, so they may not drop a pawn to stop you."
+          }
+        },
+        {
+          "moves": [
+            "4b4a",
+            "5d5c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "準備ができました。成ってください。",
+              "en": "Everything is ready. Now promote."
+            }
+          },
+          "text": {
+            "ja": "桂に守られたと金ができました。覚えよう：三歩持ったら、継ぎ歩に垂れ歩。",
+            "en": "A tokin, protected by your knight. Remember: with three pawns, offer one, add one, and let the last one wait."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6e5c+"
+          ],
+          "text": {
+            "ja": "先に桂で飛びこんでみます。",
+            "en": "Jump in with the knight first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4b5c"
+              ],
+              "text": {
+                "ja": "金に取られました。",
+                "en": "The gold takes it."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "三枚目（自分で）",
+        "en": "Third pawn, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7g1/3k5/4pppp1/9/3pN4/9/PPP1PPPPP/1KG6/9 b P2p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "ここでも二枚の歩を使って、相手の歩を前へ誘いました。残りは一枚です。",
+            "en": "Here too, two pawns lured an enemy pawn forward. You have one left."
+          }
+        },
+        {
+          "moves": [
+            "P*6d"
+          ],
+          "ask": {
+            "ja": "次に、玉のすぐ近くで成れる所を探してください。",
+            "en": "Find the square from which it can promote right next to the king."
+          },
+          "text": {
+            "ja": "前へ出た歩の裏側です。桂も、成るマスを見張っています。",
+            "en": "Behind the pawn that moved up. Your knight watches the square where it will promote."
+          }
+        },
+        {
+          "moves": [
+            "6b5b",
+            "6d6c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉がよけました。成ってください。",
+              "en": "The king steps aside. Promote."
+            }
+          },
+          "text": {
+            "ja": "王手です。と金は桂が守っています。覚えよう：前へ出た歩の裏は、すきだらけ。",
+            "en": "It is check, and the knight protects your tokin. Remember: behind a pawn that moved up, there is a hole."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5e6c+"
+          ],
+          "text": {
+            "ja": "先に桂で飛びこんでみます。",
+            "en": "Jump in with the knight first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6b6c"
+              ],
+              "text": {
+                "ja": "玉に取られました。",
+                "en": "The king takes it."
+              }
+            }
+          ]
         }
       ]
     }
