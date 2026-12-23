@@ -38,14 +38,14 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 02:45)
+## State (2026-12-24 02:50)
 
-Released five times tonight. Live: everything below that is not marked open.
+Five releases are live or deploying; the sixth carries the corrections of the strategy and tactics reader and what the joseki readers have finished.
 
 | Track | State |
 | --- | --- |
 | Beginner lessons (21 units), castles (8), castle breaking (4), endgame (6) | rebuilt as lessons you play, read and corrected by someone who did not write them |
-| First strategies (10 units), tactics (9 units) | rebuilt; reader at work |
+| First strategies (10 units), tactics (9 units) | rebuilt, read twice and corrected by someone who did not write them |
 | Existing joseki (86 courses) | all reworked and through the course gate; two readers at work |
 | New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); the last 9 are being read |
 | Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
@@ -57,6 +57,12 @@ How the work is organised:
 - Workers write only their own files; briefs, reports, the course gate and `RELEASE.md` are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
 - Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs are ended, TypeScript jobs run under node).
 - A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
+
+## Next action
+
+1. Release six: freeze, check, look at it in the browser, push, open the live site once (`.cache/swarm/RELEASE.md`).
+2. When the two joseki readers report (29 and 40 courses): check their findings against the files, then release seven the same way.
+3. After that, the list under "Before shipping" that is still open: the engine check of every learner move on a quiet machine.
 
 ## Before shipping
 
