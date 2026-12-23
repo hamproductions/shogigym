@@ -163,7 +163,12 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
         : (figure.commentEn ?? figure.comment)
       : lesson.question && lastMove && prevSfen
         ? t('lesson.theyPlayed', { move: moveText(prevSfen, lastMove) })
-        : (lastNote ?? (ja ? '次の解説図まで、一手ずつ進めて駒の動きを確かめましょう。' : 'Follow each move on the board until the next explanation.'))
+        : (lastNote ??
+          (lesson.question
+            ? ''
+            : ja
+              ? '次の解説図まで、一手ずつ進めて駒の動きを確かめましょう。'
+              : 'Follow each move on the board until the next explanation.'))
   const body = (text ?? '').split('\n').filter(Boolean)
   const showTask = !!task.task && (!here?.anchor || task.open)
   const asked = !lesson.question && readingIndex === body.length ? node.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined

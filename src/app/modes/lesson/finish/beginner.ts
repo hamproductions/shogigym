@@ -2,7 +2,7 @@ import type { Text } from '@/data/strategies'
 import { lessonText } from '@/utils/book'
 import type { Course, JosekiNode } from '@/utils/model'
 
-const UNITS = /^lesson-(rules-|basics-|castles-)/
+const UNITS = /^lesson-(rules-|basics-|castles-|tesuji-|proverb-)/
 const LINE = { ja: /覚え(?:ておこう|よう|ること)[：:]\s*(.+)$/, en: /\b[Rr]emember:\s*(.+)$/ }
 
 export const isBeginnerUnit = (course: Pick<Course, 'setupId'>) => UNITS.test(course.setupId)
