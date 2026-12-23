@@ -6,21 +6,21 @@
     "パックマン"
   ],
   "title": {
-    "ja": "パックマン：４四歩の罠と飛車角の活用",
-    "en": "Pacman: the 4d pawn trap and using rook and bishop"
+    "ja": "パックマン：歩を食べさせて角を釣る",
+    "en": "Pacman: feed a pawn, catch a bishop"
   },
   "intro": {
-    "ja": "後手番で使える奇襲戦法パックマンを、初手から追います。２手目の△４四歩を取られたら飛車を４筋へ回って角を狙い、飛車と角の両方を働かせます。龍を作る展開と、△９五角で攻める展開の両方を覚えます。",
-    "en": "Follow the Gote surprise opening Pacman from move one. If the pawn on 4d is taken, swing the rook to the fourth file and hunt the bishop, putting both rook and bishop to work. Learn both the dragon-making line and the △9五角 attack."
+    "ja": "「パックマン」は後手の奇襲です。二手目に歩をわざと取らせ、出てきた角を飛車で狙います。相手が角の逃げ方をまちがえると、すぐに龍ができます。正しく指されたときの乱戦も、知っておきましょう。",
+    "en": "Pacman (パックマン) is a surprise attack for the second player. On your first move you let them eat a pawn, then your rook hunts the bishop that came for it. If the bishop runs the wrong way, you get a dragon at once. You also learn what happens when they answer well."
   },
   "check": {
     "question": {
-      "ja": "パックマンで、先手が４四の歩を取ったあとに△４七飛成とすぐ成らず、△３四歩を指すのはなぜですか？",
-      "en": "In Pacman, why does Gote play △3四歩 instead of promoting at once with △4七飛成?"
+      "ja": "わざと出した歩を、相手の角が取りました。次の一手は？",
+      "en": "Their bishop ate the pawn you offered. What is your next move?"
     },
     "answer": {
-      "ja": "△３四歩で後手の角の斜めが開き、９九の香車に当たります。飛車と角の大駒二枚を同時に働かせるためです。",
-      "en": "△3四歩 opens the bishop diagonal and attacks the lance on 9i. It puts both big pieces, rook and bishop, to work at once."
+      "ja": "飛車を、その角と同じ列へ動かします。角が逃げれば、うしろの歩まで飛車の道が通ります。",
+      "en": "Move your rook to the bishop’s file. When the bishop runs, the road is open to the pawn behind it."
     }
   },
   "references": [
@@ -34,32 +34,20 @@
   "chapters": [
     {
       "title": {
-        "ja": "パックマンの基本図",
-        "en": "The basic position of Pacman"
+        "ja": "歩を食べさせて、龍を作る",
+        "en": "Feed a pawn, make a dragon"
       },
       "side": "gote",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "パックマンは後手番で使える奇襲戦法です。初手に先手が角道を開けたところで、取られるはずの場所へ、わざと歩を突きます。歩を取らせることで、先手の角を罠にはめます。この講座は後手の立場で進めます。",
-            "en": "Pacman is a surprise opening for Gote. After Sente opens the bishop diagonal on move one, Gote deliberately pushes a pawn to where it can simply be taken. Taking it lets Gote trap the bishop. This lesson takes Gote's side."
-          }
-        },
-        {
           "moves": [
             "7g7f"
           ],
           "text": {
-            "ja": "先手が▲７六歩と角道を開けます。ここまではふつうの出だしです。",
-            "en": "Sente opens the bishop diagonal with ▲7六歩. So far this is a perfectly ordinary start."
-          },
-          "marks": {
-            "last": "7f",
-            "boxes": [
-              "8h"
-            ]
+            "ja": "相手が角の道を開けました。長い斜めの道が、あなたの陣地のすぐ前まで届いています。",
+            "en": "They open their bishop’s line. The long diagonal reaches right up to your camp."
           }
         },
         {
@@ -67,35 +55,107 @@
             "4c4d"
           ],
           "ask": {
-            "ja": "先手の角の利きが、盤の中央まで伸びています。わざと取らせて角を誘い出すには、どの歩を差し出しますか？",
-            "en": "Sente’s bishop now reaches across the center. Which pawn can you offer to lure it out?"
+            "ja": "その道の上へ、わざと歩を一つ進めてください。真ん中の列の、すぐ左の列です。",
+            "en": "Offer them a pawn on that line. Use the file next to the centre, on your left, and push one square."
           },
           "text": {
-            "ja": "△４四歩。先手の角は８八から４四まで利いているので、この歩は取ろうと思えば取れます。けれども歩を取った角は、後手の飛車に狙われる位置に出ます。歩を食べさせて大駒を呼び込む形が、名前の由来です。",
-            "en": "△4四歩. Sente's bishop on 8h reaches 4d along the diagonal, so the pawn can be taken for free. But the bishop that takes it becomes a target for Gote's rook. Letting the pawn be eaten is where the name Pacman comes from."
-          },
-          "marks": {
-            "last": "4d",
-            "arrows": [
-              "8h4d"
-            ],
-            "boxes": [
-              "4d"
-            ]
+            "ja": "取ってください、という歩です。食べ物で誘うので「パックマン」と呼ばれます。",
+            "en": "A pawn that says “eat me”. That is why people call it Pacman."
           }
         },
         {
+          "moves": [
+            "8h4d",
+            "8b4b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角が食いつきました。その角と同じ列へ、飛車を動かしてください。",
+              "en": "The bishop bites. Move your rook to the same file as that bishop."
+            }
+          },
           "text": {
-            "ja": "パックマンの流れです。先手が歩を取ってきたら飛車を４筋へ回る。先手が取らなければ、普通の将棋に合流する。次の章から、先手が歩を取った場合の指し方を見ます。",
-            "en": "The outline of Pacman. If Sente takes the pawn, Gote swings the rook to the fourth file. If Sente does not take, the game joins an ordinary opening. The next chapters follow the case where Sente takes."
+            "ja": "角が狙われました。守る駒はいません。",
+            "en": "Now the bishop is under attack, and nothing protects it."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角がどいたら、飛車が次に取れる歩をタップしよう。",
+              "en": "If the bishop steps away, which pawn can your rook take?"
+            },
+            "squares": [
+              "4g"
+            ],
+            "done": {
+              "ja": "相手の陣地の中の歩です。取れば、飛車が龍になります。",
+              "en": "It stands inside their camp. Take it and your rook becomes a dragon."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4d8h",
+            "4b4g+",
+            "4i5h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角は家へ帰りました。飛車で飛び込んで、成ってください。",
+              "en": "The bishop goes home. Jump in with the rook and promote."
+            }
+          },
+          "text": {
+            "ja": "たった三手で龍ができました。",
+            "en": "Three moves, and you have a dragon."
+          }
+        },
+        {
+          "moves": [
+            "4g4b"
+          ],
+          "ask": {
+            "ja": "金が龍を追ってきました。龍を、飛び出したマスまでまっすぐ戻してください。",
+            "en": "A gold chases your dragon. Take it straight back to the square it started from."
+          },
+          "text": {
+            "ja": "龍が家を守ります。覚えよう：角に歩を食べさせ、同じ列に飛車を置く。",
+            "en": "The dragon guards your home. Remember: feed the bishop a pawn, then put your rook on its file."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3c3d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "ふつうの将棋なら、角の道を開けます。正解ですし、こちらは損をしません。",
+            "en": "In a normal game you open your own bishop’s line. That is right too, and it costs you nothing."
+          }
+        },
+        {
+          "from": 4,
+          "moves": [
+            "3c3d",
+            "5h4g"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "角の道を開けている間に、龍を取られました。金に狙われていたのを忘れています。",
+            "en": "You opened your bishop’s line and forgot that a gold was attacking your dragon. It took the dragon."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "先手が歩を取ったら飛車を４筋へ回る",
-        "en": "If Sente takes the pawn, swing the rook to the fourth file"
+        "ja": "角が成って逃げたら、角の道を開ける",
+        "en": "It promotes and escapes? Open your own bishop"
       },
       "side": "gote",
       "kind": "opening",
@@ -108,14 +168,8 @@
             "8h4d"
           ],
           "text": {
-            "ja": "先手が▲４四角と歩を取りました。ここで後手は、前へ出てきた角をすぐに狙います。",
-            "en": "Sente takes with ▲4四角. Gote now goes straight after the bishop that has come forward."
-          },
-          "marks": {
-            "last": "4d",
-            "boxes": [
-              "4d"
-            ]
+            "ja": "同じ始まりです。今度の相手は、逃げ方を知っています。",
+            "en": "The same start. But this opponent knows how to escape."
           }
         },
         {
@@ -123,215 +177,50 @@
             "8b4b"
           ],
           "ask": {
-            "ja": "４四へ出てきた角を攻めます。角が逃げたら４七の歩まで狙えるように、大駒を使ってください。",
-            "en": "Attack the bishop that came to 4d. Use a major piece so that the pawn on 4g becomes the next target if the bishop leaves."
+            "ja": "角と同じ列へ、飛車を動かしてください。",
+            "en": "Move your rook to the bishop’s file."
           },
           "text": {
-            "ja": "△４二飛。角を取るのが狙いです。先手が角を逃げれば、次に△４七飛成と歩を取って龍を作り、乱戦に持ち込めます。この時点で後手の飛車は４筋、角は自陣の２二にいて、大駒がよく働きはじめています。",
-            "en": "△4二飛 threatens the bishop. If it runs, Gote plays △4七飛成 next, taking a pawn and making a dragon, which heads for a melee. Gote's rook is on the fourth file and the bishop is still on 2b, and both big pieces are about to be active."
-          },
-          "marks": {
-            "last": "4b",
-            "arrows": [
-              "4b4d"
-            ],
-            "boxes": [
-              "4d"
-            ]
+            "ja": "ここまでは同じです。",
+            "en": "So far nothing is new."
           }
         },
         {
           "moves": [
-            "4d5c+",
+            "4d5c+"
+          ],
+          "text": {
+            "ja": "角は歩を取って成り、あなたの飛車に当ててきました。これがいちばんよい逃げ方です。",
+            "en": "The bishop takes a pawn, promotes and attacks your rook. This is the best escape."
+          }
+        },
+        {
+          "moves": [
             "3c3d"
           ],
-          "asks": {
-            "1": {
-              "ja": "馬は逃げて歩を取りました。すぐに龍を作る前に、もう一枚の大駒を働かせてください。",
-              "en": "The bishop escaped by promoting and took a pawn. Before making a dragon, bring your other major piece to life."
-            }
+          "ask": {
+            "ja": "飛車は逃げずに、眠っている角を起こします。角の斜め前の歩を、一つ進めてください。",
+            "en": "Leave the rook where it is and wake your bishop. Push the pawn diagonally in front of it."
           },
           "text": {
-            "ja": "先手は▲５三角成と馬を作りながら逃げるのが自然です。ここで△４七飛成とすぐ成りたくなりますが、まず△３四歩と角道を開けます。３四の歩で、後手の角の斜めが開き、９九の香車に当たりました。角と飛車の両方を活かすのがこの戦法のコツです。",
-            "en": "Sente naturally escapes with ▲5三角成, making a horse. Gote is tempted by △4七飛成 at once, but first opens the bishop diagonal with △3四歩. The bishop now looks down the long diagonal at the lance on 9i. Using both rook and bishop is the key to this opening."
-          },
-          "marks": {
-            "last": "3d",
-            "arrows": [
-              "2b9i"
-            ],
-            "boxes": [
+            "ja": "飛車と角が、同時に働き始めます。",
+            "en": "Rook and bishop go to work together."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの角の道の先で、守る駒のいない相手の駒をタップしよう。",
+              "en": "Follow your bishop’s line to the end. Tap the enemy piece that has no guard."
+            },
+            "squares": [
               "9i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "先手が飛車を取ってきたら△９五角",
-        "en": "If Sente takes the rook, play △9五角"
-      },
-      "side": "gote",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "4c4d",
-            "8h4d",
-            "8b4b",
-            "4d5c+",
-            "3c3d"
-          ],
-          "asks": {
-            "5": {
-              "ja": "馬が飛車に当たっていますが、逃げる必要はありません。９九の香まで角の利きを通してください。",
-              "en": "The promoted bishop attacks your rook, but you need not run. Open your bishop’s line all the way to the lance on 9i."
-            }
-          },
-          "text": {
-            "ja": "前の章の続きです。ここから先手が▲４二馬と飛車を取る展開を見ます。馬と飛車の交換になりますが、後手には狙いがあります。",
-            "en": "Continuing from the previous chapter. Here Sente takes the rook with the horse on 4b. It is a trade of horse for rook, and Gote has something planned."
-          },
-          "marks": {
-            "last": "3d",
-            "boxes": [
-              "4b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5c4b",
-            "3a4b",
-            "7i8h",
-            "B*9e"
-          ],
-          "asks": {
-            "3": {
-              "ja": "先手は銀で香を守りました。５九の玉へ続く斜めの線を見つけ、持ち駒で遠くから王手をかけてください。",
-              "en": "Sente guarded the lance with a silver. Find the open diagonal to the king on 5i and give check from a distance with a drop."
-            }
-          },
-          "text": {
-            "ja": "▲４二馬に△同銀と取り返します。後手は持ち駒に角が入りました。先手が香車取りを受けて▲８八銀と上がったところで、△９五角と王手をかけます。この角が５九の玉に当たり、同時に８八の銀の横の守りを動かします。",
-            "en": "Gote recaptures △同銀 after ▲4二馬 and now has a bishop in hand. When Sente answers the lance threat with ▲8八銀, Gote drops △9五角 with check. The bishop attacks the king on 5i and also loosens the support around the silver on 8h."
-          },
-          "marks": {
-            "last": "9e",
-            "arrows": [
-              "9e5i"
             ],
-            "boxes": [
-              "5i",
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5i4h",
-            "2b8h+"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉が飛車と銀の間に入りました。横からの守りを失った駒を見つけて取ってください。",
-              "en": "The king has stepped between the rook and the silver. Find the piece that lost its protection along the rank and take it."
+            "done": {
+              "ja": "隅の香です。相手の角が留守なので、道が空いています。",
+              "en": "The lance in the corner. Their bishop has left home, so the line is open."
             }
-          },
-          "text": {
-            "ja": "先手が▲４八玉と玉を逃げれば、△８八角成と銀をタダで取れます。飛車の横の利きが止まり、８八の銀に付いていた守りがなくなるためです。▲６八金などの合駒でも同じで、後手が勝勢になります。",
-            "en": "If Sente steps the king aside with ▲4八玉, Gote takes the silver for free with △8八角成. The rook no longer covers the silver along the rank, so nothing guards it. A gold interposition such as ▲6八金 loses the silver the same way, and Gote is winning."
-          },
-          "marks": {
-            "last": "8h",
-            "arrows": [
-              "2b8h"
-            ],
-            "boxes": [
-              "8h"
-            ]
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "8h7g",
-            "9e7g+",
-            "8i7g",
-            "2b7g+"
-          ],
-          "text": {
-            "ja": "▲７七銀と合駒で受けると、△同角成右と銀を取る手があります。▲同桂に△同角成として、後手は次に確実に香車も取れる形です。",
-            "en": "If Sente blocks with ▲7七銀, Gote has △同角成右, taking the silver. After ▲同桂 △同角成, the lance is also about to fall."
-          },
-          "steps": [
-            {
-              "text": {
-                "ja": "後手は角を一枚渡し、銀・桂・香の三枚を手にします。駒の数で大きく得をして、後手がよくなりました。馬が７七に残っているので、次は９九の香車に手が届きます。",
-                "en": "The bishop is traded for silver, knight and lance: three pieces for one, and Gote is well ahead. The horse stays on 7g and the lance on 9i is next."
-              },
-              "marks": {
-                "last": "7g",
-                "boxes": [
-                  "9i"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "from": 1,
-          "moves": [
-            "R*7g"
-          ],
-          "text": {
-            "ja": "先手が持ち駒の飛車を▲７七飛と打つのが最善の受けです。ただし、せっかく取った飛車を合駒に使うのは先手として面白くありません。このあとは玉の囲いを整える駒組みが続きます。",
-            "en": "Dropping the rook with ▲7七飛 is Sente's best defence. Using the rook just won for a block is unattractive, though, and the game then goes into quiet castle-building."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "香車取りを受けられたら龍を作る",
-        "en": "If Sente guards the lance, make a dragon"
-      },
-      "side": "gote",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "4c4d",
-            "8h4d",
-            "8b4b",
-            "4d5c+",
-            "3c3d"
-          ],
-          "asks": {
-            "3": {
-              "ja": "先手の角が４四まで出てきました。角がどいたあとの４七も見すえて、飛車を回してください。",
-              "en": "Sente’s bishop has come out to 4d. Swing the rook to attack it, with 4g in view once the bishop leaves."
-            }
-          },
-          "text": {
-            "ja": "今度は先手が飛車を取らず、香車取りだけを受けた場合です。",
-            "en": "Now the case where Sente does not take the rook and only defends the lance."
-          },
-          "marks": {
-            "last": "3d",
-            "arrows": [
-              "2b9i"
-            ],
-            "boxes": [
-              "9i"
-            ]
           }
         },
         {
@@ -341,30 +230,67 @@
           ],
           "asks": {
             "1": {
-              "ja": "先手は香の守りに一手使いました。飛車の正面が開いているので、歩を取りながら敵陣へ入ってください。",
-              "en": "Sente spent a move guarding the lance. The file in front of your rook is open, so take a pawn and enter the camp."
+              "ja": "銀で香を守ってきました。今度は飛車で飛び込んで、成ってください。",
+              "en": "They guard the lance with a silver. Now it is the rook’s turn. Jump in and promote."
             }
           },
           "text": {
-            "ja": "▲８八銀と香を守ったら、△４七飛成。龍を作ります。ここからは△５二金左で馬をはじいて追い払い、美濃囲いに組むのが指しやすい進め方です。馬より龍のほうが使いやすい、と覚えましょう。",
-            "en": "After ▲8八銀 guarding the lance, Gote plays △4七飛成, making a dragon. From here △5二金左 chases the horse away, and building a Mino is the comfortable plan. A dragon is easier to use than a horse."
+            "ja": "龍ができました。でも、相手もまだあきらめません。",
+            "en": "You have a dragon. But they are not finished."
+          }
+        },
+        {
+          "moves": [
+            "4i5h",
+            "2b8h+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金が龍に当たりました。龍は取らせて、角で銀を取って成ってください。",
+              "en": "A gold attacks the dragon. Let it go. Take the silver with your bishop and promote."
+            }
           },
-          "marks": {
-            "last": "4g",
-            "arrows": [
-              "4g4h"
-            ],
-            "boxes": [
-              "4g"
-            ]
+          "text": {
+            "ja": "龍と引きかえに、相手の隅を荒らします。",
+            "en": "You trade the dragon for a raid on their corner."
+          }
+        },
+        {
+          "moves": [
+            "5h4g",
+            "8h9i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "龍を取られました。馬で、隅の香も取りましょう。",
+              "en": "They took the dragon. Take the lance in the corner with your horse."
+            }
+          },
+          "text": {
+            "ja": "銀と香を取りましたが、飛車を渡しました。少しだけ相手がよい乱戦です。覚えよう：龍を急がず、先に角の道を開ける。",
+            "en": "You won a silver and a lance but gave a rook. A wild game, slightly better for them. Remember: open the bishop’s line before you make a dragon."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "4b4g+",
+            "4i5h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "急いで龍を作ったので、相手だけが得をしました。金に追われ、あなたの角はまだ眠ったままです。",
+            "en": "You rushed to make a dragon. A gold chases it, and your own bishop is still asleep."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "無視されたら普通の将棋に合流する",
-        "en": "If Sente ignores it, play on normally"
+        "ja": "飛車を取られたら、遠くから王手",
+        "en": "They take the rook? Check from far away"
       },
       "side": "gote",
       "kind": "opening",
@@ -373,39 +299,286 @@
         {
           "moves": [
             "7g7f",
-            "4c4d"
+            "4c4d",
+            "8h4d",
+            "8b4b",
+            "4d5c+",
+            "3c3d"
           ],
           "text": {
-            "ja": "先手の立場では、４四の歩に手を出さないのがいちばん安全です。▲４四角と取らず、普通の駒組みを続けます。",
-            "en": "From Sente's side, not taking the pawn is the safest reply. Instead of ▲4四角, Sente simply carries on building."
-          },
-          "marks": {
-            "last": "4d",
-            "boxes": [
-              "4d"
-            ]
+            "ja": "前の章の途中です。今度の相手は、香を守らずに飛車を取ってきます。",
+            "en": "We join the last chapter halfway. This opponent will not guard the lance. They want your rook."
           }
         },
         {
           "moves": [
-            "2g2f",
-            "3c3d"
+            "5c4b",
+            "3a4b"
           ],
-          "text": {
-            "ja": "▲２六歩と飛車先を突いておけば、ここまでの罠は始まりません。後手は△３四歩と角道を開け、矢倉や四間飛車など、ほかの戦法の形へ進みます。誘いに乗らないことが、いちばんの対策です。",
-            "en": "After ▲2六歩 the Pacman lines do not arise. Gote plays △3四歩 and the game joins another opening such as Yagura or Fourth File Rook. The best reply is simply not to take the bait."
+          "asks": {
+            "1": {
+              "ja": "馬に飛車を取られました。銀で取り返してください。",
+              "en": "Their horse took your rook. Take back with the silver."
+            }
           },
-          "marks": {
-            "last": "3d",
-            "boxes": [
-              "4d"
-            ]
+          "text": {
+            "ja": "飛車と角の交換です。あなたの手に、角が入りました。",
+            "en": "A rook for a bishop. Now you hold a bishop."
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "隅の香を守ろうとして、相手の銀が上がりそうなマスをタップしよう。香の斜め前です。",
+              "en": "They want to guard the corner lance. Tap the square where a silver would go, diagonally in front of it."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "そのマスに来た銀を、次に狙います。",
+              "en": "Whatever goes there is your next target."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7i8h",
+            "B*9e",
+            "5i4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "来た銀は、横から飛車が守っています。手の角を端に打って、遠くから王手をかけてください。",
+              "en": "Here is the silver, protected by the rook from the side. Drop your bishop on the edge and give check from far away."
+            }
+          },
           "text": {
-            "ja": "まとめです。２手目△４四歩がパックマン。取られたら飛車を４筋へ回る。龍を作る前に△３四歩で角道を開ける。△９五角の王手が決め手。先手は歩を取らずに無視するのが一番の対策です。",
-            "en": "Summary. △4四歩 on move two is Pacman. If taken, swing the rook to the fourth file. Open the bishop with △3四歩 before making the dragon. △9五角 with check is the key. Sente's best answer is to ignore the pawn."
+            "ja": "玉が、飛車と銀の間へ逃げました。自分の飛車の道をふさぐ、相手のまちがいです。",
+            "en": "The king ran between its rook and the silver. That is a mistake: it blocks its own rook."
+          }
+        },
+        {
+          "moves": [
+            "2b8h+"
+          ],
+          "ask": {
+            "ja": "銀を守る駒がいなくなりました。その銀を取って、成ってください。",
+            "en": "The silver has lost its guard. Take it and promote."
+          },
+          "text": {
+            "ja": "銀をただで取って、馬ができました。",
+            "en": "A silver for nothing, and you have a horse."
+          }
+        },
+        {
+          "moves": [
+            "6i5h",
+            "8h9i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は玉を固めました。隅の香も取りましょう。",
+              "en": "They shore up the king. Take the lance in the corner too."
+            }
+          },
+          "text": {
+            "ja": "銀と香をもうけました。覚えよう：遠くからの王手で、守りの道をふさがせる。",
+            "en": "You are up a silver and a lance. Remember: a check from afar can make them block their own guard."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "7i8h",
+            "B*9e",
+            "R*8f",
+            "6a7b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "飛車を打って止めるのが、相手の正しい受けです。せっかく取った飛車を守りに使わせたので、勝負はこれからです。",
+            "en": "The right defence is to drop the rook and block. You made them spend it on defence, and the game goes on."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "5a6b",
+            "6i7h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "玉を動かしている間に、金が銀を守りました。ただで取れる銀を逃しました。",
+            "en": "You moved your king, and a gold came to protect the silver. You let a free silver go."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "食べてくれなかったら、ふつうに囲う",
+        "en": "They will not eat? Build your castle"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "4c4d",
+            "2g2f"
+          ],
+          "text": {
+            "ja": "相手は歩を取りませんでした。いちばん冷静な応じ方です。",
+            "en": "They leave the pawn alone. That is the calmest answer."
+          }
+        },
+        {
+          "moves": [
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "出した歩は、むだになりません。角の斜め前の歩も進めてください。",
+            "en": "The pawn you pushed is still useful. Push the pawn diagonally in front of your bishop too."
+          },
+          "text": {
+            "ja": "さっきの歩が、角の前の壁になります。",
+            "en": "Your first pawn now shields the bishop."
+          }
+        },
+        {
+          "moves": [
+            "2f2e",
+            "2b3c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の歩が伸びてきました。角を斜め前へ上げて、守ってください。",
+              "en": "Their pawn comes closer. Step your bishop diagonally forward to defend."
+            }
+          },
+          "text": {
+            "ja": "角が見張りに立ちました。",
+            "en": "Your bishop is on watch."
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "8b4b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車を、進めた歩のうしろへ動かしましょう。",
+              "en": "Move your rook behind the first pawn you pushed."
+            }
+          },
+          "text": {
+            "ja": "左から四つ目の列の飛車。「四間飛車（しけんびしゃ）」です。",
+            "en": "The rook stands on the fourth file from your left: Fourth File Rook (四間飛車)."
+          }
+        },
+        {
+          "moves": [
+            "5i6h",
+            "5a6b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "次は玉です。飛車がいた側へ、斜めに上げてください。",
+              "en": "Now the king. Step it diagonally up, toward the side your rook left."
+            }
+          },
+          "text": {
+            "ja": "一歩目です。",
+            "en": "Step one."
+          }
+        },
+        {
+          "moves": [
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "まっすぐ横へ、もう一歩。",
+              "en": "One step straight sideways."
+            },
+            "3": {
+              "ja": "飛車がいたマスまで、もう一歩。",
+              "en": "One more, to the square your rook left."
+            }
+          },
+          "text": {
+            "ja": "玉が家に着きました。",
+            "en": "The king is home."
+          }
+        },
+        {
+          "moves": [
+            "4i5h",
+            "7a7b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉の隣へ、銀をまっすぐ上げてください。",
+              "en": "Move the silver straight up beside the king."
+            }
+          },
+          "text": {
+            "ja": "玉の横に壁ができました。",
+            "en": "A wall stands beside the king."
+          }
+        },
+        {
+          "moves": [
+            "9g9f",
+            "9c9d",
+            "1g1f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が端の歩を進めました。同じ列の歩を、一つ進めて答えましょう。",
+              "en": "They push an edge pawn. Answer with your pawn on the same file, one square."
+            }
+          },
+          "text": {
+            "ja": "端から押し込まれなくなりました。",
+            "en": "Now they cannot squeeze you on the edge."
+          }
+        },
+        {
+          "moves": [
+            "4a5b"
+          ],
+          "ask": {
+            "ja": "左に残った金を、玉のほうへ斜めに上げましょう。",
+            "en": "Bring the gold left behind diagonally up toward the king."
+          },
+          "text": {
+            "ja": "美濃囲いの完成です。罠は不発でも、形は残りました。覚えよう：取られなければ、その歩を使って四間飛車。",
+            "en": "Your Mino castle is ready. No catch, but a good shape. Remember: if they do not eat the pawn, play Fourth File Rook behind it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 7,
+          "moves": [
+            "9d9e",
+            "9f9e"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "自分から端をぶつけたので、歩をただで取られました。囲いもまだ途中です。",
+            "en": "You struck on the edge yourself and lost a pawn for nothing. Your castle is not even finished."
           }
         }
       ]

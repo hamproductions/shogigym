@@ -1,26 +1,23 @@
 {
   "id": "ishida-basics",
   "order": 1000,
-  "path": [
-    "戦法・定跡",
-    "石田流"
-  ],
+  "path": ["戦法・定跡", "石田流"],
   "title": {
-    "ja": "石田流：３手目▲７五歩から浮き飛車の形まで",
-    "en": "Ishida-style: from the third-move ▲7五歩 to the floating rook"
+    "ja": "石田流：歩の後ろに飛車を浮かせる",
+    "en": "Ishida-style: float the rook behind a pawn"
   },
   "intro": {
-    "ja": "石田流は、３手目に７筋の歩を伸ばして三間飛車に組み、飛車を歩の後ろへ浮かせて攻める戦法です。出だしから浮き飛車の形まで、角道を早めに閉じる理由、△８四歩と▲７八飛の組み合わせ、相手が飛車先を早く突いてきたときの早石田への分かれ道を、実際の手順で学びます。",
-    "en": "Ishida-style pushes the seventh-file pawn on move three, builds a Third File Rook and floats the rook behind the pawn to attack. Follow the actual moves: why to close the bishop line early, the △8四歩 and ▲7八飛 pair, and where the road splits into Haya-Ishida when Gote pushes the rook pawn quickly."
+    "ja": "石田流（いしだりゅう）は、左の歩を二つ伸ばし、そのすぐ後ろに飛車を置く戦法です。この飛車は、横を守りながら前を攻めます。まず、横の守りで飛車を一枚取りましょう。",
+    "en": "Ishida-style (石田流) pushes a pawn on the left two steps and puts the rook right behind it. From there the rook guards sideways and attacks forward. First, the sideways guard wins you a whole rook."
   },
   "check": {
     "question": {
-      "ja": "石田流を目指して駒組みをするとき、早めに▲６六歩と角道を閉じるのはなぜですか？",
-      "en": "Why close the bishop line early with ▲6六歩 when aiming for an Ishida formation?"
+      "ja": "石田流の飛車は、歩のすぐ後ろにいます。どの向きで役に立ちますか？",
+      "en": "The Ishida rook stands right behind its pawn. In which directions does it work?"
     },
     "answer": {
-      "ja": "相手から角交換されて△４五角と打たれる乱戦を避け、安全に駒組みを進めるためです。",
-      "en": "To avoid a bishop trade followed by △4五角, which leads to a chaotic fight, and to build the formation safely."
+      "ja": "横と前です。横では相手の飛車の攻めを止め、前では歩と力を合わせて攻めます。",
+      "en": "Sideways and forward. Sideways it stops their rook. Forward it attacks together with the pawn."
     }
   },
   "references": [
@@ -40,320 +37,279 @@
   "chapters": [
     {
       "title": {
-        "ja": "３手目▲７五歩から浮き飛車の形へ",
-        "en": "From the third-move ▲7五歩 to the floating rook"
+        "ja": "横に見張る飛車",
+        "en": "A rook that guards sideways"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "石田流は、飛車を７筋に振って７六まで浮かせ、７五の歩の真後ろに構える戦法です。先手が３手目に▲７五歩と突く出だしから組みます。ここでは初手から一手ずつ進め、７六に飛車が浮く形を作ります。",
-            "en": "Ishida Style puts the rook on the 7th file and floats it up to 7f, right behind the pawn on 7e. Sente begins with ▲7五歩 on the third move. Here you play from move one and build the position with the rook floating on 7f."
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
+          "moves": ["7g7f"],
           "ask": {
-            "ja": "のちに７筋の歩をさらに伸ばして戦います。その一歩目で、角の道も開けてください。",
-            "en": "You will push the seventh-file pawn further later on. Take its first step now and open the bishop’s line as well."
+            "ja": "角の右斜め前の歩を、一つ進めてください。",
+            "en": "Push the pawn diagonally in front of your bishop, on its right."
           },
           "text": {
-            "ja": "▲７六歩。角の前の歩を突いて、角道を開けます。この７筋の歩は、のちに７五まで伸ばしていくので、まずここから動かします。",
-            "en": "▲7六歩 opens the bishop's diagonal. This is also the first step of the 7th-file pawn, which will go on to 7e later."
-          },
-          "marks": {
-            "last": "7f",
-            "boxes": [
-              "7f"
-            ]
+            "ja": "角の道が開きました。この歩は、まだ伸びます。",
+            "en": "Your bishop’s line is open. This pawn will go further."
           }
         },
         {
-          "moves": [
-            "3c3d",
-            "7f7e"
-          ],
-          "text": {
-            "ja": "後手が△３四歩と角道を開けました。そこで３手目に▲７五歩と、７筋の歩をもう一つ進めます。この歩の後ろに飛車を上げて構えるのが石田流で、歩が先に進んでいるぶん飛車が動ける場所ができます。先手番だからこそ指せる早い手です。",
-            "en": "Gote opens its bishop line with △3四歩. Now Sente plays ▲7五歩, pushing the 7th-file pawn one more step on move three. Ishida Style puts the rook behind this pawn, and the pawn's advance leaves room for the rook to move. It is a fast plan that only works because Sente moves first."
-          },
-          "marks": {
-            "last": "7e",
-            "arrows": [
-              "7e7d"
-            ],
-            "boxes": [
-              "7e",
-              "7f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "6g6f"
-          ],
+          "moves": ["3c3d", "7f7e"],
           "asks": {
             "1": {
-              "ja": "後手の角道も開いています。角を交換されて打ち込まれる展開を避けるには、どの歩を突きますか？",
-              "en": "Gote's bishop line is open as well. Which pawn move avoids a bishop trade followed by a bishop drop?"
+              "ja": "同じ歩を、もう一つ進めてください。",
+              "en": "Push the same pawn once more."
             }
           },
           "text": {
-            "ja": "後手は△４二玉と玉を動かしました。こちらは▲６六歩と、角の前の歩を突いて自分の角道を止めます。角道を開けたままだと、後手に角を交換されて持ち駒の角を打たれる展開になりかねません。石田流では、この歩を早めに突くのが安全に組むための条件です。",
-            "en": "Gote moves the king with △4二玉. Sente plays ▲6六歩, closing its own bishop line. With the line open, Gote can exchange bishops and then drop a bishop into Sente's camp. In Ishida Style, pushing this pawn early is the condition for building safely."
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6f"
-            ]
+            "ja": "歩が前へ出て、後ろに飛車の席ができました。",
+            "en": "The pawn has gone ahead and left a seat for the rook behind it."
           }
         },
         {
-          "moves": [
-            "8c8d",
-            "2h7h"
-          ],
+          "moves": ["5a4b", "6g6f"],
           "asks": {
             "1": {
-              "ja": "後手が飛車先を突いてきました。伸ばしておいた７筋の歩を後押しする位置へ、大駒を振ってください。",
-              "en": "Gote has started pushing the rook pawn. Swing a major piece to where it backs up your advanced pawn on the seventh file."
+              "ja": "落ち着いて組むために、角の道を閉じます。進めた歩の右隣の列の歩を、一つ進めてください。",
+              "en": "Close your bishop’s line so you can build in peace. Push the pawn one file to the right of the one you pushed."
             }
           },
           "text": {
-            "ja": "後手が△８四歩と飛車先を突いたら、▲７八飛と飛車を７筋へ振ります。△８四歩が出たら▲７八飛、とセットで覚えます。飛車が左から３番目の筋に入ったので、三間飛車の形です。",
-            "en": "When Gote pushes the rook pawn with △8四歩, answer ▲7八飛 and swing the rook to the 7th file. Remember △8四歩 and ▲7八飛 as a pair. The rook stands on the third file from the left, which makes this a Third File Rook formation."
-          },
-          "marks": {
-            "last": "7h",
-            "boxes": [
-              "7h",
-              "7e"
-            ]
+            "ja": "角の道を閉じたので、角をいきなり交換される心配がなくなりました。",
+            "en": "The line is closed, so they cannot trade bishops on you by surprise."
           }
         },
         {
-          "moves": [
-            "8d8e",
-            "7h7f"
-          ],
+          "moves": ["8c8d", "2h7h", "8d8e"],
           "asks": {
             "1": {
-              "ja": "後手は△８六歩を狙っています。飛車の横の利きでその升を守り、石田流らしい構えを作ってください。",
-              "en": "Gote is aiming for △８六歩. Guard that square with the rook's sideways reach and take up the typical Ishida stance."
+              "ja": "相手も飛車の前を進めました。あなたの飛車を、二つ進めた歩の列へ動かしてください。",
+              "en": "They push in front of their rook. Move your rook sideways to the file of the pawn you pushed twice."
             }
           },
           "text": {
-            "ja": "後手は△８五歩とさらに進めました。ここで▲７六飛と、飛車を７五の歩のすぐ後ろに浮かせます。この形が石田流の基本形です。飛車が前に出たので、次の△８六歩の突っ込みも８六への利きで受けられます。",
-            "en": "Gote pushes again with △8五歩. Sente floats the rook with ▲7六飛, directly behind the pawn on 7e. This is the basic Ishida formation. With the rook forward, it covers 8f and can meet the next △8六歩 thrust."
-          },
-          "marks": {
-            "last": "7f",
-            "arrows": [
-              "7f8f"
-            ],
-            "boxes": [
-              "7f",
-              "7e",
-              "6f"
-            ]
+            "ja": "飛車が、伸ばした歩の列に入りました。",
+            "en": "The rook is on the file of your long pawn."
           }
         },
         {
-          "text": {
-            "ja": "まとめます。３手目に▲７五歩を突く。角道は▲６六歩で閉じる。△８四歩には▲７八飛と振る。△８五歩には▲７六飛と浮かせる。この順に指せば、飛車が７六に構えた形に到達します。",
-            "en": "To sum up: push ▲7五歩 on move three. Close the bishop line with ▲6六歩. Answer △8四歩 with ▲7八飛. Answer △8五歩 with ▲7六飛. Playing in this order leads to the formation with the rook on 7f."
+          "moves": ["7h7f"],
+          "ask": {
+            "ja": "相手の歩が近づきました。飛車を、伸ばした歩のすぐ後ろまで上げてください。",
+            "en": "Their pawn comes close. Lift your rook until it stands right behind your long pawn."
           },
-          "marks": {
-            "boxes": [
-              "7f",
-              "7e",
-              "6f"
-            ]
+          "text": {
+            "ja": "歩のすぐ後ろに飛車。これが石田流の形です。",
+            "en": "A rook right behind its pawn: this is the Ishida shape."
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車の前の歩が、次に進みたいマスをタップしよう。",
+              "en": "Tap the square their rook’s pawn wants to step on next."
+            },
+            "squares": ["8f"],
+            "done": {
+              "ja": "あなたの飛車が、すぐ横から見張っています。",
+              "en": "Your rook watches it from right beside."
+            }
+          }
+        },
+        {
+          "moves": ["8e8f", "8g8f"],
+          "asks": {
+            "1": {
+              "ja": "それでもぶつけてきました。歩で取ってください。",
+              "en": "They push all the same. Take with your pawn."
+            }
+          },
           "text": {
-            "ja": "長所は、飛車が前に出ているので自分から攻めやすく、主導権を握れることです。この形から先は、桂を７七に跳ねる本組みと、角を７七に上げる型に分かれます。短所は、序盤に落とし穴が多いことと、相手に金を前へ進める棒金で飛車を押さえ込まれると苦しくなることです。",
-            "en": "Strength: the rook is already forward, so Sente can attack and keep the initiative. From here the game splits into the main Ishida setup with the knight on 7g and the version with the bishop on 7g. Weakness: the opening has many traps, and if Gote presses the rook with an advanced gold (Bogin), Sente is in trouble."
+            "ja": "相手の飛車は、取り返しに来るでしょうか。",
+            "en": "Will their rook dare to take back?"
+          }
+        },
+        {
+          "moves": ["8b8f", "7f8f"],
+          "asks": {
+            "1": {
+              "ja": "来ました。横を見張っていた飛車で取りましょう。",
+              "en": "It does. Take it with the rook that was watching from the side."
+            }
+          },
+          "text": {
+            "ja": "飛車をまるごと取りました。覚えよう：浮いた飛車は、横を守る。",
+            "en": "You won a whole rook. Remember: a floating rook guards sideways."
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
-          "moves": [
-            "8c8d",
-            "7f7e",
-            "8d8e"
-          ],
+          "from": 3,
+          "moves": ["7i6h", "8e8f", "8g8f", "8b8f"],
+          "kind": "deviation",
           "text": {
-            "ja": "後手が２手目に△８四歩と飛車先を突いてきた場合です。３手目の▲７五歩は成立しません。△８五歩と進まれて、次の△８六歩を受けるのが難しくなります。",
-            "en": "If Gote answers on move two with △8四歩, the third-move ▲7五歩 does not work. After △8五歩 it is hard to meet the follow-up △8六歩."
-          },
-          "steps": [
-            {
-              "moves": [
-                "2h7h"
-              ],
-              "text": {
-                "ja": "この場合は、３手目に▲７八飛と回っておくのが適切でした。相手の手を見ながら、ノーマル三間飛車を目指します。",
-                "en": "In that case the right third move is ▲7八飛, then aim for a Normal Third File Rook depending on Gote's reply."
-              },
-              "marks": {
-                "last": "7h",
-                "boxes": [
-                  "7h"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "from": 2,
-          "moves": [
-            "5a4b",
-            "2h7h",
-            "2b8h+",
-            "7i8h",
-            "B*4e"
-          ],
-          "text": {
-            "ja": "角道を閉じないで駒組みを進める変化です。相手が角を交換して△４五角と打ってきます。互角ですが力戦になり、初心者にはおすすめしません。",
-            "en": "This variation leaves the bishop line open. Gote trades bishops and drops △4五角. It is even but chaotic, and not recommended for beginners."
+            "ja": "飛車を上げなかったので、相手の飛車が目の前まで出てきました。横の見張りがいません。",
+            "en": "You left the rook at home, so theirs came right up to your camp. Nobody was watching from the side."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "早い△８四歩には早石田へ",
-        "en": "Against an early △8四歩, head for Haya-Ishida"
+        "ja": "前へも攻める飛車",
+        "en": "A rook that attacks forward"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "7f7e",
-            "8c8d"
-          ],
-          "asks": {
-            "2": {
-              "ja": "両者の角道が開きました。石田流を目指すことを、３手目で示してください。",
-              "en": "Both bishop lines are open. Show on move three that you are aiming for the Ishida."
-            }
-          },
+          "moves": ["7g7f", "3c3d", "7f7e", "5a4b", "6g6f", "8c8d", "2h7h", "8d8e", "7h7f", "7c7d"],
           "text": {
-            "ja": "後手が玉を動かさず、すぐ△８四歩と飛車先を突いてきた場合を考えます。ここで飛車を回るか、角道を閉じるかの二択になります。速い攻めには、先手も攻めの形を急いで作ります。",
-            "en": "This time Gote leaves the king alone and pushes the rook pawn with △8四歩. Two ideas come to mind: swing the rook or close the bishop line. Against a fast attack, Sente builds an attacking formation too."
-          },
-          "marks": {
-            "last": "8d",
-            "boxes": [
-              "8d",
-              "7e"
-            ]
+            "ja": "石田流の形です。今度は、相手が飛車の前の歩にぶつけてきました。",
+            "en": "The Ishida shape. This time they push a pawn into the one in front of your rook."
           }
         },
         {
-          "moves": [
-            "2h7h"
-          ],
+          "moves": ["7e7d"],
           "ask": {
-            "ja": "後手が早く飛車先を突いてきました。角道は開けたまま、攻めの形を急ぐ手はどれですか？",
-            "en": "Gote has pushed the rook pawn early. Which move speeds up your attacking formation while the bishop’s line stays open?"
+            "ja": "後ろには飛車がいます。取ってください。",
+            "en": "Your rook is right behind. Take it."
           },
           "text": {
-            "ja": "答えは▲７八飛です。ここから角道を開けたまま進める早石田に入ります。タイミングを見て角を交換し、▲７四歩と突いていく攻めが狙いです。",
-            "en": "▲7八飛 is the rule here. From this point the game enters Haya-Ishida, where Sente keeps the bishop line open, trades bishops at the right moment and attacks with ▲7四歩."
-          },
-          "marks": {
-            "last": "7h",
-            "arrows": [
-              "7e7d"
-            ],
-            "boxes": [
-              "7h",
-              "7e"
-            ]
+            "ja": "歩をただで取り、飛車の道も開きました。",
+            "en": "A pawn for free, and your rook’s road is open."
           }
         },
         {
-          "moves": [
-            "8d8e",
-            "5i4h"
-          ],
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの先頭の歩が、次に成れるマスをタップしよう。",
+              "en": "Tap the square where your front pawn can promote next."
+            },
+            "squares": ["7c"],
+            "done": {
+              "ja": "守りは桂一枚。あなたの歩の後ろには、飛車がいます。",
+              "en": "One knight guards it. Behind your pawn stands a rook."
+            }
+          }
+        },
+        {
+          "moves": ["6c6d", "7d7c+"],
           "asks": {
             "1": {
-              "ja": "角道が開いたまま戦うと、５九の玉は端からの角の王手を受けやすくなります。仕掛ける前に備えてください。",
-              "en": "With the bishop lines open, the king on ５九 is exposed to a bishop check from the edge. Prepare for that before you attack."
+              "ja": "相手は、関係のない歩を進めました。歩を進めて、成ってください。",
+              "en": "They pushed some other pawn. Step in with yours and promote."
             }
           },
           "text": {
-            "ja": "△８五歩と進められたら、▲４八玉と指します。これが升田式石田流の構えです。７筋から一気に捌きを狙う、激しい変化になります。",
-            "en": "After △8五歩, ▲4八玉 follows. This is the Masuda-style Ishida setup, a sharp line that aims for sabaki on the seventh file."
+            "ja": "と金ができました。",
+            "en": "You have a tokin."
+          }
+        },
+        {
+          "moves": ["8a7c", "7f7c+"],
+          "asks": {
+            "1": {
+              "ja": "桂がと金を取りました。飛車で取り返して、成ってください。",
+              "en": "A knight took the tokin. Take back with the rook and promote."
+            }
           },
-          "marks": {
-            "last": "4h",
-            "boxes": [
-              "4h",
-              "7h"
-            ]
+          "text": {
+            "ja": "桂を取って、龍ができました。覚えよう：歩の後ろの飛車は、前へも走る。",
+            "en": "You won a knight and have a dragon. Remember: a rook behind a pawn runs forward too."
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
-          "moves": [
-            "2b8h+",
-            "7i8h",
-            "B*4e"
-          ],
+          "from": 0,
+          "moves": ["5i4h", "7d7e", "7f7e", "8e8f", "8g8f", "8b8f"],
+          "kind": "deviation",
           "text": {
-            "ja": "後手が角交換して△４五角と打つ変化です。△６七角成と△２七角成の二つを狙われていて、受けがないように見えます。",
-            "en": "Gote trades bishops and drops △4五角. It threatens both △6七角成 and △2七角成, and Sente seems to have no defence."
-          },
-          "steps": [
-            {
-              "moves": [
-                "B*7f"
-              ],
-              "text": {
-                "ja": "▲７六角の切り返しです。△２七角成なら▲４三角成と進み、先手がわずかに有利です。相手玉に近い場所に馬を作れる点が、先手の利点です。",
-                "en": "▲7六角 is the counter. After △2七角成, ▲4三角成 follows and Sente is slightly better. The horse lands next to Gote's king, which is the point."
-              },
-              "marks": {
-                "last": "7f",
-                "arrows": [
-                  "7f4c"
-                ],
-                "boxes": [
-                  "4c",
-                  "2g"
-                ]
-              }
-            }
-          ]
+            "ja": "取らずに玉を動かしたので、先に歩を取られました。取り返した飛車は横の見張りから外れ、相手の飛車が飛び出してきます。",
+            "en": "You moved the king and they took your pawn first. Your rook took back, but it left its sideways watch, and their rook jumps out."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "正面を守られたら、歩で桂をつかまえる",
+        "en": "Guarded in front? Catch the knight with a pawn"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": ["7g7f", "3c3d", "7f7e", "5a4b", "6g6f", "8c8d", "2h7h", "8d8e", "7h7f", "7c7d", "7e7d", "8b7b"],
+          "text": {
+            "ja": "同じように歩を取りました。今度の相手は、飛車を回して正面から守ります。",
+            "en": "You took the same pawn. This opponent swings the rook over and guards from the front."
+          }
         },
         {
-          "from": 1,
-          "moves": [
-            "8d8e",
-            "7h7f"
-          ],
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "先頭の歩が成りたいマスを守る、相手の駒を二枚タップしよう。",
+              "en": "Tap the two enemy pieces that guard the square where your front pawn wants to promote."
+            },
+            "squares": ["7b", "8a"],
+            "done": {
+              "ja": "飛車と桂です。飛車で突っ込むと、最後に取られます。",
+              "en": "The rook and the knight. If your rook charges in, you lose it in the end."
+            }
+          }
+        },
+        {
+          "moves": ["7d7c+", "8a7c"],
+          "ask": {
+            "ja": "歩を一枚使って、守りの桂を誘い出します。歩を進めて、成ってください。",
+            "en": "Spend a pawn to lure out the knight. Step in with your front pawn and promote."
+          },
           "text": {
-            "ja": "▲４八玉の代わりに▲７六飛と浮く菅井流早石田の変化です。△８八角成、▲同銀、△６五角と進み、先手がどう対応するかが課題になります。互角ですが難解で、初心者向きではありません。",
-            "en": "Instead of ▲4八玉 there is the Sugai-style Haya-Ishida with ▲7六飛. After △8八角成 ▲同銀 △6五角, how Sente replies is the question. It is even but complex and not for beginners."
+            "ja": "桂が、飛車の正面へ引っぱり出されました。",
+            "en": "The knight was pulled out in front of your rook."
+          }
+        },
+        {
+          "moves": ["P*7d", "7c6e"],
+          "ask": {
+            "ja": "飛車で取ると、後ろの飛車に取り返されます。手に持った歩を、桂のすぐ前に打ってください。",
+            "en": "If your rook takes, their rook takes back. Drop the pawn from your hand right in front of the knight."
+          },
+          "text": {
+            "ja": "歩で狙われた桂が、前へ逃げました。",
+            "en": "Attacked by a pawn, the knight jumps away."
+          }
+        },
+        {
+          "moves": ["6f6e"],
+          "ask": {
+            "ja": "桂が跳んだ先は、あなたの歩の目の前です。取ってください。",
+            "en": "The knight landed right in front of one of your pawns. Take it."
+          },
+          "text": {
+            "ja": "桂をただで取りました。覚えよう：守られた駒は、歩で攻める。",
+            "en": "A knight for free. Remember: attack a guarded piece with a pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": ["7f7c+", "7b7c"],
+          "kind": "deviation",
+          "text": {
+            "ja": "すぐに飛車で桂を取ったので、龍を相手の飛車に取られました。",
+            "en": "You took the knight with your rook at once, and their rook took your dragon."
           }
         }
       ]

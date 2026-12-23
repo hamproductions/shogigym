@@ -6,21 +6,21 @@
     "囲い崩し"
   ],
   "title": {
-    "ja": "金無双の二枚金を一手ずつ動かして数える",
-    "en": "Count Each Gold in a Kin Muso Attack"
+    "ja": "金無双くずし：壁の銀を逆に使う",
+    "en": "Breaking the Kinmusou: turn its own silver into a wall"
   },
   "intro": {
-    "ja": "金無双は玉の隣に銀を置き、二枚の金を横につないで前方を守ります。攻める側は銀の壁だけを見て寄せを決めず、どの金が進出先を取れるかを数えます。両玉と持ち駒を含む局面で、４筋のと金作りと５筋の飛車進出を比べ、金が一手で位置を変えた場合も読み直します。いずれも相手の応手を限定した例で、囲いの名前だけから勝ちを断定しません。",
-    "en": "Kin Muso places a silver beside the king and connects two golds across its front. Count which gold can take an attacking piece rather than inferring a finish from the silver wall. These positions compare a fourth-file tokin with a fifth-file rook entry, then show how a gold move changes the first exchange. The defender replies are examples, not proof of a forced win."
+    "ja": "金無双（きんむそう）は、おたがいに飛車を左へ振ったときによく使われる囲いです。金が二枚、横に並びます。弱点は、玉の逃げ道をふさいでいる自分の銀。この「壁」を利用した詰みと、金を一枚ずつ取る攻め方を練習します。",
+    "en": "The Kinmusou (金無双) is a castle often used when both sides swing the rook to the left. Two golds stand side by side. Its weak point is its own silver, which blocks the king’s way out. Practise mates that use this wall, and how to take the golds one by one."
   },
   "check": {
     "question": {
-      "ja": "と金を金で取らせる攻めは、どんな場合に収支が変わりますか？",
-      "en": "When does an attack that invites a gold to take a tokin change its material result?"
+      "ja": "金無双の玉は、どちら側へ逃げにくいですか？",
+      "en": "On which side is it hard for a Kinmusou king to escape?"
     },
     "answer": {
-      "ja": "と金のマスに次の駒が利くかと、金が先に別のマスへ移れるかを確かめます。金が対象のマスを離れれば、予定した交換はそのまま成立しません。",
-      "en": "Check whether another attacker covers the tokin's square and whether the gold can move away first. If the target gold leaves, the planned exchange no longer occurs as calculated."
+      "ja": "自分の銀がいる端の側です。反対側から金をはがすと、玉は行き場をなくします。",
+      "en": "On the edge side, where its own silver stands. Strip the golds from the other side and the king has nowhere to go."
     }
   },
   "references": [
@@ -34,172 +34,444 @@
   "chapters": [
     {
       "title": {
-        "ja": "４筋のと金を角で支える",
-        "en": "Support a fourth-file tokin with the bishop"
+        "ja": "１　玉の頭に打って、金を呼ぶ",
+        "en": "1. Drop above the king and call the gold"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3+R3/1skg5/ppp6/3P5/2N1B4/9/4PPPPP/5GSK1/5G1NL b Gn 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のすぐ隣で、逃げ道をふさいでいる相手の銀をタップしよう。",
+              "en": "Right beside the king, tap the enemy silver that blocks its way out."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "この形を「壁銀（かべぎん）」といいます。玉は端へ行けません。",
+              "en": "This is called a wall silver (壁銀). The king cannot go to the edge."
+            }
+          },
+          "text": {
+            "ja": "金無双の金が、一枚だけ残っています。",
+            "en": "Only one gold of the Kinmusou is left."
+          }
+        },
+        {
+          "moves": [
+            "G*6c",
+            "6b6c"
+          ],
+          "ask": {
+            "ja": "残った金の前に打って王手し、その金を呼び出してください。桂と歩が支えるマスです。",
+            "en": "Give check in front of the last gold and call it out. Your knight and pawn support that square."
+          },
+          "text": {
+            "ja": "金が取って、玉の横が空きました。",
+            "en": "The gold took it, and the square beside the king is empty."
+          }
+        },
+        {
+          "moves": [
+            "7e6c+"
+          ],
+          "ask": {
+            "ja": "桂で金を取り、成って詰ませてください。",
+            "en": "Take the gold with your knight, promote, and mate."
+          },
+          "text": {
+            "ja": "詰みです。逃げたい側には、自分の銀がいます。覚えよう：壁銀の玉は、反対側から攻める。",
+            "en": "Checkmate. On the side where the king wants to run stands its own silver. Remember: with a wall silver, attack from the other side."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4a7a",
+            "8b7a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍で先に飛び込んだので、銀に取られました。",
+            "en": "You went in with the dragon first, and the silver took it."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6d6c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩で取って成っても詰みです。桂が支えています。",
+            "en": "Taking with the pawn mates too. The knight supports it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "１　金を呼ぶ（自分で）",
+        "en": "1. Call the gold, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1+R3/1sk1g4/ppp6/3P1B3/2N6/9/4PPPPP/5GSK1/5G1NL b Sn 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の斜め前のマス（６三）に利いている、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that reach 6c, the square diagonally in front of the king."
+            },
+            "squares": [
+              "6d",
+              "7e"
+            ],
+            "done": {
+              "ja": "歩と桂です。二枚が同じマスを支えています。",
+              "en": "The pawn and the knight. Both support the same square."
+            }
+          },
+          "text": {
+            "ja": "今度は、金が二枚残っています。",
+            "en": "This time both golds are still there."
+          }
+        },
+        {
+          "moves": [
+            "S*6c",
+            "5b6c"
+          ],
+          "ask": {
+            "ja": "三手で詰ませてください。",
+            "en": "Mate in three moves."
+          },
+          "text": {
+            "ja": "金が出てきました。玉の横を守る駒がいません。",
+            "en": "The gold came out. Nothing guards the king’s side."
+          }
+        },
+        {
+          "moves": [
+            "7e6c+"
+          ],
+          "ask": {
+            "ja": "とどめの一手はどこですか？",
+            "en": "Where is the finishing move?"
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：二枚で支えるマスに、まず一枚捨てる。",
+            "en": "Checkmate. Remember: on a square two of your pieces support, throw one in first."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4d6b+",
+            "7b6b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "角から入ったので、玉に取られて、壁銀の側から離れられました。",
+            "en": "You went in with the bishop. The king took it and got away from its wall."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6d6c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩で取っても詰みです。",
+            "en": "Taking with the pawn mates too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　安い駒で金をはがす",
+        "en": "2. Strip the gold with a cheap piece"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3+R3/1skg5/pppP5/9/2N1B4/9/4PPPPP/5GSK1/5G1NL b n 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金のすぐ前にいる、いちばん安いあなたの駒をタップしよう。",
+              "en": "Tap your cheapest piece, right in front of the gold."
+            },
+            "squares": [
+              "6c"
+            ],
+            "done": {
+              "ja": "歩で金が取れます。取られても、痛くありません。",
+              "en": "Your pawn can take the gold. Losing it hardly hurts."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6c6b+",
+            "7b6b"
+          ],
+          "ask": {
+            "ja": "その歩で金を取り、成って王手してください。",
+            "en": "Take the gold with that pawn, promote, and give check."
+          },
+          "text": {
+            "ja": "玉が取り返しました。壁の銀から離れて、裸の玉です。",
+            "en": "The king took back. It has left its wall and stands alone."
+          }
+        },
+        {
+          "moves": [
+            "G*6c"
+          ],
+          "ask": {
+            "ja": "取った金を、玉の頭に打ってください。",
+            "en": "Drop the gold you won right above the king."
+          },
+          "text": {
+            "ja": "詰みです。桂が金を支えています。覚えよう：取った金は、すぐ頭に打つ。",
+            "en": "Checkmate. The knight supports the gold. Remember: drop the gold you win right above the king."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4a6a",
+            "6b6a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍から入ったので、金に取られました。",
+            "en": "You went in with the dragon, and the gold took it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　龍で金をはがす（自分で）",
+        "en": "2. Strip it with the dragon, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1+R3/1sk6/pppP5/9/3NB4/9/4PPPPP/5GSK1/5G1NL b n 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの歩が支えている、玉の隣のマスをタップしよう。",
+              "en": "Beside the king, tap the square your pawn supports."
+            },
+            "squares": [
+              "6b"
+            ],
+            "done": {
+              "ja": "ここに金を打てれば勝ちです。その金を、どこで手に入れますか？",
+              "en": "A gold here would win. Where can you get one?"
+            }
+          }
+        },
+        {
+          "moves": [
+            "4a6a",
+            "7b6a"
+          ],
+          "ask": {
+            "ja": "三手で詰ませてください。大きな駒を渡してもかまいません。",
+            "en": "Mate in three moves. You may give up a big piece."
+          },
+          "text": {
+            "ja": "龍をあげて、金を手に入れました。",
+            "en": "You gave the dragon and got a gold."
+          }
+        },
+        {
+          "moves": [
+            "G*6b"
+          ],
+          "ask": {
+            "ja": "とどめの一手はどこですか？",
+            "en": "Where is the finishing move?"
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：詰むなら、龍と金を交換してもよい。",
+            "en": "Checkmate. Remember: if it is mate, you may trade a dragon for a gold."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6c6b+",
+            "6a6b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を成ったので、金に取り返されました。大事な支えも消えました。",
+            "en": "You promoted the pawn, and the gold took it. Your support is gone as well."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　と金と角で、外側の金を取る",
+        "en": "3. Win the outer gold with tokin and bishop"
       },
       "side": "sente",
       "kind": "position",
       "start": "lns3rnl/1skgg4/ppp1p1ppp/5P3/b8/2B6/PPPPP1PPP/7R1/LNSG1GSNK b l2p 1",
       "steps": [
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "外側の金の斜め前（４三）に利いている、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that reach 4c, the square diagonally in front of the outer gold."
+            },
+            "squares": [
+              "4d",
+              "7f"
+            ],
+            "done": {
+              "ja": "歩と角です。守りは、外側の金が一枚。",
+              "en": "The pawn and the bishop. Only the outer gold guards it."
+            }
+          },
           "text": {
-            "ja": "後手玉７二の隣に銀８二、前の内側に金６二・５二が並ぶ金無双型です。先手歩４四の前の４三には、金５二が利いています。先手角７六は６五・５四を通して同じ４三を守ります。",
-            "en": "This Kin Muso core has Gote's king on ７二, a silver beside it on ８二, and golds on ６二 and ５二. The gold on ５二 covers ４三, the square ahead of Sente's pawn on ４四. Sente's bishop on ７六 also covers ４三 through ６五 and ５四."
+            "ja": "今度は、本物の金無双です。まず金を一枚もらいます。",
+            "en": "Now a complete Kinmusou. First you win one gold."
           }
         },
         {
           "moves": [
             "4d4c+",
-            "5b4c",
-            "7f4c+"
+            "5b4c"
           ],
           "ask": {
-            "ja": "４四の歩の先には、７六の角も利いています。角の支えを生かし、５二の金を誘い出してください。",
-            "en": "The bishop on ７六 also covers the square ahead of the pawn on ４四. Use its support to draw out the gold on ５二."
+            "ja": "安いほうの駒で飛び込んで、成ってください。",
+            "en": "Jump in with the cheaper piece and promote."
           },
           "text": {
-            "ja": "▲４三歩成で金５二を次に狙います。後手が△同金と取った例では▲同角成で金を取り返し、馬４三が残ります。歩と金の交換ですが、銀８二や金６二は残るので寄せを断定しません。△同金以外の受けでは、この駒得をそのまま見込めません。",
-            "en": "▲４三歩成 threatens the gold on ５二. If Gote chooses △同金, ▲同角成 recaptures the gold and leaves a promoted bishop on ４三. This trades a pawn for a gold, but the silver on ８二 and gold on ６二 remain; it proves no finish. Other replies do not grant this exact material gain."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "５筋の歩交換で二枚目の金を数える",
-        "en": "Count the second gold after a fifth-file pawn exchange"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns3rnl/1skgg4/ppppppppp/9/b3P4/7B1/PPPPRPPPP/9/LNSG1GSNK b l 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "金無双の金５二の前に歩５三があります。先手歩５五と飛車５七が同じ筋にあり、角２六は３五・４四を通って５三へ利きます。歩の交換後に飛車が進んでも、金５二と金６二の取り返しを数え続けます。",
-            "en": "A pawn on ５三 stands ahead of Kin Muso's gold on ５二. Sente's pawn on ５五 and rook on ５七 share a file, while the bishop on ２六 reaches ５三 through ３五 and ４四. If the pawn exchange brings the rook forward, keep counting both golds' recaptures."
+            "ja": "金がと金を取りました。玉から離れていきます。",
+            "en": "The gold took the tokin and moved away from its king."
           }
         },
         {
           "moves": [
-            "5e5d",
-            "5c5d",
-            "5g5d",
-            "5b5c",
-            "5d5c+",
-            "6b5c",
-            "2f5c+"
+            "7f4c+"
           ],
-          "asks": {
-            "4": {
-              "ja": "後手の金が、飛車を追い払おうと前へ出ました。２六の角の利きを確かめて、角は支えに残したまま、前へ出た金に飛車で迫ってください。",
-              "en": "Gote's gold has stepped up to drive the rook away. Check the reach of your bishop on ２六, then leave it as support and let the rook take on the gold."
-            }
-          },
           "ask": {
-            "ja": "５七の飛車の前には、まだ自分の歩がいます。歩の交換から始めて、飛車が前へ出る道を作ってください。",
-            "en": "Your own pawn still stands in front of the rook on ５七. Begin with a pawn exchange that lets the rook advance."
+            "ja": "出てきた金を取って、成ってください。",
+            "en": "Take the gold that came out, and promote."
           },
           "text": {
-            "ja": "▲５四歩に△同歩なら▲同飛と進みます。後手が飛車を金で追おうとして△５三金直と出ると、▲同飛成、△同金、▲同角成まで読みます。この金出は飛車と金二枚の交換を許す受けであり、後手は別の応手を選べます。馬５三が残っても、それだけで玉への勝ちは示せません。",
-            "en": "If Gote accepts ▲５四歩 with △同歩, ▲同飛 advances the rook. An attempted gold block with △５三金直 allows ▲同飛成 △同金 ▲同角成. That defense trades two golds for the rook, so Gote can choose another reply. Even with a promoted bishop on ５三, the line does not prove a win against the king."
+            "ja": "歩一枚で、金と馬が手に入りました。覚えよう：外側の金は、と金で呼び出す。",
+            "en": "You got a gold and a horse for one pawn. Remember: lure the outer gold out with a tokin."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h4h",
+            "P*4b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車で支えようとしたので、先に歩で守られました。",
+            "en": "You brought the rook over for support, and they had time to guard with a pawn."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "攻めの準備中に金が４三の守りを外す",
-        "en": "A gold gives up its guard of ４三 during preparation"
+        "ja": "３　と金は止まらない",
+        "en": "3. A tokin does not stop"
       },
       "side": "sente",
       "kind": "position",
       "start": "lns3rnl/1skgg4/ppp1p1ppp/5P3/b8/2B6/PPPPP1PPP/7R1/LNSG1GSNK b l2p 1",
       "steps": [
         {
-          "text": {
-            "ja": "最初の局面と同じく歩４四と角７六で４三を押さえています。角を一歩進めてから歩を成ると、後手は金５二を移す一手を得ます。狙う駒と守るマスを分けて考えます。",
-            "en": "As in the first position, Sente's pawn on ４四 and bishop on ７六 cover ４三. Advancing the bishop before promoting the pawn gives Gote a turn to move the gold on ５二. Separate the target piece from the square being controlled."
-          }
-        },
-        {
           "moves": [
-            "7f6e",
-            "5b6c",
-            "4d4c+"
-          ],
-          "text": {
-            "ja": "▲６五角に△６三金左とかわした例です。▲４三歩成でと金は残りますが、５二の金はすでに６三へ移り、４三のと金を取りません。角６五は４三を支え続けても、予定した金取りは起こりません。後手は別の受けも選べるため、この金移動を唯一の正解とはしません。",
-            "en": "This sample continues ▲６五角 △６三金左. ▲４三歩成 leaves a tokin, but the gold has left ５二 and no longer takes on ４三. The bishop on ６五 still supports ４三, yet the planned gold exchange does not occur. Gote has other defenses; the gold move is not the only answer."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "角を打って銀と飛車を支える",
-        "en": "Support the silver and rook with a bishop drop"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns3rnl/1skgg4/ppppppppp/1S7/b8/9/P1PPPPPPP/1R7/LNSG1G1NK b Blp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手の金無双は玉７二、銀８二、金６二・５二です。先手は銀８四と飛車８八で歩８三を狙い、持ち角で攻めを支えることができます。 飛車８八の線は自分の銀８四に遮られているため、現在の歩８三への利きと、銀が動いた後の取り返しを分けます。",
-            "en": "Gote’s Kin Muso has king ７二, silver ８二 and golds on ６二 and ５二. Sente’s silver on ８四 and rook on ８八 target the pawn on ８三; a bishop in hand can add support. The silver on 8d currently blocks the rook on 8h. Distinguish current control of 8c from a later recapture after the silver moves."
-          },
-          "marks": {
-            "boxes": [
-              "5f",
-              "8c",
-              "8d",
-              "8h",
-              "7b",
-              "8b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "B*5f"
+            "4d4c+",
+            "L*4a"
           ],
           "ask": {
-            "ja": "８三を攻める駒を一枚増やします。７四と６五を通して利かせ、歩にも支えられる角の打ち場所はどこですか？",
-            "en": "Add one more attacker against ８三. Where can you drop the bishop so that it works through ７四 and ６五 and has a pawn behind it?"
+            "ja": "前の章と同じ局面です。同じ手で始めてください。",
+            "en": "The same position as before. Start with the same move."
           },
           "text": {
-            "ja": "▲５六角。６五・７四を通って８三を狙います。飛車８八は銀８四の後ろにいます。",
-            "en": "▲５六角 attacks ８三 through ６五 and ７四. The rook on ８八 sits behind the silver on ８四."
+            "ja": "相手は取らずに、と金の正面に香を打って、ねらってきました。よい受けです。",
+            "en": "They do not take. They drop a lance on the same file that attacks your tokin. That is good defence."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "と金が今すぐ取れる、相手の金をタップしよう。",
+              "en": "Tap the gold your tokin can take right now."
+            },
+            "squares": [
+              "5b"
+            ],
+            "done": {
+              "ja": "逃げるより、前へ進みましょう。",
+              "en": "Do not run. Go forward."
+            }
           }
         },
         {
           "moves": [
-            "9c9d"
-          ],
-          "text": {
-            "ja": "△９四歩と別の場所を進める協力的な応手を例にします。後手は角や銀を使う別の手も選べます。",
-            "en": "The cooperative reply △９四歩 plays elsewhere. Gote can instead respond with the bishop, silver or another move."
-          }
-        },
-        {
-          "moves": [
-            "8d8c+",
-            "8b8c",
-            "5f8c+"
+            "4c5b",
+            "4a4i+"
           ],
           "ask": {
-            "ja": "８筋の歩には銀と角が利き、銀が動けば飛車の道も通ります。どの駒から取れば、三枚の力が続きますか？",
-            "en": "The silver and bishop bear on the eighth-file pawn, and the rook joins in once the silver moves. Which piece should capture first to keep all three working?"
+            "ja": "その金を取ってください。",
+            "en": "Take that gold."
           },
           "text": {
-            "ja": "▲８三銀成、△同銀、▲同角成と進むと、馬が玉７二へ王手します。飛車８八が８三の馬を守り、表示された持ち駒では詰みです。",
-            "en": "After ▲８三銀成, △同銀, ▲同角成, the horse checks the king on ７二. The rook on ８八 protects the horse; with the displayed hands, this is mate."
+            "ja": "香が走って、あなたの金も一枚取られました。でも、手番はあなたです。",
+            "en": "The lance ran through and took one of your golds. But it is your move."
           }
         },
         {
+          "moves": [
+            "5b6b"
+          ],
+          "ask": {
+            "ja": "玉の隣の金も取って、王手してください。",
+            "en": "Take the gold beside the king too, with check."
+          },
           "text": {
-            "ja": "角を足す攻めでは、狙うマスの攻め駒と守り駒、相手の別の応手を数えます。",
-            "en": "When adding a bishop, count attackers and defenders on the target square and examine the opponent’s alternatives."
+            "ja": "金無双の金が、二枚ともいなくなりました。覚えよう：と金は、取られる前に次の金を取る。",
+            "en": "Both golds of the Kinmusou are gone. Remember: before you lose a tokin, take the next gold with it."
           }
         }
       ],
@@ -207,108 +479,13 @@
         {
           "from": 1,
           "moves": [
-            "9e8d",
-            "8h8d",
-            "8c8d"
+            "9g9f",
+            "4a4c"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "△８四角で銀を取られた後、▲同飛と角を取り返しても△同歩が残ります。この順では先手は銀と飛車を失って角を得るので、単に角を取り返せることを守りの成功とは数えません。後手歩８三が飛車の着地点８四を守っています。",
-            "en": "After △８四角 takes the silver, ▲同飛 recaptures the bishop, but △同歩 then takes the rook. Sente has spent a silver and rook for a bishop; the available bishop recapture does not establish successful support. Gote’s pawn on 8c guards the rook’s landing square, 8d."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "端歩と角で銀を誘い出す",
-        "en": "Use the edge pawn and bishop to draw out a silver"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns3rnl/1skgg2b1/2ppppppp/p8/9/P2B5/1PPPPPP1P/1R7/LNSG1G1NK b S2Pl 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "金無双の玉７二の隣に銀８二があり、端には香９一と歩９四があります。先手の歩９六、角６六、飛車８八と持ち歩を使って端から銀を動かす例を見ます。",
-            "en": "In Gote’s Kin Muso, the silver on ８二 stands beside the king on ７二; the lance on ９一 and pawn on ９四 guard the edge. Examine how Sente’s pawn ９六, bishop ６六, rook ８八 and pawn in hand can draw the silver away."
-          },
-          "marks": {
-            "boxes": [
-              "9f",
-              "9d",
-              "9c",
-              "9a",
-              "8b",
-              "6f",
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "9f9e",
-            "9d9e"
-          ],
-          "ask": {
-            "ja": "持ち歩を９筋に打ちたいのですが、盤上に自分の歩が残っています。その歩を交換に出してください。",
-            "en": "You want to drop a pawn on the ninth file, but your own pawn is still there. Offer it for exchange."
-          },
-          "text": {
-            "ja": "▲９五歩に△同歩と取る応手を見ます。先手の未成の歩は９筋からなくなります。",
-            "en": "Examine ▲９五歩, △同歩. Sente’s unpromoted pawn leaves the ninth file."
-          }
-        },
-        {
-          "moves": [
-            "P*9c"
-          ],
-          "ask": {
-            "ja": "９筋に自分の歩がなくなりました。持ち歩を差し出し、８二の銀を玉のそばから誘い出してください。",
-            "en": "You no longer have a pawn on the ninth file. Offer one from your hand to lure the silver on ８二 away from the king."
-          },
-          "text": {
-            "ja": "▲９三歩と打ちます。９筋に先手の未成の歩がないので二歩ではありません。",
-            "en": "▲９三歩 is legal because Sente has no unpromoted pawn left on that file."
-          }
-        },
-        {
-          "moves": [
-            "8b9c",
-            "6f9c+",
-            "9a9c",
-            "S*9b"
-          ],
-          "text": {
-            "ja": "△同銀、▲同角成、△同香、▲９二銀という交換例です。飛車８八は空いた８筋を通り、８一の桂に利いています。",
-            "en": "One sample is △同銀, ▲同角成, △同香, ▲９二銀. The rook on ８八 now reaches the knight on ８一 along the cleared file."
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "9b8a+"
-          ],
-          "text": {
-            "ja": "△１四歩と別の場所を動く協力的な応手には、▲８一銀成で桂を取れます。飛車８八が８一を守るため、玉７二は成銀を取れません。",
-            "en": "Against the cooperative reply △１四歩, ▲８一銀成 captures the knight. The rook on ８八 protects ８一, so the king on ７二 cannot take the promoted silver."
-          }
-        },
-        {
-          "text": {
-            "ja": "端の歩を取らせる順は強制ではありません。角を渡す前に、銀・香の取り方と飛車の通路を調べます。",
-            "en": "The pawn captures are not forced. Before sacrificing the bishop, examine the silver and lance replies and verify the rook’s path."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 2,
-          "moves": [
-            "9a9c"
-          ],
-          "text": {
-            "ja": "△同香と香で歩を取る応手もあり、銀を動かす順にはなりません。",
-            "en": "△同香 can capture the pawn with the lance, so the silver need not move as in the main line."
+            "ja": "別の手を指したので、と金を香に取られました。",
+            "en": "You played elsewhere, and the lance took your tokin."
           }
         }
       ]

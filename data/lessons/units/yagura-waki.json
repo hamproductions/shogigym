@@ -6,21 +6,21 @@
     "矢倉"
   ],
   "title": {
-    "ja": "脇システム：角をぶつけて矢倉を組む",
-    "en": "Waki System: Facing Bishops While Building the Yagura"
+    "ja": "脇システム：角と角でにらみ合う",
+    "en": "The Waki System: bishops face to face"
   },
   "intro": {
-    "ja": "脇システムは、相矢倉の途中で両方の角を向かい合わせる駒組みです。先手が▲３七銀戦法の形から▲４六角と角をぶつけた局面を出発点に、後手が先に角を換えてきたとき、角を換えずに組み合ったとき、先手が角を換えて棒銀に出るときの三つを順に確かめます。端歩を突いておく意味と、藤井流早囲いとの関係も学びます。",
-    "en": "The Waki System faces the two bishops during an Ai-Yagura. Starting from Sente's ▲3七銀 formation and ▲4六角, you see three paths in turn: Gote trades the bishops at once, both sides build without trading, and Sente trades and goes for a Bougin. You also learn why the edge pawns are pushed first and how the Fujii-style Hayagakoi relates."
+    "ja": "脇（わき）システムは、相矢倉で角と角を向かい合わせる指し方です。どちらも角を取れますが、先に取ったほうが得とはかぎりません。取り返す駒と、取ったあとの形を見て決めましょう。",
+    "en": "In the Waki System (脇システム) both sides play a Yagura and the bishops face each other. Either side can take first, but the first to take does not always gain. Look at which piece takes back and at the shape that is left."
   },
   "check": {
     "question": {
-      "ja": "脇システムで、駒組みが終わったあと先手はどのように攻めますか？",
-      "en": "In the Waki System, how does Sente attack once the building is done?"
+      "ja": "相手が先に角を取ってきました。歩と銀のどちらでも取り返せます。どちらにしますか？",
+      "en": "They take your bishop first. A pawn or a silver can take back. Which one do you use?"
     },
     "answer": {
-      "ja": "端歩を突き合ったあと、先手から角を換えて棒銀の形を作り、端から攻めます。",
-      "en": "After the edge pawns are exchanged, Sente trades the bishops, forms a Bougin and attacks on the edge."
+      "ja": "銀です。取り返す一手で、銀が前へ進みます。",
+      "en": "The silver. Taking back moves it one step forward for free."
     }
   },
   "references": [
@@ -34,309 +34,164 @@
   "chapters": [
     {
       "title": {
-        "ja": "相矢倉から角をぶつける",
-        "en": "Facing the bishops across the board from Ai-Yagura"
+        "ja": "にらまれたら、にらみ返す",
+        "en": "Stare back"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "脇システムは、相矢倉の途中で、お互いの角を向かい合わせて組む指し方です。▲３七銀で角の守りを固めておき、△６四角に▲４六角と対抗します。この章では初手から一手ずつ、矢倉を組んで角が向かい合うところまで指します。",
-            "en": "The Waki System is a way of playing a Yagura mirror in which the two bishops are made to face each other. Sente prepares with ▲3七銀 so the bishop is guarded, then answers △6四角 with ▲4六角. This chapter goes from move one, move by move, until the bishops face each other."
-          }
-        },
-        {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "角をぶつけ合う戦いも、矢倉の駒組みから始まります。角の筋と銀の居場所を用意する手はどれですか？",
-            "en": "Even a battle of facing bishops starts from the Yagura. Which move prepares both the bishop's line and a home for the silver?"
-          },
-          "text": {
-            "ja": "最初の手は▲７六歩です。７筋の歩を突いて角の斜めの道を開き、７七の銀が上がる場所も空けます。矢倉はこの一手から始まります。",
-            "en": "▲7六歩 pushes the seventh-file pawn. It opens the bishop's diagonal and empties 7g, the square the silver will use. Every Yagura starts with this move."
-          },
-          "marks": {
-            "last": "7f",
-            "boxes": [
-              "7g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "7g7f",
             "8c8d",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "後手は△８四歩と飛車先の歩を突きました。こちらは▲６八銀。７九の銀を６八へ上げます。この銀は７七へ進む銀で、７九を空けておくと、あとで角を７九へ下げられます。",
-            "en": "Gote pushes its rook pawn with △8四歩. Sente plays ▲6八銀, lifting the silver from 7i to 6h. It is heading for 7g, and emptying 7i lets the bishop retreat there later."
-          },
-          "marks": {
-            "last": "6h",
-            "arrows": [
-              "6h7g"
-            ],
-            "boxes": [
-              "7i"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "7i6h",
             "3c3d",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "後手は△３四歩と角道を開けました。こちらは▲６六歩。６筋の歩を突いて角の道を自分で止め、角交換を避けます。６七が空くので、金の入る場所もできます。",
-            "en": "Gote opens its bishop line with △3四歩. Sente answers with ▲6六歩, which blocks its own bishop diagonal so the bishops are not traded. It also empties 6g, the square for a gold."
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6g6f",
             "7a6b",
-            "5g5f"
-          ],
-          "text": {
-            "ja": "後手は△６二銀。こちらは▲５六歩です。中央の歩を一つ進めて、７・６・５筋の歩が横に並ぶ壁を作ります。矢倉囲いの前面を固める歩です。",
-            "en": "Gote plays △6二銀. Sente plays ▲5六歩, advancing the central pawn so that the pawns on files 7, 6 and 5 stand side by side. This front wall protects the Yagura."
-          },
-          "marks": {
-            "last": "5f",
-            "boxes": [
-              "7f",
-              "6f",
-              "5f"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5g5f",
             "5c5d",
-            "3i4h"
-          ],
-          "text": {
-            "ja": "後手は△５四歩。こちらは▲４八銀です。右の銀を３九から一つ上げます。この銀は、のちに３七へ上がって攻めの主役になります。",
-            "en": "Gote plays △5四歩. Sente plays ▲4八銀, lifting the right silver one square from 3i. It will later go up to 3g and take the lead in the attack."
-          },
-          "marks": {
-            "last": "4h",
-            "arrows": [
-              "4h3g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "3i4h",
             "3a4b",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "後手は△４二銀。こちらは▲５八金です。右の金を５八へ寄せます。この金はあとで６七へ上がり、矢倉の金の一枚になります。",
-            "en": "Gote plays △4二銀. Sente plays ▲5八金, shifting the right gold to 5h. Later it climbs to 6g and becomes one of the Yagura's two golds."
-          },
-          "marks": {
-            "last": "5h",
-            "arrows": [
-              "5h6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "4i5h",
             "4a3b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "後手は△３二金。こちらは▲７八金です。６九の金を７八へ上げ、玉の左隣に置きます。矢倉囲いの金銀三枚のうち、最初に決まる駒です。",
-            "en": "Gote plays △3二金. Sente plays ▲7八金, lifting the gold from 6i to 7h, next to where the king will stand. It is the first of the three Yagura pieces to settle."
-          },
-          "marks": {
-            "last": "7h",
-            "boxes": [
-              "7h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6i7h",
             "5a4a",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "後手は△４一玉。こちらは▲６九玉です。玉を一つ左へ動かします。矢倉の玉は最終的に８八へ入るので、少しずつ歩かせます。",
-            "en": "Gote plays △4一玉. Sente plays ▲6九玉, moving the king one square left. A Yagura king ends on 8h, so it walks there a step at a time."
-          },
-          "marks": {
-            "last": "6i",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5i6i",
             "7c7d",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "後手は△７四歩。こちらは▲６七金です。５八の金を６七へ上げます。７七に銀が入ったとき、すぐ右隣で支える金です。",
-            "en": "Gote plays △7四歩. Sente plays ▲6七金, lifting the gold from 5h to 6g. When the silver arrives on 7g, this gold stands beside it as support."
-          },
-          "marks": {
-            "last": "6g",
-            "boxes": [
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5h6g",
             "6a5b",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "後手は△５二金。こちらは▲７七銀です。６八の銀を７七へ進め、７六の歩の真後ろに置きます。７八の金、７七の銀、６七の金がそろって矢倉の骨組みができました。",
-            "en": "Gote plays △5二金. Sente plays ▲7七銀, moving the silver from 6h to 7g, directly behind the pawn on 7f. With gold on 7h, silver on 7g and gold on 6g, the Yagura frame is complete."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7h",
-              "7g",
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6h7g",
             "4b3c",
-            "8h7i"
-          ],
-          "text": {
-            "ja": "後手は△３三銀。こちらは▲７九角です。８八は玉の入る場所なので、そこにいる角を７九へ下げます。６八の銀が上がっているので、７九が空いています。",
-            "en": "Gote plays △3三銀. Sente plays ▲7九角. The king is going to 8h, so the bishop there retreats to 7i, which the silver had already vacated."
-          },
-          "marks": {
-            "last": "7i",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "8h7i",
             "2b3a",
-            "3g3f"
-          ],
-          "text": {
-            "ja": "後手は△３一角。こちらは▲３六歩です。３筋の歩を一つ進めます。次に３七へ上がる銀の前に歩を置いて、銀を支える形を作る準備です。",
-            "en": "Gote plays △3一角. Sente plays ▲3六歩, advancing the third-file pawn. It prepares to put a pawn in front of the silver that is about to go up to 3g, so the silver is supported."
-          },
-          "marks": {
-            "last": "3f",
-            "boxes": [
-              "3g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "3g3f",
             "4c4d"
           ],
           "text": {
-            "ja": "後手の△４四歩で、相矢倉の基本図になりました。先手は矢倉の骨組みができ、角は７九にいます。ここから角をぶつける形に進みます。",
-            "en": "Gote's △4四歩 reaches the basic position of a Yagura mirror. Sente has the Yagura frame and the bishop on 7i. From here the game heads toward the bishop face-off."
-          },
-          "marks": {
-            "last": "4d",
-            "boxes": [
-              "7g",
-              "7h",
-              "6g"
-            ]
+            "ja": "おたがいに矢倉の壁ができました。",
+            "en": "Both sides have built their Yagura wall."
           }
         },
         {
           "moves": [
-            "4h3g"
+            "4h3g",
+            "3a6d"
           ],
           "ask": {
-            "ja": "角はあとで４六へ出て、後手の角と向かい合います。そのとき後ろから支える駒を、先に用意する手はどれですか？",
-            "en": "Your bishop will later go to ４六 to face Gote's. Which move prepares a piece to support it there from behind?"
+            "ja": "右の銀を、さっき歩がいたマスへ上げてください。",
+            "en": "Move your right silver up to the square the pawn has left."
           },
           "text": {
-            "ja": "▲３七銀。４八の銀を３七へ上げます。この銀は、のちに４六へ出る角を後ろから守る駒です。脇システムの準備になる一手で、角を向かい合わせる前に必ず入れておきます。",
-            "en": "▲3七銀 lifts the silver from 4h to 3g. This silver guards the bishop that will come out to 4f, so it is the preparation for the Waki System and is played before the bishops face each other."
-          },
-          "marks": {
-            "last": "3g",
-            "arrows": [
-              "3g4f"
+            "ja": "相手の角が、まん中へ出てきました。",
+            "en": "Their bishop steps out to the middle."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角の道を右下へたどって、最初に当たるあなたの駒をタップしよう。",
+              "en": "Follow this bishop’s line down to the right. Tap the first piece of yours on it."
+            },
+            "squares": [
+              "3g"
             ],
-            "boxes": [
-              "4f"
-            ]
+            "done": {
+              "ja": "銀です。そのすぐ後ろの道には、飛車もいます。",
+              "en": "The silver. And your rook stands on the same line behind it."
+            }
           }
         },
         {
           "moves": [
-            "3a6d",
             "7i4f"
           ],
-          "text": {
-            "ja": "後手は△６四角と角を出してきました。こちらは▲４六角と、７九の角を４六まで出して正面から対抗します。３七の銀が４六の角を守っているので、角を取られても取り返せます。これで脇システムの形、角が向かい合った局面です。",
-            "en": "Gote brings the bishop out with △6四角. Sente meets it head on with ▲4六角, moving the bishop from 7i to 4f. The silver on 3g guards the bishop on 4f, so if it is taken, Sente can recapture. This is the Waki System position, with the bishops facing each other."
+          "ask": {
+            "ja": "自分の角も同じ斜めの道に出して、相手の角を止めてください。銀に支えてもらいましょう。",
+            "en": "Put your own bishop on the same diagonal and stop theirs. Let the silver support it."
           },
-          "marks": {
-            "last": "4f",
-            "arrows": [
-              "4f6d"
+          "text": {
+            "ja": "角と角が向かい合いました。これが脇システムの形です。",
+            "en": "The bishops face each other. This is the shape of the Waki System."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角が取られたとき、取り返せる味方を二枚タップしよう。",
+              "en": "If they take your bishop, two of your pieces can take back. Tap both."
+            },
+            "squares": [
+              "3g",
+              "4g"
             ],
-            "boxes": [
+            "done": {
+              "ja": "銀と歩です。だから、あわてて取り合わなくても大丈夫。",
+              "en": "The silver and a pawn. So there is no need to rush."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5b4c",
+            "6i7i",
+            "4a3a",
+            "7i8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "にらみ合ったまま、玉を家へ運びます。まず一歩横へ。",
+              "en": "Keep staring and bring your king home. First one step sideways."
+            },
+            "3": {
+              "ja": "壁の後ろの席に座りましょう。",
+              "en": "Sit down behind the wall."
+            }
+          },
+          "text": {
+            "ja": "矢倉が完成しました。",
+            "en": "Your Yagura is finished."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "にらみ合っている二枚の角をタップしよう。",
+              "en": "Tap the two bishops that stare at each other."
+            },
+            "squares": [
               "4f",
               "6d"
-            ]
+            ],
+            "done": {
+              "ja": "覚えよう：角ににらまれたら、銀で支えてにらみ返す。",
+              "en": "Remember: when a bishop stares at you, support yours with a silver and stare back."
+            }
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 2,
+          "moves": [
+            "3g2f",
+            "6d2h+"
+          ],
+          "kind": "deviation",
           "text": {
-            "ja": "覚えることは三つです。一、相矢倉の途中で▲３七銀と上げ、△６四角に▲４六角と角をぶつける。二、そのあとは矢倉囲いを組み合って、端歩を突き合う。三、駒組みが終わったら、先手のほうから角を換えて棒銀の形にする。",
-            "en": "Three things to remember. One: during a Yagura mirror, play ▲3七銀 and answer △6四角 with ▲4六角 to face the bishops. Two: after that both sides build their castles and push the edge pawns. Three: when the setup is finished, Sente is the one to trade bishops and switch to a Bogin attack."
-          },
-          "marks": {
-            "boxes": [
-              "4f",
-              "3g"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "長所は、角の交換を先手から選べることと、後手が先に換えれば先手が手得になることです。短所は、角が向かい合っている間は両方に気を配る必要があることと、角を換える前に棒銀に組むと、後手から換えられて△４七角を打ち込まれやすいことです。次の章で、後手から換える場合と、換えずに組み合う場合を見ます。",
-            "en": "The strengths are that Sente can choose when to trade the bishops, and that if Gote trades first, Sente gains a tempo. The weaknesses are that both players must watch the bishops while they face each other, and that setting up Bogin before the trade lets Gote trade first and drop a bishop on 4g. The next chapters show Gote trading right away and both sides continuing to build."
-          },
-          "marks": {
-            "boxes": [
-              "4f"
-            ]
+            "ja": "銀が逃げて道が開いたので、飛車をただで取られました。",
+            "en": "The silver ran away and opened the line. Your rook is gone for nothing."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "後手から角を換えてきたら",
-        "en": "When Gote trades the bishops first"
+        "ja": "相手が先に取ったら、銀が進む",
+        "en": "They take first, your silver steps up"
       },
       "side": "sente",
       "kind": "opening",
@@ -370,43 +225,143 @@
             "4c4d",
             "4h3g",
             "3a6d",
-            "7i4f"
+            "7i4f",
+            "6d4f"
           ],
           "text": {
-            "ja": "角を向かい合わせた局面です。ここで後手が△４六角と角を換えてきた場合を見ます。結論から言うと、この角交換は先手に得があります。",
-            "en": "Here is the face-to-face position. Suppose Gote trades bishops at once with △4六角. In short, this trade favors Sente."
-          },
-          "marks": {
-            "boxes": [
-              "4f",
-              "6d"
-            ]
+            "ja": "にらみ合ったところで、相手がすぐに角を取ってきました。",
+            "en": "You faced each other, and they took your bishop at once."
           }
         },
         {
           "moves": [
-            "6d4f",
-            "3g4f"
+            "3g4f",
+            "4d4e"
           ],
+          "ask": {
+            "ja": "取り返すと同時に、攻めの駒が前へ進む取り方をしてください。",
+            "en": "Take back in the way that also moves an attacker forward."
+          },
+          "text": {
+            "ja": "銀が前へ出ました。相手は、歩で追い払おうとしています。",
+            "en": "The silver has moved up. They try to chase it away with a pawn."
+          }
+        },
+        {
+          "moves": [
+            "4f4e",
+            "5b4c"
+          ],
+          "ask": {
+            "ja": "この歩を守っている駒はいますか？　いなければ、いただきましょう。",
+            "en": "Does anything protect this pawn? If not, take it."
+          },
+          "text": {
+            "ja": "歩をただで取りました。相手の手に歩がないので、銀はすぐには追われません。",
+            "en": "A pawn for free. They hold no pawn in hand, so they cannot chase the silver at once."
+          }
+        },
+        {
+          "moves": [
+            "6i7i",
+            "8d8e",
+            "7i8h"
+          ],
+          "ask": {
+            "ja": "欲ばらずに、玉を家へ運びます。一歩横へ。",
+            "en": "Do not get greedy. Bring the king home: one step sideways."
+          },
           "asks": {
-            "1": {
-              "ja": "歩でも取り返せる場面です。角を取り戻しながら、攻めの駒を一段前へ出すにはどうしますか？",
-              "en": "A pawn could also recapture here. How do you regain the bishop and bring an attacker one rank forward at the same time?"
+            "2": {
+              "ja": "そして、壁の後ろの席へ。",
+              "en": "And then to the seat behind the wall."
             }
           },
           "text": {
-            "ja": "△４六角、▲同銀。お互いに角を持ち駒にしましたが、先手の銀はすでに４六まで出ています。後手の形はまだ手つかずなので、後手が一手損をした形です。",
-            "en": "After △4六角 and ▲同銀 both players hold a bishop, but Sente's silver has already advanced to 4f while Gote has made no matching move. Gote has effectively lost a tempo."
-          },
-          "marks": {
-            "last": "4f",
-            "boxes": [
-              "4f"
-            ]
+            "ja": "玉は家の中。銀は前へ出て、歩も一枚得です。",
+            "en": "The king is home, the silver is up the board, and you are a pawn ahead."
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の交換のおかげで、前まで出られた駒をタップしよう。",
+              "en": "Tap the piece that got this far thanks to the bishop trade."
+            },
+            "squares": [
+              "4e"
+            ],
+            "done": {
+              "ja": "覚えよう：角は相手に取らせて、銀で取り返す。",
+              "en": "Remember: let them take the bishop first, and take back with the silver."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
           "moves": [
+            "4g4f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩で取り返したので、銀は後ろに残りました。前へ出る機会を一つのがしています。",
+            "en": "You took back with the pawn, so the silver stays behind. You missed a free step forward."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "4f3g"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩をこわがって銀を引いたので、進んだ一歩がむだになりました。",
+            "en": "You were afraid of the pawn and went back. The step you had gained is lost."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "自分から取るのは、銀を放すとき",
+        "en": "Take first when you want to free the silver"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d",
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "4h3g",
+            "3a6d",
+            "7i4f",
             "5b4c",
             "6i7i",
             "4a3a",
@@ -422,191 +377,24 @@
             "9c9d"
           ],
           "text": {
-            "ja": "△４三金、▲７九玉、△３一玉、▲８八玉、△２二玉と、お互いに矢倉に組みます。先手は▲２六歩から▲２五歩、△８五歩と進め、さらに端歩を突き合って、攻めに入る前の準備を終えます。",
-            "en": "Both sides now build the Yagura: △4三金, ▲7九玉, △3一玉, ▲8八玉, △2二玉. Sente plays ▲2六歩 and ▲2五歩, Gote answers △8五歩, and then both push their edge pawns to finish preparing before any attack."
-          },
-          "marks": {
-            "last": "9d",
-            "boxes": [
-              "8h",
-              "2b",
-              "2e"
-            ]
+            "ja": "今度の相手は、角を取らずに待っています。よい指し方です。おたがいに組み終わりました。",
+            "en": "This opponent waits and does not take the bishop. That is well played. Both sides have finished building."
           }
         },
         {
-          "moves": [
-            "B*6a"
-          ],
-          "ask": {
-            "ja": "持ち角を後手陣の奥に打ちます。今すぐは取られず、飛車に追われても８三へ成って逃げられる場所はどこですか？",
-            "en": "Drop the bishop in hand deep in Gote's camp. Where is it safe for now and able to escape by promoting on ８三 if the rook chases it?"
-          },
-          "text": {
-            "ja": "▲６一角。持ち駒の角を、後手の陣の奥に打ち込みます。ねらいは少し分かりにくいですが、後手の駒組みに角の利きを残しておくことにあります。もし△６二飛と取りに来るなら、▲８三角成で馬が作れます。",
-            "en": "▲6一角 drops the bishop in hand deep into Gote's camp. The aim is not obvious at first: it keeps a bishop working inside Gote's formation. If Gote tries to catch it with △6二飛, ▲8三角成 makes a promoted bishop."
-          },
-          "marks": {
-            "last": "6a",
-            "boxes": [
-              "6a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7c6d",
-            "3f3e",
-            "3d3e",
-            "4f3e",
-            "P*3d",
-            "2e2d"
-          ],
-          "asks": {
-            "1": {
-              "ja": "６一の角は敵陣に残り、４六の銀も出番を待っています。その銀が前へ進める道をこじ開けてください。",
-              "en": "The bishop on ６一 remains in enemy territory, and the silver on ４六 is waiting its turn. Force open a path for that silver."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角を支えているために、攻めに出られない駒をタップしよう。",
+              "en": "One piece cannot join the attack, because it supports your bishop. Tap it."
             },
-            "5": {
-              "ja": "銀が歩に追われました。引かずに飛車の筋でも戦いを起こし、攻めをつなぐ手はどれですか？",
-              "en": "A pawn is chasing your silver. Which move keeps the attack going by opening a second fight on the rook's file instead of retreating?"
-            }
-          },
-          "text": {
-            "ja": "△６四銀、▲３五歩、△同歩、▲同銀、△３四歩、▲２四歩。早繰り銀に似た攻めです。銀を３五へ出し、後手が３四の歩で追い返そうとしても、▲２四歩の継ぎ歩で攻めがつながります。",
-            "en": "△6四銀, ▲3五歩, △同歩, ▲同銀, △3四歩, ▲2四歩. The attack looks like Hayakurigin. Sente pushes the silver to 3e, and when Gote tries to drive it back with a pawn on 3d, ▲2四歩 keeps the attack connected."
-          },
-          "marks": {
-            "last": "2d",
-            "arrows": [
-              "3e3d"
+            "squares": [
+              "3g"
             ],
-            "boxes": [
-              "3e",
-              "2d"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3d3e",
-            "2d2c+"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀は取られましたが、飛車の前の歩が敵陣に届くところまで来ています。王手で攻めを続けてください。",
-              "en": "The silver is gone, but the pawn in front of your rook is ready to enter enemy territory. Continue the attack with check."
+            "done": {
+              "ja": "銀です。飛車の前へ出す攻め（棒銀）に使うなら、先に角を片づけます。",
+              "en": "The silver. To send it up in front of the rook (Climbing Silver), settle the bishops first."
             }
-          },
-          "text": {
-            "ja": "△３五歩に▲２三歩成。銀を取られても、と金を作る手が厳しく残ります。△同金は▲４三角成で金を取れます。後手の金を支える駒が外れるからです。",
-            "en": "After △3五歩, ▲2三歩成 still makes a promoted pawn, even though Sente lost the silver. If Gote takes with △同金, ▲4三角成 wins a gold, because the pieces protecting that gold have come loose."
-          },
-          "marks": {
-            "last": "2c",
-            "boxes": [
-              "2c",
-              "6a"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "角を向かい合わせたまま組む",
-        "en": "Building while the bishops stay facing"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "8c8d",
-            "7i6h",
-            "3c3d",
-            "6g6f",
-            "7a6b",
-            "5g5f",
-            "5c5d",
-            "3i4h",
-            "3a4b",
-            "4i5h",
-            "4a3b",
-            "6i7h",
-            "5a4a",
-            "5i6i",
-            "7c7d",
-            "5h6g",
-            "6a5b",
-            "6h7g",
-            "4b3c",
-            "8h7i",
-            "2b3a",
-            "3g3f",
-            "4c4d",
-            "4h3g",
-            "3a6d",
-            "7i4f"
-          ],
-          "text": {
-            "ja": "角が向かい合った局面にもう一度戻ります。後手が角交換をせず、お互いに組み続ける流れを調べます。",
-            "en": "Back to the face-to-face position. This time Gote does not trade, and both sides keep building."
-          },
-          "marks": {
-            "boxes": [
-              "4f",
-              "6d"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5b4c",
-            "6i7i",
-            "4a3a",
-            "7i8h",
-            "3a2b",
-            "2g2f",
-            "6b7c",
-            "2f2e",
-            "8d8e"
-          ],
-          "text": {
-            "ja": "△４三金、▲７九玉、△３一玉、▲８八玉、△２二玉、▲２六歩、△７三銀、▲２五歩、△８五歩。お互いに矢倉囲いが完成しました。角が向かい合っているので、手順は手損を出さないように進みます。",
-            "en": "△4三金, ▲7九玉, △3一玉, ▲8八玉, △2二玉, ▲2六歩, △7三銀, ▲2五歩, △8五歩. Both castles are done. With the bishops still facing, the moves keep tempo in mind."
-          },
-          "marks": {
-            "last": "8e",
-            "boxes": [
-              "8h",
-              "2e"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "1g1f",
-            "1c1d",
-            "9g9f",
-            "9c9d"
-          ],
-          "ask": {
-            "ja": "囲いができたので、端の歩を突き合います。後手玉に近い側で先に声をかける手はどれですか？",
-            "en": "With the castles done, both sides meet the edge pawns. Which move asks the question first on the side nearer Gote's king?"
-          },
-          "text": {
-            "ja": "▲１六歩、△１四歩、▲９六歩、△９四歩。矢倉が完成したら端歩を突き合います。先手の狙いは、将来この端から後手の囲いを崩すことです。",
-            "en": "▲1六歩, △1四歩, ▲9六歩, △9四歩. Once the castles are done, the edge pawns are pushed. Sente's plan is to break Gote's castle from the edge later on."
-          },
-          "marks": {
-            "last": "9d",
-            "boxes": [
-              "1f",
-              "9f"
-            ]
           }
         },
         {
@@ -616,148 +404,150 @@
             "3g2f"
           ],
           "ask": {
-            "ja": "３七の銀は、４六の角を支える役目に縛られています。その役目をなくして棒銀に出るには、まずどの手ですか？",
-            "en": "The silver on ３七 is tied to supporting the bishop on ４六. Which move ends that duty so the silver can go out as in Bogin?"
+            "ja": "相手の角を取って、銀を自由にしてください。",
+            "en": "Take their bishop and set your silver free."
+          },
+          "asks": {
+            "2": {
+              "ja": "銀を、飛車の前の歩のすぐ後ろへ出しましょう。",
+              "en": "Move the silver right behind the pawn in front of your rook."
+            }
           },
           "text": {
-            "ja": "先手から▲６四角と角を換え、△同銀に▲２六銀と棒銀に構えます。これが脇システムを選んだ側の本命の攻めです。端歩を前もって突いてあるので、棒銀が走りやすくなっています。",
-            "en": "▲6四角, △同銀, ▲2六銀. The basic attacking plan of the Waki System is for Sente to trade the bishops and then form a Bougin. The edge pawns pushed earlier make that Bougin easier to run."
-          },
-          "marks": {
-            "last": "2f",
-            "arrows": [
-              "2f2e"
-            ],
-            "boxes": [
-              "2f"
-            ]
+            "ja": "棒銀の形になりました。おたがいの手に角があります。",
+            "en": "Now it is a Climbing Silver. Each side holds a bishop."
           }
         },
         {
           "moves": [
             "B*6i",
-            "1f1e",
+            "1f1e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角を打って、成った角の「馬」を作ろうとしています。受けずに攻めます。右端の歩をぶつけてください。",
+              "en": "They drop the bishop and want a horse, a promoted bishop. Attack instead of defending: push your right edge pawn into theirs."
+            }
+          },
+          "text": {
+            "ja": "端の攻めのほうが、玉に近い所で起きています。",
+            "en": "Your attack at the edge is closer to a king than theirs."
+          }
+        },
+        {
+          "moves": [
             "1d1e",
             "2f1e"
           ],
           "asks": {
             "1": {
-              "ja": "後手は４七の歩を狙って角を打ってきました。受けに回らず、先に突き合っておいた歩から攻めるにはどうしますか？",
-              "en": "Gote has dropped a bishop aimed at the pawn on ４七. How do you attack instead of defending, using the pawns you pushed earlier?"
+              "ja": "歩を取られました。銀で取り返して、端へ出てください。",
+              "en": "They took the pawn. Take back with the silver and step to the edge."
             }
           },
           "text": {
-            "ja": "△６九角、▲１五歩、△同歩、▲同銀。後手が角を打って応戦しても、構わず端から仕掛けます。▲１五歩に△同歩と取らせ、銀で取り返すのが要点です。銀と香の交換になり駒損ですが、これで端が開きます。",
-            "en": "△6九角, ▲1五歩, △同歩, ▲同銀. Even if Gote answers by dropping a bishop, Sente attacks the edge anyway. The point is to let Gote take ▲1五歩 and then recapture with the silver. This is a silver-for-lance trade that costs material, but it opens the edge."
-          },
-          "marks": {
-            "last": "1e",
-            "boxes": [
-              "1e",
-              "6i"
-            ]
+            "ja": "銀が端に出ました。",
+            "en": "The silver has reached the edge."
           }
         },
         {
           "moves": [
             "1a1e",
             "1i1e",
-            "6i4g+",
-            "L*1i"
+            "P*1c"
           ],
           "asks": {
-            "3": {
-              "ja": "馬を作られましたが、攻めを急ぎます。手に入れた駒を使い、１五の香を後ろから支えてください。",
-              "en": "Gote has made a horse, but you press on. Use the piece you just captured to back up the lance on １五."
+            "1": {
+              "ja": "香に銀を取られました。香で取り返しましょう。",
+              "en": "A lance took your silver. Take back with your lance."
             }
           },
           "text": {
-            "ja": "△１五香に▲同香。続く△４七角成には▲１九香と打ち、端に香を二枚重ねます。後手も馬を作りましたが、先手は端攻めを続けられます。",
-            "en": "△1五香, ▲同香, △4七角成, ▲1九香. Sente drops the lance back on the edge and stacks the lances for an edge attack. Gote has made a promoted bishop too, but Sente's edge attack continues."
-          },
-          "marks": {
-            "last": "1i",
-            "boxes": [
-              "1e",
-              "1i",
-              "4g"
-            ]
+            "ja": "銀と香の交換です。相手は歩を打って、あなたの香を止めました。",
+            "en": "A silver for a lance. They drop a pawn to stop yours."
           }
         },
         {
           "moves": [
-            "P*1c",
-            "P*1b"
+            "P*1b",
+            "2b3a"
           ],
-          "asks": {
-            "1": {
-              "ja": "端の攻めは１三の歩で止められました。その歩の裏側へ持ち駒を使い、守りを乱す急所はどこですか？",
-              "en": "The pawn on １三 has stopped your edge attack. Where behind it can you use a piece in hand to disrupt the defense?"
-            }
+          "ask": {
+            "ja": "その歩の一つ奥に、手の歩を打ってください。",
+            "en": "Drop your pawn one square behind that pawn."
           },
           "text": {
-            "ja": "△１三歩には、▲１二歩と打ち込むのが手筋です。△同玉、▲１三香成、△同桂、▲１四歩と進めて攻め続けます。形勢はまだ難しい戦いです。",
-            "en": "Against △1三歩, the usual trick is the pawn drop ▲1二歩. Sente continues with △同玉, ▲1三香成, △同桂, ▲1四歩. The position is still a difficult fight."
+            "ja": "次に成る歩です。相手の玉は、こわくなって逃げました。",
+            "en": "This pawn will promote next. Their king got scared and ran."
+          }
+        },
+        {
+          "moves": [
+            "1b1a+",
+            "6i4g+"
+          ],
+          "ask": {
+            "ja": "歩を進めて、成ってください。",
+            "en": "Push the pawn and promote."
           },
-          "marks": {
-            "last": "1b",
-            "boxes": [
-              "1b",
-              "1c"
-            ]
+          "text": {
+            "ja": "と金ができました。相手も馬を作りましたが、あなたの玉からは遠い所です。",
+            "en": "You have a tokin. They made a horse too, but it is far from your king."
+          }
+        },
+        {
+          "moves": [
+            "1a2a",
+            "3a2a"
+          ],
+          "ask": {
+            "ja": "と金の隣に桂がいます。取ってください。",
+            "en": "A knight stands next to your tokin. Take it."
+          },
+          "text": {
+            "ja": "と金と桂を交換しました。",
+            "en": "You traded the tokin for a knight."
+          }
+        },
+        {
+          "moves": [
+            "1e1c+"
+          ],
+          "ask": {
+            "ja": "端に残っている歩を香で取って、成ってください。",
+            "en": "Take the last pawn on the edge with your lance and promote."
+          },
+          "text": {
+            "ja": "端が破れて、成った香が玉に迫っています。覚えよう：銀を使いたいときは、先に角を換える。",
+            "en": "The edge is broken, and a promoted lance closes in on the king. Remember: trade bishops first when you need the silver."
           }
         }
       ],
       "variations": [
         {
-          "from": 2,
+          "from": 1,
           "moves": [
-            "3g2f"
+            "3g2f",
+            "6d4f",
+            "4g4f",
+            "B*4g"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "角を換える前に銀を２六へ出す手順は、先に角を換える形より悪くなります。後手から角を換えられ、持ち駒の角を打ち込まれるからです。",
-            "en": "Pushing the silver to 2f before trading bishops is worse than trading first. Gote can start the trade and then drop the captured bishop in."
-          },
-          "steps": [
-            {
-              "moves": [
-                "6d4f",
-                "4g4f",
-                "B*4g"
-              ],
-              "text": {
-                "ja": "△４六角、▲同歩、△４七角。取った角を４七に打たれました。この角は△３六角成の馬になり、先手の飛車を苦しめます。",
-                "en": "After △4六角 and ▲同歩, Gote drops the bishop on 4g with △4七角. It can become a promoted bishop on 3f with △3六角成 and trouble Sente's rook."
-              },
-              "marks": {
-                "last": "4g",
-                "arrows": [
-                  "4g3f"
-                ],
-                "boxes": [
-                  "4g"
-                ]
-              }
-            }
-          ]
+            "ja": "先に銀を出しても指せます。ただ、角を交換されて、空いた所に角を打たれます。受ける手間が増えます。",
+            "en": "You can send the silver first. But they trade bishops and drop theirs into the gap, and you have more to defend."
+          }
         },
         {
-          "from": 0,
+          "from": 5,
           "moves": [
-            "5b4c",
-            "2g2f",
-            "4a3a",
-            "2f2e",
-            "3a2b",
-            "3g2f",
-            "6b7c",
-            "7h6h",
-            "8d8e",
-            "6i7h"
+            "4g4f",
+            "6i3f+"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "脇システムに片矢倉を取り入れると、藤井流早囲いと呼ばれます。玉を７八、金を６八と６七に置く形です。普通の矢倉より少し薄い代わりに、一手少なく囲えるので、手損が痛い脇システムに向いています。",
-            "en": "Combining the Waki System with the Katagura castle is called Fujii-style Hayagakoi. The king goes to 7h with golds on 6h and 6g. Katagura is less solid than the normal Yagura but takes one move fewer, which suits the Waki System, where tempo matters."
+            "ja": "歩を守ろうとしたので、もう一つの歩を取られて、馬を作られました。端の攻めも止まっています。",
+            "en": "You tried to save one pawn. They took another and made a horse, and your attack at the edge stands still."
           }
         }
       ]

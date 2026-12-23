@@ -6,21 +6,21 @@
     "矢倉"
   ],
   "title": {
-    "ja": "雀刺し：端に戦力を集めて矢倉を崩す",
-    "en": "Suzume-zashi: gather force on the edge to break the Yagura"
+    "ja": "雀刺し：端の一マスに全員集合",
+    "en": "The Sparrow Strike: everyone at one edge square"
   },
   "intro": {
-    "ja": "雀刺しは、飛車・角・桂・香を端に集中させて、矢倉囲いを横から崩す攻め方です。矢倉24手組から囲いを完成させ、端歩を突き合う形と端の位を取る形それぞれの仕掛けを、一手ずつ盤で確かめます。",
-    "en": "Suzume-zashi gathers rook, bishop, knight and lance on the edge file to break a Yagura from the side. From the 24-move formation you finish the castles, then play the attack for both cases, the exchanged edge pawns and the edge post, move by move."
+    "ja": "雀刺し（すずめざし）は、香、飛車、角、そして銀か桂を、矢倉の端の一マスに向けて並べる攻めです。矢倉の金と銀は、端までは守れません。人数を数えて、足りたら突き破りましょう。",
+    "en": "The Sparrow Strike (雀刺し) points lance, rook, bishop and a silver or knight at one square on the edge of a Yagura. The golds and silvers of that castle do not reach the edge. Count your pieces, and when you have enough, break through."
   },
   "check": {
     "question": {
-      "ja": "端を突き合った形と、端の位を取れた形では、端攻めの主役の駒がどう違いますか？",
-      "en": "How does the main edge attacker differ between the exchanged edge pawns and the edge post?"
+      "ja": "端を攻めます。相手が端の歩を突いて受けてきたら、銀と桂のどちらを使いますか？",
+      "en": "You attack the edge. If they answer with their edge pawn, do you use the silver or the knight?"
     },
     "answer": {
-      "ja": "突き合った形では▲１五歩から銀を使い、わざと銀香交換にして端を破ります。位を取れた形では銀ではなく桂を２五へ跳ね、▲１三桂成と成り捨てて突破します。",
-      "en": "With exchanged edge pawns, the silver goes first from ▲1五歩, and the silver-for-lance trade is accepted to break through. With the post taken, the knight jumps to 2e instead and breaks through with the ▲1三桂成 sacrifice."
+      "ja": "銀です。歩がぶつかる所へ銀が出て、香と交換します。相手が受けずに歩を伸ばせたときは、桂が跳びます。",
+      "en": "The silver. It steps to the square where the pawns meet and trades itself for the lance. If they let your pawn advance, the knight jumps instead."
     }
   },
   "references": [
@@ -34,290 +34,78 @@
   "chapters": [
     {
       "title": {
-        "ja": "雀刺しの狙いと、囲いの完成まで",
-        "en": "The idea of Suzume-zashi and finishing both castles"
+        "ja": "矢倉の端は、だれが守っている？",
+        "en": "Who guards the edge of a Yagura?"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "雀刺しは、飛車・角・香に銀か桂を加えて、矢倉囲いの端の１筋へ戦力を集める攻め方です。矢倉は端が弱いので、一点に集中すると一気に崩せます。この章では初手から一手ずつ、お互いに矢倉を組み、先手が端歩を突いて狙いを示すところまで進めます。",
-            "en": "Suzume-zashi, the Sparrow Strike, gathers rook, bishop and lance plus a silver or a knight on the first file to break the edge of a Yagura. The edge is the Yagura's weak spot, so a concentrated attack there can break it at once. This chapter goes from move one, move by move: both sides build a Yagura and Sente pushes the edge pawn to show the plan."
-          }
-        },
-        {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "端を攻めるのは、囲いができてからです。角の利きを開き、銀が７七へ出る場所も作る手はどれですか？",
-            "en": "The edge attack comes after the castle. Which move opens the bishop's diagonal and makes room for a silver on ７七?"
-          },
-          "text": {
-            "ja": "最初の手は▲７六歩です。７筋の歩を突いて角の斜めの道を開き、７七の銀が上がる場所も空けます。矢倉はこの一手から始まります。",
-            "en": "▲7六歩 pushes the seventh-file pawn. It opens the bishop's diagonal and empties 7g, the square the silver will use. Every Yagura starts with this move."
-          },
-          "marks": {
-            "last": "7f",
-            "boxes": [
-              "7g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "7g7f",
             "8c8d",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "後手は△８四歩と飛車先の歩を突きました。こちらは▲６八銀。７九の銀を６八へ上げます。この銀は７七へ進む銀で、７九を空けておくと、あとで角を７九へ下げられます。",
-            "en": "Gote pushes its rook pawn with △8四歩. Sente plays ▲6八銀, lifting the silver from 7i to 6h. It is heading for 7g, and emptying 7i lets the bishop retreat there later."
-          },
-          "marks": {
-            "last": "6h",
-            "arrows": [
-              "6h7g"
-            ],
-            "boxes": [
-              "7i"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "7i6h",
             "3c3d",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "後手は△３四歩と角道を開けました。こちらは▲６六歩。６筋の歩を突いて角の道を自分で止め、角交換を避けます。６七が空くので、金の入る場所もできます。",
-            "en": "Gote opens its bishop line with △3四歩. Sente answers with ▲6六歩, which blocks its own bishop diagonal so the bishops are not traded. It also empties 6g, the square for a gold."
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6g6f",
             "7a6b",
-            "5g5f"
-          ],
-          "text": {
-            "ja": "後手は△６二銀。こちらは▲５六歩です。中央の歩を一つ進めて、７・６・５筋の歩が横に並ぶ壁を作ります。矢倉囲いの前面を固める歩です。",
-            "en": "Gote plays △6二銀. Sente plays ▲5六歩, advancing the central pawn so that the pawns on files 7, 6 and 5 stand side by side. This front wall protects the Yagura."
-          },
-          "marks": {
-            "last": "5f",
-            "boxes": [
-              "7f",
-              "6f",
-              "5f"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5g5f",
             "5c5d",
-            "3i4h"
-          ],
-          "text": {
-            "ja": "後手は△５四歩。こちらは▲４八銀です。右の銀を３九から一つ上げます。この銀は、のちに３七へ上がって攻めの主役になります。",
-            "en": "Gote plays △5四歩. Sente plays ▲4八銀, lifting the right silver one square from 3i. It will later go up to 3g and take the lead in the attack."
-          },
-          "marks": {
-            "last": "4h",
-            "arrows": [
-              "4h3g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "3i4h",
             "3a4b",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "後手は△４二銀。こちらは▲５八金です。右の金を５八へ寄せます。この金はあとで６七へ上がり、矢倉の金の一枚になります。",
-            "en": "Gote plays △4二銀. Sente plays ▲5八金, shifting the right gold to 5h. Later it climbs to 6g and becomes one of the Yagura's two golds."
-          },
-          "marks": {
-            "last": "5h",
-            "arrows": [
-              "5h6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "4i5h",
             "4a3b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "後手は△３二金。こちらは▲７八金です。６九の金を７八へ上げ、玉の左隣に置きます。矢倉囲いの金銀三枚のうち、最初に決まる駒です。",
-            "en": "Gote plays △3二金. Sente plays ▲7八金, lifting the gold from 6i to 7h, next to where the king will stand. It is the first of the three Yagura pieces to settle."
-          },
-          "marks": {
-            "last": "7h",
-            "boxes": [
-              "7h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6i7h",
             "5a4a",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "後手は△４一玉。こちらは▲６九玉です。玉を一つ左へ動かします。矢倉の玉は最終的に８八へ入るので、少しずつ歩かせます。",
-            "en": "Gote plays △4一玉. Sente plays ▲6九玉, moving the king one square left. A Yagura king ends on 8h, so it walks there a step at a time."
-          },
-          "marks": {
-            "last": "6i",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5i6i",
             "7c7d",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "後手は△７四歩。こちらは▲６七金です。５八の金を６七へ上げます。７七に銀が入ったとき、すぐ右隣で支える金です。",
-            "en": "Gote plays △7四歩. Sente plays ▲6七金, lifting the gold from 5h to 6g. When the silver arrives on 7g, this gold stands beside it as support."
-          },
-          "marks": {
-            "last": "6g",
-            "boxes": [
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5h6g",
             "6a5b",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "後手は△５二金。こちらは▲７七銀です。６八の銀を７七へ進め、７六の歩の真後ろに置きます。７八の金、７七の銀、６七の金がそろって矢倉の骨組みができました。",
-            "en": "Gote plays △5二金. Sente plays ▲7七銀, moving the silver from 6h to 7g, directly behind the pawn on 7f. With gold on 7h, silver on 7g and gold on 6g, the Yagura frame is complete."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7h",
-              "7g",
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6h7g",
             "4b3c",
-            "8h7i"
-          ],
-          "text": {
-            "ja": "後手は△３三銀。こちらは▲７九角です。８八は玉の入る場所なので、そこにいる角を７九へ下げます。６八の銀が上がっているので、７九が空いています。",
-            "en": "Gote plays △3三銀. Sente plays ▲7九角. The king is going to 8h, so the bishop there retreats to 7i, which the silver had already vacated."
-          },
-          "marks": {
-            "last": "7i",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "8h7i",
             "2b3a",
-            "3g3f"
-          ],
-          "text": {
-            "ja": "後手は△３一角。こちらは▲３六歩です。３筋の歩を一つ進めて、３七を空けます。あとでここに銀か桂が入り、端攻めに加わります。",
-            "en": "Gote plays △3一角. Sente plays ▲3六歩, advancing the third-file pawn and emptying 3g. Later a silver or a knight will use that square to join the edge attack."
-          },
-          "marks": {
-            "last": "3f",
-            "boxes": [
-              "3g"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "3g3f",
             "4c4d"
           ],
           "text": {
-            "ja": "後手の△４四歩で、相矢倉の基本図になりました。先手は矢倉の骨組みができ、角は７九にいます。ここから雀刺しを目指して、まず囲いを仕上げます。",
-            "en": "Gote's △4四歩 reaches the basic position of a Yagura mirror. Sente has the Yagura frame and the bishop on 7i. From here Sente aims for the Sparrow Strike and finishes the castle first."
-          },
-          "marks": {
-            "last": "4d",
-            "boxes": [
-              "7g",
-              "7h",
-              "6g"
-            ]
+            "ja": "おたがいに矢倉の壁ができました。先に玉を家へ入れて、それから端を攻めます。",
+            "en": "Both walls are up. First you bring your king home, then you attack the edge."
           }
         },
         {
           "moves": [
-            "7i6h"
+            "7i6h",
+            "5b4c"
           ],
           "ask": {
-            "ja": "７九の角が、玉の通り道をふさいでいます。道を空けながら、利きを１三の端まで伸ばす手はどれですか？",
-            "en": "The bishop on ７九 blocks the king's path. Which move clears it and stretches the bishop's reach all the way to the edge at １三?"
+            "ja": "玉の通り道にいる角を、一つ動かしてください。壁の銀の右斜め後ろです。",
+            "en": "The bishop blocks the king’s path. Move it one step, behind the wall silver, diagonally to its right."
           },
           "text": {
-            "ja": "▲６八角。７九の角を６八へ寄せます。玉の通り道の７九を空ける手で、６八の角は５七・４六・３五・２四と斜めに伸びて、遠く１三の端まで利きが届きます。",
-            "en": "▲6八角 moves the bishop from 7i to 6h. It clears 7i for the king's path, and from 6h the bishop's diagonal runs through 5g, 4f, 3e and 2d all the way to 1c on the edge."
-          },
-          "marks": {
-            "last": "6h",
-            "arrows": [
-              "6h1c"
-            ],
-            "boxes": [
-              "7i"
-            ]
+            "ja": "角の道が、相手の端まで届きました。",
+            "en": "Your bishop now sees all the way to their edge."
           }
         },
         {
           "moves": [
-            "5b4c",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "後手は△４三金。こちらは▲７九玉です。玉を一つ左へ進めます。角がどいたので、玉が通れます。",
-            "en": "Gote plays △4三金. Sente plays ▲7九玉, moving the king one square left. The bishop has stepped aside, so the king can pass."
-          },
-          "marks": {
-            "last": "7i",
-            "arrows": [
-              "7i8h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "6i7i",
             "3a4b",
             "2g2f"
           ],
-          "text": {
-            "ja": "後手は△４二角。こちらは▲２六歩です。飛車の前の歩を一つだけ進めます。２五は空けたままにして、あとで桂が跳ねる場所を残します。",
-            "en": "Gote plays △4二角. Sente plays ▲2六歩, pushing the pawn in front of the rook one square only. 2e stays empty so a knight can jump there later."
+          "ask": {
+            "ja": "玉を一歩、横へ。",
+            "en": "One step sideways with the king."
           },
-          "marks": {
-            "last": "2f",
-            "boxes": [
-              "2e"
-            ]
+          "asks": {
+            "2": {
+              "ja": "飛車の前の歩を、一つだけ進めてください。その先は、あとで桂も使うマスです。",
+              "en": "Push the pawn in front of your rook one square only. The knight may want the next square later."
+            }
+          },
+          "text": {
+            "ja": "守りと攻めを、交互に進めています。",
+            "en": "You build defence and attack in turns."
           }
         },
         {
@@ -325,86 +113,75 @@
             "4a3a",
             "7i8h"
           ],
-          "text": {
-            "ja": "後手は△３一玉。こちらは▲８八玉です。玉が８八に入り、先手の矢倉が完成しました。",
-            "en": "Gote plays △3一玉. Sente plays ▲8八玉 and the king enters 8h: Sente's Yagura is complete."
+          "asks": {
+            "1": {
+              "ja": "玉を、壁の後ろの席に座らせましょう。",
+              "en": "Seat the king behind the wall."
+            }
           },
-          "marks": {
-            "last": "8h",
-            "boxes": [
-              "8h",
-              "7h",
-              "7g",
-              "6g"
-            ]
+          "text": {
+            "ja": "あなたの矢倉が完成しました。",
+            "en": "Your Yagura is finished."
           }
         },
         {
           "moves": [
-            "3a2b"
-          ],
-          "text": {
-            "ja": "後手は△２二玉と入って、後手の矢倉も完成です。雀刺しは端を攻める戦法なので、後手玉が２二まで入っているほど端が破れたときの効き目が大きくなります。",
-            "en": "Gote plays △2二玉 and its Yagura is complete too. The Sparrow Strike attacks the edge, so a Gote king already on 2b makes a broken edge all the more dangerous."
-          },
-          "marks": {
-            "last": "2b",
-            "boxes": [
-              "1c"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "3a2b",
             "1g1f"
           ],
-          "ask": {
-            "ja": "両方の矢倉が完成しました。これから戦力を集める筋で、最初の合図になる手はどれですか？",
-            "en": "Both Yagura castles are finished. On the file where your forces will gather, which move gives the first signal?"
+          "asks": {
+            "1": {
+              "ja": "相手の玉も家に入りました。端の歩を一つ進めて、攻めの合図を出してください。",
+              "en": "Their king is home too. Push your edge pawn one square: the signal to attack."
+            }
           },
           "text": {
-            "ja": "▲１六歩。端の歩を一つ突きます。雀刺しの第一歩で、端に戦力を集める合図です。後手の答えは二通りで、△１四歩と突き合う場合と、受けずに▲１五歩と位を取らせる場合があります。以降の章で順に見ます。",
-            "en": "▲1六歩 pushes the edge pawn one square. This is the first step of the Sparrow Strike and the signal that the pieces will gather on the edge. Gote can answer in two ways: △1四歩, matching the pawn, or leaving it so that Sente takes the position with ▲1五歩. The next chapters follow both."
-          },
-          "marks": {
-            "last": "1f",
-            "arrows": [
-              "1f1e"
-            ],
-            "boxes": [
-              "1e"
-            ]
+            "ja": "目標は、相手の端の歩がいるマスです。",
+            "en": "Your target is the square where their edge pawn stands."
           }
         },
         {
-          "text": {
-            "ja": "覚えることは三つです。一、狙いは矢倉の端で、飛車・角・香に銀か桂を加えて１筋へ集める。二、先に矢倉を完成させ、▲１六歩から仕掛ける。三、後手が端を突き合えば銀から、端の位が取れれば桂から攻める。",
-            "en": "Three things to remember. One: the target is the edge of the Yagura, and rook, bishop and lance plus a silver or knight gather on the first file. Two: finish your own Yagura first and start with ▲1六歩. Three: if Gote matches the edge pawn, attack with the silver; if you can take the edge position, attack with the knight."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "その歩を守っている相手の駒を、三枚タップしよう。",
+              "en": "Tap the three pieces that protect that pawn."
+            },
+            "squares": [
+              "1a",
+              "2a",
+              "2b"
+            ],
+            "done": {
+              "ja": "香、桂、玉。覚えよう：矢倉の金と銀は、端まで届かない。",
+              "en": "Lance, knight, king. Remember: the golds and silvers of a Yagura do not reach the edge."
+            }
           },
           "marks": {
             "boxes": [
-              "1e",
               "1c"
             ]
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 1,
+          "moves": [
+            "6i5h"
+          ],
+          "kind": "deviation",
           "text": {
-            "ja": "長所は、狙いが端の一点にはっきりしていて、矢倉の端の弱さを直接突けることです。短所は、端攻めが通らないと戦力が端に偏って中央が手薄になることと、銀や桂を捨てる駒損の攻めなので、相手が正しく受けると苦しくなることです。受ける側は、早めに端歩を受けたり、香や桂を端に使わせないようにします。",
-            "en": "Its strength is a clear single target, the weak edge of the Yagura. Its weaknesses are that if the edge attack fails, the force is lopsided on the edge and the centre is thin, and that it sacrifices a silver or knight, so correct defence leaves Sente in trouble. The defender can answer the edge pawn early and keep the lance and knight from reaching the edge."
-          },
-          "marks": {
-            "boxes": [
-              "1e"
-            ]
+            "ja": "玉を反対へ動かしたので、戦いが起きるまん中に出てしまいました。",
+            "en": "You moved the king the other way, into the middle, where the fight will be."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "端歩を突き合う形：銀から仕掛ける",
-        "en": "Both sides push the edge pawn: attack with the silver first"
+        "ja": "銀を渡して、端の道を空ける",
+        "en": "Give a silver, open the edge"
       },
       "side": "sente",
       "kind": "opening",
@@ -448,15 +225,8 @@
             "1c1d"
           ],
           "text": {
-            "ja": "△１四歩と端歩を受けた形です。この形で攻めに使う駒は、飛車・角・銀・香の四枚です。",
-            "en": "Gote has answered △1四歩. Here the attackers are four pieces: rook, bishop, silver and lance."
-          },
-          "marks": {
-            "last": "1d",
-            "boxes": [
-              "1d",
-              "1f"
-            ]
+            "ja": "相手は端の歩を突き返してきました。このときは、銀を使います。",
+            "en": "They answered with their own edge pawn. In that case you use the silver."
           }
         },
         {
@@ -470,80 +240,63 @@
             "2h1h"
           ],
           "ask": {
-            "ja": "四枚のうち、４八の一枚だけがまだ攻めに加わっていません。端に近い側へ使う手はどれですか？",
-            "en": "Of the four attackers, only the one on ４八 has not joined in. Which move sends it toward the edge?"
+            "ja": "右の銀を、端のほうへ斜めに上げてください。",
+            "en": "Move your right silver diagonally up, toward the edge."
           },
           "asks": {
+            "2": {
+              "ja": "飛車の前の歩を、もう一つ進めます。銀の席を空けるためです。",
+              "en": "Push the pawn in front of your rook once more, to free a seat for the silver."
+            },
             "4": {
-              "ja": "このあと飛車を１八へ回し、端の攻めを縦に重ねます。その前に立つ駒を、先にどこまで進めておきますか？",
-              "en": "Next the rook will swing to １八 to stack the edge attack vertically. How far do you first advance the piece that stands in front of it?"
+              "ja": "次は端です。香を一つ上げてください。",
+              "en": "Now the edge. Move your lance up one square."
+            },
+            "6": {
+              "ja": "香の真後ろへ、飛車を回しましょう。",
+              "en": "Swing your rook right behind the lance."
             }
           },
           "text": {
-            "ja": "▲３七銀、△７三銀、▲２五歩、△８五歩、▲１七香、△６四銀、▲１八飛。香車を１七に上げ、その真後ろへ飛車を回します。香の背後に飛車が控える二段ロケットが、雀刺し独特の組み方です。",
-            "en": "▲3七銀, △7三銀, ▲2五歩, △8五歩, ▲1七香, △6四銀, ▲1八飛. The lance steps up to 1g and the rook slides in right behind it. This two-stage rocket on the edge file is the signature shape of Suzume-zashi."
-          },
-          "marks": {
-            "last": "1h",
-            "arrows": [
-              "1h1g"
-            ],
-            "boxes": [
-              "1g",
-              "1h"
-            ]
+            "ja": "香の後ろに飛車。二段ロケットです。",
+            "en": "A rook behind a lance: a rocket with two stages."
           }
         },
         {
           "moves": [
             "9c9d",
-            "3g2f"
+            "3g2f",
+            "8a7c"
           ],
           "asks": {
             "1": {
-              "ja": "３七の駒は、まだ端の戦いに届いていません。１五に利く位置まで進めてください。",
-              "en": "The piece on ３七 cannot reach the edge battle yet. Bring it to a square from which it covers １五."
+              "ja": "銀を、端の歩がぶつかるマスに届く所まで上げてください。",
+              "en": "Bring the silver up to where it reaches the square on which the edge pawns will meet."
             }
           },
           "text": {
-            "ja": "△９四歩、▲２六銀。銀も二筋へ回して端攻めの仲間に入れます。角も遠く１三へ斜めに利いていて、端の一点に飛・角・銀・香が向かう形になりました。",
-            "en": "△9四歩, ▲2六銀. The silver also comes over to the 2nd file to join the edge attack. The bishop eyes 1c from far away along its diagonal, so rook, bishop, silver and lance all aim at the same corner."
-          },
-          "marks": {
-            "last": "2f",
-            "arrows": [
-              "6h1c"
-            ],
-            "boxes": [
-              "2f",
-              "1g",
-              "1h"
-            ]
+            "ja": "全員がそろいました。",
+            "en": "Everyone is in place."
           }
         },
         {
-          "moves": [
-            "8a7c",
-            "1f1e",
-            "1d1e",
-            "2f1e"
-          ],
-          "asks": {
-            "1": {
-              "ja": "飛車・角・銀・香の四枚が端に向きました。攻めの口火を切る手はどれですか？",
-              "en": "The rook, bishop, silver and lance all point at the edge. Which move opens the attack?"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のマスで取り返せる味方は、歩のほかに三枚。後ろの飛車も入れてタップしよう。",
+              "en": "Besides the pawn, three of your pieces can fight for the marked square. Tap them, with the rook at the back."
             },
-            "3": {
-              "ja": "取り返せる駒は二つあります。あとで開いた筋を一気に走る駒を残すなら、どちらで取りますか？",
-              "en": "Two pieces can recapture. Which one do you use if you want to save the piece that can later run along the opened file?"
+            "squares": [
+              "2f",
+              "1g",
+              "1h"
+            ],
+            "done": {
+              "ja": "銀、香、飛車です。角は、もっと奥のマスを見ています。",
+              "en": "Silver, lance and rook. The bishop looks at a square further in."
             }
           },
-          "text": {
-            "ja": "△７三桂に、▲１五歩、△同歩、▲同銀。ここで▲同香と取りたくなりますが、先に銀を使うのが大事な点です。",
-            "en": "After △7三桂 comes ▲1五歩, △同歩, ▲同銀. Taking with the lance looks natural, but spending the silver first is the point."
-          },
           "marks": {
-            "last": "1e",
             "boxes": [
               "1e"
             ]
@@ -551,31 +304,112 @@
         },
         {
           "moves": [
+            "1f1e",
+            "1d1e"
+          ],
+          "ask": {
+            "ja": "端の歩をぶつけて、始めましょう。",
+            "en": "Push the edge pawn into theirs. Here we go."
+          },
+          "text": {
+            "ja": "歩を取られました。取り返せる駒は、銀と香です。",
+            "en": "They took it. The silver or the lance can take back."
+          }
+        },
+        {
+          "moves": [
+            "2f1e",
             "1a1e",
             "1g1e"
           ],
+          "ask": {
+            "ja": "先に使うのは、渡してもよいほうの駒です。それで歩を取ってください。",
+            "en": "First use the piece you are willing to give away. Take the pawn with it."
+          },
+          "asks": {
+            "2": {
+              "ja": "銀を香に取られました。今度は香で取り返しましょう。",
+              "en": "A lance took the silver. Now take back with your lance."
+            }
+          },
           "text": {
-            "ja": "△同香、▲同香。銀と香の交換で駒の価値では損ですが、１筋が開きました。端攻めでは銀より香のほうが動かしやすいので、わざと銀を渡しているのです。１三へは飛・角・香が利き、後手に受けがありません。",
-            "en": "△同香, ▲同香. Silver for lance is a loss on paper, but the edge file is now open. In an edge attack the lance is the more useful piece, so the silver is given up on purpose. Rook, bishop and lance all hit 1c, and Gote has no defence."
+            "ja": "銀と香の交換です。相手の端から、香がいなくなりました。",
+            "en": "A silver for a lance. Their edge has lost its lance."
+          }
+        },
+        {
+          "moves": [
+            "P*1c"
+          ],
+          "text": {
+            "ja": "相手は歩を打って受けました。守りは玉と桂の二枚です。",
+            "en": "They defend with a pawn. King and knight protect it: two guards."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "このマスを攻めている味方を、後ろの駒も入れて三枚タップしよう。",
+              "en": "Tap your three attackers of this square. Count the one behind as well."
+            },
+            "squares": [
+              "1e",
+              "1h",
+              "6h"
+            ],
+            "done": {
+              "ja": "香、飛車、角。三対二です。",
+              "en": "Lance, rook, bishop. Three against two."
+            }
           },
           "marks": {
-            "last": "1e",
-            "arrows": [
-              "1e1c",
-              "6h1c"
-            ],
             "boxes": [
-              "1e",
-              "1h"
+              "1c"
             ]
+          }
+        },
+        {
+          "moves": [
+            "1e1c+",
+            "2a1c",
+            "6h1c+"
+          ],
+          "ask": {
+            "ja": "足りています。香で飛び込んで、成ってください。",
+            "en": "You have enough. Jump in with the lance and promote."
+          },
+          "asks": {
+            "2": {
+              "ja": "桂に取られました。遠くの角で取り返して、成りましょう。",
+              "en": "The knight took it. Take back with the bishop from far away and promote."
+            }
+          },
+          "text": {
+            "ja": "角が馬（成った角）になり、玉のすぐ隣です。覚えよう：端は、三対二になったら突っ込む。",
+            "en": "Your bishop became a horse, a promoted bishop, right beside the king. Remember: at the edge, three against two means go in."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 4,
+          "moves": [
+            "1g1e",
+            "P*1c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "香で取ったので、すぐに歩で止められました。銀も飛車も、後ろで待ったままです。",
+            "en": "You took with the lance, and a pawn stops you at once. The silver and the rook are left waiting."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "端の位を取る形：桂を跳ねて成り捨てる",
-        "en": "Taking the edge post: jump the knight and sacrifice it"
+        "ja": "端の歩を伸ばせたら、桂を跳ねる",
+        "en": "Edge pawn far forward? Jump the knight"
       },
       "side": "sente",
       "kind": "opening",
@@ -616,22 +450,16 @@
             "7i8h",
             "3a2b",
             "1g1f",
-            "6b7c",
-            "1f1e"
+            "6b7c"
           ],
           "text": {
-            "ja": "後手が端歩を受けなかったので、▲１五歩と一筋の位を取れました。ここまでの手順は、▲１六歩の後に△７三銀、▲１五歩です。",
-            "en": "Gote ignored the edge, so Sente could play ▲1五歩 and take the post on the 1st file: after ▲1六歩 came △7三銀 and ▲1五歩."
-          },
-          "marks": {
-            "last": "1e",
-            "boxes": [
-              "1e"
-            ]
+            "ja": "今度の相手は、端の歩に答えず、銀を上げました。",
+            "en": "This opponent ignores the edge pawn and moves a silver."
           }
         },
         {
           "moves": [
+            "1f1e",
             "8d8e",
             "2i3g",
             "7c6d",
@@ -639,80 +467,219 @@
             "9c9d",
             "2h1h"
           ],
+          "ask": {
+            "ja": "では、端の歩をもう一つ進めてください。",
+            "en": "Then push the edge pawn one more square."
+          },
           "asks": {
-            "1": {
-              "ja": "端の位を取ったので、銀を出さなくても攻められます。のちに２五へ跳べる駒を近づけてください。",
-              "en": "You hold the advanced position on the edge, so the attack works without the silver. Bring up the piece that can later jump to ２五."
+            "2": {
+              "ja": "銀のかわりに桂を使います。右の桂を、まん中のほうへ跳ねましょう。",
+              "en": "This time the knight does the work instead of the silver. Jump your right knight toward the centre."
             },
-            "5": {
-              "ja": "端の香は一段上がりました。その背後から縦の力を加えるには、どの大駒をどう使いますか？",
-              "en": "The edge lance has stepped up. Which major piece adds force from behind it, and how?"
+            "4": {
+              "ja": "香を一つ上げて、飛車の席を空けてください。",
+              "en": "Move the lance up one square and free a seat for the rook."
+            },
+            "6": {
+              "ja": "飛車を、香の真後ろへ。",
+              "en": "The rook goes right behind the lance."
             }
           },
           "text": {
-            "ja": "△８五歩、▲３七桂、△６四銀、▲１七香、△９四歩、▲１八飛。位を取った形では、銀ではなく桂を端に使います。飛・角・桂・香の四枚が１三を狙います。",
-            "en": "△8五歩, ▲3七桂, △6四銀, ▲1七香, △9四歩, ▲1八飛. With the post secured, the knight, not the silver, joins the edge attack, and rook, bishop, knight and lance all aim at 1c."
-          },
-          "marks": {
-            "last": "1h",
-            "boxes": [
-              "3g",
-              "1g",
-              "1h"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "二筋の歩を五段目へ進めずに残してあるのも小さな工夫です。次に桂が２五へ跳ねるための空きを作っておきます。",
-            "en": "Leaving the 2nd file pawn on 2f is a small detail too: it keeps 2e empty for the knight to jump to next."
-          },
-          "marks": {
-            "arrows": [
-              "3g2e"
-            ],
-            "boxes": [
-              "2f",
-              "2e"
-            ]
+            "ja": "歩、香、飛車が一列に並び、角も端を見ています。",
+            "en": "Pawn, lance and rook stand in one line, and the bishop watches the edge too."
           }
         },
         {
           "moves": [
             "8a7c",
-            "3g2e"
+            "3g2e",
+            "3c2d"
           ],
-          "text": {
-            "ja": "△７三桂に▲２五桂。銀取りに見えますが、本当の狙いは端の突破です。",
-            "en": "After △7三桂, ▲2五桂. It looks like it attacks the silver, but the real goal is to break the edge."
+          "asks": {
+            "1": {
+              "ja": "桂を、端に近いほうへ跳ねてください。壁の銀に当たります。",
+              "en": "Jump the knight toward the edge side. It hits the silver in the wall."
+            }
           },
-          "marks": {
-            "last": "2e",
-            "arrows": [
-              "2e1c"
-            ],
-            "boxes": [
-              "2e"
-            ]
+          "text": {
+            "ja": "銀は逃げました。でも、桂の本当のねらいは端です。",
+            "en": "The silver ran away. But the knight really wants the edge."
           }
         },
         {
           "moves": [
-            "3c2d",
             "2e1c+"
+          ],
+          "ask": {
+            "ja": "桂で端の歩を取って、成ってください。取られてもかまいません。",
+            "en": "Take the edge pawn with your knight and promote. You do not mind losing it."
+          },
+          "text": {
+            "ja": "王手です。相手は、玉、桂、銀、香のどれかで取ります。",
+            "en": "Check. They can take with the king, the knight, the silver or the lance."
+          }
+        },
+        {
+          "moves": [
+            "2a1c",
+            "1e1d"
           ],
           "asks": {
             "1": {
-              "ja": "銀は２四へ逃げましたが、狙いは銀ではなく端です。桂を渡してでも、王手で突破口を開いてください。",
-              "en": "The silver escaped to ２四, but the real target is the edge. Open a breach with check, even at the cost of the knight."
+              "ja": "桂で取ってきました。伸ばしておいた歩で、その桂を追ってください。",
+              "en": "They took with the knight. Chase that knight with the pawn you pushed up earlier."
             }
           },
           "text": {
-            "ja": "△２四銀に、いきなり▲１三桂成。桂は取られても、端が破れればすぐ取り返せます。",
-            "en": "Against △2四銀, ▲1三桂成 at once. The knight may be lost, but breaking the edge wins it back soon."
+            "ja": "歩の後ろには、香と飛車がいます。",
+            "en": "Lance and rook stand behind the pawn."
+          }
+        },
+        {
+          "moves": [
+            "1c2e",
+            "1d1c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂が前へ逃げました。歩を進めて、成ってください。",
+              "en": "The knight jumped away. Push the pawn and promote."
+            }
+          },
+          "text": {
+            "ja": "と金ができて、王手です。",
+            "en": "You have a tokin, and it is check."
+          }
+        },
+        {
+          "moves": [
+            "2b3a",
+            "2f2e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。目の前に残った桂を、歩で取ってください。",
+              "en": "The king runs. A knight is left in front of your pawn. Take it."
+            }
+          },
+          "text": {
+            "ja": "渡した桂を取り返し、と金も残りました。覚えよう：端の歩が五段目まで伸びたら、桂で飛び込む。",
+            "en": "You got a knight back and kept the tokin. Remember: when your edge pawn reaches the middle row, jump in with the knight."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "1e1d",
+            "1c1d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "先に歩をぶつけたので、歩で取られ、桂の飛び込む相手がいなくなりました。",
+            "en": "You pushed the pawn first. A pawn took it, and the knight has nothing left to jump on."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "2d1c",
+            "1e1d",
+            "1c1d",
+            "1g1d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀で取るのが、相手のよい受けです。それでも歩と香で押していけば、端の戦いは続きます。",
+            "en": "Taking with the silver is their best defence. Even so, pawn and lance keep pushing, and the fight at the edge goes on."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "玉が先に逃げたら",
+        "en": "If the king runs first"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d",
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "7i6h",
+            "5b4c",
+            "6i7i",
+            "3a4b",
+            "2g2f",
+            "4a3a",
+            "7i8h",
+            "3a2b",
+            "1g1f",
+            "1c1d",
+            "4h3g",
+            "6b7c",
+            "2f2e",
+            "8d8e",
+            "1i1g",
+            "7c6d",
+            "2h1h",
+            "9c9d",
+            "3g2f",
+            "8a7c",
+            "1f1e",
+            "1d1e",
+            "2f1e",
+            "2b3a"
+          ],
+          "text": {
+            "ja": "２章と同じ攻めです。でも今度の相手は、銀を取らずに玉を逃がしました。よい受けです。",
+            "en": "The same attack as in chapter 2. But this opponent leaves the silver alone and moves the king away. Good defence."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉が離れました。印のマスをまだ守っている相手の駒を、二枚タップしよう。",
+              "en": "The king has left. Tap the two pieces that still guard the marked square."
+            },
+            "squares": [
+              "1a",
+              "2a"
+            ],
+            "done": {
+              "ja": "香と桂だけ。守りの玉がいなくなった分、端は弱くなりました。",
+              "en": "Only the lance and the knight. Without the king, the edge is weaker."
+            }
           },
           "marks": {
-            "last": "1c",
             "boxes": [
               "1c"
             ]
@@ -720,54 +687,70 @@
         },
         {
           "moves": [
-            "2d1c",
-            "1e1d"
+            "1e1d",
+            "1a1d",
+            "1g1d"
           ],
+          "ask": {
+            "ja": "攻めを続けます。銀をもう一つ前へ進めて、香に取らせましょう。",
+            "en": "Keep attacking. Step the silver forward once more and let the lance take it."
+          },
           "asks": {
-            "1": {
-              "ja": "後手の銀が端に引き出されました。桂を取り返しに行くより、位を生かしてその銀を攻める手はどれですか？",
-              "en": "Gote's silver has been pulled to the edge. Which move uses your advanced edge position to attack it?"
+            "2": {
+              "ja": "来ました。あなたの香で取り返してください。",
+              "en": "It did. Take back with your lance."
             }
           },
           "text": {
-            "ja": "△１三銀、▲１四歩と、取られた桂に構わず追撃します。",
-            "en": "After △1三銀, ▲1四歩 keeps pressing and ignores the lost knight."
-          },
-          "marks": {
-            "last": "1d",
-            "boxes": [
-              "1d"
-            ]
+            "ja": "また銀と香の交換です。香と飛車が、端に並んでいます。",
+            "en": "Again a silver for a lance. Your lance and rook rule the edge."
           }
         },
         {
           "moves": [
-            "1c1d",
-            "1g1d"
+            "P*1c",
+            "1d1c+"
           ],
-          "text": {
-            "ja": "△１四銀、▲同香。端をじわじわ攻めて、先手が指しやすい展開です。後手には△１三歩や△１二歩などの粘りがまだ残るので、ここから先は棋書で確認しておきましょう。",
-            "en": "△1四銀, ▲同香. Sente keeps grinding the edge and is more comfortable. Gote still has resources such as △1三歩 or △1二歩, so the continuation is worth checking in a book."
+          "asks": {
+            "1": {
+              "ja": "歩で受けてきました。２章と同じです。香で飛び込んで、成ってください。",
+              "en": "They defend with a pawn, as in chapter 2. Jump in with the lance and promote."
+            }
           },
-          "marks": {
-            "last": "1d",
-            "boxes": [
-              "1d",
-              "1h"
-            ]
+          "text": {
+            "ja": "守りは桂の一枚だけです。",
+            "en": "Only the knight guards this square."
+          }
+        },
+        {
+          "moves": [
+            "2a1c",
+            "6h1c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂に取られました。角で取り返して、成りましょう。",
+              "en": "The knight took it. Take back with the bishop and promote."
+            }
+          },
+          "text": {
+            "ja": "馬ができて、端はからっぽです。覚えよう：玉が逃げたら、守りが一枚減った所を続けて攻める。",
+            "en": "You have a horse, and the edge is empty. Remember: when the king runs, keep hitting the place it stopped guarding."
           }
         }
       ],
       "variations": [
         {
-          "from": 5,
+          "from": 1,
           "moves": [
-            "1c2d",
-            "2f2e"
+            "1e2f",
+            "1a1g+",
+            "1h1g"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "▲１四歩に△同銀と取らず、△２四銀と逃げる変化です。そこで▲２五歩と突くのが厳しく、△同銀なら▲１三歩成で端が破れます。",
-            "en": "Instead of taking on 1d, Gote can retreat the silver with △2四銀. ▲2五歩 is then severe: if Gote takes with the silver, ▲1三歩成 breaks the edge."
+            "ja": "銀を引いたので、相手の香が走ってきました。香と香の交換で、攻めの勢いが止まります。",
+            "en": "You pulled the silver back, and their lance came running. The lances are traded and your attack loses its force."
           }
         }
       ]

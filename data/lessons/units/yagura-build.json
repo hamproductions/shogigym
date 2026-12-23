@@ -6,21 +6,21 @@
     "矢倉"
   ],
   "title": {
-    "ja": "矢倉囲い：初手から組み、相手に合わせて手順を変える",
-    "en": "Yagura castle: build from move one and adapt the order"
+    "ja": "矢倉の組み方：相手を見て順番を決める",
+    "en": "Building a Yagura: let your opponent decide the order"
   },
   "intro": {
-    "ja": "矢倉囲いは、金二枚と銀一枚を玉の前に並べる居飛車の定番の囲いです。初手から一手ずつ組み、完成形と長所・短所を確かめます。さらに、飛車先を突かれたとき、角道を開けられたとき、後手番のときに手順をどう変えるかを、実際の局面で身につけます。",
-    "en": "The Yagura castle puts two golds and a silver in front of the king and is the standard castle of Ibisha. You build it from move one, step by step, and check its finished shape, strengths and weaknesses. Then you learn on real positions how to change the order when the rook pawn is pushed, when the bishop line is opened, and when you are Gote."
+    "ja": "矢倉（やぐら）の形は、もう知っています。でも実戦の相手は、組み終わるまで待ってくれません。飛車、角、振り飛車。来るものを見て、次に動かす駒を選びましょう。",
+    "en": "You already know the shape of the Yagura castle (矢倉). But a real opponent does not wait until it is finished. A rook, a bishop, a sudden change of plan: look at what comes and choose which piece moves next."
   },
   "check": {
     "question": {
-      "ja": "矢倉の組み手順は、なぜ相手の動きによって変える必要がありますか？",
-      "en": "Why must the order of building a Yagura change with the opponent's moves?"
+      "ja": "角と角が向かい合っています。左の銀を上げる前に、何をしますか？",
+      "en": "The two bishops face each other. What do you do before you raise your left silver?"
     },
     "answer": {
-      "ja": "飛車先の歩の交換や角交換などの隙を作らないためです。例えば飛車先を伸ばされたら、▲６八銀から▲７七銀を急いで飛車先を受けます。",
-      "en": "To avoid leaving a gap such as a rook pawn trade or a bishop trade. For example, when the rook pawn is pushed you hurry ▲6八銀 and ▲7七銀 to cover it."
+      "ja": "歩を一つ進めて、角と角の間をふさぎます。先に銀を動かすと、角を守る駒がいなくなります。",
+      "en": "You push one pawn and close the line between them. If the silver moves first, nothing protects your bishop."
     }
   },
   "references": [
@@ -40,306 +40,49 @@
   "chapters": [
     {
       "title": {
-        "ja": "初手から矢倉囲いを組む",
-        "en": "Build the Yagura castle from move one"
+        "ja": "壁の銀で、飛車をつかまえる",
+        "en": "The wall silver catches a rook"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "矢倉囲いは、金二枚と銀一枚を玉の前に並べる、居飛車の定番の囲いです。上からの攻めには強い一方、横からの攻めには弱さがあります。この章では初手から囲いの完成までを一手ずつ組み、各手の意味を確かめます。手順は目安で、実戦では相手の動きを見て入れ替えます。",
-            "en": "The Yagura castle puts two golds and a silver in front of the king, the standard castle of Ibisha. It holds well against attacks from above and is weaker against attacks from the side. This chapter builds it from move one, one move at a time, with the reason for each. The order is a guide and in a real game you reorder it according to the opponent."
-          }
-        },
-        {
           "moves": [
-            "7g7f",
-            "9c9d"
+            "7g7f"
           ],
           "ask": {
-            "ja": "まだ戦型を決めつけず、角の利きだけ先に通しておきます。どの手から始めますか？",
-            "en": "Do not commit to one opening yet, but let the bishop see out first. Which move does that?"
+            "ja": "角の右斜め前の歩を進めて、銀が通るマスを作ってください。",
+            "en": "Push the pawn diagonally in front of your bishop, on its right. It makes room for a silver."
           },
           "text": {
-            "ja": "▲７六歩。角道を開け、７七へ上がる駒の足場も作ります。最初の一手は矢倉に決めつけず、相手の出方を見る意味もあります。",
-            "en": "▲7六歩 opens the bishop line and supports a piece that later comes to 7g. As the first move it also keeps other plans open until you see the opponent's reply."
-          },
-          "marks": {
-            "last": "7f"
+            "ja": "矢倉の一手目です。",
+            "en": "The first move of a Yagura."
           }
         },
         {
           "moves": [
-            "6i7h",
-            "1c1d"
+            "8c8d",
+            "7i6h"
           ],
-          "ask": {
-            "ja": "左の銀は、あとで中央寄りに置きます。その前に囲いの左端を固める手はどれですか？",
-            "en": "The left silver will later stand closer to the center. Before that, which move firms up the left end of the castle?"
+          "asks": {
+            "1": {
+              "ja": "相手は飛車の前の歩を進めました。左の銀を、まん中のほうへ斜めに上げましょう。",
+              "en": "They push the pawn in front of their rook. Move your left silver diagonally up, toward the centre."
+            }
           },
           "text": {
-            "ja": "▲７八金。左の金を玉のそばへ上げます。これからカニ囲いを経由して組みます。",
-            "en": "▲7八金 lifts the left gold next to the king. From here we go through the Kani shape on the way to Yagura."
-          },
-          "marks": {
-            "last": "7h"
+            "ja": "この銀が、矢倉の壁になります。",
+            "en": "This silver will be the wall of your castle."
           }
         },
         {
           "moves": [
-            "7i6h",
-            "4c4d"
-          ],
-          "ask": {
-            "ja": "左端に上がった金の隣が空いています。守りを横に連ねる手はどれですか？",
-            "en": "The square beside the gold on the left is empty. Which move extends the line of defenders sideways?"
-          },
-          "text": {
-            "ja": "▲６八銀。７九の銀を斜めに上げて、金と並べます。",
-            "en": "▲6八銀 raises the silver from 7i diagonally and lines it up beside the gold."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "4i5h",
-            "6c6d"
-          ],
-          "ask": {
-            "ja": "横に並ぶ守りはまだ二枚です。右側で動いていない守り駒を加える手はどれですか？",
-            "en": "Only two defenders stand in the row so far. Which move adds the one on the right that has not moved yet?"
-          },
-          "text": {
-            "ja": "▲５八金。右の金も上げて、金・銀・金が横に並びます。",
-            "en": "▲5八金 raises the right gold too, so gold, silver and gold stand in a row."
-          },
-          "marks": {
-            "last": "5h",
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5i6i",
-            "7c7d"
-          ],
-          "ask": {
-            "ja": "三枚の守りが並びました。まだ中央にいる玉を、囲いの側へ寄せる手はどれですか？",
-            "en": "Three defenders now stand in a row. Which move brings the king from the center toward the castle?"
-          },
-          "text": {
-            "ja": "▲６九玉。玉を一つ左へ。この金銀金の形がカニ囲いで、ここで攻めに出ることもできます。矢倉に組むなら、ここから金銀の位置を替えていきます。",
-            "en": "▲6九玉 moves the king one square left. This row of gold, silver and gold is the Kani, and one can already attack from here. To reach Yagura, the golds and silver are rearranged from this point."
-          },
-          "marks": {
-            "last": "6i",
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "6g6f",
-            "5c5d"
-          ],
-          "ask": {
-            "ja": "次は５八の金を６七へ使いたいところです。その升を空け、自分の角筋も止める手はどれですか？",
-            "en": "Next you want the gold on ５八 to reach ６七. Which move empties that square and also closes your own bishop's diagonal?"
-          },
-          "text": {
-            "ja": "▲６六歩。６七の金を置く場所を空け、角道を自分の歩で止めます。",
-            "en": "▲6六歩 clears the square for the gold on 6g and stops the bishop line with your own pawn."
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "6h7g",
-            "8c8d"
-          ],
-          "ask": {
-            "ja": "８筋の歩が伸びてきたとき、８六で取り返せる駒を用意しておきます。囲いの要になる一枚をどう動かしますか？",
-            "en": "If Gote's rook pawn comes forward, ８六 should be protected. Which move brings the keystone of the castle up a rank?"
-          },
-          "text": {
-            "ja": "▲７七銀。銀を一段前の７七へ出します。囲いの要になる駒で、８筋から歩を突かれても、この銀が８六を守ってくれます。",
-            "en": "▲7七銀 brings the silver one rank forward to 7g. It is the key piece of the castle, and if a pawn is pushed on the eighth file this silver guards 8f."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5h6g",
-            "6a5b"
-          ],
-          "ask": {
-            "ja": "７七の銀と並ぶ守りがもう一枚必要です。７八の金は玉の横に残すとして、どの手で枠を作りますか？",
-            "en": "The silver on ７七 needs a partner beside it. If the gold on ７八 stays to guard the king's side, which move completes the frame?"
-          },
-          "text": {
-            "ja": "▲６七金。５八の金を６七へ。７七の銀と並べて、外側の枠ができました。あとは玉をこの中へ入れるだけです。",
-            "en": "▲6七金 sends the gold from 5h to 6g, next to the silver on 7g. The outer frame is built; the king only has to enter it."
-          },
-          "marks": {
-            "last": "6g",
-            "boxes": [
-              "7g",
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "8h7i",
-            "4a3b"
-          ],
-          "ask": {
-            "ja": "玉が入る８八を、まだ角がふさいでいます。前の筋は味方の駒で閉じていますが、どこへどかせますか？",
-            "en": "The bishop still occupies ８八, where the king will go. Your own pieces close the lines ahead, so where can it step aside?"
-          },
-          "text": {
-            "ja": "▲７九角。玉が入る８八には角がいるので、角を７九へ引きます。",
-            "en": "▲7九角 retreats the bishop to 7i, because it stands on 8h, the square the king needs."
-          },
-          "marks": {
-            "last": "7i",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7i6h",
-            "5b4c"
-          ],
-          "ask": {
-            "ja": "引いた角が、今度は玉の通り道に立っています。道を空ける手はどれですか？",
-            "en": "The retreated bishop now stands in the king's way. Which move clears the path?"
-          },
-          "text": {
-            "ja": "▲６八角。角をさらに一つ寄せて、玉の通り道を空けます。",
-            "en": "▲6八角 goes further to 6h, which clears a path for the king."
-          },
-          "marks": {
-            "last": "6h",
-            "boxes": [
-              "7i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "6i7i",
-            "3a4b"
-          ],
-          "ask": {
-            "ja": "角が道を譲りました。玉を囲いの入口まで進める手はどれですか？",
-            "en": "The bishop has made way. Which move brings the king to the entrance of the castle?"
-          },
-          "text": {
-            "ja": "▲７九玉。玉が７九へ進みます。",
-            "en": "▲7九玉 moves the king to 7i."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "7i8h",
-            "5a6b"
-          ],
-          "ask": {
-            "ja": "金二枚と銀一枚の枠はもうできています。玉をその内側へ収める最後の一手はどれですか？",
-            "en": "The frame of two golds and a silver is ready. Which last move puts the king inside it?"
-          },
-          "text": {
-            "ja": "▲８八玉で矢倉囲いの完成です。７八と６七の金、７七の銀が玉の前面を覆っています。覚えるのは細かい手順より、この完成形です。長所は上からの攻めに強いこと、短所は、玉の隣の金を玉だけで守っていることから横からの攻めに弱く、端もやや薄いことです。崩すなら、横から金を狙う、端に駒を集めて攻める、玉の真上から攻める、の三通りがあります。",
-            "en": "▲8八玉 completes the Yagura. Golds on 7h and 6g and a silver on 7g cover the front of the king. What you must remember is this finished shape, not the exact order. Its strength is resistance to attacks from above. Its weakness is that only the king protects the gold beside it, so attacks from the side are dangerous and the edge is a little thin. It can be broken by attacking the gold from the side, by gathering pieces on the edge, or by attacking from directly above the king."
-          },
-          "marks": {
-            "last": "8h",
-            "boxes": [
-              "8h",
-              "7h",
-              "7g",
-              "6g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "飛車先を突かれたら▲７七銀",
-        "en": "If the rook pawn is pushed, play ▲7七銀"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "囲いの手順は固定ではありません。相手の動きによって、駒を上げる順を入れ替える必要があります。ここでは相手が飛車先を伸ばしてきた場合を見ます。",
-            "en": "The order of castle moves is not fixed. You reorder the pieces according to what the opponent does. Here the opponent pushes the rook pawn."
-          }
-        },
-        {
-          "moves": [
-            "7g7f",
-            "8c8d"
-          ],
-          "text": {
-            "ja": "先手が▲７六歩と突くと、後手は△８四歩で飛車の前の歩を進めました。次に△８五歩、△８六歩と来られると、歩を取り替えられてしまいます。",
-            "en": "After ▲7六歩 Gote advances the pawn in front of its rook with △8四歩. If it keeps coming with △8五歩 and △8六歩, the pawns get swapped."
-          },
-          "marks": {
-            "last": "8d",
-            "boxes": [
-              "8f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7i6h",
             "8d8e"
           ],
-          "ask": {
-            "ja": "８六を守る駒を、二手で７七へ間に合わせます。金が上がる７八は残しておくとして、一手目はどれですか？",
-            "en": "A piece must reach ７七 in two moves to guard ８六 in time. Leaving ７八 free for the gold, which is the first move?"
-          },
           "text": {
-            "ja": "▲６八銀と、すぐに銀を上げます。このあと後手が△８五歩と進めても、次の銀の一手が間に合います。",
-            "en": "Sente raises the silver at once with ▲6八銀. Even if Gote continues △8五歩, the next silver move is in time."
-          },
-          "marks": {
-            "last": "8e",
-            "boxes": [
-              "7g"
-            ]
+            "ja": "相手の歩が、もう一つ伸びてきました。",
+            "en": "Their pawn comes one step closer."
           }
         },
         {
@@ -347,44 +90,93 @@
             "6h7g"
           ],
           "ask": {
-            "ja": "後手は次に８六へ歩を進めて、交換を狙っています。角は動かさず、一つ上げておいた駒でその升を守る手はどれですか？",
-            "en": "Gote plans to push to ８六 and trade pawns. Leave the bishop alone. Which move guards that square with the piece you have already brought up?"
+            "ja": "その歩の次の行き先を、銀で見張ってください。",
+            "en": "Use your silver to watch the square where that pawn wants to go next."
           },
           "text": {
-            "ja": "▲７七銀で８六のマスに銀の利きが加わりました。△８六歩、▲同歩、△同飛と来ても、▲同銀と飛車をただで取れます。守りの利きを一本足しておけば、相手は歩の交換に出られません。これで安心して囲いを組み続けられます。",
-            "en": "▲7七銀 guards 8f. Even if Gote plays △8六歩, ▲同歩 and △同飛, ▲同銀 takes the rook. Adding protection to 8f like this stops the rook pawn trade. Sente can then build the Yagura calmly."
+            "ja": "壁の銀が、席に着きました。",
+            "en": "The wall silver has taken its seat."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のマスに来た駒を取れる味方を、二枚タップしよう。",
+              "en": "Tap your two pieces that can take whatever lands on the marked square."
+            },
+            "squares": [
+              "7g",
+              "8g"
+            ],
+            "done": {
+              "ja": "歩と銀の二枚です。相手は飛車と歩だけ。",
+              "en": "A pawn and a silver. They only have a pawn and a rook."
+            }
           },
           "marks": {
-            "last": "7g",
             "boxes": [
               "8f"
             ]
+          }
+        },
+        {
+          "moves": [
+            "8e8f",
+            "8g8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "それでもぶつけてきました。まず歩で取ってください。",
+              "en": "They push all the same. Take with your pawn first."
+            }
+          },
+          "text": {
+            "ja": "飛車は、取り返しに来るでしょうか。",
+            "en": "Will the rook dare to take back?"
+          }
+        },
+        {
+          "moves": [
+            "8b8f",
+            "7g8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "来ました。見張りの銀の出番です。",
+              "en": "It does. Now the silver on watch goes to work."
+            }
+          },
+          "text": {
+            "ja": "飛車を取りました。覚えよう：飛車の前の歩が伸びてきたら、壁の銀を急ぐ。",
+            "en": "You won a rook. Remember: when the pawn in front of their rook runs, hurry with the wall silver."
           }
         }
       ],
       "variations": [
         {
-          "from": 3,
+          "from": 2,
           "moves": [
+            "4i5h",
             "8e8f",
             "8g8f",
             "8b8f"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "銀を上げるのが一手遅れた場合ではなく、上げたあとに後手が飛車先を交換にきた場合です。△８六歩と突いて、飛車を動かします。",
-            "en": "This is what happens when Gote tries to trade the rook pawn after the silver has been raised. Gote pushes △8六歩 and brings the rook into play."
+            "ja": "右の金を先に上げたので、飛車が目の前まで来ました。",
+            "en": "You moved the right gold first, and the rook came right up to your camp."
           },
           "steps": [
             {
               "moves": [
-                "7g8f"
+                "P*8g",
+                "8f8g+"
               ],
+              "kind": "deviation",
               "text": {
-                "ja": "△８六同飛と来たところで、▲同銀。銀が飛車を取れます。矢倉に組む途中でも、７七の銀は飛車先の歩の交換を防ぐ役目があります。",
-                "en": "Gote takes with the rook, △8六同飛, and ▲同銀 captures it. Even while the castle is being built, the silver on 7g has the job of stopping the rook pawn trade."
-              },
-              "marks": {
-                "last": "8f"
+                "ja": "歩を打っても、支える駒がいません。相手の飛車が、龍になりました。",
+                "en": "You dropped a pawn, but nothing supports it. Now their rook is a dragon."
               }
             }
           ]
@@ -393,33 +185,43 @@
     },
     {
       "title": {
-        "ja": "角道を開けられたら▲６六歩",
-        "en": "If the bishop line is opened, play ▲6六歩"
+        "ja": "角の道は、銀より先に歩で閉じる",
+        "en": "Pawn first, then silver: close the bishop’s line"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "今度は後手が先に角道を開けてきた場合です。矢倉の駒組みには、角交換を避けるための注意が必要です。",
-            "en": "Now Gote opens the bishop line first. Building a Yagura then requires care to avoid a bishop trade."
-          }
-        },
-        {
           "moves": [
             "7g7f",
             "3c3d"
           ],
           "text": {
-            "ja": "▲７六歩、△３四歩。お互いの角が向かい合いました。このまま不用意に銀を動かすと、角を取られる恐れがあります。",
-            "en": "▲7六歩 and △3四歩 leave the two bishops facing each other. A careless silver move could now lose the bishop."
+            "ja": "今度の相手は、角の道を開けました。角と角が向かい合っています。",
+            "en": "This opponent opened a line for the bishop. The two bishops face each other."
           },
           "marks": {
-            "last": "3d",
             "arrows": [
-              "8h2b"
+              "2b8h"
             ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "もし角を取られたら、取り返せる味方はどれ？　二枚タップしよう。",
+              "en": "If they take your bishop, which two of your pieces can take back? Tap them."
+            },
+            "squares": [
+              "7i",
+              "2h"
+            ],
+            "done": {
+              "ja": "銀と、横に見ている飛車です。銀を上げると、どちらも届かなくなります。",
+              "en": "The silver, and the rook looking along the row. Raise the silver and neither one can."
+            }
           }
         },
         {
@@ -427,42 +229,61 @@
             "6g6f"
           ],
           "ask": {
-            "ja": "角どうしが向かい合い、いつでも交換できる形です。矢倉を落ち着いて組むため、自分から筋を閉じる手はどれですか？",
-            "en": "The bishops face each other and can be traded at any time. To build the Yagura in peace, which move closes the diagonal yourself?"
+            "ja": "銀を上げる前に、歩を一つ使って、角と角の間をふさいでください。",
+            "en": "Before the silver moves, use one pawn to close the line between the bishops."
           },
           "text": {
-            "ja": "▲６六歩と、自分で角道を止めます。角交換を断る手で、矢倉を目指すときの無難な駒組みです。",
-            "en": "▲6六歩 shuts the bishop line yourself. It refuses the bishop trade and is the safe way to continue when aiming for a Yagura."
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6f"
-            ]
+            "ja": "角の道が閉じました。これで銀が動けます。",
+            "en": "The line is closed. Now the silver is free to move."
           }
         },
         {
           "moves": [
             "8c8d",
-            "7i6h",
+            "7i6h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "では、左の銀を、まん中のほうへ斜めに上げてください。",
+              "en": "Now move your left silver diagonally up, toward the centre."
+            }
+          },
+          "text": {
+            "ja": "角は、歩の壁に守られています。",
+            "en": "The pawn wall keeps your bishop safe."
+          }
+        },
+        {
+          "moves": [
             "8d8e",
             "6h7g"
           ],
           "asks": {
-            "3": {
-              "ja": "角道は閉じてありますが、後手は次に８六で歩を交換しようとしています。それを許さない守りを間に合わせてください。",
-              "en": "The bishop's diagonal is closed, but Gote now wants to exchange pawns on ８六. Get a defender there in time to refuse it."
+            "1": {
+              "ja": "飛車の前の歩も伸びてきました。前の章と同じように受けましょう。",
+              "en": "The pawn in front of the rook runs too. Defend as you did in the last chapter."
             }
           },
           "text": {
-            "ja": "そのあと後手が飛車先を伸ばしたら、やはり▲６八銀から▲７七銀と進め、飛車先の交換を防ぎます。じっくり矢倉囲いを組んでいける形です。",
-            "en": "When Gote then pushes the rook pawn, again play ▲6八銀 and ▲7七銀 to stop the pawn trade. From here the Yagura can be built patiently."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
+            "ja": "角の道も飛車の道も、止まりました。",
+            "en": "Bishop and rook are both stopped."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の道を止めた歩と、飛車の道を見張る銀をタップしよう。",
+              "en": "Tap the pawn that stops the bishop and the silver that watches the rook’s file."
+            },
+            "squares": [
+              "6f",
               "7g"
-            ]
+            ],
+            "done": {
+              "ja": "覚えよう：角と角が向かい合ったら、銀より先に歩。",
+              "en": "Remember: when bishops face each other, the pawn moves before the silver."
+            }
           }
         }
       ],
@@ -473,53 +294,397 @@
             "7i6h",
             "2b8h+"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "ここで、いつもの癖で▲６八銀と上げるのは悪手です。△８八角成と角を取られてしまいます。矢倉を組むときは、手順を暗記せず、相手の動きを見て隙を作らないことが大切です。",
-            "en": "Playing ▲6八銀 here out of habit is a mistake. △8八角成 wins the bishop. When building a Yagura, do not rely on a memorised order but watch the opponent and avoid leaving a gap."
+            "ja": "先に銀を上げたので、角をただで取られました。その銀が、飛車の横の道もふさいでいます。",
+            "en": "You moved the silver first and lost the bishop for nothing. That silver also blocks your rook’s view along the row."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "後手番で矢倉に組む：ウソ矢倉",
-        "en": "Building Yagura as Gote: the fake Yagura"
+        "ja": "角は壁の後ろで働く",
+        "en": "The bishop works behind the wall"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d",
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "8d8e"
+          ],
+          "text": {
+            "ja": "金と銀の壁が立ちました。玉はまだ外にいます。",
+            "en": "The wall of golds and silver is up. Your king is still outside."
+          }
+        },
+        {
+          "moves": [
+            "8h7i"
+          ],
+          "ask": {
+            "ja": "玉の席に、まだ角がいます。角を一つ、後ろへ引いてください。",
+            "en": "The bishop still sits on the king’s seat. Pull it back one step."
+          },
+          "text": {
+            "ja": "席が空きました。",
+            "en": "The seat is free."
+          }
+        },
+        {
+          "moves": [
+            "4b3c",
+            "7i6h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "今度は、角が玉の通り道にいます。もう一つ動かして、壁の銀の右斜め後ろに置きましょう。",
+              "en": "Now the bishop is in the king’s way. Move it once more, to the square behind the wall silver, diagonally to its right."
+            }
+          },
+          "text": {
+            "ja": "通り道が空き、角は銀を後ろから支えています。",
+            "en": "The path is clear, and the bishop backs up the silver from behind."
+          }
+        },
+        {
+          "moves": [
+            "2b3a",
+            "6i7i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉を、空いた道へ一歩進めてください。",
+              "en": "Take your king one step along the open path."
+            }
+          },
+          "text": {
+            "ja": "あと一歩です。",
+            "en": "One more step."
+          }
+        },
+        {
+          "moves": [
+            "4c4d",
+            "7i8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉を、壁の後ろの席に座らせましょう。",
+              "en": "Seat the king behind the wall."
+            }
+          },
+          "text": {
+            "ja": "矢倉の完成です。すぐに、相手の攻めが来ます。",
+            "en": "Your Yagura is finished. And here comes the attack."
+          }
+        },
+        {
+          "moves": [
+            "8e8f"
+          ],
+          "text": {
+            "ja": "歩がぶつかりました。相手の飛車と角も、同じマスを狙っています。",
+            "en": "A pawn strikes. Their rook and their bishop aim at the same square."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "このマスを守る味方を数えよう。銀の後ろにいる駒も入れて、三枚タップ。",
+              "en": "Count your guards of this square. Tap three, with the piece behind the silver."
+            },
+            "squares": [
+              "8g",
+              "7g",
+              "6h"
+            ],
+            "done": {
+              "ja": "歩、銀、角。銀が動くと、角の道が開きます。三対三なら受けきれます。",
+              "en": "Pawn, silver, bishop. When the silver moves, the bishop’s line opens. Three against three holds."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "8f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8g8f"
+          ],
+          "ask": {
+            "ja": "数は足りています。まず歩で取ってください。",
+            "en": "You have enough guards. Take with your pawn first."
+          },
+          "text": {
+            "ja": "残りの守りは、銀と角です。",
+            "en": "Silver and bishop are still on guard."
+          }
+        },
+        {
+          "moves": [
+            "3a8f"
+          ],
+          "text": {
+            "ja": "角が飛び込んできました。",
+            "en": "The bishop jumps in."
+          }
+        },
+        {
+          "moves": [
+            "7g8f"
+          ],
+          "ask": {
+            "ja": "前にいる駒で、角を取ってください。",
+            "en": "Take the bishop with your piece in front."
+          },
+          "text": {
+            "ja": "角が手に入りました。",
+            "en": "You have a bishop in hand."
+          }
+        },
+        {
+          "moves": [
+            "8b8f",
+            "6h8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車も来ました。後ろの駒の出番です。",
+              "en": "The rook comes too. Now the piece behind goes to work."
+            }
+          },
+          "text": {
+            "ja": "銀一枚で、飛車と角を取りました。覚えよう：角は、壁の銀の斜め後ろで働く。",
+            "en": "A rook and a bishop for one silver. Remember: the bishop works diagonally behind the wall silver."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 6,
+          "moves": [
+            "7g8f"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀で取るのは、もっとよい手です。このあと攻めてこなければ、銀を壁へ戻しましょう。",
+            "en": "Taking with the silver is even better. If no attack follows, bring it back to the wall."
+          }
+        },
+        {
+          "from": 8,
+          "moves": [
+            "P*8g",
+            "8f6d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を打って守ったので、取れるはずの角に逃げられました。",
+            "en": "You dropped a pawn to defend, and the bishop you could have taken got away."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "飛車が横へ動いたら、矢倉はやめる",
+        "en": "If their rook moves sideways, drop the Yagura"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "6g6f",
+            "8b4b"
+          ],
+          "text": {
+            "ja": "角の道を閉じたら、相手の飛車が横へ動きました。",
+            "en": "You closed the bishop’s line, and their rook moved sideways."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車は、いまどこ？　タップしよう。",
+              "en": "Where is their rook now? Tap it."
+            },
+            "squares": [
+              "4b"
+            ],
+            "done": {
+              "ja": "「振り飛車（ふりびしゃ）」です。矢倉の壁の正面には、もう来ません。",
+              "en": "This is Ranging Rook (振り飛車). It will not come at the front of a Yagura wall."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5i6h"
+          ],
+          "ask": {
+            "ja": "壁は後回しです。玉を、相手の飛車から遠いほうへ、斜めに上げてください。",
+            "en": "Forget the wall for now. Step your king diagonally up, away from their rook."
+          },
+          "text": {
+            "ja": "玉が、戦いの場所から離れ始めました。",
+            "en": "Your king starts to leave the battlefield."
+          }
+        },
+        {
+          "moves": [
+            "5a6b",
+            "6h7h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の玉も反対側へ歩いています。同じ向きに、もう一歩。",
+              "en": "Their king walks to the other side too. One more step the same way."
+            }
+          },
+          "text": {
+            "ja": "玉が、角の隣に着きました。",
+            "en": "Your king has reached the bishop’s side."
+          }
+        },
+        {
+          "moves": [
+            "6b7b",
+            "3i4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "次は攻めにも使う右の銀です。左斜め前へ上げてください。",
+              "en": "Next, the right silver, which will attack later. Move it diagonally up to the left."
+            }
+          },
+          "text": {
+            "ja": "銀が、まん中へ向かう準備をしました。",
+            "en": "The silver is ready to go to the centre."
+          }
+        },
+        {
+          "moves": [
+            "7b8b",
+            "4i5h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "右の金を、玉のほうへ斜めに上げましょう。",
+              "en": "Move your right gold diagonally up, toward the king."
+            }
+          },
+          "text": {
+            "ja": "舟囲いの完成です。横から来る攻めに、金が備えています。",
+            "en": "This is the Boat castle. The gold is ready for attacks from the side."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の右側を守っている金を、二枚タップしよう。",
+              "en": "Tap the two golds that guard the right side of your king."
+            },
+            "squares": [
+              "5h",
+              "6i"
+            ],
+            "done": {
+              "ja": "覚えよう：囲いは、相手の飛車の場所を見て決める。",
+              "en": "Remember: look where their rook stands, then choose your castle."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "5i4h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "玉を反対へ動かしたので、相手の飛車と同じ列に入ってしまいました。",
+            "en": "You moved the king the other way, and now it stands on the same file as their rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "後手の矢倉：まず角で止める",
+        "en": "Yagura as Gote: the bishop holds first"
       },
       "side": "gote",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "2g2f",
+            "3c3d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "今度は後手です。相手は飛車の前を進めました。角の道を開けてください。",
+              "en": "Now you are Gote, the side that moves second. They push in front of their rook. Open a line for your bishop."
+            }
+          },
           "text": {
-            "ja": "後手で矢倉を目指すと、先手の２筋の歩の伸びを最初に受け止めなければなりません。この章では、角でその歩を止めてから矢倉を作る「ウソ矢倉」の手順を見ます。",
-            "en": "As Gote you must deal with Sente pushing the rook pawn when aiming for a Yagura. This chapter shows the fake Yagura setup that covers the rook pawn with the bishop first and then builds the castle."
+            "ja": "相手の攻めは、もう始まっています。",
+            "en": "Their attack has already begun."
           }
         },
         {
           "moves": [
-            "2g2f",
-            "3c3d",
-            "2f2e",
+            "2f2e"
+          ],
+          "text": {
+            "ja": "歩が、もうあなたの角に近づいてきました。",
+            "en": "The pawn is already close to your bishop."
+          }
+        },
+        {
+          "moves": [
             "2b3c"
           ],
-          "asks": {
-            "3": {
-              "ja": "先手の歩が２五まで来て、次は２四で交換を狙っています。銀では間に合いません。すぐ２四に利かせる手はどれですか？",
-              "en": "Sente's pawn has reached ２五 and threatens an exchange on ２四. A silver would arrive too late. Which move guards ２四 at once?"
-            }
+          "ask": {
+            "ja": "銀では間に合いません。角を一つ上げて、その歩の行き先を見張ってください。",
+            "en": "A silver would be too late. Move your bishop up one step to watch where that pawn wants to go."
           },
           "text": {
-            "ja": "▲２六歩、△３四歩、▲２五歩と、先手は２筋の歩を一気に伸ばしました。銀を３三に上げる暇はないので、△３三角と上がって２四に利きを作ります。矢倉の形からは外れますが、序盤から歩の交換を許すのは損です。",
-            "en": "▲2六歩, △3四歩, ▲2五歩: Sente pushes the rook pawn at once. There is no time to defend with the silver, so △3三角 guards 2d with the bishop. It moves away from the Yagura shape, but the rook pawn trade cannot be allowed."
-          },
-          "marks": {
-            "last": "3c",
-            "arrows": [
-              "3c2d"
-            ],
-            "boxes": [
-              "2d"
-            ]
+            "ja": "銀が来るまで、角が見張りの代わりをします。",
+            "en": "Until the silver arrives, the bishop stands watch."
           }
         },
         {
@@ -529,19 +694,13 @@
           ],
           "asks": {
             "1": {
-              "ja": "先手も角道を開け、角どうしが向かい合いました。矢倉に組む時間を得るために、どう応じますか？",
-              "en": "Sente has opened the diagonal too, and the bishops face each other. How do you respond to gain time for building the Yagura?"
+              "ja": "角と角が向かい合いました。２章を思い出して、間をふさいでください。",
+              "en": "The bishops face each other. Remember chapter 2 and close the line."
             }
           },
           "text": {
-            "ja": "先手が角道を開けて▲７六歩と来たら、△４四歩と角道を閉じます。角交換を避けるのは、後手でも矢倉の基本です。この局面は四間飛車と同じ出だしに見えますが、ここから矢倉に組むのでウソ矢倉と呼ばれます。",
-            "en": "When Sente opens the bishop line with ▲7六歩, Gote closes it with △4四歩. Avoiding the bishop trade is basic for a Yagura even as Gote. The position looks like the start of Fourth File Rook, but Gote builds a Yagura from here, hence the name fake Yagura."
-          },
-          "marks": {
-            "last": "4d",
-            "boxes": [
-              "4d"
-            ]
+            "ja": "ゆっくり組めるようになりました。",
+            "en": "Now you have time to build."
           }
         },
         {
@@ -551,19 +710,13 @@
           ],
           "asks": {
             "1": {
-              "ja": "３三の角は、あとで４二へ引く予定です。その道を残しながら、のちに３三へ入る守り駒を動かしてください。",
-              "en": "The bishop on ３三 plans to retreat to ４二 later. Keep that route open while bringing up the defender that will eventually take over ３三."
+              "ja": "角がいる席に、あとで銀が座ります。その銀を、角の斜め後ろ、端に近いほうへ上げましょう。",
+              "en": "A silver will take the bishop’s seat later. Bring that silver up diagonally behind the bishop, on the edge side."
             }
           },
           "text": {
-            "ja": "▲４八銀、△２二銀。銀を４二ではなく２二へ上げるのが要点です。あとで△４二角と引く場所を空けておくためです。",
-            "en": "▲4八銀, △2二銀. The key is to raise the silver to 2b instead of 4b, which leaves the square 4b free for the bishop to retreat to later."
-          },
-          "marks": {
-            "last": "2b",
-            "boxes": [
-              "4b"
-            ]
+            "ja": "反対側の斜め後ろは、角の帰り道に空けておきます。",
+            "en": "The other square behind the bishop stays free. It is the bishop’s way back."
           }
         },
         {
@@ -573,40 +726,31 @@
             "7i6h",
             "6a5b",
             "4i5h",
-            "5b4c"
-          ],
-          "text": {
-            "ja": "そのあと金を上げていきます。▲７八金に△３二金、▲６八銀に△５二金、▲５八金に△４三金。金を先に上げておくと、▲４四角と出られる手を防げます。",
-            "en": "Next the golds go up: △3二金 against ▲7八金, △5二金 against ▲6八銀, then △4三金 against ▲5八金. Raising the golds first stops the bishop from coming out with ▲4四角."
-          },
-          "marks": {
-            "last": "4c",
-            "boxes": [
-              "3b",
-              "4c"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5b4c",
             "5i6i",
             "3c4b"
           ],
           "asks": {
             "1": {
-              "ja": "３三を銀に譲る時期です。２四への利きも保てるように、そこにいる駒を引いてください。",
-              "en": "It is time to hand ３三 over to the silver. Withdraw the piece standing there so that it still covers ２四."
+              "ja": "金を二枚、壁へ運びます。まず左の金を、銀の隣へ。",
+              "en": "Two golds go to the wall. First, bring your left gold up next to the silver."
+            },
+            "3": {
+              "ja": "もう一枚の金も、まん中のほうへ斜めに上げてください。",
+              "en": "Move the other gold diagonally up as well, toward the centre."
+            },
+            "5": {
+              "ja": "その金を、角の道を閉じた歩の後ろへ。",
+              "en": "Take that gold to the square behind the pawn that closed the line."
+            },
+            "7": {
+              "ja": "金が並びました。角を一つ引いて、銀に席をゆずってください。",
+              "en": "The golds are in place. Pull the bishop back one step and give the seat to the silver."
             }
           },
           "text": {
-            "ja": "▲６九玉に△４二角と引きます。先に金を上げておいたので、角の引き場所が安全です。▲２四歩と突かれても、角の斜めが２四にあるので取り返せます。",
-            "en": "After ▲6九玉 comes △4二角. The bishop retreats after the golds are up. Even if Sente pushes ▲2四歩, the bishop covers 2d so there is no problem."
-          },
-          "marks": {
-            "last": "4b",
-            "boxes": [
-              "2d"
-            ]
+            "ja": "角は一歩下がって、同じ斜めの道を見ています。",
+            "en": "The bishop stepped back and still looks along the same diagonal."
           }
         },
         {
@@ -614,31 +758,63 @@
             "3g3f",
             "2b3c"
           ],
-          "text": {
-            "ja": "▲３六歩に△３三銀。銀を上げて、矢倉囲いの形ができました。ここから玉を２二まで運べば、後手の矢倉囲いが完成します。手順は長いので、一手ごとの意味を理解して覚えましょう。",
-            "en": "▲3六歩 is met by △3三銀, and the Yagura shape is formed. Carrying the king to 2b from here completes Gote's Yagura. The order is long, so learn the meaning of each move."
+          "asks": {
+            "1": {
+              "ja": "待っていた銀を、壁の席へ。",
+              "en": "Now take the waiting silver to its seat in the wall."
+            }
           },
-          "marks": {
-            "last": "3c",
-            "boxes": [
-              "3c",
-              "4c",
-              "3b"
-            ]
+          "text": {
+            "ja": "後手の矢倉の壁ができました。",
+            "en": "Gote’s Yagura wall is ready."
+          }
+        },
+        {
+          "moves": [
+            "2e2d",
+            "2c2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手がぶつけてきました。歩で取ってください。",
+              "en": "They strike. Take with your pawn."
+            }
+          },
+          "text": {
+            "ja": "銀と、その後ろの角が見張っています。",
+            "en": "The silver is on watch, and the bishop stands behind it."
+          }
+        },
+        {
+          "moves": [
+            "2h2d",
+            "3c2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が飛び込んできました。どうしますか？",
+              "en": "The rook jumps in. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "飛車を取りました。覚えよう：銀が遅れるときは、角が先に見張る。",
+            "en": "You won the rook. Remember: when the silver is late, the bishop stands watch first."
           }
         }
       ],
       "variations": [
         {
-          "from": 0,
+          "from": 1,
           "moves": [
-            "7g7f",
-            "3c3d",
-            "8h2b+"
+            "4c4d",
+            "2e2d",
+            "2c2d",
+            "2h2d"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "後手で矢倉を目指すときの注意点です。先手に▲７六歩と突かれ、△３四歩と角道を開けると、いきなり▲２二角成と角を交換されます。後手番では角交換を避けられず、そのときは矢倉ではなく角換わりの形になります。居飛車を指すなら角換わりも覚えておく必要があります。",
-            "en": "A caution when aiming for a Yagura as Gote. If Sente plays ▲7六歩 and Gote opens the bishop line with △3四歩, ▲2二角成 trades the bishops at once. As Gote you cannot always avoid the trade, and then the game becomes Kakugawari, not Yagura. An Ibisha player should know Kakugawari as well."
+            "ja": "角の道を閉じただけなので、飛車が目の前まで来ました。角の頭を守る駒もいません。",
+            "en": "You only closed the bishop’s line, so the rook came right up to you. Nothing guards the square in front of your bishop."
           }
         }
       ]

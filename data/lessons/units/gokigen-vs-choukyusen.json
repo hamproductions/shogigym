@@ -1,26 +1,23 @@
 {
   "id": "gokigen-vs-choukyusen",
   "order": 1220,
-  "path": [
-    "戦法・定跡",
-    "ゴキゲン中飛車"
-  ],
+  "path": ["戦法・定跡", "ゴキゲン中飛車"],
   "title": {
-    "ja": "ゴキゲン中飛車対超急戦：基本の変化と避け方",
-    "en": "Gokigen Central Rook vs the Super-Fast Attack: the main line and how to avoid it"
+    "ja": "ゴキゲン中飛車：超急戦に負けない",
+    "en": "Gokigen Central Rook: stand up to the super-fast attack"
   },
   "intro": {
-    "ja": "超急戦は、先手が５五の歩で角道が止まった瞬間に飛車先を切って仕掛ける、序盤から激しい戦いです。この講座では、定跡の基本変化を初手から追い、特に▲５五桂への正しい受け方を覚えます。あわせて、超急戦そのものを避ける二つの指し方も身につけます。",
-    "en": "The Super-Fast Attack is an opening fight in which Sente cuts the rook pawn just after Gote's bishop line has been blocked by the pawn on 5e. This lesson follows the main line from move one and teaches the correct reply to ▲5五桂. It also shows two ways to avoid the line altogether."
+    "ja": "駒を並べ終わる前に、相手が飛車の前から攻めてくることがあります。「超急戦（ちょうきゅうせん）」です。切り返し方を二つ、落ち着いて受ける方法を一つ覚えましょう。",
+    "en": "Sometimes your opponent attacks in front of the rook before anyone has built a thing. This is Choukyusen (超急戦), the super-fast attack. You learn two ways to hit back and one calm defence."
   },
   "check": {
     "question": {
-      "ja": "超急戦で先手が▲５五桂と打ったとき、後手が△５四銀と桂の成り込みを受けると何が起こりますか？",
-      "en": "In the Super-Fast Attack, Sente drops a knight with ▲5五桂. What goes wrong if Gote defends against the knight promotion with △5四銀?"
+      "ja": "真ん中の歩が角の道を閉じたとき、相手の飛車が前へ出てきました。どうすれば角の道が開きますか？",
+      "en": "Your middle pawn has closed your bishop’s line, and their rook comes forward. How do you open the line?"
     },
     "answer": {
-      "ja": "先手に▲３三角と王手され、玉が動いたあとで▲６三桂成と王手をかけられます。桂が５五から離れると、３三の角の斜めが８八の馬まで通り、馬を取られてしまいます。だから△６二玉と先に玉を動かします。",
-      "en": "Sente replies ▲3三角 with check and, after the king moves, ▲6三桂成 with another check. Once the knight leaves 5e, the bishop on 3c sees all the way to the promoted bishop on 8h and wins it. That is why Gote plays △6二玉 first."
+      "ja": "その歩をぶつけます。取られれば道が開き、取られなければ「と金」になれます。",
+      "en": "Push that pawn into theirs. If they take, the line opens. If not, it can become a tokin."
     }
   },
   "references": [
@@ -40,370 +37,418 @@
   "chapters": [
     {
       "title": {
-        "ja": "超急戦の基本変化",
-        "en": "The main line of the Super-Fast Attack"
+        "ja": "飛車が来たら、真ん中を突く",
+        "en": "Their rook comes: strike in the middle"
       },
       "side": "gote",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "5c5d",
-            "2f2e",
-            "8b5b"
-          ],
+          "moves": ["7g7f", "3c3d", "2g2f", "5c5d", "2f2e", "8b5b", "4i5h"],
           "text": {
-            "ja": "初手から△５二飛まで、ここまでは普通のゴキゲン中飛車です。先手は居飛車で、２五の歩が出ています。",
-            "en": "From move one to △5二飛 this is an ordinary Gokigen Central Rook, with Sente playing Static Rook and already holding the pawn on 2e."
-          },
-          "marks": {
-            "last": "5b",
-            "boxes": [
-              "5b",
-              "2e"
-            ]
+            "ja": "相手の右の金が上がりました。急いで攻めてくる合図です。",
+            "en": "Their right gold has moved up. It is a sign that they want to attack fast."
           }
         },
         {
-          "moves": [
-            "4i5h"
-          ],
-          "text": {
-            "ja": "先手が▲５八金右と金を上げる形が、超急戦の合図です。▲４八銀でも超急戦は成立しますが、金上がりのほうが先手は指しやすいとされます。この手を見たら、次の仕掛けを警戒します。",
-            "en": "Sente's ▲5八金右 is the usual signal for the Super-Fast Attack. ▲4八銀 allows it too, but the gold move is considered easier for Sente. When you see it, expect the strike that follows."
-          },
-          "marks": {
-            "last": "5h",
-            "boxes": [
-              "5h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5d5e",
-            "2e2d",
-            "2c2d",
-            "2h2d"
-          ],
+          "moves": ["5d5e", "2e2d"],
           "ask": {
-            "ja": "金上がりは超急戦の合図ですが、ここではあえて受けて立ちます。中央の位を取る手を指してください。",
-            "en": "The gold move signals the super-rapid attack, but here you accept the challenge. Claim space in the center."
+            "ja": "いつもの形に組みます。真ん中の歩をもう一つ進めてください。",
+            "en": "Build your usual shape. Push the middle pawn once more."
           },
           "text": {
-            "ja": "後手が△５五歩と角道を止めた瞬間に、先手は▲２四歩と飛車先を切ります。ふだんならここで△８八角成から△３三角ですが、５五の自分の歩が角の斜めをふさいでいて使えません。これが超急戦の仕掛けです。",
-            "en": "The moment Gote blocks the bishop line with △5五歩, Sente cuts the rook pawn with ▲2四歩. Normally △8八角成 and △3三角 would follow, but Gote's own pawn on 5e blocks the diagonal. That is the idea of the Super-Fast Attack."
-          },
-          "marks": {
-            "last": "2d",
-            "arrows": [
-              "2d2b+"
-            ],
-            "boxes": [
-              "5e",
-              "2d"
-            ]
+            "ja": "角の道が閉じたとたん、歩をぶつけてきました。",
+            "en": "The moment your bishop’s line closes, they push a pawn into yours."
           }
         },
         {
-          "moves": [
-            "5e5f"
-          ],
+          "moves": ["2c2d", "2h2d"],
           "ask": {
-            "ja": "自分の歩が角の斜めをふさいでいます。この歩を攻めに使い、角道を開くきっかけを作ってください。",
-            "en": "Your own pawn blocks your bishop’s diagonal. Use that pawn to attack and begin reopening the line."
+            "ja": "まず、歩で取ってください。",
+            "en": "First, take with your pawn."
           },
           "text": {
-            "ja": "そこで△５六歩と突き捨てます。次に△５七歩成と成り込む狙いを見せるとともに、５筋の歩が消えて角道が開きます。角交換から△３三角を狙う手です。",
-            "en": "Gote answers with the pawn sacrifice △5六歩. It threatens to promote on 5g and, with the fifth-file pawn gone, the bishop line is open again. The aim is a bishop trade followed by △3三角."
-          },
-          "marks": {
-            "last": "5f",
-            "boxes": [
-              "5f"
-            ]
+            "ja": "飛車が目の前です。角の道は、自分の歩でふさがっています。",
+            "en": "The rook is right in front of you, and your own pawn blocks your bishop."
           }
         },
         {
-          "moves": [
-            "5g5f",
-            "2b8h+",
-            "7i8h",
-            "B*3c"
-          ],
-          "text": {
-            "ja": "先手が▲同歩と取ります。ここで角を交換して△３三角と打てば、２四の飛車と８八の銀に同時に当たります。後手が得をしそうですが、このあと互いに大駒を成り込む展開になり、形勢はまだ読み切れません。",
-            "en": "Sente takes with ▲同歩 and Gote plays △8八角成 followed by △3三角, forking rook and silver. Gote looks better, but both sides will now promote major pieces and the position stays complicated."
-          },
-          "marks": {
-            "last": "3c",
-            "arrows": [
-              "3c2d",
-              "3c8h"
-            ],
-            "boxes": [
-              "2d",
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "2d2a+",
-            "3c8h+",
-            "N*5e"
-          ],
-          "text": {
-            "ja": "先手は取られる前に▲２一飛成と桂を取り、後手は△８八角成と銀を取ります。取った桂を使って▲５五桂と打ちます。この桂は後手の馬と飛車の利きを止め、次に▲６三桂成や▲４三桂成と成り込む狙いがあります。",
-            "en": "Sente captures the knight and promotes with ▲2一飛成, Gote takes the silver with △8八角成, and Sente drops that knight with ▲5五桂. The knight blocks the lines of Gote's promoted bishop and rook and threatens to promote on 6c or 4c."
-          },
-          "marks": {
-            "last": "5e",
-            "arrows": [
-              "5e6c",
-              "5e4c"
-            ],
-            "boxes": [
-              "5e"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5a6b"
-          ],
+          "moves": ["5e5f"],
           "ask": {
-            "ja": "桂は６三と４三への成り込みを狙い、先手は角も持っています。中飛車の玉が普段向かう側へ、早めに逃げてください。",
-            "en": "The knight aims to promote on 6c or 4c, and Sente holds bishops in hand. Step away early, toward the side where a Central Rook king usually goes."
+            "ja": "道をふさいでいる歩を、相手の歩にぶつけてください。",
+            "en": "Push the pawn that blocks your bishop into theirs."
           },
           "text": {
-            "ja": "ここは△６二玉が最善です。△５四銀と桂の成りを受けたくなりますが、それには罠があります（枝を見てください）。玉を先に６二へ動かすと、角を打たれても王手になりません。",
-            "en": "△6二玉 is the best move. △5四銀 looks natural against the knight, but it falls into a trap (see the branch). Moving the king to 6b first means a bishop drop is no longer check."
-          },
-          "marks": {
-            "last": "6b",
-            "boxes": [
-              "6b",
-              "5e"
-            ]
+            "ja": "角の道が開いて、と金もできそうです。",
+            "en": "Your bishop’s line is open, and the pawn is about to promote."
           }
         },
         {
-          "text": {
-            "ja": "まとめます。５五の歩で角道が止まった瞬間に▲２四歩と切られるのが超急戦の入口。後手は△５六歩から角交換を狙い、△３三角と両取りをかけます。そこから先手が▲５五桂と打てば、△６二玉と受けます。この変化は両者が大駒を成り合う難解な戦いで、初心者には扱いにくい戦型です。",
-            "en": "To sum up: ▲2四歩 just after the pawn block is the entrance to the Super-Fast Attack. Gote counters with △5六歩, trades bishops and forks with △3三角. When Sente drops ▲5五桂, the answer is △6二玉. Both sides promote major pieces and the fight stays complicated, so it is a demanding line for beginners."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 5,
-          "moves": [
-            "S*5d"
-          ],
-          "text": {
-            "ja": "桂の成りを受けて△５四銀と打つのは罠です。次の▲３三角が王手になり、玉が動いたあとに桂を離す王手がかかります。",
-            "en": "Defending against the knight promotion with △5四銀 is a trap: ▲3三角 comes with check, and after the king moves a second check by the knight follows."
-          },
-          "steps": [
-            {
-              "moves": [
-                "B*3c",
-                "5a6b",
-                "5e6c+"
-              ],
-              "text": {
-                "ja": "▲３三角と打たれて、△６二玉とかわしたところで▲６三桂成の王手。５五にいた桂が動いたため、３三の角の斜めが８八の馬まで通りました。後手は王手を受けるしかなく、次に▲８八角と馬を取られます。角を持ち駒に残して打つ、すき間のない手順です。",
-                "en": "After ▲3三角 and △6二玉, ▲6三桂成 gives check. With the knight gone from 5e, the bishop on 3c sees all the way to the promoted bishop on 8h. Gote must answer the check and then loses the horse to ▲8八角."
-              },
-              "marks": {
-                "last": "6c",
-                "arrows": [
-                  "3c8h"
-                ],
-                "boxes": [
-                  "3c",
-                  "8h"
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "避け方１：角道を止めずに△６二玉",
-        "en": "Avoidance 1: keep the bishop line open with △6二玉"
-      },
-      "side": "gote",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "5c5d",
-            "2f2e",
-            "8b5b",
-            "4i5h"
-          ],
+          "moves": ["2d2h", "5f5g+"],
           "asks": {
-            "5": {
-              "ja": "先手が飛車先を伸ばしてきました。角道には手を付けず、中央で戦う形を決めてください。",
-              "en": "Sente has extended the rook pawn. Leave the bishop line as it is and commit to fighting in the center."
+            "1": {
+              "ja": "相手は飛車を逃がしました。歩で歩を取って、成ってください。",
+              "en": "They save the rook. Take the pawn with yours and promote."
             }
           },
           "text": {
-            "ja": "▲５八金右まで進んだ局面です。ここで△５五歩と角道を止めるのが超急戦への道です。",
-            "en": "The position after ▲5八金右. Playing △5五歩 here, blocking the bishop line, is what invites the Super-Fast Attack."
-          },
-          "marks": {
-            "last": "5h",
-            "boxes": [
-              "5e"
-            ]
+            "ja": "と金ができました。",
+            "en": "You have a tokin."
           }
         },
         {
-          "moves": [
-            "5a6b"
-          ],
-          "ask": {
-            "ja": "角道を開けておけば、飛車先を切られても角交換からの切り返しが残ります。中央の歩は保留し、玉の移動を始めてください。",
-            "en": "With the bishop’s line open, you keep a counter based on the bishop exchange. Leave the center pawn alone and start moving the king."
+          "moves": ["8h2b+", "5g5h"],
+          "asks": {
+            "1": {
+              "ja": "角を取られました。あわてずに、と金で金を取ってください。",
+              "en": "They took your bishop. Stay calm and take the gold with your tokin."
+            }
           },
           "text": {
-            "ja": "そこで△５五歩を突かず、△６二玉と玉を動かして駒組みを続けます。角道は開けたままなので、先手が飛車先を切ってきたら、角を交換して△３三角と打つ切り返しがいつでも使えます。しばらく５五の歩は突きません。",
-            "en": "Instead of △5五歩, Gote plays △6二玉 and continues developing. With the bishop line open, the trade and drop on 3c is available at once if Sente cuts the rook pawn. Gote holds off on the pawn for now."
-          },
-          "marks": {
-            "last": "6b",
-            "boxes": [
-              "6b",
-              "2b"
-            ]
+            "ja": "王手です。相手は、これを先に受けなければいけません。",
+            "en": "Check. They have to answer this first."
           }
         },
         {
+          "moves": ["6i5h", "3a2b"],
+          "asks": {
+            "1": {
+              "ja": "と金を取られました。今度は馬を、銀で取り返してください。",
+              "en": "They took your tokin. Now take the horse with your silver."
+            }
+          },
           "text": {
-            "ja": "この指し方の弱点は、いつでも角を交換できる形なので、落ち着かないことです。慣れないうちは気になりますが、超急戦そのものは避けられます。",
-            "en": "The drawback is that a bishop trade is always possible, which can feel unsettling. Still, the Super-Fast Attack is avoided entirely."
+            "ja": "角も取り返して、金一枚の得です。覚えよう：飛車が前へ出たら、真ん中の歩をぶつける。",
+            "en": "You have the bishop back and are a gold up. Remember: when their rook comes forward, strike with the middle pawn."
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
-          "moves": [
-            "2e2d",
-            "2c2d",
-            "2h2d",
-            "2b8h+",
-            "7i8h",
-            "B*3c"
-          ],
+          "from": 2,
+          "moves": ["P*2c", "2d2c+"],
+          "kind": "deviation",
           "text": {
-            "ja": "先手がここで飛車先を切ってきても、△８八角成から△３三角で切り返せます。角道が開いているから成り立つ筋です。",
-            "en": "If Sente cuts the rook pawn here, △8八角成 and △3三角 answer it, which works only because the bishop line is open."
+            "ja": "歩を打って止めようとしましたが、支える駒がいないので、龍を作られました。",
+            "en": "You dropped a pawn to stop the rook, but nothing supported it. Now they have a dragon."
+          }
+        },
+        {
+          "from": 2,
+          "moves": ["2b3c", "2d2a+"],
+          "kind": "deviation",
+          "text": {
+            "ja": "角だけ逃げたので、桂を取られて龍を作られました。",
+            "en": "You saved only the bishop. The rook took a knight and became a dragon."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "避け方２：△３二金で落ち着く",
-        "en": "Avoidance 2: calm things down with △3二金"
+        "ja": "角の道を開けたまま、玉を動かす",
+        "en": "Keep the line open and move the king"
       },
       "side": "gote",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "5c5d",
-            "2f2e",
-            "8b5b",
-            "4i5h",
-            "5d5e",
-            "2e2d",
-            "2c2d",
-            "2h2d"
-          ],
+          "moves": ["7g7f", "3c3d", "2g2f", "5c5d", "2f2e", "8b5b", "4i5h"],
+          "text": {
+            "ja": "また、急いで攻めてくる形です。今度は別の方法で迎えましょう。",
+            "en": "The same fast setup. This time you meet it another way."
+          }
+        },
+        {
+          "moves": ["5a6b"],
+          "ask": {
+            "ja": "真ん中の歩は、まだ進めません。玉を、右斜め前へ一歩動かしてください。",
+            "en": "Leave the middle pawn where it is. Take your king one step diagonally forward, to the right."
+          },
+          "text": {
+            "ja": "玉を安全なほうへ動かし、角の道は開けたままです。",
+            "en": "The king moves toward safety, and your bishop’s line stays open."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "まっすぐな斜めの道で向かい合っている、二枚の角をタップしよう。",
+              "en": "Two bishops face each other along an open diagonal. Tap both."
+            },
+            "squares": ["8h", "2b"],
+            "done": {
+              "ja": "道が開いていれば、いつでも交換できます。",
+              "en": "While the line is open, you can trade at any time."
+            }
+          }
+        },
+        {
+          "moves": ["2e2d", "2c2d", "2h2d"],
           "asks": {
-            "7": {
-              "ja": "この章では、あえて激しい変化の入り口に入ります。角の道を止め、中央の位を取ってください。",
-              "en": "In this chapter you deliberately step up to the sharp line. Shut the bishop line and take space in the center."
+            "1": {
+              "ja": "かまわず攻めてきました。歩で取ってください。",
+              "en": "They attack all the same. Take with your pawn."
             }
           },
           "text": {
-            "ja": "超急戦の仕掛けが来た局面です。先手の飛車が２四に出ました。ここで△５六歩と突っ込む代わりに、別の手があります。",
-            "en": "The position where the Super-Fast Attack has arrived: Sente's rook has landed on 2d. Gote has an alternative to the sharp △5六歩."
-          },
-          "marks": {
-            "last": "2d",
-            "boxes": [
-              "2d"
-            ]
+            "ja": "飛車が出てきました。でも、この飛車を守る駒はいません。",
+            "en": "The rook comes out. But nothing protects it."
           }
         },
         {
-          "moves": [
-            "4a3b"
-          ],
+          "moves": ["2b8h+", "7i8h"],
           "ask": {
-            "ja": "先手の飛車が２四まで来ています。歩を打たず、守りの金を使って２筋を固めてください。",
-            "en": "Sente’s rook has reached 2d. Without dropping a pawn, use a gold to strengthen the second file."
+            "ja": "遠くの角を取って、成ってください。",
+            "en": "Take the bishop at the far end and promote."
           },
           "text": {
-            "ja": "△３二金と上がります。金が飛車の侵入を防ぐ位置に来て、局面が落ち着きます。先手に歩を一枚渡す形ですが、乱戦になりにくく、初心者にも指しやすい順です。",
-            "en": "△3二金 puts the gold where it guards against the rook's entry and calms the position. Sente keeps a pawn in hand, but wild complications are unlikely, which makes this friendlier for beginners."
-          },
-          "marks": {
-            "last": "3b",
-            "boxes": [
-              "3b",
-              "2c"
-            ]
+            "ja": "角と角の交換です。",
+            "en": "Bishop for bishop."
           }
         },
         {
+          "moves": ["B*3c"],
+          "ask": {
+            "ja": "守りのない飛車と銀を、同時に狙えるマスへ角を打ってください。",
+            "en": "Drop your bishop where it attacks both the rook and the silver."
+          },
           "text": {
-            "ja": "この順は、攻めを受け止めてからゆっくり組み直す考え方です。先手が飛車を引けば△２三歩と打って安心です。",
-            "en": "This line absorbs the attack and then rebuilds slowly. If Sente retreats the rook, Gote simply drops a pawn on 2c and feels safe."
+            "ja": "「両取り」です。相手は片方しか助けられません。",
+            "en": "A fork. They can save only one."
+          }
+        },
+        {
+          "moves": ["2d2h", "3c8h+"],
+          "asks": {
+            "1": {
+              "ja": "飛車が逃げました。横から銀を守りたくても、金が道をふさいでいます。銀を取って成ってください。",
+              "en": "The rook ran home. It would protect the silver from the side, but its own gold is in the way. Take the silver and promote."
+            }
+          },
+          "text": {
+            "ja": "銀を取って、馬ができました。覚えよう：角の道が開いていれば、飛車の速攻はこわくない。",
+            "en": "You win a silver and get a horse. Remember: while your bishop’s line is open, a quick rook attack is nothing to fear."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 3,
+          "moves": ["2b3c", "2d2a+"],
+          "kind": "deviation",
+          "text": {
+            "ja": "角を交換せずに逃げたので、飛車が桂を取って龍になりました。",
+            "en": "You moved the bishop away instead of trading it. The rook took a knight and became a dragon."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "金を上げて、落ち着かせる",
+        "en": "One gold step to calm things down"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": ["7g7f", "3c3d", "2g2f", "5c5d", "2f2e", "8b5b", "4i5h", "5d5e", "2e2d", "2c2d", "2h2d"],
+          "text": {
+            "ja": "超急戦の始まりの形です。激しい戦いがいやなら、静かに受けることもできます。",
+            "en": "The super-fast attack has begun. If you do not want a wild fight, you can defend quietly."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車のすぐ前、龍になって入れるマスをタップしよう。",
+              "en": "Tap the square right in front of their rook, where it could step in and become a dragon."
+            },
+            "squares": ["2c"],
+            "done": {
+              "ja": "ここを守れば、攻めは止まります。",
+              "en": "Guard this square and the attack stops."
+            }
+          }
+        },
+        {
+          "moves": ["4a3b"],
+          "ask": {
+            "ja": "そのマスを守りましょう。左の金を、角のすぐ隣へ上げてください。",
+            "en": "Guard that square. Move your left gold up, right next to your bishop."
+          },
+          "text": {
+            "ja": "金がいれば、飛車は入れません。",
+            "en": "With a gold here, the rook cannot come in."
+          }
+        },
+        {
+          "moves": ["2d2h", "P*2c"],
+          "asks": {
+            "1": {
+              "ja": "飛車が帰りました。今のうちに、角のすぐ前へ歩を打ってください。",
+              "en": "The rook goes home. Use the time: drop a pawn right in front of your bishop."
+            }
+          },
+          "text": {
+            "ja": "角の前に、歩と金の守りができました。",
+            "en": "A pawn and a gold now guard the front of your bishop."
+          }
+        },
+        {
+          "moves": ["5i6h", "2b3c", "3i4h"],
+          "asks": {
+            "1": {
+              "ja": "相手は玉を動かしました。角を一つ斜め前、真ん中に近いほうへ上げてください。",
+              "en": "They moved their king. Move your bishop one step diagonally forward, toward the middle."
+            }
+          },
+          "text": {
+            "ja": "角が働く場所へ出ました。",
+            "en": "Your bishop has found a working place."
+          }
+        },
+        {
+          "moves": ["5a6b"],
+          "ask": {
+            "ja": "危ない時間は終わりです。玉を、右斜め前へ一歩動かしてください。",
+            "en": "The danger is over. Take your king one step diagonally forward, to the right."
+          },
+          "text": {
+            "ja": "相手が少し指しやすい形ですが、いつもの中飛車に戻りました。覚えよう：静かに受けるなら、金を角の隣へ。",
+            "en": "They stand a little better, but you are back in your usual Central Rook. Remember: for a calm defence, put the gold next to the bishop."
           }
         }
       ],
       "variations": [
         {
           "from": 1,
-          "moves": [
-            "2d2h",
-            "P*2c"
-          ],
+          "moves": ["3a3b", "2d2b+"],
+          "kind": "deviation",
           "text": {
-            "ja": "先手が飛車を引くなら、△２三歩と歩を打っておけば安心です。飛車の再侵入を防げます。",
-            "en": "If Sente retreats the rook, a pawn drop △2三歩 keeps it from returning."
+            "ja": "金の代わりに銀を上げたので、角を守る駒がいなくなりました。飛車に角を取られ、龍もできました。",
+            "en": "You moved the silver instead of the gold, and nobody guarded your bishop. The rook took it and became a dragon."
           }
         },
         {
           "from": 1,
-          "moves": [
-            "P*2c",
-            "2b3c"
-          ],
+          "moves": ["5e5f"],
+          "kind": "alt",
           "text": {
-            "ja": "先手が▲２三歩と打ち込んできても、△３三角と角をかわせば追い返せます。角が飛車に当たるため、先手は対応に追われます。",
-            "en": "If Sente drops a pawn on 2c, △3三角 steps the bishop aside and attacks the rook, so Sente has to respond and the intrusion is repelled."
+            "ja": "最初の章のように真ん中を突くのも、よい手です。激しい戦いになります。",
+            "en": "Striking in the middle, as in the first chapter, is a good move too. It leads to a wild fight."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "相手の罠：桂をよける",
+        "en": "Their trap: step away from the knight"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": ["7g7f", "3c3d", "2g2f", "5c5d", "2f2e", "8b5b", "4i5h", "5d5e", "2e2d", "2c2d", "2h2d"],
+          "text": {
+            "ja": "最初の章と同じ形です。今度の相手は、一歩も引きません。",
+            "en": "The same position as in the first chapter. This opponent does not step back."
+          }
+        },
+        {
+          "moves": ["5e5f", "5g5f", "2b8h+", "7i8h"],
+          "ask": {
+            "ja": "真ん中の歩をぶつけてください。",
+            "en": "Push your middle pawn into theirs."
+          },
+          "asks": {
+            "2": {
+              "ja": "歩が動いて、角の道が開きました。遠くの角を取って、成ってください。",
+              "en": "The pawn moved and your bishop’s line is open. Take the bishop at the far end and promote."
+            }
+          },
+          "text": {
+            "ja": "角と角を交換しました。",
+            "en": "Bishops are traded."
+          }
+        },
+        {
+          "moves": ["B*3c", "2d2a+"],
+          "ask": {
+            "ja": "飛車と銀を、同時に狙えるマスへ角を打ってください。",
+            "en": "Drop your bishop where it attacks both the rook and the silver."
+          },
+          "text": {
+            "ja": "両取りです。でも相手は飛車を逃がしながら、桂を取って龍になりました。",
+            "en": "A fork. But their rook escapes, takes a knight and becomes a dragon."
+          }
+        },
+        {
+          "moves": ["3c8h+", "N*5e"],
+          "ask": {
+            "ja": "あわてずに、もう片方をもらいます。銀を取って成ってください。",
+            "en": "Stay calm and collect the other half. Take the silver and promote."
+          },
+          "text": {
+            "ja": "おたがいに得をしました。そこへ桂が打たれました。相手の強い手です。",
+            "en": "Both sides won something. Now they drop the knight, and it is a strong move."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この桂が次に跳べる、あなたの歩がいるマスを二つタップしよう。",
+              "en": "Tap the two pawns of yours this knight can jump onto next."
+            },
+            "squares": ["4c", "6c"],
+            "done": {
+              "ja": "右側に跳ばれると、玉のすぐ近くで成られます。",
+              "en": "On the right side it would promote right next to your king."
+            }
+          }
+        },
+        {
+          "moves": ["5a6b"],
+          "ask": {
+            "ja": "守りの駒を打たずに、玉で受けます。玉を右斜め前へ一歩動かしてください。",
+            "en": "Do not drop a guard. Use the king: one step diagonally forward, to the right."
+          },
+          "text": {
+            "ja": "玉が、右側のマスを自分で守っています。",
+            "en": "Your king guards the square on the right by itself."
+          }
+        },
+        {
+          "moves": ["5e6c+", "6b6c"],
+          "asks": {
+            "1": {
+              "ja": "それでも跳んできました。玉で取ってください。",
+              "en": "It jumps all the same. Take it with your king."
+            }
+          },
+          "text": {
+            "ja": "桂をただで取りました。覚えよう：桂が跳んでくる前に、玉が一歩よける。",
+            "en": "A knight for a pawn. Remember: step away with the king before the knight jumps."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 4,
+          "moves": ["S*5d", "B*3c", "5a6b", "5e6c+"],
+          "kind": "deviation",
+          "text": {
+            "ja": "銀を打って受けると、罠にかかります。桂が跳んだ瞬間に王手がかかり、遠くの馬も取られます。",
+            "en": "Dropping a silver walks into the trap. The knight’s jump gives check, and it also opens the line to your horse in the far corner."
           }
         }
       ]

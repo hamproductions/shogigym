@@ -1,26 +1,23 @@
 {
   "id": "sanken-vs-bougin",
   "order": 980,
-  "path": [
-    "戦法・定跡",
-    "三間飛車"
-  ],
+  "path": ["戦法・定跡", "三間飛車"],
   "title": {
-    "ja": "三間飛車対棒銀：受け方と捌き方",
-    "en": "Third File Rook vs Bougin: defence and sabaki"
+    "ja": "三間飛車：登ってくる銀を受け流す",
+    "en": "Third File Rook: let the climbing silver run into nothing"
   },
   "intro": {
-    "ja": "三間飛車の基本形から、後手が棒銀で攻めてくる場面を学びます。相手の銀に合わせて銀を上げる、棒銀の構えには５筋の歩を突く、９筋と７筋からの攻めへどう応じるかを、実戦の流れで確かめます。攻められた駒を逃がしながら反撃する、捌きの感覚をつかむのが目的です。",
-    "en": "From the basic Third File Rook formation, learn how to face a Bougin attack. See how to answer the silver, why ▲5六歩 matters, and how to respond when Gote attacks on the ninth and seventh files. The goal is to feel sabaki: saving the attacked piece while turning it into a counterattack."
+    "ja": "相手の銀が、飛車の前を登ってきます。棒銀（ぼうぎん）です。正面で止めず、角をよけて別の道から反撃します。端に来た銀、欲張った銀は、ただで取れます。",
+    "en": "Their silver climbs up in front of the rook. That is Climbing Silver. You do not stop it head on: you step aside with the bishop and hit back from another road. A silver that goes too far is yours for free."
   },
   "check": {
     "question": {
-      "ja": "△７五歩と仕掛けられたとき、▲同歩と取らずに▲６八角と引くのはなぜですか？",
-      "en": "Why retreat with ▲6八角 instead of capturing ▲同歩 when Gote plays △7五歩?"
+      "ja": "相手の歩が、あなたの角の前の歩にぶつかってきました。取りますか？",
+      "en": "Their pawn runs into the pawn in front of your bishop. Do you take it?"
     },
     "answer": {
-      "ja": "▲同歩と取ると△同銀と銀が五段目へ出て、受けを一手誤るだけで攻めつぶされるからです。角を引けば、攻められた駒を逃がしながら飛車の前を空け、７筋から逆襲できます。",
-      "en": "Taking on 7e lets the silver recapture and reach the fifth rank, where one slip in defence lets the attack through. Retreating the bishop saves it, opens the rook's file and sets up a counterattack on the seventh."
+      "ja": "取りません。角を斜めに引いてから、真ん中を通って出し、相手の飛車を狙います。",
+      "en": "No. Pull the bishop diagonally back, bring it out again through the middle and aim at their rook."
     }
   },
   "references": [
@@ -34,200 +31,167 @@
   "chapters": [
     {
       "title": {
-        "ja": "棒銀の構えには銀を上げ、５筋の歩を突く",
-        "en": "Meet the Bougin setup with a silver move and ▲5六歩"
+        "ja": "銀が登ってきたら、銀と歩で待つ",
+        "en": "The silver climbs: get a silver and a pawn ready"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "moves": [
-            "7g7f",
-            "8c8d",
-            "2h7h",
-            "8d8e",
-            "8h7g",
-            "3c3d",
-            "6g6f",
-            "7a6b",
-            "7i6h"
-          ],
+          "moves": ["7g7f", "8c8d", "2h7h", "8d8e", "8h7g", "3c3d", "6g6f", "7a6b", "7i6h", "7c7d", "5i4h", "6b7c"],
+          "text": {
+            "ja": "相手の銀が動き始めました。飛車の前まで登ってくるつもりです。",
+            "en": "Their silver has started to climb. It wants to reach the front of their rook."
+          }
+        },
+        {
+          "moves": ["6h6g", "7c8d"],
           "ask": {
-            "ja": "棒銀を受ける三間飛車を組みます。のちに引いて使う角のために、最初の歩を突いてください。",
-            "en": "Build a Third File Rook that can meet the Climbing Silver. The bishop will play a large part, so make the pawn move that activates it."
+            "ja": "こちらの銀も一つ上げます。飛車の隣の銀を、まっすぐ進めてください。",
+            "en": "Raise your silver as well: the one beside your rook, one step straight ahead."
           },
           "text": {
-            "ja": "三間飛車の組み方を終えた局面から始めます。後手は飛車先の歩を８五まで伸ばし、棒銀で攻めてくる構えです。先手は、相手の動きに合わせて駒を組んでいきます。",
-            "en": "The position starts after the Third File Rook setup. Gote has pushed the rook pawn to 8e and is heading for a Bougin attack. Sente develops in step with Gote's moves."
-          },
-          "marks": {
-            "last": "6h",
-            "boxes": [
-              "6h",
-              "7g"
-            ]
+            "ja": "あなたの銀が、角のすぐ隣を固めています。",
+            "en": "Your silver now stands firm beside the bishop."
           }
         },
         {
-          "moves": [
-            "7c7d",
-            "5i4h",
-            "6b7c",
-            "6h6g"
-          ],
-          "asks": {
-            "3": {
-              "ja": "後手の銀が７三まで上がり、８筋の攻めに加わりそうです。こちらも銀を一段上げて、６六と７六の歩を支えてください。",
-              "en": "Gote's silver has come up to ７三 and may join the attack on the eighth file. Raise your own silver one rank to support the pawns on ６六 and ７六."
-            }
+          "moves": ["5g5f", "8d9e"],
+          "ask": {
+            "ja": "角があとで通る道を作ります。真ん中の歩を、一つ進めてください。",
+            "en": "Make a road your bishop can use later. Push your middle pawn one step."
           },
           "text": {
-            "ja": "後手が△７四歩から△７三銀と銀を前に出す気配を見せたので、先手も▲６七銀と銀を上げます。銀には銀で応じる、と覚えます。玉も▲４八玉と一手動かして、囲いに向かいます。",
-            "en": "Gote starts moving its silver with △7四歩 and △7三銀, so Sente answers with ▲6七銀. Meet a silver with a silver. The king also takes a step with ▲4八玉 toward the castle."
-          },
-          "marks": {
-            "last": "6g",
-            "boxes": [
-              "6g",
-              "4h"
-            ]
+            "ja": "銀が端へ出てきました。",
+            "en": "The silver steps to the edge."
           }
         },
         {
-          "moves": [
-            "7c8d",
-            "5g5f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "角を６八へ引いたとき、４六へ飛び出せる道がほしいところです。間に立っている歩を突いてください。",
-              "en": "If the bishop later drops to ６八, you want it to be able to spring out to ４六. Push the pawn standing in between."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この銀を取れる、あなたの駒をタップしよう。",
+              "en": "Tap your piece that can take this silver."
+            },
+            "squares": ["7g"],
+            "done": {
+              "ja": "見張りの角は、端まで見ています。",
+              "en": "Your bishop on watch sees all the way to the edge."
             }
+          }
+        },
+        {
+          "moves": ["7g9e"],
+          "ask": {
+            "ja": "守る駒はいません。取ってください。",
+            "en": "Nothing protects it. Take it."
           },
           "text": {
-            "ja": "後手は△８四銀と出ます。飛車・銀・歩が８筋に並ぶこの形が棒銀です。ここで先手は▲５六歩と５筋の歩を突いておきます。この歩は、あとで引いた角を４六へ出すための布石になります。",
-            "en": "Gote advances the silver to 8d. A rook, silver and pawn lined up on the eighth file is the Bougin formation. Sente answers ▲5六歩, which prepares a later bishop move to 4f."
+            "ja": "銀をただで取って、王手です。覚えよう：端の銀に味方がいなければ、角で取る。",
+            "en": "A silver for free, and it is check. Remember: if nobody protects the silver on the edge, the bishop takes it."
           },
           "marks": {
-            "last": "5f",
-            "boxes": [
-              "5f",
-              "4f"
-            ]
+            "arrows": ["9e5a"]
           }
         }
       ],
       "variations": [
         {
           "from": 2,
-          "moves": [
-            "8d9e"
-          ],
+          "moves": ["4h3h", "8e8f"],
+          "kind": "deviation",
           "text": {
-            "ja": "後手がいきなり△９五銀と出た場合です。この銀は、９筋の歩が動いていないので支えがありません。",
-            "en": "Suppose Gote jumps straight to △9五銀. The ninth-file pawn has not moved, so the silver has no support."
-          },
-          "steps": [
-            {
-              "moves": [
-                "7g9e"
-              ],
-              "text": {
-                "ja": "▲９五角と、７七の角で銀をただ取りできます。斜めに利きが通っているのは意外と見落としやすいので、相手の銀が出てきたら角の筋を必ず確認します。",
-                "en": "▲9五角 takes the silver for nothing. The bishop's diagonal is easy to overlook, so check it whenever a silver steps forward."
-              },
-              "marks": {
-                "last": "9e",
-                "boxes": [
-                  "9e"
-                ]
-              }
-            }
-          ]
+            "ja": "端の銀を見のがしたので、相手は飛車の前から攻めを続けてきます。",
+            "en": "You missed the silver on the edge, and they go on attacking in front of their rook."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "９筋から来たら、こちらも９筋を突く",
-        "en": "If Gote comes on the ninth file, match the pawn"
+        "ja": "端から来たら、端の歩で受ける",
+        "en": "They come along the edge: meet them with your edge pawn"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "moves": [
-            "7g7f",
-            "8c8d",
-            "2h7h",
-            "8d8e",
-            "8h7g",
-            "3c3d",
-            "6g6f",
-            "7a6b",
-            "7i6h",
-            "7c7d",
-            "5i4h",
-            "6b7c",
-            "6h6g",
-            "7c8d",
-            "5g5f"
-          ],
-          "asks": {
-            "12": {
-              "ja": "後手の銀が前へ出てきました。棒銀に備えて、こちらの銀はどう応じますか？",
-              "en": "Gote's silver has come forward. How does your silver respond to prepare for the Bogin attack?"
-            }
-          },
+          "moves": ["7g7f", "8c8d", "2h7h", "8d8e", "8h7g", "3c3d", "6g6f", "7a6b", "7i6h", "7c7d", "5i4h", "6b7c", "6h6g", "7c8d", "5g5f"],
           "text": {
-            "ja": "棒銀の構えになり、先手は５六歩を突いた局面です。後手は、まず９筋から銀を進める手を狙います。",
-            "en": "Gote now has the Bougin formation and Sente has played ▲5六歩. Gote first looks to advance the silver on the ninth file."
-          },
-          "marks": {
-            "last": "5f",
-            "boxes": [
-              "8d",
-              "5f"
-            ]
+            "ja": "今度の相手は、すぐに飛び出しません。",
+            "en": "This opponent does not jump out at once."
           }
         },
         {
-          "moves": [
-            "9c9d",
-            "9g9f"
-          ],
+          "moves": ["9c9d", "9g9f"],
           "asks": {
             "1": {
-              "ja": "後手は次に△９五銀と出て、端から攻めるつもりです。その升へ銀が安全に出られないようにしてください。",
-              "en": "Gote intends △９五銀 next, attacking from the edge. Make that square unsafe for the silver."
+              "ja": "相手が端の歩を進めました。銀を支える準備です。あなたも同じ列の歩を、一つ進めてください。",
+              "en": "They push the edge pawn to support the silver. Push yours on the same file one step."
             }
           },
           "text": {
-            "ja": "△９四歩は、次に△９五銀と出るための準備です。先手も▲９六歩と歩を合わせると、９五へ銀が出られなくなり、後手の狙いは空振りになります。端から銀を進める攻めは、先手が歩で受ければ続きません。",
-            "en": "△9四歩 prepares to bring the silver to 9e safely. Sente mirrors it with ▲9六歩, which takes away the 9e square. Attacking a Third File Rook with Bougin on the ninth file rarely works."
-          },
-          "marks": {
-            "last": "9f",
-            "boxes": [
-              "9f",
-              "9e"
-            ]
+            "ja": "銀の行き先を、歩が見張っています。",
+            "en": "Your pawn now watches the square the silver wants."
           }
         },
         {
+          "moves": ["9d9e", "9f9e", "8d9e"],
+          "asks": {
+            "1": {
+              "ja": "かまわずぶつけてきました。歩で取ってください。",
+              "en": "They push into you all the same. Take with your pawn."
+            }
+          },
           "text": {
-            "ja": "ここで学ぶのは対応の型です。相手が端の歩を上げたら、こちらも端の歩を上げます。相手が銀を出したら、こちらも銀を出します。後から応じる形なので、手待ちになっても慌てる必要はありません。",
-            "en": "Two rules to take away: when the opponent pushes the ninth-file pawn, push yours; when their silver moves, move yours. Because Sente answers after seeing Gote's move, there is nothing to fear from falling behind in tempo."
+            "ja": "銀が、端まで出てきました。",
+            "en": "The silver comes out to the edge."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この銀を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap the two pieces of yours that can take this silver."
+            },
+            "squares": ["7g", "9i"],
+            "done": {
+              "ja": "角と香です。どちらで取るかが大事です。",
+              "en": "The bishop and the lance. It matters which one you use."
+            }
+          }
+        },
+        {
+          "moves": ["9i9e"],
+          "ask": {
+            "ja": "後ろには相手の香がいます。取り返されても惜しくない、安いほうの駒で取ってください。",
+            "en": "Their lance stands behind it. Take with the cheaper piece, the one you can afford to lose."
+          },
+          "text": {
+            "ja": "銀が手に入りました。覚えよう：取れる駒が二枚あれば、安いほうで取る。",
+            "en": "You have the silver. Remember: when two pieces can take, use the cheaper one."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 3,
+          "moves": ["7g9e", "9a9e"],
+          "kind": "deviation",
+          "text": {
+            "ja": "高いほうの角で取ったので、香に取られました。銀と角の交換では損です。",
+            "en": "You took with the expensive bishop, and the lance took it. A bishop for a silver is a bad trade."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "７筋の仕掛けは角を引いて捌く",
-        "en": "Handle the seventh-file attack by retreating the bishop"
+        "ja": "角の前を攻められたら、角をよける",
+        "en": "Attacked in front of the bishop? Step aside"
       },
       "side": "sente",
       "kind": "opening",
@@ -251,172 +215,170 @@
             "7c8d",
             "5g5f",
             "9c9d",
-            "9g9f"
-          ],
-          "text": {
-            "ja": "９筋からの攻めをあきらめて、後手は７筋から攻めます。ここまでの流れは前の章と同じです。",
-            "en": "Gote gives up the ninth-file attack and tries the seventh file. The moves so far are the same as in the previous chapter."
-          },
-          "marks": {
-            "last": "9f",
-            "boxes": [
-              "9f"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "9g9f",
             "7d7e"
           ],
           "text": {
-            "ja": "△７五歩と突いて、７七の角を狙います。次に△７六歩と取り込めば角に当たります。慌てて▲同歩と取るのは勧められません。△同銀と銀が前に出て、受けが一気に難しくなります。",
-            "en": "△7五歩 targets the bishop on 7g: next, △7六歩 would attack it. Do not rush to take the pawn with ▲同歩. After △同銀 the silver comes forward and defending becomes much harder."
-          },
-          "marks": {
-            "last": "7e",
-            "arrows": [
-              "7e7f"
-            ],
-            "boxes": [
-              "7f",
-              "7g"
-            ]
+            "ja": "おたがいに端の歩を進めました。すると相手は、角の前の歩にぶつけてきました。",
+            "en": "Both edge pawns have moved. Now they push into the pawn in front of your bishop."
           }
         },
         {
-          "moves": [
-            "7g6h"
-          ],
+          "moves": ["7g6h"],
           "ask": {
-            "ja": "狙われた角をかわし、７八の飛車の前も開けます。５筋の歩を突いて作った道を次に使える引き場所はどこですか？",
-            "en": "Move the bishop out of danger and open the file for the rook on 7h. Which retreat lets it use the path you made by pushing the fifth-file pawn?"
+            "ja": "取らずに、角を右斜め後ろへ引いてください。",
+            "en": "Do not take. Pull the bishop diagonally back, to the right."
           },
           "text": {
-            "ja": "▲６八角と引くのが好手です。狙われた角は逃げ、同時に７筋の飛車の前が開きます。正面から受け止めず、動かして反撃の足場にするのが、三間飛車らしい指し方です。",
-            "en": "Retreat the bishop with ▲6八角. Escape the attacked piece and open the rook's path to counterattack on the seventh file. A Third File Rook does not meet the attack head-on."
-          },
-          "marks": {
-            "last": "6h",
-            "arrows": [
-              "6h4f"
-            ],
-            "boxes": [
-              "6h",
-              "7h"
-            ]
+            "ja": "角がよけると、飛車の道が通りました。",
+            "en": "The bishop steps aside, and your rook can see down its file."
           }
         },
         {
-          "moves": [
-            "7e7f",
-            "6h4f"
-          ],
+          "moves": ["7e7f", "6h4f"],
           "asks": {
             "1": {
-              "ja": "７筋の歩は取り込まれましたが、角の通り道は用意してあります。８二の飛車をにらむ場所へ飛び出してください。",
-              "en": "Gote has captured on the seventh file, but the path for your bishop is ready. Spring out to where it eyes the rook on ８二."
+              "ja": "歩を取られました。角をもう一度出します。真ん中の歩の右隣のマスへ、斜めに進めてください。",
+              "en": "They took a pawn. Bring the bishop out again, diagonally forward, to the square on the right of your middle pawn."
             }
           },
           "text": {
-            "ja": "△７六歩と突かれたら、▲４六角と出ます。この手のために▲５六歩を突いておきました。引いた角が、今度は後手の飛車筋に利きます。攻められていたはずが、先手が攻める形に変わっています。",
-            "en": "After △7六歩, ▲4六角 comes out. This is why Sente played ▲5六歩 earlier. The retreated bishop now aims at Gote's rook line. Sente was defending but the roles have swapped."
-          },
-          "marks": {
-            "last": "4f",
-            "arrows": [
-              "4f8b"
-            ],
-            "boxes": [
-              "4f",
-              "8b"
-            ]
+            "ja": "角が、真ん中の空いた道へ出ました。",
+            "en": "Your bishop comes out through the open middle."
           }
         },
         {
-          "moves": [
-            "8d7c",
-            "7h7f"
-          ],
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角が、遠くから狙っている相手の大きな駒をタップしよう。",
+              "en": "Tap the big enemy piece this bishop attacks from afar."
+            },
+            "squares": ["8b"],
+            "done": {
+              "ja": "飛車です。真ん中の歩を進めておいたので、角の道ができました。",
+              "en": "The rook. You pushed the middle pawn earlier, and that opened this road."
+            }
+          }
+        },
+        {
+          "moves": ["8d7c", "7h7f"],
           "asks": {
             "1": {
-              "ja": "後手は銀を引いて角筋を止めました。７筋に突き出た後手の歩を取り、飛車も前線で働かせてください。",
-              "en": "Gote has pulled the silver back to block the bishop's line. Take the pawn stranded on the seventh file and bring the rook into play."
+              "ja": "銀が戻って、飛車を守りました。よい受けです。では、飛車で目の前の歩を取り返してください。",
+              "en": "The silver goes back to shield the rook. Good defence. Now take back the pawn in front of your rook."
             }
           },
           "text": {
-            "ja": "△７三銀と引いたところで、▲７六飛と歩を取って７筋を押し上げます。飛車と角がのびのびと働き、三間飛車が優勢です。相手の攻めを逆に利用して反撃することを、捌くと言います。",
-            "en": "After Gote retreats the silver with △7三銀, ▲7六飛 captures the pawn and takes control of the seventh file. Rook and bishop are both active, and Sente is better. Turning the opponent's attack into your own counterattack is called sabaki."
-          },
-          "marks": {
-            "last": "7f",
-            "arrows": [
-              "7f7c"
-            ],
-            "boxes": [
-              "7f",
-              "4f"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "この章の手順は一本道です。７筋を突かれたら角を６八へ、△７六歩には４六へ、最後に飛車を７六へ進めます。５筋の歩を前もって突いていたことが、この反撃の土台でした。",
-            "en": "The summary: ▲6七銀 when the silver comes out; ▲5六歩 against the Bougin setup; ▲9六歩 against △9四歩; ▲6八角 instead of taking on 7e after △7五歩; then counterattack with ▲4六角."
+            "ja": "歩を取り返して、飛車も前へ出ました。覚えよう：角の前を攻められたら、よけて、真ん中から反撃。",
+            "en": "You have the pawn back and your rook is out. Remember: attacked in front of the bishop, step aside and strike back through the middle."
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
+          "from": 0,
+          "moves": ["7f7e", "8d7e"],
+          "kind": "deviation",
+          "text": {
+            "ja": "角の前の歩で取ったので、銀が一気に出てきました。次に歩を打たれると、角が追われます。",
+            "en": "You took with the pawn in front of your bishop, and the silver rushed in. Next they drop a pawn and chase your bishop."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀が欲張ったら、飛車をもらう",
+        "en": "A greedy silver costs them the rook"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
           "moves": [
-            "7f7e",
-            "8d7e"
+            "7g7f",
+            "8c8d",
+            "2h7h",
+            "8d8e",
+            "8h7g",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "7i6h",
+            "7c7d",
+            "5i4h",
+            "6b7c",
+            "6h6g",
+            "7c8d",
+            "5g5f",
+            "9c9d",
+            "9g9f",
+            "7d7e"
           ],
           "text": {
-            "ja": "もし▲７五歩と取ると、△同銀と銀が五段目に出てきます。まだ負けではありませんが、▲６八角と引いた場合の余裕はなくなりました。",
-            "en": "If Sente takes with ▲7五歩, Gote recaptures △同銀 and the silver arrives on the fifth rank. Sente is not lost yet, but the comfortable game after ▲6八角 is gone."
+            "ja": "前の章と同じ攻めです。",
+            "en": "The same attack as in the last chapter."
+          }
+        },
+        {
+          "moves": ["7g6h", "7e7f"],
+          "ask": {
+            "ja": "角をよけて、右斜め後ろへ引いてください。",
+            "en": "Step aside with the bishop: diagonally back, to the right."
           },
-          "steps": [
-            {
-              "moves": [
-                "P*7f"
-              ],
-              "kind": "deviation",
-              "text": {
-                "ja": "ここで▲７六歩と打って銀を追うのが、はっきりした失敗です。銀に当てて受かったように見えますが、８筋の守りが手つかずのままです。",
-                "en": "Dropping ▲7六歩 to chase the silver is the clear mistake. It seems to defend by attacking the silver, but nothing has been done for the eighth file."
-              },
-              "marks": {
-                "last": "7f",
-                "boxes": [
-                  "7e",
-                  "8g"
-                ]
-              }
+          "text": {
+            "ja": "歩を取って、相手は調子に乗っています。",
+            "en": "They took a pawn and feel good about it."
+          }
+        },
+        {
+          "moves": ["6h4f", "8d7e"],
+          "ask": {
+            "ja": "真ん中の道を通って、角を斜め前へ出してください。相手の飛車を狙います。",
+            "en": "Bring the bishop out through the middle, diagonally forward, and aim at their rook."
+          },
+          "text": {
+            "ja": "相手は攻めに夢中で、銀を進めました。",
+            "en": "Busy with the attack, they push the silver on."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が離れて、あなたの角の正面に残された大きな駒をタップしよう。",
+              "en": "The silver left a big piece alone at the far end of your bishop’s line. Tap it."
             },
-            {
-              "moves": [
-                "8e8f",
-                "7f7e",
-                "8f8g+"
-              ],
-              "text": {
-                "ja": "後手は銀取りを気にせず△８六歩と突きます。銀を取っても、△８七歩成が飛車と角への両取りになり、先手が大きく苦しくなります。△７五歩には歩を取らず、角を引いてかわしましょう。",
-                "en": "Gote ignores the threat to the silver and pushes △8六歩. Even if Sente captures the silver, △8七歩成 attacks rook and bishop at the same time, and Sente is in serious trouble. Against △7五歩, leave the pawn alone and retreat the bishop."
-              },
-              "marks": {
-                "last": "8g",
-                "arrows": [
-                  "8g7h",
-                  "8g7g"
-                ],
-                "boxes": [
-                  "7h",
-                  "7g"
-                ]
-              }
+            "squares": ["8b"],
+            "done": {
+              "ja": "さっきの章では、銀が間に入って守っていました。",
+              "en": "In the last chapter the silver stepped in between."
             }
-          ]
+          }
+        },
+        {
+          "moves": ["4f8b+"],
+          "ask": {
+            "ja": "銀が離れて、角の道が奥まで通っています。いちばん大きな駒を取って、成ってください。",
+            "en": "The silver left, and your bishop’s road is open to the end. Take the biggest piece there and promote."
+          },
+          "text": {
+            "ja": "飛車をまるごと取って、馬ができました。覚えよう：相手が攻めてきたら、その後ろを見る。",
+            "en": "You won a whole rook and have a horse. Remember: when they attack, look at what is left behind."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": ["6g7f"],
+          "kind": "deviation",
+          "text": {
+            "ja": "目の前の歩を銀で取ったので、角が狙っていた飛車を取りのがしました。",
+            "en": "You took the pawn nearby with your silver and missed the rook your bishop was aiming at."
+          }
         }
       ]
     }

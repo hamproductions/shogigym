@@ -1,26 +1,23 @@
 {
   "id": "sanken-basics",
   "order": 970,
-  "path": [
-    "戦法・定跡",
-    "三間飛車"
-  ],
+  "path": ["戦法・定跡", "三間飛車"],
   "title": {
-    "ja": "ノーマル三間飛車：組み方と囲い",
-    "en": "Normal Third File Rook: setup and castles"
+    "ja": "三間飛車：飛車と角で左を守り、家を育てる",
+    "en": "Third File Rook: hold the left, grow a house"
   },
   "intro": {
-    "ja": "先手なら７筋に飛車を据える戦法が三間飛車です。初手から指し進めて、飛車を振る順序、飛車先を突かれたときの角の使い方、角道を開けられたときの対応を覚えます。そのあと、美濃囲いから高美濃、銀冠へ育てる囲いの組み方を確かめます。",
-    "en": "Third File Rook swings the rook to the third file from the left. Learn the order of moves from the first move, why the bishop goes up when the opponent pushes the rook pawn, and why you close the bishop line when they open theirs. Then build the Mino and develop it into a Takamino and a Silver Crown."
+    "ja": "三間飛車（さんけんびしゃ）は、飛車を左から三つ目の列へ動かす戦法です。角が見張りに立って相手の飛車を止め、その間に玉の家（囲い）を建てます。家は、三段階で大きくしていきます。",
+    "en": "Third File Rook (三間飛車, sankenbisha) moves the rook to the third file from the left. The bishop keeps watch and stops their rook while you build a house (castle) for the king. The house grows in three stages."
   },
   "check": {
     "question": {
-      "ja": "三間飛車で相手が飛車先の歩を△８五まで伸ばしたとき、▲７七角と上がるのはなぜですか？",
-      "en": "Why does Third File Rook answer a pushed rook pawn on 8e with ▲7七角?"
+      "ja": "相手が飛車の前の歩を伸ばしてきました。どの駒を見張りに立てますか？",
+      "en": "Your opponent pushes the pawn in front of the rook. Which piece goes on watch?"
     },
     "answer": {
-      "ja": "△８六歩と突き込まれても、歩を取り合ったあとの飛車を７七の角で取れるようにして、飛車先の突破を防ぐためです。",
-      "en": "So that if Gote pushes △8六歩, the bishop on 7g can capture the rook after the pawns are exchanged, which stops the rook-pawn breakthrough."
+      "ja": "角です。一つ斜め前へ上げると、相手の飛車が出てくるマスを見張れます。",
+      "en": "The bishop. One step diagonally forward, and it watches the square where their rook wants to come out."
     }
   },
   "references": [
@@ -40,219 +37,214 @@
   "chapters": [
     {
       "title": {
-        "ja": "初手から三間飛車の基本形まで",
-        "en": "Build the Normal Third File Rook from move one"
+        "ja": "飛車を三つ目の列へ、角は見張りへ",
+        "en": "Rook to the third file, bishop on watch"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "三間飛車は、飛車を７筋（先手から見て左から３番目の筋）に据える振り飛車です。ここでは初手から一手ずつ進めて、飛車を振る順序、角の使い方、基本の形を作ります。後手は最もよくある応じ方で指します。",
-            "en": "Normal Third File Rook puts the rook on the 7th file, the third file from the left as Sente sees it. Here you play from move one, one move at a time, and build the rook swing, the bishop's role and the basic formation. Gote answers in the most common way."
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
+          "moves": ["7g7f"],
           "ask": {
-            "ja": "飛車を左へ振る前に、角の前を開けておきます。どの歩を突きますか？",
-            "en": "Before the rook goes to the left, clear the way for the bishop. Which pawn do you push?"
+            "ja": "角の右斜め前の歩を、一つ進めてください。",
+            "en": "Push the pawn diagonally in front of your bishop, on its right."
           },
           "text": {
-            "ja": "▲７六歩。角の前の歩を突いて、角道を開けます。振り飛車でも角は大事な攻め駒なので、まず斜めの通り道を作ります。",
-            "en": "▲7六歩 pushes the pawn in front of the bishop and opens its diagonal. Even in a Ranging Rook game the bishop is a key piece, so its path is the first thing to open."
-          },
-          "marks": {
-            "last": "7f",
-            "arrows": [
-              "8h4d"
-            ]
+            "ja": "角の道が開きました。",
+            "en": "Your bishop’s line is open."
           }
         },
         {
-          "moves": [
-            "8c8d",
-            "2h7h"
-          ],
+          "moves": ["8c8d", "2h7h", "8d8e"],
           "asks": {
             "1": {
-              "ja": "角道は開きました。後手の形が決まる前に、戦法の名前どおりの筋へ大駒を振ってください。",
-              "en": "The bishop line is open. Before Gote's setup is settled, swing a major piece to the file that gives this strategy its name."
+              "ja": "相手は飛車の前を進めました。あなたの飛車は、いま進めた歩の列へ動かしてください。",
+              "en": "They push in front of their rook. Move your rook sideways to the file of the pawn you pushed."
             }
           },
           "text": {
-            "ja": "後手は△８四歩と飛車先の歩を突きました。そこで▲７八飛と、飛車を７筋へ振ります。飛車が初めの２筋を離れて左から３番目の筋に入ったので、三間飛車です。振る手は、相手の形が決まらないこの段階で早めに指しておきます。",
-            "en": "Gote pushes the rook-file pawn with △8四歩. Now ▲7八飛 swings the rook to the 7th file. The rook has left its home file and sits on the third file from the left, so this is Third File Rook. The swing is played early, while Gote's setup is still undecided."
-          },
-          "marks": {
-            "last": "7h"
+            "ja": "左から三つ目の列の飛車。だから「三間飛車」です。",
+            "en": "A rook on the third file from the left. That gives the opening its name."
           }
         },
         {
-          "moves": [
-            "8d8e",
-            "8h7g"
-          ],
+          "moves": ["8h7g"],
+          "ask": {
+            "ja": "その歩が、もう近づいてきました。角を一つ斜め前へ上げて、その歩の行き先を見張らせてください。",
+            "en": "The pawn comes closer. Move your bishop one step diagonally forward, to watch where it wants to go."
+          },
+          "text": {
+            "ja": "角が見張りに立ちました。",
+            "en": "Your bishop is on watch."
+          }
+        },
+        {
+          "moves": ["3c3d", "6g6f"],
           "asks": {
             "1": {
-              "ja": "後手の次の狙いは△８六歩です。突かれても困らないように、その升へ角を利かせてください。",
-              "en": "Gote's next aim is △８六歩. Point the bishop at that square so the push does no harm."
+              "ja": "角と角が向かい合いました。あなたの角のすぐ右斜め前へ歩を進めて、壁を作ってください。",
+              "en": "The bishops face each other. Push a pawn to the square diagonally in front of yours, on its right, and build a wall."
             }
           },
           "text": {
-            "ja": "後手は△８五歩とさらに歩を伸ばし、△８六歩の突っ込みをねらっています。ここで▲７七角と角を一つ上げます。角が８六のマスを見張るので、△８六歩と突かれても歩を取り合ったあとに相手の飛車を角で取れます。飛車先を突かれたら角を７七へ上げる、と覚えます。",
-            "en": "Gote pushes again with △8五歩, aiming at a △8六歩 thrust. ▲7七角 lifts the bishop one step. The bishop now watches 8f, so if Gote thrusts △8六歩 the pawns come off and Sente can take the rook with the bishop. Remember: when the rook pawn advances, raise the bishop to 7g."
-          },
-          "marks": {
-            "last": "7g",
-            "arrows": [
-              "7g8f"
-            ],
-            "boxes": [
-              "8f"
-            ]
+            "ja": "壁ができて、角は見張りを続けられます。",
+            "en": "The wall is up, and your bishop can stay on watch."
           }
         },
         {
-          "moves": [
-            "3c3d",
-            "6g6f"
-          ],
+          "moves": ["7a6b", "7i6h"],
           "asks": {
             "1": {
-              "ja": "角が向かい合いました。８六を守っている角を交換させないために、どの歩を突きますか？",
-              "en": "The bishops now face each other. Which pawn do you push to keep the bishop that guards ８六 from being traded?"
+              "ja": "左の銀を、飛車の右隣へ斜めに上げてください。",
+              "en": "Move your left silver diagonally up, right beside the rook."
             }
           },
           "text": {
-            "ja": "△３四歩に▲６六歩と角道を閉じます。７八の飛車は銀７九と金６九が守っていますが、角交換に飛車で取り返すと飛車は７七へ移ります。ここでは角を７七に残し、８六を守る配置を保ちます。",
-            "en": "After △3四歩, ▲6六歩 closes the bishop diagonal. The rook on 7h is already guarded by Silver7i and Gold6i, but recapturing a bishop exchange with that rook would move it to 7g. This plan keeps the bishop on 7g to defend 8f."
+            "ja": "飛車、角、銀が三角に並びました。三間飛車の基本の形です。",
+            "en": "Rook, bishop and silver form a triangle. This is the basic shape."
           },
           "marks": {
-            "last": "6f"
+            "boxes": ["7g", "7h", "6h"]
           }
         },
         {
-          "moves": [
-            "7a6b",
-            "7i6h"
-          ],
+          "moves": ["8e8f", "8g8f"],
           "asks": {
             "1": {
-              "ja": "左の銀も使って、７七の角を支えます。中央の５七にも利く位置へ上げてください。",
-              "en": "Let the left silver support the bishop on ７七. Raise it to a square that also covers ５七 in the center."
+              "ja": "歩をぶつけてきました。歩で取ってください。",
+              "en": "They push into your pawn. Take with your pawn."
             }
           },
           "text": {
-            "ja": "後手は△６二銀と銀を上げました。こちらも▲６八銀と銀を上げます。７七の角、７八の飛車、６八の銀が三角形に並び、お互いを守り合う形になります。これが三間飛車の基本形で、このあと玉を囲っていきます。",
-            "en": "Gote brings its silver up with △6二銀. Sente does the same with ▲6八銀. Bishop on 7g, rook on 7h and silver on 6h form a triangle that protects each other. This is the basic formation of Third File Rook, and the king castle comes next."
-          },
-          "marks": {
-            "last": "6h"
+            "ja": "相手の飛車は、取り返しに来るでしょうか。",
+            "en": "Will their rook dare to take back?"
           }
         },
         {
-          "text": {
-            "ja": "この形のポイントは四つ。①飛車を７八に置く。②相手が８筋の歩を進めたら、角を７七に引き寄せる。③相手の角道が開いたら、こちらの角道を閉じる。④玉は美濃へ運ぶ。",
-            "en": "Four points to remember. Swing the rook to the 7th file. When the rook pawn is pushed, raise the bishop to 7g. When the opponent opens the bishop line, close yours. Castle in a Mino."
+          "moves": ["8b8f", "7g8f"],
+          "asks": {
+            "1": {
+              "ja": "来ました。見張りの出番です。",
+              "en": "It does. Now the piece on watch goes to work."
+            }
           },
-          "marks": {
-            "boxes": [
-              "7g",
-              "7h",
-              "6h"
-            ]
-          }
-        },
-        {
           "text": {
-            "ja": "長所は、後手の急戦に強いこと、そして飛車を前に出す石田流にも組み替えられることです。短所は、相手が穴熊に組むと飛車が相手玉から遠くなり、攻めが届きにくいことです。",
-            "en": "Strengths: it stands up well to Gote's quick attacks, and it can be rearranged into Ishida Style by pushing the rook forward. Weakness: if the opponent builds an Anaguma, the rook is far from the enemy king and the attack has trouble reaching it."
+            "ja": "飛車をまるごと取りました。覚えよう：飛車の前の歩が来たら、角を見張りに。",
+            "en": "You won a whole rook. Remember: when their rook’s pawn advances, put the bishop on watch."
           }
         }
       ],
       "variations": [
         {
-          "from": 2,
-          "moves": [
-            "8d8e"
-          ],
-          "steps": [
-            {
-              "moves": [
-                "6g6f",
-                "8e8f"
-              ],
-              "kind": "deviation",
-              "text": {
-                "ja": "もし角を上げずに▲６六歩と指すとどうなるかを見ます。後手は△８六歩と突き込みます。",
-                "en": "Consider what happens if Sente skips the bishop move and plays ▲6六歩. Gote pushes in with △8六歩."
-              }
-            },
-            {
-              "moves": [
-                "8g8f",
-                "8b8f"
-              ],
-              "text": {
-                "ja": "▲８六歩と取っても△同飛と取り返されます。８六の飛車が８七へ成り込む手を、先手は止められません。角が８八にいると８六の飛車を取れないからです。これでは序盤からひどい形になります。",
-                "en": "Even if Sente takes with ▲8六歩, △同飛 recaptures, and Sente cannot stop the rook from dropping to 8g with promotion. The bishop on 8h cannot reach the rook on 8f. This is already a bad position out of the opening."
-              },
-              "marks": {
-                "last": "8f",
-                "arrows": [
-                  "8f8g"
-                ],
-                "boxes": [
-                  "8g"
-                ]
-              }
-            }
-          ],
-          "kind": "alt",
+          "from": 1,
+          "moves": ["6g6f", "8e8f", "8g8f", "8b8f"],
+          "kind": "deviation",
           "text": {
-            "ja": "△８五歩と飛車先を伸ばした局面です。次に角を上げない比較を見ます。",
-            "en": "Gote has pushed △8五歩. Next compare skipping the bishop development."
+            "ja": "角を見張りに立てなかったので、飛車が目の前まで出てきました。取れる駒がいません。",
+            "en": "You left the bishop at home, so the rook came right up to your camp. Nothing can take it."
           }
-        },
-        {
-          "from": 3,
-          "moves": [
-            "8e8f",
-            "8g8f",
-            "8b8f"
-          ],
-          "text": {
-            "ja": "７七に角がいれば、同じ△８六歩に対して歩を取り合ったあと、８六の飛車を角で取れます。",
-            "en": "With the bishop on 7g, the same △8六歩 leads to a pawn exchange, and then the rook on 8f is within the bishop's reach."
-          },
-          "steps": [
-            {
-              "moves": [
-                "7g8f"
-              ],
-              "text": {
-                "ja": "▲同角で飛車を取れました。７七の角が８六を見ているおかげで、後手の飛車先突破を未然に防げます。",
-                "en": "▲同角 wins the rook. Because the bishop on 7g eyes 8f, Gote's rook-pawn breakthrough is stopped before it begins."
-              },
-              "marks": {
-                "last": "8f",
-                "boxes": [
-                  "8f"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "美濃囲い・高美濃・銀冠",
-        "en": "Mino, Takamino and Silver Crown"
+        "ja": "家の一段目、美濃囲い",
+        "en": "Stage one: the Mino castle"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": ["7g7f", "8c8d", "2h7h", "8d8e", "8h7g", "3c3d", "6g6f", "7a6b", "7i6h", "5a4b"],
+          "text": {
+            "ja": "三角の形ができました。飛車は左で戦うので、玉は右へ運びます。",
+            "en": "The triangle is ready. The rook fights on the left, so the king goes right."
+          }
+        },
+        {
+          "moves": ["5i4h", "4b3b", "4h3h"],
+          "asks": {
+            "2": {
+              "ja": "右へ、もう一歩。",
+              "en": "One more step to the right."
+            }
+          },
+          "text": {
+            "ja": "相手の玉も、同じように逃げています。",
+            "en": "Their king is running home as well."
+          },
+          "ask": {
+            "ja": "玉を、右斜め前へ一歩。",
+            "en": "Your king: one step diagonally forward, to the right."
+          }
+        },
+        {
+          "moves": ["6a5b", "3h2h", "1c1d", "3i3h"],
+          "asks": {
+            "1": {
+              "ja": "あと一歩、飛車がいたマスへ。",
+              "en": "One more, to the square your rook left."
+            },
+            "3": {
+              "ja": "玉の左隣へ、銀をまっすぐ上げてください。",
+              "en": "Move the silver straight up, to the king’s left."
+            }
+          },
+          "text": {
+            "ja": "玉の横に、銀の壁ができました。",
+            "en": "A silver wall stands beside the king."
+          }
+        },
+        {
+          "moves": ["9c9d", "6i5h", "5c5d", "1g1f"],
+          "asks": {
+            "1": {
+              "ja": "左に残った金を、玉のほうへ斜めに上げてください。",
+              "en": "Bring the gold left behind diagonally up toward the king."
+            },
+            "3": {
+              "ja": "右端の歩を一つ進めて、玉の逃げ道を作りましょう。",
+              "en": "Push your right edge pawn to give the king a way out."
+            }
+          },
+          "text": {
+            "ja": "「美濃囲い」の完成です。",
+            "en": "Your Mino castle is finished."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を守っている銀と金を、三枚タップしよう。",
+              "en": "Tap the silver and the two golds that guard your king."
+            },
+            "squares": ["3h", "4i", "5h"],
+            "done": {
+              "ja": "三枚がつながっています。覚えよう：玉は三歩で家へ、銀と金で囲む。",
+              "en": "All connected. Remember: three steps home, then a silver and two golds."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": ["3g3f", "2b5e"],
+          "kind": "deviation",
+          "text": {
+            "ja": "右の守りがないうちに歩を進めたので、角が飛び出してきました。すみの香が狙われています。",
+            "en": "You pushed a pawn on the right while nobody guarded that side. Their bishop jumps out and attacks the lance in your corner."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二段目は高美濃、三段目は銀冠",
+        "en": "Stage two and three: tall Mino, silver crown"
       },
       "side": "sente",
       "kind": "opening",
@@ -268,21 +260,7 @@
             "3c3d",
             "6g6f",
             "7a6b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "基本形からさらに玉を囲います。三間飛車は美濃囲いが基本で、そこから高美濃、銀冠と発展させます。以下、後手の応手も入れて初手から組んでみます。",
-            "en": "From the basic formation Sente castles the king. Third File Rook normally uses a Mino, which can develop into a Takamino and then a Silver Crown. The following lines include Gote's replies, played from move one."
-          },
-          "marks": {
-            "last": "6h",
-            "boxes": [
-              "6h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "7i6h",
             "5a4b",
             "5i4h",
             "4b3b",
@@ -291,89 +269,95 @@
             "3h2h",
             "1c1d",
             "3i3h",
-            "9c9d",
-            "6i5h",
-            "5c5d",
-            "1g1f"
-          ],
-          "asks": {
-            "9": {
-              "ja": "玉と銀は定位置に着きました。左に残る金を、４九の金とつながる場所へ寄せてください。",
-              "en": "The king and silver are in place. Bring the gold that is still on the left to a square connected with the gold on ４九."
-            }
-          },
-          "text": {
-            "ja": "玉を４八、３八、２八と運び、▲３八銀、▲５八金と上がれば美濃囲いです。金銀三枚がジグザグにつながり、少ない手数で堅く組めます。最後に▲１六歩と端を突いておくと、あとで端から攻められたときに役立ちます。",
-            "en": "Walk the king to 4h, 3h and 2h, then ▲3八銀 and ▲5八金 complete the Mino. Gold and silver are linked in a zigzag, which gives a sturdy castle in few moves. Finishing with ▲1六歩 helps later when the edge is attacked."
-          },
-          "marks": {
-            "last": "1f",
-            "boxes": [
-              "2h",
-              "3h",
-              "4i",
-              "5h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5b4b",
-            "3g3f",
-            "2c2d",
-            "4g4f",
-            "9d9e",
-            "5h4g",
-            "7c7d",
-            "2i3g"
-          ],
-          "asks": {
-            "5": {
-              "ja": "上と斜めからの攻めに備えます。３六と４六の歩を一枚で支えられる位置へ、５八の金を上げてください。",
-              "en": "Prepare for attacks from above and along the diagonals. Raise the gold on ５八 to where it alone supports the pawns on ３六 and ４六."
-            }
-          },
-          "text": {
-            "ja": "金を４七へ上げ、３七へ桂を跳ねると高美濃です。金が上がった分、上や斜めからの攻めに強くなります。跳ねた３七の桂は、攻めにも使えます。桂を跳ねずに戦う形もあります。",
-            "en": "Move the gold up to 4g and jump the knight to 3g to make a Takamino. With the gold raised, the castle holds better against attacks from above and from the diagonal. The knight on 3g can join the attack, though some players keep the knight home."
-          },
-          "marks": {
-            "last": "3g",
-            "boxes": [
-              "4g",
-              "3g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "6c6d",
-            "2g2f",
-            "6b6c",
-            "3h2g",
             "2b3c",
-            "4i3h"
+            "6i5h",
+            "3b2b",
+            "1g1f",
+            "1a1b"
           ],
+          "text": {
+            "ja": "相手は、すみに固い家を建て始めました。時間があるので、こちらの家も高くしましょう。",
+            "en": "They start to build a hard house in the corner. That takes time, so make yours taller too."
+          }
+        },
+        {
+          "moves": ["3g3f", "2b1a", "4g4f", "3a2b", "5h4g"],
+          "ask": {
+            "ja": "銀の真ん前の歩を、一つ進めてください。桂の通り道になります。",
+            "en": "Push the pawn directly in front of your silver. It makes a road for the knight."
+          },
           "asks": {
-            "3": {
-              "ja": "玉の頭の歩が進み、その後ろが空きました。上からの攻めを受け止める守り駒を、そこへ載せてください。",
-              "en": "The pawn above the king has advanced and left a space behind it. Put a defender there to meet attacks from above."
+            "2": {
+              "ja": "その左隣の歩も、一つ進めてください。",
+              "en": "Push the pawn next to it on the left, too."
             },
-            "5": {
-              "ja": "守り駒が上がったぶん、玉の横が空いています。最下段の一枚を寄せて、囲いを閉じてください。",
-              "en": "With that defender raised, the square beside the king is empty. Bring over the piece on the back rank to close the castle."
+            "4": {
+              "ja": "空いた所へ、金を右斜め前に上げてください。",
+              "en": "Move your gold diagonally forward, to the right, into the gap."
             }
           },
           "text": {
-            "ja": "さらに２六歩から銀を２七へ上げ、金を３八に寄せると銀冠です。上部はとても堅くなりますが、下の段が薄くなるので、扱いには慣れが要ります。まずは美濃囲いを確実に組めるようにしましょう。",
-            "en": "Next, ▲2六歩 lets the silver go up to 2g and the gold shifts to 3h, giving a Silver Crown. The top becomes very solid but the lower ranks are thin, so it takes practice to handle. Master the Mino first."
+            "ja": "「高美濃（たかみの）」です。金が一段上がって、上からの攻めに強くなりました。",
+            "en": "This is Taka Mino (高美濃), the tall Mino. The gold stands higher and guards against attacks from above."
+          }
+        },
+        {
+          "moves": ["4a3a", "2i3g", "5b4b", "2g2f"],
+          "asks": {
+            "1": {
+              "ja": "桂も働かせます。右の桂を、金の隣へ跳ねてください。",
+              "en": "Put the knight to work: jump it next to the gold."
+            },
+            "3": {
+              "ja": "玉の真ん前の歩を、一つ進めてください。",
+              "en": "Push the pawn directly in front of your king."
+            }
           },
-          "marks": {
-            "last": "3h",
-            "boxes": [
-              "2g",
-              "3h"
-            ]
+          "text": {
+            "ja": "玉の頭の上が、広くなりました。",
+            "en": "There is room above your king now."
+          }
+        },
+        {
+          "moves": ["4b3b", "3h2g", "9c9d", "4i3h"],
+          "asks": {
+            "1": {
+              "ja": "銀を、玉の真上のマスへ上げてください。",
+              "en": "Move the silver to the square directly above your king."
+            },
+            "3": {
+              "ja": "銀がいたマスが空きました。残った金で埋めてください。",
+              "en": "The silver left a hole. Fill it with the remaining gold."
+            }
+          },
+          "text": {
+            "ja": "「銀冠（ぎんかんむり）」の完成です。銀が、玉の冠になりました。",
+            "en": "This is Ginkanmuri (銀冠), the silver crown. The silver sits on the king’s head like a crown."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の上と横を守っている、銀と金を三枚タップしよう。",
+              "en": "Tap the silver and the two golds above and beside your king."
+            },
+            "squares": ["2g", "3h", "4g"],
+            "done": {
+              "ja": "上にも横にも強い家です。覚えよう：時間があれば、美濃、高美濃、銀冠と育てる。",
+              "en": "Strong above and beside. Remember: with time, grow Mino into tall Mino, then a silver crown."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": ["1f1e", "1d1e"],
+          "kind": "deviation",
+          "text": {
+            "ja": "家を育てずに端の歩をぶつけたので、歩をただで取られました。香で取り返しても、相手の香に取られます。",
+            "en": "You pushed the edge pawn instead of growing your house, and lost it for nothing. If your lance takes back, their lance takes it."
           }
         }
       ]

@@ -6,21 +6,21 @@
     "振り飛車"
   ],
   "title": {
-    "ja": "レグスぺ：角交換四間飛車から穴熊へ、向かい飛車で仕掛ける",
-    "en": "Legspe: from Bishop Exchange Fourth File Rook to Anaguma, then attack with an opposing rook"
+    "ja": "レグスぺ：玉をすみに囲ってから、飛車をぶつける",
+    "en": "Legspe: king in the corner first, then challenge the rook"
   },
   "intro": {
-    "ja": "四間飛車で角を換えたあと、玉を穴熊へ潜らせる指し方です。守りが整うまで手を出さず、完成したら飛車を８筋へ回して攻め込みます。駒組み、攻めの手順、角の打ち込みへの対処を順に確かめます。",
-    "en": "A plan that starts as Bishop Exchange Fourth File Rook and builds an Anaguma. Sente first finishes a solid castle, then the rook swings to the opposing-rook file for an attack down the eighth file. Learn the setup, the standard attack, and how to handle a bishop dropped into your camp."
+    "ja": "レグスぺは、角を交換して飛車を振り、玉を「穴熊（あなぐま）」というすみの囲いへ入れてから攻める戦法です。守りが堅いので、飛車を交換する激しい戦いに強くなります。囲い方、攻め方、角を打たれたときの受け方を順に指します。",
+    "en": "In Legspe you trade bishops, swing your rook to the left, and hide your king in the corner castle called Anaguma (穴熊) before you attack. With such a strong castle you do well when the rooks are traded and the fight gets wild. You will build the castle, attack, and answer a dropped bishop."
   },
   "check": {
     "question": {
-      "ja": "振り飛車側が▲８六歩と仕掛けた直後、相手が自陣の７九に角を打ちました。この角の狙いと、受ける手を答えてください。",
-      "en": "After ▲8六歩, the opponent drops △7九角. What does it threaten, and how does the Ranging Rook side respond?"
+      "ja": "仕掛けた直後、自分の陣地に角を打たれました。最初に何を見ますか？",
+      "en": "You start the attack and a bishop drops into your camp. What do you look at first?"
     },
     "answer": {
-      "ja": "飛車に当たりながら、５七で成る狙いもある角打ちです。両方を一度にかわせるのは▲５八飛だけです。のちに飛車を引けば角は取れますが、相手の８筋からの攻めも始まり、簡単な将棋ではありません。",
-      "en": "It attacks the rook and also threatens △5七角成. ▲5八飛 is the only move that meets both. Retreating the rook to the back rank later wins the bishop, but the opponent attacks down the eighth file, so the game stays difficult."
+      "ja": "その角が次に行けるマスです。飛車を取られるのも、角に成られるのも、飛車の一手で同時に防げる場所を探します。",
+      "en": "Where that bishop can go next. Look for one rook move that saves the rook and also stops the bishop from promoting."
     }
   },
   "references": [
@@ -40,304 +40,385 @@
   "chapters": [
     {
       "title": {
-        "ja": "角交換四間飛車から穴熊に組む",
-        "en": "From Bishop Exchange Fourth File Rook to the Anaguma"
+        "ja": "角を換えて、左を銀で守る",
+        "en": "Trade bishops, guard the left with a silver"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "レグスぺは、先手が使う戦法です。最初に角を交換して四間飛車に構え、玉を穴熊へ潜らせてから、飛車を８筋へ回して攻めます。守りを完全に固めてから戦うので、狙いが分かりやすいのが魅力です。この章では初手から穴熊の完成まで、一手ずつ組みます。",
-            "en": "Legspe is a Sente strategy. Sente trades bishops, ranges the rook to the fourth file, burrows the king into an Anaguma, and only then swings the rook to the eighth file to attack. Because the defence is finished before the fight, the plan is easy to follow. This chapter builds it one move at a time, from move one to the finished Anaguma."
-          }
-        },
-        {
           "moves": [
-            "7g7f"
+            "7g7f",
+            "3c3d"
           ],
           "ask": {
-            "ja": "角を早く交換してから、玉を深く囲います。交換できるように、まず何を突きますか？",
-            "en": "You will trade bishops early and then castle deep. Which pawn move makes the trade possible?"
+            "ja": "角を早く交換します。角の右斜め前の歩を進めて、角の道を開けてください。",
+            "en": "You want to trade bishops early. Push the pawn diagonally in front of your bishop, on its right."
           },
           "text": {
-            "ja": "▲７六歩。角の前の歩を突いて、角道を開けます。この戦法は最初に角を交換するので、まず角の通り道を作ります。",
-            "en": "▲7六歩 opens the bishop diagonal by moving the pawn in front of it. Legspe starts with a bishop trade, so the bishop needs its path first."
-          },
-          "marks": {
-            "last": "7f",
-            "boxes": [
-              "8h"
-            ]
+            "ja": "相手も角の道を開けました。角と角が向かい合っています。",
+            "en": "They open their line too. The bishops face each other."
           }
         },
         {
           "moves": [
-            "3c3d",
-            "8h2b+"
+            "8h2b+",
+            "3a2b"
           ],
-          "text": {
-            "ja": "後手は△３四歩と、自分の角道を開けました。そこで▲２二角成と、こちらの角で相手の角を取ります。成って馬になりました。角交換の第一歩です。",
-            "en": "Gote opens its own bishop line with △3四歩. Sente captures the bishop with ▲2二角成, promoting on the way. This is the first half of the bishop trade."
+          "ask": {
+            "ja": "こちらから先に、相手の角を取ってください。",
+            "en": "Take their bishop first."
           },
-          "marks": {
-            "last": "2b",
-            "boxes": [
-              "2b"
-            ]
+          "text": {
+            "ja": "銀が取り返しました。これで、おたがいに角を一枚持っています。",
+            "en": "A silver took back. Now each side holds a bishop."
           }
         },
         {
           "moves": [
-            "3a2b",
-            "7i8h"
+            "7i8h",
+            "8c8d"
           ],
-          "text": {
-            "ja": "後手は△同銀と、銀で馬を取り返しました。これで角は両者とも持ち駒です。こちらは▲８八銀。７九の銀を上げて、相手が角を打ち込んでくる隙を減らし、次に７七へ進める準備をします。",
-            "en": "Gote recaptures the promoted bishop with the silver, △同銀, so both sides now hold a bishop in hand. Sente plays ▲8八銀. Lifting the silver from 7i reduces the places where a dropped bishop could hurt, and prepares to bring it to 7g next."
+          "ask": {
+            "ja": "角がいた場所を埋めます。左の銀を、斜め前へ上げてください。",
+            "en": "Fill the hole your bishop left. Move your left silver diagonally up."
           },
-          "marks": {
-            "last": "8h",
-            "boxes": [
-              "8h"
-            ]
+          "text": {
+            "ja": "角を打たれる隙が、一つ減りました。",
+            "en": "One less place for a bishop to drop in."
           }
         },
         {
           "moves": [
-            "8c8d",
-            "2h6h"
+            "2h6h",
+            "8d8e"
           ],
-          "text": {
-            "ja": "後手は△８四歩と、飛車先の歩を突きました。こちらは▲６八飛。飛車を左から数えて４番目の筋へ回します。これが四間飛車の形です。",
-            "en": "Gote pushes the rook pawn with △8四歩. Sente swings the rook to the fourth file from the left with ▲6八飛. This is the Fourth File Rook shape."
+          "ask": {
+            "ja": "飛車を、左から四つ目の列へ動かしましょう。",
+            "en": "Move your rook sideways to the fourth file from the left."
           },
-          "marks": {
-            "last": "6h",
-            "boxes": [
-              "6h"
-            ]
+          "text": {
+            "ja": "飛車を左へ動かす戦法を「振り飛車（ふりびしゃ）」といいます。",
+            "en": "An opening in which the rook moves to the left is called Ranging Rook (振り飛車)."
           }
         },
         {
           "moves": [
-            "8d8e",
-            "8h7g"
+            "8h7g",
+            "5a4b"
           ],
-          "asks": {
-            "1": {
-              "ja": "後手の歩が８五まで来ました。角を持ち合う形なので、左側に隙を作らず８六を守ってください。",
-              "en": "Gote’s pawn has reached 8e. Both sides hold a bishop, so guard 8f without leaving gaps on the left."
-            }
+          "ask": {
+            "ja": "相手の歩が、もう一つ進もうとしています。銀を右斜め前へ上げて、受けてください。",
+            "en": "Their pawn wants to take one more step. Move your silver diagonally up to the right and stop it."
           },
           "text": {
-            "ja": "後手は△８五歩と、さらに歩を伸ばしました。こちらは▲７七銀。銀を７七へ進めて、中央から左側を守ります。角を持ち合っているので、盤の左側に隙を作らないことが大切です。",
-            "en": "Gote extends with △8五歩. Sente plays ▲7七銀, putting the silver on 7g to guard the centre and the left side. Since both players hold a bishop, it matters not to leave gaps on that side."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7g"
-            ]
+            "ja": "左側の守りは、この銀にまかせます。",
+            "en": "This silver looks after the left side."
           }
         },
         {
           "moves": [
-            "5a4b",
-            "5i4h"
+            "5i4h",
+            "2b3c"
           ],
-          "text": {
-            "ja": "後手は△４二玉と、玉を動かしました。こちらは▲４八玉。玉を右へ動かし始めます。飛車を左に振ったので、玉は反対の右側へ囲うのが振り飛車の基本です。",
-            "en": "Gote moves its king with △4二玉. Sente starts walking the king to the right with ▲4八玉. The rook went left, so the king castles on the opposite side, which is the basic idea of Ranging Rook."
+          "ask": {
+            "ja": "玉は、飛車と反対の右へ行きます。一歩目は、右斜め前へ。",
+            "en": "The king goes to the right, away from the rook. The first step is diagonal, forward to the right."
           },
-          "marks": {
-            "last": "4h"
+          "text": {
+            "ja": "戦いの場所から離れていきます。",
+            "en": "It leaves the place where the fight will be."
           }
         },
         {
           "moves": [
-            "2b3c",
             "4h3h"
           ],
-          "text": {
-            "ja": "後手は△３三銀と、銀を上げました。こちらは▲３八玉と、玉をもう一つ右へ進めます。これが角交換四間飛車の基本の形で、ここから穴熊へ組んでいきます。",
-            "en": "Gote raises a silver with △3三銀. Sente moves the king one more step with ▲3八玉. This is the basic Bishop Exchange Fourth File Rook position, and the Anaguma is built from here."
+          "ask": {
+            "ja": "もう一歩、今度はまっすぐ右へ。",
+            "en": "One more step, this time straight to the right."
           },
-          "marks": {
-            "last": "3h",
-            "boxes": [
-              "6h",
-              "7g",
-              "3h"
-            ]
+          "text": {
+            "ja": "飛車は左、玉は右。土台ができました。覚えよう：角を換えたら、自分の陣地の隙を先に埋める。",
+            "en": "Rook on the left, king on the right: the base is ready. Remember: after a bishop trade, fill the holes in your camp first."
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 4,
           "moves": [
-            "7a6b",
-            "3h2h"
+            "7g8f",
+            "8e8f"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "後手は△６二銀と構えました。こちらは▲２八玉。玉をさらに右へ寄せて、隅の１九を目指します。",
-            "en": "Gote sets up with △6二銀. Sente plays ▲2八玉, moving the king closer to the corner square 1i."
-          },
-          "marks": {
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "4b3b",
-            "1i1h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉を右の隅へ入れたいのですが、そこにはまだ駒がいます。先に場所を空けてください。",
-              "en": "You want the king in the right-hand corner, but a piece still stands there. Make room first."
-            }
-          },
-          "text": {
-            "ja": "後手は△３二玉と動きました。こちらは▲１八香。隅にいる香を一つ上げて、玉が１九へ入るための場所を空けます。穴熊はこの香上げから始まります。",
-            "en": "Gote moves with △3二玉. Sente plays ▲1八香, lifting the corner lance one square to make room for the king to enter 1i. The Anaguma begins with this lance move."
-          },
-          "marks": {
-            "last": "1h",
-            "boxes": [
-              "1i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "2h1i"
-          ],
-          "text": {
-            "ja": "後手は△５二金と、囲いを整えました。こちらは▲１九玉。玉が隅に潜りました。これが穴熊で、玉が盤の端の隅にいるので、飛車や角の攻めがほとんど届きません。",
-            "en": "Gote tidies its castle with △5二金. Sente plays ▲1九玉, burrowing the king into the corner. That is the Anaguma: the king sits in the corner, where rook and bishop attacks hardly reach."
-          },
-          "marks": {
-            "last": "1i",
-            "boxes": [
-              "1i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5b4b",
-            "3i2h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は隅に入りましたが、斜め前が開いたままです。銀でふたをしてください。",
-              "en": "The king is in the corner, but the diagonal in front of it is open. Close it with a silver."
-            }
-          },
-          "text": {
-            "ja": "後手は△４二金と動きました。こちらは▲２八銀。３九の銀を２八へ上げて、玉の斜め前をふさぎます。穴熊は、玉の周りを金銀で固めて完成します。",
-            "en": "Gote plays △4二金. Sente answers with ▲2八銀, moving the silver from 3i up to 2h to cover the diagonal in front of the king. An Anaguma is finished by surrounding the king with gold and silver."
-          },
-          "marks": {
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "6c6d",
-            "6i5i"
-          ],
-          "text": {
-            "ja": "後手は△６四歩と突きました。こちらは▲５九金。６九の金を右へずらして、囲いへ近づけていきます。",
-            "en": "Gote pushes △6四歩. Sente plays ▲5九金, sliding the gold from 6i to the right, closer to the castle."
-          },
-          "marks": {
-            "last": "5i"
-          }
-        },
-        {
-          "moves": [
-            "6b6c",
-            "4i3i"
-          ],
-          "text": {
-            "ja": "後手は△６三銀と上がりました。こちらは▲３九金。４九の金を、玉の斜め後ろへ寄せます。",
-            "en": "Gote brings the silver to 6c with △6三銀. Sente plays ▲3九金, moving the gold from 4i beside the king."
-          },
-          "marks": {
-            "last": "3i"
-          }
-        },
-        {
-          "moves": [
-            "3b2b",
-            "5i4h"
-          ],
-          "text": {
-            "ja": "後手は△２二玉と、玉を動かしました。こちらは▲４八金。５九の金を斜めに上げて、守りの厚みを足します。",
-            "en": "Gote plays △2二玉. Sente adds thickness with ▲4八金, stepping the gold from 5i diagonally up."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "4h3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "金を一枚ずつ寄せてきました。最後の一手で、玉のまわりの金銀をまとめてください。",
-              "en": "You have brought the golds over one by one. Make the final move that packs the generals around the king."
-            }
-          },
-          "text": {
-            "ja": "後手は△３二金と上がりました。こちらは▲３八金。金を３八へ寄せて、穴熊の完成です。玉は１九、２八の銀、３九と３八の金で囲まれています。攻めるのはこのあとです。",
-            "en": "Gote plays △3二金. Sente finishes the Anaguma with ▲3八金: the king on 1i is wrapped by the silver on 2h and golds on 3i and 3h. The attack comes only after this."
-          },
-          "marks": {
-            "last": "3h",
-            "boxes": [
-              "1i",
-              "2h",
-              "3h",
-              "3i"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "覚える点は四つです。最初に角を交換して、飛車は６八、銀は７七に構えること。玉は３八、２八、１九と動かし、香を１八へ上げて場所を空けること。銀は２八、金は３九と３八に置く。３八へ向かう金は４八を通ること。守りが完成するまで攻めないこと。",
-            "en": "Four points to remember. Trade bishops first, then place the rook on 6h and the silver on 7g. Walk the king through 3h and 2h to 1i, lifting the lance to 1h to make room. Put the silver on 2h and the golds on 3i and 3h; 4h is a transit square for the gold heading to 3h. Do not attack until the castle is complete."
-          },
-          "marks": {
-            "boxes": [
-              "6h",
-              "7g",
-              "1i"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "長所は、玉が隅にいて、ほとんど攻められないことです。守りが固いので、あとは落ち着いて攻めを組み立てられます。弱点は、組むのに手数がかかることと、駒が右側へ集まるので左側が薄くなることです。次の章からの攻めでは、その薄い側を狙って角を打たれる変化にも気をつけます。",
-            "en": "The strengths: the king sits in the corner and is hardly ever attacked, so Sente can build its attack calmly. The weaknesses: the castle takes many moves to build, and with the pieces gathered on the right, the left side is thin. The attack in the next chapters has to watch for a bishop dropped on that thin side."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "6i"
-            ]
+            "ja": "銀を前へ出しすぎて、歩に取られました。",
+            "en": "You sent the silver too far, and the pawn took it."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "向かい飛車に振り直して８筋から攻める",
-        "en": "Swing to the opposing rook and attack on the eighth file"
+        "ja": "玉をすみに入れて、ふたをする",
+        "en": "King into the corner, close the lid"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "2h6h",
+            "8d8e",
+            "8h7g",
+            "5a4b",
+            "5i4h",
+            "2b3c",
+            "4h3h",
+            "7a6b"
+          ],
+          "text": {
+            "ja": "前の章の続きです。今度は、玉をいちばん右のすみまで運びます。",
+            "en": "We go on from the last chapter. Now the king walks all the way to the right-hand corner."
+          }
+        },
+        {
+          "moves": [
+            "3h2h",
+            "4b3b"
+          ],
+          "ask": {
+            "ja": "玉を、もう一つ右へ寄せてください。",
+            "en": "Move the king one more square to the right."
+          },
+          "text": {
+            "ja": "すみまで、あと一歩です。",
+            "en": "The corner is one step away."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉が入りたいすみに、今いる駒をタップしよう。",
+              "en": "Your king wants the corner. Tap the piece that stands there now."
+            },
+            "squares": [
+              "1i"
+            ],
+            "done": {
+              "ja": "香です。先に、場所を空けてもらいます。",
+              "en": "The lance. It has to make room first."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1i1h",
+            "6a5b"
+          ],
+          "ask": {
+            "ja": "その駒を一つ進めて、すみを空けてください。",
+            "en": "Move that piece up one square and empty the corner."
+          },
+          "text": {
+            "ja": "玉の部屋ができました。",
+            "en": "The king has its room."
+          }
+        },
+        {
+          "moves": [
+            "2h1i",
+            "5b4b"
+          ],
+          "ask": {
+            "ja": "玉をすみへ入れてください。",
+            "en": "Put the king into the corner."
+          },
+          "text": {
+            "ja": "斜め前が、まだ開いています。",
+            "en": "The diagonal in front of it is still open."
+          }
+        },
+        {
+          "moves": [
+            "3i2h"
+          ],
+          "ask": {
+            "ja": "右の銀で、ふたをしてください。",
+            "en": "Close the lid with your right silver."
+          },
+          "text": {
+            "ja": "「穴熊」の形になりました。覚えよう：香を上げる、玉が入る、銀でふた。",
+            "en": "Now it is an Anaguma. Remember: lance up, king in, silver on top."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "7g6f",
+            "8e8f",
+            "8g8f",
+            "8b8f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "左を守る銀を動かしたので、飛車に入ってこられました。",
+            "en": "You moved the silver that guards the left, and their rook came in."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "金を二枚くっつける",
+        "en": "Pull both golds in"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "2h6h",
+            "8d8e",
+            "8h7g",
+            "5a4b",
+            "5i4h",
+            "2b3c",
+            "4h3h",
+            "7a6b",
+            "3h2h",
+            "4b3b",
+            "1i1h",
+            "6a5b",
+            "2h1i",
+            "5b4b",
+            "3i2h",
+            "6c6d"
+          ],
+          "text": {
+            "ja": "穴熊に入りました。でも、金がまだ離れています。",
+            "en": "The king is in its Anaguma. But the golds are still far away."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "囲いにまだ加わっていない、自分の金を二枚タップしよう。",
+              "en": "Tap your two golds that have not joined the castle yet."
+            },
+            "squares": [
+              "4i",
+              "6i"
+            ],
+            "done": {
+              "ja": "近いほうも遠いほうも、玉のそばへ寄せます。",
+              "en": "Bring both of them to the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6i5i",
+            "6b6c"
+          ],
+          "ask": {
+            "ja": "遠いほうの金を、一つ右へ寄せてください。",
+            "en": "Slide the far gold one square to the right."
+          },
+          "text": {
+            "ja": "一歩ずつ近づきます。",
+            "en": "It comes closer step by step."
+          }
+        },
+        {
+          "moves": [
+            "4i3i",
+            "3b2b"
+          ],
+          "ask": {
+            "ja": "近いほうの金を、銀のすぐそばまで寄せましょう。",
+            "en": "Slide the near gold right up to the silver."
+          },
+          "text": {
+            "ja": "一段目に、金の壁ができました。",
+            "en": "A gold now forms a wall on the back row."
+          }
+        },
+        {
+          "moves": [
+            "5i4h",
+            "4a3b"
+          ],
+          "ask": {
+            "ja": "残った金を、斜め前へ上げてください。",
+            "en": "Move the other gold diagonally up."
+          },
+          "text": {
+            "ja": "あと一歩です。",
+            "en": "One more step."
+          }
+        },
+        {
+          "moves": [
+            "4h3h"
+          ],
+          "ask": {
+            "ja": "銀の隣まで寄せて、囲いを完成させてください。",
+            "en": "Slide it next to the silver and finish the castle."
+          },
+          "text": {
+            "ja": "金と銀が、玉にぴったりくっつきました。覚えよう：穴熊は、金を二枚くっつけて完成。",
+            "en": "Golds and silver are packed tight around the king. Remember: an Anaguma is finished when both golds touch it."
+          },
+          "marks": {
+            "boxes": [
+              "1h",
+              "2h",
+              "3h",
+              "3i"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8g8f",
+            "8e8f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車がまだ応援できない所で戦いを始めたので、歩をただで取られました。",
+            "en": "You started a fight where your rook cannot help yet, and lost a pawn for nothing."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "飛車をぶつけて、交換する",
+        "en": "Challenge the rook and trade"
       },
       "side": "sente",
       "kind": "opening",
@@ -373,158 +454,117 @@
             "3b2b",
             "5i4h",
             "4a3b",
-            "4h3h"
+            "4h3h",
+            "4c4d"
           ],
           "text": {
-            "ja": "穴熊が完成した局面です。ここから後手が△４四歩と突いたときの、攻め方を見ていきます。",
-            "en": "The Anaguma is complete. From here we see how Sente attacks once Gote has pushed △4四歩."
-          },
-          "marks": {
-            "last": "3h",
-            "boxes": [
-              "1i"
-            ]
+            "ja": "囲いは完成しました。ここから攻めます。",
+            "en": "Your castle is finished. Now you attack."
           }
         },
         {
           "moves": [
-            "4c4d",
-            "6h8h"
+            "6h8h",
+            "6c5d"
           ],
-          "asks": {
-            "1": {
-              "ja": "穴熊が完成し、これから攻める番です。飛車を、後手の飛車と正面から向き合う筋へ移してください。",
-              "en": "The Anaguma is done and it is time to attack. Move the rook to the file where it faces Gote’s rook."
-            }
+          "ask": {
+            "ja": "飛車を、相手の飛車の正面まで動かしてください。",
+            "en": "Move your rook until it faces theirs."
           },
           "text": {
-            "ja": "△４四歩に、▲８八飛と向かい飛車に振り直します。これがレグスぺの攻めの出発点です。穴熊は右側に駒が寄っているので、飛車を左へ回して攻めの形を作ります。",
-            "en": "Against △4四歩, Sente swings the rook with ▲8八飛 to the opposing-rook file, the starting point of the Legspe attack. The castle sits on the right, so the rook goes to the left to create the attacking force."
-          },
-          "marks": {
-            "last": "8h",
-            "boxes": [
-              "8h"
-            ]
+            "ja": "飛車と飛車が、同じ列で向かい合いました。",
+            "en": "The two rooks face each other on one file."
           }
         },
         {
           "moves": [
-            "6c5d",
-            "8g8f"
+            "8g8f",
+            "8e8f"
           ],
-          "asks": {
-            "1": {
-              "ja": "後手は銀を中央へ使いました。飛車を回した筋で、最初の歩の接触を作ってください。",
-              "en": "Gote has sent a silver to the center. Make the first pawn contact on the file where you placed the rook."
-            }
+          "ask": {
+            "ja": "飛車の前の歩をぶつけて、戦いを始めましょう。",
+            "en": "Push the pawn in front of your rook and start the fight."
           },
           "text": {
-            "ja": "後手が△５四銀と構えたら、▲８六歩と突きます。８筋から仕掛けるのが基本の攻めです。",
-            "en": "When Gote plays △5四銀, Sente pushes ▲8六歩. Attacking down the eighth file is the standard plan."
-          },
-          "marks": {
-            "last": "8f",
-            "arrows": [
-              "8f8e"
-            ],
-            "boxes": [
-              "8f",
-              "8e"
-            ]
+            "ja": "歩を取られました。どちらで取り返しますか。",
+            "en": "They took it. Which piece takes back?"
           }
         },
         {
           "moves": [
-            "8e8f",
-            "8h8f"
+            "8h8f",
+            "8b8f"
           ],
-          "asks": {
-            "1": {
-              "ja": "歩を銀で取る手もありますが、狙いは飛車交換です。その交換を迫る取り方を選んでください。",
-              "en": "A silver could take this pawn, but you are aiming for a rook trade. Choose the recapture that offers it."
-            }
+          "ask": {
+            "ja": "飛車で取り返して、飛車の交換を迫ってください。",
+            "en": "Take back with the rook and offer a rook trade."
           },
           "text": {
-            "ja": "８六の歩を△同歩と取られたら、▲同飛と飛車どうしを向かい合わせ、交換を迫ります。銀で取り返す手もあり、そちらは逆棒銀という別の攻めになります。",
-            "en": "If Gote takes with △8六歩, Sente recaptures with ▲同飛, confronting the rook and asking for a rook trade. Recapturing with the silver instead leads to the separate Reverse Rook-Silver attack."
-          },
-          "marks": {
-            "last": "8f",
-            "arrows": [
-              "8f8b"
-            ],
-            "boxes": [
-              "8f",
-              "8b"
-            ]
+            "ja": "相手は交換に応じました。",
+            "en": "They accept the trade."
           }
         },
         {
           "moves": [
-            "8b8f",
             "7g8f",
-            "R*8h",
-            "R*8b"
+            "R*8h"
           ],
-          "text": {
-            "ja": "後手が受けて立てば、△８六飛、▲同銀、△８八飛、▲８二飛と進み、双方が持ち駒の飛車を相手の陣に据えます。囲いの堅さを頼りにした攻め合いで、勝負は終盤に入ります。",
-            "en": "If Gote accepts the trade, play goes △8六飛, ▲同銀, △8八飛, ▲8二飛, and each side drops a rook into the other camp. The solid Anaguma lets Sente race in the fierce fight that follows."
+          "ask": {
+            "ja": "銀で飛車を取り返してください。",
+            "en": "Take the rook back with your silver."
           },
-          "marks": {
-            "last": "8b",
-            "boxes": [
-              "8b",
-              "8h"
-            ]
+          "text": {
+            "ja": "相手は、取ったばかりの飛車を打ちこんできました。",
+            "en": "They drop their new rook into your camp at once."
           }
         },
         {
+          "moves": [
+            "R*8b",
+            "5d4c"
+          ],
+          "ask": {
+            "ja": "あなたも飛車を持っています。守りのいない、相手の飛車がいたマスに打ちこんでください。",
+            "en": "You hold a rook too. Drop it where their rook used to stand. Nothing guards that square."
+          },
           "text": {
-            "ja": "まとめます。穴熊を固めたら、▲８八飛と向かい飛車に振り、▲８六歩から飛車交換を狙います。後手が飛車交換に応じなければ、次の変化へ進みます。",
-            "en": "To summarise: once the Anaguma is solid, swing ▲8八飛 and aim for a rook trade with ▲8六歩. If Gote declines the trade, the next variation applies."
+            "ja": "おたがいに、飛車が敵陣に入りました。",
+            "en": "Each side has a rook in the other camp."
+          }
+        },
+        {
+          "moves": [
+            "8b8a+"
+          ],
+          "ask": {
+            "ja": "桂を取って、成ってください。",
+            "en": "Take the knight and promote."
+          },
+          "text": {
+            "ja": "龍ができました。形勢はまだ相手が少しよいですが、玉が堅いので攻め合えます。覚えよう：玉が堅いと、飛車を交換したあとも戦いやすい。",
+            "en": "You have a dragon. They are still slightly better, but your king is solid and you can trade blows. Remember: a solid castle makes the fight after a rook trade easier."
           }
         }
       ],
       "variations": [
         {
-          "from": 3,
+          "from": 2,
           "moves": [
-            "P*8e",
-            "8f8h"
+            "7g8f",
+            "B*7i"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "後手が飛車交換を避けて△８五歩と歩を打ったときは、▲８八飛と引きます。",
-            "en": "If Gote avoids the rook trade with △8五歩, Sente retreats ▲8八飛."
-          },
-          "steps": [
-            {
-              "moves": [
-                "1c1d",
-                "7f7e",
-                "1d1e",
-                "7g7f"
-              ],
-              "text": {
-                "ja": "△１四歩、▲７五歩、△１五歩、▲７六銀と、銀を進出させて８五の歩を狙います。こうなれば振り飛車側が指しやすい形です。",
-                "en": "After △1四歩, ▲7五歩, △1五歩, ▲7六銀, the silver comes forward and eyes the pawn on 8五. This is a comfortable position for the Ranging Rook side."
-              },
-              "marks": {
-                "last": "7f",
-                "boxes": [
-                  "7f",
-                  "8e"
-                ]
-              }
-            }
-          ]
+            "ja": "銀で取ったので、角を打たれました。飛車をねらわれ、反対側では馬も作られそうです。",
+            "en": "You took with the silver, and a bishop dropped in. It attacks your rook and wants to promote on the other side."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "自陣に角を打たれたときの対応",
-        "en": "When a bishop is dropped into your camp"
+        "ja": "交換を断られたら、銀を足す",
+        "en": "If they refuse, add the silver"
       },
       "side": "sente",
       "kind": "opening",
@@ -564,37 +604,170 @@
             "4c4d",
             "6h8h",
             "6c5d",
-            "8g8f"
+            "8g8f",
+            "8e8f"
           ],
           "text": {
-            "ja": "▲８六歩と仕掛けた局面です。ここで後手が飛車交換をせず、角を打って反撃してくる変化を見ます。",
-            "en": "This is the position after the attack ▲8六歩. Now we look at Gote counterattacking with a bishop drop instead of trading rooks."
-          },
-          "marks": {
-            "last": "8f",
-            "boxes": [
-              "8f"
-            ]
+            "ja": "前の章と同じ仕掛けです。今度の相手は、飛車を交換しません。",
+            "en": "The same attack as before. This opponent does not want to trade rooks."
           }
         },
         {
           "moves": [
+            "8h8f",
+            "P*8e"
+          ],
+          "ask": {
+            "ja": "飛車で歩を取り返してください。",
+            "en": "Take the pawn back with your rook."
+          },
+          "text": {
+            "ja": "歩を打って、飛車の交換を断ってきました。よい受けです。",
+            "en": "They drop a pawn and refuse the trade. That is good defence."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この歩を後ろから守っている、相手の駒をタップしよう。",
+              "en": "Tap the enemy piece that guards this pawn from behind."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "飛車です。あなたの飛車で取ると、取り返されます。",
+              "en": "The rook. If your rook takes the pawn, theirs takes back."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8f8h",
+            "1c1d"
+          ],
+          "ask": {
+            "ja": "飛車を、もといた場所まで引いてください。",
+            "en": "Take the rook back to where it stood."
+          },
+          "text": {
+            "ja": "あわてず、次の駒を用意します。",
+            "en": "No hurry. You prepare another piece."
+          }
+        },
+        {
+          "moves": [
+            "7f7e",
+            "1d1e"
+          ],
+          "ask": {
+            "ja": "左の銀が前へ出る道を作ります。銀の前にいる歩を、一つ進めてください。",
+            "en": "Make a road for your left silver. Push the pawn in front of it."
+          },
+          "text": {
+            "ja": "銀の通り道が開きました。",
+            "en": "The silver’s road is open."
+          }
+        },
+        {
+          "moves": [
+            "7g7f"
+          ],
+          "ask": {
+            "ja": "銀を、まっすぐ上げてください。",
+            "en": "Move the silver straight up."
+          },
+          "text": {
+            "ja": "銀と飛車の二枚で、打たれた歩をねらっています。戦いはこれからです。覚えよう：一枚で破れなければ、銀を足す。",
+            "en": "Silver and rook now aim at the dropped pawn together. The fight is still open. Remember: if one piece cannot break through, add the silver."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "8f8e",
+            "8b8e"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "守られた歩を飛車で取ったので、飛車を取られました。",
+            "en": "You took a guarded pawn with the rook and lost the rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角を打たれても、あわてない",
+        "en": "A bishop drops in: stay calm"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "2h6h",
+            "8d8e",
+            "8h7g",
+            "5a4b",
+            "5i4h",
+            "2b3c",
+            "4h3h",
+            "7a6b",
+            "3h2h",
+            "4b3b",
+            "1i1h",
+            "6a5b",
+            "2h1i",
+            "5b4b",
+            "3i2h",
+            "6c6d",
+            "6i5i",
+            "6b6c",
+            "4i3i",
+            "3b2b",
+            "5i4h",
+            "4a3b",
+            "4h3h",
+            "4c4d",
+            "6h8h",
+            "6c5d",
+            "8g8f",
             "B*7i"
           ],
           "text": {
-            "ja": "△７九角。飛車取りと△５七角成の両方を狙う手です。穴熊は駒が片側に寄るので、左側に角を打つ隙ができがちです。",
-            "en": "△7九角 attacks the rook and threatens △5七角成 at once. The Anaguma packs its pieces on one side, so the other side tends to leave room for a bishop drop."
+            "ja": "歩をぶつけた瞬間に、角を打たれました。",
+            "en": "You push the pawn, and a bishop drops into your camp."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角にねらわれている、自分の大きな駒をタップしよう。",
+              "en": "Tap your big piece that this bishop attacks."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "飛車です。角はもう一本の道で、真ん中に成る手も見ています。",
+              "en": "The rook. Along its other line, the bishop also wants to promote in the center."
+            }
           },
           "marks": {
-            "last": "7i",
             "arrows": [
-              "7i8h",
               "7i5g"
-            ],
-            "boxes": [
-              "7i",
-              "8h",
-              "5g"
             ]
           }
         },
@@ -604,48 +777,189 @@
             "8e8f"
           ],
           "ask": {
-            "ja": "角が飛車に当たり、５七への成り込みも狙っています。飛車を動かす一手で、両方を受けてください。",
-            "en": "The bishop attacks your rook and also threatens to promote on 5g. Answer both threats with one rook move."
+            "ja": "飛車を横へ動かします。角が成りたいマスも守れる列は、どこですか？",
+            "en": "Move the rook sideways. On which file does it also guard the square where the bishop wants to promote?"
           },
           "text": {
-            "ja": "▲５八飛が両方を受ける唯一の手です。ただ飛車が８筋から離れたため、後手は△８六歩と歩を取り込んできます。",
-            "en": "▲5八飛 is the only move that meets both threats. But because the rook has left the eighth file, Gote takes in the pawn with △8六歩."
-          },
-          "marks": {
-            "last": "8f",
-            "boxes": [
-              "5h",
-              "8f"
-            ]
+            "ja": "一手で両方を防ぎました。相手は歩を取ってきました。",
+            "en": "One move stopped both. They take your pawn."
           }
         },
         {
           "moves": [
             "5h5i",
-            "8f8g+",
+            "8f8g+"
+          ],
+          "ask": {
+            "ja": "今度はあなたがねらう番です。飛車を一つ引いて、一段目から角に当ててください。",
+            "en": "Your turn to attack. Step the rook back one square and hit the bishop along the back row."
+          },
+          "text": {
+            "ja": "相手は「と金」を作って、急いできます。",
+            "en": "They make a tokin and hurry."
+          }
+        },
+        {
+          "moves": [
             "5i7i",
             "8g7g"
           ],
           "ask": {
-            "ja": "７九に打ち込まれた角を取りにいきます。飛車の横利きが届く位置はどこですか？",
-            "en": "Go after the bishop that was dropped on 7i. Where does your rook reach it along the rank?"
+            "ja": "飛車でねらった角を、取ってください。",
+            "en": "Take the bishop your rook is aiming at."
           },
           "text": {
-            "ja": "▲５九飛と引けば７九の角を取れます。ただし後手も△８七歩成、▲７九飛、△７七とと攻めてきます。駒得はしていても飛車をさばけていない、難しい局面です。",
-            "en": "Retreating ▲5九飛 wins the bishop on 7九. But Gote goes on with △8七歩成, ▲7九飛 and △7七と. Sente is ahead in material, yet the rook is not yet free, so the position is hard."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7g",
-              "7i"
-            ]
+            "ja": "角を取りました。相手は銀を取ってきました。",
+            "en": "You won the bishop. They take a silver."
           }
         },
         {
+          "moves": [
+            "8i7g"
+          ],
+          "ask": {
+            "ja": "桂で、と金を取り返してください。",
+            "en": "Take the tokin back with your knight."
+          },
           "text": {
-            "ja": "まとめます。▲８六歩に△７九角と打たれたら、▲５八飛が唯一の受けです。角を取れても、飛車をどう活用するかが勝負になります。",
-            "en": "To summarise: if △7九角 meets ▲8六歩, ▲5八飛 is the only defence. Even after winning the bishop, how well the rook is used decides the game."
+            "ja": "角と銀の交換で、駒は得をしました。でも次に相手の飛車が入ってくるので、形勢は相手のほうがよいです。覚えよう：打たれた角は、行き先を両方見る。",
+            "en": "You won a bishop for a silver. But their rook comes in next, and they stand better. Remember: when a bishop drops in, check both of its lines."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8h7h",
+            "7i5g+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車は逃げましたが、角に成られて、馬に囲いをねらわれます。",
+            "en": "The rook is safe, but the bishop promoted, and the horse is aiming at your castle."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "あわてて成った馬を取る",
+        "en": "Win a horse that promoted too soon"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "2h6h",
+            "8d8e",
+            "8h7g",
+            "5a4b",
+            "5i4h",
+            "2b3c",
+            "4h3h",
+            "7a6b",
+            "3h2h",
+            "4b3b",
+            "1i1h",
+            "6a5b",
+            "2h1i",
+            "5b4b",
+            "3i2h",
+            "6c6d",
+            "6i5i",
+            "6b6c",
+            "4i3i",
+            "3b2b",
+            "5i4h",
+            "4a3b",
+            "4h3h",
+            "4c4d",
+            "6h8h",
+            "6c5d"
+          ],
+          "text": {
+            "ja": "もう一度、歩をぶつけるところからです。",
+            "en": "Once more, from the moment you strike."
+          }
+        },
+        {
+          "moves": [
+            "8g8f",
+            "B*7i"
+          ],
+          "ask": {
+            "ja": "飛車の前の歩を、相手の歩にぶつけてください。",
+            "en": "Push the pawn in front of your rook into theirs."
+          },
+          "text": {
+            "ja": "また角を打たれました。",
+            "en": "The bishop drops in again."
+          }
+        },
+        {
+          "moves": [
+            "8h5h",
+            "7i5g+"
+          ],
+          "ask": {
+            "ja": "前の章と同じように、一手で両方を防いでください。",
+            "en": "As in the last chapter, stop both threats with one move."
+          },
+          "text": {
+            "ja": "今度の相手は、かまわず成ってきました。",
+            "en": "This time they promote all the same."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この馬を取れる、自分の駒をタップしよう。",
+              "en": "Tap your piece that can take this horse."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "飛車です。取り返せる駒は、相手にいません。",
+              "en": "The rook. They have nothing that can take back."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5h5g"
+          ],
+          "ask": {
+            "ja": "ただの馬を取ってください。",
+            "en": "Take the free horse."
+          },
+          "text": {
+            "ja": "角を一枚、まるごともらいました。覚えよう：成られそうなマスは、先に守っておく。",
+            "en": "You won a whole bishop. Remember: guard the promotion square before they get there."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "8f8e",
+            "7i8h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "かまわず歩を進めたので、飛車を取られました。",
+            "en": "You went on pushing the pawn, and the bishop took your rook."
           }
         }
       ]

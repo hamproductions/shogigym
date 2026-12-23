@@ -6,21 +6,21 @@
     "横歩取り"
   ],
   "title": {
-    "ja": "横歩取りを避ける指し方：先手・後手の回避策",
-    "en": "Avoiding Side Pawn Capture: options for Sente and Gote"
+    "ja": "横歩取りを避ける：静かに始める四つの道",
+    "en": "Avoid Side Pawn Capture: four quiet starts"
   },
   "intro": {
-    "ja": "横歩取りは激しい変化が多い戦型です。先手なら角道を止める、角を換える、飛車を浮かせる、飛車先を決める、後手なら角道を止める、先に角を換える、といった形で避けられます。出だしから分かれ道を確認して、横歩取りを避けた先の戦型を押さえます。",
-    "en": "Side Pawn Capture is full of sharp lines. As Sente you can avoid it by closing the bishop line, trading bishops, floating the rook, or fixing the rook pawn early; as Gote by closing the bishop line or trading bishops first. See where the paths split from the opening and which openings you reach instead."
+    "ja": "横歩取りは急に激しくなります。まだ戦いたくない日は、避けてかまいません。歩一つで角の道を閉じる、飛車を引く、取られる歩を動かさない。どれも数手で覚えられます。",
+    "en": "Side Pawn Capture turns wild very fast. On a day when you do not want that, you may avoid it. Close the bishop’s line with one pawn, pull the rook back, or do not move the pawn that gets taken. Each way takes only a few moves to learn."
   },
   "check": {
     "question": {
-      "ja": "角を先に交換して横歩取りを避けると、どんな損がありますか？",
-      "en": "What is the cost of avoiding Side Pawn Capture by trading bishops first?"
+      "ja": "横歩取りの激しい戦いを、歩一つで避けるには？",
+      "en": "How do you avoid the wild fight of Side Pawn Capture with a single pawn move?"
     },
     "answer": {
-      "ja": "手損になります。先手から角を交換すると、先手が角に一手使ったぶん、ふつうの角換わりより一手遅れた形になります。",
-      "en": "It costs a tempo. By trading first, Sente spends an extra move on the bishop and ends up one move behind a normal Bishop Exchange."
+      "ja": "角の右斜め前の歩を進めたあと、その隣の歩も進めて、角の道を閉じます。",
+      "en": "Push the pawn beside the one that opened your bishop’s line. That closes the line again."
     }
   },
   "references": [
@@ -34,19 +34,13 @@
   "chapters": [
     {
       "title": {
-        "ja": "先手番：角道を止める、または角を換える",
-        "en": "As Sente: close the bishop line or trade bishops"
+        "ja": "歩を一つ進めて、角の道を閉じる",
+        "en": "One pawn closes the bishop’s line"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
-        {
-          "text": {
-            "ja": "横歩取りは、玉を囲う前から両者が飛車と角をぶつけ合うため、一手違いで勝負が決まる変化が続きます。慣れないうちは苦しい戦型です。先手なら、序盤の数手で別の形を選べば避けられます。ここでは二つの方法を紹介します。",
-            "en": "Side Pawn Capture sends rooks and bishops into battle before either king is castled, so it is full of sharp lines and hard for beginners. As Sente you can avoid it by choosing another setup within the first few moves. This chapter shows two ways."
-          }
-        },
         {
           "moves": [
             "7g7f",
@@ -55,84 +49,114 @@
             "8c8d"
           ],
           "text": {
-            "ja": "▲７六歩△３四歩▲２六歩△８四歩の局面です。この先、両者が飛車先の歩を突き進めると横歩取りの形になります。先手はここで、別の手を選びます。",
-            "en": "The position after ▲7六歩 △3四歩 ▲2六歩 △8四歩. If both sides keep pushing the rook pawns, Side Pawn Capture follows. Sente now picks a different move."
+            "ja": "横歩取りは、角の道が両方開いた将棋で起こります。どちらかが閉じれば、急な戦いになりません。",
+            "en": "Side Pawn Capture happens when both bishop lines are open. Close one, and the sudden fight never starts."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "いま向かい合っている二枚の角をタップしよう。",
+              "en": "Tap the two bishops that face each other now."
+            },
+            "squares": [
+              "2b",
+              "8h"
+            ],
+            "done": {
+              "ja": "この道に、あなたの歩で壁を作ります。",
+              "en": "You will build a wall across this line with a pawn."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6g6f",
+            "8d8e"
+          ],
+          "ask": {
+            "ja": "角の道に出ている歩の右隣。その歩を一つ進めて、道を閉じてください。",
+            "en": "Next to the pawn you already moved, on its right, push one pawn and close the line."
+          },
+          "text": {
+            "ja": "壁ができました。角と角は、もうぶつかりません。相手は飛車の前を伸ばしてきました。",
+            "en": "The wall is up, and the bishops can no longer trade. They push in front of their rook."
+          }
+        },
+        {
+          "moves": [
+            "8h7g",
+            "8e8f"
+          ],
+          "ask": {
+            "ja": "角を一つ右斜め前へ上げて、相手の歩の行き先を見張ってください。",
+            "en": "Move your bishop one step diagonally forward to the right, to watch where their pawn is going."
+          },
+          "text": {
+            "ja": "角が見張りに立ちました。それでも相手は、歩をぶつけてきました。",
+            "en": "Your bishop is on watch. They push their pawn into you all the same."
           },
           "marks": {
             "boxes": [
-              "8d"
+              "8f"
             ]
           }
         },
         {
           "moves": [
-            "6g6f"
+            "8g8f"
           ],
           "ask": {
-            "ja": "このまま飛車先を突き合うと、横歩取りになりそうです。角どうしの筋を自分から閉じる手はどれですか？",
-            "en": "If both sides keep pushing the rook pawns, a Side Pawn game is likely. Which move closes the bishops' diagonal yourself?"
+            "ja": "歩で取ってください。",
+            "en": "Take with your pawn."
           },
           "text": {
-            "ja": "▲６六歩と突いて、自分の角道を閉じます。角が使えなくなるので、お互いに飛車先を交換しても横歩取りにはなりません。この形からは、矢倉や雁木に進めるのが指しやすい方針です。",
-            "en": "▲6六歩 closes Sente's own bishop line. With the bishop shut in, an exchange on the rook file no longer leads to Side Pawn Capture. From this shape, building Yagura or Gangi is the comfortable plan."
-          },
-          "marks": {
-            "last": "6f"
+            "ja": "次は飛車が取り返しに来そうです。",
+            "en": "Their rook may want to take back."
           }
         },
         {
           "moves": [
-            "8d8e",
-            "8h7g"
+            "8b8f",
+            "7g8f"
           ],
           "asks": {
             "1": {
-              "ja": "角道は閉じましたが、△８六歩からの歩交換が残っています。８六に利きを足す手はどれですか？",
-              "en": "The bishop line is closed, but Gote can still trade pawns with △８六歩. Which move adds a defender to ８六?"
+              "ja": "見張りの出番です。",
+              "en": "Now the piece on watch."
             }
           },
           "text": {
-            "ja": "△８五歩と突かれても、▲７七角と上がれば後手の飛車先交換を防げます。角道を止めておけば、飛車先を突き合う前に駒組みを落ち着いて進められます。先手が雁木に組むのが、初心者にも分かりやすい進め方です。",
-            "en": "Even if Gote pushes △8五歩, ▲7七角 stops the rook-pawn exchange. With the bishop line closed, Sente can build calmly before the rook pawns clash. Building a Gangi castle is an easy plan for beginners."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "8e"
-            ]
+            "ja": "飛車を取りました。角の道を閉じても、角は働きます。覚えよう：激しい戦いがいやなら、歩一つで角の道を閉じる。",
+            "en": "You won the rook. The bishop works even with its line closed. Remember: if you do not want a wild fight, one pawn closes the bishop’s line."
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
+          "from": 3,
           "moves": [
-            "8h2b+",
-            "3a2b"
+            "2f2e",
+            "8f8g+"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "もう一つは、先手から角を交換してしまう方法です。横歩取りは避けられ、角換わりの形になります。ただし、先手が角を換えるために一手使うので手損になります。ここでは先手の銀が初期位置のままなのに、後手の銀は一つ前に出ています。ふつうの角換わりなら、先手は▲７七角に一手、後手は角を換えるのに一手と、手数がそろいます。",
-            "en": "The other way is for Sente to trade bishops first. That also avoids Side Pawn Capture and heads to Bishop Exchange, but it costs a tempo because Sente spends a move on the bishop."
-          },
-          "steps": []
+            "ja": "ぶつかった歩を放っておいて、自分の攻めを進めました。と金ができて、角が狙われています。",
+            "en": "You left the pawn alone and went on with your own attack. It became a tokin, and it attacks your bishop."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "先手番：飛車を浮かせる、飛車先を決める",
-        "en": "As Sente: float the rook or fix the rook pawn"
+        "ja": "歩を取らずに、飛車を引く",
+        "en": "Leave the pawn, pull the rook back"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
-        {
-          "text": {
-            "ja": "横歩取りの出だしを進めても、途中で横歩を取らずに別の形にできます。また、飛車先を先に決めてしまう手もあります。この章では、そのどちらも先手が選べる回避策を見ます。",
-            "en": "Even after starting on the Side Pawn Capture path, Sente can decline the side pawn midway. Sente can also settle the rook pawn early. This chapter covers both avoidance plans for Sente."
-          }
-        },
         {
           "moves": [
             "7g7f",
@@ -150,15 +174,9 @@
             "8g8f",
             "8b8f"
           ],
-          "asks": {
-            "6": {
-              "ja": "横歩を取らない場合でも、飛車先で戦う前の守りは同じです。角のそばを金で固める手はどれですか？",
-              "en": "Even if you will not take the side pawn, the preparation for the rook-file trade is the same. Which move strengthens the bishop's side with a gold?"
-            }
-          },
           "text": {
-            "ja": "通常の横歩取りの出だしです。後手が８筋を交換して、先手の飛車は２四、後手の飛車は８六に出ました。ふつうなら▲３四飛と横歩を取るところですが、ここで別の手があります。",
-            "en": "The usual opening of Side Pawn Capture. Gote has exchanged on the eighth file, and the rooks stand on 2d and 8f. Normally Sente takes with ▲3四飛, but there is another move here."
+            "ja": "前の単元では、ここで横の歩を取りました。今日は取りません。",
+            "en": "In the last unit you took the side pawn here. Today you leave it alone."
           },
           "marks": {
             "boxes": [
@@ -171,15 +189,51 @@
             "2d2f"
           ],
           "ask": {
-            "ja": "３四の歩には手を出さず、相掛かりに似た落ち着いた形にします。飛車をどこへ引きますか？",
-            "en": "Leave the pawn on ３四 alone and settle into something like Aigakari. Where does the rook retreat?"
+            "ja": "飛車を、まっすぐ二マス引いてください。",
+            "en": "Pull your rook straight back two squares."
           },
           "text": {
-            "ja": "▲２六飛と飛車を引けば、横歩取りを避けられます。ここからは相掛かりに似た進行になります。横歩を取らない選択も、歩を損しないぶん、落ち着いて指せます。",
-            "en": "Retreating with ▲2六飛 avoids Side Pawn Capture. The game then resembles Double Wing Attack. Declining the side pawn is a calm choice for Sente."
+            "ja": "相手の歩は残りましたが、あなたの飛車は安全です。横の道も見張っています。",
+            "en": "Their pawn stays, but your rook is safe and watches along the rank."
+          }
+        },
+        {
+          "moves": [
+            "8f7f"
+          ],
+          "text": {
+            "ja": "相手は逆に、あなたの横の歩を取りました。欲ばりすぎです。",
+            "en": "Now they take your side pawn instead. That is too greedy."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "横一列で向かい合った二枚の飛車をタップしよう。",
+              "en": "Two rooks face each other along one rank. Tap both."
+            },
+            "squares": [
+              "2f",
+              "7f"
+            ],
+            "done": {
+              "ja": "間に駒はありません。手番はあなたです。",
+              "en": "Nothing stands between them, and it is your move."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2f7f"
+          ],
+          "ask": {
+            "ja": "相手の飛車を取ってください。",
+            "en": "Take their rook."
           },
-          "marks": {
-            "last": "2f"
+          "text": {
+            "ja": "飛車を取りました。相手は、横の道を見ていませんでした。覚えよう：取らずに引いた飛車は、横で待ち伏せする。",
+            "en": "You won the rook. They never looked along the rank. Remember: a rook that steps back lies in wait sideways."
           }
         }
       ],
@@ -187,70 +241,372 @@
         {
           "from": 0,
           "moves": [
-            "2g2f",
-            "3c3d",
-            "2f2e"
+            "2d3d"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "もう一つの方法は、飛車先を最初に伸ばしてしまう指し方です。後手が△３四歩と突いたあと▲２五歩と伸ばすと、飛車先の交換には後手に△３三角が必要になり、横歩取りの形を避けられます。ただし先手は、将来▲２五桂と跳ねる攻めが指しにくくなる点に注意してください。",
-            "en": "Another way is to push the rook pawn straight away. After Gote's △3四歩, ▲2五歩 fixes it, and for the rook pawn exchange to go through Gote needs △3三角 first, so the Side Pawn Capture shape is avoided. Note that Sente will find it harder to attack later with a knight jump to 2e."
-          },
-          "steps": []
+            "ja": "もちろん取ってもかまいません。前の単元の「横歩取り」になります。",
+            "en": "You may take it, of course. That is Side Pawn Capture from the last unit."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "8f8b",
+            "P*8g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が欲ばらずに帰ったら、金の左斜め前に歩を打って閉じます。静かな将棋になりました。",
+            "en": "If they are not greedy and go home, drop a pawn diagonally in front of your gold and close the file. Now it is a quiet game."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "3i3h",
+            "7f2f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "向かい合った飛車に気づかず、銀を動かしました。先に取ったのは相手です。",
+            "en": "You did not notice the rooks and moved a silver. They took first."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "後手番：角道を止める、または角を換える",
-        "en": "As Gote: close the bishop line or trade bishops"
+        "ja": "あとから指す側なら：すぐ閉じる",
+        "en": "Moving second: close it at once"
       },
       "side": "gote",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f"
+          ],
           "text": {
-            "ja": "後手番でも横歩取りは避けられます。先手が横歩取りへ誘ってきても、角道を早めに止めるか、先に角を換えるかして、別の戦型に変えられます。",
-            "en": "As Gote you can avoid Side Pawn Capture too. Even if Sente heads for it, you can close your bishop line early or trade bishops first to reach another opening."
+            "ja": "席を替わりました。取られそうなのは、あなたが動かした歩です。",
+            "en": "You changed seats. Now the pawn in danger is the one you moved."
+          },
+          "marks": {
+            "boxes": [
+              "3d"
+            ]
           }
         },
         {
           "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "4c4d"
+            "4c4d",
+            "2f2e"
           ],
+          "ask": {
+            "ja": "その歩の隣の歩を、玉に近いほうで一つ進めて、角の道を閉じてください。",
+            "en": "Close your bishop’s line: push the pawn next to it, on the side of your king."
+          },
           "text": {
-            "ja": "△４四歩と、自分の角の道をふさぎます。飛車先の△８四歩より先に指せるのが後手の利点で、この形から振り飛車へ進むのも有力です。居飛車を続けるなら、矢倉か雁木を目指します。",
-            "en": "△4四歩 closes the bishop line. Gote can do this before pushing the rook pawn with △8四歩, so ranging the rook from here is also strong. To stay with Static Rook, build Yagura or Gangi."
+            "ja": "壁ができました。相手は飛車の前を伸ばして、次に歩をぶつけるつもりです。",
+            "en": "The wall is up. They push in front of the rook and want to push into your pawn next."
           },
           "marks": {
-            "last": "4d"
+            "arrows": [
+              "2e2d"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "2b3c"
+          ],
+          "ask": {
+            "ja": "角を一つ斜め前へ上げて、歩がぶつかるマスを見張ってください。",
+            "en": "Move your bishop one step diagonally forward, to watch the square where the pawns would meet."
+          },
+          "text": {
+            "ja": "飛車が出てきたら、角で取れます。",
+            "en": "If their rook comes out now, your bishop takes it."
+          },
+          "marks": {
+            "boxes": [
+              "2d"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "8b4b",
+            "5i6h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は攻めるのをやめました。飛車を、角の道を閉じた歩の列まで横に動かしてください。",
+              "en": "They call off the attack. Slide your rook sideways to the file of the pawn that closed the line."
+            }
+          },
+          "text": {
+            "ja": "角の道を閉じたら、飛車を振る作戦とよく合います。四間飛車の形です。",
+            "en": "A closed bishop’s line goes well with a rook that moves over. This is Fourth File Rook."
+          }
+        },
+        {
+          "moves": [
+            "5a6b",
+            "6h7h"
+          ],
+          "ask": {
+            "ja": "玉を、飛車と反対のほうへ斜めに一つ上げてください。",
+            "en": "Step your king diagonally up, away from the rook."
+          },
+          "text": {
+            "ja": "玉は、飛車がいた側へ引っ越します。",
+            "en": "The king moves to the side your rook left."
+          }
+        },
+        {
+          "moves": [
+            "6b7b",
+            "5g5f"
+          ],
+          "ask": {
+            "ja": "同じ段を、もう一歩。",
+            "en": "One more step along the same rank."
+          },
+          "text": {
+            "ja": "あと一歩です。",
+            "en": "One more step."
+          }
+        },
+        {
+          "moves": [
+            "7b8b",
+            "4i5h"
+          ],
+          "ask": {
+            "ja": "玉を、飛車が元いたマスへ。",
+            "en": "King to the rook’s old square."
+          },
+          "text": {
+            "ja": "飛車がいたマスに着きました。",
+            "en": "The king has reached the square where your rook started."
+          }
+        },
+        {
+          "moves": [
+            "7a7b"
+          ],
+          "ask": {
+            "ja": "玉の隣へ、銀をまっすぐ上げてください。",
+            "en": "Move the silver straight up beside your king."
+          },
+          "text": {
+            "ja": "美濃囲いの形ができました。急な戦いなしで、玉は家の中です。覚えよう：歩で道を閉じ、角で見張り、玉は家へ。",
+            "en": "You have the shape of a Mino castle, and no sudden fight on the way. Remember: pawn closes, bishop watches, king goes home."
           }
         }
       ],
       "variations": [
         {
-          "from": 0,
+          "from": 1,
           "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "8c8d",
-            "2f2e",
-            "8d8e",
-            "6i7h",
-            "2b8h+"
+            "4a3b",
+            "2e2d",
+            "2c2d",
+            "2h2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "見張りを立てなかったので、飛車が出てきました。角の前のマスも、横の歩も狙われています。",
+            "en": "You put nobody on watch, and the rook came out. It eyes the square in front of your bishop and the pawn at the side."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "3c2d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "見張りがいるのに攻めてきたら、角で飛車を取れます。",
+            "en": "If they attack although you are on watch, your bishop takes the rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "取られる歩を、まだ動かさない",
+        "en": "Do not move the pawn that gets taken"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f"
           ],
           "text": {
-            "ja": "出だしは横歩取りと同じです。▲７八金の局面で△８八角成と角を取って、角換わりに持ち込みます。後手が先に動く分だけ遅れますが、「一手損角換わり」という名前で、プロ棋士も盛んに指す形です。",
-            "en": "Even when the Side Pawn Capture opening has gone on, △8八角成 after ▲7八金 avoids it. Gote loses a tempo by trading first, but this form is called One-Move-Loss Bishop Exchange and is studied by professionals."
+            "ja": "歩は、一つ進んで離れたときに取られやすくなります。今度は、その歩を後回しにします。",
+            "en": "A pawn is easy to take once it has stepped away from its friends. This time you leave that pawn for later."
           },
           "marks": {
-            "last": "8h"
+            "boxes": [
+              "3c"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8c8d",
+            "2g2f"
+          ],
+          "ask": {
+            "ja": "かわりに、飛車の前の歩を一つ進めてください。",
+            "en": "Push the pawn in front of your rook instead."
           },
-          "steps": []
+          "text": {
+            "ja": "こちらから先に、飛車の前を使います。",
+            "en": "You use your rook’s file first."
+          }
+        },
+        {
+          "moves": [
+            "8d8e",
+            "8h7g"
+          ],
+          "ask": {
+            "ja": "同じ歩を、もう一つ。",
+            "en": "The same pawn again."
+          },
+          "text": {
+            "ja": "相手は角を見張りに立てました。飛車の前の歩は、もう交換できません。横歩取りは、これで起こりません。",
+            "en": "They put the bishop on watch, so no pawns get traded there. Side Pawn Capture cannot happen any more."
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
+            "7i6h"
+          ],
+          "ask": {
+            "ja": "ここで初めて、角の道を開けてください。",
+            "en": "Now, and only now, open the line of your bishop."
+          },
+          "text": {
+            "ja": "角と角が向かい合いました。相手は、銀を角の後ろに付けます。",
+            "en": "The bishops face each other. They put a silver behind theirs."
+          }
+        },
+        {
+          "moves": [
+            "4a3b",
+            "2f2e"
+          ],
+          "ask": {
+            "ja": "角の隣へ、金を上げてください。",
+            "en": "Bring a gold up beside your bishop."
+          },
+          "text": {
+            "ja": "相手も飛車の前を伸ばしてきました。",
+            "en": "They push in front of their rook too."
+          }
+        },
+        {
+          "moves": [
+            "2b7g+",
+            "6h7g"
+          ],
+          "ask": {
+            "ja": "角を交換しましょう。角で角を取ってください。",
+            "en": "Trade the bishops: take theirs."
+          },
+          "text": {
+            "ja": "おたがいに角を手に持ちました。「角換わり（かくがわり）」という、別の戦法です。",
+            "en": "Both sides now hold a bishop in hand. This is another opening, Bishop Exchange (角換わり)."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "2e2d"
+          ],
+          "ask": {
+            "ja": "角がいたマスへ、銀を上げてください。",
+            "en": "Move the silver up to the square your bishop left."
+          },
+          "text": {
+            "ja": "相手は、角を打たれる場所を考えずに攻めてきました。",
+            "en": "They attack without asking where your bishop could land."
+          }
+        },
+        {
+          "moves": [
+            "2c2d",
+            "2h2d"
+          ],
+          "ask": {
+            "ja": "歩で取ってください。",
+            "en": "Take with the pawn."
+          },
+          "text": {
+            "ja": "飛車が出てきました。横歩取りと似ていますが、今度はあなたの手に角があります。",
+            "en": "The rook comes out, just as in Side Pawn Capture. But this time you hold a bishop."
+          }
+        },
+        {
+          "moves": [
+            "B*3e",
+            "2d2h"
+          ],
+          "ask": {
+            "ja": "飛車と、相手の玉の前の歩を、同時に狙えるマスに角を打ってください。",
+            "en": "Drop your bishop where it attacks the rook and also the pawn in front of their king."
+          },
+          "text": {
+            "ja": "飛車は逃げました。もう一つの狙いが残っています。",
+            "en": "The rook runs. Your other target is still there."
+          },
+          "marks": {
+            "arrows": [
+              "3e5g+"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3e5g+"
+          ],
+          "ask": {
+            "ja": "玉の前の歩を取って、成ってください。",
+            "en": "Take the pawn in front of the king and promote."
+          },
+          "text": {
+            "ja": "玉の前に、馬ができました。覚えよう：取られる歩を動かさなければ、横歩は取られない。",
+            "en": "You have a horse (馬) in front of their king. Remember: a pawn that has not moved cannot become the side pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 7,
+          "moves": [
+            "P*2c",
+            "2d2h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を打って止めるのも安全な手です。でも、飛車はそのまま無事に帰ります。",
+            "en": "Stopping the rook with a pawn is safe too, but then it goes home unharmed."
+          }
         }
       ]
     }

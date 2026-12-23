@@ -6,21 +6,21 @@
     "横歩取り"
   ],
   "title": {
-    "ja": "相横歩取り：▲７七銀から▲４六角まで",
-    "en": "Mutual Side Pawn Capture: from ▲7七銀 to ▲4六角"
+    "ja": "相横歩取り：受けながら当てる",
+    "en": "Double Side Pawn: defend with a threat"
   },
   "intro": {
-    "ja": "横歩を取られたあと、後手が角を交換して自分も横歩を取る形が相横歩取りです。先手は▲７七銀と受け、後手の飛車の逃げ先に応じて指し方を変えます。△２六飛、△７五飛、△７四飛それぞれへの対応と、△７四飛のあとの▲４六角を覚えます。",
-    "en": "Mutual Side Pawn Capture arises when Gote exchanges bishops and takes a side pawn of his own. Sente defends with ▲7七銀 and changes plans depending on where Gote's rook goes. Learn the replies to △2六飛, △7五飛 and △7四飛, and the ▲4六角 that follows △7四飛."
+    "ja": "相手も横の歩を取り返してくる、いちばん激しい横歩取りです。大切なのは、守る手で相手の飛車を追うこと。飛車が逃げた先ごとに、得をする一手が待っています。",
+    "en": "The wildest Side Pawn game: they take your side pawn as well. The key is to defend with a move that chases their rook. Wherever it runs, one good move is waiting for you."
   },
   "check": {
     "question": {
-      "ja": "▲７七銀に△７五飛と逃げられたら、先手は何を打ちますか？",
-      "en": "What does Sente drop when Gote's rook runs to 7e after ▲7七銀?"
+      "ja": "相手の飛車に金を狙われました。どんな受けがいちばん得ですか？",
+      "en": "Their rook attacks your gold. Which defence gains the most?"
     },
     "answer": {
-      "ja": "▲２二歩です。後手が金と銀のどちらで取っても飛車が成り込めます。△３三桂と逃げれば、▲２一歩成と、と金を作って攻め続けられます。",
-      "en": "▲2二歩. Whether Gote takes with the gold or the silver, Sente's rook promotes. If Gote runs with △3三桂, ▲2一歩成 makes a tokin and keeps the initiative."
+      "ja": "飛車の道をふさぎながら、その飛車に当てる受けです。相手は次に逃げなければなりません。",
+      "en": "One that blocks the rook and attacks it at the same time. Then they must spend a move to run."
     }
   },
   "references": [
@@ -34,259 +34,154 @@
   "chapters": [
     {
       "title": {
-        "ja": "入門：初手から▲７七銀の基本形まで",
-        "en": "Tutorial: from move one to the ▲7七銀 position"
+        "ja": "金を守りながら、飛車を追う",
+        "en": "Protect the gold and chase the rook"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "8c8d",
+            "2f2e",
+            "8d8e",
+            "6i7h",
+            "4a3b",
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "8e8f",
+            "8g8f",
+            "8b8f",
+            "2d3d",
+            "2b8h+"
+          ],
           "text": {
-            "ja": "相横歩取りは、先手が横歩を取ったあと、後手も先手の横の歩を飛車で取り返す形です。お互いに飛車が相手の歩を取るため、早くから激しい戦いになります。この章では先手の一手ごとの意味を確かめながら、初手から▲７七銀の基本の形まで進めます。",
-            "en": "Mutual Side Pawn Capture arises when Sente takes the side pawn and Gote then takes Sente's side pawn with the rook as well. Both rooks capture enemy pawns, so the fight is sharp from the start. In this chapter you go from move one, learning the purpose of each Sente move, up to the basic position after ▲7七銀."
+            "ja": "横の歩を取ったら、相手は先に角を交換してきました。このあと、相手も横の歩を取るつもりです。",
+            "en": "You took the side pawn, and they trade bishops first. Next they want your side pawn too."
           }
         },
         {
           "moves": [
-            "7g7f"
+            "7i8h",
+            "8f7f"
           ],
           "ask": {
-            "ja": "大駒が早くからぶつかる戦型です。角がいつでも交換に出られるようにする手はどれですか？",
-            "en": "The major pieces clash early here. Which move lets your bishop go out and trade whenever it wants?"
+            "ja": "馬を、左の銀で取ってください。",
+            "en": "Take the horse with your left silver."
           },
           "text": {
-            "ja": "▲７六歩。最初の一手は、角の前の歩を突いて８八の角の斜めの道を開けることです。横歩取りは角と飛車を早くから使う戦型なので、まず角を働けるようにします。",
-            "en": "▲7六歩 pushes the pawn in front of the bishop so the bishop on 8h can move along its diagonal. Side Pawn Capture uses both rook and bishop early, so the bishop is freed first."
-          },
-          "marks": {
-            "last": "7f",
-            "arrows": [
-              "8h4d"
-            ]
+            "ja": "二枚の飛車が、おたがいの横の歩を取りました。「相横歩取り（あいよこふどり）」です。",
+            "en": "Both rooks have taken a side pawn. This is Double Side Pawn (相横歩取り)."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車が、まっすぐ狙っている駒をタップしよう。",
+              "en": "Tap the piece their rook is looking straight at."
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "守りのない金です。取られると龍ができます。",
+              "en": "A gold with no protector. If it falls, they get a dragon."
+            }
           }
         },
         {
           "moves": [
-            "3c3d",
-            "2g2f"
+            "8h7g",
+            "7f7e"
           ],
-          "text": {
-            "ja": "後手も△３四歩と角の道を開けました。先手は▲２六歩と、飛車の前の歩を一つ進めます。飛車が２筋で動けるようにするための準備で、この歩を次にもう一つ進めます。",
-            "en": "Gote opens its own bishop with △3四歩. Sente plays ▲2六歩, moving the pawn in front of the rook one square. This prepares the rook to act on the second file, and the pawn will advance once more."
+          "ask": {
+            "ja": "銀を金の前へ斜めに上げて、飛車の道をふさいでください。",
+            "en": "Move your silver diagonally in front of the gold and block the rook."
           },
-          "marks": {
-            "last": "2f",
-            "arrows": [
-              "2f2e"
-            ]
+          "text": {
+            "ja": "道をふさいで、飛車にも当たりました。相手は飛車を一つ引きます。",
+            "en": "You blocked the road and attacked the rook. It steps back one square."
           }
         },
         {
           "moves": [
-            "8c8d",
-            "2f2e"
+            "P*2b"
           ],
-          "text": {
-            "ja": "後手が△８四歩と自分の飛車先を伸ばしたところで、先手は▲２五歩と二つ目の歩を進めます。歩が五段目に届くと、次の▲２四歩で相手の歩にぶつけられます。",
-            "en": "Gote pushes its own rook pawn with △8四歩. Sente advances the pawn again with ▲2五歩. Once the pawn stands on the fifth rank, ▲2四歩 can strike the enemy pawn on the next move."
+          "ask": {
+            "ja": "相手の守りを動かします。桂のすぐ前、銀と金の両方から取れるマスに、歩を打ってください。",
+            "en": "Make a guard move. Drop a pawn right in front of their knight, where both the silver and the gold can take it."
           },
-          "marks": {
-            "last": "2e",
-            "boxes": [
-              "2d"
-            ]
+          "text": {
+            "ja": "銀で取っても金で取っても、どちらかが飛車の前からいなくなります。",
+            "en": "Whether silver or gold takes it, one of them leaves the road of your rook."
           }
         },
         {
           "moves": [
-            "8d8e",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "後手は△８五歩で、同じ形に歩を進めました。先手は▲７八金と指します。８八の角に金でひもを付ける手で、あとで角を交換されても、相手に角を打ち込まれて困ることがないように備えます。",
-            "en": "Gote mirrors with △8五歩. Sente plays ▲7八金, putting a gold behind the bishop on 8h. If the bishops are traded later, the gold keeps Sente from being hurt by a bishop drop."
-          },
-          "marks": {
-            "last": "7h",
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "2e2d"
-          ],
-          "text": {
-            "ja": "後手も△３二金と角にひもを付けました。先手は▲２四歩と相手の歩の頭に歩をぶつけます。取られても飛車で取り返せるので損はなく、ここから飛車先の歩の交換が始まります。",
-            "en": "Gote answers with △3二金, protecting its bishop the same way. Sente plays ▲2四歩, striking the pawn in front of it. If it is taken the rook recaptures, so nothing is lost, and the exchange of the rook pawn begins."
-          },
-          "marks": {
-            "last": "2d",
-            "arrows": [
-              "2d2c"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "2h2d"
-          ],
-          "text": {
-            "ja": "後手が△同歩と取ったので、先手は▲同飛と取り返します。飛車が２四に出て、手の中に歩が一枚入りました。持ち歩は、あとで打って相手の動きを止めるのに使う大切な材料です。",
-            "en": "Gote takes with △同歩, and Sente recaptures with ▲同飛. The rook comes out to 2d and a pawn goes into Sente's hand. A pawn in hand is useful later for dropping to stop the opponent's plans."
-          },
-          "marks": {
-            "last": "2d"
-          }
-        },
-        {
-          "moves": [
-            "8e8f",
-            "8g8f"
-          ],
-          "text": {
-            "ja": "後手は△８六歩と、同じことを８筋で返してきました。この歩は先手の８七の歩に当たっているので、先手は▲同歩と取ります。放っておくと歩を取られ、８筋を崩されてしまいます。",
-            "en": "Gote answers on the eighth file with △8六歩. This pawn attacks Sente's pawn on 8g, so Sente takes it with ▲同歩. Leaving it would lose the pawn and break the eighth file."
-          },
-          "marks": {
-            "last": "8f"
-          }
-        },
-        {
-          "moves": [
-            "8b8f",
-            "2d3d"
+            "3b2b",
+            "3d3a+"
           ],
           "asks": {
             "1": {
-              "ja": "後手の飛車も８六まで出ました。先に相手の浮いた歩を取り、激しい戦いに入る手はどれですか？",
-              "en": "Gote's rook has reached ８六 as well. Which move is first to take a loose pawn and enters the sharp fight?"
+              "ja": "金が取りました。飛車の前は、もう空いています。奥の銀まで走って、成ってください。",
+              "en": "The gold took it, and the road is open. Run through to the silver at the back and promote."
             }
           },
           "text": {
-            "ja": "後手は△同飛と取り返し、飛車が８六に出ました。そこで先手は▲３四飛と横へ動き、後手の３四の歩を取ります。守りのない歩なので、ただで取れます。ここから後手が角を交換して、自分も横歩を取り返す形が相横歩取りです。",
-            "en": "Gote recaptures with △同飛 and the rook lands on 8f. Sente slides the rook sideways with ▲3四飛, taking the undefended pawn on 3d. From here Gote can exchange bishops and take a side pawn too, which is Mutual Side Pawn Capture."
-          },
-          "marks": {
-            "last": "3d",
-            "boxes": [
-              "3d"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "2b8h+",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "後手は△８八角成と、先手の角を取ります。先手は▲同銀と取り返します。７九の銀が８八へ上がって、お互いの手に角が一枚ずつ入りました。",
-            "en": "Gote captures the bishop with △8八角成 and Sente recaptures with ▲同銀, bringing the silver from 7i up to 8h. Each side now holds a bishop in hand."
-          },
-          "marks": {
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "8f7f",
-            "8h7g"
-          ],
-          "text": {
-            "ja": "後手は△７六飛と、先手の７六の歩を飛車で取りました。お互いに横歩を取ったので、相横歩取りと呼びます。この飛車は７八の金に当たっています。先手は▲７七銀と銀を立ちます。銀７七が飛車７六から金７八への道をふさぎます。銀を守っているのは金７八で、銀自身は真後ろの７八へ利いていません。これが相横歩取りの基本の形です。覚えることは三つ。後手は角を交換してから△７六飛と取り返す。先手は▲７七銀で飛車の道を止め、金７八がその銀を守る。ほかに▲７七桂や▲７七歩もあるが、銀の受けが基本。",
-            "en": "Gote takes the pawn on 7f with △7六飛. Both sides have taken a side pawn, hence the name. This rook attacks the gold on 7h. Sente answers with ▲7七銀, which blocks the rook’s path to gold 7h. The gold protects the silver; the silver does not control the square directly behind it on 7h. This is the basic position of the line. Remember three things: Gote exchanges bishops first and then retakes with △7六飛, Sente blocks the rook’s path with ▲7七銀, supported by gold 7h, and although ▲7七桂 or ▲7七歩 exist, the silver is the standard answer."
-          },
-          "marks": {
-            "last": "7g",
-            "boxes": [
-              "7g",
-              "7h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7f7d"
-          ],
-          "text": {
-            "ja": "この戦型の長所と短所です。長所は、▲７七銀と受けたあと、後手の飛車の逃げ先がほとんど決まっていて、定跡どおりに指せば先手が指しやすいこと。短所は、飛車と角が激しくぶつかるので、手順を一つ間違えると形勢が逆転しやすいことです。後手は△７四飛と引きました。ここが分かれ道で、この先の章で順に見ていきます。",
-            "en": "Strengths and weaknesses. After ▲7七銀 the rook's escape squares are almost fixed, so Sente is comfortable if the standard moves are followed. The weakness is that rooks and bishops collide hard, and one wrong move can swing the game. Here Gote retreats with △7四飛. This is the branching point, and the following chapters take it step by step."
-          },
-          "marks": {
-            "last": "7d",
-            "boxes": [
-              "7d"
-            ]
+            "ja": "銀を取って、王手の龍です。覚えよう：受ける手が当たりになれば、次に困るのは相手。",
+            "en": "You won a silver, and your dragon gives check. Remember: when your defence also attacks, they are the ones in trouble."
           }
         }
       ],
       "variations": [
         {
-          "from": 8,
+          "from": 1,
           "moves": [
-            "8f7f"
+            "5i5h",
+            "7f7h+"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "角交換を省いて、いきなり△７六飛と横歩を取るのは悪手です。このとき後手の角は２二にいたままで、先手の角も８八にいます。",
-            "en": "Taking the side pawn at once with △7六飛, skipping the bishop exchange, is a mistake. Gote's bishop is still on 2b and Sente's is still on 8h."
-          },
-          "steps": [
-            {
-              "moves": [
-                "8h2b+"
-              ],
-              "text": {
-                "ja": "▲２二角成で後手の角を取り、先手の勝勢になります。馬を金で取っても銀で取っても、先手の飛車が次に成れる形だからです。後手は先に角を交換しておくべきでした。",
-                "en": "▲2二角成 wins the bishop and Sente is winning. Whichever of the gold or silver recaptures, the rook promotes next. That is why Gote must exchange bishops first."
-              },
-              "marks": {
-                "last": "2b"
-              }
-            }
-          ]
-        },
-        {
-          "from": 8,
-          "moves": [
-            "8f7f",
-            "8h2b+",
-            "3b2b",
-            "3d3a+"
-          ],
-          "text": {
-            "ja": "△同金なら▲３一飛成で銀を取ります。馬を取り返しても、先手の飛車は３筋で成り込みます。",
-            "en": "After △同金, ▲3一飛成 takes the silver. Even after recapturing the horse, Gote cannot stop Sente's rook from promoting on the third file."
-          },
-          "marks": {
-            "last": "3a"
+            "ja": "金が狙われているのを見落としました。金を取られて、龍ができました。",
+            "en": "You missed the aim at your gold. It is gone, and they have a dragon."
           }
         },
         {
-          "from": 8,
+          "from": 3,
           "moves": [
-            "8f7f",
-            "8h2b+",
-            "3a2b",
-            "3d3b+"
+            "P*7f",
+            "7e2e"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "△同銀と取った場合は、▲３二飛成で金を取ります。どちらで取っても先手が駒得を保てます。",
-            "en": "If Gote recaptures with the silver, ▲3二飛成 takes the gold. Sente stays ahead in material either way."
-          },
-          "marks": {
-            "last": "3b"
+            "ja": "飛車の前に歩を打って追いました。相手は横へ逃げて、桂を狙ってきます。追っただけで、得がありません。",
+            "en": "You chased the rook with a pawn. It slid sideways and now aims at your knight. You chased, but gained nothing."
+          }
+        },
+        {
+          "from": 4,
+          "moves": [
+            "2a3c",
+            "2b2a+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂を逃がすのは、自然な受けです。それでも、歩がと金に成ります。",
+            "en": "Moving the knight away is a natural answer. Even so, your pawn becomes a tokin."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "△２六飛と△７五飛は先手が有利",
-        "en": "△2六飛 and △7五飛 favour Sente"
+        "ja": "玉と飛車を、一本の線で",
+        "en": "King and rook on one line"
       },
       "side": "sente",
       "kind": "opening",
@@ -312,64 +207,208 @@
             "2b8h+",
             "7i8h",
             "8f7f",
-            "8h7g"
+            "8h7g",
+            "7f2f"
           ],
           "text": {
-            "ja": "▲７七銀と受けた局面です。後手は飛車をどこかへ動かす必要があり、△２六飛、△７五飛、△７四飛の三つが考えられます。このうち二つは先手が有利になる手で、まずそれを確認します。",
-            "en": "The position after ▲7七銀. Gote has to move the rook, and the options are △2六飛, △7五飛 and △7四飛. Two of them favour Sente, and we confirm those first."
+            "ja": "今度の相手は、飛車を桂のほうへ大きく逃がしました。",
+            "en": "This time their rook runs far across the board, toward your knight."
           },
           "marks": {
-            "boxes": [
-              "7f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7f2f",
-            "B*1e"
-          ],
-          "asks": {
-            "1": {
-              "ja": "飛車は２六へ逃げましたが、玉はまだ初期位置です。その両方を一度に狙う角の打ち場所はどこですか？",
-              "en": "The rook ran to ２六, and Gote's king is still on its starting square. Where does a dropped bishop attack both at once?"
-            }
-          },
-          "text": {
-            "ja": "△２六飛は桂取りをねらった逃げ方ですが、▲１五角が王手飛車になります。角が後手玉と２六の飛車を同時にねらっています。飛車が取られるので、後手はすでに苦しい形です。",
-            "en": "△2六飛 runs with a threat on the knight, but ▲1五角 forks the king and the rook. The bishop attacks Gote's king and the rook on 2f at the same time. Gote is already in trouble because the rook will be lost."
-          },
-          "marks": {
-            "last": "1e",
             "arrows": [
-              "1e5a",
-              "1e2f"
+              "2f2i+"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "右端のあるマスに角を打つと、相手の二枚に当たります。玉と、もう一枚をタップ。",
+              "en": "On one square of the right edge, a bishop would hit two enemy pieces. Tap the king and the other one."
+            },
+            "squares": [
+              "5a",
+              "2f"
+            ],
+            "done": {
+              "ja": "玉と飛車です。間の道は、どちらも空いています。",
+              "en": "King and rook. Both ways are open."
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*1e",
+            "P*3c"
+          ],
+          "ask": {
+            "ja": "その二枚を同時に狙えるマスに、角を打ってください。",
+            "en": "Drop your bishop on the square that hits both."
+          },
+          "text": {
+            "ja": "玉と飛車を同時に狙いました。相手は歩で王手を止め、あなたの飛車にも当ててきました。",
+            "en": "You hit king and rook at once. They block the check with a pawn, and that pawn attacks your rook too."
+          },
+          "marks": {
+            "arrows": [
+              "1e2f",
+              "3c3d"
             ]
           }
         },
         {
           "moves": [
-            "P*3c",
             "1e2f",
-            "3c3d",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "逃げずに、相手の飛車を取ってください。",
+            "en": "Do not run. Take their rook."
+          },
+          "text": {
+            "ja": "飛車と飛車の取り合いです。角はまだ働けます。",
+            "en": "A rook for a rook. And your bishop still has work to do."
+          },
+          "marks": {
+            "arrows": [
+              "2f5c+"
+            ]
+          }
+        },
+        {
+          "moves": [
             "2f5c+"
           ],
+          "ask": {
+            "ja": "角を、玉の前の歩まで走らせて成ってください。",
+            "en": "Run the bishop to the pawn in front of their king and promote."
+          },
+          "text": {
+            "ja": "玉の前に馬ができました。覚えよう：角を持ったら、玉と大駒が並ぶ線を探す。",
+            "en": "Your horse stands in front of their king. Remember: with a bishop in hand, look for a line with the king and a big piece on it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "3d8d",
+            "2f2i+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "自分の飛車を逃がしたので、相手の飛車も逃げて、桂を取って龍になりました。",
+            "en": "You saved your own rook. So theirs escaped too, took your knight and became a dragon."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "歩に守られた飛車とは、交換する",
+        "en": "A protected rook? Trade"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "8c8d",
+            "2f2e",
+            "8d8e",
+            "6i7h",
+            "4a3b",
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "8e8f",
+            "8g8f",
+            "8b8f",
+            "2d3d",
+            "2b8h+",
+            "7i8h",
+            "8f7f",
+            "8h7g",
+            "7f7d"
+          ],
+          "text": {
+            "ja": "いちばんよい逃げ方です。飛車は歩に守られて、あなたの飛車と横に向かい合いました。",
+            "en": "The best retreat. A pawn protects the rook, and it faces yours along the rank."
+          }
+        },
+        {
+          "moves": [
+            "3d7d",
+            "7c7d"
+          ],
+          "ask": {
+            "ja": "交換しましょう。横にいる飛車を取ってください。",
+            "en": "Trade. Take the rook beside you along the rank."
+          },
+          "text": {
+            "ja": "飛車を一枚ずつ持ちました。歩が動いて、相手の陣地に斜めの道が開いています。",
+            "en": "One rook each in hand. Their pawn has moved, and a diagonal into their camp is open."
+          }
+        },
+        {
+          "marks": {
+            "boxes": [
+              "4f"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "枠のマスに角を打つと、左上のすみまで道が通ります。そこにいる駒は？",
+              "en": "From the framed square a bishop sees all the way to the upper left corner. Which piece stands there?"
+            },
+            "squares": [
+              "9a"
+            ],
+            "done": {
+              "ja": "香です。間に駒はありません。",
+              "en": "A lance, with nothing in between."
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*4f"
+          ],
+          "ask": {
+            "ja": "では、そのマスに角を打ってください。",
+            "en": "Now drop your bishop on that square."
+          },
+          "text": {
+            "ja": "すみの香まで、まっすぐ見えています。",
+            "en": "You see all the way to the lance in the corner."
+          },
+          "marks": {
+            "arrows": [
+              "4f9a+"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7a6b",
+            "4f9a+"
+          ],
           "asks": {
             "1": {
-              "ja": "後手は歩で王手を防ぎ、同時にこちらの飛車を狙っています。逃げるより先に指したい手はどれですか？",
-              "en": "Gote's pawn blocks the check and attacks your rook. What do you do before thinking about saving it?"
-            },
-            "3": {
-              "ja": "飛車の取り合いになりました。角をもう一度使い、玉のすぐ近くに馬を作る手はどれですか？",
-              "en": "Each side has captured a rook. Which move uses the bishop again to make a horse right beside the king?"
+              "ja": "相手は玉のそばを固めて、香に気づいていません。すみまで走って、香を取って成ってください。",
+              "en": "They tidy up near the king and miss the lance. Run into the corner, take it and promote."
             }
           },
           "text": {
-            "ja": "△３三歩と歩を打って王手を受けると、３四の飛車が歩に当たります。それでも▲２六角と飛車を取り、△３四歩と飛車を取られた局面から▲５三角成と進めば先手が指せる展開です。あらかじめ▲３二飛と飛車を切っておく手もあります。",
-            "en": "Gote blocks the check with △3三歩, which attacks Sente's rook on 3d. Sente still takes the rook with ▲2六角, and after △3四歩 takes Sente's rook, ▲5三角成 leaves Sente with the easier game. Sacrificing the rook first with ▲3二飛 is another idea."
-          },
-          "marks": {
-            "last": "5c"
+            "ja": "香を取って、馬ができました。覚えよう：歩が動いたら、後ろに開いた斜めの道を見る。",
+            "en": "You won the lance and made a horse. Remember: when a pawn moves, look at the diagonal it opened."
           }
         }
       ],
@@ -377,35 +416,45 @@
         {
           "from": 0,
           "moves": [
-            "7f7e",
-            "P*2b"
+            "3d3f"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "△７五飛なら、先手は▲２二歩と歩を打ちます。この歩を△同銀でも△同金でも取れば、飛車を成り込まれてしまいます。",
-            "en": "Against △7五飛, Sente drops ▲2二歩. If Gote takes with the silver or the gold, Sente's rook promotes."
-          },
-          "steps": [
-            {
-              "moves": [
-                "2a3c",
-                "2b2a+"
-              ],
-              "text": {
-                "ja": "後手は△３三桂と桂を逃がすしかありません。そこで▲２一歩成と、と金を作ります。じわじわと後手陣を攻めていける形です。",
-                "en": "Gote has no choice but to move the knight with △3三桂. Then ▲2一歩成 makes a tokin, and Sente can keep pressing Gote's camp."
-              },
-              "marks": {
-                "last": "2a"
-              }
-            }
-          ]
+            "ja": "引いて穏やかに指す手もあります。戦いをいったん落ち着かせたいときに。",
+            "en": "You can step back and play quietly too, if you want to calm things down."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "B*5e",
+            "R*8e"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "一つ違うマスに打ったので、横から飛車を打たれました。角と桂を同時に狙われています。",
+            "en": "One square off, and they drop a rook beside you. It attacks your bishop and your knight at once."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "B*8b",
+            "4f8b+",
+            "7a8b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が角を打って受けたら、交換します。形は五分に近く、次はどちらが先に飛車を打つかの勝負です。",
+            "en": "If they block with a bishop, trade it. The game stays close, and the question is who drops the rook first."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "△７四飛と逃げたら飛車交換から▲４六角",
-        "en": "Against △7四飛: exchange rooks and play ▲4六角"
+        "ja": "歩で受けられたら、歩でこじ開ける",
+        "en": "Blocked by a pawn? Pry it open with a pawn"
       },
       "side": "sente",
       "kind": "opening",
@@ -431,55 +480,71 @@
             "2b8h+",
             "7i8h",
             "8f7f",
-            "8h7g"
+            "8h7g",
+            "7f7d",
+            "3d7d",
+            "7c7d",
+            "B*4f",
+            "P*8b"
+          ],
+          "text": {
+            "ja": "相手は歩を打って、香への道を止めました。よい受けです。",
+            "en": "They drop a pawn and block the road to the lance. Good defence."
+          },
+          "marks": {
+            "arrows": [
+              "4f8b"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "香への道をふさいでいる歩をタップしよう。",
+              "en": "Tap the pawn that blocks the way to the lance."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "この歩を動かせば、道はまた開きます。",
+              "en": "If this pawn moves, the road opens again."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*8c"
+          ],
+          "ask": {
+            "ja": "ふさいでいる歩のすぐ前に、歩を打って誘い出してください。",
+            "en": "Drop a pawn right in front of it and lure it out."
+          },
+          "text": {
+            "ja": "取れば道が開きます。取らなければ、この歩が成ります。",
+            "en": "If they take, the road opens. If they do not, this pawn promotes."
+          },
+          "marks": {
+            "arrows": [
+              "8c8b+"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8b8c",
+            "4f9a+"
           ],
           "asks": {
-            "18": {
-              "ja": "後手の飛車が７八の金を狙っています。金に支えられた場所へ左の守り駒を上げ、縦の利きを遮る手はどれですか？",
-              "en": "Gote's rook is aiming at the gold on ７八. Which move blocks the file with a defender from the left, on a square the gold supports?"
+            "1": {
+              "ja": "歩が取って、前へ出ました。道が開いた今、すみまで走ってください。",
+              "en": "The pawn took and stepped forward. The road is open: run into the corner."
             }
           },
           "text": {
-            "ja": "同じ局面に戻ります。△２六飛や△７五飛がよくない以上、後手に残された飛車の逃げ場は△７四飛だけです。ここからが相横歩取りの本筋です。",
-            "en": "Back to the same position. Since △2六飛 and △7五飛 are bad, △7四飛 is Gote's only good square for the rook, and this is the main line of Mutual Side Pawn Capture."
-          },
-          "marks": {
-            "boxes": [
-              "7f"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7f7d"
-          ],
-          "text": {
-            "ja": "△７四飛と逃げた局面です。飛車は７三の歩に守られています。先手には、▲３六飛と引いて穏やかに指す手もありますが、実戦では別の手が多く指されます。",
-            "en": "Gote's rook goes to 7d, protected by the pawn on 7c. Sente could retreat quietly with ▲3六飛, but another move is played more often in practice."
-          },
-          "marks": {
-            "last": "7d"
-          }
-        },
-        {
-          "moves": [
-            "3d7d",
-            "7c7d",
-            "B*4f"
-          ],
-          "ask": {
-            "ja": "後手の飛車は歩に守られています。それでも引かずに、大駒を持ち駒にして攻める道を選ぶ手はどれですか？",
-            "en": "A pawn protects Gote's rook. Which move still declines to retreat and chooses to attack with a major piece in hand?"
-          },
-          "text": {
-            "ja": "▲７四飛と飛車を交換し、△同歩に▲４六角と打ちます。この角は後手の９一の香に当たっています。後手には香を受ける手がいくつかありますが、意外と受けにくいのが特徴です。後手は持ち駒の歩や角を使って、△８二歩や△８二角で受けます。",
-            "en": "Sente exchanges rooks with ▲7四飛 and, after △同歩, drops ▲4六角. The bishop hits the lance on 9a, and Gote finds it surprisingly hard to parry. Gote has to defend with a pawn or bishop from hand, typically △8二歩 or △8二角."
-          },
-          "marks": {
-            "last": "4f",
-            "arrows": [
-              "4f9a"
-            ]
+            "ja": "歩一枚で、香と馬になりました。覚えよう：ふさぐ歩は、歩でつり出す。",
+            "en": "One pawn bought a lance and a horse. Remember: lure a blocking pawn away with a pawn."
           }
         }
       ],
@@ -487,254 +552,27 @@
         {
           "from": 1,
           "moves": [
-            "3d3f"
+            "4f8b+",
+            "7a8b"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "▲３六飛と引けば、穏やかな進行になります。",
-            "en": "Retreating with ▲3六飛 leads to a calmer game."
-          },
-          "steps": []
-        },
-        {
-          "from": 1,
-          "moves": [
-            "3d7d",
-            "7c7d"
-          ],
-          "text": {
-            "ja": "飛車を交換した局面です。角をどこに打つかで、結果が変わります。",
-            "en": "The rooks have been exchanged. The result now depends on where the bishop is dropped."
-          },
-          "steps": [
-            {
-              "moves": [
-                "B*5e",
-                "R*8e"
-              ],
-              "kind": "deviation",
-              "marks": {
-                "last": "8e"
-              },
-              "text": {
-                "ja": "飛車を交換してから▲５五角と打つと、香が二枚とも取れそうに見えます。ところが△８五飛と飛車を打たれる反撃があり、かえって後手が有利になります。香を取っても△８九飛成の方が痛いのです。",
-                "en": "Dropping ▲5五角 after the rook exchange seems to threaten both lances. But △8五飛 turns the tables and favours Gote. Even if Sente takes a lance, △8九飛成 hurts more."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "▲４六角に△８二歩と受ける",
-        "en": "Against ▲4六角: △8二歩"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "8c8d",
-            "2f2e",
-            "8d8e",
-            "6i7h",
-            "4a3b",
-            "2e2d",
-            "2c2d",
-            "2h2d",
-            "8e8f",
-            "8g8f",
-            "8b8f",
-            "2d3d",
-            "2b8h+",
-            "7i8h",
-            "8f7f",
-            "8h7g",
-            "7f7d",
-            "3d7d",
-            "7c7d",
-            "B*4f"
-          ],
-          "text": {
-            "ja": "飛車交換のあと、▲４六角と打った局面です。後手が△８二歩と受けた場合から、先手の攻め方を見ます。",
-            "en": "The position after the rook exchange and ▲4六角. See how Sente attacks when Gote defends with △8二歩."
-          },
-          "marks": {
-            "boxes": [
-              "9a"
-            ]
+            "ja": "角を歩と交換してしまいました。取り返す駒が、後ろにいません。",
+            "en": "You gave your bishop for a pawn. No piece of yours stood behind it to take back."
           }
         },
         {
-          "moves": [
-            "P*8b"
-          ],
-          "text": {
-            "ja": "△８二歩と歩を打って、角の利きを受けました。８筋は後手の守りが薄いままです。ここでの先手は、８筋を攻める狙いを持って指します。",
-            "en": "Gote defends with △8二歩. The eighth file is still thinly guarded, and Sente now looks to attack there."
-          },
-          "marks": {
-            "last": "8b"
-          }
-        },
-        {
-          "moves": [
-            "P*8c"
-          ],
-          "ask": {
-            "ja": "４六の角の先には９一の香がいますが、８二の歩が筋をふさいでいます。その歩をつり出す一打はどれですか？",
-            "en": "Beyond the pawn on ８二, your bishop on ４六 is aiming at the lance on ９一. Which drop lures that pawn out of the way?"
-          },
-          "text": {
-            "ja": "▲８三歩と叩きます。△同歩なら▲９一角成と香を取れます。後手は歩を取れないため、８筋の攻めが続きます。",
-            "en": "▲8三歩 strikes. If Gote takes with △同歩, ▲9一角成 wins the lance. Gote cannot afford to take the pawn, so the attack on the eighth file continues."
-          },
-          "marks": {
-            "last": "8c",
-            "arrows": [
-              "4f9a"
-            ]
-          }
-        },
-        {
+          "from": 2,
           "moves": [
             "6a7b",
             "8c8b+",
             "7a8b",
             "P*8c"
           ],
-          "asks": {
-            "1": {
-              "ja": "後手は歩を取らずに金を上げました。８筋の攻めを続け、守りの銀を引き出す手はどれですか？",
-              "en": "Gote left the pawn alone and raised a gold. Which move keeps the eighth-file attack going and draws the defending silver out?"
-            },
-            "3": {
-              "ja": "銀が８二へ出てきました。同じ筋に歩を打てる今、その銀をさらに攻める手はどれですか？",
-              "en": "The silver has come to ８二. Now that you can drop a pawn on that file again, how do you keep hitting it?"
-            }
-          },
+          "kind": "alt",
           "text": {
-            "ja": "△７二金と守っても、▲８二歩成△同銀▲８三歩としつこく８筋を攻めます。ここから先は、一気に終盤戦へ入っていく激しい変化です。",
-            "en": "Even after △7二金, Sente keeps pushing on the eighth file with ▲8二歩成 △同銀 ▲8三歩. From here the game heads quickly into the endgame with sharp lines."
-          },
-          "marks": {
-            "last": "8c"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "▲４六角に△８二角と受ける",
-        "en": "Against ▲4六角: △8二角"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "2g2f",
-            "8c8d",
-            "2f2e",
-            "8d8e",
-            "6i7h",
-            "4a3b",
-            "2e2d",
-            "2c2d",
-            "2h2d",
-            "8e8f",
-            "8g8f",
-            "8b8f",
-            "2d3d",
-            "2b8h+",
-            "7i8h",
-            "8f7f",
-            "8h7g",
-            "7f7d",
-            "3d7d",
-            "7c7d",
-            "B*4f"
-          ],
-          "text": {
-            "ja": "今度は後手が△８二角と、角で受けてくる変化です。香を取らせずに、角を使って対抗します。",
-            "en": "This time Gote defends with the bishop, △8二角, and fights back without giving up the lance."
-          },
-          "marks": {
-            "boxes": [
-              "8b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "B*8b"
-          ],
-          "text": {
-            "ja": "△８二角と打った局面です。後手の角が、先手の角の利きに入りました。角交換になれば、持ち駒が増えるのは先手です。",
-            "en": "Gote drops △8二角, placing the bishop within the reach of Sente's. If bishops are exchanged, Sente gains a piece in hand."
-          },
-          "marks": {
-            "last": "8b"
-          }
-        },
-        {
-          "moves": [
-            "4f8b+",
-            "7a8b",
-            "B*5e"
-          ],
-          "ask": {
-            "ja": "角どうしがぶつかりました。いったん交換し、手に入れた角をもう一度打つ順を試します。まずどの手ですか？",
-            "en": "The bishops are in contact. Try trading them and dropping the captured one again. What comes first?"
-          },
-          "asks": {
-            "2": {
-              "ja": "銀が８二へ動き、１一の香車も浮いています。取った角で両方を同時に狙う打ち場所はどこですか？",
-              "en": "The silver is now on ８二 and the lance on １一 is loose. Where does the captured bishop attack both?"
-            }
-          },
-          "text": {
-            "ja": "▲８二角成と角を換え、△同銀に▲５五角。この角は銀と香の両方に当たり、先手が優勢に見えます。ところが後手には、うまい返し技が用意されています。",
-            "en": "Sente exchanges with ▲8二角成, and after △同銀 drops ▲5五角, a double attack on the silver and the lance. It looks good for Sente, but Gote has a fine reply."
-          },
-          "marks": {
-            "last": "5e",
-            "arrows": [
-              "5e8b",
-              "5e1a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "R*8e",
-            "R*8f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８五の飛車は、５五の角と８九の桂を同時に狙っています。持ち駒の大駒をぶつけて受ける手はどれですか？",
-              "en": "The rook on ８五 attacks your bishop on ５五 and knight on ８九 together. Which drop answers by confronting it with a major piece?"
-            }
-          },
-          "text": {
-            "ja": "△８五飛が好手で、銀を守りながら角と桂を同時にねらいます。先手は▲８六飛と打ち返して対抗するのが定跡です。このあとも難しい変化が続くので、ここまでを土台にしましょう。",
-            "en": "△8五飛 defends the silver and forks the bishop and knight. Sente answers with a rook drop, ▲8六飛, which is the standard reply. Difficult variations continue from here."
-          },
-          "marks": {
-            "last": "8f"
-          }
-        },
-        {
-          "text": {
-            "ja": "整理します。角交換から後手が横歩を取り返すのが相横歩取りです。▲７七銀の後、△２六飛には▲１五角、△７五飛には▲２二歩、△７四飛には飛車交換から▲４六角。この対応を順に覚えましょう。",
-            "en": "Summary. Mutual Side Pawn Capture arises when Gote exchanges bishops and takes a side pawn. Against △2六飛 play ▲1五角, against △7五飛 play ▲2二歩, and against △7四飛 exchange rooks and play ▲4六角. Learn these three in order."
+            "ja": "取らずに金で守ってきたら、歩を成り捨てて、もう一度歩を打ちます。攻めが続きます。",
+            "en": "If they do not take but guard with the gold, promote the pawn, let it go, and drop another. Your attack goes on."
           }
         }
       ]

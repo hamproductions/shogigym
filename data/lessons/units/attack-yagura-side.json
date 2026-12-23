@@ -6,21 +6,21 @@
     "囲い崩し"
   ],
   "title": {
-    "ja": "矢倉の横攻めは金の支えを一枚ずつ数える",
-    "en": "Count Each Defender in a Lateral Yagura Attack"
+    "ja": "矢倉くずし：横から金をはがす",
+    "en": "Breaking the Yagura from the side"
   },
   "intro": {
-    "ja": "矢倉の金が横から狙える位置にいても、別の金がその金を支えていれば一手の攻めでは足りません。飛車が取った後の取り返しと、次の駒が入るマスまで数えます。ここでは飛車・桂・角を重ねる攻めと、角で金を交換して飛車の筋を通す攻めを、両玉と持ち駒を含む局面で扱います。守る側が一手使って金をずらせる場合も比べ、詰みや優勢を形だけで決めません。",
-    "en": "A Yagura gold may be exposed from the side while another gold still supports it. Count the first capture, its recapture, and the next attacker. These positions show a rook-knight-bishop attack and a bishop exchange that opens a rook file. A defender may spend a turn moving the target gold; neither mate nor advantage follows from the castle name alone."
+    "ja": "矢倉（やぐら）は、玉の横を金二枚が守る囲いです。横から攻めるときは、玉のすぐ隣の金がねらいです。龍やと金でその金をはがして詰ます形と、駒を取り合う順番を練習します。",
+    "en": "In the Yagura castle (矢倉), two golds stand beside the king. When you attack from the side, aim at the gold right next to the king. Practise mates that strip this gold with a dragon and a tokin, and the order in which to trade pieces."
   },
   "check": {
     "question": {
-      "ja": "金を飛車で取った後、別の金に飛車を取られる形では何を確認しますか？",
-      "en": "What should you check when a second gold can recapture your rook?"
+      "ja": "矢倉を横から攻めます。最初にねらう駒はどれですか？",
+      "en": "You attack a Yagura from the side. Which piece do you aim at first?"
     },
     "answer": {
-      "ja": "取り返した金のマスを次の駒が取れるか、その駒も相手に取られないかを確かめます。金が先に逃げる時間がある場合は、その交換自体が起こりません。",
-      "en": "Check whether your next piece can take the recapturing gold and whether that piece is safe. If the gold has time to move first, the proposed exchange may never happen."
+      "ja": "玉のすぐ隣の金です。これがいなくなると、龍が玉まで届きます。",
+      "en": "The gold right beside the king. Without it, your dragon reaches the king."
     }
   },
   "references": [
@@ -34,32 +34,58 @@
   "chapters": [
     {
       "title": {
-        "ja": "桂から交換して飛車を残す",
-        "en": "Start the exchange with the knight and retain the rook"
+        "ja": "１　隣の金を、銀で取る",
+        "en": "1. Take the gold beside the king with a silver"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lns4nl/1r1b2gk1/ppR2gspp/9/4N4/2B6/PPPPPPPPP/9/KNSG1GS1L b l5p 1",
+      "start": "6gnl/4+RS1k1/5gspp/4ppp2/9/9/PPPP5/1KGS5/LNSG5 b - 1",
       "steps": [
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のすぐ近くで、あなたの銀が取れる金をタップしよう。",
+              "en": "Tap the gold near the king that your silver can take."
+            },
+            "squares": [
+              "3a"
+            ],
+            "done": {
+              "ja": "取れば王手です。しかも、金が一枚手に入ります。",
+              "en": "Taking it is check, and you get a gold to drop."
+            }
+          },
           "text": {
-            "ja": "後手玉２二の周りに金３二・４三と銀３三があります。金４三を取る候補は飛車７三、桂５五、角７六です。金３二の取り返しまで読んだ上で、最初に渡す駒と最後に残す駒を比較します。",
-            "en": "Around Gote’s king on ２二 are golds on ３二 and ４三 and a silver on ３三. The rook on ７三, knight on ５五, and bishop on ７六 all reach the outer gold. Calculate the recapture by the gold on ３二, then compare which attacker is given up and which remains."
+            "ja": "矢倉の金が、一段目に下がった形です。",
+            "en": "In this Yagura, a gold has dropped back to the first rank."
           }
         },
         {
           "moves": [
-            "5e4c+",
-            "3b4c",
-            "7c4c+"
+            "4b3a",
+            "2b3a"
           ],
           "ask": {
-            "ja": "外側の金には、三枚の攻め駒が届いています。最後に飛車を残すには、いちばん安い駒からどう取りますか？",
-            "en": "Three attackers reach the outer gold. To have the rook left at the end, how do you take it with the cheapest one first?"
+            "ja": "その金を取って、王手してください。",
+            "en": "Take that gold with check."
           },
           "text": {
-            "ja": "▲４三桂成で金を取り、後手が△同金と取る一例では、▲同飛成で二枚目の金を取ります。桂を渡して金二枚を得て、龍４三が残ります。銀３三は横の４三へ動けません。△同金は強制ではないので、別の受けでは収支を読み直します。",
-            "en": "After ▲４三桂成 captures the first gold, the sample △同金 allows ▲同飛成 to take the second. Sente gives up a knight for two golds and retains a dragon on ４三. The silver on ３三 cannot move sideways to ４三. Gote need not choose the gold recapture; other defenses require a fresh count."
+            "ja": "玉が銀を取りました。でも、横を守る駒がいなくなりました。",
+            "en": "The king took the silver. But nobody guards its side any more."
+          }
+        },
+        {
+          "moves": [
+            "G*3b"
+          ],
+          "ask": {
+            "ja": "取った金で、詰ませてください。",
+            "en": "Use the gold you won. Checkmate."
+          },
+          "text": {
+            "ja": "詰みです。龍が金を支えています。覚えよう：矢倉の横は、玉の隣の金からはがす。",
+            "en": "Checkmate. The dragon supports the gold. Remember: against a Yagura’s side, strip the gold beside the king first."
           }
         }
       ],
@@ -67,152 +93,544 @@
         {
           "from": 0,
           "moves": [
-            "7c4c+",
-            "3b4c",
-            "7f4c+"
+            "4b3c+",
+            "2b3c"
           ],
+          "kind": "deviation",
           "text": {
-            "ja": "飛車から先に▲４三飛成△同金▲同角成と取ると、同じ金二枚に対して渡すのは飛車になります。馬４三は銀３三に横から取られませんが、後手は持ち飛車を使えます。最初にどの駒を使うかと、相手の打ち込みまで交換の計算に含めます。",
-            "en": "Starting with ▲４三飛成 △同金 ▲同角成 also gains two golds, but gives up the rook. The silver cannot capture the horse sideways, and Gote gains a rook in hand. Include the first attacker and possible rook drops in the calculation."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "角で金を替えて飛車の筋を開く",
-        "en": "Trade the bishop to open a rook file"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns3rnl/2kg5/pppsgpppp/9/b8/7B1/PPPP1PPPP/9/KNSGRGSNL b l3p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手玉７二には金６二・５三と銀６三が付いています。角２六の斜め筋は３五・４四を通って金５三に届き、金６二はその金を支えます。先手飛車５九は５筋が空いています。",
-            "en": "Gote's king on ７二 has golds on ６二 and ５三 and a silver on ６三. Sente's bishop on ２六 reaches the gold on ５三 through ３五 and ４四. The gold on ６二 supports it, while Sente's rook on ５九 has a clear fifth file."
+            "ja": "前の銀を取ったので、玉に取り返されて、手前へ逃げられました。",
+            "en": "You took the silver in front. The king took back and got away toward you."
           }
         },
         {
+          "from": 1,
           "moves": [
-            "2f5c+",
-            "6b5c",
-            "5i5c+"
+            "G*4a"
           ],
-          "ask": {
-            "ja": "外側の金は、内側の金に守られています。取り返されたあとに飛車で取れるよう、先に取る手はどれですか？",
-            "en": "The inner gold protects the outer one. Which capture comes first so that the rook can take back after the recapture?"
-          },
+          "kind": "alt",
           "text": {
-            "ja": "▲５三角成で一枚目の金を取ります。後手が△同金と応じた場合、▲同飛成で二枚目の金を取り、龍が５三まで進みます。角と金二枚の交換となる局面例ですが、後手は金で取り返さずに別の応手を選べます。銀６三は５三の龍を横から直接取れません。",
-            "en": "▲５三角成 takes the first gold. If Gote replies △同金, ▲同飛成 takes the second gold and brings the dragon to ５三. This sample exchanges a bishop for two golds, but Gote can decline the gold recapture. The silver on ６三 cannot take the dragon on ５三 by moving sideways."
+            "ja": "一段目の横から打っても詰みです。",
+            "en": "A gold dropped beside the king on the first rank mates too."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "攻めを一手待つと金の位置が変わる",
-        "en": "One preparation move can let the gold move away"
+        "ja": "１　隣の金（自分で）",
+        "en": "1. The gold beside the king, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lns3rnl/2kg5/pppsgpppp/9/b3p4/7B1/PPPP1PPPP/9/KNSGRGSNL b l2p 1",
+      "start": "2+R2S1nl/5+Pgk1/5gspp/4ppp2/7N1/9/PPPP5/1KGS5/LNSG5 b - 1",
       "steps": [
         {
-          "text": {
-            "ja": "前の図と同じく角２六は金５三を狙いますが、今度は後手歩５五もあります。飛車５九から歩５五への利きはすでに通っています。一段上げても攻撃枚数は増えず、後手へ金を動かす手番を渡します。",
-            "en": "The bishop on ２六 still targets the gold on ５三, but this position adds Gote's pawn on ５五. The rook on ５九 already reaches that pawn. Lifting it one square adds no attacker and gives Gote time to move the gold."
-          }
-        },
-        {
-          "moves": [
-            "5i5h",
-            "5c6d"
-          ],
-          "text": {
-            "ja": "▲５八飛に後手が△６四金と移した例です。飛車５八は歩５五を縦に狙えますが、角２六の狙いだった５三にはもう金がありません。金６四は銀６三に隣接して残ります。歩への圧力と失った金取りを比較し、すぐに金を取る順と同一視しません。",
-            "en": "After ▲５八飛, this sample has Gote move the gold to ６四. The rook on ５八 pressures the pawn on ５五, but the gold has left the bishop's target square ５三. On ６四 the gold remains beside the silver on ６三. Compare the new pawn pressure with the lost gold target; it is a different line from capturing the gold immediately."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "横から銀を打ち金の受けを読む",
-        "en": "Drop a silver from the side and read the gold defense"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lns4nl/3R2gk1/pppppgspp/9/b3N4/2B6/PPPPPPPPP/5r3/KNSG1G2L b Sl2p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "玉２二、金３二・４三、銀３三の矢倉に対し、飛車６二が金３二を横から狙います。金３二が飛車の線を離れると玉２二に王手がかかります。",
-            "en": "Against the Yagura king on ２二, golds on ３二 and ４三, and silver on ３三, the rook on ６二 attacks the gold on ３二. Moving that gold off the rook’s line would expose the king to check."
-          },
-          "marks": {
-            "boxes": [
-              "6b",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の隣の金を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can take the gold beside the king."
+            },
+            "squares": [
               "4a",
-              "3b",
-              "4c",
-              "3c",
-              "2b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "S*4a"
-          ],
-          "ask": {
-            "ja": "３二の金は、飛車と玉の間にいて簡単には動けません。その金に一段目から攻めを加える打ち場所はどこですか？",
-            "en": "The gold on ３二 stands between your rook and the king, so it cannot move freely. Which drop on the first rank adds an attacker against it?"
-          },
-          "text": {
-            "ja": "▲４一銀と打ち、３二の金を狙います。飛車の線を塞いでいる金の動きと、もう一枚の金の利きを読みます。",
-            "en": "▲４一銀 attacks the gold on ３二. Examine where that gold can move while still blocking the rook, and what the other gold protects."
-          }
-        },
-        {
-          "moves": [
-            "3b4b"
-          ],
-          "text": {
-            "ja": "△４二金寄と金を横に動かす応手を見ます。４二の金は飛車と玉の間に残ります。",
-            "en": "Examine △４二金寄. The gold moves sideways but stays between the rook and king."
+              "4b"
+            ],
+            "done": {
+              "ja": "龍の道が通るように、取る駒を選びます。",
+              "en": "Choose the one that opens the dragon’s road."
+            }
           }
         },
         {
           "moves": [
             "4a3b+",
-            "4b3b"
+            "2b1b"
           ],
+          "ask": {
+            "ja": "玉の隣の金を取って成り、三手で詰ませてください。",
+            "en": "Take the gold beside the king, promote, and mate in three."
+          },
           "text": {
-            "ja": "▲３二銀成に△同金と取る例です。金は３二に戻り、玉を飛車から遮っています。",
-            "en": "In the sample ▲３二銀成, △同金, the gold returns to ３二 and continues to shield the king from the rook."
+            "ja": "一段目があきました。玉は端へ逃げるしかありません。",
+            "en": "The first rank is open. The king can only run to the edge."
           }
         },
         {
           "moves": [
-            "6b3b+",
-            "2b3b"
+            "7a2a"
           ],
-          "kind": "deviation",
+          "ask": {
+            "ja": "とどめの一手はどこですか？",
+            "en": "Where is the finishing move?"
+          },
           "text": {
-            "ja": "▲３二飛成と金を取る弱い手には△同玉と龍を取られます。３二の龍を先手の駒が守っていません。",
-            "en": "The weak ▲３二飛成 captures the gold but loses the dragon to △同玉: no Sente piece protects it on ３二."
-          }
-        },
-        {
-          "text": {
-            "ja": "横から銀を打つときは、金を動かした後も飛車筋が通るか、最後の取り返しまで確認します。",
-            "en": "When dropping a silver from the side, check whether the rook line opens after the gold moves and calculate the final recapture."
+            "ja": "桂を取って、詰みです。覚えよう：龍の道をふさぐ駒で、金を取る。",
+            "en": "You take the knight with mate. Remember: take the gold with the piece that blocks your dragon."
           }
         }
       ],
-      "variations": []
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2e3c+",
+            "4c3c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "桂で銀を取ったので、外側の金に取り返されました。龍の道は、ふさがったままです。",
+            "en": "You took the silver with the knight, and the outer gold took back. The dragon’s road is still blocked."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　と金で金を取る",
+        "en": "2. Take the gold with a tokin"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4+R2nl/5+Pgk1/5gspp/3Bppp2/4N4/9/PPPP5/1KGS5/LNSG5 b - 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "と金がどくと、龍と角の両方が届くようになる、玉の隣の空きマスをタップしよう。",
+              "en": "Tap the empty square beside the king that your dragon and your bishop both reach once the tokin moves away."
+            },
+            "squares": [
+              "3a"
+            ],
+            "done": {
+              "ja": "玉の逃げ場を、二枚で見張っています。",
+              "en": "Two pieces watch the king’s way out."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4b3b",
+            "2b3b"
+          ],
+          "ask": {
+            "ja": "玉の隣の金を、いちばん安い駒で取ってください。",
+            "en": "Take the gold beside the king with your cheapest piece."
+          },
+          "text": {
+            "ja": "玉がと金を取って、前に出てきました。",
+            "en": "The king took the tokin and stepped out."
+          }
+        },
+        {
+          "moves": [
+            "5a3a"
+          ],
+          "ask": {
+            "ja": "詰ませてください。最初に見つけたマスを使います。",
+            "en": "Checkmate. Use the square you found at the start."
+          },
+          "text": {
+            "ja": "詰みです。角が龍を支えています。覚えよう：と金は、取られても歩一枚。",
+            "en": "Checkmate. The bishop supports the dragon. Remember: losing a tokin costs only a pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5a3a",
+            "3b3a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍から入ったので、金に取られました。先に、その金をはがします。",
+            "en": "You went in with the dragon first, and the gold took it. You have to strip that gold first."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6d3a+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "角で入っても詰みです。今度は龍が支えています。",
+            "en": "The bishop mates there too. This time the dragon supports it."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "4b3b",
+            "2b1b",
+            "5a2a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "端へ逃げたら、桂を取って詰みです。",
+            "en": "If the king runs to the edge, take the knight with mate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　金を取る（自分で）",
+        "en": "2. Take the gold, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5B1nl/3+R1+Pgk1/5gspp/4ppp2/8N/9/PPPP5/1KGS5/LNSG5 b - 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの桂がねらっている、相手の歩をタップしよう。",
+              "en": "Tap the enemy pawn that your knight attacks."
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "端の桂も、とどめに使えます。",
+              "en": "Your knight on the edge can help with the finish."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4a3b+",
+            "2b1b"
+          ],
+          "ask": {
+            "ja": "玉の隣の金を取って成り、三手で詰ませてください。",
+            "en": "Take the gold beside the king, promote, and mate in three."
+          },
+          "text": {
+            "ja": "と金が馬を支えています。玉は端へ逃げました。",
+            "en": "The tokin supports your horse. The king ran to the edge."
+          }
+        },
+        {
+          "moves": [
+            "3b2c"
+          ],
+          "ask": {
+            "ja": "詰ませてください。最初に見つけた歩を、馬で取ります。",
+            "en": "Checkmate. Take the pawn you found at the start with your horse."
+          },
+          "text": {
+            "ja": "詰みです。桂が馬を支えています。覚えよう：先に金をはがし、それから桂の利く所へ。",
+            "en": "Checkmate. The knight supports the horse. Remember: strip the gold first, then strike where your knight reaches."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "1e2c+",
+            "2b2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "桂から入ったので、玉に取られました。先に、隣の金をはがします。",
+            "en": "You went in with the knight, and the king took it. First strip the gold beside the king."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "1e2c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂で取っても詰みです。馬が支えています。",
+            "en": "Taking with the knight mates too. The horse supports it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　取り合いは、安い駒から",
+        "en": "3. The cheapest piece goes first"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lns4nl/1r3bgk1/pppR1gspp/5pp2/4N4/2B6/PPPPPPPPP/1KG6/LNSG2S1L b 2p 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "外側の金（４三）をねらう、あなたの駒を三枚タップしよう。",
+              "en": "Tap your three pieces that attack the outer gold on 4c."
+            },
+            "squares": [
+              "5e",
+              "6c",
+              "7f"
+            ],
+            "done": {
+              "ja": "桂、飛車、角の三枚。守りは内側の金が一枚です。",
+              "en": "Knight, rook and bishop. Only the inner gold guards it."
+            }
+          },
+          "text": {
+            "ja": "ここからは、駒を取り合う練習です。",
+            "en": "Now you practise trading pieces."
+          }
+        },
+        {
+          "moves": [
+            "5e4c+",
+            "3b4c"
+          ],
+          "ask": {
+            "ja": "いちばん安い駒で、その金を取ってください。",
+            "en": "Take that gold with the cheapest of the three."
+          },
+          "text": {
+            "ja": "内側の金が取り返しました。渡したのは桂だけです。",
+            "en": "The inner gold took back. All you gave was a knight."
+          }
+        },
+        {
+          "moves": [
+            "6c4c+"
+          ],
+          "ask": {
+            "ja": "出てきた金を、飛車で取って成ってください。",
+            "en": "Take the gold that came out with your rook, and promote."
+          },
+          "text": {
+            "ja": "桂一枚で、金が二枚と龍です。覚えよう：取り合いは、安い駒から始める。",
+            "en": "Two golds and a dragon for one knight. Remember: start a trade with your cheapest piece."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7f4c+",
+            "3b4c",
+            "5e4c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "角から取っても、攻めは続きます。でも、渡す駒が桂より大きくなります。",
+            "en": "Starting with the bishop works too. But then you give up more than a knight."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "6c4c+",
+            "3b4c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "いちばん強い飛車から入ったので、金一枚とひきかえに飛車を渡しました。安い駒からです。",
+            "en": "You went in with the rook, your strongest piece, and lost it for one gold. The cheapest piece goes first."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　取り合い（自分で）",
+        "en": "3. The trade, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lns4nl/1r3bgk1/pppppgspp/6p2/9/2B6/PPPPP1PPP/1KG2R3/LNSG2SNL b Pp 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "外側の金をねらう、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that attack the outer gold."
+            },
+            "squares": [
+              "4h",
+              "7f"
+            ],
+            "done": {
+              "ja": "二枚でねらい、守りは一枚。取り合えば勝ちます。",
+              "en": "Two attackers, one guard. You win this trade."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7f4c+",
+            "3b4c"
+          ],
+          "ask": {
+            "ja": "角のほうから金を取って、成ってください。",
+            "en": "Take the gold with the bishop and promote."
+          },
+          "text": {
+            "ja": "金が取り返しました。飛車の道は開いたままです。",
+            "en": "The gold took back. The rook’s road is still open."
+          }
+        },
+        {
+          "moves": [
+            "4h4c+"
+          ],
+          "ask": {
+            "ja": "続けて取ってください。",
+            "en": "Go on taking."
+          },
+          "text": {
+            "ja": "金を二枚取って、龍が玉のそばに残りました。覚えよう：攻めの枚数が守りより多ければ、取り合う。",
+            "en": "You took two golds, and your dragon stands near the king. Remember: trade when you have more attackers than they have guards."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4h4c+",
+            "3b4c",
+            "7f4c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "飛車から取っても、金が二枚手に入ります。最後に残るのは馬です。",
+            "en": "Starting with the rook wins two golds as well. Then a horse is left at the end."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "1g1f",
+            "5c5d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "関係のない歩を突いたので、相手の歩が角の道を止めました。",
+            "en": "You pushed a pawn elsewhere, and their pawn blocked your bishop."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　歩で支えを切られたら",
+        "en": "4. When a pawn cuts your support"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lns4nl/1r3bgk1/pppppgspp/6p2/9/2B6/PPPPP1PPP/1KG2R3/LNSG2SNL b Pp 1",
+      "steps": [
+        {
+          "moves": [
+            "7f4c+",
+            "P*4d"
+          ],
+          "ask": {
+            "ja": "前の章と同じ局面です。角で金を取って、成ってください。",
+            "en": "The same position as before. Take the gold with the bishop and promote."
+          },
+          "text": {
+            "ja": "今度の相手は、取り返さずに歩を打ちました。よい受けです。",
+            "en": "This time they do not take back. They drop a pawn. That is good defence."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車が後ろから馬を支えていました。その道を切った駒をタップしよう。",
+              "en": "Your rook supported the horse from behind. Tap the piece that cut the line."
+            },
+            "squares": [
+              "4d"
+            ],
+            "done": {
+              "ja": "馬の支えが消えました。次は金に取られます。",
+              "en": "Your horse has lost its support. Next the gold takes it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4c3b",
+            "2b3b"
+          ],
+          "ask": {
+            "ja": "取られる前に、その金を取ってください。",
+            "en": "Take that gold before it takes you."
+          },
+          "text": {
+            "ja": "馬を渡して、金を二枚取りました。玉の隣には、もう金がいません。",
+            "en": "You gave the horse and have two golds. No gold stands beside the king any more."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩と桂のほかに、玉のすぐ隣にいる相手の駒を二枚タップしよう。",
+              "en": "Apart from pawn and knight, tap the two enemy pieces right beside the king."
+            },
+            "squares": [
+              "3c",
+              "4b"
+            ],
+            "done": {
+              "ja": "金はもういません。覚えよう：支えを切られたら、取られる前に取る。",
+              "en": "No golds are left. Remember: when they cut your support, take before you are taken."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4h4d",
+            "3c4d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を飛車で取ったので、その飛車を銀に取られました。",
+            "en": "You took the pawn with the rook, and the silver took your rook."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "4c7f"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "馬を逃がすのも正解で、もっと確かな手です。金一枚の得が、そのまま残ります。",
+            "en": "Taking the horse home is right too, and even safer. You stay a gold ahead."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "4c6a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手の陣地の奥へ逃がすのも正解です。馬が隣の銀をねらい、金一枚の得も残ります。",
+            "en": "Going deeper into their camp is right too. The horse attacks the silver beside it, and you stay a gold ahead."
+          }
+        }
+      ]
     }
   ]
 }

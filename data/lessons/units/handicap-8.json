@@ -6,21 +6,21 @@
     "駒落ち"
   ],
   "title": {
-    "ja": "八枚落ち：棒銀で龍を作る",
-    "en": "Eight-Piece Handicap: make a dragon with the climbing silver"
+    "ja": "八枚落ち：はじめての一局で龍を作る",
+    "en": "Eight-piece handicap: a dragon in your first game"
   },
   "intro": {
-    "ja": "八枚落ちで下手を持ち、飛車と角を龍と馬にして攻める方法を、初期配置から順に覚えます。２筋の歩を捨てて銀で取り返す棒銀を中心に、上手が玉を２二に囲って守ってきたときの銀を捨てる攻めまでを学びます。",
-    "en": "Play the weaker side in the eight-piece handicap and learn, from the starting position, how to promote the rook and bishop. The focus is the climbing silver, which sacrifices the second-file pawn and recaptures with the silver, and also the silver sacrifice used when Gote shelters the king on 2b."
+    "ja": "八枚落ち（はちまいおち）は、強い人が駒を八枚はずして指す将棋です。強い側を「上手（うわて）」、あなたを「下手（したて）」と呼びます。銀を飛車の前へ登らせて、龍を作り、玉を詰ますところまで練習します。",
+    "en": "In the eight-piece handicap (八枚落ち) the stronger player removes eight pieces. They are called uwate, and you are shitate. You will walk a silver up in front of your rook, make a dragon, and go all the way to checkmate."
   },
   "check": {
     "question": {
-      "ja": "八枚落ちの下手が目指す形は何ですか？",
-      "en": "What is the target for the weaker side in the eight-piece handicap?"
+      "ja": "飛車が成りたいマスを、相手の金が一枚で守っています。どう攻めますか？",
+      "en": "One gold guards the square where your rook wants to promote. How do you attack?"
     },
     "answer": {
-      "ja": "飛車と角を龍と馬に成らせることです。そのために飛車と銀と歩を連携させる棒銀で攻め、２筋の歩を捨てて銀で取り返します。",
-      "en": "To promote the rook and bishop into dragon and horse. Sente does this with the climbing silver, linking rook, silver and pawn, sacrificing the second-file pawn and recapturing with the silver."
+      "ja": "歩を一枚あげて道を開け、銀と飛車の二枚で攻めます。守りより多い枚数なら、突破できます。",
+      "en": "Give up one pawn to open the way, then attack with silver and rook together. With more attackers than guards, you get through."
     }
   },
   "references": [
@@ -34,67 +34,62 @@
   "chapters": [
     {
       "title": {
-        "ja": "入門：初手から棒銀の陣形まで",
-        "en": "Tutorial: from move one to the climbing silver formation"
+        "ja": "七手で攻めの形を作る",
+        "en": "Seven moves to a ready attack"
       },
       "side": "sente",
       "kind": "opening",
       "start": "3gkg3/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1",
       "steps": [
         {
-          "text": {
-            "ja": "八枚落ちは、上手が飛車・角・銀・桂・香を外して戦う駒落ちです。下手のあなたは全部の駒がそろっているので、落ち着いて組めば有利に進みます。この入門では、初手から「棒銀」の陣形ができるまでを下手の一手ずつ作ります。棒銀は、２筋の歩・銀・飛車を縦に並べて攻める形で、狙いは飛車と角を龍と馬に成らせることです。駒落ちでは上手が先に指します。",
-            "en": "In the eight-piece handicap Gote plays without rook, bishop, silver, knight and lance. You, the weaker side Sente, have every piece, so a calm setup gives you the upper hand. This tutorial builds the climbing silver one move at a time from move one. The climbing silver lines up the second-file pawn, the silver and the rook to attack, and the goal is to promote your rook and bishop into dragon and horse. In a handicap game Gote moves first."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の駒を見よう。歩と玉のほかに、何が残っている？ 全部タップ。",
+              "en": "Look at their side. Apart from pawns and the king, what is left? Tap all of it."
+            },
+            "squares": [
+              "4a",
+              "6a"
+            ],
+            "done": {
+              "ja": "金が二枚だけ。あなたには全部の駒があります。",
+              "en": "Two golds, nothing else. You have every piece."
+            }
           },
-          "marks": {
-            "boxes": [
-              "2h",
-              "8h"
-            ]
+          "text": {
+            "ja": "駒落ちでは、駒の少ない上手が先に指します。",
+            "en": "In a handicap game the side with fewer pieces moves first."
           }
         },
         {
           "moves": [
             "4a3b",
-            "7g7f"
+            "7g7f",
+            "6a7b"
           ],
           "asks": {
             "1": {
-              "ja": "下手には角があり、上手にはありません。その角が遠くまで働くように、最初の歩を突いてください。",
-              "en": "You have a bishop and Gote does not. Make your first pawn move one that lets it work at long range."
+              "ja": "相手は金を上げました。あなたは角の道を開けます。角の右斜め前の歩を、一つ進めてください。",
+              "en": "They move a gold. Open the line of your bishop: push the pawn diagonally in front of it, on its right."
             }
           },
           "text": {
-            "ja": "上手は△３二金と指しました。下手の最初の一手は▲７六歩です。７七の歩を一つ進めると、８八の角の斜めの道が開きます。角は盤の右奥へ長く利くので、あとで成って馬になるための準備です。",
-            "en": "Gote opens with △3二金. Your first move is ▲7六歩. Pushing the pawn from 7g opens the diagonal of the bishop on 8h, which reaches deep into the upper right. This prepares the bishop to promote into a horse later."
-          },
-          "marks": {
-            "last": "7f",
-            "arrows": [
-              "8h3c"
-            ]
+            "ja": "角が、遠くまで見えるようになりました。",
+            "en": "Your bishop can see far across the board now."
           }
         },
         {
           "moves": [
-            "6a7b",
             "2g2f"
           ],
-          "asks": {
-            "1": {
-              "ja": "次は飛車を使う準備です。前をふさいでいる歩を進めてください。",
-              "en": "Next, prepare to use the rook. Advance the pawn that blocks its way."
-            }
+          "ask": {
+            "ja": "次は飛車です。飛車の前の歩を、一つ進めてください。",
+            "en": "Now the rook. Push the pawn in front of it one square."
           },
           "text": {
-            "ja": "上手は△７二金。下手は▲２六歩と、飛車の前の歩を一つ突きます。２八の飛車は前に自分の歩がいると進めません。歩を進めて、飛車が動く道を作ります。",
-            "en": "Gote plays △7二金. You push ▲2六歩, the pawn in front of the rook. A rook cannot advance while its own pawn is in the way, so moving the pawn gives the rook a path."
-          },
-          "marks": {
-            "last": "2f",
-            "arrows": [
-              "2h2g"
-            ]
+            "ja": "この歩が、攻めの先頭です。",
+            "en": "This pawn leads the attack."
           }
         },
         {
@@ -102,15 +97,15 @@
             "5a5b",
             "2f2e"
           ],
-          "text": {
-            "ja": "上手は△５二玉と玉を動かしました。下手の飛車と角は盤の右奥へ利いているので、その反対側へ逃がす狙いです。下手は▲２五歩とさらに突きます。２筋の歩を前線に出して、あとで銀と一緒に相手の陣へぶつける準備をします。",
-            "en": "Gote moves the king with △5二玉, away from the right side your rook and bishop point at. You push again with ▲2五歩. The second-file pawn goes to the front so it can later strike together with the silver."
+          "asks": {
+            "1": {
+              "ja": "先頭の歩を、もう一つ前へ。",
+              "en": "Push the leading pawn one more square."
+            }
           },
-          "marks": {
-            "last": "2e",
-            "boxes": [
-              "2d"
-            ]
+          "text": {
+            "ja": "相手の歩まで、あと一歩です。",
+            "en": "One more step and it meets their pawn."
           }
         },
         {
@@ -118,47 +113,47 @@
             "6c6d",
             "3i3h"
           ],
-          "text": {
-            "ja": "上手は△６四歩。下手は▲３八銀と、右の銀を一つ上げます。この銀が棒銀の主役です。まだ３九にいると前へ進めないので、飛車の隣の３八へ動かして出発させます。",
-            "en": "Gote plays △6四歩. You lift the right silver with ▲3八銀. This silver is the star of the climbing silver. From 3i it cannot head forward, so you bring it up next to the rook to start its march."
+          "asks": {
+            "1": {
+              "ja": "歩と飛車だけでは足りません。右の銀を、まっすぐ上げましょう。",
+              "en": "Pawn and rook are not enough. Move your right silver straight up."
+            }
           },
-          "marks": {
-            "last": "3h"
+          "text": {
+            "ja": "この銀が、攻めの主役です。",
+            "en": "This silver is the star of the attack."
           }
         },
         {
           "moves": [
             "5b6c",
-            "3h2g"
+            "3h2g",
+            "7c7d"
           ],
           "asks": {
             "1": {
-              "ja": "銀は飛車の近くまで来ました。飛車が後ろから支えられる筋へ、銀を進めてください。",
-              "en": "The silver is now close to the rook. Advance it to the file where the rook supports it from behind."
+              "ja": "銀を、飛車のすぐ前へ登らせてください。",
+              "en": "Climb: put the silver right in front of the rook."
             }
           },
           "text": {
-            "ja": "上手は△６三玉と玉を左へ進めました。下手は▲２七銀と、銀を斜めに進めて飛車の前へ置きます。飛車と同じ２筋に銀を入れることで、飛車が銀を後ろから支える形になります。",
-            "en": "Gote walks the king on with △6三玉. You play ▲2七銀, moving the silver diagonally in front of the rook. Putting the silver on the same file lets the rook back it up from behind."
-          },
-          "marks": {
-            "last": "2g"
+            "ja": "後ろから飛車が支えています。",
+            "en": "The rook backs it up from behind."
           }
         },
         {
           "moves": [
-            "7c7d",
             "2g2f"
           ],
+          "ask": {
+            "ja": "もう一段。先頭の歩のすぐ後ろまで登りましょう。",
+            "en": "One more step up, right behind the leading pawn."
+          },
           "text": {
-            "ja": "上手は△７四歩。下手は▲２六銀と、銀をさらに前へ進めます。２五の歩・２六の銀・２八の飛車が縦に一列に並びました。銀が棒のようにまっすぐ前へ出るので、この戦法は棒銀と呼ばれます。",
-            "en": "Gote plays △7四歩. You push the silver on with ▲2六銀. The pawn on 2e, the silver on 2f and the rook on 2h now stand in one column. Because the silver advances straight ahead like a stick, this plan is called the climbing silver."
+            "ja": "歩、銀、飛車が一本の棒のようです。「棒銀（ぼうぎん）」という攻めです。",
+            "en": "Pawn, silver and rook stand like a pole. This attack is called Climbing Silver (棒銀)."
           },
           "marks": {
-            "last": "2f",
-            "arrows": [
-              "2h2g"
-            ],
             "boxes": [
               "2e",
               "2f",
@@ -173,58 +168,57 @@
           ],
           "asks": {
             "1": {
-              "ja": "歩と飛車の力を２四に集めています。銀も中央寄りから、同じ場所を狙う位置へ進めてください。",
-              "en": "Your pawn and rook are both aimed at 2d. Bring the silver to a square on the side nearer the center that aims there too."
+              "ja": "自分の歩が前をふさいでいます。銀を、盤の真ん中に近いほうの斜め前へ出してください。",
+              "en": "Your own pawn is in the way. Step the silver diagonally forward, on the side nearer the center."
             }
           },
           "text": {
-            "ja": "上手は△７三金。下手は▲３五銀と、銀を斜め前に出します。３五の銀は２四のマスに利いていて、２筋の歩と飛車が同じ２四を狙います。歩・銀・飛の三枚が同じ目標を狙う、棒銀の陣形の完成です。",
-            "en": "Gote plays △7三金. You step the silver diagonally with ▲3五銀. From 3e it covers 2d, the same square the pawn and the rook aim at. Pawn, silver and rook all target 2d, which completes the climbing silver formation."
-          },
-          "marks": {
-            "last": "3e",
-            "arrows": [
-              "3e2d",
-              "2e2d"
+            "ja": "攻めの準備ができました。",
+            "en": "Your attack is ready."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のついたマスへ次に進める、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can move to the marked square next."
+            },
+            "squares": [
+              "2e",
+              "3e"
             ],
-            "boxes": [
-              "3e",
-              "2e",
-              "2h"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えるポイントです。一つ、飛車は２八から動かさず、２筋の歩を２五まで突く。二つ、右の銀は３八、２七、２六、３五の順に進める。三つ、上手の指し手は覚えなくてよく、下手の歩・銀・飛車の位置だけを覚える。この形から、歩を捨てて銀で取り返す攻めを次の章で見ます。",
-            "en": "Points to remember. One: leave the rook on 2h and push the second-file pawn up to 2e. Two: bring the right silver along 3h, 2g, 2f and 3e in that order. Three: you do not need to memorise Gote's moves, only the places of your pawn, silver and rook. The next chapter shows the attack that sacrifices a pawn and recaptures with the silver."
+            "done": {
+              "ja": "後ろに飛車もいます。覚えよう：三枚そろえてから攻める。",
+              "en": "The rook stands behind them. Remember: line up three pieces, then attack."
+            }
           },
           "marks": {
             "boxes": [
-              "3e",
-              "2e",
-              "2h"
+              "2d"
             ]
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 1,
+          "moves": [
+            "8h3c+",
+            "3b3c"
+          ],
+          "kind": "deviation",
           "text": {
-            "ja": "下手が気をつけることです。上手は金二枚だけですが、飛車と角は取られると上手に使われてしまうので、取られる形にしないよう毎手確認します。また、棒銀の形を作る前に角や飛車だけを突っ込まないことも大切です。形がそろってから歩を捨てて攻めれば、勝ちやすい展開になります。",
-            "en": "What the weaker side must remember. Gote has only two golds, but a rook or bishop you lose becomes a strong piece for Gote to drop, so check every move that none of your pieces can be captured. Also do not send the rook or bishop forward alone before the formation is ready. Once the formation stands, sacrificing the pawn and attacking leads to a comfortable win."
-          },
-          "marks": {
-            "boxes": [
-              "2h",
-              "8h"
-            ]
+            "ja": "角で歩を取りに行ったので、金に取られました。歩一枚のために、角を失いました。",
+            "en": "You went for a pawn with the bishop, and the gold took it. You lost a bishop for one pawn."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "棒銀で２筋を破り、龍を作る",
-        "en": "Break through on the second file with the climbing silver and make a dragon"
+        "ja": "歩をあげて、龍を作る",
+        "en": "Give a pawn, get a dragon"
       },
       "side": "sente",
       "kind": "opening",
@@ -236,20 +230,7 @@
             "7g7f",
             "6a7b",
             "2g2f",
-            "5a5b"
-          ],
-          "text": {
-            "ja": "△５二玉まで進んだ局面です。ここから、下手は飛車と銀と歩を一つの攻めにまとめる「棒銀」を組みます。",
-            "en": "The position after △5二玉. From here Sente organises rook, silver and pawn into a single attack called the climbing silver."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "5a5b",
             "2f2e",
             "6c6d",
             "3i3h",
@@ -258,96 +239,128 @@
             "7c7d",
             "2g2f",
             "7b7c",
-            "2f3e"
+            "2f3e",
+            "6d6e"
+          ],
+          "text": {
+            "ja": "前の章の続きです。いよいよ攻めます。",
+            "en": "We go on from the last chapter. Time to attack."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車の前にいる相手の歩を、守っている駒はどれ？",
+              "en": "Which piece guards the enemy pawn in front of your rook?"
+            },
+            "squares": [
+              "3b"
+            ],
+            "done": {
+              "ja": "金が一枚だけ。こちらは銀と飛車の二枚です。",
+              "en": "One gold, nothing else. You have two: silver and rook."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2e2d",
+            "2c2d"
           ],
           "ask": {
-            "ja": "棒銀では、歩が先に前線へ出て、銀が後から続きます。飛車の前の歩をさらに働かせてください。",
-            "en": "In a Climbing Silver the pawn goes ahead and the silver follows. Make further use of the pawn in front of your rook."
+            "ja": "先頭の歩を、相手の歩にぶつけてください。",
+            "en": "Push your leading pawn into theirs."
           },
           "text": {
-            "ja": "下手は▲２五歩と突き、▲３八銀▲２七銀▲２六銀▲３五銀と銀を進めます。上手の指し手は細かく覚えなくてかまいません。見るのは下手の形です。３五の銀、２五の歩、２八の飛車が連携しているのが棒銀の陣形です。",
-            "en": "Sente plays ▲2五歩 and walks the silver up with ▲3八銀, ▲2七銀, ▲2六銀 and ▲3五銀. You do not need to memorise Gote's moves; watch Sente's shape. The silver on 3e, the pawn on 2e and the rook on 2h work together, and that is the climbing silver formation."
-          },
-          "marks": {
-            "last": "3e",
-            "arrows": [
-              "3e2d",
-              "2e2d"
-            ],
-            "boxes": [
-              "3e",
-              "2e",
-              "2h"
-            ]
+            "ja": "歩を取られました。一枚あげて、銀の道を開けるのです。",
+            "en": "They took it. You give one pawn to open the way for the silver."
           }
         },
         {
           "moves": [
-            "6d6e",
-            "2e2d"
-          ],
-          "text": {
-            "ja": "攻めの第一歩は、歩を一枚あげることです。▲２四歩と突き出して、上手に取らせます。歩は失いますが、これが棒銀の合図の一手になります。",
-            "en": "The attack begins by sacrificing a pawn. ▲2四歩 is offered for Gote to take. The pawn will be lost, but giving up the second-file pawn is where the climbing silver attack starts."
-          },
-          "marks": {
-            "last": "2d"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
             "3e2d",
             "3b4b"
           ],
-          "text": {
-            "ja": "上手が△２四歩と歩を取ったら、下手は▲同銀と銀で取り返します。歩を渡す代わりに、銀が前へ進みました。この形が棒銀の基本です。上手は金を逃がして△４二金と守りを固めます。次の一手を考えてみましょう。",
-            "en": "When Gote takes the pawn with △2四歩, Sente recaptures with the silver, ▲同銀. The pawn is given away but the silver gains ground, which is the essence of the climbing silver. Gote moves the gold away with △4二金. Think about what Sente should play next."
+          "ask": {
+            "ja": "銀で取り返してください。",
+            "en": "Take back with the silver."
           },
-          "marks": {
-            "last": "2d"
+          "text": {
+            "ja": "金が、銀をこわがって逃げました。",
+            "en": "The gold is afraid of your silver and runs."
           }
         },
         {
           "moves": [
-            "2d3c+"
+            "2d3c+",
+            "4b5b"
           ],
           "ask": {
-            "ja": "８八の角にも２八の飛車にも道が通るように、銀を成り込みます。どこへ成ればよいですか？",
-            "en": "Promote the silver so that both the bishop on 8h and the rook on 2h have open lines. Where does it go?"
+            "ja": "銀がまだ飛車の前にいます。飛車の道からどいて、角が支えてくれるマスで成ってください。",
+            "en": "The silver still blocks the rook. Step off the rook’s road to a square your bishop supports, and promote."
           },
           "text": {
-            "ja": "ここは▲３三銀成と、角の筋に入りながら成ります。△同金と取られても、▲同角成で金を取り返し、馬も手に入ります。しかも飛車の前が空くので、龍を作る手も見えます。▲２三銀成と成ると、角も飛車も働きが鈍るので、行き先は３三が正解です。",
-            "en": "▲3三銀成 is the best move. If Gote takes the silver with △同金, ▲同角成 wins the gold back and makes a horse. Sente can also advance the rook to make a dragon, so rook and bishop both spring to life. ▲2三銀成 would leave both pieces awkward, so going to 3c is the point."
-          },
-          "marks": {
-            "last": "3c",
-            "arrows": [
-              "8h3c"
-            ]
+            "ja": "金はまた逃げました。取っても、角に取り返されるからです。",
+            "en": "The gold runs again. If it takes the silver, your bishop takes back."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車が次に成れるマスを、全部タップしよう。",
+              "en": "Tap every square where your rook can promote next."
+            },
+            "squares": [
+              "2a",
+              "2b",
+              "2c"
+            ],
+            "done": {
+              "ja": "前に駒がありません。どこでも龍になれます。",
+              "en": "Nothing stands in front. It can become a dragon on any of them."
+            }
           }
         },
         {
           "moves": [
-            "4b5b",
             "2h2c+"
           ],
-          "text": {
-            "ja": "△５二金の受けに、▲２三飛成で龍ができました。龍は、相手玉のいる段に作るのが決まりごとです。上手玉は三段目にいるので、龍も三段目に作ります。ここまで来れば下手が優勢で、あとは上手玉を詰ませに行きます。飛車の前に駒がなく、すっきりした状態を「飛車先が軽い」といい、龍を作りやすい良い形です。",
-            "en": "Against △5二金, ▲2三飛成 makes a dragon. The custom is to make the dragon on the same rank as the enemy king; Gote's king stands on the third rank, so the dragon goes to the third rank too. Sente is clearly ahead and now goes after the king. A rook with nothing in front of it is called light, and it is the ideal shape for making a dragon."
+          "ask": {
+            "ja": "三つのうち、いちばん手前のマスで成ってください。",
+            "en": "Promote on the nearest of the three."
           },
-          "marks": {
-            "last": "2c"
-          }
-        },
-        {
           "text": {
-            "ja": "まとめ。ねらいは飛車と角を成らせること。そのための道具が、飛車・銀・歩が連動する棒銀です。歩を一枚渡し、銀で取り返しながら前へ進みます。",
-            "en": "Remember: aim to promote rook and bishop. Coordinate rook, silver and pawn in the climbing silver. Start by sacrificing a pawn, then recapture with the silver to advance."
+            "ja": "龍ができました。覚えよう：歩を一枚あげて、飛車の道を開ける。",
+            "en": "You have a dragon. Remember: give one pawn to open the road for your rook."
           }
         }
       ],
       "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "3e2d",
+            "2c2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "銀を先に出したので、歩に取られました。まず歩からです。",
+            "en": "You sent the silver first, and a pawn took it. The pawn goes first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2e2d"
+              ],
+              "text": {
+                "ja": "歩で取り返しても、手に入るのは歩一枚。銀を一枚、損しました。",
+                "en": "Your pawn takes back, but all you get is one pawn. You are a silver down."
+              }
+            }
+          ]
+        },
         {
           "from": 3,
           "moves": [
@@ -355,20 +368,18 @@
             "4b3c",
             "8h3c+"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "△３三同金なら、▲同角成と角で取ります。金を取り返しながら馬ができるので、下手が優勢です。",
-            "en": "If Gote takes with △同金 on 3c, ▲同角成 recaptures with the bishop. A horse appears while the gold is won back, so Sente is ahead."
-          },
-          "marks": {
-            "last": "3c"
+            "ja": "金が銀を取ったら、角で取り返します。金をもらって、角は「馬」に成りました。",
+            "en": "If the gold takes, your bishop takes back. You win the gold, and the bishop becomes a horse (馬)."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "上手が玉を２二に囲ってきたら",
-        "en": "If Gote shelters the king on 2b"
+        "ja": "玉も守りに来たら",
+        "en": "When the king helps to guard"
       },
       "side": "sente",
       "kind": "opening",
@@ -379,20 +390,7 @@
             "4a3b",
             "7g7f",
             "6a7b",
-            "2g2f"
-          ],
-          "text": {
-            "ja": "同じ出だしから、上手が玉を２二に置いて棒銀を受け止める形を見ます。玉と金で２三を守られるので、簡単には攻め切れません。",
-            "en": "From the same opening, Gote may put the king on 2b to hold off the climbing silver. The king and gold cover 2c, so it is not easy to break through."
-          },
-          "marks": {
-            "boxes": [
-              "2c"
-            ]
-          }
-        },
-        {
-          "moves": [
+            "2g2f",
             "5a4b",
             "2f2e",
             "4b3a",
@@ -406,47 +404,53 @@
             "3a2b"
           ],
           "text": {
-            "ja": "上手の手順の細部は気にしなくて大丈夫です。見てほしいのは、上手玉が２二へ移り、２三のマスに玉と金の二枚が利いている点です。下手は先ほどと同じ棒銀を作ります。",
-            "en": "Gote's small moves need not be memorised. Notice that the king has come to 2b, so two pieces, king and gold, defend 2c. Sente builds the same climbing silver shape."
-          },
-          "marks": {
-            "last": "2b",
-            "boxes": [
-              "2c"
-            ]
+            "ja": "今度の上手は、玉を飛車の前へ運んできました。よい守りです。",
+            "en": "This time they walked the king over in front of your rook. That is good defence."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車の前にいる相手の歩を、守っている駒を二枚タップしよう。",
+              "en": "Tap the two pieces that guard the pawn in front of your rook."
+            },
+            "squares": [
+              "2b",
+              "3b"
+            ],
+            "done": {
+              "ja": "玉と金の二枚です。力まかせでは破れません。",
+              "en": "King and gold. Force alone will not break through."
+            }
           }
         },
         {
           "moves": [
-            "2e2d"
+            "2e2d",
+            "2c2d"
           ],
           "ask": {
-            "ja": "歩、銀、飛車がそろいました。玉が２二にいても、棒銀の始め方は同じです。どう仕掛けますか？",
-            "en": "Pawn, silver and rook are in place. The Climbing Silver starts the same way even with the king on 2b. How do you open the attack?"
+            "ja": "始め方は同じです。先頭の歩をぶつけてください。",
+            "en": "You start the same way. Push the leading pawn into theirs."
           },
           "text": {
-            "ja": "ここでも▲２四歩で攻めを始めます。ただ、上手玉がどこにいるかで、このあとの手順が違ってきます。",
-            "en": "Sente again begins by sacrificing the second-file pawn with ▲2四歩. How the attack continues depends on where Gote's king stands."
-          },
-          "marks": {
-            "last": "2d"
+            "ja": "歩を取られました。",
+            "en": "They took the pawn."
           }
         },
         {
           "moves": [
-            "2c2d",
             "3e2d",
             "P*2c"
           ],
-          "text": {
-            "ja": "△２四歩▲同銀と進んだところで、上手が△２三歩と歩を打ち、銀が取られそうになります。２三に玉と金の二枚が利いているためです。ここで下手に好手があります。考えてみましょう。",
-            "en": "After △2四歩 ▲同銀, Gote drops △2三歩 and Sente's silver seems about to be captured, because king and gold both cover 2c. Sente has a good reply here. Think before reading on."
+          "ask": {
+            "ja": "銀で取り返しましょう。",
+            "en": "Take back with the silver."
           },
-          "marks": {
-            "last": "2c",
-            "boxes": [
-              "2c"
-            ]
+          "text": {
+            "ja": "歩を打って、銀を追い返しに来ました。",
+            "en": "They drop a pawn to chase your silver away."
           }
         },
         {
@@ -455,44 +459,177 @@
             "3b2c"
           ],
           "ask": {
-            "ja": "上手の歩が銀に当たっています。銀を引かず、３二の金を玉の前へ引き出す攻めを選んでください。",
-            "en": "Gote’s pawn attacks your silver. Do not retreat. Choose the attack that pulls the gold on 3b out in front of the king."
+            "ja": "銀は引きません。打たれた歩を取って成り、金を玉の前へさそい出してください。",
+            "en": "The silver does not go back. Take that pawn, promote, and draw the gold out in front of the king."
           },
           "text": {
-            "ja": "銀をタダで捨てる▲２三銀成が定跡です。△同金と取られて、一見すると下手が損をしているように見えます。でも、ここから攻めを続ける手順があります。駒を捨てて攻めるのは勇気が要りますが、定跡を知っていれば指せます。",
-            "en": "Giving the silver away for nothing with ▲2三銀成 is the standard move. After △同金 Sente seems to have lost material, but the attack can continue. Sacrificing pieces takes courage, but with the book you can do it."
-          },
-          "marks": {
-            "last": "2c"
+            "ja": "銀を取られました。でも、金が前に出てきました。",
+            "en": "You lost the silver. But the gold has come forward."
           }
         },
         {
           "moves": [
-            "P*2d"
+            "P*2d",
+            "2c2d"
           ],
           "ask": {
-            "ja": "持ち歩が二枚あります。２三へ出てきた金を、飛車に守られた場所から攻めてください。",
-            "en": "You have two pawns in hand. Attack the gold that came to 2c from a square your rook protects."
+            "ja": "飛車で金を取ると、玉に取り返されます。飛車が支えるマスに歩を打って、金を攻めてください。",
+            "en": "If the rook takes the gold, the king takes back. Drop a pawn where the rook supports it, and attack the gold."
           },
           "text": {
-            "ja": "次の一手は歩の打ち込みです。銀を失って駒損ですが、続けて厳しく攻めれば、相手の駒を取って損を埋められます。",
-            "en": "▲2四歩 keeps the attack going. Even a piece down, a strong follow-up wins material back."
-          },
-          "marks": {
-            "last": "2d"
+            "ja": "金が歩を取りました。玉から、もう一歩離れました。",
+            "en": "The gold took the pawn. That is one more step away from its king."
           }
         },
         {
           "moves": [
-            "2c2d",
             "2h2d"
           ],
-          "text": {
-            "ja": "上手が△２四金と歩を取れば、▲同飛と金を取り返せます。結果は銀と金の交換で、下手の駒得になります。これで下手が優勢に進められます。",
-            "en": "If Gote takes the pawn with △2四金, ▲同飛 captures the gold. The net result is silver for gold, a gain for Sente, who is now better."
+          "ask": {
+            "ja": "その金を、もう守る駒はありません。取ってください。",
+            "en": "Nothing guards that gold any more. Take it."
           },
-          "marks": {
-            "last": "2d"
+          "text": {
+            "ja": "金を取って、王手です。銀一枚が、金一枚にかわりました。覚えよう：守りが二枚なら、一枚を前へさそい出す。",
+            "en": "You won the gold, and it is check. One silver became one gold. Remember: against two guards, draw one of them forward."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 4,
+          "moves": [
+            "2h2c+",
+            "2b2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車で金を取ったので、玉に取り返されました。飛車を失って、攻める駒がありません。",
+            "en": "You took the gold with the rook, and the king took back. Without the rook you have nothing left to attack with."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二枚で攻めれば、一枚の守りは破れる",
+        "en": "Two attackers beat one guard"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "3gkg3/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1",
+      "steps": [
+        {
+          "moves": [
+            "4a3b",
+            "7g7f",
+            "6a7b",
+            "2g2f",
+            "5a5b",
+            "2f2e",
+            "6c6d",
+            "3i3h",
+            "5b6c",
+            "3h2g",
+            "7c7d",
+            "2g2f",
+            "7b7c",
+            "2f3e",
+            "6d6e",
+            "2e2d",
+            "2c2d"
+          ],
+          "text": {
+            "ja": "今度は、玉が左へ行った形です。歩をあげたところから始めます。",
+            "en": "This time the king went to the left. We start where you gave the pawn."
+          }
+        },
+        {
+          "moves": [
+            "3e2d",
+            "P*2c"
+          ],
+          "ask": {
+            "ja": "銀で取り返してください。",
+            "en": "Take back with the silver."
+          },
+          "text": {
+            "ja": "この上手は金を逃げずに、歩を打ってきました。",
+            "en": "This time the gold stays, and they drop a pawn."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打たれた歩を守っている、相手の駒をタップしよう。",
+              "en": "Tap the enemy piece that guards the dropped pawn."
+            },
+            "squares": [
+              "3b"
+            ],
+            "done": {
+              "ja": "金だけです。玉は遠くにいます。",
+              "en": "Only the gold. The king is far away."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2d2c+",
+            "3b2c"
+          ],
+          "ask": {
+            "ja": "銀で歩を取って、成ってください。",
+            "en": "Take the pawn with the silver and promote."
+          },
+          "text": {
+            "ja": "金に取られました。でも、後ろで待っている駒がいます。",
+            "en": "The gold took it. But another piece is waiting behind."
+          }
+        },
+        {
+          "moves": [
+            "2h2c+",
+            "6e6f"
+          ],
+          "ask": {
+            "ja": "金を取って、成ってください。",
+            "en": "Take the gold and promote."
+          },
+          "text": {
+            "ja": "銀をあげて、金と龍が手に入りました。上手は歩をぶつけて、反撃してきます。",
+            "en": "You gave a silver and got a gold and a dragon. Now they strike back with a pawn."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この歩を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can take this pawn."
+            },
+            "squares": [
+              "6g",
+              "8h"
+            ],
+            "done": {
+              "ja": "歩でも角でも取れます。取り返す駒はいません。",
+              "en": "Pawn or bishop. Nothing can take back."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8h6f"
+          ],
+          "ask": {
+            "ja": "角で取って、前へ出てください。",
+            "en": "Take it with the bishop and bring the bishop forward."
+          },
+          "text": {
+            "ja": "歩を一枚もらいました。覚えよう：攻める駒が守る駒より多ければ、飛び込む。",
+            "en": "You won a pawn. Remember: with more attackers than guards, jump in."
           }
         }
       ],
@@ -500,43 +637,272 @@
         {
           "from": 5,
           "moves": [
-            "2c3d",
+            "2c1c",
+            "6f6g+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍で端の歩を取ったので、相手の歩があなたの陣地で「と金」に成りました。",
+            "en": "You took the edge pawn with the dragon, and their pawn became a tokin inside your camp."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "金を追わずに、玉へ",
+        "en": "Leave the gold, go for the king"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "3gkg3/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1",
+      "steps": [
+        {
+          "moves": [
+            "4a3b",
+            "7g7f",
+            "6a7b",
+            "2g2f",
+            "5a4b",
+            "2f2e",
+            "4b3a",
+            "3i3h",
+            "6c6d",
+            "3h2g",
+            "7b6c",
+            "2g2f",
+            "6d6e",
+            "2f3e",
+            "3a2b",
+            "2e2d",
+            "2c2d",
+            "3e2d",
+            "P*2c",
+            "2d2c+",
+            "3b2c",
+            "P*2d",
+            "2c3d"
+          ],
+          "text": {
+            "ja": "三つ目の章の続きです。今度は、金が歩を取らずに逃げました。",
+            "en": "Back to chapter three. This time the gold runs away instead of taking your pawn."
+          }
+        },
+        {
+          "moves": [
             "2d2c+",
             "2b3a"
           ],
-          "text": {
-            "ja": "上手が△３四金と金を逃げるなら、歩を成って「と金」にします。金と同じ動きで、奪われても相手の持ち駒は歩が増えるだけですから、とても貴重な駒です。",
-            "en": "If Gote escapes with △3四金, Sente makes a tokin with ▲2三歩成. A tokin moves like a gold and gives the opponent only a pawn if captured, so it is very valuable."
+          "ask": {
+            "ja": "打った歩を一つ進めて、成ってください。",
+            "en": "Push the pawn you dropped, and promote."
           },
-          "steps": [
-            {
-              "moves": [
-                "2c3c",
-                "3d4d"
-              ],
-              "text": {
-                "ja": "ここで▲３三とと進めます。△同金は▲同角成で馬ができて金も取れるので、下手の勝勢です。それを嫌って上手は△４四金と逃げました。",
-                "en": "▲3三と is the move here. If Gote takes with △同金, ▲同角成 makes a horse and wins the gold, which is winning for Sente. So Gote runs with △4四金."
-              },
-              "marks": {
-                "last": "3c"
-              }
+          "text": {
+            "ja": "「と金」になって王手です。玉は横へ逃げました。",
+            "en": "It becomes a tokin (と) and gives check. The king steps away."
+          }
+        },
+        {
+          "moves": [
+            "2c3c",
+            "3d4d"
+          ],
+          "ask": {
+            "ja": "と金が飛車の前にいます。玉に近いまま一つ横へ動いて、飛車の道を開けてください。",
+            "en": "The tokin blocks the rook. Move it one square sideways, still close to the king, and open the road."
+          },
+          "text": {
+            "ja": "と金に当てられた金は、また逃げました。でも、危ないのは玉のほうです。",
+            "en": "The gold runs from your tokin again. But it is the king that is in danger."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のすぐ隣で、飛車が入れて、と金も支えているマスをタップしよう。",
+              "en": "Tap the square right next to the king that your rook can enter and your tokin supports."
             },
-            {
-              "moves": [
-                "2h2b+",
-                "3a4a",
-                "3c4b"
-              ],
-              "text": {
-                "ja": "▲２二飛成△４一玉▲４二と、で上手玉が詰みます。上手がどう指しても玉が取られることを、盤で確かめてください。定跡を覚えておけば、こういう手も実戦で見つかります。",
-                "en": "▲2二飛成, △4一玉 and ▲4二と. In three moves Gote's king is mated; check that every reply loses the king. Knowing the book lets you find such difficult moves in a real game."
-              },
-              "marks": {
-                "last": "4b"
-              }
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "ここなら、玉に取られません。",
+              "en": "The king cannot take it here."
             }
-          ]
+          }
+        },
+        {
+          "moves": [
+            "2h2b+",
+            "3a4a"
+          ],
+          "ask": {
+            "ja": "そこへ飛車を成って、王手してください。",
+            "en": "Promote the rook there and give check."
+          },
+          "text": {
+            "ja": "逃げ道は一つしかありませんでした。",
+            "en": "There was only one way to run."
+          }
+        },
+        {
+          "moves": [
+            "3c4b"
+          ],
+          "ask": {
+            "ja": "詰みがあります。と金で決めてください。",
+            "en": "There is a checkmate. Finish with the tokin."
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：逃げる金より、玉を追う。",
+            "en": "Checkmate. Remember: do not chase the gold, go for the king."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "2c3b",
+            "3a3b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "と金ですぐ王手しました。支える駒がいないので、玉に取られました。",
+            "en": "You gave check with the tokin at once. Nothing supported it, so the king took it."
+          }
+        },
+        {
+          "from": 4,
+          "moves": [
+            "2b4b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "龍で入っても詰みです。と金が支えています。",
+            "en": "The dragon mates too. The tokin supports it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "龍と角が支え合えば、詰む",
+        "en": "Dragon and bishop support each other"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/4gk3/pp2ppp+Rp/2p6/3p5/2P6/PP1PPPP1P/1B7/LNSGKG1NL b G2Ps 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "龍と角の両方がねらっている、相手の歩をタップしよう。",
+              "en": "Tap the enemy pawn that your dragon and your bishop both attack."
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "ここへ入った駒は、玉に取られません。",
+              "en": "The king cannot take a piece that lands here."
+            }
+          },
+          "text": {
+            "ja": "四つ目の章のように攻めて、龍と金が手に入った局面です。三手で詰みます。",
+            "en": "You attacked as in chapter four and have a dragon, and a gold in hand. It is mate in three."
+          }
+        },
+        {
+          "moves": [
+            "8h3c+",
+            "4b3a"
+          ],
+          "ask": {
+            "ja": "角でその歩を取り、成って王手してください。",
+            "en": "Take that pawn with the bishop, promote, and give check."
+          },
+          "text": {
+            "ja": "角は「馬」に成りました。龍が支えているので、玉は逃げるしかありません。",
+            "en": "The bishop became a horse (馬). The dragon supports it, so the king can only run."
+          }
+        },
+        {
+          "moves": [
+            "G*3b"
+          ],
+          "ask": {
+            "ja": "持ち駒の金を打って、詰ませてください。馬が支えてくれるマスは、どこですか？",
+            "en": "Drop the gold from your hand for checkmate. Which square does your horse support?"
+          },
+          "text": {
+            "ja": "詰みです。馬が金を支えています。覚えよう：先に支えを作り、それからとどめ。",
+            "en": "Checkmate. Your horse supports the gold. Remember: set up the support first, then finish."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*3b",
+            "4b5a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "金を先に打ったので、玉が左へ逃げました。角がまだ遠くにいて、追いかけられません。",
+            "en": "You dropped the gold first, and the king ran to the left. Your bishop is still far away and cannot follow."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "2c3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "龍で入っても詰みです。馬が支えています。",
+            "en": "The dragon mates too. The horse supports it."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3c3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "馬で入っても詰みです。今度は龍が支えています。",
+            "en": "The horse mates too. This time the dragon supports it."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8h3c+",
+            "4b4a",
+            "G*3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "反対へ逃げても、同じマスに金を打って詰みです。",
+            "en": "If the king runs the other way, a gold on the same square mates."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8h3c+",
+            "4b4a",
+            "2c3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "龍で入っても詰みです。",
+            "en": "Going in with the dragon mates too."
+          }
         }
       ]
     }
