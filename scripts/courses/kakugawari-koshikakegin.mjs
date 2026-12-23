@@ -443,9 +443,9 @@ export default {
               2: '△同歩。取らなければ、と金（成った歩）を作られます。',
               3: '▲同飛。飛車の前に何もなくなり、次に２一の桂を取って成れます。',
               4: '△４七角成。後手も歩を取って馬（成った角）を作りました。どちらの得が大きいかの勝負です。',
-              5: '▲２一飛成。桂を取って竜（成った飛車）ができました。隣の銀と香にも当たっています。',
-              6: '△２二飛。飛車を横に動かし、竜にぶつけてきました。',
-              7: '▲３三角。５一の玉に王手しながら、２二の飛車にも当てます。王手を受ける間に、飛車を取れます。',
+              5: '▲２一飛成。桂を取って龍（成った飛車）ができました。隣の銀と香にも当たっています。',
+              6: '△２二飛。飛車を横に動かし、龍にぶつけてきました。',
+              7: '▲３三角。５一の玉に王手しながら、２二の飛車にも当てます。△４二飛と飛車で受けられても、角と飛車を交換できます。',
             },
             notesEn: {
               0: '△6五角 attacks the pawns on 7f and 4g together. But with the bishop gone, nothing guards Gote’s second file.',
@@ -455,7 +455,7 @@ export default {
               4: '△4七角成 takes a pawn and makes a horse, a promoted bishop. Now it is a race: whose gains are bigger?',
               5: '▲2一飛成 takes the knight and makes a dragon, a promoted rook. It also attacks the silver and the lance beside it.',
               6: '△2二飛 slides the rook across to challenge the dragon.',
-              7: '▲3三角 checks the king on 5a and attacks the rook on 2b. While Gote answers the check, the rook falls.',
+              7: '▲3三角 checks the king on 5a and attacks the rook on 2b. Even if the rook itself blocks with △4二飛, the bishop can take it.',
             },
             asks: {
               1: '歩を二枚同時に狙われ、両方は守れません。後手の角がさっきまでいた側は、今どうなっていますか？',
@@ -467,7 +467,7 @@ export default {
               5: 'Gote took a pawn and made a horse. Look for something bigger that you can take right now.',
               7: 'Gote’s rook challenges yours. Look in your hand: can one drop check the king and attack that rook at the same time?',
             },
-            comment: '後手は歩二枚と馬、先手は桂と竜を手にし、次に飛車も取れます。早い角打ちには、角がいなくなった場所を攻めるのがいちばんの答えです。',
+            comment: '後手は歩二枚と馬、先手は桂と龍を手にし、次は角で飛車も取れます。早い角打ちには、角がいなくなった場所を攻めるのがいちばんの答えです。',
             commentEn:
               'Gote has two pawns and a horse. Sente has a knight and a dragon, and the rook on 2b falls next. The best answer to an early bishop drop is to attack the place the bishop left.',
           },

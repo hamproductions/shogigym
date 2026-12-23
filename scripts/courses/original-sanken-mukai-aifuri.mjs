@@ -237,14 +237,14 @@ export default {
                           {
                             kind: 'deviation',
                             moves: '8b7a P*8c 7b8c 8d8c+',
-                            punishNote: '△７一玉と逃げると、▲８三歩と先に打たれます。△同銀には▲同飛成で、銀を取られたうえに竜（成った飛車）まで作られます。',
+                            punishNote: '△７一玉と逃げると、▲８三歩と先に打たれます。△同銀には▲同飛成で、銀を取られたうえに龍（成った飛車）まで作られます。',
                             punishNoteEn:
                               'After running with △7一玉, Sente gets to drop ▲8三歩 first. If △同銀, ▲同飛成 takes the silver and makes a dragon, a promoted rook.',
                             notes: {
                               0: '△７一玉。王手からは逃げましたが、８筋の守りから玉がいなくなりました。',
                               1: '▲８三歩。後手が打ちたかった升に、先に打たれました。銀に当たり、次に成る手もあります。',
                               2: '△同銀。銀で取っても、玉はもうこの銀を守っていません。',
-                              3: '▲同飛成。銀を取り、玉のすぐ近くに竜ができました。',
+                              3: '▲同飛成。銀を取り、玉のすぐ近くに龍ができました。',
                             },
                             notesEn: {
                               0: '△7一玉 leaves the check, but the king no longer helps to guard the eighth file.',

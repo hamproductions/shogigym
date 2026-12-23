@@ -212,7 +212,7 @@ export default {
                                 kind: 'deviation',
                                 moves: '8f8e 8d8e 8h8e 8b8e 7g8e R*8i R*8d 8i6i+',
                                 punishNote:
-                                  '桂の支えはできましたが、６九の金が離れたままです。飛車を交換すると△８九飛と打たれ、金を取られて竜を作られます。先に金を玉へ寄せます。',
+                                  '桂の支えはできましたが、６九の金が離れたままです。飛車を交換すると△８九飛と打たれ、金を取られて龍を作られます。先に金を玉へ寄せます。',
                                 punishNoteEn:
                                   'The knight supports 8e now, but the gold on 6i stands alone. After the rook trade, △8九飛 hits it and becomes a dragon. Bring the gold to the king first.',
                                 notes: {
@@ -221,7 +221,7 @@ export default {
                                   4: '▲同桂。飛車の交換まではうまくいきました。',
                                   5: '△８九飛。空いた８筋の奥へ飛車を打ち、横に並ぶ金を狙いました。',
                                   6: '▲８四飛。先手も飛車を打ち返しましたが、金の守りには間に合いません。',
-                                  7: '△６九飛成。金をただで取り、先手玉の横に竜（成った飛車）ができました。',
+                                  7: '△６九飛成。金をただで取り、先手玉の横に龍（成った飛車）ができました。',
                                 },
                                 notesEn: {
                                   0: '▲8五歩. There is enough support, but Sente’s own camp is one move behind.',
@@ -396,7 +396,7 @@ export default {
               3: 'They have clashed pawns too. Compare whose attack reaches the enemy camp first.',
               5: 'The attacking file is open. Get closer to the enemy camp and win your pawn back.',
             },
-            comment: '次は▲８一飛成と桂を取りながら竜を作る狙いです。△８三歩や△８二歩で止められたら、持ち駒の歩を使って攻めを続けます。',
+            comment: '次は▲８一飛成と桂を取りながら龍を作る狙いです。△８三歩や△８二歩で止められたら、持ち駒の歩を使って攻めを続けます。',
             commentEn:
               'The next threat is ▲8一飛成, taking a knight and making a dragon. If a pawn drop stops it, use Sente’s own pawn in hand to keep attacking.',
           },

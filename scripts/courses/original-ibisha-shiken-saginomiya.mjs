@@ -83,12 +83,12 @@ export default {
       26: '▲3五歩 makes contact on the file the rook supports.',
     },
     asks: {
-      18: 'このあと戦う筋へ、攻めの駒をもう一枚送ります。前に空けておいた場所を使ってください。',
+      18: 'このあと戦う筋へ、左から動かし始めた攻めの駒を送ります。前に空けておいた場所を使ってください。',
       24: '２筋は角に守られています。いちばん強い攻め駒を、これから戦いを起こす筋の後ろへ移してください。',
       26: '飛車の応援が入りました。その力が働くように、戦いを始めてください。',
     },
     asksEn: {
-      18: 'Send one more attacker toward the file where you will fight. Use the square you emptied earlier.',
+      18: 'Send the attacker you started moving on the left toward the file where you will fight. Use the square you emptied earlier.',
       24: 'The bishop guards the second file. Move your strongest attacker behind the file where you will start the fight.',
       26: 'Your rook is in support. Start the fight so that its power counts.',
     },

@@ -253,11 +253,11 @@ export default {
             kind: 'main',
             moves: '4a3b 2d2h P*2c',
             asks: {
-              0: '先手の飛車が２三に入ろうとしています。その升を、盤の上の駒で守ってください。',
+              0: '先手の飛車が２三に入ろうとしています。飛車は４筋に残したまま、その升を盤の上の駒で守ってください。',
               2: '守りの駒ができました。手に入れた駒で、飛車の道をふさいでください。',
             },
             asksEn: {
-              0: 'Sente’s rook wants to enter on 2c. Guard that square with a piece that is already on the board.',
+              0: 'Sente’s rook wants to enter on 2c. Leave your own rook where it is, and guard that square with another piece already on the board.',
               2: 'Your guard is in place. Now close the rook’s path with what you captured.',
             },
             notes: {

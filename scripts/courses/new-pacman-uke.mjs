@@ -38,7 +38,7 @@ export default {
         kind: 'main',
         moves: '2g2f',
         notes: { 0: '▲２六歩と飛車先を突きます。餌には触らず、自分の攻めを始めます。' },
-        notesEn: { 0: '▲2六歩 advances the rook pawn. Leave the bait alone and start your own attack.' },
+        notesEn: { 0: '▲2六歩 advances the rook pawn. Sente leaves the bait alone and starts an attack of their own.' },
         asks: { 0: '歩がただで取れそうですが、相手は待っています。罠に触らずに進められる、自分の攻めを選んでください。' },
         asksEn: { 0: 'A pawn looks free, but they are waiting for you to take it. Choose an attack of your own that avoids the trap.' },
         branches: [
@@ -73,7 +73,7 @@ export default {
                     moves: '4d4e 2d2c+ 2b8h+ 7i8h 4b2b 2c2b 3a2b R*2h 4a3b B*6e B*5d 6e8c+',
                     notes: {
                       0: '△４五歩と角の線を開け、角交換で勝負に来ました。',
-                      1: '▲２三飛成で竜を作ります。２二の角にも当たっています。',
+                      1: '▲２三飛成で、飛車が一番強い駒の「竜」になりました。２二の角にも当たっています。',
                       2: '△８八角成と交換します。',
                       3: '▲同銀と取り返します。銀が前へ出て、角も手に入りました。',
                       4: '△２二飛と、竜に飛車をぶつけてきました。',
@@ -83,11 +83,11 @@ export default {
                       8: '△３二金と銀を守りました。',
                       9: '▲６五角は８三と４三の両方で成る狙いです。',
                       10: '△５四角と片方を止めますが、',
-                      11: '▲８三角成で馬ができました。左側には守り駒がいません。',
+                      11: '▲８三角成で、角が一回り強い「馬」になりました。左側には守り駒がいません。',
                     },
                     notesEn: {
                       0: '△4五歩 opens the diagonal and bets everything on a bishop trade.',
-                      1: '▲2三飛成 promotes the rook and attacks the bishop on 2b.',
+                      1: '▲2三飛成 promotes the rook to a dragon, the strongest piece, and attacks the bishop on 2b.',
                       2: '△8八角成 trades.',
                       3: '▲同銀 recaptures, developing the silver and putting a bishop in hand.',
                       4: '△2二飛 offers to trade rooks.',
@@ -111,8 +111,9 @@ export default {
                       9: 'Their gold has moved to one side. Drop your other big piece where it sees two squares to promote on.',
                       11: 'One road is blocked. What about the other?',
                     },
-                    comment: '先手だけに馬ができ、歩も得しています。次は８一の桂を狙いながら、玉を安全な場所へ寄せます。',
-                    commentEn: 'Only Sente has a promoted bishop, and is ahead in pawns. Next, eye the knight on 8a and bring the king to safety.',
+                    comment: '先手だけに馬ができ、歩も得しています。次は馬を５六あたりへ引いて自陣の守りにも使い、玉を安全な場所へ寄せます。',
+                    commentEn:
+                      'Only Sente has a promoted bishop, and is ahead in pawns. Next, bring that bishop back near 5f where it also helps to defend, and walk the king to safety.',
                   },
                   {
                     kind: 'alt',
@@ -201,7 +202,7 @@ export default {
             },
             comment: '歩を交換し、飛車の道も開きました。相手は２筋の守りに手をかける必要があります。次は銀を２七へ進めて、もう一度２筋を攻めます。',
             commentEn:
-              'The pawns are traded and your file is open, so Gote has to spend moves guarding it. Next, bring the silver to 2g and attack the second file again.',
+              'The pawns are traded and the second file is open, so Gote has to spend moves guarding it. Next, bring the silver to 2g and attack the second file again.',
           },
         ],
       },
@@ -210,7 +211,7 @@ export default {
         moves: '8h4d 8b4b',
         notes: { 0: '▲４四角と餌を取る手も、続きを知っていれば良い手です。相手の飛車が次に来ます。', 1: '△４二飛と角に当て、その後ろの４七も狙っています。' },
         notesEn: {
-          0: '▲4四角 takes the bait. It is a good move if you know what comes next, because their rook is on its way.',
+          0: '▲4四角 takes the bait. It is a good move for a player who knows what comes next: Gote’s rook is on its way.',
           1: '△4二飛 attacks the bishop and looks past it at 4g.',
         },
         branches: [

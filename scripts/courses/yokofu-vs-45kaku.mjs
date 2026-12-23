@@ -8,7 +8,7 @@ export default {
   userSide: 'sente',
   source: '横歩取りと△４五角の基本配置をもとに、やねうら王の新ペタショック定跡（MIT）の候補手とエンジン検証で手順を構成。解説はこのアプリのために書き下ろし。',
   goalFormation:
-    '先手は３四の横歩を取り、２筋へ回った後手の飛車を歩２八・金３八・銀２八で受けた。角２五に当てられた飛車は８四へ逃げ、２三と２四に続けて打った歩で後手の飛車を取った。竜８一と、と金２三が後手玉を挟み、後手の馬２八も先手玉に迫る攻め合いの局面。',
+    '先手は３四の横歩を取り、２筋へ回った後手の飛車を歩２八・金３八・銀２八で受けた。角２五に当てられた飛車は８四へ逃げ、２三と２四に続けて打った歩で後手の飛車を取った。龍８一と、と金２三が後手玉を挟み、後手の馬２八も先手玉に迫る攻め合いの局面。',
   goalLabel: '飛車を追われても、逃げながら攻め返す',
   ideas: [
     {
@@ -166,7 +166,7 @@ export default {
                           3: '△３八馬。飛車をあきらめて、金を取ってきました。',
                           4: '▲２三歩成。飛車を取り、と金もできました。',
                           5: '△２八馬。銀も取り、馬が先手の玉へ近づいてきました。',
-                          6: '▲８一飛成。桂を取って竜（成った飛車）になりました。これで飛車は二枚とも先手のものです。',
+                          6: '▲８一飛成。桂を取って龍（成った飛車）になりました。これで飛車は二枚とも先手のものです。',
                         },
                         notesEn: {
                           0: '▲2三歩 ignores the horse and the gold and hits the biggest piece, the rook, with a pawn.',
@@ -190,14 +190,14 @@ export default {
                           6: 'The horse is coming closer, but this is a race. Nobody has come to guard the side Gote’s rook left.',
                         },
                         comment:
-                          '後手は金と銀、先手は飛車と桂を取りました。竜と、と金が後手玉を左右から狙います。先手の玉も守りが薄いので、△２九馬と近づかれたら▲６八玉と早めに離れてください。',
+                          '後手は金と銀、先手は飛車と桂を取りました。龍と、と金が後手玉を左右から狙います。先手の玉も守りが薄いので、△２九馬と近づかれたら▲６八玉と早めに離れてください。',
                         commentEn:
                           'Gote took a gold and a silver, Sente a rook and a knight. The dragon and the tokin press Gote’s king from both sides. Sente’s king is thinly guarded too, so when △2九馬 comes closer, step away early with ▲6八玉.',
                       },
                       {
                         kind: 'deviation',
                         moves: '3h4g 2b2h+',
-                        punishNote: '▲４七同金と馬を取ると、金に支えられていた２八の銀が一人になります。△２八飛成と銀を取られ、竜を作られます。',
+                        punishNote: '▲４七同金と馬を取ると、金に支えられていた２八の銀が一人になります。△２八飛成と銀を取られ、龍を作られます。',
                         punishNoteEn: 'If ▲4七同金 takes the horse, the silver on 2h loses the gold behind it. △2八飛成 takes that silver and makes a dragon.',
                         notes: {
                           1: '△２八飛成。２筋の奥で待っていた飛車が、銀を取って入ってきました。次は２九の桂も狙われます。',
@@ -341,8 +341,8 @@ export default {
                     notes: {
                       0: '△６七角成。歩を取って馬（成った角）になりました。７八の金に取られるのは承知のうえです。',
                       1: '▲同金。馬を取ります。ただし金が７八から離れ、８八の銀を守る駒がなくなりました。',
-                      2: '△８八飛成。銀を取り、竜（成った飛車）ができました。後手はこの手のために角を捨てています。',
-                      3: '▲２一飛成。桂を取って、先手も竜を作ります。隣の銀と香にも当たり、手には角が二枚あります。',
+                      2: '△８八飛成。銀を取り、龍（成った飛車）ができました。後手はこの手のために角を捨てています。',
+                      3: '▲２一飛成。桂を取って、先手も龍を作ります。隣の銀と香にも当たり、手には角が二枚あります。',
                     },
                     notesEn: {
                       0: '△6七角成 takes the pawn and becomes a horse, a promoted bishop. Gote knows the gold on 7h will take it.',
@@ -351,14 +351,14 @@ export default {
                       3: '▲2一飛成 takes the knight and makes a dragon too. It attacks the silver and lance beside it, and Sente holds two bishops.',
                     },
                     asks: {
-                      3: '後手に竜を作られました。ここで守りに回るより、用意しておいた攻めのほうが得です。',
+                      3: '後手に龍を作られました。ここで守りに回るより、用意しておいた攻めのほうが得です。',
                     },
                     asksEn: {
                       3: 'Gote has a dragon. Rather than defend now, carry out the attack you prepared.',
                     },
-                    comment: 'どちらも竜を作りましたが、先手は角二枚と桂、後手は銀一枚です。△８九竜と王手されたら、▲４八玉と竜から離れれば、駒の得が残ります。',
+                    comment: 'どちらも龍を作りましたが、先手は角二枚と桂、後手は銀一枚です。△８九龍と王手されたら、▲４八玉と龍から離れれば、駒の得が残ります。',
                     commentEn:
-                      'Both sides have a dragon, but Sente holds two bishops and a knight, Gote only a silver. If △8九竜 gives check, step away with ▲4八玉 and the extra pieces remain.',
+                      'Both sides have a dragon, but Sente holds two bishops and a knight, Gote only a silver. If △8九龍 gives check, step away with ▲4八玉 and the extra pieces remain.',
                   },
                   {
                     kind: 'alt',
@@ -377,8 +377,8 @@ export default {
                           0: '▲２八飛。元の場所まで引きます。ここなら横に長く利き、７八の金が動いても８八の銀まで見張れます。',
                           1: '△６七角成。飛車が引いたのを見て、また金を引き離しにきました。',
                           2: '▲同金。今度は、金が離れても困りません。２八と８八の間が空き、飛車の横利きが通りました。',
-                          3: '△８八飛成。銀を取って竜になりましたが、飛車の横利きに入っています。',
-                          4: '▲同飛。竜を横から取り返しました。後手は角と飛車を渡し、もらったのは銀と歩だけです。',
+                          3: '△８八飛成。銀を取って龍になりましたが、飛車の横利きに入っています。',
+                          4: '▲同飛。龍を横から取り返しました。後手は角と飛車を渡し、もらったのは銀と歩だけです。',
                         },
                         notesEn: {
                           0: '▲2八飛 goes all the way home. From here the rook guards the whole rank, so it watches 8h even if the gold leaves 7h.',
@@ -403,13 +403,13 @@ export default {
                         kind: 'deviation',
                         moves: '2d2f 4e6g+ 7h6g 8b8h+',
                         punishNote:
-                          '▲２六飛と途中で止まると、横の守りが８八まで届きません。△６七角成▲同金と金を引き離され、△８八飛成と銀を取られて竜を作られます。',
+                          '▲２六飛と途中で止まると、横の守りが８八まで届きません。△６七角成▲同金と金を引き離され、△８八飛成と銀を取られて龍を作られます。',
                         punishNoteEn:
                           'Stopping halfway with ▲2六飛 leaves 8h outside the rook’s rank. △6七角成 ▲同金 lures the gold away, and △8八飛成 takes the silver and makes a dragon.',
                         notes: {
                           1: '△６七角成。金を７八から引き離します。',
                           2: '▲同金。角は取れましたが、８八の銀が一人になりました。',
-                          3: '△８八飛成。銀を取られ、竜が玉の近くに入りました。飛車が２八にいれば、この竜を取れました。',
+                          3: '△８八飛成。銀を取られ、龍が玉の近くに入りました。飛車が２八にいれば、この龍を取れました。',
                         },
                         notesEn: {
                           1: '△6七角成 lures the gold away from 7h.',

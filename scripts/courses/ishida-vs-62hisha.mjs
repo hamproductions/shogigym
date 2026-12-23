@@ -283,11 +283,11 @@ export default {
                   {
                     kind: 'deviation',
                     moves: '6g5f 6e6i+',
-                    punishNote: '▲５六銀と飛車に当てると、銀が６筋を離れます。道が開き、△６九飛成と金を取られて竜（成った飛車）を作られます。',
+                    punishNote: '▲５六銀と飛車に当てると、銀が６筋を離れます。道が開き、△６九飛成と金を取られて龍（成った飛車）を作られます。',
                     punishNoteEn:
                       '▲5六銀 attacks the rook but leaves the sixth file. The road is open, and △6九飛成 takes a gold and makes a dragon, a promoted rook.',
                     notes: {
-                      1: '△６九飛成。金を取られ、強い竜が自陣の奥に入りました。',
+                      1: '△６九飛成。金を取られ、強い龍が自陣の奥に入りました。',
                     },
                     notesEn: {
                       1: '△6九飛成 takes a gold, and a strong dragon now sits deep in Sente’s camp.',

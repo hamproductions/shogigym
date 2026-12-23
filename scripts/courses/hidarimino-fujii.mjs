@@ -272,7 +272,7 @@ export default {
                       4: '△同歩。取らなくても▲２三歩成とされるので、取るしかありません。',
                       5: '▲同飛。２三が空いているので、次に成り込めます。',
                       6: '△２二歩。２三に打っても守る駒がないので、自分の陣の奥に打って受けました。',
-                      7: '▲２三歩。△同歩なら▲同飛成で竜（成った飛車）ができます。取らなければ、次に▲２二歩成と、と金（成った歩）を作られます。',
+                      7: '▲２三歩。△同歩なら▲同飛成で龍（成った飛車）ができます。取らなければ、次に▲２二歩成と、と金（成った歩）を作られます。',
                     },
                     notesEn: {
                       1: '▲3三角成 trades bishops while the king is on the move.',
@@ -380,7 +380,7 @@ export default {
                   4: '▲４八銀。４七を銀で守りました。',
                   5: '△４七歩成。４七には歩と飛車の二枚が利き、守りは銀一枚です。数で勝っているので飛び込みます。',
                   6: '▲同銀。銀でと金を取りました。',
-                  7: '△同飛成。銀を取って、飛車が竜（成った飛車）になりました。',
+                  7: '△同飛成。銀を取って、飛車が龍（成った飛車）になりました。',
                 },
                 notesEn: {
                   0: '▲4六歩 tries to stop the pawn on 4e. But Gote’s rook stands behind it on the same file.',
@@ -392,7 +392,7 @@ export default {
                   6: '▲同銀 takes the tokin.',
                   7: '△同飛成 takes the silver, and the rook becomes a dragon, a promoted rook.',
                 },
-                comment: '歩を一枚ずつ取り合ったうえに、銀を得して竜まで作りました。次は竜を取られない場所へ動かしながら、先手陣の金や桂を狙います。',
+                comment: '歩を一枚ずつ取り合ったうえに、銀を得して龍まで作りました。次は龍を取られない場所へ動かしながら、先手陣の金や桂を狙います。',
                 commentEn:
                   'The pawns were traded evenly, and Gote has won a silver and made a dragon. Next, keep the dragon safe while it goes after the golds and knights in Sente’s camp.',
               },

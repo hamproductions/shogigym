@@ -235,15 +235,15 @@ export default {
             moves: '7b6c 6e6c+ 3b6b 6c5c',
             notes: {
               0: '△６三銀。歩を打つ代わりに、銀で止めにきました。でも、この銀を守る駒がいません。',
-              1: '▲同飛成。銀をただで取り、竜（成った飛車）を作ります。',
-              2: '△６二飛。後手の飛車が、竜の後ろに回って当ててきました。',
-              3: '▲５三竜。歩を取りながら逃げます。５一の玉への王手にもなっています。',
+              1: '▲同飛成。銀をただで取り、龍（成った飛車）を作ります。',
+              2: '△６二飛。後手の飛車が、龍の後ろに回って当ててきました。',
+              3: '▲５三龍。歩を取りながら逃げます。５一の玉への王手にもなっています。',
             },
             notesEn: {
               0: '△6三銀 tries to stop the rook with a silver instead of a pawn. But nothing protects this silver.',
               1: '▲同飛成 takes the silver for free and makes a dragon, a promoted rook.',
               2: '△6二飛 comes behind the dragon and attacks it.',
-              3: '▲5三竜 escapes, takes a pawn and checks the king on 5a.',
+              3: '▲5三龍 escapes, takes a pawn and checks the king on 5a.',
             },
             asks: {
               1: '銀が道をふさぎにきました。その銀を守る駒がいるか、数えてください。',
@@ -253,7 +253,7 @@ export default {
               1: 'A silver has come to block you. Count the pieces that protect it.',
               3: 'Your brand-new strong piece is attacked. Find a square where moving it gains something.',
             },
-            comment: '銀を得して竜もでき、王手までかかりました。次は持ち駒の銀を、玉の近くへ打って攻めます。',
+            comment: '銀を得して龍もでき、王手までかかりました。次は持ち駒の銀を、玉の近くへ打って攻めます。',
             commentEn: 'Sente has won a silver, has a dragon and gives check. Next, drop the silver near the king and attack.',
           },
         ],

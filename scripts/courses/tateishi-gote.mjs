@@ -118,11 +118,11 @@ export default {
                             moves: '7i7h 6b7b 4i5h 9c9d 9g9f 3a3b 7h6g 3b4c 5i6h 7b8b 5g5f 6a7b',
                             asks: {
                               7: '浮いた飛車を後ろから支えたいところです。横へ動く先にも利く手はどれですか？',
-                              11: '飛車はこのまま使えます。玉の隣を固めておく手はどれですか？',
+                              11: '飛車はこのまま使えます。中央寄りに残っている守りの駒を、玉の隣へ寄せてください。',
                             },
                             asksEn: {
                               7: 'The floating rook needs support from behind. Which move also covers the square it wants to slide to?',
-                              11: 'The rook can stay where it is. Which move strengthens the square beside your king?',
+                              11: 'The rook can stay where it is. Bring the defender that is still nearer the center to the square beside your king.',
                             },
                             notes: {
                               1: '△７二玉。もう一歩、戦いになる３筋と４筋から遠ざかります。',
@@ -235,9 +235,9 @@ export default {
                                       1: '△同歩. Gote has already won the lost pawn back, and the rooks are traded evenly. Nothing is left on Sente’s second file.',
                                     },
                                     comment:
-                                      '先手の玉はまだ５九にいて、２筋の守りもなくなりました。後手の玉は先に動き始めています。次は持ち駒の飛車を、先手陣の空いた２筋へ打ち込みます。',
+                                      '先手の玉はまだ５九にいて、２筋の守りもなくなりました。後手の玉は先に動き始めています。次は△３二銀で自陣の隙を消し、それから空いた２筋へ飛車を打つ機会を待ちます。',
                                     commentEn:
-                                      'Sente’s king is still on 5i, and nobody guards the second file any more. Gote’s king has already started moving. Next, drop the rook into Sente’s camp on the open second file.',
+                                      'Sente’s king is still on 5i, and nobody guards the second file any more. Gote’s king has already started moving. Next, close the gap at home with △3二銀, then look for a chance to drop the rook on the open second file.',
                                   },
                                   {
                                     kind: 'alt',

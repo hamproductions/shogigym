@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: 'ln3g1nl/2g3ks1/p1spppbpp/6p2/9/1r7/Pp1PPPPPP/2R3SK1/LNSG1G1NL b B2Pp 1',
   rootComment:
-    '早石田は、７筋の歩を早く伸ばし、飛車を回して一気に攻める作戦です。角の両取りと７筋の突破が狙いなので、銀を６二、金を７二に置いて先に受けます。形は一つだけ覚えれば足ります。',
+    '早石田は、７筋の歩を早く伸ばし、飛車を回して一気に攻める作戦です。角で二つの駒を同時に狙う「両取り」と７筋の突破が狙いなので、銀を６二、金を７二に置いて先に受けます。形は一つだけ覚えれば足ります。',
   rootCommentEn:
-    'Quick Ishida pushes the seventh-file pawn early and swings the rook behind it. It hopes for a bishop fork and a breakthrough on that file. Gote’s silver goes to 6b and gold to 7b before the trouble starts. One set-up is enough to remember.',
+    'Quick Ishida pushes the seventh-file pawn early and swings the rook behind it. It hopes for a fork, one bishop attacking two pieces at once, and a breakthrough on that file. Gote’s silver goes to 6b and gold to 7b before the trouble starts. One set-up is enough to remember.',
   line: {
     moves: '7g7f 3c3d 7f7e 8c8d 2h7h 7a6b',
     notes: {
@@ -55,7 +55,7 @@ export default {
         moves: '7e7d 6a7b 7d7c+ 6b7c',
         notes: {
           0: '▲７四歩と、いきなり仕掛けてきました。取らせて角の線を開けるのが狙いです。',
-          1: '△７二金と、取らずに守りを足します。７三を銀と金と桂で守り、８二の飛車にもひもが付きました。',
+          1: '△７二金と、取らずに守りを足します。７三を銀と金と桂で守り、金は８二の飛車も守っています。',
           2: '▲７三歩成と成り捨てます。',
           3: '△同銀と取り返します。一歩得し、銀が７筋の前に立ちました。',
         },
@@ -84,7 +84,7 @@ export default {
               3: '△８五歩で、次に８六をぶつける準備をします。',
               4: '▲２八玉。',
               5: '△３二玉で角のそばへ寄りました。戦いになっても、玉は飛車の交換に巻き込まれにくい場所です。',
-              6: '▲３八銀で美濃囲いの形になりました。',
+              6: '▲３八銀で、横からの攻めに強い美濃囲いの形になりました。',
               7: '△８六歩と反撃します。７筋が受かったので、今度は自分の飛車を使う番です。',
               8: '▲同歩と取ります。',
               9: '△同飛と前へ出ました。次に８七へ成り込む狙いです。',
@@ -102,7 +102,7 @@ export default {
               3: '△8五歩 prepares to make contact on 8f.',
               4: '▲2八玉 completes the king’s walk.',
               5: '△3二玉 settles beside the bishop, far from where the rooks will clash.',
-              6: '▲3八銀 builds a Mino-style castle.',
+              6: '▲3八銀 builds a Mino-style castle, strong against attacks from the side.',
               7: '△8六歩 strikes back. The seventh file is safe, so it is time for Gote’s rook.',
               8: '▲同歩 captures.',
               9: '△同飛 comes forward and threatens to promote on 8g.',

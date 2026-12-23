@@ -366,12 +366,12 @@ export default {
           5: '▲同角 takes the rook for nothing, because Sente chose a guard that was in time.',
         },
         asks: {
-          1: '後手の歩が早く伸びてきました。次の一手で歩をぶつけられます。いますぐ間に合う守りを選んでください。',
+          1: '後手の歩が早く伸びてきました。次は８六でぶつけられます。その升を、たった一手で守れる駒を選んでください。',
           3: '歩をぶつけられました。見張り役を動かさずに取ってください。',
           5: '飛車が前へ出てきました。その升を見張っているのはだれですか？',
         },
         asksEn: {
-          1: 'Gote’s pawn arrived early, and contact comes on the next move. Choose a guard that is in time right now.',
+          1: 'Gote’s pawn arrived early, and contact on 8f comes next. Choose the piece that can guard that square in a single move.',
           3: 'A pawn has run into yours. Take it without moving your watchman.',
           5: 'The rook has come forward. Who is watching that square?',
         },

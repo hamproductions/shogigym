@@ -147,25 +147,6 @@ export default {
                     },
                     branches: [
                       {
-                        moves: '5g4f',
-                        notes: {
-                          0: '▲４六銀でも４五の歩は守れます。ただし▲同歩なら銀をただ同然で取れるので、そちらが大きな得です。',
-                        },
-                        notesEn: {
-                          0: '▲4六銀 does hold the pawn on 4e. But ▲同歩 takes the silver for a pawn, which is far better.',
-                        },
-                        asks: {
-                          0: '歩を取り返しに、相手の駒が目の前まで出てきました。あなたの歩が何に当たっているか見てください。',
-                        },
-                        asksEn: {
-                          0: 'A piece has come right up to win the pawn back. Look at what your own pawn is attacking.',
-                        },
-                        comment: '歩は守れましたが、銀を取る機会は過ぎました。相手の駒が自分の歩の前に来たら、守る手より先に取る手を探します。',
-                        commentEn:
-                          'The pawn is safe, but the chance to win the silver has passed. When a piece lands in front of a pawn, look for the capture before the defense.',
-                      },
-                      {
-                        kind: 'alt',
                         moves: '4e4d 3c4d 7g4d 4b4d P*4f',
                         notes: {
                           0: '▲同歩で銀を取りました。歩一枚で銀が手に入る大きな得です。',
@@ -181,9 +162,35 @@ export default {
                           3: '△同飛 brings the rook forward, aiming to promote on 4i.',
                           4: '▲4六歩 blocks the rook. Sente keeps the extra silver and a solid king.',
                         },
+                        asks: {
+                          0: '歩を取り返しに、相手の駒が目の前まで出てきました。あなたの歩が何に当たっているか見てください。',
+                        },
+                        asksEn: {
+                          0: 'A piece has come right up to win the pawn back. Look at what your own pawn is attacking.',
+                        },
                         comment: '銀を一枚得しました。持ち駒の角と銀があり、玉も固いので、次は▲６六角と打って飛車を追い、攻めに回ります。',
                         commentEn:
                           'Sente is a silver ahead, with a bishop and a silver in hand and a solid king. Next ▲6六角打 can chase the rook and start the attack.',
+                      },
+                      {
+                        kind: 'deviation',
+                        punishNote: '▲４六銀は４五の歩を守っただけです。△同銀と歩を取られ、先手の得はなくなります。▲同歩なら銀が取れました。',
+                        punishNoteEn:
+                          '▲4六銀 only guards the pawn on 4e. △同銀 takes the pawn and escapes, and Sente’s gain is gone. ▲同歩 would have won the silver.',
+                        moves: '5g4f 4d4e 7g3c+ 2a3c',
+                        notes: {
+                          1: '△４五銀と歩を取りながら、銀が危ない場所から抜け出しました。',
+                          2: '▲３三角成と角を交換しても、駒の数は同じです。',
+                          3: '△同桂の桂が、４五の銀を支えます。',
+                        },
+                        notesEn: {
+                          1: '△4五銀 takes the pawn, and the silver is out of danger.',
+                          2: '▲3三角成 trades bishops, but material stays even.',
+                          3: '△同桂 recaptures, and the knight now supports the silver on 4e.',
+                        },
+                        comment: '銀を取る機会は過ぎ、駒の損得はなくなりました。相手の駒が自分の歩の前に来たら、守る手より先に取る手を探します。',
+                        commentEn:
+                          'The chance to win the silver has passed, and material is even. When a piece lands in front of a pawn, look for the capture before the defense.',
                       },
                     ],
                   },

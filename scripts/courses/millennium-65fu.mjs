@@ -229,11 +229,11 @@ export default {
                                     moves: '5e5f 6d3g+ B*3a 4b3b',
                                     asks: {
                                       1: '飛車には逃げられました。その飛車の向こう側に、守りのない駒が残っていませんか？',
-                                      3: '今度は、あなたの強い駒が狙われました。逃げながら、狙ってきた駒に当て返せる場所はありますか？',
+                                      3: '今度は、あなたの強い駒が狙われました。その角に当て返しながら、角が２二へ逃げる道も止められる場所はどこですか？',
                                     },
                                     asksEn: {
                                       1: 'The rook got away. What was standing behind it, and does anything protect that piece?',
-                                      3: 'Now one of your strong pieces is under attack. Is there an escape that attacks the attacker in return?',
+                                      3: 'Now one of your strong pieces is under attack. Where does it attack that bishop in return and also stop it from escaping to 2b?',
                                     },
                                     notes: {
                                       0: '▲５六飛と逃げました。飛車がどいたので、角の道の先に３七の桂が見えます。',
@@ -281,9 +281,9 @@ export default {
                               1: '▲5五飛 takes the bishop back.',
                               2: '△8二玉 goes straight back into the castle. The king should not stay where it is easy to check.',
                             },
-                            comment: '形勢は香で取る本線とほとんど変わりません。玉を戻す一手がいるので、香で取れるときは香のほうが分かりやすい手です。',
+                            comment: '駒の損得は本線と同じですが、玉を戻すのに一手使い、角を打つ攻めが遅れました。香で取れるときは、香で取るほうが得です。',
                             commentEn:
-                              'The game is about as good as in the main line. But the king needs a move to return, so taking with the lance is the easier way.',
+                              'The pieces are the same as in the main line, but Gote spent a move on bringing the king back, and the bishop drop has to wait. When the lance can take, use the lance.',
                           },
                         ],
                       },
@@ -324,9 +324,10 @@ export default {
                   2: '▲5八飛 guards the fifth file, but nobody guards the fourth.',
                   3: '△4七飛成 takes a pawn and becomes a dragon. It attacks the bishop next to it on 5g and the rook on 5h at once.',
                 },
-                comment: '桂を得し、龍までできました。先手は角と飛車のどちらかを失います。次は取れるほうを取り、守りの金銀がいない側から攻めます。',
+                comment:
+                  '桂を得し、龍までできました。先手が角を引いて守っても、龍は敵陣に残ります。次は守りの金銀がいない側で、龍を使って歩や香を取りながら攻めます。',
                 commentEn:
-                  'Gote has won a knight and made a dragon, and Sente will lose the bishop or the rook. Next, take whichever stays and attack from the side without golds and silvers.',
+                  'Gote has won a knight and made a dragon. Sente can still defend by pulling the bishop back, but the dragon stays in the camp. Next, attack from the side without golds and silvers and pick up pawns and a lance there.',
               },
             ],
           },

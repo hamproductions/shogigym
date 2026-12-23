@@ -83,11 +83,11 @@ export default {
       24: '▲3五歩 makes contact. Even if Gote takes, the left silver can chase that pawn and move forward.',
     },
     asks: {
-      18: '仕掛けたあと、すぐ３筋へ駆けつける駒が必要です。攻めの主役を中央まで進めてください。',
+      18: '仕掛けたあと、すぐ３筋へ駆けつける駒が必要です。左から動かし始めた攻めの主役を、中央まで進めてください。',
       24: '後手の銀はまだ低い位置にいて、前の歩を守れていません。守りが間に合う前に、どこから戦いを始めますか？',
     },
     asksEn: {
-      18: 'After you strike, a piece has to reach the third file quickly. Bring your main attacker to the center.',
+      18: 'After you strike, a piece has to reach the third file quickly. Bring the main attacker you started moving on the left to the center.',
       24: 'Gote’s silver is still low and does not guard the pawn ahead of it. Where do you open the fight before the guard arrives?',
     },
     branches: [

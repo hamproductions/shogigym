@@ -198,11 +198,11 @@ export default {
                             kind: 'deviation',
                             moves: '1f2g 8e8i+',
                             punishNote:
-                              '先に▲２七角と歩を取ると、△８九飛成と桂を取られ、竜（成った飛車）を作られます。歩は後でも取れるので、先に８筋を閉じます。',
+                              '先に▲２七角と歩を取ると、△８九飛成と桂を取られ、龍（成った飛車）を作られます。歩は後でも取れるので、先に８筋を閉じます。',
                             punishNoteEn:
                               'If ▲2七角 takes the pawn first, △8九飛成 takes the knight and makes a dragon, a promoted rook. The pawn can wait. Close the eighth file first.',
                             notes: {
-                              1: '△８九飛成。角がいなくなった８筋を、飛車がまっすぐ入ってきました。玉のすぐ近くに竜ができています。',
+                              1: '△８九飛成。角がいなくなった８筋を、飛車がまっすぐ入ってきました。玉のすぐ近くに龍ができています。',
                             },
                             notesEn: {
                               1: '△8九飛成. The rook came straight down the file the bishop had left. A dragon now stands close to Sente’s king.',
@@ -300,16 +300,16 @@ export default {
                 punishNoteEn:
                   'If ▲同歩 takes, △同飛成 brings the rook in as a dragon. When a rook stands behind the pawn that touches yours, do not take by reflex.',
                 notes: {
-                  1: '△同飛成。歩の後ろにいた飛車が、竜（成った飛車）になって入ってきました。２九の桂も狙われています。',
-                  2: '▲２八歩。桂を守って竜を追い返しますが、持ち歩をまた一枚使いました。',
-                  3: '△２五竜。引いても竜は竜のままです。飛車より強い駒が、盤の真ん中で働き続けます。',
+                  1: '△同飛成。歩の後ろにいた飛車が、龍（成った飛車）になって入ってきました。２九の桂も狙われています。',
+                  2: '▲２八歩。桂を守って龍を追い返しますが、持ち歩をまた一枚使いました。',
+                  3: '△２五龍。引いても龍は龍のままです。飛車より強い駒が、盤の真ん中で働き続けます。',
                 },
                 notesEn: {
                   1: '△同飛成. The rook behind the pawn comes in as a dragon, a promoted rook, and aims at the knight on 2i.',
                   2: '▲2八歩 saves the knight and drives the dragon back, but costs another pawn from hand.',
-                  3: '△2五竜 retreats, but it stays a dragon. A piece stronger than a rook now works in the middle of the board.',
+                  3: '△2五龍 retreats, but it stays a dragon. A piece stronger than a rook now works in the middle of the board.',
                 },
-                comment: '歩を一枚取る間に、後手は竜を作りました。歩に当てられたら、取った後にどの駒が前へ出てくるかを見てください。',
+                comment: '歩を一枚取る間に、後手は龍を作りました。歩に当てられたら、取った後にどの駒が前へ出てくるかを見てください。',
                 commentEn: 'Sente took one pawn and Gote made a dragon. When a pawn touches yours, look at which piece comes forward after you take.',
               },
             ],
@@ -367,11 +367,11 @@ export default {
               {
                 kind: 'deviation',
                 moves: '3d4d 8e8i+',
-                punishNote: 'すぐに▲４四飛と歩を取ると、△８九飛成と桂を取られて竜を作られます。角がいなくなった８筋を、先に▲８八銀と閉じます。',
+                punishNote: 'すぐに▲４四飛と歩を取ると、△８九飛成と桂を取られて龍を作られます。角がいなくなった８筋を、先に▲８八銀と閉じます。',
                 punishNoteEn:
                   'If ▲4四飛 grabs the pawn at once, △8九飛成 takes the knight and makes a dragon. Close the file the bishop left with ▲8八銀 first.',
                 notes: {
-                  1: '△８九飛成。歩一枚の代わりに桂を取られ、玉のそばに竜（成った飛車）ができました。',
+                  1: '△８九飛成。歩一枚の代わりに桂を取られ、玉のそばに龍（成った飛車）ができました。',
                 },
                 notesEn: {
                   1: '△8九飛成. For one pawn Sente lost a knight, and a dragon, a promoted rook, stands beside the king.',
@@ -426,9 +426,9 @@ export default {
             moves: 'P*2c 2d2c+ 2b8h+ 7i8h',
             notes: {
               0: '△２三歩。飛車の前に歩を打って、止めにきました。でも、この歩を守る駒がいません。',
-              1: '▲２三飛成。歩を取って、竜（成った飛車）ができました。すぐ前の２二の角にも当たっています。',
+              1: '▲２三飛成。歩を取って、龍（成った飛車）ができました。すぐ前の２二の角にも当たっています。',
               2: '△８八角成。取られそうな角を、先に交換しました。',
-              3: '▲同銀。角を取り返します。先手の竜だけが、相手の陣地の中で働いています。',
+              3: '▲同銀。角を取り返します。先手の龍だけが、相手の陣地の中で働いています。',
             },
             notesEn: {
               0: '△2三歩 drops a pawn in front of the rook to stop it. But nothing protects this pawn.',
@@ -444,7 +444,7 @@ export default {
               1: 'It looks as if a pawn has stopped you. Check whether anything protects that pawn.',
               3: 'Your bishop was taken. Take back without moving your key defender.',
             },
-            comment: '歩を一枚打たれただけで、先手に竜ができました。次は▲６八玉と玉を寄せ、竜で２一の桂を狙います。',
+            comment: '歩を一枚打たれただけで、先手に龍ができました。次は▲６八玉と玉を寄せ、龍で２一の桂を狙います。',
             commentEn: 'One careless pawn drop gave Sente a dragon. Next, tuck the king away with ▲6八玉 and aim the dragon at the knight on 2a.',
           },
         ],

@@ -373,7 +373,7 @@ export default {
                   {
                     kind: 'deviation',
                     moves: '3c5e 8h5e 5d5e 2e2d 2c2d 2h2d',
-                    punishNote: '△５五角と取ると、角が交換されて２四の見張りがいなくなります。▲２四歩から飛車が前へ出て、次は竜（成った飛車）を作られます。',
+                    punishNote: '△５五角と取ると、角が交換されて２四の見張りがいなくなります。▲２四歩から飛車が前へ出て、次は龍（成った飛車）を作られます。',
                     punishNoteEn:
                       'Taking with the bishop trades it off, and nothing watches 2d any more. ▲2四歩 brings the rook forward, and a dragon, a promoted rook, comes next.',
                     notes: {
@@ -432,7 +432,7 @@ export default {
                   {
                     kind: 'deviation',
                     moves: '2a3c 2e2d 2c2d 2h2d',
-                    punishNote: '△同桂では、２四を守る駒がいません。▲２四歩△同歩▲同飛と飛車が出てきて、次は竜（成った飛車）を作られます。',
+                    punishNote: '△同桂では、２四を守る駒がいません。▲２四歩△同歩▲同飛と飛車が出てきて、次は龍（成った飛車）を作られます。',
                     punishNoteEn:
                       'With the knight on 3c, nothing guards 2d. After ▲2四歩 △同歩 ▲同飛 the rook is out, and a dragon, a promoted rook, comes next.',
                     notes: {

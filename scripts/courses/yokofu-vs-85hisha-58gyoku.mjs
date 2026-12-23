@@ -169,18 +169,18 @@ export default {
               {
                 kind: 'deviation',
                 moves: '7f7e 2e2i+ 3i3h 2i1i',
-                punishNote: '飛車が２五へ回ったのに左側の手を続けると、△２九飛成と桂を取られ、竜（成った飛車）を作られます。先に道をふさぐ一手が必要です。',
+                punishNote: '飛車が２五へ回ったのに左側の手を続けると、△２九飛成と桂を取られ、龍（成った飛車）を作られます。先に道をふさぐ一手が必要です。',
                 punishNoteEn:
                   'If Sente carries on with the left-side plan after the rook has moved to 2e, △2九飛成 takes the knight and makes a dragon, a promoted rook. Close the file first.',
                 notes: {
                   1: '△２九飛成。２筋には何もなく、飛車がまっすぐ入ってきました。',
-                  2: '▲３八銀。竜に当てられた銀は逃げられますが、香までは守れません。',
-                  3: '△１九竜。香も取られました。桂と香を失い、竜が自陣で暴れています。',
+                  2: '▲３八銀。龍に当てられた銀は逃げられますが、香までは守れません。',
+                  3: '△１九龍。香も取られました。桂と香を失い、龍が自陣で暴れています。',
                 },
                 notesEn: {
                   1: '△2九飛成. Nothing stood on the second file, so the rook came straight in.',
                   2: '▲3八銀 saves the silver from the dragon, but not the lance.',
-                  3: '△1九竜 takes the lance as well. A knight and a lance are gone, and a dragon roams Sente’s camp.',
+                  3: '△1九龍 takes the lance as well. A knight and a lance are gone, and a dragon roams Sente’s camp.',
                 },
                 comment: '▲７五歩はよい手ですが、順番が違いました。相手が動いたら、自分の計画に戻る前に、新しい狙いを確かめてください。',
                 commentEn: '▲7五歩 is a good move at the wrong time. When the opponent moves, check the new threat before you go back to your own plan.',
@@ -370,10 +370,10 @@ export default {
           {
             kind: 'deviation',
             moves: '7h6g 8e8h+',
-            punishNote: '▲同金と取ると、金が８八の銀から離れます。△８八飛成と銀を取られ、竜（成った飛車）が玉のそばに入ります。',
+            punishNote: '▲同金と取ると、金が８八の銀から離れます。△８八飛成と銀を取られ、龍（成った飛車）が玉のそばに入ります。',
             punishNoteEn: 'If ▲同金 takes, the gold leaves the silver on 8h. △8八飛成 takes that silver, and a dragon, a promoted rook, lands beside the king.',
             notes: {
-              1: '△８八飛成。金を引き離したのは、この手のためでした。竜は９九の香と８九の桂にも当たっています。',
+              1: '△８八飛成。金を引き離したのは、この手のためでした。龍は９九の香と８九の桂にも当たっています。',
             },
             notesEn: {
               1: '△8八飛成. This is why Gote lured the gold away. The dragon also attacks the lance on 9i and the knight on 8i.',

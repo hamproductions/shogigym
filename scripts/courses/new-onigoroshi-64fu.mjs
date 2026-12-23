@@ -153,17 +153,17 @@ export default {
                     kind: 'main',
                     moves: '5a4b 5i4h B*3c',
                     notes: {
-                      0: '△４二玉で５三を守ります。桂の成り込みを防いでから、ゆっくり取りにいきます。',
+                      0: '△４二玉で５三を守ります。桂が成り込んできても玉で取れるので、ゆっくり取りにいけます。',
                       1: '▲４八玉と寄りました。',
                       2: '△３三角と先に５五を通る線を押さえます。これで先手の角の両取りが消えました。',
                     },
                     notesEn: {
-                      0: '△4二玉 guards 5c, so the knight cannot promote there. Gote can then go after it calmly.',
+                      0: '△4二玉 guards 5c. If the knight promotes there, the king takes it, so Gote can go after it calmly.',
                       1: '▲4八玉 moves the king off the center.',
                       2: '△3三角 takes control of the diagonal through 5e, so Sente’s bishop fork is gone.',
                     },
                     comment: '桂はまだ６五で取られそうです。角を先に換えても戦えますが、桂を先に取る本線のほうが手間がかかりません。',
-                    commentEn: 'The knight on 6e is still in trouble. Trading first is playable, but taking the knight first saves you this extra work.',
+                    commentEn: 'The knight on 6e is still in trouble. Trading first is playable, but taking the knight first saves this extra work.',
                   },
                   {
                     kind: 'deviation',

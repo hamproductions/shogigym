@@ -94,9 +94,9 @@ export default {
                 kind: 'main',
                 moves: '8e8f 8g8f P*8g 3e3d 8g8h+ 3d3c+ 2b3c 2h8h B*6e 4i3h S*8g',
                 notes: {
-                  0: '△８六歩と反対側でぶつけます。守りに戻る手がないので、取るしかありません。',
+                  0: '△８六歩と反対側でぶつけます。放っておかれたら、次に８七へ成り込めます。',
                   1: '▲同歩と取りました。角の頭にいた歩が、前へ動いています。',
-                  2: '△８七歩が決め手です。角は前後左右に動けず、斜めも自分の歩と銀でふさがっています。',
+                  2: '△８七歩が決め手です。角は前後左右に動けず、斜めも自分の駒でふさがっています。',
                   3: '▲３四銀と、角を取り合いに来ます。',
                   4: '△８八歩成。歩一枚で角を取り、と金もできました。',
                   5: '▲３三銀成と、先手も角を取りました。',
@@ -107,7 +107,7 @@ export default {
                   10: '△８七銀で飛車に当てます。▲同飛なら△同角成で飛車が取れるので、先手は逃げるしかありません。',
                 },
                 notesEn: {
-                  0: '△8六歩 strikes on the other wing. Sente has no good way to ignore it.',
+                  0: '△8六歩 strikes on the other wing. If Sente ignores it, the pawn promotes on 8g.',
                   1: '▲同歩 captures. The pawn that covered the bishop’s head has moved up.',
                   2: '△8七歩 is the point. The bishop cannot step straight, and its diagonals are blocked by its own pieces.',
                   3: '▲3四銀 goes for a trade of bishops.',
@@ -141,13 +141,13 @@ export default {
                 notes: {
                   0: '△３四歩は銀を止めたように見えますが、銀のすぐ前なので取られます。',
                   1: '▲同銀と取られ、角にも当てられました。',
-                  2: '△５五角と逃げるしかなく、',
+                  2: '△５五角と逃げても、',
                   3: '▲３七歩で飛車への利きも止められました。２筋を守っていた角がいなくなっています。',
                 },
                 notesEn: {
                   0: '△3四歩 seems to stop the silver, but the pawn stands right where the silver can take it.',
                   1: '▲同銀 takes the pawn and attacks the bishop.',
-                  2: '△5五角 has to run, and',
+                  2: '△5五角 escapes, but',
                   3: '▲3七歩 even shuts the bishop’s line to the rook. The bishop no longer guards the second file.',
                 },
                 punishNote: '銀の利きに歩を打っても受けになりません。▲同銀で歩を取られ、角まで追われます。',
@@ -196,25 +196,26 @@ export default {
         branches: [
           {
             kind: 'main',
-            moves: '3c1e 2e2d 1e2d 7g7f 2d3c',
+            moves: '3c1e 2e2d 1e2d 7g7f 2d5g+',
             notes: {
               0: '△同角で銀をただで取れます。３三から２四、１五まで、角の道が通っていました。',
               1: '▲２四歩と、角のいない２筋を攻めてきます。',
               2: '△同角と戻って歩も取ります。２三の歩が支えているので、飛車では取れません。',
               3: '▲７六歩で角を使おうとしますが、銀はもう戻りません。',
-              4: '△３三角で元の守りに戻り、銀を一枚得しました。',
+              4: '△５七角成で歩を取り、角が一回り強い「馬」になりました。銀も一枚得しています。',
             },
             notesEn: {
               0: '△同角 takes the silver for free. The bishop’s road ran from 3c through 2d to 1e.',
               1: '▲2四歩 attacks the second file now that the bishop has left.',
               2: '△同角 comes back and takes the pawn too. Pawn 2c protects it, so the rook cannot capture.',
               3: '▲7六歩 frees the bishop, but the silver is gone.',
-              4: '△3三角 returns to its post, a whole silver ahead.',
+              4: '△5七角成 takes a pawn and promotes the bishop. Gote is also a whole silver ahead.',
             },
             asks: { 0: '遠くまで利くあなたの駒から、その線を端までたどってください。' },
             asksEn: { 0: 'Follow the line of your long-range piece all the way to the edge.' },
-            comment: '銀を取られた先手には、２筋を攻める駒が足りません。次は玉を囲い、持ち駒の銀を攻めにも受けにも使えます。',
-            commentEn: 'Without its silver Sente lacks the pieces to attack the second file. Castle next, and keep the extra silver for attack or defense.',
+            comment: '銀を取られた先手には、２筋を攻める駒が足りません。馬は追われたら３五へ引きます。次は玉を囲い、持ち駒の銀を攻めにも受けにも使えます。',
+            commentEn:
+              'Without its silver Sente lacks the pieces to attack the second file. If the promoted bishop is chased, it returns to 3e. Castle next, and keep the extra silver for attack or defense.',
           },
           {
             kind: 'deviation',

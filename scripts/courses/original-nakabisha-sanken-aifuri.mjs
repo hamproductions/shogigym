@@ -206,7 +206,7 @@ export default {
                   2: '▲５六歩。先手は遅れて真ん中を受けました。',
                   3: '△８九飛。急いで５六を取ると、６七の銀に飛車を取られます。手に入れた飛車を、守りのいない左側へ打ちます。',
                   4: '▲９七角。角は飛車から逃げました。',
-                  5: '△９九飛成。香を取り、竜（成った飛車）ができました。',
+                  5: '△９九飛成。香を取り、龍（成った飛車）ができました。',
                 },
                 notesEn: {
                   0: '▲3四飛 ignores the center and grabs the pawn on 3d, although it is protected.',
@@ -226,7 +226,7 @@ export default {
                   3: 'You have a big piece in hand. A silver still guards the center, so break in on the side that has no defenders.',
                   5: 'Sente saved the bishop. Take what is left in the corner and make your attacker stronger.',
                 },
-                comment: '歩一枚と引き換えに、飛車と香を得しました。次は竜を一番下の段で横に動かし、玉の横に並ぶ金を狙います。',
+                comment: '歩一枚と引き換えに、飛車と香を得しました。次は龍を一番下の段で横に動かし、玉の横に並ぶ金を狙います。',
                 commentEn: 'For one pawn, Gote has won a rook and a lance. Next, slide the dragon along the back rank and attack the golds beside the king.',
               },
               {
