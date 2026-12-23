@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "矢倉の仲間：初手からの組み方と強さ・弱点",
-    "en": "The Yagura family: build order, strengths and weaknesses"
+    "ja": "矢倉の仲間：前の壁をどう作るか",
+    "en": "The Yagura family: how to build the front wall"
   },
   "intro": {
-    "ja": "矢倉は居飛車で最もよく使う囲いで、金銀を玉の前に並べて壁を作ります。この講座では、基本の金矢倉と、その途中の形であるカニ囲いから始めます。次に、金銀の数や位置を変えた銀矢倉・片矢倉・総矢倉、隅へ潜る矢倉穴熊、玉を低く構える菊水、銀を前に出す銀立ち、角を交換した将棋で使う形、左右を逆にした右矢倉、兄弟分の雁木と、全部で十五の形を初手から一手ずつ組み、違いを確かめます。",
-    "en": "Yagura is the most common castle for Static Rook play and builds a wall of gold and silver in front of the king. This course starts with the basic Gold Yagura and the Crab castle on its way, then moves to versions with different pieces or squares, the corner Anaguma form, the crouching Kikusui, the forward-silver Gin-dachi, the shapes used after a bishop trade, the mirrored Right Yagura and the cousin Gangi: fifteen shapes in all, each built from move one."
+    "ja": "矢倉は、金と銀で玉の前に壁を作る囲いです。おたがいの飛車が動いていない対局でよく使います。まず基本の三つを組み、そのあとは壁の駒や玉の席を一つ変えて、残りの仲間を作りましょう。",
+    "en": "A Yagura builds a wall of golds and silvers in front of the king. It is common when both rooks stay at home. Build the three basic castles first, then change one wall piece or the king’s seat to get the rest of the family."
   },
   "check": {
     "question": {
-      "ja": "矢倉を組む途中で、玉を八八へ入れる前に角を引いておくのはなぜですか？",
-      "en": "While building Yagura, why must the bishop be moved away before the king enters 8h?"
+      "ja": "矢倉の壁ができました。玉を席に着ける前に、どの駒をどかしますか？",
+      "en": "The Yagura wall is standing. Which piece has to leave before the king can sit down?"
     },
     "answer": {
-      "ja": "八八は最初に角がいる場所なので、角が居座ると玉が入れません。銀を七七へ上げて角の退く道を作り、角を六八まで下げてから、玉を七九、八八と運びます。",
-      "en": "The bishop starts on 8h, so the king cannot enter until it leaves. Move the silver to 7g first to make room, back the bishop off to 6h, and only then walk the king through 7i to 8h."
+      "ja": "角です。玉の席に最初からいるので、先に二回動かします。一回目で席を空け、二回目で玉の通り道を空けます。",
+      "en": "The bishop. It starts on the king’s seat, so it moves twice: once to leave the seat and once to clear the king’s path."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "カニ囲い：矢倉の土台になる形",
-        "en": "Crab castle: the base of Yagura"
+        "ja": "カニ囲い：金・銀・金を横に並べる",
+        "en": "Crab castle: gold, silver, gold in a row"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,146 +49,96 @@
       "steps": [
         {
           "text": {
-            "ja": "カニ囲いは、金銀金を玉の前に一列に並べた形です。五手で組めて、矢倉の途中の形でもあります。まずこの形を作り、ここから矢倉へ進みます。後手は居飛車のまま駒組みを進める想定です。",
-            "en": "The Crab castle lines gold, silver and gold in a row in front of the king. It takes five moves and doubles as a waypoint toward Yagura, so build this first. Gote is assumed to develop a Static Rook setup."
+            "ja": "矢倉を組む前の、短い手数の囲いです。矢印の先が、玉と守り駒の席です。",
+            "en": "A short castle on the way to a Yagura. The arrows point to the seats of the king and its guards."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "矢印のつかない大きな駒を、二枚タップしてください。",
+              "en": "Tap the two big pieces that have no arrow."
+            },
+            "squares": [
+              "2h",
+              "8h"
+            ],
+            "done": {
+              "ja": "飛車と角は攻めの駒です。囲いは、金と銀の仕事です。",
+              "en": "Rook and bishop are for attacking. Golds and silvers build the castle."
+            }
           },
           "marks": {
             "boxes": [
               "7h",
               "6h",
-              "5h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "矢倉は左側の駒を順に繰り出して組みます。銀が前へ出る道と角の利きを、一度に用意する手はどれですか？",
-            "en": "A Yagura is built by bringing out the pieces on the left. Which move prepares a path for the silver and opens the bishop's diagonal at once?"
-          },
-          "text": {
-            "ja": "▲７六歩。７筋の歩を伸ばして、銀が出る道を作ります。矢倉の最初の一手です。",
-            "en": "▲7六歩 advances the seventh-file pawn and opens the road for the silver. It is the first move of Yagura."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八銀。左の銀を斜めに上げます。七九が空くので、あとで金と玉が動ける場所になります。",
-            "en": "▲6八銀 lifts the left silver diagonally. This empties 7i, which gold and king will use later."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀が上がったことで、８八の角を支える駒がなくなりました。角を守り、銀の隣にも並ぶ位置へ守り駒を上げてください。",
-              "en": "With the silver gone from its first square, nothing supports the bishop on 8h. Raise a defender that protects it and also stands beside the silver."
-            }
-          },
-          "text": {
-            "ja": "▲７八金。左の金を上げ、６八の銀と同じ段に並べます。この時点では金と銀が横に一枚ずつ並んでいます。",
-            "en": "▲7八金 lifts the left gold beside the silver on 6h. Gold and silver now occupy neighboring squares on the same rank."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀の左には守り駒が付きましたが、右側が空いています。三枚を横一列にそろえるにはどうしますか？",
-              "en": "The silver has a defender on its left, but its right side is empty. How do you line up three pieces in a row?"
-            }
-          },
-          "text": {
-            "ja": "▲５八金。右の金も上げます。金銀金が横に並びました。",
-            "en": "▲5八金 lifts the right gold as well. Gold, silver, gold now stand in a row."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を一つ左へ寄せ、並んだ三枚の真下に入れます。カニ囲いの完成です。",
-            "en": "▲6九玉 slides the king one square left, right under the three pieces, completing the Crab castle."
-          },
-          "marks": {
-            "boxes": [
+              "5h",
               "6i"
             ],
-            "last": "6i"
-          }
-        },
-        {
-          "text": {
-            "ja": "カニ囲いは、手数が少なく、組んだらすぐ攻めに移れるのが強みです。上からの攻めにも一定の厚みがあります。弱点は、玉が下の段にいて横の守りが薄いこと。飛車を打ち込まれると、金銀の連なりを横から崩されます。短く組んで速攻する場面で使い、じっくり戦うなら矢倉へ進めます。",
-            "en": "The Crab castle needs few moves and lets you attack right away, and it has reasonable height against pressure from above. Its weakness is that the king sits on the bottom rank with little cover on the sides, so a rook drop splits the row from the side. Use it for a quick attack, or continue on to Yagura for a longer game."
-          },
-          "marks": {
-            "boxes": [
-              "6i",
-              "4i"
+            "arrows": [
+              "6i7h",
+              "7i6h",
+              "4i5h"
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "金矢倉：基本の矢倉",
-        "en": "Gold Yagura: the standard shape"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
+        },
         {
           "moves": [
             "7g7f",
             "8c8d",
             "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d"
+          ],
+          "asks": {
+            "2": {
+              "ja": "左の銀を、まん中のほうへ一歩上げてください。",
+              "en": "Move the left silver one step up, toward the centre."
+            },
+            "4": {
+              "ja": "角が向かい合いましたが、今のあなたの角は守りがありません。道を閉じてください。",
+              "en": "The bishops face each other, and nothing protects yours right now. Close the line."
+            }
+          },
+          "text": {
+            "ja": "銀が上がり、角の道も閉じました。次は、金を銀の両どなりへ運びます。",
+            "en": "The silver is up and the bishop’s line is closed. Next, the golds go to both sides of the silver."
+          },
+          "marks": {
+            "boxes": [
+              "6h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "3a4b",
+            "4i5h",
             "4a3b",
             "6i7h",
-            "9c9d",
-            "4i5h",
-            "1c1d",
+            "5a4a",
             "5i6i"
           ],
+          "asks": {
+            "2": {
+              "ja": "右の金を、銀のとなりへ上げてください。",
+              "en": "Bring the right gold up next to the silver."
+            },
+            "4": {
+              "ja": "左の金も、銀の反対どなりへ上げてください。",
+              "en": "Bring the left gold up to the other side of the silver."
+            },
+            "6": {
+              "ja": "三枚がそろいました。玉を、銀の真下へ寄せてください。",
+              "en": "All three are in line. Slide the king right under the silver."
+            }
+          },
           "text": {
-            "ja": "カニ囲いの形から始めます。ここから金銀を一つずつ前に出し、角をどけて、玉を八八へ運びます。",
-            "en": "Start from the Crab castle. Gold and silver step forward one by one, the bishop gets out of the way, and the king travels to 8h."
+            "ja": "カニ囲いの完成です。横に広がった形が、カニに似ています。",
+            "en": "The Crab castle is complete. The wide row looks a little like a crab."
           },
           "marks": {
             "boxes": [
@@ -200,158 +150,45 @@
           }
         },
         {
-          "moves": [
-            "7a6b",
-            "6g6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "５八の金は、いずれ銀と並ぶ前線へ出ます。その行き先になる６七を、先に空けてください。",
-              "en": "The gold on 5h will later join the silver on the front line. Clear its destination, 6g, in advance."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の両どなりの空き升を、二つタップしてください。",
+              "en": "Tap the two empty squares on both sides of the king."
+            },
+            "squares": [
+              "5i",
+              "7i"
+            ],
+            "done": {
+              "ja": "上は三枚で固いけれど、下の段はすいています。横からの飛車に注意します。",
+              "en": "Three guards above, but the bottom row is empty. Watch for a rook from the side."
             }
-          },
-          "text": {
-            "ja": "▲６六歩。６筋の歩を突いて、金が前へ上がる場所を空けます。",
-            "en": "▲6六歩 pushes the sixth-file pawn to clear a square for a gold to advance."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
           }
         },
         {
-          "moves": [
-            "5c5d",
-            "6h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手の飛車は８筋にいます。８六への攻めに備えながら、７六の歩も支える守りを作ってください。",
-              "en": "Gote's rook is on the eighth file. Prepare against an attack on 8f while also supporting the pawn on 7f."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次の章で前へ出て壁になる、銀と右の金をタップしてください。",
+              "en": "Tap the silver and the right gold. In the next chapter they step forward and become the wall."
+            },
+            "squares": [
+              "5h",
+              "6h"
+            ],
+            "done": {
+              "ja": "覚えよう：カニ囲いは金・銀・金の横一列。矢倉への途中の形。",
+              "en": "Remember: the Crab is gold, silver, gold in one row. It is halfway to a Yagura."
             }
-          },
-          "text": {
-            "ja": "▲７七銀。銀が前に出ます。７六の歩を支え、玉の斜め前を守る位置です。角に退く道もできます。",
-            "en": "▲7七銀 puts the silver forward. It supports the pawn on 7f and covers the diagonal front of the castle, and it also opens a retreat route for the bishop."
-          },
-          "marks": {
-            "arrows": [
-              "7g7f"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "▲６七金。右の金を斜め前に出して、７七の銀の隣に並べます。",
-            "en": "▲6七金 brings the right gold diagonally forward beside the silver on 7g."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "8h7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "前の壁は並びました。玉を迎える８八には大駒が残っています。どう場所を譲らせますか？",
-              "en": "The front wall is in place, but a major piece still occupies 8h, where the king will go. How does it make room?"
-            }
-          },
-          "text": {
-            "ja": "▲７九角。玉が入る八八に、まだ角がいます。まず角を一つ引きます。",
-            "en": "▲7九角. The bishop still occupies 8h, the king's future square, so first it retreats one step."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "7i6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉が入る升は空きましたが、今度は７九が通れません。玉の道を開き、右側にも利く位置へ移してください。",
-              "en": "The king's final square is free, but now 7i is blocked. Open the king's path by moving the blocker to a square that also looks toward the right."
-            }
-          },
-          "text": {
-            "ja": "▲６八角。七九は玉の通り道なので、角をさらに右へ寄せます。",
-            "en": "▲6八角 slides the bishop aside again, since 7i is the king's path."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。玉が通り道に入りました。",
-            "en": "▲7九玉 steps the king onto its path."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。玉が囲いに入って完成です。７七の銀と６七の金が前を固め、７八の金が横を守ります。",
-            "en": "▲8八玉 takes the king in and completes the castle. Silver and gold hold the front and the gold on 7h guards the side."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7g",
-              "6g",
-              "7h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "text": {
-            "ja": "金矢倉は、金銀の壁が前に厚く、正面から押される攻めに耐える囲いです。相居飛車の本筋でよく現れます。弱点は、下の段が空いていることと、玉の横が薄いこと。飛車や角を交換したあとは、横から打ち込まれやすくなります。端から玉を狙う攻めにも注意が要ります。",
-            "en": "Gold Yagura has a thick wall in front and stands up to frontal pushes, which is why it is the main castle in Static Rook mirrors. The weak points are the empty bottom rank and the thin cover at the king's side; after rooks and bishops are traded, drops from the side become dangerous. Watch for attacks starting on the edge."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "6i",
-              "9i"
-            ]
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀矢倉：右銀を六七へ回す",
-        "en": "Silver Yagura: the right silver goes to 6g"
+        "ja": "金矢倉：いちばん基本の矢倉",
+        "en": "Gold Yagura: the standard one"
       },
       "side": "sente",
       "kind": "opening",
@@ -362,187 +199,517 @@
             "7g7f",
             "8c8d",
             "7i6h",
-            "4a3b",
-            "6i7h",
-            "9c9d",
-            "5i6i",
-            "1c1d",
+            "3c3d",
             "6g6f",
             "7a6b",
-            "6h7g"
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d"
           ],
           "text": {
-            "ja": "７七まで銀を上げ、６九に玉を寄せた形です。ここから、金矢倉とは違う駒を六七に置きます。",
-            "en": "The left silver has reached 7g and the king stands on 6i. From here a different piece is placed on 6g than in Gold Yagura."
+            "ja": "カニ囲いの局面です。ここから壁を作り、角をどかし、玉を運びます。",
+            "en": "This is the Crab. From here you build the wall, move the bishop out and bring the king in."
           },
           "marks": {
             "boxes": [
-              "6g",
-              "7g"
+              "6i",
+              "8h"
             ]
           }
         },
         {
           "moves": [
-            "5c5d",
-            "3i4h"
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "4b3c"
           ],
+          "ask": {
+            "ja": "右の金を、六筋の歩のすぐ後ろへ上げてください。",
+            "en": "Raise the right gold to the square right behind the pawn on the sixth file."
+          },
           "asks": {
-            "1": {
-              "ja": "６七に置く駒は、右側でまだ使っていない駒の中から選びます。金は残したまま、その駒の長い移動を始めてください。",
-              "en": "The piece for 6g comes from the unused ones on the right. Leave the gold where it is and begin the longer journey of the other defender."
+            "2": {
+              "ja": "銀を、その金の左どなりに並べてください。",
+              "en": "Line up the silver on the left side of that gold."
             }
           },
           "text": {
-            "ja": "▲４八銀。右の銀を動かします。この銀を六七まで運びます。",
-            "en": "▲4八銀 sets the right silver in motion. It will be walked all the way to 6g."
+            "ja": "金と銀の壁ができました。正面から来る歩や銀を、ここで止めます。",
+            "en": "The wall of gold and silver is up. Pawns and silvers from the front stop here."
+          },
+          "marks": {
+            "boxes": [
+              "7g",
+              "6g"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "7i6h",
+            "3a4b"
+          ],
+          "ask": {
+            "ja": "玉の席に、まだ角がいます。後ろへ引いて空けてください。",
+            "en": "The bishop still sits on the king’s seat. Pull it back."
+          },
+          "asks": {
+            "4": {
+              "ja": "今度は、角が玉の通り道にいます。もう一歩どかしてください。",
+              "en": "Now the bishop blocks the king’s path. Move it one more step."
+            }
+          },
+          "text": {
+            "ja": "席も道も空きました。相手も、同じ手順で矢倉を組んでいます。",
+            "en": "Seat and path are free. Your opponent is building a Yagura in the same order."
+          },
+          "marks": {
+            "boxes": [
+              "8h",
+              "7i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "6i7i",
+            "4a3a",
+            "7i8h"
+          ],
+          "asks": {
+            "2": {
+              "ja": "玉を、壁の後ろの席に座らせてください。",
+              "en": "Seat the king behind the wall."
+            }
+          },
+          "text": {
+            "ja": "金矢倉の完成です。飛車がまだ動いていない対局の、代表的な囲いです。",
+            "en": "Gold Yagura is complete. It is the classic castle when both rooks stay at home."
+          },
+          "marks": {
+            "boxes": [
+              "8h",
+              "7h",
+              "7g",
+              "6g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車は、印の升から攻めこみたい。そこを守る銀をタップしてください。",
+              "en": "The enemy rook wants to break in on the marked square. Tap the silver that guards it."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "だから矢倉は、上からの攻めに強いのです。",
+              "en": "That is why a Yagura is strong against attacks from above."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "8f"
+            ],
+            "arrows": [
+              "8b8d"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、下の段の空き升をタップしてください。",
+              "en": "Tap the empty square next to the king on the bottom row."
+            },
+            "squares": [
+              "7i"
+            ],
+            "done": {
+              "ja": "矢倉の弱点は横。下の段に飛車を打たれると苦しくなります。",
+              "en": "The weak side is the flank. A rook dropped on the bottom row hurts."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "カニ囲いから前へ出て壁になった、二枚をタップしてください。",
+              "en": "Tap the two pieces that stepped forward from the Crab and became the wall."
+            },
+            "squares": [
+              "6g",
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：銀は７七、金は７八と６七、玉は８八。",
+              "en": "Remember: silver 7g, golds 7h and 6g, king 8h."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "端が開いた矢倉を破る",
+        "en": "Break a Yagura with an open edge"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln2+B2n1/6gk1/pppp1gsp1/4ppp2/9/2P1P3L/PP1P1PPP1/1KSS3R1/LN5N1 b 2Grbsl2p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたが攻める番です。相手の矢倉は、端の歩と香がなくなっています。",
+            "en": "You attack. The edge pawn and lance of your opponent’s Yagura are gone."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの香の力が届いている、玉の横の升をタップしてください。",
+              "en": "Tap the square beside the king that your lance reaches."
+            },
+            "squares": [
+              "1b"
+            ],
+            "done": {
+              "ja": "ここに打った駒を、玉は取れません。香が支えているからです。",
+              "en": "The king cannot take a piece you drop here, because the lance supports it."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "1f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "G*1b",
+            "2b3a"
+          ],
+          "ask": {
+            "ja": "香に支えられた升へ金を打って、王手してください。",
+            "en": "Drop a gold with check on the square the lance supports."
+          },
+          "text": {
+            "ja": "玉は下の段へ逃げました。そこは、矢倉がいつもすいている段です。",
+            "en": "The king ran to the back row, the row that is always empty in a Yagura."
+          }
+        },
+        {
+          "moves": [
+            "G*4a"
+          ],
+          "ask": {
+            "ja": "馬が支えている升に、もう一枚の金を打って詰ませてください。馬は、成った角です。",
+            "en": "Drop your other gold where the horse supports it. A horse is a promoted bishop. It is mate."
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：矢倉は上に強いけれど、端が開くともろい。",
+            "en": "Checkmate. Remember: a Yagura is strong above, but it breaks when the edge opens."
+          },
+          "marks": {
+            "boxes": [
+              "4a",
+              "1b"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "1f1b+",
+            "2b1b"
+          ],
+          "text": {
+            "ja": "香で飛びこむと、玉に取られます。香は後ろから支える役です。",
+            "en": "If the lance jumps in, the king takes it. Let the lance support from behind."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "雁木：銀を二枚並べる",
+        "en": "Gangi: two silvers side by side"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "矢倉と並ぶ、人気の囲いです。角を閉じこめないので、攻めにも使いやすくなります。",
+            "en": "As popular as the Yagura. The bishop is not locked in, so it can join the attack."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "主役は二枚の銀です。今いる升をタップしてください。",
+              "en": "The two silvers are the stars here. Tap them where they stand now."
+            },
+            "squares": [
+              "3i",
+              "7i"
+            ],
+            "done": {
+              "ja": "左の銀は六筋へ、右の銀は五筋へ進みます。",
+              "en": "The left silver goes to the sixth file and the right one to the fifth."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "6g",
+              "5g",
+              "7h",
+              "5h"
+            ],
+            "arrows": [
+              "7i6g",
+              "3i5g"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "6g6f",
+            "3c3d",
+            "7i6h",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "6h6g"
+          ],
+          "asks": {
+            "2": {
+              "ja": "左の銀の席に、歩がいます。一つ進めて空けてください。",
+              "en": "A pawn stands on the left silver’s seat. Push it one step."
+            },
+            "8": {
+              "ja": "左の銀を、席に着けてください。",
+              "en": "Take the left silver to its seat."
+            }
+          },
+          "text": {
+            "ja": "左の銀が着席しました。右の銀の席も、もう空いています。",
+            "en": "The left silver is seated. The right silver’s seat is free as well."
+          },
+          "marks": {
+            "boxes": [
+              "6g"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "5a4b",
+            "6i7h",
+            "4b3b",
+            "3i4h",
+            "6a5b",
+            "4i5h",
+            "1c1d",
+            "5i6i",
+            "3a4b",
+            "4h5g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "左の金で、角のとなりを守ってください。",
+              "en": "Guard the square next to the bishop with the left gold."
+            },
+            "9": {
+              "ja": "右の銀を、左の銀のとなりに並べてください。",
+              "en": "Line up the right silver next to the left one."
+            }
+          },
+          "text": {
+            "ja": "雁木の完成です。前の列に、銀が二枚並びました。",
+            "en": "Your Gangi is complete. Two silvers stand side by side in the front row."
+          },
+          "marks": {
+            "boxes": [
+              "6g",
+              "5g",
+              "7h",
+              "5h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8d8e",
+            "8h7g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の飛車の歩が、角の前まで迫ってきました。角を使って、八筋を守ってください。",
+              "en": "The pawn in front of the enemy rook comes close. Use the bishop to guard the eighth file."
+            }
+          },
+          "text": {
+            "ja": "角が前の升を見張り、相手は歩を交換できなくなりました。",
+            "en": "The bishop watches the square ahead, so your opponent cannot trade pawns there."
+          },
+          "marks": {
+            "boxes": [
+              "8f"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "矢倉なら銀がいる升に、今いる駒をタップしてください。",
+              "en": "Tap the piece that stands where a Yagura has its silver."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：雁木は、銀が二枚横並び。角は前に出て働く。",
+              "en": "Remember: a Gangi has two silvers side by side, and the bishop works in front."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "総矢倉：右の銀も壁に入れる",
+        "en": "Full Yagura: the right silver joins the wall"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d",
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "7i6h",
+            "3a4b",
+            "6i7i",
+            "4a3a",
+            "7i8h",
+            "3a2b"
+          ],
+          "text": {
+            "ja": "金矢倉の完成形です。右の銀だけが、まだ囲いの外にいます。",
+            "en": "This is a finished Gold Yagura. Only the right silver is still outside."
           },
           "marks": {
             "boxes": [
               "4h"
-            ],
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "4h5i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "前の５七には歩がいて通れません。斜め後ろにも下がれる性質を生かして、６八へ向かう道を探してください。",
-              "en": "A pawn blocks the way through 5g. Use the ability to step diagonally backward to find a route toward 6h."
-            }
-          },
-          "text": {
-            "ja": "▲５九銀。斜め後ろへ下がります。銀は後ろにも斜めに動けるので、遠回りできます。",
-            "en": "▲5九銀 steps back diagonally. A silver can also move diagonally backward, so it can take a detour."
-          },
-          "marks": {
-            "boxes": [
-              "5i"
-            ],
-            "last": "5i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "5i6h"
-          ],
-          "text": {
-            "ja": "▲６八銀。斜め前へ。左の銀が七七へ出たので、六八が空いています。",
-            "en": "▲6八銀 steps forward diagonally. The left silver has gone to 7g, so 6h is free."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "6h6g"
-          ],
-          "text": {
-            "ja": "▲６七銀。まっすぐ前へ出ました。７七と六七に銀が並びます。",
-            "en": "▲6七銀 moves straight ahead. Silvers now stand on both 7g and 6g."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "8h7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "同じ種類の駒が二枚並び、前の壁ができました。次に玉の入る８八を空けるには、どう指しますか？",
-              "en": "Two matching pieces now form the front wall. How do you free 8h for the king?"
-            }
-          },
-          "text": {
-            "ja": "▲７九角。角を引いて、玉の入る場所を空けます。",
-            "en": "▲7九角 retreats the bishop to clear the king's square."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八角。玉の通り道を空けるため、さらに寄せます。",
-            "en": "▲6八角 moves over once more to clear the king's path."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。玉が通り道に入ります。",
-            "en": "▲7九玉 steps the king onto the path."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "8a9c",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。玉が入って銀矢倉の完成です。",
-            "en": "▲8八玉 enters the castle and finishes Silver Yagura."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7g",
-              "6g"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "text": {
-            "ja": "銀矢倉は、金銀の連結がよく、金矢倉より守りが細かく噛み合います。その代わり、右の銀を守りに使うので、攻めに回せる駒が減ります。組む手数も金矢倉より長くなります。守りを優先したいときに選ぶ形です。",
-            "en": "Silver Yagura links the golds and silvers more closely than Gold Yagura does. In exchange the right silver is committed to defense, leaving fewer attackers, and it takes longer to build. Choose it when defense is the priority."
-          },
-          "marks": {
-            "boxes": [
-              "5h",
-              "4i"
             ]
+          }
+        },
+        {
+          "moves": [
+            "4h5g"
+          ],
+          "ask": {
+            "ja": "印の銀も、壁の列に並べてください。",
+            "en": "Add the marked silver to the wall."
+          },
+          "text": {
+            "ja": "総矢倉の完成です。金銀四枚が、全部守りにつきました。",
+            "en": "Full Yagura is complete. All four golds and silvers are guarding."
+          },
+          "marks": {
+            "boxes": [
+              "7g",
+              "6g",
+              "5g",
+              "7h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "前の壁に並んだ三枚をタップしてください。",
+              "en": "Tap the three pieces that form the front wall."
+            },
+            "squares": [
+              "5g",
+              "6g",
+              "7g"
+            ],
+            "done": {
+              "ja": "壁は厚くなりました。その分、攻めに使える銀がいません。",
+              "en": "The wall is thick now. The price is that no silver is left to attack."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金矢倉に足した一枚をタップしてください。",
+              "en": "Tap the one piece you added to the Gold Yagura."
+            },
+            "squares": [
+              "5g"
+            ],
+            "done": {
+              "ja": "覚えよう：総矢倉は、金矢倉に右の銀を足した形。",
+              "en": "Remember: Full Yagura is a Gold Yagura plus the right silver."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "片矢倉：玉を七八に置く手数の短い形",
-        "en": "Half Yagura: the king stays on 7h for a shorter build"
+        "ja": "銀矢倉：壁を銀二枚で作る",
+        "en": "Silver Yagura: a wall of two silvers"
       },
       "side": "sente",
       "kind": "opening",
@@ -553,134 +720,236 @@
             "7g7f",
             "8c8d",
             "7i6h",
-            "4a3b",
+            "3c3d",
+            "6g6f",
+            "7a6b",
             "6h7g",
-            "9c9d",
-            "6g6f"
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "5g5f",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "6a5b"
           ],
           "text": {
-            "ja": "７六歩、６六歩を突き、銀を七七へ上げた形です。ここから金を使って、玉を八八まで進めずに囲います。",
-            "en": "The pawns are on 7f and 6f and a silver has gone to 7g. The golds now build a shelter without taking the king all the way to 8h."
+            "ja": "左の銀と金が着いた局面です。壁のもう一枚は、右の銀にまかせます。",
+            "en": "The left silver and gold are in place. The right silver will be the other half of the wall."
           },
           "marks": {
-            "boxes": [
-              "7g"
+            "arrows": [
+              "4h6g"
             ]
           }
         },
         {
           "moves": [
-            "1c1d",
-            "4i5h"
+            "4h5g",
+            "4b3c",
+            "5g6h",
+            "7c7d",
+            "6h6g"
           ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
+          "ask": {
+            "ja": "右の銀を、左へ向けて出発させてください。",
+            "en": "Send the right silver off toward the left."
           },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "5h6g"
-          ],
           "asks": {
-            "1": {
-              "ja": "７六の歩と７七の銀の両方に、もう一枚の支えを付けます。どの升まで守り駒を進めればよいですか？",
-              "en": "Give both the pawn on 7f and the silver on 7g one more supporter. How far should you advance a defender?"
+            "4": {
+              "ja": "壁の空いた席に、その銀を着けてください。",
+              "en": "Take that silver to the empty seat in the wall."
             }
           },
           "text": {
-            "ja": "▲６七金。さらに斜め前へ出し、七七の銀と並べます。",
-            "en": "▲6七金 advances it diagonally beside the silver on 7g."
+            "ja": "壁に銀が二枚並びました。次は、玉の席を空けます。",
+            "en": "Two silvers stand in the wall. Next, free the king’s seat."
           },
           "marks": {
             "boxes": [
               "7g",
               "6g"
-            ],
-            "last": "6g"
+            ]
           }
         },
         {
           "moves": [
-            "5c5d",
-            "6i6h"
+            "2b3a",
+            "8h7i",
+            "4c4d",
+            "7i6h",
+            "3a4b",
+            "6i7i",
+            "4a3a",
+            "7i8h"
           ],
           "asks": {
             "1": {
-              "ja": "金矢倉では左の守り駒を７八へ上げますが、この形ではそこを玉のために残します。代わりにどこへ上げますか？",
-              "en": "In the Gold Yagura the left-hand defender rises to 7h, but here that square is kept for the king. Where does it go instead?"
+              "ja": "玉の席から、角をどかしてください。",
+              "en": "Move the bishop off the king’s seat."
+            },
+            "7": {
+              "ja": "道が空きました。玉を席に座らせてください。",
+              "en": "The path is clear. Seat the king."
             }
           },
           "text": {
-            "ja": "▲６八金。左の金を一つ上げて、玉の通り道にふたをする位置に置きます。",
-            "en": "▲6八金 lifts the left gold to the square that will sit beside the king."
+            "ja": "銀矢倉の完成です。玉の通り道は、金矢倉と同じでした。",
+            "en": "Silver Yagura is complete. The king took the same road as in a Gold Yagura."
           },
           "marks": {
             "boxes": [
-              "6h"
-            ],
-            "last": "6h"
+              "8h",
+              "7h",
+              "7g",
+              "6g"
+            ]
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "まだ一度も動いていない金をタップしてください。",
+              "en": "Tap the gold that has not moved at all."
+            },
+            "squares": [
+              "4i"
+            ],
+            "done": {
+              "ja": "この金は、右側やまん中の守りに回せます。",
+              "en": "This gold is free to guard the right side or the centre."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金矢倉なら金が立つ席をタップしてください。",
+              "en": "Tap the seat where a gold stands in a Gold Yagura."
+            },
+            "squares": [
+              "6g"
+            ],
+            "done": {
+              "ja": "覚えよう：銀矢倉は、前の壁が銀と銀。",
+              "en": "Remember: in a Silver Yagura the front wall is silver and silver."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "片矢倉：玉の席が一つ手前",
+        "en": "Half Yagura: the king sits one square closer"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
           "moves": [
-            "6b5c",
-            "5i6i"
+            "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "6h7g",
+            "4a3b",
+            "4i5h",
+            "5a4a",
+            "5h6g",
+            "6a5b"
           ],
           "text": {
-            "ja": "▲６九玉。玉を左へ寄せます。",
-            "en": "▲6九玉 slides the king left."
+            "ja": "壁ができた局面です。今度は、いつも左の金が座る印の席に玉が入ります。",
+            "en": "The wall is standing. This time the king takes the marked seat, where the left gold usually sits."
           },
           "marks": {
-            "last": "6i"
+            "boxes": [
+              "7h"
+            ]
           }
         },
         {
           "moves": [
-            "5a4b",
-            "6i7h"
+            "5i6h",
+            "4b3c",
+            "6h7h",
+            "2b3a",
+            "8h7i",
+            "4c4d",
+            "6i6h"
           ],
+          "ask": {
+            "ja": "玉を、印の席に向けてななめに上げてください。",
+            "en": "Move the king up diagonally, toward the marked seat."
+          },
           "asks": {
-            "1": {
-              "ja": "角は８八に残したままです。少ない手数で囲いを終えるため、玉の最後の一歩を指してください。",
-              "en": "The bishop stays on 8h. Play the king's last step to finish the castle in few moves."
+            "6": {
+              "ja": "玉の右どなりを、左の金でふさいでください。",
+              "en": "Close the king’s right side with the left gold."
             }
           },
           "text": {
-            "ja": "▲７八玉。斜め前へ進み、八八へは入りません。六八の金と七七の銀が、玉の右と前を守ります。",
-            "en": "▲7八玉 steps diagonally forward and stops short of 8h. The gold on 6h and silver on 7g cover the right and the front."
+            "ja": "片矢倉の完成です。玉は、たった二歩で席に着きました。",
+            "en": "Half Yagura is complete. The king needed only two steps."
           },
           "marks": {
             "boxes": [
               "7h",
               "6h",
-              "7g"
-            ],
-            "last": "7h"
+              "7g",
+              "6g"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "片矢倉は、金矢倉より手数が少なく、そのぶん攻めを早く始められます。玉が七八にいるので、右側の横からの攻めに対して、金が近くで受けます。弱点は、玉の左に空きができることと、八筋の端が薄くなることです。攻めを急ぎたいときに合う形です。",
-            "en": "Half Yagura needs fewer moves than Gold Yagura, so the attack can start earlier. With the king on 7h, the gold close by meets lateral attacks from the right. The weaknesses are the empty space to the king's left and the thin eighth file. It fits when you want to attack quickly."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "8g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金矢倉なら玉が座る升をタップしてください。",
+              "en": "Tap the square where the king sits in a Gold Yagura."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "玉が手前にいるので、角を打ちこまれるすき間が少なくなります。",
+              "en": "With the king closer in, there are fewer gaps where a bishop could be dropped."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の右どなりに並んだ金をタップしてください。",
+              "en": "Tap the gold at the king’s right side."
+            },
+            "squares": [
+              "6h"
+            ],
+            "done": {
+              "ja": "覚えよう：片矢倉は、玉が７八、金がその横。",
+              "en": "Remember: in a Half Yagura the king sits on 7h with a gold beside it."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "総矢倉：右の銀も囲いに寄せる",
-        "en": "Full Yagura: the right silver joins the castle"
+        "ja": "土居矢倉：金を二つに分ける",
+        "en": "Doi Yagura: split the golds"
       },
       "side": "sente",
       "kind": "opening",
@@ -691,114 +960,518 @@
             "7g7f",
             "8c8d",
             "7i6h",
-            "4a3b",
-            "6i7h",
-            "9c9d",
-            "4i5h",
-            "1c1d",
-            "5i6i",
-            "7a6b",
+            "3c3d",
             "6g6f",
+            "7a6b",
+            "5g5f",
             "5c5d",
+            "3i4h",
+            "3a4b",
             "6h7g",
-            "6b5c",
-            "5h6g",
-            "5a4b",
-            "8h7i",
-            "6a5b",
-            "7i6h",
-            "2c2d",
-            "6i7i",
-            "9a9b",
-            "7i8h"
+            "4a3b"
           ],
           "text": {
-            "ja": "金矢倉が完成した形です。ここから、攻めに使うはずの右の銀を、守りに回します。",
-            "en": "Gold Yagura is complete. The right silver, normally an attacker, is now recruited for defense."
+            "ja": "左の銀が壁に着いた局面です。今度は、左の金が壁のもう一枚になります。",
+            "en": "The left silver is in the wall. This time the left gold will stand next to it."
           },
           "marks": {
-            "boxes": [
-              "3i"
+            "arrows": [
+              "6i6g"
             ]
           }
         },
         {
           "moves": [
-            "1a1b",
-            "5g5f"
+            "6i7h",
+            "5a4a",
+            "7h6g",
+            "6a5b"
           ],
+          "ask": {
+            "ja": "左の金を、ななめに一歩上げてください。",
+            "en": "Move the left gold one step up diagonally."
+          },
           "asks": {
-            "1": {
-              "ja": "右の銀も前列に加え、６七の金の隣に並べる計画です。その場所を先に空けておくにはどう指しますか？",
-              "en": "The plan is to add the right silver to the front row, beside the gold on 6g. How do you clear that spot first?"
+            "2": {
+              "ja": "そのまま前へ進めて、銀のとなりに並べてください。",
+              "en": "Keep going and line it up next to the silver."
             }
           },
           "text": {
-            "ja": "▲５六歩。真ん中の歩を突いて、銀が五七へ入る場所を空けます。",
-            "en": "▲5六歩 pushes the center pawn to clear 5g for the silver."
-          },
-          "marks": {
-            "boxes": [
-              "5g"
-            ],
-            "last": "5f"
-          }
-        },
-        {
-          "moves": [
-            "8a9c",
-            "3i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "５七が空きました。攻めに回すこともできる右側の駒を、囲いの前列へ向けて動かし始めてください。",
-              "en": "Square 5g is now open. Start moving a right-side piece, one that could have joined the attack, toward the front row of the castle."
-            }
-          },
-          "text": {
-            "ja": "▲４八銀。右の銀を上げます。",
-            "en": "▲4八銀 lifts the right silver."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "2a1c",
-            "4h5g"
-          ],
-          "text": {
-            "ja": "▲５七銀。前列の７七銀・６七金・５七銀が横に並びました。７八の金は一段後ろに残り、金銀四枚で囲いを構えています。",
-            "en": "▲5七銀 completes a front row of silver 7g, gold 6g and silver 5g. The other gold remains one rank behind on 7h, making four guards in the castle overall."
+            "ja": "壁ができました。右の金は、まだ元の升にいます。",
+            "en": "The wall is up. The right gold is still at home."
           },
           "marks": {
             "boxes": [
               "7g",
-              "6g",
-              "5g"
-            ],
-            "last": "5g"
+              "6g"
+            ]
           }
         },
         {
+          "moves": [
+            "5i6i",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "4i5h",
+            "4c4d",
+            "6i7h"
+          ],
+          "asks": {
+            "4": {
+              "ja": "右の金は、まん中を守る升へ一歩だけ上げてください。",
+              "en": "Raise the right gold one step, to where it guards the centre."
+            },
+            "6": {
+              "ja": "玉を、銀と金のすぐ後ろの席へ上げてください。",
+              "en": "Take the king up to the seat right behind the silver and the gold."
+            }
+          },
           "text": {
-            "ja": "総矢倉は、金銀四枚が玉の前を覆うので、守りがとても厚くなります。反面、攻めに使える駒が飛車と角、桂、香くらいに減り、攻めが細くなりやすい点が欠点です。相手が攻めてくるのを待つ展開や、持久戦になりそうなときに役立ちます。",
-            "en": "Full Yagura covers the king with four pieces and is very thick. The downside is that the attack is left with the rook, bishop, knights and lances, which tends to be thin. It helps when you expect to wait for the opponent to come, or when the game looks long."
+            "ja": "土居矢倉の完成です。金が、壁とまん中に分かれて立っています。",
+            "en": "Doi Yagura is complete. One gold stands in the wall and one in the centre."
           },
           "marks": {
             "boxes": [
+              "7h",
+              "7g",
               "6g",
-              "5g"
+              "5h"
             ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "片矢倉なら玉の横にいるはずの金をタップしてください。",
+              "en": "Tap the gold that would be right beside the king in a Half Yagura."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "覚えよう：土居矢倉は、金を分けてまん中も守る。",
+              "en": "Remember: a Doi Yagura splits the golds so that the centre is guarded too."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "矢倉穴熊：矢倉からさらに隅へ潜る",
-        "en": "Yagura Anaguma: from Yagura into the corner"
+        "ja": "カブト囲い：角交換のあと早く組む",
+        "en": "Helmet castle: quick after a bishop trade"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b"
+          ],
+          "text": {
+            "ja": "角を交換した局面です。角はどこにでも打てるので、すき間を作らずに早く組みます。",
+            "en": "The bishops have been traded. A bishop can drop anywhere, so build fast and leave no gaps."
+          }
+        },
+        {
+          "moves": [
+            "7i8h",
+            "8c8d",
+            "8h7g",
+            "7a7b",
+            "6i7h",
+            "6c6d"
+          ],
+          "asks": {
+            "2": {
+              "ja": "相手の飛車の歩が動きました。銀を、八筋の先を見張る升へ出してください。",
+              "en": "The pawn in front of the enemy rook has moved. Bring the silver to where it watches the eighth file."
+            },
+            "4": {
+              "ja": "左の金で、銀の後ろをふさいでください。",
+              "en": "Close the space behind the silver with the left gold."
+            }
+          },
+          "text": {
+            "ja": "左側の守りができました。あとは、右の金と玉の二手です。",
+            "en": "The left side is safe. Two moves are left: the right gold and the king."
+          },
+          "marks": {
+            "boxes": [
+              "7g",
+              "7h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "4i5h",
+            "7b6c",
+            "5i6h"
+          ],
+          "ask": {
+            "ja": "右の金を、左の金と同じ段へ上げてください。",
+            "en": "Bring the right gold up to the same row as the left gold."
+          },
+          "asks": {
+            "2": {
+              "ja": "玉を、二枚の金の間に入れてください。",
+              "en": "Put the king between the two golds."
+            }
+          },
+          "text": {
+            "ja": "カブト囲いの完成です。もう戦いを始められます。",
+            "en": "The Helmet castle is complete. You can start fighting now."
+          },
+          "marks": {
+            "boxes": [
+              "7h",
+              "6h",
+              "5h",
+              "7g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を左右からはさんでいる金を、二枚タップしてください。",
+              "en": "Tap the two golds on both sides of the king."
+            },
+            "squares": [
+              "5h",
+              "7h"
+            ],
+            "done": {
+              "ja": "覚えよう：カブト囲いは、金と金の間に玉。",
+              "en": "Remember: in the Helmet castle the king stands between two golds."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "へこみ矢倉：金を低いまま並べる",
+        "en": "Dented Yagura: both golds stay low"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "8h7g",
+            "7a7b",
+            "6i7h",
+            "6c6d",
+            "4i5h",
+            "7b6c",
+            "5i6h",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "カブト囲いの局面です。時間があるので、玉を矢倉の席まで運びます。",
+            "en": "This is the Helmet castle. There is time, so the king moves on to the Yagura seat."
+          },
+          "marks": {
+            "boxes": [
+              "8h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "6h7i",
+            "5a4b",
+            "5h6h",
+            "4b3a",
+            "7i8h"
+          ],
+          "ask": {
+            "ja": "玉を、左の金の下を通って運びます。ななめに一歩引いてください。",
+            "en": "The king passes under the left gold. Pull it back one diagonal step."
+          },
+          "asks": {
+            "2": {
+              "ja": "右の金を、左の金のとなりへ寄せてください。",
+              "en": "Slide the right gold next to the left gold."
+            },
+            "4": {
+              "ja": "玉を、印の席に座らせてください。",
+              "en": "Seat the king on the marked square."
+            }
+          },
+          "text": {
+            "ja": "へこみ矢倉の完成です。金が二枚とも、低い段に並んでいます。",
+            "en": "Dented Yagura is complete. Both golds stand on the low row."
+          },
+          "marks": {
+            "boxes": [
+              "8h",
+              "7h",
+              "6h",
+              "7g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金矢倉なら金が立つ升に、残っている歩をタップしてください。",
+              "en": "Tap the pawn that stands where a Gold Yagura has its gold."
+            },
+            "squares": [
+              "6g"
+            ],
+            "done": {
+              "ja": "壁のここだけが引っこんでいるので、「へこみ」と呼びます。",
+              "en": "The wall steps back here, so it is called dented."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "低い段でくっついている金を、二枚タップしてください。",
+              "en": "Tap the two golds that stand together on the low row."
+            },
+            "squares": [
+              "6h",
+              "7h"
+            ],
+            "done": {
+              "ja": "覚えよう：へこみ矢倉は、金が低く二枚。角を打つすき間を消す。",
+              "en": "Remember: a Dented Yagura keeps two golds low and leaves no gap for a bishop drop."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "ボナンザ囲い：金二枚を玉の右に",
+        "en": "Bonanza castle: two golds on the king’s right"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "7i8h",
+            "8c8d",
+            "8h7g",
+            "7a7b"
+          ],
+          "text": {
+            "ja": "角交換のあと、左の銀が前へ出た局面です。今度は、玉のために印の升を空けておきます。",
+            "en": "After a bishop trade the left silver is out in front. This time you keep the marked square free for the king."
+          },
+          "marks": {
+            "boxes": [
+              "7h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "6i6h",
+            "6c6d",
+            "4i5h",
+            "7b6c"
+          ],
+          "ask": {
+            "ja": "左の金を、印の升のとなりへ、まっすぐ上げてください。",
+            "en": "Move the left gold straight up, next to the marked square."
+          },
+          "asks": {
+            "2": {
+              "ja": "右の金を、その金のとなりに並べてください。",
+              "en": "Line up the right gold next to it."
+            }
+          },
+          "text": {
+            "ja": "金が二枚、手をつなぐように並びました。",
+            "en": "The two golds stand side by side and protect each other."
+          },
+          "marks": {
+            "boxes": [
+              "6h",
+              "5h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "5i6i",
+            "4a3b",
+            "6i7h"
+          ],
+          "asks": {
+            "2": {
+              "ja": "玉を、空けておいた席へ上げてください。",
+              "en": "Take the king up to the seat you kept free."
+            }
+          },
+          "text": {
+            "ja": "ボナンザ囲いの完成です。将棋ソフト「Bonanza」が指して知られました。",
+            "en": "The Bonanza castle is complete. It is named after a shogi program that liked to play it."
+          },
+          "marks": {
+            "boxes": [
+              "7h",
+              "6h",
+              "5h",
+              "7g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "カブト囲いなら玉が立つ升に、今いる金をタップしてください。",
+              "en": "Tap the gold that stands where the Helmet castle has its king."
+            },
+            "squares": [
+              "6h"
+            ],
+            "done": {
+              "ja": "覚えよう：ボナンザ囲いは、玉の右に金が二枚。下の段は空っぽ。",
+              "en": "Remember: Bonanza has two golds on the king’s right and nothing on the bottom row."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "菊水矢倉：玉がいちばん下にもぐる",
+        "en": "Kikusui Yagura: the king ducks to the bottom"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "8h2b+",
+            "3a2b",
+            "6i7h",
+            "8c8d",
+            "7i8h",
+            "7a7b",
+            "6g6f",
+            "6c6d",
+            "4i5h",
+            "7b6c",
+            "5h6g",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "金二枚と銀が着いた局面です。玉は、今は桂がいる印の升までもぐります。",
+            "en": "Two golds and a silver are in place. The king will duck down to the marked square, where the knight is now."
+          },
+          "marks": {
+            "boxes": [
+              "8i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8i7g",
+            "5a4b",
+            "5i6i",
+            "4b3a",
+            "6i7i",
+            "6a5b",
+            "7i8i"
+          ],
+          "ask": {
+            "ja": "玉の部屋を空けてください。いる駒を、前で働かせます。",
+            "en": "Empty the king’s room and put the piece there to work in front."
+          },
+          "asks": {
+            "6": {
+              "ja": "玉を、その部屋に入れてください。",
+              "en": "Take the king into the room."
+            }
+          },
+          "text": {
+            "ja": "菊水矢倉の完成です。玉が下の段にしゃがんでいるように見えます。",
+            "en": "Kikusui Yagura is complete. The king seems to crouch on the bottom row."
+          },
+          "marks": {
+            "boxes": [
+              "8i",
+              "8h",
+              "7h",
+              "7g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の真上で、ふたをしている銀をタップしてください。",
+              "en": "Tap the silver that covers the king from right above."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "上からの攻めには、とても強い形です。",
+              "en": "This shape is very strong against attacks from above."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉に部屋をゆずった桂をタップしてください。",
+              "en": "Tap the knight that gave its room to the king."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：菊水矢倉は、桂が跳ねて、その跡に玉。",
+              "en": "Remember: in a Kikusui Yagura the knight jumps and the king takes its place."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "矢倉穴熊：金矢倉からあと三手",
+        "en": "Yagura Anaguma: three moves from a Gold Yagura"
       },
       "side": "sente",
       "kind": "opening",
@@ -809,124 +1482,116 @@
             "7g7f",
             "8c8d",
             "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
             "4a3b",
             "6i7h",
-            "9c9d",
-            "4i5h",
-            "1c1d",
+            "5a4a",
             "5i6i",
-            "7a6b",
-            "6g6f",
-            "5c5d",
-            "6h7g",
-            "6b5c",
+            "7c7d",
             "5h6g",
-            "5a4b",
-            "8h7i",
             "6a5b",
-            "7i6h"
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "7i6h",
+            "3a4b",
+            "6i7i",
+            "4a3a",
+            "7i8h",
+            "3a2b"
           ],
           "text": {
-            "ja": "玉がまだ六九にいる、矢倉の途中です。角は六八へ退き、金銀は七七と六七にいます。ここから玉を、八八ではなく九九の隅へ運びます。",
-            "en": "A Yagura under construction: the king is still on 6i, the bishop has retreated to 6h and the silver and gold are on 7g and 6g. The king will go to the corner 9i instead of 8h."
+            "ja": "金矢倉の完成形です。相手がゆっくりしているなら、玉をすみまで入れられます。",
+            "en": "This is a finished Gold Yagura. If your opponent is slow, the king can go on into the corner."
           },
           "marks": {
             "boxes": [
-              "6i",
               "9i"
             ]
           }
         },
         {
           "moves": [
-            "2c2d",
-            "9i9h"
+            "9i9h",
+            "5b4c",
+            "8h9i",
+            "9c9d",
+            "7g8h"
           ],
+          "ask": {
+            "ja": "一手目です。すみの部屋を空けてください。",
+            "en": "Move one: empty the corner room."
+          },
           "asks": {
-            "1": {
-              "ja": "玉を盤の隅に入れたいのですが、そこには別の駒が残っています。いちばん先に必要な準備は何ですか？",
-              "en": "You want the king in the corner, but another piece still lives there. What preparation has to come first?"
+            "2": {
+              "ja": "二手目です。玉を部屋に入れてください。",
+              "en": "Move two: take the king into the room."
+            },
+            "4": {
+              "ja": "三手目です。壁の銀を引いて、ふたをしてください。",
+              "en": "Move three: pull the silver back from the wall and close the lid."
             }
           },
           "text": {
-            "ja": "▲９八香。端の香を一つ上げて、九九を空けます。ここが玉の入る隅です。",
-            "en": "▲9八香 lifts the corner lance one step to empty 9i, the king's corner."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。玉を左へ。",
-            "en": "▲7九玉 moves the king left."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。",
-            "en": "▲8八玉, one more step."
-          },
-          "marks": {
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "8a9c",
-            "8h9i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "ここで止まれば普通の矢倉です。端の香を先に上げておいた意味を考え、囲いを仕上げてください。",
-              "en": "If you stop here, this is an ordinary Yagura. Remember why the edge lance moved up first, and complete the castle."
-            }
-          },
-          "text": {
-            "ja": "▲９九玉。玉が隅に入りました。香の下に潜る形で、矢倉穴熊です。",
-            "en": "▲9九玉 puts the king into the corner under its lance, which is Yagura Anaguma."
+            "ja": "矢倉穴熊の完成です。玉は、いちばん遠いところに隠れました。",
+            "en": "Yagura Anaguma is complete. The king hides as far away as possible."
           },
           "marks": {
             "boxes": [
               "9i",
               "9h",
-              "7h"
-            ],
-            "last": "9i"
+              "8h"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "矢倉穴熊は、矢倉の前の壁に、隅の堅さを足した囲いです。ここから銀を八八へ寄せればさらに堅くなります。弱点は、玉が逃げられず、囲いが崩れたときの粘りが少ないことと、組むのに時間がかかることです。相居飛車の持久戦で使います。",
-            "en": "Yagura Anaguma adds the corner's hardness to the front wall of Yagura, and bringing a silver to 8h from here makes it harder still. Its weaknesses are that the king cannot run and that it takes long to build. It is used in long Static Rook mirror games."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "9h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が引いて、壁にあいた穴をタップしてください。",
+              "en": "Tap the hole the silver left in the wall."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "玉は固くなり、前の壁は薄くなりました。",
+              "en": "The king is firmer, and the front wall is thinner."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ふたになった銀をタップしてください。",
+              "en": "Tap the silver that became the lid."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "覚えよう：矢倉穴熊は、金矢倉から香、玉、銀の三手。",
+              "en": "Remember: from a Gold Yagura it takes three moves: lance, king, silver."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "菊水矢倉：玉をしゃがませる形",
-        "en": "Kikusui Yagura: the crouching king"
+        "ja": "銀立ち矢倉：銀が前線に立つ",
+        "en": "Standing Silver Yagura: a silver at the front"
       },
       "side": "sente",
       "kind": "opening",
@@ -936,193 +1601,108 @@
           "moves": [
             "7g7f",
             "3c3d",
-            "8h2b+"
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b",
+            "7i6h",
+            "7a7b",
+            "6h7g",
+            "3a3b",
+            "8h7i",
+            "4a5b",
+            "7h8h",
+            "3b4c",
+            "6i7h",
+            "6c6d",
+            "6g6f",
+            "5b6c",
+            "4i5h",
+            "1c1d",
+            "5h6g",
+            "9c9d"
           ],
           "text": {
-            "ja": "先手が２二の角を取り、馬を２二に残した局面です。持ち角はまだ先手だけにあり、後手は次に銀で馬を取り返します。角交換を終えてから、玉を低く構える菊水矢倉を組みます。",
-            "en": "Sente has captured the bishop on 2b and left a promoted bishop there. Only Sente has a bishop in hand so far; Gote will recapture with the silver next. After completing the exchange, build the low-king Kikusui Yagura."
+            "ja": "相手が飛車を横へ動かした対局で、矢倉を組んだ局面です。印の銀を前へ出します。",
+            "en": "Your opponent swung the rook, and you built a Yagura. Now the marked silver goes forward."
           },
           "marks": {
             "boxes": [
-              "8h"
+              "7g"
             ]
           }
         },
         {
           "moves": [
-            "3a2b",
-            "6i7h"
+            "7f7e",
+            "1d1e",
+            "7g7f"
           ],
-          "text": {
-            "ja": "後手の△２二銀で馬が取られ、双方に持ち角ができました。▲７八金。左の金を先に上げて、６七と８七を守ります。先に▲６六歩と突くと、空いた６七に△６七角と打ち込まれます。角を持ち合う将棋では、歩を突く前に打ち込みの場所を確かめます。",
-            "en": "Gote's △2二銀 recaptures the promoted bishop, so each side now has a bishop in hand. ▲7八金 lifts the left gold first and guards 6g and 8g. If ▲6六歩 came first, Gote could drop a bishop on the vacated square with △6七角. With bishops in hand, check for drop squares before pushing a pawn."
+          "ask": {
+            "ja": "印の銀の前にいる歩を、もう一つ進めてください。",
+            "en": "Push the pawn in front of the marked silver one more step."
           },
-          "marks": {
-            "boxes": [
-              "6g",
-              "8g"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "▲６六歩。６七は金が守っているので、安心して突けます。右の金が上がる場所も空きました。",
-            "en": "▲6六歩 is safe now that the gold guards 6g. It also clears a square for the right gold."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "▲６七金。斜め前へ進めます。",
-            "en": "▲6七金 advances it diagonally."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "7i8h"
-          ],
           "asks": {
-            "1": {
-              "ja": "８筋の歩が伸びてきたときに備え、８七の守りをもう一枚増やします。桂が跳ねる７七を空けておける手はどれですか？",
-              "en": "Add another guard to 8g in case the pawn on the eighth file advances. Which move does so and still leaves 7g open for the knight?"
+            "2": {
+              "ja": "銀を、その歩のすぐ後ろへ出してください。",
+              "en": "Bring the silver up right behind that pawn."
             }
           },
           "text": {
-            "ja": "▲８八銀。銀を玉の入る場所の前に置きます。",
-            "en": "▲8八銀 places the silver in front of the king's future home."
+            "ja": "銀立ち矢倉の完成です。前に立った銀が、相手の玉を上からおさえます。",
+            "en": "Standing Silver Yagura is complete. The silver in front presses on the enemy king from above."
           },
           "marks": {
             "boxes": [
-              "8h"
-            ],
-            "last": "8h"
+              "7f",
+              "7e"
+            ]
           }
         },
         {
-          "moves": [
-            "7a6b",
-            "8i7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は最下段の深い位置に入れます。いまそこにいる駒を前で働かせ、場所を空けてください。",
-              "en": "The king will settle deep on the back rank. Put the piece now standing there to work farther forward and free the space."
-            }
-          },
-          "text": {
-            "ja": "▲７七桂。桂を跳ねて８九を空けました。桂は７七を占め、そこから６五と８五へ利いています。空いた８九は、あとで玉を入れる場所です。",
-            "en": "▲7七桂 jumps the knight and clears 8i. The knight occupies 7g and controls 6e and 8e from there. The vacated square 8i is the king's later destination."
-          },
-          "marks": {
-            "boxes": [
-              "8i",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が出ていって、壁にあいた升をタップしてください。",
+              "en": "Tap the square the silver left open in the wall."
+            },
+            "squares": [
               "7g"
             ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を左へ。",
-            "en": "▲6九玉 moves the king left."
-          },
-          "marks": {
-            "last": "6i"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。",
-            "en": "▲7九玉, further left."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "7i8i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "桂を跳ねておいた準備が、ここで生きます。玉を低く構える囲いの、最後の一手を指してください。",
-              "en": "The earlier knight jump pays off here. Play the final move of this low castle."
+            "done": {
+              "ja": "攻めは強くなり、玉のななめ前は薄くなりました。",
+              "en": "The attack is stronger, and the square diagonally in front of the king is thinner."
             }
-          },
-          "text": {
-            "ja": "▲８九玉。玉が八九に入って、菊水矢倉の完成です。銀と金が玉の斜め前を守り、深くしゃがんだ形です。",
-            "en": "▲8九玉 settles the king on 8i, completing Kikusui Yagura. Silver and gold cover the diagonal front in a deep crouch."
-          },
-          "marks": {
-            "boxes": [
-              "8i",
-              "8h",
-              "7h"
-            ],
-            "last": "8i"
           }
         },
         {
-          "text": {
-            "ja": "菊水矢倉は、玉を一番下の段まで下げる、低い囲いです。上から押す棒銀のような攻めに強く、八八の銀が前を固めます。弱点は、横の攻めに弱いことです。飛車を打ち込まれると、下の段に逃げ場がなく、玉が窮屈になります。",
-            "en": "Kikusui Yagura lowers the king to the bottom rank. It holds well against attacks that push down from above, such as Bo-gin, with the silver on 8h covering the front. Its weakness is lateral attacks: after a rook drop the king has no room on the bottom rank and is cramped."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "7i"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "前線の銀が支えている歩をタップしてください。",
+              "en": "Tap the pawn that the silver at the front supports."
+            },
+            "squares": [
+              "7e"
+            ],
+            "done": {
+              "ja": "覚えよう：銀立ち矢倉は、銀が壁から出て歩を支える。",
+              "en": "Remember: here the silver leaves the wall and supports the pawn ahead."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀立ち矢倉：銀を前に出して構える",
-        "en": "Gin-dachi Yagura: the silver stands in front"
+        "ja": "菱矢倉：四枚のひし形",
+        "en": "Diamond Yagura: four pieces in a diamond"
       },
       "side": "sente",
       "kind": "opening",
@@ -1131,1067 +1711,121 @@
         {
           "moves": [
             "7g7f",
+            "8c8d",
+            "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
+            "4a3b",
+            "6i7h",
+            "5a4a",
+            "5i6i",
+            "7c7d",
+            "5h6g",
+            "6a5b",
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
             "4c4d",
             "7i6h",
-            "8b4b",
-            "6i7h",
-            "5a6b",
-            "4i5h",
-            "6b7b",
-            "5i6i"
+            "3a4b",
+            "6i7i",
+            "4a3a",
+            "7i8h",
+            "3a2b"
           ],
           "text": {
-            "ja": "矢倉の途中にあるカニ囲いの形です。後手は振り飛車に構えました。ここから、銀を壁の中に置かず、前に出して使います。",
-            "en": "The Crab castle again, this time against a Ranging Rook. The silver will stand out in front instead of sitting inside the wall."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7b8b",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "▲６六歩。金が上がる場所を空けます。",
-            "en": "▲6六歩 clears the square for a gold."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "7a7b",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "▲６七金。右の金を斜め前に出します。",
-            "en": "▲6七金 sends the right gold diagonally forward."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "3a3b",
-            "7f7e"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この形では、銀を壁の中に置かず７六まで出します。そのための道をどうやって空けますか？",
-              "en": "In this castle the silver does not stay in the wall but goes out to 7f. How do you clear its way?"
-            }
-          },
-          "text": {
-            "ja": "▲７五歩。歩をさらに進めます。銀が七六に出られるように、道をあけておくための一手です。",
-            "en": "▲7五歩 advances the pawn further so that the silver can come out to 7f."
-          },
-          "marks": {
-            "boxes": [
-              "7e"
-            ],
-            "last": "7e"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "▲７七銀。銀を斜め前に上げます。",
-            "en": "▲7七銀 lifts the silver diagonally."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "7g7f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "前へ突いた７五の歩には、まだ支えがありません。その歩を守りながら、相手の囲いに上から圧力をかけてください。",
-              "en": "The advanced pawn on 7e has no support yet. Protect it while putting pressure on the opposing castle from above."
-            }
-          },
-          "text": {
-            "ja": "▲７六銀。さらに前へ出て、七五の歩を支えます。この銀が相手の囲いを上から押す役です。",
-            "en": "▲7六銀 steps ahead and supports the pawn on 7e. This silver presses down on the opponent's castle."
+            "ja": "金矢倉の完成形です。右の銀を、壁のさらに前まで連れていきます。",
+            "en": "This is a finished Gold Yagura. The right silver goes all the way to the front of the wall."
           },
           "marks": {
             "arrows": [
-              "7f7e"
-            ],
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "8h7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "前線の形は整いました。今度は自分の玉を８八へ迎える準備をします。何を動かしますか？",
-              "en": "The front line is ready. Now prepare to welcome your own king to 8h. What do you move?"
-            }
-          },
-          "text": {
-            "ja": "▲７九角。角を引いて、玉の入る場所を空けます。",
-            "en": "▲7九角 retreats the bishop to clear the king's square."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八角。",
-            "en": "▲6八角, out of the king's path."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。",
-            "en": "▲7九玉."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。矢倉の囲いに入りました。銀だけが前に出ているのが、銀立ち矢倉の特徴です。",
-            "en": "▲8八玉 enters the castle. Only the silver stands out in front, which defines Gin-dachi Yagura."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7f"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "text": {
-            "ja": "銀立ち矢倉は、舟囲いから発展させ、振り飛車の美濃囲いを上から攻める構えです。銀が前に出て、相手の囲いに圧力をかけます。その分、七七のあたりが空き、角の頭が弱点になります。銀の位置を相手が狙ってくるので、取られないように歩で支えて使います。",
-            "en": "Gin-dachi Yagura grows out of the Boat castle and aims to press down on a Ranging Rook player's Mino. The silver on the front line applies pressure. It leaves 7g empty, which exposes the head of the bishop, and the opponent will target that silver, so keep it supported by pawns."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "7f"
+              "4h6f"
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "菱矢倉：金銀四枚の菱形",
-        "en": "Hishi Yagura: four pieces in a diamond"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
+        },
         {
           "moves": [
-            "7g7f",
-            "8c8d",
-            "7i6h",
-            "4a3b",
-            "6i7h",
+            "4h5g",
+            "5b4c",
+            "6f6e",
             "9c9d",
-            "4i5h",
-            "1c1d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "カニ囲いの形から始めます。ここから、右の銀を囲いの前へ連れてきて、菱形に並べます。",
-            "en": "Start from the Crab castle. The right silver is brought to the front of the castle to form a diamond."
-          },
-          "marks": {
-            "boxes": [
-              "3i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "▲６六歩。まず前に歩を進めます。",
-            "en": "▲6六歩 first moves a pawn forward."
-          },
-          "marks": {
-            "boxes": [
-              "6f"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "6f6e"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この囲いでは、６六を歩ではなく銀の持ち場にします。今そこにいる駒をどう使いますか？",
-              "en": "In this castle 6f belongs to a silver instead of a pawn. What do you do with the piece standing there now?"
-            }
-          },
-          "text": {
-            "ja": "▲６五歩。さらに進めて、六六を銀が入れるようにします。",
-            "en": "▲6五歩 pushes it on, so that a silver can occupy 6f."
-          },
-          "marks": {
-            "boxes": [
-              "6e"
-            ],
-            "last": "6e"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "▲７七銀。左の銀を上げます。",
-            "en": "▲7七銀 lifts the left silver."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "5h6g"
-          ],
-          "text": {
-            "ja": "▲６七金。右の金を斜め前に出します。金銀が前に並びます。",
-            "en": "▲6七金 sends the right gold diagonally forward. Gold and silver line up in front."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "5g5f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左側の三枚はそろいました。右の銀が５七を通って前へ出られるように、道を用意してください。",
-              "en": "The three defenders on the left are in place. Prepare a path so that the right silver can come forward through 5g."
-            }
-          },
-          "text": {
-            "ja": "▲５六歩。右の銀が通れるように歩を突きます。",
-            "en": "▲5六歩 pushes a pawn so the right silver can pass."
-          },
-          "marks": {
-            "boxes": [
-              "5g"
-            ],
-            "last": "5f"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "3i4h"
-          ],
-          "text": {
-            "ja": "▲４八銀。右の銀を動かし始めます。",
-            "en": "▲4八銀 sets the right silver in motion."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "4h5g"
-          ],
-          "text": {
-            "ja": "▲５七銀。斜め前へ。",
-            "en": "▲5七銀 steps diagonally forward."
-          },
-          "marks": {
-            "boxes": [
-              "5g"
-            ],
-            "last": "5g"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
             "5g6f"
           ],
+          "ask": {
+            "ja": "右の銀を、壁の列まで上げてください。",
+            "en": "Raise the right silver to the row of the wall."
+          },
           "asks": {
-            "1": {
-              "ja": "７七の銀と６七の金の両方に支えられる升が、前線に一つ空いています。菱形の先端になる手を指してください。",
-              "en": "One square on the front line is supported by both the silver on 7g and the gold on 6g. Play the move that forms the tip of the diamond."
+            "2": {
+              "ja": "銀が立つ予定の升に、歩がいます。一つ進めてください。",
+              "en": "A pawn stands where the silver wants to go. Push it one step."
+            },
+            "4": {
+              "ja": "銀を、壁の前に立たせてください。",
+              "en": "Put the silver in front of the wall."
             }
           },
           "text": {
-            "ja": "▲６六銀。銀が囲いの前へ出ました。この銀を守っているのは７七の銀と６七の金です。６五と７六の歩は、それぞれ前の６四と７五へ利いており、６六の銀は支えていません。",
-            "en": "▲6六銀 places the silver at the front. It is supported by the silver on 7g and gold on 6g. The pawns on 6e and 7f control 6d and 7e respectively, not the silver on 6f."
+            "ja": "菱矢倉の完成です。金銀四枚が、ひし形に並びました。",
+            "en": "Diamond Yagura is complete. Four golds and silvers form a diamond."
           },
           "marks": {
             "boxes": [
-              "6f"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "8a9c",
-            "8h7i"
-          ],
-          "text": {
-            "ja": "▲７九角。角を引きます。",
-            "en": "▲7九角 retreats the bishop."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "2a1c",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八角。",
-            "en": "▲6八角."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。",
-            "en": "▲7九玉."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "1d1e",
-            "7i8h"
-          ],
-          "text": {
-            "ja": "▲８八玉。玉が入りました。七七の銀と六六の銀、六七の金、七八の金が菱形の四角を作ります。",
-            "en": "▲8八玉 enters. The silvers on 7g and 6f, the gold on 6g and the gold on 7h form the corners of a diamond."
-          },
-          "marks": {
-            "boxes": [
+              "6f",
               "7g",
+              "6g",
+              "7h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ひし形の四枚を、全部タップしてください。",
+              "en": "Tap all four pieces of the diamond."
+            },
+            "squares": [
               "6f",
               "6g",
+              "7g",
               "7h"
             ],
-            "last": "8h"
+            "done": {
+              "ja": "守りはとても厚くなりました。その分、手数がかかります。",
+              "en": "The defence is very thick, but it takes many moves."
+            }
           }
         },
         {
-          "text": {
-            "ja": "菱矢倉は、金銀四枚で玉の前を固めた、守りの厚い形です。相居飛車では、とても崩しにくくなります。ただし組むのに手数がかかるうえ、右の銀を囲いに使うので、攻めの駒が足りなくなります。相手が持久戦に出たときの構えです。",
-            "en": "Hishi Yagura fortifies the front of the king with four pieces and is very hard to break in Static Rook mirrors. It takes many moves, and the right silver is used for defense, so there are fewer attackers. It is a stance for when the opponent aims for a long game."
-          },
-          "marks": {
-            "boxes": [
-              "5g",
-              "4h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ひし形の先頭に立つ銀をタップしてください。",
+              "en": "Tap the silver at the tip of the diamond."
+            },
+            "squares": [
+              "6f"
+            ],
+            "done": {
+              "ja": "覚えよう：菱矢倉は、右の銀が壁の前に立つ。",
+              "en": "Remember: in a Diamond Yagura the right silver stands in front of the wall."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "へこみ矢倉：低く構えて斜めに備える",
-        "en": "Hekomi Yagura: a low shape"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "8h2b+"
-          ],
-          "text": {
-            "ja": "先手が２二の角を取って成った直後です。２二には先手の馬が残り、後手の取り返しはまだです。次に銀で馬を取り返して角交換を終え、低いへこみ矢倉を組みます。",
-            "en": "Sente has just captured the bishop on 2b and promoted. The promoted bishop remains on 2b, awaiting Gote's recapture. Next the silver completes the bishop exchange, followed by the low Hekomi Yagura setup."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "後手の△２二銀で馬が取られ、双方に持ち角ができました。▲６八銀。左の銀を上げます。",
-            "en": "Gote's △2二銀 recaptures the promoted bishop, so each side now has a bishop in hand. ▲6八銀 lifts the left silver."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手は８筋の歩を四段目へ進めました。角を手放した左側が薄いので、８六を見張る守り駒を前へ出してください。",
-              "en": "Gote's pawn on the eighth file has reached the fourth rank. Your left side is thin without the bishop, so bring a defender forward to watch 8f."
-            }
-          },
-          "text": {
-            "ja": "▲７七銀。さらに前へ。",
-            "en": "▲7七銀 goes forward again."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。左の金を上げます。",
-            "en": "▲7八金 lifts the left gold."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "二枚の金がまだ離れています。７八の守りは残し、前へ出さずに低い段のまま連結させてください。",
-              "en": "The two golds are still apart. Keep 7h guarded and connect them on the same low rank, without stepping forward."
-            }
-          },
-          "text": {
-            "ja": "▲６八金。金を横へ動かして、六八に置きます。ここが他の矢倉と違うところで、６六と６七に歩と金がいません。",
-            "en": "▲6八金 slides the gold sideways onto 6h. This is where it differs from other Yagura: no gold stands on 6g and the pawn stays there."
-          },
-          "marks": {
-            "boxes": [
-              "6h",
-              "6g"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を左へ寄せます。",
-            "en": "▲6九玉 moves the king left."
-          },
-          "marks": {
-            "last": "6i"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "▲７九玉。",
-            "en": "▲7九玉."
-          },
-          "marks": {
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "7i8h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "金二枚と銀の配置は終わりました。金の横、銀の斜め後ろに玉を収めて完成させてください。",
-              "en": "The two golds and the silver are set. Finish by tucking the king beside a gold and diagonally behind the silver."
-            }
-          },
-          "text": {
-            "ja": "▲８八玉。玉が囲いに入って、へこみ矢倉の完成です。金二枚が七八と六八に並び、斜め後ろからの攻めを防ぎます。",
-            "en": "▲8八玉 enters the castle and completes Hekomi Yagura. Two golds stand on 7h and 6h, guarding against attacks from the diagonal behind."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "6h",
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "text": {
-            "ja": "へこみ矢倉は、六七の金がなく、低く構えた形です。横からの攻めには、金二枚が下から支えて強くなります。弱点は、斜めの筋が手薄なことです。角を打たれたり、斜めから桂や銀で攻められたりすると崩れやすくなります。角換わり形などでよく見られます。",
-            "en": "Hekomi Yagura has no gold on 6g and sits low. Two golds support it from below, which makes it solid against lateral attacks. The weakness is the thin diagonals: a bishop drop or an attack with knight and silver along the diagonal can break it. It is common in bishop-trade positions."
-          },
-          "marks": {
-            "boxes": [
-              "6g",
-              "5g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "カブト囲い：角換わりで使う手早い形",
-        "en": "Kabuto castle: the quick shape for bishop trades"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "8h2b+"
-          ],
-          "text": {
-            "ja": "先手が角を取り、２二に馬を残したところです。後手は次に銀で馬を取り返します。交換を終えたあと、玉を６八に置くカブト囲いを組みます。",
-            "en": "Sente has captured a bishop and left a promoted bishop on 2b. Gote will recapture it with the silver next. After that exchange, build the Kabuto castle with the king on 6h."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "後手の△２二銀で馬が取られ、双方に持ち角ができました。▲６八銀。左の銀を上げます。",
-            "en": "Gote's △2二銀 recaptures the promoted bishop, so each side now has a bishop in hand. ▲6八銀 lifts the left silver."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "▲７七銀。前に出ます。",
-            "en": "▲7七銀 goes to the front."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "双方が角を持ち、打ち込みに注意が必要です。支えのない８七と、空いた８八の両方に利かせるにはどうしますか？",
-              "en": "Both players hold a bishop, so drops are a concern. How do you cover both the unprotected pawn on 8g and the empty square 8h?"
-            }
-          },
-          "text": {
-            "ja": "▲７八金。左の金を上げます。",
-            "en": "▲7八金 lifts the left gold."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5i6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左右に金が一枚ずつ立ちました。早く戦いを始められるように、玉を一手で囲いの中へ入れてください。",
-              "en": "A gold now stands on each side. Get the king into the castle in a single move so that you can start fighting soon."
-            }
-          },
-          "text": {
-            "ja": "▲６八玉。玉を金二枚の間へ入れます。",
-            "en": "▲6八玉 puts the king between the two golds."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "text": {
-            "ja": "カブト囲いは、金二枚が玉を挟み、前に銀と歩が並ぶ形です。少ない手数で組め、このまま戦いを起こせます。矢倉やへこみ矢倉に発展させることもできます。弱点は、玉の真上が薄いことと、駒を持ち合う展開で打ち込みが入りやすいことです。",
-            "en": "The Kabuto castle has two golds beside the king with silver and pawns in front. It is quick, and you can fight straight from it or grow it into Yagura or Hekomi Yagura. The weak points are the thin cover directly above the king and drops that become easy once both sides hold pieces."
-          },
-          "marks": {
-            "boxes": [
-              "6g",
-              "6i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "ボナンザ囲い：下段が空いた手早い形",
-        "en": "Bonanza castle: fast but open at the bottom"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "8h2b+"
-          ],
-          "text": {
-            "ja": "２二に先手の馬があり、先手だけが持ち角を得た段階です。後手の銀による取り返しは次の手です。角交換を終えたあと、玉の右に金を二枚並べる形へ進みます。",
-            "en": "Sente's promoted bishop is on 2b, and only Sente has a bishop in hand at this stage. Gote's silver recapture comes next. After completing the exchange, arrange two golds to the king's right."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "後手の△２二銀で馬が取られ、双方に持ち角ができました。▲６八銀。左の銀を上げます。",
-            "en": "Gote's △2二銀 recaptures the promoted bishop, so each side now has a bishop in hand. ▲6八銀 lifts the left silver."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6h7g"
-          ],
-          "text": {
-            "ja": "▲７七銀。前に出ます。",
-            "en": "▲7七銀 steps to the front."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "6i6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この囲いでは７八を玉のために空けておきます。それでも７七の銀を後ろから支えられる守り駒の置き場所はどこですか？",
-              "en": "This castle keeps 7h open for the king. Where can a defender go so that it still supports the silver on 7g from behind?"
-            }
-          },
-          "text": {
-            "ja": "▲６八金。左の金をまっすぐ上げます。",
-            "en": "▲6八金 lifts the left gold straight ahead."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "６八の金には、まだ隣で支え合う仲間がいません。右側に残った守り駒をどう使いますか？",
-              "en": "The gold on 6h has no neighbor to share protection with yet. How do you use the defender left on the right?"
-            }
-          },
-          "text": {
-            "ja": "▲５八金。右の金も上げて、金が二枚横に並びました。",
-            "en": "▲5八金 lifts the right gold, and two golds now stand side by side."
-          },
-          "marks": {
-            "boxes": [
-              "6h",
-              "5h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を一つ左へ。",
-            "en": "▲6九玉 moves the king one step left."
-          },
-          "marks": {
-            "last": "6i"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "金二枚はこのまま動かしません。玉が金の横に並んで完成する一手を選んでください。",
-              "en": "Both golds stay where they are. Choose the move that completes the castle by placing the king alongside them."
-            }
-          },
-          "text": {
-            "ja": "▲７八玉。玉が金二枚の横に入って、完成です。",
-            "en": "▲7八玉 takes the king beside the two golds, finishing the castle."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "text": {
-            "ja": "ボナンザ囲いは、へこみ矢倉よりも手数が短く、すぐ戦える形です。金銀がまとまって、斜めからの攻めにはある程度耐えます。弱点は、下の段がほとんど空なことです。飛車や角を打ち込まれやすく、持ち駒が増える展開では危険になります。角を交換する将棋で使われます。",
-            "en": "The Bonanza castle takes fewer moves than Hekomi Yagura, so you can fight at once. Golds and silver are bunched and hold against diagonal attacks to a degree. The weakness is the nearly empty bottom rank, which makes rook and bishop drops easy; it gets dangerous as the opponent collects pieces. It is used in games with bishop trades."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "6i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "土居矢倉：金を五八に置くバランス型",
-        "en": "Doi Yagura: a balanced shape with a gold on 5h"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "moves": [
-            "7g7f",
-            "3c3d",
-            "8h2b+"
-          ],
-          "text": {
-            "ja": "先手が２二で角を取り、馬を残した局面から見ます。後手はまだ角を持っておらず、次に銀でこの馬を取ります。交換後は、右の金を５八に置く土居矢倉へ進みます。",
-            "en": "Start just after Sente captures the bishop on 2b and leaves a promoted bishop there. Gote has no bishop in hand yet and will take that promoted bishop with the silver next. After the exchange, build Doi Yagura with the right gold on 5h."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "7i8h",
-            "8c8d",
-            "8h7g"
-          ],
-          "asks": {
-            "3": {
-              "ja": "後手の飛車の前の歩が動きました。次にぶつかる８六を見張れる位置へ、守り駒を進めてください。",
-              "en": "Gote is pushing the rook's pawn. Move a defender to where it stops an exchange on 8f."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          },
-          "text": {
-            "ja": "後手の△２二銀で馬が取られ、双方に持ち角ができました。先手は▲８八銀から▲７七銀と、左の銀を二手かけて前へ出します。この銀が８六を見張るので、後手は８筋で歩をぶつけにくくなります。",
-            "en": "Gote's △2二銀 recaptures the promoted bishop, so each side now has a bishop in hand. Sente goes ▲8八銀 and ▲7七銀, the usual post after a bishop trade, where the silver stops Gote from exchanging the rook pawn."
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "守り駒を片側に寄せすぎず、中央の隙も減らします。５七と６七の両方に利かせる手はどれですか？",
-              "en": "Reduce the gaps in the center instead of crowding one side. Which move covers both 5g and 6g?"
-            }
-          },
-          "marks": {
-            "boxes": [
-              "5h"
-            ],
-            "last": "5h"
-          },
-          "text": {
-            "ja": "▲５八金。右の金は、ここに置いたままにします。５七と６七に利き、中央への角打ちを防ぎます。",
-            "en": "▲5八金. The right gold stays here. It covers 5g and 6g and guards against a bishop drop in the center."
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "5i6h",
-            "1c1d",
-            "6h7h"
-          ],
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          },
-          "text": {
-            "ja": "玉を▲６八玉、▲７八玉と先に入れます。歩を突いた後の空いた升は角の打ち場所になりやすいので、歩を動かす前に金と玉で中を埋めます。",
-            "en": "The king goes in early, ▲6八玉 and ▲7八玉. Squares behind an advanced pawn invite a bishop drop, so fill the inside with gold and king before pushing the pawns."
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "6g6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "もう一枚の金を６七に構える計画です。先にその升を空けてください。",
-              "en": "The other gold will stand on 6g. Clear that square first."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          },
-          "text": {
-            "ja": "▲６六歩。金が上がる場所を空けます。５八の金が６七に利いているので、角を打たれる隙になりません。",
-            "en": "▲6六歩 opens the square for the other gold. The gold on 5h already covers 6g, so this leaves no hole for a bishop."
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "6i6h"
-          ],
-          "marks": {
-            "last": "6h"
-          },
-          "text": {
-            "ja": "▲６八金。左の金を上げます。",
-            "en": "▲6八金 lifts the left gold."
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6h6g"
-          ],
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ],
-            "last": "6g"
-          },
-          "text": {
-            "ja": "▲６七金。さらに前へ出して、七七の銀の隣に並べます。",
-            "en": "▲6七金 goes further, beside the silver on 7g."
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "5g5f"
-          ],
-          "marks": {
-            "boxes": [
-              "7h",
-              "5h",
-              "7g",
-              "6g"
-            ],
-            "last": "5f"
-          },
-          "text": {
-            "ja": "▲５六歩。真ん中の歩も突いて、土居矢倉の完成です。",
-            "en": "▲5六歩 pushes the center pawn too and completes Doi Yagura."
-          }
-        },
-        {
-          "text": {
-            "ja": "土居矢倉は、金を六七と五八に分けて置く形です。堅さは矢倉に劣りますが、玉の周りと真ん中のバランスが良く、隙が少ないのが特徴です。攻めにも守りにも手が回しやすく、型にはまらず柔軟に指したいときに向いています。",
-            "en": "Doi Yagura splits the golds between 6g and 5h. It is less solid than Yagura but balanced around the king and in the center, with few gaps. It is easy to switch between attack and defense, so it suits a flexible game."
-          },
-          "marks": {
-            "boxes": [
-              "5h",
-              "6g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "右矢倉：矢倉を左右反対に組む",
+        "ja": "右矢倉：左右を逆に組む",
         "en": "Right Yagura: the mirror image"
       },
       "side": "sente",
@@ -2199,9 +1833,66 @@
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "6g6f",
+            "8b3b",
+            "2h6h",
+            "5a6b",
+            "5i4h",
+            "6b7b",
+            "4h3h",
+            "7b8b",
+            "3h2h",
+            "7a7b",
+            "4g4f",
+            "6a5b",
+            "3i3h",
+            "3a4b",
+            "6i5h",
+            "9c9d",
+            "5h4g",
+            "1c1d",
+            "8h7g",
+            "4c4d"
+          ],
           "text": {
-            "ja": "右矢倉は、矢倉を左右反対にして、玉を右側に囲う形です。主に相振り飛車で使います。ここでは飛車を左へ振り、玉を二八へ入れて、金と銀を右の前に並べます。",
-            "en": "Right Yagura is Yagura reversed, with the king on the right wing. It is mainly used in Ranging Rook mirrors. Here the rook swings left, the king enters 2h, and gold and silver line up at the front right."
+            "ja": "二人とも飛車を横へ動かした対局です。正面から攻められるので、右側に矢倉の壁を作ります。",
+            "en": "Both players swung their rooks. Attacks will come head-on, so you build a Yagura wall on the right."
+          },
+          "marks": {
+            "boxes": [
+              "3h",
+              "4i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3g3f",
+            "4b4c",
+            "3h3g",
+            "4c5d",
+            "4i3h"
+          ],
+          "ask": {
+            "ja": "銀が出る升に、歩がいます。進めて空けてください。",
+            "en": "A pawn stands where the silver will go. Push it."
+          },
+          "asks": {
+            "2": {
+              "ja": "銀を、金のとなりの壁に出してください。",
+              "en": "Bring the silver up into the wall, next to the gold."
+            },
+            "4": {
+              "ja": "玉の横にあいた穴を、下の段の金でふさいでください。",
+              "en": "Fill the hole beside the king with the gold on the bottom row."
+            }
+          },
+          "text": {
+            "ja": "右矢倉の完成です。左の矢倉を、鏡に映した形です。",
+            "en": "Right Yagura is complete. It is the left Yagura seen in a mirror."
           },
           "marks": {
             "boxes": [
@@ -2213,384 +1904,36 @@
           }
         },
         {
-          "moves": [
-            "3g3f"
-          ],
-          "ask": {
-            "ja": "左側に組む普通の矢倉は、７筋の歩から始まります。左右を反対にした形では、どの手が同じ役目をしますか？",
-            "en": "The usual Yagura on the left begins with the pawn on the seventh file. In the mirror image, which move plays the same part?"
-          },
-          "text": {
-            "ja": "▲３六歩。３筋の歩を突いて、銀が前に出る場所を作ります。",
-            "en": "▲3六歩 pushes the third-file pawn to make room for the silver."
-          },
-          "marks": {
-            "boxes": [
-              "3g"
-            ],
-            "last": "3f"
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "4g4f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "普通の矢倉では、金が入る６七を空けるために歩を突きます。左右を反対にすると、どこを突くことになりますか？",
-              "en": "In an ordinary Yagura you push a pawn to vacate 6g for a gold. Which push does the same job when left and right are reversed?"
-            }
-          },
-          "text": {
-            "ja": "▲４六歩。４筋の歩も突きます。金が四七に入るためです。",
-            "en": "▲4六歩 pushes the fourth-file pawn too, so that a gold can enter 4g."
-          },
-          "marks": {
-            "boxes": [
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "正面の壁になっている、銀と金をタップしてください。",
+              "en": "Tap the silver and the gold that form the front wall."
+            },
+            "squares": [
+              "3g",
               "4g"
             ],
-            "last": "4f"
-          }
-        },
-        {
-          "moves": [
-            "8b4b",
-            "2h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の入る２八には大駒がいます。後手も振り飛車にしたので、こちらは左から四つ目の筋を使ってください。",
-              "en": "A major piece occupies 2h, where the king will go. Gote has chosen a ranging rook too, so take up the fourth file from the left."
+            "done": {
+              "ja": "おたがいの玉を正面から攻め合う対局で、たよりになります。",
+              "en": "This wall helps when both sides attack the kings head-on."
             }
-          },
-          "text": {
-            "ja": "▲６八飛。飛車を四間に振ります。二八が空いて、玉の入る場所になります。",
-            "en": "▲6八飛 swings the rook to the fourth file and empties 2h for the king."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "6h"
           }
         },
         {
-          "moves": [
-            "5a6b",
-            "5i4h"
-          ],
-          "text": {
-            "ja": "▲４八玉。玉を右へ寄せます。",
-            "en": "▲4八玉 moves the king right."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "6b7b",
-            "4h3h"
-          ],
-          "text": {
-            "ja": "▲３八玉。",
-            "en": "▲3八玉."
-          },
-          "marks": {
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "7b8b",
-            "3h2h"
-          ],
-          "text": {
-            "ja": "▲２八玉。玉が二八に入りました。",
-            "en": "▲2八玉 puts the king on 2h."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "7a7b",
-            "3i3h"
-          ],
-          "text": {
-            "ja": "▲３八銀。右の銀を上げます。",
-            "en": "▲3八銀 lifts the right silver."
-          },
-          "marks": {
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "3a3b",
-            "3h3g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "普通の矢倉で７七にいる銀の役目を、右側で再現します。どこまで進めればよいですか？",
-              "en": "Recreate on the right the role that the silver on 7g plays in an ordinary Yagura. How far do you advance?"
-            }
-          },
-          "text": {
-            "ja": "▲３七銀。銀が前へ出ました。",
-            "en": "▲3七銀 pushes the silver forward."
-          },
-          "marks": {
-            "boxes": [
-              "3g"
-            ],
-            "last": "3g"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "4i3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "銀が前へ出たため、玉のすぐ横が空きました。横に利く守り駒で埋めてください。",
-              "en": "The silver's advance has left the square beside the king empty. Fill it with a defender that guards sideways."
-            }
-          },
-          "text": {
-            "ja": "▲３八金。空いた三八へ、金を上げます。",
-            "en": "▲3八金 raises a gold into the vacated 3h."
-          },
-          "marks": {
-            "boxes": [
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左の矢倉の７八の金と、同じ役目の駒をタップしてください。",
+              "en": "Tap the piece that does the job of the gold on 7h in a left Yagura."
+            },
+            "squares": [
               "3h"
             ],
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "6i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。左の金を上げます。",
-            "en": "▲5八金 lifts the left gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "5h4g"
-          ],
-          "text": {
-            "ja": "▲４七金。金が四七に入って、右矢倉の完成です。",
-            "en": "▲4七金 settles on 4g and completes Right Yagura."
-          },
-          "marks": {
-            "boxes": [
-              "3g",
-              "4g",
-              "3h",
-              "2h"
-            ],
-            "last": "4g"
-          }
-        },
-        {
-          "text": {
-            "ja": "右矢倉は、矢倉を鏡に映した形で、玉の前に金銀の壁が立ちます。頭の上から押される攻めに備えやすく、玉を縦に攻め合うことの多い相振り飛車に向きます。弱点も矢倉と同じ向きで、下の段が空いていて、横から飛車を打たれる筋に気をつけます。",
-            "en": "Right Yagura has the same wall of gold and silver as Yagura and resists attacks from above. It suits Ranging Rook mirrors, where kings are often attacked along the files. As with Yagura, the empty bottom rank and the lateral attack remain weak points."
-          },
-          "marks": {
-            "boxes": [
-              "2i",
-              "3i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "雁木囲い：銀を並べて角を残す",
-        "en": "Gangi: silvers side by side, bishop kept in place"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "雁木囲いは、矢倉とは別の囲いですが、同じ戦型から使われる兄弟分です。銀を六七に出し、玉の前を覆います。角が七七で働いたままなので、攻めに使いやすいのが特徴です。",
-            "en": "Gangi is a separate castle but a close cousin of Yagura. A silver steps up to 6g and covers the front of the king, while the bishop stays active on 7g, which is good for attacking."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "この囲いでは、角を働かせたまま銀を並べます。角の利きを通す手から始めてください。",
-            "en": "This castle lines up the silvers while the bishop stays active. Start with the move that opens its diagonal."
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "6g6f"
-          ],
-          "text": {
-            "ja": "▲６六歩。六七の銀の居場所を空けます。",
-            "en": "▲6六歩 clears the square for the silver on 6g."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "8h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手の飛車先の歩が伸びてきます。銀を使わずに、８六へ利きを作る手はどれですか？",
-              "en": "Gote's rook pawn is on its way. Which move covers 8f without using a silver?"
+            "done": {
+              "ja": "覚えよう：右矢倉は左右が逆。銀は３七、金は３八と４七。",
+              "en": "Remember: a Right Yagura is mirrored. Silver 3g, golds 3h and 4g."
             }
-          },
-          "text": {
-            "ja": "▲７七角。角を上げます。角は動かさずに、この位置で働かせます。",
-            "en": "▲7七角 lifts the bishop, and it stays here to work."
-          },
-          "marks": {
-            "boxes": [
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "7i6h"
-          ],
-          "text": {
-            "ja": "▲６八銀。左の銀を上げます。",
-            "en": "▲6八銀 lifts the left silver."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "6h6g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "６六の歩にも７六の歩にも、銀の支えを付けたいところです。両方に利く位置まで進めてください。",
-              "en": "The pawns on 6f and 7f would both benefit from a silver behind them. Advance to a square that supports both."
-            }
-          },
-          "text": {
-            "ja": "▲６七銀。前へ出して、七七の角の隣に置きます。",
-            "en": "▲6七銀 pushes the silver forward, next to the bishop on 7g."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "6i7h"
-          ],
-          "text": {
-            "ja": "▲７八金。左の金を上げます。",
-            "en": "▲7八金 lifts the left gold."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九玉。玉を左へ。",
-            "en": "▲6九玉 moves the king left."
-          },
-          "marks": {
-            "last": "6i"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左の守りは整いましたが、中央の５七は手薄です。６七の銀も支えられる位置へ、最後の守り駒を上げてください。",
-              "en": "The left side is set, but 5g in the center is thin. Raise the last defender to a square from which it also supports the silver on 6g."
-            }
-          },
-          "text": {
-            "ja": "▲５八金。右の金を上げて、雁木囲いの完成です。",
-            "en": "▲5八金 lifts the right gold, finishing Gangi."
-          },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g",
-              "7h",
-              "5h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "text": {
-            "ja": "雁木は、少ない手数で組め、角をそのまま攻めに使える囲いです。上からの攻めには、金銀が並んで強くなっています。弱点は、下の段に金銀がいないため、飛車を打ち込まれると弱いことと、角の頭を狙う棒銀などの攻めに注意が要ることです。",
-            "en": "Gangi takes few moves and keeps the bishop usable. Gold and silver stand side by side against attacks from above. Its weaknesses are the lack of gold and silver on the bottom rank, which makes a rook drop dangerous, and attacks such as Bo-gin aimed at the head of the bishop."
-          },
-          "marks": {
-            "boxes": [
-              "7f",
-              "7i"
-            ]
           }
         }
       ]

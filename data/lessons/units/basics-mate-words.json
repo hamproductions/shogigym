@@ -131,8 +131,22 @@
       "steps": [
         {
           "text": {
-            "ja": "逃げ道も、飛車を取る手もありません。残る答えは一つです。",
-            "en": "You cannot run, and you cannot take the rook. One answer is left."
+            "ja": "今度は、玉のまわりが味方の駒でいっぱいです。",
+            "en": "This time your own pieces crowd the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉に王手をかけている駒をタップしよう。",
+              "en": "Tap the piece that is checking your king."
+            },
+            "squares": [
+              "5g"
+            ],
+            "done": {
+              "ja": "逃げ道はなく、この飛車も取れません。残る答えは一つです。",
+              "en": "You cannot run, and you cannot take this rook. One answer is left."
+            }
           }
         },
         {
@@ -359,8 +373,8 @@
             "1d2c"
           ],
           "ask": {
-            "ja": "王手をかけずに、そのマスを支えてください。",
-            "en": "Without giving check, support that square."
+            "ja": "持ち駒は使わずに、王手もかけないで、そのマスを支えてください。",
+            "en": "Keep the gold in your hand. Without giving check, support that square."
           },
           "text": {
             "ja": "金が近づきました。次に頭から金を打てば、玉を詰ませられます。",
@@ -375,7 +389,7 @@
           "asks": {
             "1": {
               "ja": "相手は気づきませんでした。詰ませてください。",
-              "en": "Gote did not notice. Checkmate."
+              "en": "Your opponent did not notice. Checkmate."
             }
           },
           "text": {
@@ -391,8 +405,8 @@
             "G*2b"
           ],
           "text": {
-            "ja": "待ちきれずに打ってみます。",
-            "en": "Try dropping it right away."
+            "ja": "待ちきれずに打ちました。",
+            "en": "You dropped it right away."
           },
           "steps": [
             {
@@ -413,7 +427,7 @@
           ],
           "kind": "alt",
           "text": {
-            "ja": "気をつける相手なら、先に玉を逃がします。詰めろは、受けられることもあります。",
+            "ja": "気をつける相手なら、先に玉を逃がします。詰めろは、防がれることもあります。",
             "en": "A careful opponent runs first. A mate threat can sometimes be answered."
           }
         }
@@ -431,7 +445,7 @@
         {
           "text": {
             "ja": "今度は、あなたの玉が危ない番です。相手は金を持っています。",
-            "en": "Now your own king is in danger. Gote holds a gold."
+            "en": "Now your own king is in danger. Your opponent holds a gold."
           },
           "task": {
             "kind": "tap",
@@ -444,8 +458,8 @@
               "8h"
             ],
             "done": {
-              "ja": "どちらの金も、８七の銀が支えています。",
-              "en": "The silver on 8g supports the gold on both squares."
+              "ja": "どちらの金も、玉の近くにいる相手の銀が支えます。",
+              "en": "The enemy silver near your king supports the gold on both squares."
             }
           }
         },
@@ -458,7 +472,7 @@
             "en": "Remove both mates with one move."
           },
           "text": {
-            "ja": "支えの銀を取りました。覚えよう：自分の玉が危ないときは、受けが先。",
+            "ja": "支えの銀を取りました。危ない所を守る手を「受け」といいます。覚えよう：自分の玉が危ないときは、受けが先。",
             "en": "You took the supporting silver. Remember: when your king is in danger, defend first."
           }
         }
@@ -470,8 +484,8 @@
             "9f8e"
           ],
           "text": {
-            "ja": "角がタダで取れます。取ってみましょう。",
-            "en": "The bishop is free. Try taking it."
+            "ja": "角をタダで取りました。",
+            "en": "You took the free bishop."
           },
           "steps": [
             {
@@ -500,6 +514,22 @@
           "text": {
             "ja": "どう受けても次に詰む形を「必至」といいます。",
             "en": "Hisshi is a mate threat that no move can stop."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "8a",
+              "8b",
+              "9b"
+            ],
+            "done": {
+              "ja": "三つあります。王手をかけずに、この道を減らします。",
+              "en": "There are three. Now take them away without giving check."
+            }
           }
         },
         {
@@ -507,8 +537,8 @@
             "7d8c"
           ],
           "ask": {
-            "ja": "王手をかけずに、盤上の駒で玉の逃げ道を狭めてください。",
-            "en": "Without giving check, use the piece on the board to close in on the king."
+            "ja": "王手をかけずに、盤上の駒で、玉の逃げ道を一つだけにしてください。",
+            "en": "Without giving check, use the piece on the board to leave the king only one way out."
           },
           "text": {
             "ja": "金が玉の前と斜め前を押さえました。",
@@ -530,7 +560,7 @@
               "8a"
             ],
             "done": {
-              "ja": "逃げても、歩を突いても、次に詰みます。",
+              "ja": "逃げても、歩を進めても、次に詰みます。",
               "en": "Whether the king runs or the pawn moves, mate comes next."
             }
           }
@@ -559,8 +589,8 @@
             "G*8b"
           ],
           "text": {
-            "ja": "先に王手をかけてみます。",
-            "en": "Try giving check first."
+            "ja": "先に王手をかけました。",
+            "en": "You gave check first."
           },
           "steps": [
             {
@@ -581,7 +611,7 @@
           ],
           "kind": "alt",
           "text": {
-            "ja": "歩を突いても、玉は助かりません。",
+            "ja": "歩を進めても、玉は助かりません。",
             "en": "Pushing the pawn does not help the king."
           },
           "steps": [
@@ -592,6 +622,27 @@
               "text": {
                 "ja": "やはり詰みです。",
                 "en": "It is mate again."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "7d7c"
+          ],
+          "text": {
+            "ja": "金をまっすぐ進めました。玉の逃げ道は、まだ二つあります。",
+            "en": "The gold moves straight ahead. The king still has two ways out."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9a9b"
+              ],
+              "text": {
+                "ja": "玉が前へ出ると、次の一手では詰みません。もっと狭くできます。",
+                "en": "When the king steps forward, you cannot mate on the next move. You can close in more tightly."
               }
             }
           ]
@@ -610,7 +661,7 @@
         {
           "text": {
             "ja": "あなたの玉には詰めろがかかっています。でも、今はあなたの番です。",
-            "en": "Gote threatens to mate you. But it is your turn."
+            "en": "Your opponent threatens to mate you. But it is your turn."
           },
           "task": {
             "kind": "tap",
@@ -639,7 +690,7 @@
           },
           "text": {
             "ja": "詰みです。相手の番は来ません。覚えよう：詰みがあるなら、受けずに詰ます。",
-            "en": "Checkmate. Gote never gets another turn. Remember: if you have mate, take it."
+            "en": "Checkmate. Your opponent never gets another turn. Remember: if you have mate, take it."
           }
         }
       ],
@@ -659,8 +710,8 @@
                 "2a2b"
               ],
               "text": {
-                "ja": "玉に取られました。次は相手があなたを詰ませる番です。",
-                "en": "The king takes it. Now it is Gote’s turn to mate you."
+                "ja": "玉に取られました。もう相手の詰みを防げません。",
+                "en": "The king takes it, and you can no longer stop your opponent’s mate."
               }
             }
           ]

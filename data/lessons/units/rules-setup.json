@@ -1,6 +1,6 @@
 {
   "id": "rules-setup",
-  "order": 80,
+  "order": 25,
   "path": [
     "はじめての将棋",
     "ルール"
@@ -10,8 +10,8 @@
     "en": "Set up the board and start a game"
   },
   "intro": {
-    "ja": "空いている場所に駒を戻しながら、並べ方を覚えます。先に指す人の決め方と、対局のあいさつも確かめましょう。",
-    "en": "Learn the setup by putting the missing pieces back. Then find out who goes first and how a game begins politely."
+    "ja": "相手と一枚ずつ駒を並べ、マスの名前も読めるようになります。先に指す人の決め方と、対局のあいさつも確かめましょう。",
+    "en": "Set up the board with your opponent, one piece at a time, and learn to read the name of a square. Then find out who goes first and how a game begins politely."
   },
   "check": {
     "question": {
@@ -63,53 +63,100 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNS3SNL b - 1",
+      "start": "lnsgk4/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/4KGSNL b GSNLgsnl 1",
       "steps": [
         {
           "text": {
-            "ja": "向こう側は並べ終わっています。あなたの側は、三枚足りません。",
-            "en": "The far side is ready. Three pieces are missing on your side."
-          },
-          "task": {
-            "kind": "tap",
-            "prompt": {
-              "ja": "玉を置くマスをタップしよう。",
-              "en": "Tap the square where your king belongs."
-            },
-            "squares": [
-              "5i"
-            ],
-            "done": {
-              "ja": "一番手前の段の、ちょうどまん中です。",
-              "en": "The exact middle of the rank nearest to you."
-            }
+            "ja": "相手と一枚ずつ、交代で並べましょう。玉と右半分は、もう並んでいます。",
+            "en": "Take turns with your opponent and place one piece each. The king and the right half are ready."
           }
         },
         {
-          "text": {
-            "ja": "残りの二枚は金です。",
-            "en": "The other two missing pieces are golds."
+          "moves": [
+            "G*6i",
+            "G*4a"
+          ],
+          "ask": {
+            "ja": "玉のすぐ隣が空いています。右側と同じ駒を打とう。",
+            "en": "The square next to your king is empty. Drop the same piece as on the right side."
           },
-          "task": {
-            "kind": "tap",
-            "prompt": {
-              "ja": "金を置くマスを二つタップしよう。",
-              "en": "Tap the two squares where the golds belong."
-            },
-            "squares": [
-              "4i",
-              "6i"
-            ],
-            "done": {
-              "ja": "玉の両隣です。相手側と見くらべてみましょう。",
-              "en": "One on each side of the king, just like on the far side."
-            }
+          "text": {
+            "ja": "金は玉の両隣です。相手も一枚並べました。",
+            "en": "A gold stands on each side of the king. Your opponent has placed one too."
           }
         },
         {
+          "moves": [
+            "S*7i",
+            "S*3a"
+          ],
+          "ask": {
+            "ja": "その外側には、どの駒が来る？右側をまねして打とう。",
+            "en": "Which piece comes next? Copy the right side."
+          },
           "text": {
-            "ja": "覚えておこう：玉から外へ、金、銀、桂、香。",
-            "en": "Remember: from the king outward come gold, silver, knight and lance."
+            "ja": "銀です。後ろの段は、玉をはさんで左右が同じ並びになります。",
+            "en": "The silver. Left and right of the king, the back row is the same."
+          }
+        },
+        {
+          "moves": [
+            "N*8i",
+            "N*2a"
+          ],
+          "ask": {
+            "ja": "銀の隣も空いています。右側では、銀の隣にどの駒がいる？",
+            "en": "The square next to the silver is empty as well. What stands next to the silver on the right?"
+          },
+          "text": {
+            "ja": "桂です。角のすぐ後ろに入りました。",
+            "en": "The knight, right behind your bishop."
+          }
+        },
+        {
+          "moves": [
+            "L*9i",
+            "L*1a"
+          ],
+          "ask": {
+            "ja": "残った一枚で、すみをうめよう。",
+            "en": "Fill the corner with the last piece."
+          },
+          "text": {
+            "ja": "後ろの段がそろいました。覚えておこう：玉から外へ、金、銀、桂、香。",
+            "en": "The back row is complete. Remember: from the king outward come gold, silver, knight and lance."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "S*6i"
+          ],
+          "text": {
+            "ja": "銀を玉の隣に打ちました。右側の玉の隣とくらべてみましょう。",
+            "en": "You put the silver next to the king. Compare it with the other side of the king."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "L*8i"
+          ],
+          "text": {
+            "ja": "香を打ちました。右側の香は、どこに立っているでしょう。",
+            "en": "That is the lance. Where does the lance stand on the right side?"
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "N*9i"
+          ],
+          "text": {
+            "ja": "桂をすみに打ちました。右側のすみには、別の駒がいます。",
+            "en": "The knight went into the corner. On the right side another piece stands there."
           }
         }
       ]
@@ -121,72 +168,165 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPP1PP/9/LNSGKGSNL b - 1",
+      "start": "lnsgkgsnl/9/pppppp1pp/9/9/9/PPPPPP1PP/9/LNSGKGSNL b RBPrbp 1",
       "steps": [
         {
           "text": {
-            "ja": "歩は九枚、横一列に並べます。",
-            "en": "Nine pawns stand side by side in one row."
+            "ja": "後ろの段はできました。残りは、歩が一枚と大きな駒が二枚です。",
+            "en": "The back row is done. One pawn and the two big pieces are left."
+          }
+        },
+        {
+          "moves": [
+            "P*3g",
+            "P*3c"
+          ],
+          "ask": {
+            "ja": "歩は九枚、横一列です。足りない所に打とう。",
+            "en": "Nine pawns stand side by side in one row. Fill the gap."
+          },
+          "text": {
+            "ja": "歩が九枚ずつ並び、間には三段の空きがあります。",
+            "en": "Nine pawns each, with three empty rows between the two sides."
+          }
+        },
+        {
+          "moves": [
+            "R*2h",
+            "R*8b"
+          ],
+          "ask": {
+            "ja": "飛車は、歩のすぐ後ろの段です。自分から見て右、端から二番目に打とう。",
+            "en": "The rook goes in the row right behind the pawns: on your right, second from the edge."
+          },
+          "text": {
+            "ja": "右の桂の前です。相手も右に置いたので、あなたからは左に見えます。",
+            "en": "Right in front of the knight. Your opponent used their right side too, which is your left."
+          }
+        },
+        {
+          "moves": [
+            "B*8h",
+            "B*2b"
+          ],
+          "ask": {
+            "ja": "最後は角です。飛車と左右が反対のマスに打とう。",
+            "en": "Last comes the bishop. Drop it on the matching square on the other side."
+          },
+          "text": {
+            "ja": "二十枚ずつ、全部そろいました。覚えておこう：飛車は右、角は左。",
+            "en": "Twenty pieces each, all in place. Remember: rook on the right, bishop on the left."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*3f"
+          ],
+          "text": {
+            "ja": "一段前に出すぎました。ほかの歩と横に並べましょう。",
+            "en": "That is one row too far. Line it up with the other pawns."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "R*8h"
+          ],
+          "text": {
+            "ja": "そこは左側です。飛車と角は逆に置きやすいので、自分の右手を確かめましょう。",
+            "en": "That is your left side. Rook and bishop are easy to swap, so check which hand is your right."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "B*2h"
+          ],
+          "text": {
+            "ja": "場所は合っています。でも、打ったのは角です。",
+            "en": "That is the right square, but the piece you dropped is the bishop."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "マスの名前を読む",
+        "en": "Read the name of a square"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "列は右から１〜９、段は上から一〜九と数えます。色のついたマスは、右から７列目、上から六段目。名前は「７六」です。",
+            "en": "Count the columns 1 to 9 from the right and the rows 一 to 九 (1 to 9) from the top. The coloured square is in column 7, row 六. Its name is 7f."
           },
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "歩が一枚足りないマスをタップしよう。",
-              "en": "Tap the square where a pawn is missing."
+              "ja": "「５五」のマスをタップしよう。",
+              "en": "Tap the square 5e."
             },
             "squares": [
-              "3g"
+              "5e"
             ],
             "done": {
-              "ja": "これで、手前から三段目がうまりました。",
-              "en": "Now the third row from your side is full."
+              "ja": "盤のまん中です。右からも上からも五つ目。",
+              "en": "The very middle of the board: fifth from the right, fifth from the top."
             }
           }
         },
         {
           "text": {
-            "ja": "次は大きな駒です。歩と玉の間の段に置きます。",
-            "en": "Now the big pieces. They go in the row between the pawns and the king."
+            "ja": "盤の上のふちに数字、右のふちに漢字が書いてあります。",
+            "en": "The numbers are written along the top edge of the board, the row signs along the right edge."
           },
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "飛車は自分から見て右、端から二番目。どのマス？",
-              "en": "The rook goes on your right, second from the edge. Which square?"
+              "ja": "「２八」にいる駒をタップしよう。",
+              "en": "Tap the piece that stands on 2h."
             },
             "squares": [
               "2h"
             ],
             "done": {
-              "ja": "右の桂のすぐ前です。",
-              "en": "Right in front of the knight on the right."
+              "ja": "あなたの飛車です。左から数えると、角のマスになってしまいます。",
+              "en": "Your rook. Count from the left and you end up on your bishop."
             }
           }
         },
         {
-          "text": {
-            "ja": "最後は角です。",
-            "en": "Last comes the bishop."
+          "moves": [
+            "7g7f"
+          ],
+          "ask": {
+            "ja": "名前だけで指してみよう。「７七」の歩を「７六」へ。",
+            "en": "Now play by name alone: move the pawn on 7g to 7f."
           },
-          "task": {
-            "kind": "tap",
-            "prompt": {
-              "ja": "飛車の反対側、角を置くマスをタップしよう。",
-              "en": "Tap the square for the bishop, on the opposite side from the rook."
-            },
-            "squares": [
-              "8h"
-            ],
-            "done": {
-              "ja": "左の桂のすぐ前。これで二十枚がそろいました。",
-              "en": "Right in front of the left knight. All twenty pieces are in place."
-            }
-          }
-        },
-        {
           "text": {
-            "ja": "覚えておこう：飛車は右、角は左。",
-            "en": "Remember: rook on the right, bishop on the left."
+            "ja": "この手は「７六歩」と書きます。マスの名前と、駒の名前です。覚えておこう：右から数えて、上から数える。",
+            "en": "This move is written 7六歩: the name of the square, then the piece. Remember: count from the right, then from the top."
+          },
+          "marks": {
+            "last": "7f"
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "3g3f"
+          ],
+          "text": {
+            "ja": "左から数えると、ここが七列目になります。列は右から数えます。",
+            "en": "Counted from the left, this is column seven. Columns are counted from the right."
           }
         }
       ]
@@ -274,8 +414,8 @@
               "7g"
             ],
             "done": {
-              "ja": "この歩が、角の前をふさいでいました。",
-              "en": "This pawn was standing in the bishop’s way."
+              "ja": "さっき名前で指した歩です。角の前をふさいでいました。",
+              "en": "It is the pawn you moved by name a moment ago. It was standing in the bishop’s way."
             }
           }
         },
@@ -307,17 +447,23 @@
             }
           },
           "text": {
-            "ja": "持ち時間がなくなると負けになる対局もあります。始める前に、時計の決まりを確かめましょう。",
-            "en": "In some games you lose when your time runs out. Agree on the clock before you start."
+            "ja": "持ち時間がなくなると負けになる対局もあります。覚えておこう：始めは「お願いします」、終わりは「ありがとうございました」。",
+            "en": "In some games you lose when your time runs out. Remember: greet your opponent at the start and thank them at the end."
           },
           "marks": {
             "last": "2f"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "9g9f"
+          ],
           "text": {
-            "ja": "覚えておこう：始めは「お願いします」、終わりは「ありがとうございました」。",
-            "en": "Remember: greet your opponent at the start and thank them at the end."
+            "ja": "角が動けるマスは、一つ増えただけです。もっと長い道を開ける歩があります。",
+            "en": "This gives the bishop only one more square. Another pawn opens a much longer line."
           }
         }
       ]

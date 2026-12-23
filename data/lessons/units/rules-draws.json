@@ -67,8 +67,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "飛車を左へ動かしたあと、今と同じ形に戻すには、飛車をどのマスへ動かす？",
-              "en": "Suppose your rook moves left. To which square must it go to restore this position?"
+              "ja": "飛車が左へ動き、また戻ります。戻るマスをタップしよう。",
+              "en": "Your rook steps left, then comes back. Tap the square it comes back to."
             },
             "squares": [
               "2h"
@@ -119,14 +119,8 @@
             }
           },
           "text": {
-            "ja": "同じ局面が四度目です。これが「千日手（せんにちて）」で、引き分けになります。",
-            "en": "The position has appeared four times. This is called sennichite, and the game is a draw."
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：同じ局面が四度で引き分け。公式戦では指し直す。",
-            "en": "Remember: the same position four times is a draw, and official games are then replayed."
+            "ja": "同じ局面が四度目です。これが「千日手（せんにちて）」で、引き分けになります。覚えておこう：同じ局面が四度で引き分け。公式戦では指し直す。",
+            "en": "The position has appeared four times. This is called sennichite, and the game is a draw. Remember: the same position four times is a draw, and official games are then replayed."
           }
         }
       ]
@@ -190,17 +184,11 @@
             }
           },
           "text": {
-            "ja": "多くの駒は前へ進むのが得意です。後ろへ回った玉は、とてもつかまえにくくなります。",
-            "en": "Most pieces are strongest going forward. A king that has slipped behind them is very hard to catch."
+            "ja": "多くの駒は前へ進むのが得意です。後ろへ回った玉は、とてもつかまえにくくなります。覚えておこう：両方の玉が入ると、引き分けになることがある。",
+            "en": "Most pieces are strongest going forward. A king that has slipped behind them is very hard to catch. Remember: when both kings get in, the game may end in a draw."
           },
           "marks": {
             "last": "6b"
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：両方の玉が入ると、引き分けになることがある。",
-            "en": "Remember: when both kings get in, the game may end in a draw."
           }
         }
       ]
@@ -219,11 +207,6 @@
             "ja": "ずっと王手をかけながら同じ局面を四度くり返すと、王手をかけた側の負けです。",
             "en": "If one side repeats a position four times by checking on every move, the checking side loses."
           },
-          "marks": {
-            "arrows": [
-              "4d7a"
-            ]
-          },
           "task": {
             "kind": "tap",
             "prompt": {
@@ -241,14 +224,20 @@
         },
         {
           "moves": [
-            "7a8b",
+            "7a8b"
+          ],
+          "text": {
+            "ja": "王が斜めに逃げました。",
+            "en": "The king stepped away diagonally."
+          }
+        },
+        {
+          "moves": [
             "4d5e"
           ],
-          "asks": {
-            "1": {
-              "ja": "王が逃げました。同じ駒で、離れた所からもう一度王手をかけよう。",
-              "en": "The king moved away. Check again from a distance with the same piece."
-            }
+          "ask": {
+            "ja": "同じ駒で、離れた所からもう一度王手をかけよう。",
+            "en": "Check again from a distance with the same piece."
           },
           "text": {
             "ja": "王が戻り、角も戻れば、また同じ形です。四度目になる前に、別の手へ変えましょう。",
@@ -263,7 +252,7 @@
         {
           "text": {
             "ja": "両方の玉が敵陣に入ると、駒の点数で決めることがあります。よく使う基準は先手28点、後手27点です。",
-            "en": "With both kings in the enemy camps, points may decide. A common target is 28 for Sente and 27 for Gote."
+            "en": "If both kings enter the enemy camps, points may decide. A common target is 28 for Sente and 27 for Gote."
           },
           "task": {
             "kind": "tap",
@@ -286,6 +275,29 @@
             "ja": "覚えておこう：点数の決まりは大会やアプリで違うので、先に確かめる。",
             "en": "Remember: point rules differ between events and apps, so check them first."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4d7a+"
+          ],
+          "text": {
+            "ja": "馬になって王手です。でも、王のすぐ隣まで行きました。",
+            "en": "A horse, and it is check. But it went right next to the king."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8b7a"
+              ],
+              "text": {
+                "ja": "支える味方がいないので、王に取られました。",
+                "en": "Nothing supports it, so the king took it."
+              }
+            }
+          ]
         }
       ]
     }

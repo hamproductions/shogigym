@@ -57,8 +57,8 @@
               "9g"
             ],
             "done": {
-              "ja": "片方をどけると、長い道が開きます。",
-              "en": "Move one of them and a long line opens."
+              "ja": "長い道が開くのは、片方だけです。",
+              "en": "Only one of them opens a long line."
             }
           }
         },
@@ -83,12 +83,12 @@
           "asks": {
             "1": {
               "ja": "相手も角の道を開けました。今度は、飛車の前を進めてください。",
-              "en": "Gote opened a line too. Now make room in front of your rook."
+              "en": "Your opponent opened a line too. Now make room in front of your rook."
             }
           },
           "text": {
-            "ja": "飛車も動き始めました。",
-            "en": "Your rook starts to move."
+            "ja": "飛車の前が広くなりました。",
+            "en": "Your rook has more room now."
           }
         },
         {
@@ -98,12 +98,12 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手も飛車の前を突きました。こちらも、もう一つ進めてください。",
-              "en": "Gote does the same with their rook. Take one more step with yours."
+              "ja": "相手も飛車の前の歩を進めました。こちらも、もう一つ進めてください。",
+              "en": "Your opponent did the same with their rook. Now make even more room in front of yours."
             }
           },
           "text": {
-            "ja": "次は飛車の前から攻められます。覚えよう：最初の仕事は、角と飛車の道。",
+            "ja": "次は、飛車の前から攻めていけます。覚えよう：最初の仕事は、角と飛車の道。",
             "en": "You are ready to attack in front of the rook. Remember: the first job is lines for the bishop and rook."
           }
         }
@@ -121,7 +121,7 @@
         {
           "text": {
             "ja": "二枚の角が、同じ斜めの道で向かい合いました。先に取られても、取り返せるでしょうか。",
-            "en": "The two bishops face each other on one line. If Gote takes yours, can you take back?"
+            "en": "The two bishops face each other on one line. If your opponent takes yours, can you take back?"
           },
           "task": {
             "kind": "tap",
@@ -144,8 +144,8 @@
             "6g6f"
           ],
           "ask": {
-            "ja": "角と角の間の道を、一手で閉じてください。",
-            "en": "Close the line between the two bishops in one move."
+            "ja": "角と角の間の道を、いちばん安い駒で閉じてください。",
+            "en": "Close the line between the two bishops with your cheapest piece."
           },
           "text": {
             "ja": "もう角は取られません。これで銀を安心して動かせます。",
@@ -160,7 +160,7 @@
           "asks": {
             "1": {
               "ja": "角を守っていた隣の駒を、まっすぐ前へ進めてください。",
-              "en": "Take the piece that was protecting your bishop and move it straight ahead."
+              "en": "Take the protector right next to your bishop and move it straight ahead."
             }
           },
           "text": {
@@ -176,8 +176,8 @@
             "7i7h"
           ],
           "text": {
-            "ja": "道を開けたまま、銀を上がってみます。",
-            "en": "Try moving the silver while the line is still open."
+            "ja": "道を開けたまま、銀を前へ進めました。",
+            "en": "You moved the silver while the line is still open."
           },
           "steps": [
             {
@@ -186,7 +186,7 @@
               ],
               "text": {
                 "ja": "角をタダで取られました。銀は離れ、飛車の横の利きも銀で止まっています。",
-                "en": "Gote takes your bishop for free. The silver left, and it also blocks your rook’s rank."
+                "en": "Your opponent takes your bishop for free. The silver left, and it also blocks your rook’s rank."
               }
             }
           ]
@@ -197,8 +197,8 @@
             "7i6h"
           ],
           "text": {
-            "ja": "銀を反対側へ上がってみます。",
-            "en": "Try the silver on the other side."
+            "ja": "道を開けたまま、銀を右の斜め前へ進めました。",
+            "en": "You moved the silver to the right while the line is still open."
           },
           "steps": [
             {
@@ -206,8 +206,8 @@
                 "2b8h+"
               ],
               "text": {
-                "ja": "これも角をタダで取られます。初心者がいちばん落ちやすい穴です。",
-                "en": "Your bishop is lost here too. Many beginners fall into this trap."
+                "ja": "角をタダで取られました。よくある落とし穴です。",
+                "en": "Your bishop is taken for free. It is a common trap."
               }
             }
           ]
@@ -221,13 +221,42 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsgkg1nl/1r3s1b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+      "start": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL w - 1",
       "steps": [
         {
           "text": {
-            "ja": "相手が今、銀を上がりました。何が変わったでしょう。",
-            "en": "Gote just moved a silver. What changed?"
+            "ja": "角と角の間の道は開いています。まず、相手の角の守りを調べます。",
+            "en": "The line between the bishops is open. First, see what protects the enemy bishop."
           },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の角を守っている駒を、二枚タップしよう。",
+              "en": "Tap the two pieces that protect the enemy bishop."
+            },
+            "squares": [
+              "3a",
+              "8b"
+            ],
+            "done": {
+              "ja": "銀と飛車です。では、相手の手を見てみましょう。",
+              "en": "The silver and the rook. Now watch your opponent’s move."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3a4b"
+          ],
+          "text": {
+            "ja": "相手の銀が一つ進みました。角の守りは、どう変わったでしょう。",
+            "en": "The enemy silver moved up. What happened to the bishop’s protection?"
+          },
+          "marks": {
+            "last": "4b"
+          }
+        },
+        {
           "task": {
             "kind": "tap",
             "prompt": {
@@ -286,7 +315,7 @@
         {
           "text": {
             "ja": "相手の歩と飛車が、あなたの角の前に向かっています。",
-            "en": "Gote’s pawn and rook are coming at the pawn in front of your bishop."
+            "en": "Your opponent’s pawn and rook are coming at the pawn in front of your bishop."
           },
           "task": {
             "kind": "tap",
@@ -324,7 +353,7 @@
           "asks": {
             "1": {
               "ja": "相手が歩をぶつけてきました。取ってください。",
-              "en": "Gote offers a pawn. Take it."
+              "en": "Your opponent offers a pawn. Take it."
             }
           },
           "text": {
@@ -400,7 +429,7 @@
           "asks": {
             "1": {
               "ja": "相手も同じように守りました。飛車の前から攻めてください。",
-              "en": "Gote protected in the same way. Start your attack in front of the rook."
+              "en": "Your opponent protected in the same way. Start your attack in front of the rook."
             }
           },
           "text": {
@@ -416,7 +445,7 @@
           "asks": {
             "1": {
               "ja": "歩を取られました。取り返してください。",
-              "en": "Gote took the pawn. Take back."
+              "en": "Your opponent took the pawn. Take back."
             }
           },
           "text": {
@@ -439,6 +468,21 @@
           "text": {
             "ja": "飛車を左へ動かすと、右側に玉の部屋ができます。",
             "en": "If the rook goes to the left, the right side becomes a room for your king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "前へ進んだ自分の歩を、二枚タップしよう。",
+              "en": "Tap your two pawns that have moved forward."
+            },
+            "squares": [
+              "7f",
+              "6f"
+            ],
+            "done": {
+              "ja": "中央に近い方へ、これから味方を送ります。",
+              "en": "You will send help to the one nearer the centre."
+            }
           }
         },
         {
@@ -446,8 +490,8 @@
             "2h6h"
           ],
           "ask": {
-            "ja": "進んだ歩が二枚あります。中央に近い方を、大駒で後ろから支えてください。",
-            "en": "You have two advanced pawns. Support the one nearer the centre from behind with a big piece."
+            "ja": "中央に近い方の歩を、大きな駒で真後ろから支えてください。",
+            "en": "Support the pawn nearer the centre from directly behind with a big piece."
           },
           "text": {
             "ja": "飛車がいた場所が空きました。",
@@ -484,7 +528,7 @@
           "asks": {
             "1": {
               "ja": "相手も一手指しました。玉の引っ越しを始めてください。",
-              "en": "Gote made a move. Start moving your king to its new home."
+              "en": "Your opponent made a move. Start moving your king to its new home."
             }
           },
           "text": {
@@ -500,7 +544,7 @@
           "asks": {
             "1": {
               "ja": "相手の玉も動き出しました。続けてください。",
-              "en": "Gote’s king sets off too. Keep going."
+              "en": "The enemy king sets off too. Keep going."
             }
           },
           "text": {
@@ -531,12 +575,12 @@
           ],
           "asks": {
             "1": {
-              "ja": "最後に、駒をまっすぐ上げて、玉のすぐ横に壁を作ってください。",
-              "en": "Last, move a piece straight up to build a wall right beside your king."
+              "ja": "最後に、駒を一枚まっすぐ進めて、玉のすぐ横、飛車のいる側に壁を作ってください。",
+              "en": "Last, move a piece straight up to build a wall right beside your king, on your rook’s side."
             }
           },
           "text": {
-            "ja": "「美濃囲い」という、玉の家の形です。覚えよう：玉は、飛車と反対側へ。",
+            "ja": "玉の家「美濃囲い（みのがこい）」の始まりの形です。覚えよう：玉は、飛車と反対側へ。",
             "en": "This is the start of the Mino castle, a home for the king. Remember: king and rook go to opposite sides."
           }
         }
@@ -553,8 +597,8 @@
       "steps": [
         {
           "text": {
-            "ja": "今度は、飛車を右に置いたまま戦います。相手の飛車も動きました。",
-            "en": "This time your rook stays on the right. Gote’s rook has moved as well."
+            "ja": "今度は、飛車を右に置いたまま戦います。相手は飛車を動かしました。",
+            "en": "This time your rook stays on the right. Your opponent has moved their rook."
           },
           "task": {
             "kind": "tap",
@@ -577,8 +621,8 @@
             "5i6h"
           ],
           "ask": {
-            "ja": "戦いから離れる方へ、一歩進んでください。段も一つ上がります。",
-            "en": "Take one step away from the fight, moving up a rank as you go."
+            "ja": "戦いから離れる方へ、玉を斜め前に一歩進めてください。",
+            "en": "Take one step away from the fight with your king, diagonally forward."
           },
           "text": {
             "ja": "左側へ向かいます。",
@@ -592,8 +636,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "同じ方向へ、もう一歩進めてください。",
-              "en": "Take one more step the same way."
+              "ja": "今度は、まっすぐ左へ一歩進めてください。",
+              "en": "Take one more step, straight to the left this time."
             }
           },
           "text": {
@@ -608,7 +652,7 @@
           ],
           "asks": {
             "1": {
-              "ja": "右下に残った守りの駒を一枚、玉の方へ斜めに上げてください。",
+              "ja": "右下に残った守りの駒を一枚、玉の方へ斜めに進めてください。",
               "en": "Bring one defender from the bottom right diagonally up toward your king."
             }
           },

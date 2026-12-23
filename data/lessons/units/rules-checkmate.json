@@ -93,30 +93,53 @@
         },
         {
           "moves": [
-            "5a4a",
+            "5a4a"
+          ],
+          "text": {
+            "ja": "王が隣の列へ逃げました。",
+            "en": "The king stepped aside onto the next file."
+          }
+        },
+        {
+          "moves": [
             "5h4h"
           ],
-          "asks": {
-            "1": {
-              "ja": "王が隣へ逃げました。安全な場所から、もう一度王手をかけよう。",
-              "en": "The king stepped aside. Give check again from a safe distance."
-            }
+          "ask": {
+            "ja": "安全な場所から、もう一度王手をかけよう。",
+            "en": "Give check again, from a safe distance."
           },
           "text": {
-            "ja": "まだ逃げ道があるので、王は何度でも逃げられます。",
-            "en": "The king still has room, so it can keep running."
+            "ja": "まだ逃げ道があるので、王は何度でも逃げられます。覚えておこう：王手だけでは勝ちにならない。",
+            "en": "The king still has room, so it can keep running. Remember: a check alone does not win."
           },
           "marks": {
             "arrows": [
               "4h4a"
             ]
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 2,
+          "moves": [
+            "5h5b+"
+          ],
           "text": {
-            "ja": "覚えておこう：王手だけでは勝ちにならない。",
-            "en": "Remember: a check alone does not win."
-          }
+            "ja": "龍になって王手です。でも、王のすぐ隣まで来ました。",
+            "en": "A dragon, and it is check. But it stands right next to the king."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4a5b"
+              ],
+              "text": {
+                "ja": "支える味方がいないので、王に取られました。",
+                "en": "Nothing supports it, so the king took it."
+              }
+            }
+          ]
         }
       ]
     },
@@ -220,17 +243,54 @@
             "en": "Of the three ways, play the one that gains the most."
           },
           "text": {
-            "ja": "王手が消え、飛車も手に入りました。",
-            "en": "The check is gone, and you won a rook."
+            "ja": "王手が消え、飛車も手に入りました。覚えておこう：王手には、逃げる、取る、間に入れる。",
+            "en": "The check is gone, and you won a rook. Remember: move away, take it, or block it."
           },
           "marks": {
             "last": "5d"
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*5g"
+          ],
+          "text": {
+            "ja": "王手は止まりました。でも、飛車はまだ玉の正面にいます。",
+            "en": "The check is blocked. But the rook still stands in front of your king."
+          }
         },
         {
+          "from": 0,
+          "moves": [
+            "P*5e"
+          ],
           "text": {
-            "ja": "覚えておこう：王手には、逃げる、取る、間に入れる。",
-            "en": "Remember: move away, take it, or block it."
+            "ja": "歩を間に入れました。でも、この歩を守る味方はいません。",
+            "en": "The pawn blocks the rook. But nothing protects this pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5d5e"
+              ],
+              "text": {
+                "ja": "歩をただで取られ、また王手です。",
+                "en": "The rook takes it for nothing, and you are in check again."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "5h4h"
+          ],
+          "text": {
+            "ja": "玉は助かりました。でも、三つの中には駒が増える方法もあります。",
+            "en": "Your king is safe. But one of the three ways also wins you a piece."
           }
         }
       ]
@@ -267,14 +327,20 @@
         },
         {
           "moves": [
-            "2a1a",
+            "2a1a"
+          ],
+          "text": {
+            "ja": "王がすみへ逃げました。",
+            "en": "The king ran into the corner."
+          }
+        },
+        {
+          "moves": [
             "3b2b"
           ],
-          "asks": {
-            "1": {
-              "ja": "王がすみへ逃げました。さっき王手をかけていた駒で、逃げ道をなくそう。",
-              "en": "The king ran into the corner. Use the piece that gave check before and leave it no way out."
-            }
+          "ask": {
+            "ja": "さっき王手をかけていた駒で、逃げ道をなくそう。",
+            "en": "Use the piece that gave check before and leave the king no way out."
           },
           "text": {
             "ja": "詰みです。王は動けず、金を取ることもできません。",
@@ -309,6 +375,50 @@
             "ja": "覚えておこう：逃げる、取る、間に入れる。全部だめなら詰み。",
             "en": "Remember: no escape, no capture, no block means checkmate."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "3b2a"
+          ],
+          "text": {
+            "ja": "王の真横に入りました。でも、銀の支えはここに届きません。",
+            "en": "Your gold is right beside the king. But the silver does not support this square."
+          },
+          "steps": [
+            {
+              "moves": [
+                "1a2a"
+              ],
+              "text": {
+                "ja": "王に取られました。",
+                "en": "The king took it."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3c2b"
+          ],
+          "text": {
+            "ja": "銀で王手をかけました。銀は、真横を見張れません。",
+            "en": "Check with the silver. A silver does not watch the squares beside it."
+          },
+          "steps": [
+            {
+              "moves": [
+                "1a1b"
+              ],
+              "text": {
+                "ja": "銀の横へ逃げられました。",
+                "en": "The king slipped out right beside the silver."
+              }
+            }
+          ]
         }
       ]
     },
@@ -351,20 +461,79 @@
             "en": "Which check closes both side exits at once?"
           },
           "text": {
-            "ja": "一番奥の段を龍が見張り、詰みになりました。",
-            "en": "The dragon guards the whole back rank. Checkmate."
+            "ja": "一番奥の段を龍が見張り、詰みになりました。覚えておこう：王手の前に、逃げ道を数える。",
+            "en": "The dragon guards the whole back rank. Checkmate. Remember: count the exits before you give check."
           },
           "marks": {
             "arrows": [
               "8a3a"
             ]
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3c3b"
+          ],
+          "text": {
+            "ja": "王の真ん前に金です。でも、龍の見張りはこの段に届いていません。",
+            "en": "Gold in front of the king. But your dragon does not watch this rank."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a3b"
+              ],
+              "text": {
+                "ja": "支えがないので、王に取られました。",
+                "en": "Nothing supports it, so the king took it."
+              }
+            }
+          ]
         },
         {
+          "from": 0,
+          "moves": [
+            "3c4b"
+          ],
           "text": {
-            "ja": "覚えておこう：王手の前に、逃げ道を数える。",
-            "en": "Remember: count the exits before you give check."
-          }
+            "ja": "金を左へ寄せて王手です。右の逃げ道は空いたままです。",
+            "en": "The gold steps left with check. The right side is still open."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a4b"
+              ],
+              "text": {
+                "ja": "逃げるより先に、守りのない金を取られました。",
+                "en": "The king did not need to run. It took the unprotected gold."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "3c2b"
+          ],
+          "text": {
+            "ja": "金を右へ寄せて王手です。左の逃げ道は空いたままです。",
+            "en": "The gold steps right with check. The left side is still open."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a2b"
+              ],
+              "text": {
+                "ja": "この金も、守る味方がいないので取られました。",
+                "en": "Nothing protects this gold either, so the king took it."
+              }
+            }
+          ]
         }
       ]
     },
@@ -406,18 +575,35 @@
             "en": "Finish the game."
           },
           "text": {
-            "ja": "詰んだところで対局は終わりです。王を取る手は指しません。",
-            "en": "The game ends at checkmate. The king itself is never taken."
+            "ja": "詰んだところで対局は終わりです。王を取る手は指しません。覚えておこう：「負けました」と言う投了、時間切れ、反則でも対局は終わる。",
+            "en": "The game ends at checkmate. The king itself is never taken. Remember: a game also ends when a player resigns, runs out of time or makes an illegal move."
           },
           "marks": {
             "last": "7b"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "6d7b+"
+          ],
           "text": {
-            "ja": "覚えておこう：「負けました」と言う投了、時間切れ、反則でも対局は終わる。",
-            "en": "Remember: a game also ends when a player resigns, runs out of time or makes an illegal move."
-          }
+            "ja": "桂が成って、王の真ん前で王手です。では、この駒を守る味方は？",
+            "en": "The knight promotes with check, right in front of the king. But what protects it?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "7a7b"
+              ],
+              "text": {
+                "ja": "だれもいないので、王に取られました。桂は、支える役に残します。",
+                "en": "Nothing does, so the king took it. Keep the knight as the supporter."
+              }
+            }
+          ]
         }
       ]
     }

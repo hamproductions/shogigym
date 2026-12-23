@@ -55,8 +55,8 @@
           "task": {
             "kind": "collect",
             "prompt": {
-              "ja": "右下の「飛」の前にいる「歩」を、星まで動かそう。",
-              "en": "Find 飛 at the lower right. Move the small piece in front of it (歩) to the star."
+              "ja": "枠のついた駒を動かそう。点のマス、次に星のマスをタップ。",
+              "en": "The framed piece is yours to move. Tap the dot, then the star."
             },
             "piece": "2g",
             "squares": [
@@ -74,8 +74,8 @@
             "2g2f"
           ],
           "ask": {
-            "ja": "ここからは相手がいます。さっきの駒を、一マスだけ進めよう。",
-            "en": "Now you have an opponent. Move that same piece one square."
+            "ja": "ここからは相手がいます。さっきの「歩」を、一マスだけ進めよう。",
+            "en": "Now you have an opponent. Push the same pawn (歩) one square."
           },
           "text": {
             "ja": "あなたの一手が終わり、相手の番です。先に指す人を先手、あとの人を後手と呼びます。",
@@ -92,8 +92,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手も歩を進めました。またあなたの番です。同じ駒をもう一マス進めよう。",
-              "en": "Your opponent pushed a pawn too. Your turn again: move the same piece one more square."
+              "ja": "相手も歩を進めました。またあなたの番です。同じ歩をもう一マス進めよう。",
+              "en": "Your opponent pushed a pawn too. Your turn again: push the same pawn one more square."
             }
           },
           "text": {
@@ -170,7 +170,7 @@
             "en": "Go ahead and take it."
           },
           "text": {
-            "ja": "相手の駒がいたマスへ進みました。取った歩は、盤の横の台に移っています。",
+            "ja": "相手の駒がいたマスへ進みました。取った歩は、盤の横の「駒台（こまだい）」に移っています。",
             "en": "Your pawn moved onto that square. The pawn you took now sits on the stand beside the board."
           },
           "marks": {
@@ -189,18 +189,35 @@
             }
           },
           "text": {
-            "ja": "これで二枚目です。取った駒は「持ち駒」と呼びます。",
-            "en": "That makes two. Pieces you have taken are called your pieces in hand."
+            "ja": "これで二枚目です。取った駒は「持ち駒」と呼びます。覚えておこう：取った駒は、自分の駒になる。",
+            "en": "That makes two. Pieces you have taken are called your pieces in hand. Remember: a piece you take becomes yours."
           },
           "marks": {
             "last": "7e"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "7f7e"
+          ],
           "text": {
-            "ja": "覚えておこう：取った駒は、自分の駒になる。",
-            "en": "Remember: a piece you take becomes yours."
-          }
+            "ja": "左の歩を進めました。そこは、相手の歩の目の前です。",
+            "en": "You pushed the pawn on the left. Now it stands right in front of an enemy pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7d7e"
+              ],
+              "text": {
+                "ja": "取られてしまいました。相手の歩も、すぐ前の駒を取れます。",
+                "en": "It was taken. An enemy pawn can take the piece in front of it too."
+              }
+            }
+          ]
         }
       ]
     },
@@ -215,8 +232,8 @@
       "steps": [
         {
           "text": {
-            "ja": "盤の横に、前に取った歩が一枚あります。空いたマスに置けます。",
-            "en": "Beside the board you have one captured pawn. You may put it on an empty square."
+            "ja": "駒台に、前に取った歩が一枚あります。空いたマスに置けます。",
+            "en": "There is one captured pawn on your stand. You may put it on an empty square."
           },
           "task": {
             "kind": "tap",
@@ -238,8 +255,8 @@
             "P*1e"
           ],
           "ask": {
-            "ja": "横の歩を取って、そのマスに置こう。",
-            "en": "Pick up the pawn beside the board and put it there."
+            "ja": "駒台の歩を取って、そのマスに置こう。",
+            "en": "Pick up the pawn from the stand and put it there."
           },
           "text": {
             "ja": "持ち駒を盤に置くことを「打つ」といいます。打つと、それで一手です。",
@@ -261,17 +278,11 @@
             }
           },
           "text": {
-            "ja": "逃げた先に、もう一枚の歩が待っていました。打った歩のおかげで一枚得です。",
-            "en": "Your other pawn was waiting there. The dropped pawn won you a piece."
+            "ja": "逃げた先に、もう一枚の歩が待っていました。打った歩のおかげで一枚得です。覚えておこう：動かすか、打つか、一手で一つだけ。",
+            "en": "Your other pawn was waiting there. The dropped pawn won you a piece. Remember: move a piece or drop one, never both in one turn."
           },
           "marks": {
             "last": "2f"
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：動かすか、打つか、一手で一つだけ。",
-            "en": "Remember: move a piece or drop one, never both in one turn."
           }
         }
       ]
@@ -283,7 +294,7 @@
       },
       "side": "sente",
       "kind": "position",
-      "start": "6k2/9/6P2/9/9/9/9/9/2K6 b G 1",
+      "start": "6k2/9/6P2/9/9/2G6/9/9/2K6 b G 1",
       "steps": [
         {
           "text": {
@@ -309,12 +320,36 @@
           }
         },
         {
+          "text": {
+            "ja": "次は「金」です。前と横と斜め前、それに真後ろへ、一歩ずつ動けます。",
+            "en": "Now the gold (金). It steps forward, sideways, diagonally forward or straight back."
+          },
+          "task": {
+            "kind": "collect",
+            "prompt": {
+              "ja": "盤の左にいる金で、星を三つ集めよう。",
+              "en": "Collect three stars with the gold on the left."
+            },
+            "piece": "7f",
+            "squares": [
+              "6e",
+              "5e",
+              "5f"
+            ],
+            "best": 3,
+            "done": {
+              "ja": "斜め前、横、真後ろ。金は六つの方向へ動けます。",
+              "en": "Diagonally forward, sideways, straight back. A gold moves in six directions."
+            }
+          }
+        },
+        {
           "moves": [
             "G*3b"
           ],
           "ask": {
-            "ja": "持ち駒の「金」は、前と横と斜め前、真後ろに一歩動けます。逃げ道を全部ふさぐ場所に打とう。",
-            "en": "Your piece in hand is a gold (金). It steps forward, sideways, diagonally forward or straight back. Drop it where it closes every escape."
+            "ja": "駒台にも金が一枚あります。王のそばに打って、逃げ道を全部ふさごう。",
+            "en": "You have one more gold on your stand. Drop it near the king and close every escape."
           },
           "text": {
             "ja": "王はもう、どこへ行っても取られます。これが「詰み」で、あなたの勝ちです。",
@@ -349,6 +384,92 @@
             "ja": "覚えておこう：王の逃げ道をなくせば勝ち。",
             "en": "Remember: when the king has no way out, you win."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "G*2b"
+          ],
+          "text": {
+            "ja": "王をねらっています。でも、この金を守る味方はいません。",
+            "en": "It threatens the king. But no piece of yours protects this gold."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a2b"
+              ],
+              "text": {
+                "ja": "王に取られました。金には、後ろで支える味方がいります。",
+                "en": "The king took it. Your gold needs a piece behind it."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "G*4b"
+          ],
+          "text": {
+            "ja": "ここも王のすぐそばです。では、だれが金を守っているでしょう。",
+            "en": "This is right next to the king too. But what protects the gold?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a4b"
+              ],
+              "text": {
+                "ja": "だれもいないので、王に取られました。歩が守れる場所を探そう。",
+                "en": "Nothing does, so the king took it. Look for a square your pawn protects."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "G*4a"
+          ],
+          "text": {
+            "ja": "王の真横に打ちました。ここなら取られないでしょうか。",
+            "en": "You dropped it beside the king. Is it safe there?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a4a"
+              ],
+              "text": {
+                "ja": "守る味方がいないので、王に取られました。",
+                "en": "Nothing protects it, so the king took it."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "G*2a"
+          ],
+          "text": {
+            "ja": "王の真横に打ちました。左側は空いたままです。",
+            "en": "You dropped it beside the king. The other side is still open."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a2a"
+              ],
+              "text": {
+                "ja": "逃げるまでもなく、守りのない金は王に取られました。",
+                "en": "The king did not even have to run. It took the unprotected gold."
+              }
+            }
+          ]
         }
       ]
     }

@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "穴熊の仲間：初手からの組み方と強さ・弱点",
-    "en": "The Anaguma family: build order, strengths and weaknesses"
+    "ja": "穴熊の仲間：玉をすみに隠す",
+    "en": "The Anaguma family: hide the king in the corner"
   },
   "intro": {
-    "ja": "穴熊は、玉を盤の隅の香の下に潜らせ、周りを金銀で固める囲いです。とにかく堅く、終盤の寄せ合いで強さを発揮します。基本の居飛車穴熊から始め、角頭を守る松尾流、金銀四枚のビッグ4、左美濃や矢倉から潜る型、右隅の振り飛車穴熊、桂の横に構える変則型、香の上に玉を置く型まで、八つの形を初手から一手ずつ組みます。",
-    "en": "Anaguma tucks the king under the lance in a corner and surrounds it with gold and silver. It is extremely solid and shines in the final race. Starting from the basic Static Rook Anaguma, build eight forms from move one: the Matsuo style that guards the bishop's head, Big 4 with four pieces, the versions that dive from Left Mino or Yagura, the right-corner Ranging Rook form, the odd one beside the knight, and the one with the king above the lance."
+    "ja": "穴熊は、玉を盤のすみに入れて、銀でふたをする囲いです。遠くて固いかわりに、組むのに手数がかかります。八つの形を組み、ふたが開いているとどうなるかも、攻める側でためします。",
+    "en": "In an Anaguma the king goes into a corner of the board and a silver closes the lid. It is far away and firm, but it takes many moves. You will build eight versions, and also attack one whose lid is still open."
   },
   "check": {
     "question": {
-      "ja": "穴熊は堅い囲いなのに、攻めが細くなりやすいといわれるのはなぜですか？",
-      "en": "Anaguma is very firm, so why is it said that the attack tends to become thin?"
+      "ja": "穴熊を組んでいる途中で、攻めたくなりました。先に何を確かめますか？",
+      "en": "You are still building your Anaguma and want to attack. What do you check first?"
     },
     "answer": {
-      "ja": "玉を固めるために、金銀を何枚も玉の近くに使うからです。攻めに回せる駒が減り、相手に攻めを止められると、囲いをじわじわと崩される展開になりがちです。",
-      "en": "Many golds and silvers are spent next to the king, so fewer pieces are left to attack. If the opponent stops the attack, the castle is slowly taken apart."
+      "ja": "ふたの銀です。すみの玉は動けないので、ふたが開いていると桂一枚で詰むことがあります。ふたが先、攻めはあとです。",
+      "en": "The lid. A king in the corner cannot move, so with the lid open a single knight may be mate. Lid first, attack later."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "居飛車穴熊：最も基本の穴熊",
-        "en": "Static Rook Anaguma: the basic form"
+        "ja": "居飛車穴熊：すみの部屋に入る",
+        "en": "Static Rook Anaguma: into the corner room"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,179 +49,251 @@
       "steps": [
         {
           "text": {
-            "ja": "居飛車穴熊は、左の隅に玉を入れる、最も標準的な穴熊です。香の下に玉を入れて、銀、金をくっつけていきます。手数がかかるので、後手が振り飛車に構えて戦いが遅いときに向きます。",
-            "en": "The Static Rook Anaguma puts the king into the left corner. The king goes under the lance, then silver and golds are attached. It takes many moves, so it suits a game where the Ranging Rook player is slow to attack."
+            "ja": "いちばん遠くて固い囲いです。玉は、盤のすみまで旅をします。",
+            "en": "This is the farthest and firmest castle. The king travels all the way to the corner."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "すみの部屋に、今いる駒をタップしてください。",
+              "en": "Tap the piece that lives in the corner room now."
+            },
+            "squares": [
+              "9i"
+            ],
+            "done": {
+              "ja": "香です。一つ上がってもらうと、部屋が空きます。",
+              "en": "The lance. When it steps up, the room is free."
+            }
           },
           "marks": {
             "boxes": [
               "9i",
-              "9h",
               "8h",
-              "7h"
+              "7h",
+              "7i"
+            ],
+            "arrows": [
+              "5i9i",
+              "7i8h",
+              "6i7i",
+              "4i7h"
             ]
           }
         },
         {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "玉を隅へ運ぶには、８八の角にどいてもらう必要があります。角の出口を作る手はどれですか？",
-            "en": "To reach the corner, the king needs the bishop on ８八 to step aside. Which move gives it a way out?"
-          },
-          "text": {
-            "ja": "▲７六歩。角の通り道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "8h7g"
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b",
+            "8h7g",
+            "7a7b",
+            "7h8h"
           ],
+          "asks": {
+            "6": {
+              "ja": "相手は飛車を横へ動かし、右側で戦う構えです。玉を反対側へ歩かせてください。",
+              "en": "Your opponent swung the rook and will fight on the right. Start walking the king the other way."
+            },
+            "12": {
+              "ja": "すみへの道に、角がいます。働きを残したまま、上へどかしてください。",
+              "en": "The bishop is in the way. Move it up so that it stays active."
+            }
+          },
           "text": {
-            "ja": "▲７七角。角を上げて、玉が通る八八を空けます。",
-            "en": "▲7七角 lifts the bishop and empties 8h, which the king must pass through."
+            "ja": "玉が、角のいた升まで来ました。すみの部屋は、もうとなりです。",
+            "en": "The king has reached the bishop’s old square. The corner room is next door."
           },
           "marks": {
             "boxes": [
               "8h"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "8b4b",
-            "9i9h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手は振り飛車で、すぐの激しい戦いはなさそうです。玉を隅まで入れるために、先にどの駒を動かしますか？",
-              "en": "Gote has a ranging rook, and no sharp fight is coming at once. Which piece has to move first so that the king can enter the corner?"
-            }
-          },
-          "text": {
-            "ja": "▲９八香。端の香を一つ上げます。九九が空いて、玉の入る隅ができます。",
-            "en": "▲9八香 lifts the corner lance, creating the corner square where the king will live."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "5a6b",
-            "5i6h",
-            "6b7b",
-            "6h7h",
-            "7b8b",
-            "7h8h",
-            "7a7b",
-            "8h9i"
-          ],
-          "text": {
-            "ja": "▲６八玉、▲７八玉、▲８八玉と一つずつ左へ運び、▲９九玉と隅へ入れます。玉が香の下に入りました。",
-            "en": "The king walks left one step at a time: ▲6八玉, ▲7八玉, ▲8八玉, then ▲9九玉 into the corner under the lance."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9i"
+            ]
           }
         },
         {
           "moves": [
             "3a3b",
+            "9i9h",
+            "4a5b",
+            "8h9i",
+            "3b4c",
             "7i8h"
           ],
           "asks": {
             "1": {
-              "ja": "玉は隅に入りましたが、斜め前の入口が開いています。そこにふたをしてください。",
-              "en": "The king is in the corner, but the entrance diagonally in front of it is open. Put a lid on it."
+              "ja": "すみの部屋を空けてください。",
+              "en": "Empty the corner room."
+            },
+            "3": {
+              "ja": "玉を部屋に入れてください。",
+              "en": "Take the king into the room."
+            },
+            "5": {
+              "ja": "部屋の入口が開いています。銀でふたをしてください。",
+              "en": "The door is open. Close the lid with the silver."
             }
           },
           "text": {
-            "ja": "▲８八銀。銀を玉の斜め前に上げて、ふたをします。",
-            "en": "▲8八銀 lifts the silver diagonally ahead of the king and caps the entrance."
+            "ja": "ふたが閉まりました。ここまで来れば、もう攻めを始めても大丈夫です。",
+            "en": "The lid is closed. From here on it is safe to think about attacking."
           },
           "marks": {
             "boxes": [
+              "9i",
               "8h"
-            ],
-            "last": "8h"
+            ]
           }
         },
         {
           "moves": [
+            "6c6d",
+            "6i7i",
+            "7c7d",
+            "4i5h",
+            "5b6c",
+            "5h6h",
             "9c9d",
-            "6i7i"
+            "6h7h"
           ],
           "asks": {
             "1": {
-              "ja": "ふたにした銀を、後ろから支える駒が必要です。左の金を前へ出さずに使ってください。",
-              "en": "The silver that serves as the lid needs support from behind. Use the left gold without moving it forward."
+              "ja": "ふたの銀を支える升へ、左の金を寄せてください。",
+              "en": "Slide the left gold to a square that supports the lid."
+            },
+            "7": {
+              "ja": "右の金の旅も、あと一歩。もう一枚の金のすぐ上へ寄せてください。",
+              "en": "The right gold needs one more step. Bring it right above the other gold."
             }
           },
           "text": {
-            "ja": "▲７九金。金を寄せて、玉の隣に置きます。",
-            "en": "▲7九金 shifts a gold in beside the king."
+            "ja": "穴熊の完成です。金二枚と銀一枚が、玉の部屋を囲みました。",
+            "en": "Your Anaguma is complete. Two golds and a silver surround the king’s room."
           },
           "marks": {
             "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "4i5h",
-            "2c2d",
-            "5h6h",
-            "6a5b",
-            "6h7h"
-          ],
-          "text": {
-            "ja": "右の金も、▲５八金、▲６八金、▲７八金と一つずつ左へ寄せます。金が玉と銀を後ろから支える位置に入ります。",
-            "en": "The other gold also edges left, ▲5八金, ▲6八金, ▲7八金, until it supports king and silver from behind."
-          },
-          "marks": {
-            "boxes": [
+              "9i",
+              "8h",
               "7h",
-              "7i",
-              "8h"
-            ],
-            "last": "7h"
+              "7i"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "穴熊の強みは、とにかく堅いことです。玉に王手をかけにくく、囲いが崩れても、持ち駒の金銀を貼り直せば再生できます。弱みは、玉が逃げられないことと、攻めが細くなることです。守りに駒を使うぶん攻めの手が足りず、じわじわ崩される展開になりがちです。端攻めと、組み上がる前に仕掛ける速攻に注意が要ります。",
-            "en": "Its strength is simply being hard to break: the king is hard to check, and a damaged shelter can be rebuilt with golds and silvers from hand. The weaknesses are that the king cannot run and the attack gets thin. With so many pieces on defense, a stalled attack lets the castle be taken apart slowly. Beware of edge attacks and of a quick strike before the castle is finished."
-          },
-          "marks": {
-            "boxes": [
-              "9g",
-              "9f",
-              "6i"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりは、自分の駒でいっぱいです。その三枚をタップしてください。",
+              "en": "Your own pieces fill every square around the king. Tap those three."
+            },
+            "squares": [
+              "8h",
+              "8i",
+              "9h"
+            ],
+            "done": {
+              "ja": "玉は一歩も動けません。王手が届いたときは、とてもあぶない形です。",
+              "en": "The king cannot move at all. If a check ever arrives, it is in great danger."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "敵は、歩と香と桂を端に集めてきます。最初にねらわれる歩をタップしてください。",
+              "en": "Pawns, lances and knights will gather at the edge. Tap the pawn they hit first."
+            },
+            "squares": [
+              "9g"
+            ],
+            "done": {
+              "ja": "覚えよう：玉はすみっこ、銀でふた。弱いのは端。",
+              "en": "Remember: king in the corner, silver as the lid. The weak side is the edge."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "松尾流穴熊：角頭をカバーする穴熊",
-        "en": "Matsuo-style Anaguma: covering the bishop's head"
+        "ja": "ふたが開いた穴熊を破る",
+        "en": "Break an Anaguma with an open lid"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lr3gsnk/3+R4l/p1psgp2p/1p1pp1pp1/9/2P1PB1P1/PP1P1PP1P/2KS5/LNSG3NL b Nbg 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたが攻める番です。相手の銀は、まだふたをしていません。",
+            "en": "You attack. Your opponent’s silver has not closed the lid yet."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ふたの銀がいるはずの升をタップしてください。",
+              "en": "Tap the square where the lid should be."
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "あなたの竜が見張っているので、玉はここへ逃げられません。",
+              "en": "Your dragon watches it, so the king cannot escape there."
+            }
+          },
+          "marks": {
+            "arrows": [
+              "6b2b"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "N*2c"
+          ],
+          "ask": {
+            "ja": "玉のまわりは相手の駒でいっぱいです。それを飛び越える駒で、王手してください。",
+            "en": "The king is packed in by its own pieces. Give a check that jumps over them."
+          },
+          "text": {
+            "ja": "桂一枚で詰みです。覚えよう：穴熊は、ふたをしてから戦う。",
+            "en": "One knight, checkmate. Remember: close the lid before you fight."
+          },
+          "marks": {
+            "arrows": [
+              "2c1a"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6b2b",
+            "3a2b"
+          ],
+          "text": {
+            "ja": "竜で飛びこむと、銀に取られてふたまで閉まります。竜は遠くから見張らせましょう。",
+            "en": "If the dragon jumps in, the silver takes it and closes the lid. Let the dragon watch from afar."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "振り飛車穴熊：右のすみに隠れる",
+        "en": "Ranging Rook Anaguma: hide in the right corner"
       },
       "side": "sente",
       "kind": "opening",
@@ -230,144 +302,279 @@
         {
           "moves": [
             "7g7f",
-            "4c4d",
-            "8h7g",
-            "8b4b",
-            "9i9h",
-            "5a6b",
-            "5i6h",
-            "6b7b",
-            "6h7h",
-            "7b8b",
-            "7h8h",
-            "7a7b",
-            "8h9i",
-            "3a3b",
-            "7i8h"
+            "3c3d",
+            "6g6f",
+            "8c8d",
+            "2h6h",
+            "7a6b",
+            "5i4h",
+            "5a4b",
+            "4h3h",
+            "4b3b",
+            "3h2h",
+            "6a5b"
           ],
           "text": {
-            "ja": "穴熊の途中まで組んだ形です。玉は隅に入り、八八に銀が上がっています。ここから、金の置き方を変えます。",
-            "en": "The Anaguma is partly built: the king is in the corner and a silver stands on 8h. The golds will be placed differently from here."
+            "ja": "飛車を左へ動かした人も、穴熊に組めます。玉は右のすみへ入ります。",
+            "en": "Players who move the rook to the left can build an Anaguma too. The king goes to the right corner."
           },
           "marks": {
-            "boxes": [
-              "9i",
-              "8h"
+            "arrows": [
+              "2h1i"
             ]
           }
         },
         {
           "moves": [
+            "1i1h",
+            "5c5d",
+            "2h1i",
+            "2b3c",
+            "3i2h"
+          ],
+          "ask": {
+            "ja": "すみの部屋を空けてください。",
+            "en": "Empty the corner room."
+          },
+          "asks": {
+            "2": {
+              "ja": "玉を部屋に入れてください。",
+              "en": "Take the king into the room."
+            },
+            "4": {
+              "ja": "入口に、銀でふたをしてください。",
+              "en": "Close the door with the silver."
+            }
+          },
+          "text": {
+            "ja": "ふたが閉まりました。手順は、左の穴熊と同じです。",
+            "en": "The lid is closed. The order is the same as on the left side."
+          },
+          "marks": {
+            "boxes": [
+              "1i",
+              "2h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3b2b",
+            "4i3i",
+            "1a1b",
+            "6i5h",
+            "2b1a",
+            "5h4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "ふたの銀を支える升へ、右の金を寄せてください。",
+              "en": "Slide the right gold to a square that supports the lid."
+            },
+            "5": {
+              "ja": "左の金も、右の金の近くまで寄せてください。",
+              "en": "Bring the left gold close to the right gold as well."
+            }
+          },
+          "text": {
+            "ja": "振り飛車穴熊の完成です。相手の玉も、向かいのすみに隠れました。",
+            "en": "Your Anaguma is complete. The other king is hiding in the opposite corner too."
+          },
+          "marks": {
+            "boxes": [
+              "1i",
+              "2h",
+              "3i",
+              "4h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ふたの銀を、すぐ後ろから支えている金をタップしてください。",
+              "en": "Tap the gold that supports the lid from right behind."
+            },
+            "squares": [
+              "3i"
+            ],
+            "done": {
+              "ja": "ふたを取られても、この金が取り返して閉め直します。",
+              "en": "If the lid is captured, this gold takes back and closes it again."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "美濃囲いなら玉が座る升をタップしてください。今は銀がいます。",
+              "en": "Tap the square where the king would sit in a Mino. A silver is there now."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "覚えよう：美濃の玉は２八。穴熊の玉は、その奥のすみ。",
+              "en": "Remember: a Mino king sits on 2h. An Anaguma king goes on into the corner."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "桂二枚でふたを開ける",
+        "en": "Two knights open the lid"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kng6/ls2+R4/p1ppsp1pp/1p2p1p2/2N6/2P4P1/PP1PPPP1P/2KG1S3/L1S4NL b Nr2b2gl 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は、ふたが閉まっています。あなたには竜と、桂が二枚あります。",
+            "en": "This time the lid is closed. You have a dragon and two knights."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を守っている、ふたの銀をタップしてください。",
+              "en": "Tap the silver that is the lid."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "この銀をどかせば、竜の力が玉のとなりまで届きます。",
+              "en": "Once this silver moves, your dragon’s power reaches the square beside the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*8c",
+            "8b8c"
+          ],
+          "ask": {
+            "ja": "持ち駒の桂で王手して、ふたの銀を誘い出してください。",
+            "en": "Drop your knight with check and lure the lid away."
+          },
+          "text": {
+            "ja": "銀が桂を取って、ふたが開きました。もう一枚の桂が待っています。",
+            "en": "The silver took the knight, and the lid is open. Your other knight is waiting."
+          },
+          "marks": {
+            "arrows": [
+              "5b8b"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7e8c"
+          ],
+          "ask": {
+            "ja": "盤の上の桂で銀を取り、とどめをさしてください。",
+            "en": "Take the silver with the knight on the board and finish it."
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：すみの玉には、桂がいちばんこわい。",
+            "en": "Checkmate. Remember: a king in the corner fears the knight most."
+          },
+          "marks": {
+            "arrows": [
+              "8c9a"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7e8c",
+            "8b8c"
+          ],
+          "text": {
+            "ja": "盤の上の桂から跳ねると、持ち駒の桂を打つ升がふさがります。先に打つほうを使いましょう。",
+            "en": "If the knight on the board jumps first, the square for your drop is taken. Drop first, then jump."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "松尾流穴熊：角の頭も守る",
+        "en": "Matsuo Anaguma: guard the bishop’s head too"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b",
+            "8h7g",
+            "7a7b",
+            "7h8h",
+            "3a3b",
+            "9i9h",
+            "4a5b",
+            "8h9i",
+            "3b4c",
+            "7i8h",
+            "6c6d"
+          ],
+          "text": {
+            "ja": "ふたまで閉まった局面です。角は前へ進めないので、印の歩がねらわれます。",
+            "en": "The lid is closed. A bishop cannot step forward, so the marked pawn in front of it is a target."
+          },
+          "marks": {
+            "boxes": [
+              "7f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "6g6f",
+            "7c7d",
+            "6i7h",
+            "5b6c",
+            "4i5h",
             "9c9d",
-            "6g6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "この穴熊では、右の金を６七まで運んで角の頭を守ります。その準備になる手はどれですか？",
-              "en": "In this Anaguma the right gold travels to ６七 to protect the head of the bishop. Which move prepares for that?"
-            }
-          },
-          "text": {
-            "ja": "▲６六歩。角の前に歩を並べ、金が前に出る場所を空けます。",
-            "en": "▲6六歩 lines a pawn beside the bishop and clears a square for a gold."
-          },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８八の銀も７七の角も、まだ金に支えられていません。一枚で両方に利かせるには、どこへ上げますか？",
-              "en": "Neither the silver on ８八 nor the bishop on ７七 has a gold behind it yet. Where does one gold support both?"
-            }
-          },
-          "text": {
-            "ja": "▲７八金。左の金を七八へ。玉と銀を斜めに支えます。",
-            "en": "▲7八金 puts the left gold on 7h, supporting king and silver diagonally."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "4i5h"
-          ],
-          "text": {
-            "ja": "▲５八金。右の金を上げます。",
-            "en": "▲5八金 lifts the right gold."
-          },
-          "marks": {
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
             "5h6g"
           ],
+          "ask": {
+            "ja": "右の金を、角のとなりに立たせる計画です。その席の歩を進めてください。",
+            "en": "The right gold will stand beside the bishop. Push the pawn off that seat."
+          },
           "asks": {
-            "1": {
-              "ja": "角の頭を狙う攻めに備えます。５八の守り駒を、角と７六の歩の両方に利く位置へ進めてください。",
-              "en": "Prepare for attacks on the head of the bishop. Advance the defender on ５八 to a square from which it covers both the bishop and the pawn on ７六."
+            "2": {
+              "ja": "左の金で、ふたの銀と角の両方を支えてください。",
+              "en": "Use the left gold to support both the lid and the bishop."
+            },
+            "6": {
+              "ja": "右の金を、空けておいた席へ上げてください。",
+              "en": "Raise the right gold to the seat you cleared."
             }
           },
           "text": {
-            "ja": "▲６七金。右の金を斜め前に出して、角の頭を支えます。ここが他の穴熊と違うところです。",
-            "en": "▲6七金 sends the right gold diagonally forward to support the bishop's head. This is what sets the style apart."
-          },
-          "marks": {
-            "boxes": [
-              "6g",
-              "7g"
-            ],
-            "last": "6g"
-          }
-        },
-        {
-          "moves": [
-            "1a1b",
-            "3i4h",
-            "9a9b",
-            "4h5i",
-            "8c8d",
-            "5i6h",
-            "2a1c",
-            "6h7i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "相手が攻めてこないなら、さらに固められます。右側に残る守り駒を、７九を目指して動かし始めてください。",
-              "en": "If the opponent does not attack, you can strengthen the castle further. Start moving the defender left on the right side toward ７九."
-            }
-          },
-          "text": {
-            "ja": "右の銀を、▲４八銀、▲５九銀、▲６八銀、▲７九銀と遠回りさせ、玉の後ろに据えます。銀が七九に入ると、堅さが一段と増します。",
-            "en": "The right silver goes the long way round, ▲4八銀, ▲5九銀, ▲6八銀, ▲7九銀, and settles behind the king. With a silver on 7i the shelter becomes much harder."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "text": {
-            "ja": "松尾流穴熊は、通常の穴熊で狙われやすい角頭を、六七の金でカバーした形です。さらに攻めの銀を七九へ引き寄せられれば、とても堅くなります。ただし、そこまで組むには手数がかかり、相手の攻めが早ければ間に合いません。じっくり戦う将棋で使います。",
-            "en": "Matsuo-style Anaguma covers the bishop's head, the usual target against a normal Anaguma, with a gold on 6g. If the attacking silver can also be pulled back to 7i it becomes extremely hard. Getting there takes many moves, so it fails against a fast attack and suits a patient game."
+            "ja": "角の前の歩に、金の守りがつきました。",
+            "en": "The pawn in front of the bishop now has a gold behind it."
           },
           "marks": {
             "boxes": [
@@ -375,299 +582,61 @@
               "6g"
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "ビッグ4：金銀四枚の最も堅い穴熊",
-        "en": "Big 4: the hardest Anaguma with four pieces"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "ビッグ4は、金二枚と銀二枚の四枚すべてを玉の近くにそろえた、最も堅い穴熊です。ここでは角交換から始め、銀を二枚とも玉の前に連れてきます。後手は居飛車のまま角交換に応じる想定です。",
-            "en": "Big 4 gathers both golds and both silvers next to the king, making the hardest Anaguma. The game opens with a bishop trade, and then both silvers are brought in front of the king. Gote accepts the trade and stays Static Rook."
-          },
-          "marks": {
-            "boxes": [
-              "8g",
-              "7g",
-              "8h",
-              "7h"
-            ]
-          }
         },
         {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "最初に角を交換して、銀を前へ出しやすくします。そのために筋を通す手はどれですか？",
-            "en": "An early bishop trade will make it easier to bring the silvers up. Which move opens the line for it?"
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "3c3d",
-            "8h2b+"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手も角道を開け、角どうしが向かい合いました。計画どおり角を手持ちにするには、どう指しますか？",
-              "en": "Gote has opened the diagonal too, and the bishops face each other. How do you follow the plan and get a bishop in hand?"
-            }
-          },
-          "text": {
-            "ja": "▲２二角成で後手の角を取りました。先手の馬が２二に残り、８八は空いています。先手だけが持ち角を得た段階で、後手の銀による取り返しは次の手です。",
-            "en": "▲2二角成 captures Gote's bishop. Sente's promoted bishop remains on 2b and 8h is empty. Only Sente has a bishop in hand so far; Gote's silver recapture comes next."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "2b"
-          }
-        },
-        {
-          "moves": [
-            "3a2b",
-            "7i8h"
-          ],
-          "marks": {
-            "boxes": [
-              "7i",
-              "8g"
-            ],
-            "last": "8h"
-          },
-          "text": {
-            "ja": "△２二銀で馬が取られ、双方に持ち角ができました。先手は▲８八銀と上がります。相手も角を打てるので、先に銀と金を整え、打ち込まれる隙を作らないようにします。",
-            "en": "△2二銀 recaptures the promoted bishop, giving both players a bishop in hand. Sente plays ▲8八銀. Gote can drop a bishop too, so Sente develops the silver and gold first and leaves no holes for a drop."
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "8h7g",
-            "9c9d",
-            "6i7h"
-          ],
-          "marks": {
-            "boxes": [
-              "7g",
-              "7h",
-              "8g"
-            ],
-            "last": "7h"
-          },
-          "text": {
-            "ja": "▲７七銀と▲７八金で、角がいなくなった８筋を受けます。８七の歩はまだ動かさずにおきます。早く突くと、空いた８七へ角を打たれてしまいます。",
-            "en": "▲7七銀 and ▲7八金 look after the eighth file now that the bishop is gone. The pawn on 8g stays at home for now, because pushing it early would leave a hole for a bishop drop on 8g."
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5i6h",
-            "7a6b",
-            "6h7i",
-            "5c5d"
-          ],
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "5d"
-          },
-          "text": {
-            "ja": "玉は▲６八玉、▲７九玉と、金銀の壁の後ろを通って左へ向かいます。",
-            "en": "The king heads left behind the wall of gold and silver with ▲6八玉 and ▲7九玉."
-          }
-        },
-        {
-          "moves": [
-            "4i5h",
-            "6b5c",
-            "5h6h"
-          ],
-          "marks": {
-            "boxes": [
-              "6h",
-              "7h"
-            ],
-            "last": "6h"
-          },
-          "text": {
-            "ja": "▲５八金、▲６八金と右の金も寄せます。玉が隅へ入るまでに、中央への角打ちに備えておくためです。",
-            "en": "The other gold comes over too, ▲5八金 and ▲6八金, so that the center is ready for a bishop drop before the king goes into the corner."
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "7i8h",
-            "6a5b",
-            "9i9h",
-            "2c2d",
-            "8h9i"
-          ],
-          "asks": {
-            "3": {
-              "ja": "玉は８八まで来ました。もう一歩深く入れるために、隅を空けてください。",
-              "en": "The king has reached 8h. Empty the corner so that it can go one step deeper."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9i"
-          },
-          "text": {
-            "ja": "▲８八玉と上がり、▲９八香で隅を空けて、▲９九玉と入ります。",
-            "en": "The king steps up to ▲8八玉, ▲9八香 empties the corner, and ▲9九玉 goes in."
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "7g8h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は隅に入りましたが、斜め前の升が開いています。前へ出ていた守り駒を戻してふさいでください。",
-              "en": "The king is in the corner, but the square diagonally in front of it is open. Bring back a defender that went ahead and close it."
-            }
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          },
-          "text": {
-            "ja": "▲８八銀。銀を引いて、玉の斜め前をふさぎます。",
-            "en": "▲8八銀 drops the silver back and closes the square diagonally in front of the king."
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "2g2f",
-            "1a1b",
-            "8g8f",
+            "8a7c",
+            "4h5g",
             "8c8d",
-            "8h8g"
-          ],
-          "marks": {
-            "boxes": [
-              "8g"
-            ],
-            "last": "8g"
-          },
-          "text": {
-            "ja": "▲２六歩と飛車先を一つ伸ばしてから、▲８六歩、▲８七銀と進めます。玉の周りが固まったので、銀を玉の前へ出しても隙ができにくくなりました。",
-            "en": "Sente plays ▲2六歩 and then ▲8六歩 and ▲8七銀. The area around the king is firm now, so the silver can go in front of it without leaving a serious hole."
-          }
-        },
-        {
-          "moves": [
-            "8a9c",
-            "7h8h"
+            "5g6h",
+            "4c5d",
+            "6h7i"
           ],
           "asks": {
             "1": {
-              "ja": "銀が前へ出たため、玉の斜め前がまた開いています。近くの金でふさいでください。",
-              "en": "The silver has moved up, and the square diagonally in front of the king is open again. Close it with the nearby gold."
+              "ja": "相手はまだ攻めてきません。右の銀も、玉のほうへ呼んでください。",
+              "en": "No attack yet. Call the right silver over to the king as well."
+            },
+            "5": {
+              "ja": "銀を下の段へ引いて、ふたの銀を後ろから支えてください。",
+              "en": "Drop the silver to the bottom row, where it supports the lid from behind."
             }
           },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          },
           "text": {
-            "ja": "▲８八金。金を横へ動かして、玉の斜め前を固めます。",
-            "en": "▲8八金 slides the gold sideways to seal the diagonal in front of the king."
-          }
-        },
-        {
-          "moves": [
-            "4b3a",
-            "6h7h"
-          ],
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          },
-          "text": {
-            "ja": "▲７八金と、もう一枚の金も並べます。",
-            "en": "▲7八金 puts the other gold beside it."
-          }
-        },
-        {
-          "moves": [
-            "2a1c",
-            "3i4h",
-            "1d1e",
-            "4h5i",
-            "2b2c",
-            "5i6h",
-            "3a2b",
-            "6h7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "金二枚と銀一枚が集まりました。最後の一枚を７七まで運ぶ遠回りを始めてください。",
-              "en": "Two golds and one silver are in place. Start the roundabout trip that takes the last piece to ７七."
-            }
+            "ja": "松尾流穴熊の完成です。金銀四枚が、玉を守っています。",
+            "en": "Matsuo Anaguma is complete. Four golds and silvers guard the king."
           },
           "marks": {
             "boxes": [
-              "8g",
-              "7g",
               "8h",
-              "7h"
-            ],
-            "last": "7g"
-          },
-          "text": {
-            "ja": "右の銀を、▲４八銀、▲５九銀、▲６八銀と遠回りさせ、▲７七銀と出ます。これでビッグ4の完成です。",
-            "en": "The right silver takes the long way, ▲4八銀, ▲5九銀, ▲6八銀, and comes out to ▲7七銀. Big 4 is complete."
+              "7h",
+              "7i",
+              "6g"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "金８八・７八、銀８七・７七が玉の近くへ集まりました。先手には飛車や桂・香・歩に加え、持ち角も残っています。ただし金銀四枚は守りに使っているため、攻めに参加できる駒と、その間の玉の安全を合わせて考えます。完成した名前だけで優勢とは判断できません。",
-            "en": "Golds on 8h and 7h and silvers on 8g and 7g gather near the king. Sente still has a bishop in hand as well as the rook, knights, lances and pawns. With all four golds and silvers committed to defense, consider the available attackers together with the king's safety. Completing a named castle alone does not establish an advantage."
-          },
-          "marks": {
-            "boxes": [
-              "6g",
-              "6h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の前の歩を守っている金をタップしてください。",
+              "en": "Tap the gold that protects the pawn in front of the bishop."
+            },
+            "squares": [
+              "6g"
+            ],
+            "done": {
+              "ja": "覚えよう：松尾流は、金が角の頭を守る穴熊。",
+              "en": "Remember: in a Matsuo Anaguma, a gold guards the bishop’s head."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀冠穴熊：左美濃から潜る穴熊",
-        "en": "Gin Kanmuri Anaguma: diving from Left Mino"
+        "ja": "銀冠穴熊：冠のまま、すみへ",
+        "en": "Silver Crown Anaguma: keep the crown, go to the corner"
       },
       "side": "sente",
       "kind": "opening",
@@ -676,8 +645,10 @@
         {
           "moves": [
             "7g7f",
+            "3c3d",
+            "2g2f",
             "4c4d",
-            "9g9f",
+            "3i4h",
             "8b4b",
             "5i6h",
             "5a6b",
@@ -690,89 +661,238 @@
             "7h8h",
             "3a3b",
             "7i7h",
-            "9c9d",
+            "3b4c",
             "8g8f",
-            "1c1d",
+            "4a5b",
             "7h8g",
-            "2c2d",
+            "6c6d",
             "6i7h",
-            "6a5b",
+            "5b6c",
             "5h6h"
           ],
           "text": {
-            "ja": "左美濃から銀冠に組んだ形です。角道は開いたままで、銀が角の頭を覆っています。ここから玉を隅へ潜らせます。",
-            "en": "This is Left Mino converted into Gin Kanmuri, with the bishop line open and a silver covering the bishop's head. The king now dives into the corner."
+            "ja": "「銀冠」の局面です。玉の頭の上に銀がいて、金二枚が横に並んでいます。",
+            "en": "This is a Silver Crown: a silver above the king’s head and two golds in a row beside it."
           },
           "marks": {
             "boxes": [
               "8g",
-              "9i"
+              "7h",
+              "6h"
             ]
           }
         },
         {
           "moves": [
-            "1a1b",
-            "9i9h"
+            "9c9d",
+            "9g9f",
+            "7c7d",
+            "9i9h",
+            "8a7c",
+            "8h9i"
           ],
           "asks": {
-            "1": {
-              "ja": "銀冠のままでも戦えますが、玉をもう一段遠くへ移します。隅を使えるようにする準備はどれですか？",
-              "en": "The Gin Kanmuri can already fight, but the king will move one step farther away. Which move prepares the corner?"
+            "3": {
+              "ja": "玉をもう一段深く隠します。すみの部屋を空けてください。",
+              "en": "Hide the king one step deeper. Empty the corner room."
+            },
+            "5": {
+              "ja": "玉を部屋に入れてください。",
+              "en": "Take the king into the room."
             }
           },
           "text": {
-            "ja": "▲９八香。香を一つ上げて、九九を空けます。",
-            "en": "▲9八香 lifts the lance and empties 9i."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9h"
+            "ja": "玉が入りました。でも、玉のいた升が開いたままです。",
+            "en": "The king is in. But the square it left is wide open."
           }
         },
         {
           "moves": [
-            "9a9b",
-            "8h9i"
+            "8c8d",
+            "7h8h",
+            "1c1d",
+            "6h7h"
           ],
           "asks": {
             "1": {
-              "ja": "８八にいる玉へは、まだ上や横から攻めが届きます。香を上げた意味を生かして囲いを仕上げてください。",
-              "en": "Attacks from above and the side can still reach the king on ８八. Complete the castle by making use of the raised lance."
+              "ja": "となりの金で、玉のいた升にふたをしてください。",
+              "en": "Use the nearest gold to close the square the king left."
+            },
+            "3": {
+              "ja": "もう一枚の金も、あとに続けて寄せてください。",
+              "en": "Let the other gold follow."
             }
           },
           "text": {
-            "ja": "▲９九玉。玉が隅に入って、銀冠穴熊の完成です。",
-            "en": "▲9九玉 puts the king in the corner and completes Gin Kanmuri Anaguma."
+            "ja": "銀冠穴熊の完成です。ふたの役は、銀ではなく金がしています。",
+            "en": "Silver Crown Anaguma is complete. Here a gold, not a silver, is the lid."
           },
           "marks": {
             "boxes": [
               "9i",
+              "8h",
+              "7h",
               "8g"
-            ],
-            "last": "9i"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "銀は８七、玉は９九にいます。この図では８八が空いており、玉は▲８八玉と動けます。あとで８八へ金や銀を足すと、その逃げ道は自分の駒で埋まります。囲いを固める前後で、玉の動けるマスも確認してください。",
-            "en": "The silver is on 8g and the king on 9i. In this position 8h is empty, and the king can move there with ▲8八玉. Adding a gold or silver on 8h later would occupy that escape square. Check the king’s available squares as you reinforce the castle."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "9h"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "冠のまま残っている銀をタップしてください。",
+              "en": "Tap the silver that is still the crown."
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "覚えよう：銀冠穴熊は、上に銀の冠、ふたは金。",
+              "en": "Remember: Silver Crown Anaguma has a silver crown above and a gold as the lid."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "矢倉穴熊：矢倉からさらに隅へ",
-        "en": "Yagura Anaguma: from Yagura into the corner"
+        "ja": "ビッグ４：金銀四枚の壁",
+        "en": "Big Four: a wall of four"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "4i5h",
+            "7b8b",
+            "8h7g",
+            "7a7b",
+            "7h8h",
+            "3a3b",
+            "7i7h",
+            "3b4c",
+            "8g8f",
+            "4a5b",
+            "7h8g",
+            "6c6d",
+            "6i7h",
+            "5b6c",
+            "5h6h",
+            "9c9d",
+            "9g9f",
+            "7c7d",
+            "9i9h",
+            "8a7c",
+            "8h9i",
+            "8c8d",
+            "7h8h",
+            "1c1d",
+            "6h7h"
+          ],
+          "text": {
+            "ja": "銀冠穴熊の局面です。右の銀まで、玉のそばに呼んでしまいます。",
+            "en": "This is a Silver Crown Anaguma. Now even the right silver comes to the king."
+          },
+          "marks": {
+            "boxes": [
+              "4h"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7b8c",
+            "5g5f",
+            "6a7b",
+            "7g5i",
+            "1d1e",
+            "4h5g",
+            "2b3c",
+            "5g6h",
+            "4b6b",
+            "6h7g"
+          ],
+          "asks": {
+            "3": {
+              "ja": "右の銀の席に、角がいます。下の段まで引いて空けてください。",
+              "en": "The bishop sits on the right silver’s seat. Pull it back to the bottom row."
+            },
+            "5": {
+              "ja": "右の銀を、左へ向けて出発させてください。",
+              "en": "Send the right silver off toward the left."
+            },
+            "9": {
+              "ja": "角のいた席に、銀を着けてください。",
+              "en": "Seat the silver where the bishop was."
+            }
+          },
+          "text": {
+            "ja": "ビッグ４の完成です。銀二枚と金二枚が、四角い壁になりました。",
+            "en": "Big Four is complete. Two silvers and two golds form a square wall."
+          },
+          "marks": {
+            "boxes": [
+              "8g",
+              "7g",
+              "8h",
+              "7h"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "四角い壁になった四枚を、全部タップしてください。",
+              "en": "Tap all four pieces of the square wall."
+            },
+            "squares": [
+              "7g",
+              "7h",
+              "8g",
+              "8h"
+            ],
+            "done": {
+              "ja": "名前の「４」は、この四枚のことです。",
+              "en": "These four gave the castle its name."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "攻めに残った、飛車と角をタップしてください。",
+              "en": "Tap the rook and the bishop. They are all that is left to attack."
+            },
+            "squares": [
+              "2h",
+              "5i"
+            ],
+            "done": {
+              "ja": "覚えよう：ビッグ４は守りが四枚。攻めは飛車と角が頼り。",
+              "en": "Remember: Big Four has four guards. The attack rests on rook and bishop."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "矢倉穴熊：壁の後ろですみへ",
+        "en": "Yagura Anaguma: slip behind the wall"
       },
       "side": "sente",
       "kind": "opening",
@@ -783,686 +903,324 @@
             "7g7f",
             "8c8d",
             "7i6h",
+            "3c3d",
+            "6g6f",
+            "7a6b",
+            "5g5f",
+            "5c5d",
+            "3i4h",
+            "3a4b",
+            "4i5h",
             "4a3b",
             "6i7h",
-            "9c9d",
-            "4i5h",
-            "1c1d",
+            "5a4a",
             "5i6i",
-            "7a6b",
-            "6g6f",
-            "5c5d",
-            "6h7g",
-            "6b5c",
+            "7c7d",
             "5h6g",
-            "5a4b",
-            "8h7i",
             "6a5b",
-            "7i6h"
+            "6h7g",
+            "4b3c",
+            "8h7i",
+            "2b3a",
+            "3g3f",
+            "4c4d",
+            "7i6h",
+            "3a4b"
           ],
           "text": {
-            "ja": "矢倉を組む途中の形です。金銀の壁ができていて、玉は六九、角は六八にいます。ここから玉を、八八ではなく九九へ運びます。",
-            "en": "A Yagura under construction: the wall of gold and silver stands, with the king on 6i and the bishop on 6h. The king will go to 9i rather than 8h."
+            "ja": "矢倉の壁ができた局面です。印の銀と金が、前を守っています。",
+            "en": "A Yagura wall is standing. The marked silver and gold guard the front."
           },
           "marks": {
             "boxes": [
-              "6i",
-              "9i"
+              "7g",
+              "6g"
             ]
           }
         },
         {
           "moves": [
-            "2c2d",
-            "9i9h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "矢倉の壁はもうできています。玉を８八で止めず、隅まで入れるなら、先に何を動かしますか？",
-              "en": "The Yagura wall is already standing. If the king is not going to stop on ８八 but continue into the corner, what moves first?"
-            }
-          },
-          "text": {
-            "ja": "▲９八香。香を上げて、隅を空けます。",
-            "en": "▲9八香 lifts the lance to open the corner."
-          },
-          "marks": {
-            "boxes": [
-              "9i"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
+            "9i9h",
+            "4a3a",
             "6i7i",
-            "1a1b",
+            "3a2b",
             "7i8h",
-            "8a9c",
+            "5b4c",
             "8h9i"
           ],
+          "ask": {
+            "ja": "玉を、壁の後ろのすみまで運びます。先に部屋を空けてください。",
+            "en": "The king will go to the corner behind the wall. Empty the room first."
+          },
           "asks": {
-            "5": {
-              "ja": "玉は８八まで来て、矢倉の定位置に着きました。ここからもう一歩深く入れてください。",
-              "en": "The king has come to ８八, its usual place in a Yagura. Take it one step deeper."
+            "6": {
+              "ja": "ここで止まれば矢倉です。もう一歩、奥へ入れてください。",
+              "en": "Stop here and it is a Yagura. Take one more step inside."
             }
           },
           "text": {
-            "ja": "玉を、▲７九玉、▲８八玉と進め、▲９九玉と隅へ入れます。矢倉の壁を残したまま、玉だけが隅に潜りました。",
-            "en": "The king goes ▲7九玉, ▲8八玉 and into the corner with ▲9九玉. The Yagura wall stays, and only the king dives in."
+            "ja": "玉がすみに入りました。でも、部屋の入口が開いています。",
+            "en": "The king is in the corner. But the door is open."
+          }
+        },
+        {
+          "moves": [
+            "9c9d",
+            "7g8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "壁の銀を一つ引いて、ふたをしてください。",
+              "en": "Pull the silver back from the wall and close the lid."
+            }
+          },
+          "text": {
+            "ja": "矢倉穴熊の完成です。壁の銀が、そのままふたになりました。",
+            "en": "Yagura Anaguma is complete. The silver from the wall is now the lid."
           },
           "marks": {
             "boxes": [
               "9i",
-              "9h",
-              "7h"
-            ],
-            "last": "9i"
-          }
-        },
-        {
-          "text": {
-            "ja": "矢倉穴熊は、相居飛車の持久戦で使う穴熊です。矢倉の前の壁があるので、居飛車穴熊より上からの攻めに強くなっています。八八へ銀を寄せればさらに堅くなります。弱点は、組むのに時間がかかることと、囲いが崩れたときの粘りがないことです。",
-            "en": "Yagura Anaguma is used in long Static Rook mirror games. The Yagura wall in front makes it stronger against attacks from above than the plain Anaguma, and a silver on 8h hardens it more. The weaknesses are the time to build and the lack of staying power once it is broken."
-          },
-          "marks": {
-            "boxes": [
-              "8h",
-              "7i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "振り飛車穴熊：右の隅に潜る",
-        "en": "Ranging Rook Anaguma: diving into the right corner"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "振り飛車穴熊は、飛車を振ってから、玉を右の隅へ潜らせる穴熊です。玉は一九に入り、周りを金銀で固めます。後手は居飛車のまま駒組みする想定です。",
-            "en": "Ranging Rook Anaguma swings the rook first and then tucks the king into the right corner on 1i. Gold and silver surround it. Gote builds a Static Rook setup."
-          },
-          "marks": {
-            "boxes": [
-              "1i",
-              "1h",
-              "2h"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "4g4f"
-          ],
-          "ask": {
-            "ja": "右側の囲いでは、右の金を４七へ上げます。その升を先に空ける手はどれですか？",
-            "en": "In this castle on the right, the right gold goes to ４七. Which move clears that square in advance?"
-          },
-          "text": {
-            "ja": "▲４六歩。金が上がる四七を空けます。",
-            "en": "▲4六歩 empties 4g for a gold."
-          },
-          "marks": {
-            "boxes": [
-              "4g"
-            ],
-            "last": "4f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "7g7f"
-          ],
-          "marks": {
-            "last": "7f"
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けて、△８五歩に▲７七角と受けられるようにします。飛車を動かした後も、左側は角が守ります。",
-            "en": "▲7六歩 opens the bishop line, so that △8五歩 can be met by ▲7七角. The bishop will look after the left side once the rook has moved."
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "2h6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉を右へ運ぶ道に大駒がいます。左から四つ目の筋へ移し、攻めと守りの場所を分けてください。",
-              "en": "A major piece stands on the king's route to the right. Move it to the fourth file from the left to separate attack from defense."
-            }
-          },
-          "text": {
-            "ja": "▲６八飛。飛車を四間に振ります。飛車がいた二八が、玉の通り道になります。",
-            "en": "▲6八飛 swings the rook to the fourth file. The vacated 2h becomes a stop on the king's path."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "5i4h",
-            "1c1d",
-            "4h3h",
-            "7a6b",
-            "3h2h"
-          ],
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          },
-          "text": {
-            "ja": "玉を右へ、▲４八玉、▲３八玉、▲２八玉と運びます。",
-            "en": "The king walks right, ▲4八玉, ▲3八玉, ▲2八玉."
-          }
-        },
-        {
-          "moves": [
-            "3c3d",
-            "6g6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手が角道を開け、いつでも角を交換できるようになりました。玉はまだ移動の途中です。先に何をしておきますか？",
-              "en": "Gote has opened the bishop line and can trade at any moment. Your king is still on the move. What do you take care of first?"
-            }
-          },
-          "marks": {
-            "last": "6f",
-            "boxes": [
-              "6f"
-            ]
-          },
-          "text": {
-            "ja": "△３四歩で角どうしが向かい合いました。▲６六歩と止めます。玉を隅へ運ぶ途中で角を交換されると、離れた駒の間に角を打ち込まれるからです。",
-            "en": "△3四歩 sets the bishops against each other, and ▲6六歩 closes the line. If the bishops were traded while the king is still on its way to the corner, Gote could drop one among the scattered pieces."
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "1i1h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉が２八まで来ました。さらに右の隅へ入れるための準備はどれですか？",
-              "en": "The king has come to ２八. Which move prepares for it to go farther, into the right corner?"
-            }
-          },
-          "text": {
-            "ja": "▲１八香。香を一つ上げて、一九を空けます。",
-            "en": "▲1八香 lifts the lance and empties 1i."
-          },
-          "marks": {
-            "boxes": [
-              "1i"
-            ],
-            "last": "1h"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "2h1i"
-          ],
-          "text": {
-            "ja": "▲１九玉。玉が隅に入りました。",
-            "en": "▲1九玉 puts the king in the corner."
-          },
-          "marks": {
-            "boxes": [
-              "1i"
-            ],
-            "last": "1i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "3i2h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "隅の玉の斜め前が開いています。右側に残る守り駒でふたをしてください。",
-              "en": "The square diagonally in front of the cornered king is open. Cover it with a defender that remains on the right."
-            }
-          },
-          "text": {
-            "ja": "▲２八銀。銀を上げて、玉にふたをします。",
-            "en": "▲2八銀 lifts the silver and caps the king."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "4i3i"
-          ],
-          "asks": {
-            "1": {
-              "ja": "ふたの役をする２八の銀を、下の段から支えます。右の金をどう使いますか？",
-              "en": "The silver on ２八 serves as the lid and needs support from the bottom rank. How do you use the right gold?"
-            }
-          },
-          "text": {
-            "ja": "▲３九金。金を横へ寄せます。",
-            "en": "▲3九金 slides a gold across."
-          },
-          "marks": {
-            "boxes": [
-              "3i"
-            ],
-            "last": "3i"
-          }
-        },
-        {
-          "moves": [
-            "2c2d",
-            "6i5h",
-            "9a9b",
-            "5h4g"
-          ],
-          "text": {
-            "ja": "左の金は、▲５八金、▲４七金と上げ、玉の頭を支えます。振り飛車穴熊の完成です。",
-            "en": "The left gold goes ▲5八金, ▲4七金 and supports the head of the king, completing Ranging Rook Anaguma."
-          },
-          "marks": {
-            "boxes": [
-              "4g",
-              "3i",
-              "2h",
-              "1h"
-            ],
-            "last": "4g"
-          }
-        },
-        {
-          "text": {
-            "ja": "振り飛車穴熊は、美濃囲いよりずっと堅く、玉が隅の奥にいて王手がかかりにくい囲いです。ただし、組むのに手数がかかり、そのあいだに攻められると危険です。相手に銀冠を作られ、上から押さえ込まれる作戦にも弱いとされます。組む前に攻める手と、端攻めに注意します。",
-            "en": "Ranging Rook Anaguma is far harder than Mino, and the king deep in the corner is hard to check. It takes many moves, so an early attack is dangerous, and it is said to be weak against a Gin Kanmuri plan that clamps down from above. Watch for attacks before it is finished and for edge attacks."
-          },
-          "marks": {
-            "boxes": [
-              "1g",
-              "4f"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "ミレニアム囲い：桂の下にもぐる穴熊",
-        "en": "Millennium castle: the king hides beside the knight"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "ミレニアム囲いは、玉を香の下ではなく八九に置き、桂馬を七七へ跳ねた穴熊です。藤井システムへの対策として、二〇〇〇年ごろによく指されました。玉を相手の角の筋から外せるのが長所です。",
-            "en": "The Millennium castle puts the king on 8i beside the lance rather than in the corner under it, and the knight jumps to 7g. It was popular around the year 2000 against the Fujii System. Its merit is keeping the king off the opponent's bishop line."
-          },
-          "marks": {
-            "boxes": [
-              "8i",
-              "7g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "玉が８九へ入るまでに、角も桂も左側から動きます。まず角の道を開く手はどれですか？",
-            "en": "Before the king reaches ８九, both the bishop and the knight must leave the left side. Which move opens the bishop's path first?"
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "8h6f"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８八を空けるだけでなく、桂が跳ねる７七も空けておきます。角はどこへ動かしますか？",
-              "en": "Besides vacating ８八, you want to leave ７七 free for the knight. Where does the bishop go?"
-            }
-          },
-          "text": {
-            "ja": "▲６六角。角を斜め前に出します。玉を入れるための、八八の空きもできます。",
-            "en": "▲6六角 sends the bishop diagonally forward. It also frees 8h for the castle."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "6f"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "8i7g"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の最終地点は８九です。そこにいる駒を囲いの前で働かせ、場所を空けてください。",
-              "en": "The king's final square is ８九. Put the piece standing there to work in front of the castle and free the space."
-            }
-          },
-          "text": {
-            "ja": "▲７七桂。桂馬を跳ねて、八九を空けます。玉が入る場所です。",
-            "en": "▲7七桂 jumps the knight and empties 8i, the king's home."
-          },
-          "marks": {
-            "boxes": [
-              "8i",
-              "7g"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "7i8h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "８九に入る玉の頭上を、あらかじめ守り駒でふさいでおきます。左側のどの駒を使いますか？",
-              "en": "Cover the square above ８九 with a defender before the king moves in. Which piece on the left do you use?"
-            }
-          },
-          "text": {
-            "ja": "▲８八銀。銀を上げます。",
-            "en": "▲8八銀 lifts the silver."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "5i6h",
-            "7a6b",
-            "6h7h",
-            "5c5d",
-            "7h8i"
-          ],
-          "text": {
-            "ja": "玉を、▲６八玉、▲７八玉と進めて、▲８九玉と入れます。",
-            "en": "The king goes ▲6八玉, ▲7八玉 and enters 8i with ▲8九玉."
-          },
-          "marks": {
-            "boxes": [
-              "8i"
-            ],
-            "last": "8i"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
-            "6i7h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉が深い位置に入りました。玉の斜め前を固め、８八の銀も横から支える手はどれですか？",
-              "en": "The king has settled deep in the castle. Which move strengthens the square diagonally in front of it and supports the silver on ８八 from the side?"
-            }
-          },
-          "text": {
-            "ja": "▲７八金。金を上げます。",
-            "en": "▲7八金 lifts a gold."
-          },
-          "marks": {
-            "boxes": [
-              "7h"
-            ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "4i5i",
-            "6a5b",
-            "5i6i",
-            "2c2d",
-            "6i7i"
-          ],
-          "text": {
-            "ja": "右の金を、▲５九金、▲６九金、▲７九金と下の段で寄せます。",
-            "en": "The other gold slides along the bottom rank, ▲5九金, ▲6九金, ▲7九金."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "9a9b",
-            "3i4h",
-            "1a1b",
-            "4h5i",
-            "8a9c",
-            "5i6h"
-          ],
-          "text": {
-            "ja": "右の銀を、▲４八銀、▲５九銀、▲６八銀と回して、完成です。",
-            "en": "The right silver goes ▲4八銀, ▲5九銀, ▲6八銀, completing the castle."
-          },
-          "marks": {
-            "boxes": [
               "8h",
               "7h",
-              "6h",
-              "7i"
-            ],
-            "last": "6h"
+              "6g"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "ミレニアム囲いは、普通の穴熊より堅さでは劣りますが、玉が相手の角の筋から外れているのが利点です。藤井システムの角の攻めに強く、桂馬が囲いの前に出て守りに加わります。弱点は、玉の横に空きができることです。端からの攻めと、桂馬が取られる展開に注意が要ります。",
-            "en": "The Millennium castle is not as hard as an ordinary Anaguma, but the king is off the opponent's bishop line. It holds up against the bishop attacks of the Fujii System, and the knight in front helps the guard. The weakness is the gap beside the king; watch for edge attacks and for the knight being captured."
-          },
-          "marks": {
-            "boxes": [
-              "9h",
-              "7g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "壁に残って、前を守っている金をタップしてください。",
+              "en": "Tap the gold that stayed in the wall to guard the front."
+            },
+            "squares": [
+              "6g"
+            ],
+            "done": {
+              "ja": "覚えよう：矢倉穴熊は、銀が引いてふた、金は前に残る。",
+              "en": "Remember: in a Yagura Anaguma the silver drops back as the lid and a gold stays in front."
+            }
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "串カツ囲い：香の上に玉を置く",
-        "en": "Kushikatsu castle: the king above the lance"
+        "ja": "ミレニアム囲い：桂のいた升に玉",
+        "en": "Millennium castle: the king on the knight’s square"
       },
       "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b"
+          ],
           "text": {
-            "ja": "串カツ囲いは、居飛車穴熊の玉と香の上下を入れ替えた形です。玉が香の真上に乗る姿を、串に刺した具に見立てて、この名がつきました。玉は相手の角の利きに入りません。",
-            "en": "The Kushikatsu castle swaps the positions of king and lance from the Static Rook Anaguma. The king sitting above the lance looks like food on a skewer, which is the name. The king stays out of the opponent's bishop line."
+            "ja": "矢印は、相手の角の通り道です。すみの玉はこの線の上なので、一つとなりに隠れる工夫です。",
+            "en": "The arrow is the enemy bishop’s path. A corner king sits on that line, so this castle hides one square beside it."
+          },
+          "marks": {
+            "arrows": [
+              "2b9i"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "8h6f",
+            "7a7b",
+            "8i7g",
+            "3a3b",
+            "7i8h"
+          ],
+          "ask": {
+            "ja": "角をどかします。このあと桂が跳ねるので、その行き先もふさがない升へ出してください。",
+            "en": "Move the bishop out. A knight will jump next, so do not block its square either."
+          },
+          "asks": {
+            "2": {
+              "ja": "桂を跳ねて、玉の部屋を空けてください。",
+              "en": "Jump with the knight to empty the king’s room."
+            },
+            "4": {
+              "ja": "部屋の真上に、左の銀を置いてください。",
+              "en": "Put the left silver right above the room."
+            }
+          },
+          "text": {
+            "ja": "桂が前へ出て、天井に銀がつきました。",
+            "en": "The knight is out in front and a silver forms the ceiling."
           },
           "marks": {
             "boxes": [
-              "9h",
+              "8h",
+              "7g"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "3b4c",
+            "7h8i",
+            "4a5b",
+            "6i7i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉を、空いた部屋に入れてください。",
+              "en": "Take the king into the empty room."
+            },
+            "3": {
+              "ja": "左の金を寄せて、部屋の横をふさいでください。",
+              "en": "Slide the left gold over to close the side of the room."
+            }
+          },
+          "text": {
+            "ja": "ミレニアム囲いの完成です。二〇〇〇年ごろに流行したので、この名前です。",
+            "en": "The Millennium castle is complete. It was popular around the year 2000, hence the name."
+          },
+          "marks": {
+            "boxes": [
+              "8i",
+              "8h",
+              "7i",
+              "7g"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉に部屋をゆずって、前へ出た桂をタップしてください。",
+              "en": "Tap the knight that gave its room to the king."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "覚えよう：ミレニアムは、桂を跳ねて、その跡に玉。",
+              "en": "Remember: Millennium means the knight jumps and the king takes its place."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "串カツ囲い：香の上に玉",
+        "en": "Kushikatsu castle: the king on top of the lance"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d",
+            "2g2f",
+            "4c4d",
+            "3i4h",
+            "8b4b",
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "8h7g",
+            "7b8b",
+            "7h8h",
+            "7a7b"
+          ],
+          "text": {
+            "ja": "穴熊では、香が上で玉が下でした。今度は、その上下を逆にします。",
+            "en": "In an Anaguma the lance is above and the king below. This time you turn that upside down."
+          },
+          "marks": {
+            "boxes": [
               "9i"
             ]
           }
         },
         {
           "moves": [
-            "7g7f"
-          ],
-          "ask": {
-            "ja": "玉は香の真上に収まります。その途中の８八にいる角を、動けるようにする手はどれですか？",
-            "en": "The king will settle right above the lance. Which move lets the bishop on ８八, which stands on the way, get moving?"
-          },
-          "text": {
-            "ja": "▲７六歩。角道を開けます。",
-            "en": "▲7六歩 opens the bishop line."
-          },
-          "marks": {
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "8h7g"
-          ],
-          "text": {
-            "ja": "▲７七角。角を上げて、八八を空けます。",
-            "en": "▲7七角 lifts the bishop and empties 8h."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7g"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "5i6h",
-            "9c9d",
-            "6h7h",
-            "1c1d",
-            "7h8h",
-            "7a6b",
-            "8h9h"
-          ],
-          "text": {
-            "ja": "玉を、▲６八玉、▲７八玉、▲８八玉と進め、▲９八玉と、香の上に入れます。穴熊と違い、香を動かしません。",
-            "en": "The king goes ▲6八玉, ▲7八玉, ▲8八玉 and steps onto ▲9八玉 above the lance. Unlike Anaguma the lance stays put."
-          },
-          "marks": {
-            "boxes": [
-              "9h"
-            ],
-            "last": "9h"
-          }
-        },
-        {
-          "moves": [
-            "5c5d",
-            "7i8h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉は香の上に乗りましたが、横が空いています。左の銀を使って、すぐ隣を固めてください。",
-              "en": "The king sits on top of the lance, but its side is open. Use the left silver to guard the square right next to it."
-            }
-          },
-          "text": {
-            "ja": "▲８八銀。銀を玉の隣に上げます。",
-            "en": "▲8八銀 lifts the silver beside the king."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "moves": [
-            "6b5c",
+            "8h9h",
+            "3a3b",
+            "7i8h",
+            "3b4c",
             "6i7i"
           ],
+          "ask": {
+            "ja": "印の香は動かしません。玉を、香のすぐ上へ動かしてください。",
+            "en": "The marked lance stays. Move the king right above it."
+          },
           "asks": {
-            "1": {
-              "ja": "玉の隣に銀が着きました。その銀に斜め後ろから利く位置へ、もう一枚の守り駒を寄せてください。",
-              "en": "The silver is now next to the king. Bring another defender to a square that covers it from diagonally behind."
+            "2": {
+              "ja": "玉の横に、左の銀をつけてください。",
+              "en": "Put the left silver beside the king."
+            },
+            "4": {
+              "ja": "その銀を、下の段の金で支えてください。",
+              "en": "Support that silver with a gold on the bottom row."
             }
           },
           "text": {
-            "ja": "▲７九金。金を一つ左へ寄せます。",
-            "en": "▲7九金 shifts a gold one step left."
-          },
-          "marks": {
-            "boxes": [
-              "7i"
-            ],
-            "last": "7i"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "4i5h",
-            "6a5b",
-            "5h6h"
-          ],
-          "text": {
-            "ja": "右の金を、▲５八金、▲６八金と寄せて、完成です。",
-            "en": "The other gold goes ▲5八金, ▲6八金, finishing the castle."
+            "ja": "串カツ囲いの完成です。玉と香が、串に刺さったように縦に並びました。",
+            "en": "The Kushikatsu castle is complete. King and lance line up like food on a skewer."
           },
           "marks": {
             "boxes": [
               "9h",
+              "9i",
               "8h",
-              "7i",
-              "6h"
-            ],
-            "last": "6h"
+              "7i"
+            ]
           }
         },
         {
-          "text": {
-            "ja": "串カツ囲いは、穴熊より一手少ない手数で組めて、玉が角の筋に入りません。その代わり、端攻めに大変弱く、香が取られると玉が丸裸になります。実戦で見ることはほとんどありません。形としての違いを知っておく程度で十分です。",
-            "en": "The Kushikatsu castle takes one move fewer than Anaguma and the king never enters the bishop line. In exchange it is very weak against edge attacks: once the lance is taken the king is bare. It is almost never seen in real games, so it is enough to recognize the shape."
-          },
-          "marks": {
-            "boxes": [
-              "9i",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "穴熊なら玉が入る部屋に、今いる駒をタップしてください。",
+              "en": "Tap the piece that sits in the room an Anaguma king would use."
+            },
+            "squares": [
+              "9i"
+            ],
+            "done": {
+              "ja": "この香を取られると、玉の足元が空っぽになります。",
+              "en": "If this lance is captured, nothing is left under the king."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "穴熊より王手が近くなりました。玉のすぐ前の歩をタップしてください。",
+              "en": "Checks are closer than in an Anaguma. Tap the pawn right in front of the king."
+            },
+            "squares": [
               "9g"
-            ]
+            ],
+            "done": {
+              "ja": "覚えよう：串カツは香の上に玉。端を攻められると弱い。",
+              "en": "Remember: Kushikatsu puts the king on the lance. It is weak when the edge is attacked."
+            }
           }
         }
       ]

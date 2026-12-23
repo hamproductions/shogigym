@@ -91,17 +91,23 @@
             }
           },
           "text": {
-            "ja": "飛車のままなら取れなかった歩です。",
-            "en": "A plain rook could not have taken that pawn."
+            "ja": "飛車のままなら取れなかった歩です。覚えておこう：敵陣は奥の三段、入ったら成れる。",
+            "en": "A plain rook could not have taken that pawn. Remember: the far three ranks are the enemy camp, and entering lets you promote."
           },
           "marks": {
             "last": "3d"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "2e2c"
+          ],
           "text": {
-            "ja": "覚えておこう：敵陣は奥の三段、入ったら成れる。",
-            "en": "Remember: the far three ranks are the enemy camp, and entering lets you promote."
+            "ja": "敵陣に入りました。でも、裏返さなかったので飛車のままです。",
+            "en": "You entered the camp but did not flip the piece, so it is still a plain rook."
           }
         }
       ]
@@ -179,6 +185,18 @@
             "en": "Remember: going in, moving inside or coming out, each lets you promote."
           }
         }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8b4f"
+          ],
+          "text": {
+            "ja": "歩は取れました。でも、成るのを忘れています。敵陣から出る手でも成れます。",
+            "en": "You took the pawn but forgot to promote. Leaving the camp lets you promote too."
+          }
+        }
       ]
     },
     {
@@ -199,7 +217,7 @@
             "kind": "tap",
             "prompt": {
               "ja": "銀のまま動いて、次に桂を二枚ともねらえるマスはどこ？",
-              "en": "The silver stays a silver. From which square does it threaten both knights at once?"
+              "en": "Move the silver once without promoting. Where does it threaten both knights at once?"
             },
             "squares": [
               "3c"
@@ -238,17 +256,23 @@
             }
           },
           "text": {
-            "ja": "成るかどうかは、動くたびに選べます。一度成ると、盤の上では元に戻りません。",
-            "en": "You choose anew on every move. Once promoted, a piece on the board stays that way."
+            "ja": "成るかどうかは、動くたびに選べます。一度成ると、盤の上では元に戻りません。覚えておこう：銀は、成る前に斜め後ろを見る。",
+            "en": "You choose anew on every move. Once promoted, a piece on the board stays that way. Remember: look diagonally behind before you promote a silver."
           },
           "marks": {
             "last": "4d"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "3d3c+"
+          ],
           "text": {
-            "ja": "覚えておこう：銀は、成る前に斜め後ろを見る。",
-            "en": "Remember: look diagonally behind before you promote a silver."
+            "ja": "成ると金の動きになります。斜め後ろにいる桂には、どちらにも届きません。",
+            "en": "Promoted, it moves like a gold. It reaches neither of the knights diagonally behind it."
           }
         }
       ]
@@ -311,17 +335,11 @@
             }
           },
           "text": {
-            "ja": "桂が成って銀を取りました。桂のままでは、もう跳べない場所です。",
-            "en": "The knight promoted and took a silver. A plain knight could never have moved again from there."
+            "ja": "桂が成って銀を取りました。桂のままでは、もう跳べない場所です。覚えておこう：歩と香は一番奥、桂は奥の二段で必ず成る。",
+            "en": "The knight promoted and took a silver. A plain knight could never have moved again from there. Remember: pawns and lances must promote on the last rank, knights on the last two."
           },
           "marks": {
             "last": "5b"
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：歩と香は一番奥、桂は奥の二段で必ず成る。",
-            "en": "Remember: pawns and lances must promote on the last rank, knights on the last two."
           }
         }
       ]
@@ -360,12 +378,12 @@
             "P*2c"
           ],
           "ask": {
-            "ja": "横の歩を取って、そこに打とう。",
-            "en": "Pick up the pawn beside the board and drop it there."
+            "ja": "駒台の歩を取って、そこに打とう。",
+            "en": "Pick up the pawn from your stand and drop it there."
           },
           "text": {
-            "ja": "歩は表向きのまま置かれました。相手の桂は、自分の歩にはさまれて跳べません。",
-            "en": "The pawn landed unpromoted. The enemy knight cannot jump, because its own pawns are in the way."
+            "ja": "歩は表向きのまま置かれました。相手の桂は、跳び先の二マスに自分の歩がいて動けません。",
+            "en": "The pawn landed unpromoted. The enemy knight is stuck: its own pawns stand on both squares it could jump to."
           },
           "marks": {
             "last": "2c"
@@ -402,17 +420,23 @@
             }
           },
           "text": {
-            "ja": "歩一枚で、桂を取れました。",
-            "en": "One small pawn won a knight."
+            "ja": "歩一枚で、桂を取れました。覚えておこう：打つときは表、成るのは次に動いてから。",
+            "en": "One small pawn won a knight. Remember: drop first, promote on a later move."
           },
           "marks": {
             "last": "2a"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "P*2b"
+          ],
           "text": {
-            "ja": "覚えておこう：打つときは表、成るのは次に動いてから。",
-            "en": "Remember: drop first, promote on a later move."
+            "ja": "桂のすぐ手前に打っても、歩は表向きです。今は、一歩動いてから成る練習をしましょう。",
+            "en": "Even right below the knight, a dropped pawn lands unpromoted. Here, practise moving one step and then promoting."
           }
         }
       ]

@@ -6,21 +6,21 @@
     "終盤"
   ],
   "title": {
-    "ja": "受けの手筋：遮る・逃がす・追い返す",
-    "en": "Defense: block, escape, and counterattack"
+    "ja": "受けの手筋：取る、ふさぐ、逃げる",
+    "en": "Defence: take, block, run"
   },
   "intro": {
-    "ja": "受けた直後だけでなく、相手が取った後まで確かめます。横利きを切る歩、合駒の場所、玉を逃がす時期、攻め駒への当たりを比べましょう。部分図では、示した応手が強制か、仕組みを調べる一例かを分けます。",
-    "en": "Look beyond the defensive move to the opponent’s next capture. Compare a pawn blocking a rank, the square for an interposition, the timing of a king escape, and a threat against an attacking piece. In these partial positions, distinguish forced replies from illustrative choices."
+    "ja": "王手をかけられたら、答えは三つ。取る、ふさぐ、逃げる。どれを選ぶかで、勝ちと負けが入れ替わります。後半は、王手がかかる前の受けです。間違えるとどうなるかも、盤の上で見られます。",
+    "en": "When you are in check there are three answers: take, block or run. The choice decides the game. The second half is about defending before the check comes. You can also see on the board what happens when you choose wrong."
   },
   "check": {
     "question": {
-      "ja": "底歩を打てば、どの方向からの攻めにも安全ですか？",
-      "en": "Does a bottom pawn secure the position against every direction of attack?"
+      "ja": "王手をかけられました。どの順に考えますか？",
+      "en": "You are in check. In what order do you think?"
     },
     "answer": {
-      "ja": "横の道を切っても、縦から香で狙われる場合があります。同じ筋へ歩を足す受けは二歩になるため使えません。取り返しの後に残る駒まで読みます。",
-      "en": "It can cut a horizontal line yet become a target for a lance on its file. A second pawn drop on that file would be nifu. Calculate the pieces left after the recaptures."
+      "ja": "王手の駒を取れるか。支えのあるマスでふさげるか。逃げた先で次に詰まないか。どの答えも、指したあとの玉を思い浮かべて選びます。",
+      "en": "Can you take the checking piece? Can you block on a protected square? If you run, will the next move mate you there? For every answer, picture your king after the move."
     }
   },
   "references": [
@@ -34,256 +34,32 @@
   "chapters": [
     {
       "title": {
-        "ja": "横から来る竜の道を切る",
-        "en": "Cut the dragon’s horizontal line"
+        "ja": "１　取る：どの駒で取る？",
+        "en": "1. Take it: but with which piece?"
       },
       "side": "sente",
       "kind": "position",
-      "start": "8k/9/9/9/9/9/9/9/2K1G2+r1 b P 1",
+      "start": "kn7/lgs6/ppp6/9/9/9/5PP1P/3r2SK+b/7NL b g 1",
       "steps": [
         {
           "text": {
-            "ja": "竜２九が金５九を横から狙っています。金は玉７九から離れ、直接は支えられていません。金を動かすほか、間の升を埋める方法を考えます。",
-            "en": "The dragon on ２九 attacks the gold on ５九 along the rank. The king on ７九 does not protect the gold directly. Consider filling an intervening square as well as moving the gold."
+            "ja": "馬は、角が成った駒です。となりに来て、王手をかけています。",
+            "en": "A horse is a promoted bishop. It stands next to your king and gives check."
           },
-          "marks": {
-            "boxes": [
-              "2i",
-              "5i",
-              "7i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "P*4i"
-          ],
-          "ask": {
-            "ja": "竜の横の道を歩で止めます。取られても金で取り返せるのは、どの升に打ったときですか？",
-            "en": "Use the pawn to stop the dragon’s sideways attack. On which square could the gold recapture if the pawn is taken?"
-          },
-          "text": {
-            "ja": "▲４九歩で横の道を止めます。金５九は４九へ寄れるので、この歩を守っています。",
-            "en": "▲４九歩 stops the horizontal line. The gold on ５九 protects the pawn by being able to move sideways to ４九."
-          },
-          "marks": {
-            "boxes": [
-              "4i"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "王手の馬を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can take the checking horse."
+            },
+            "squares": [
+              "2h",
+              "1i"
             ],
-            "arrows": [
-              "5i4i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "2i3i"
-          ],
-          "text": {
-            "ja": "△３九竜は一例です。歩４九があるため、竜はそのまま５九へ通れません。受けに使った歩を金の横利きで支える形です。",
-            "en": "△３九竜 is one illustrative reply. The pawn on ４九 prevents the dragon from passing directly to ５九, and the gold supports the blocking pawn."
-          },
-          "marks": {
-            "boxes": [
-              "4i",
-              "5i"
-            ],
-            "arrows": [
-              "2i3i"
-            ]
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "2i4i",
-            "5i4i"
-          ],
-          "text": {
-            "ja": "△同竜なら▲同金で取り返せます。歩一枚と竜の交換になるため、歩をただ取ったことにはなりません。",
-            "en": "After △同竜, ▲同金 recaptures. The exchange is a pawn for a dragon, rather than a free pawn."
-          }
-        },
-        {
-          "from": 0,
-          "moves": [
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九金と玉へ寄せるのも合法な選択です。底歩は金の位置を保ちたいときの候補で、唯一の受けではありません。",
-            "en": "▲６九金, bringing the gold toward the king, is also legal. The bottom pawn is a candidate when you want to retain the gold’s post; it is not the only defense."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "横の受けを縦から崩される",
-        "en": "A horizontal shield can be attacked vertically"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "8k/9/9/9/9/9/9/9/2K1G2+r1 b Pl 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "配置は前章と同じですが、後手は香を持っています。底歩の横の強さと、同じ筋へ歩を追加できない弱点を比べます。",
-            "en": "The arrangement is the same, but Gote now holds a lance. Compare the pawn’s horizontal shielding with the restriction against adding another pawn on its file."
-          }
-        },
-        {
-          "moves": [
-            "P*4i",
-            "L*4a"
-          ],
-          "ask": {
-            "ja": "前の章と同じ受けで横の道を切り、今度は後手の香の働きを見ます。歩をどこに打ちますか？",
-            "en": "Cut the rank with the same defense as before, then watch what Gote’s lance does. Where does the pawn go?"
-          },
-          "text": {
-            "ja": "▲４九歩に△４一香。香は４筋を下へ進みます。４九の歩が残る間、先手は４筋へ二枚目の歩を打てません。",
-            "en": "▲４九歩 △４一香 aims the lance down the fourth file. While the pawn remains on ４九, Sente cannot drop a second unpromoted pawn on that file."
-          },
-          "marks": {
-            "boxes": [
-              "4a",
-              "4i"
-            ],
-            "arrows": [
-              "L*4a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7i7h",
-            "4a4i+",
-            "5i4i",
-            "2i4i"
-          ],
-          "text": {
-            "ja": "▲７八玉と別の升へ逃げた場合の交換を見ます。△４九香成、▲同金、△同竜で、先手は歩と金を渡して香を得ます。この順は強制ではなく、縦の攻めを放置した例です。",
-            "en": "Examine the exchange if Sente moves the king to ７八 instead. After △４九香成 ▲同金 △同竜, Sente has given up a pawn and gold for a lance. This is an illustration of ignoring the file attack, not a forced line."
-          },
-          "marks": {
-            "boxes": [
-              "4i"
-            ],
-            "arrows": [
-              "2i4i"
-            ]
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "5i6i"
-          ],
-          "text": {
-            "ja": "▲６九金なら、香が歩を取っても金は４九に取り返す位置にいません。金を守る狙いへ切り替えています。歩を守ることと金を守ることを分けて判断します。",
-            "en": "▲６九金 changes the goal to preserving the gold. If the lance takes the pawn, the gold is no longer positioned to recapture on ４九. Distinguish saving the pawn from saving the gold."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "玉から遠い合駒も支えを探す",
-        "en": "Find support for a distant interposition"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "k3r4/9/9/9/9/9/2B6/9/4K4 b GP 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "飛車５一から玉５九へ王手です。角７七は６六を通って５筋まで利いています。玉に近い升だけでなく、他の駒が取り返せる升も調べます。",
-            "en": "The rook on ５一 checks the king on ５九. The bishop on ７七 reaches the fifth file through ６六. Look for squares supported by other pieces, including squares far from the king."
-          },
-          "marks": {
-            "boxes": [
-              "5a",
-              "7g",
-              "5i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "P*5e"
-          ],
-          "ask": {
-            "ja": "歩で王手を止めます。飛車に取られても、角で取り返せる合駒の場所はどこですか？",
-            "en": "Block the check with the pawn. Where can your bishop recapture if the rook takes it?"
-          },
-          "text": {
-            "ja": "▲５五歩と中ほどへ合駒します。王手の線を切り、飛車が取れば角で取り返す形です。",
-            "en": "▲５五歩 interposes in the middle of the file. It blocks check and prepares a bishop recapture if the rook takes it."
-          },
-          "marks": {
-            "boxes": [
-              "5e"
-            ],
-            "arrows": [
-              "P*5e"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "5a5e",
-            "7g5e"
-          ],
-          "text": {
-            "ja": "△同飛に▲同角。後手が交換を選んだ場合、渡したのは歩一枚です。後手はこの取りを選ぶ義務はありません。",
-            "en": "After △同飛 ▲同角, the piece handed over was a pawn. Gote is not obliged to choose this exchange."
-          },
-          "marks": {
-            "arrows": [
-              "7g5e"
-            ]
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 0,
-          "moves": [
-            "G*5e",
-            "5a5e",
-            "7g5e"
-          ],
-          "text": {
-            "ja": "金でも同じ場所をふさげますが、△同飛▲同角の後に後手の持駒へ入るのは金です。止める場所が同じでも、渡す駒は変わります。",
-            "en": "A gold blocks the same square, but after △同飛 ▲同角, Gote holds a gold instead. Identical blocking squares can have different material costs."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "王手が始まる前に一段逃げる",
-        "en": "Escape a rank before the checks start"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "k8/9/9/9/9/9/2P3s2/9/8K b g 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手玉１九に対し、銀３七が２八を守り、後手は金を持っています。２八への金打ちは玉に接近します。今の手番を遠い歩に使う場合と、玉を前へ動かす場合を比べます。",
-            "en": "Against the king on １九, Gote’s silver on ３七 protects ２八 and Gote holds a gold. A gold drop on ２八 brings the attack next to the king. Compare using this turn on a distant pawn with moving the king forward."
-          },
-          "marks": {
-            "boxes": [
-              "1i",
-              "3g",
-              "2h"
-            ]
+            "done": {
+              "ja": "どちらで取るかで、次の手が変わります。",
+              "en": "Which one you use changes what comes next."
+            }
           }
         },
         {
@@ -291,39 +67,12 @@
             "1i1h"
           ],
           "ask": {
-            "ja": "まだ王手のかからないうちに玉を動かします。次に１七へも上がれるようになるのはどこですか？",
-            "en": "Move the king before the checks begin. Which square gives it access to １七 on the following turn?"
+            "ja": "取ったあとに詰まされない方で、取ってください。",
+            "en": "Take it with the one that does not get you mated afterwards."
           },
           "text": {
-            "ja": "▲１八玉と早逃げします。まだ王手ではない間に、さらに１七へ上がれる場所を作りました。",
-            "en": "▲１八玉 escapes early, while there is no check, and gives the king access to １七 on its next move."
-          },
-          "marks": {
-            "arrows": [
-              "1i1h"
-            ],
-            "boxes": [
-              "1h",
-              "1g"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "G*2h",
-            "1h1g"
-          ],
-          "text": {
-            "ja": "△２八金の王手には▲１七玉。金２八は斜め後ろの１七へ利かず、銀３七も１七を押さえていません。この順では△２八金の一手詰を防いでいます。",
-            "en": "After △２八金 checks, ▲１七玉 escapes. The gold on ２八 does not control １七 diagonally backward, and neither does the silver on ３七. This line prevents the immediate mate by △２八金."
-          },
-          "marks": {
-            "boxes": [
-              "1g"
-            ],
-            "arrows": [
-              "1h1g"
-            ]
+            "ja": "玉は銀のそばに残りました。覚えよう：取る前に、取ったあとの玉を見る。",
+            "en": "Your king stays next to the silver. Remember: before you take, picture your king after it."
           }
         }
       ],
@@ -331,75 +80,533 @@
         {
           "from": 0,
           "moves": [
-            "7g7f",
-            "G*2h"
+            "2h1h"
           ],
           "text": {
-            "ja": "▲７六歩と手を抜くと△２八金で詰みです。１八・２九は金の利き、２八の金は銀３七に支えられています。玉の位置を変える一手で、この違いが生じます。",
-            "en": "Ignoring the threat with ▲７六歩 allows mate by △２八金. The gold covers １八 and ２九 and is protected by the silver on ３七. One earlier king move changes this outcome."
-          }
+            "ja": "玉で取ってみます。",
+            "en": "Try taking with the king."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6h3h+"
+              ],
+              "text": {
+                "ja": "玉が離れたので、銀を取られて、また王手です。",
+                "en": "Your king left the silver, so the rook takes it with check."
+              }
+            },
+            {
+              "moves": [
+                "B*2h",
+                "G*2g"
+              ],
+              "text": {
+                "ja": "取った角で受けても、金を打たれて詰みです。",
+                "en": "Even with the bishop as a block, the gold drop mates you."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2h3i"
+          ],
+          "text": {
+            "ja": "逃げてみます。",
+            "en": "Try running."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*4h"
+              ],
+              "text": {
+                "ja": "横に金を打たれて、詰まされました。",
+                "en": "A gold drop beside you is mate."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "桂を前から攻めて取りの代償を作る",
-        "en": "Attack the knight from in front"
+        "ja": "１　取る（自分で）",
+        "en": "1. Take it, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "8k/9/9/9/5n3/9/4G1G2/9/4K4 b S 1",
+      "start": "7nk/6sgl/6ppp/9/n8/1p7/P1PPP4/1KS6/LN+rG5 b s 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "王手の龍を取れる、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that can take the checking dragon."
+            },
+            "squares": [
+              "8h",
+              "6i"
+            ],
+            "done": {
+              "ja": "答えは、さっきと同じとは限りません。",
+              "en": "The answer may not be the same as before."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8h7i"
+          ],
+          "ask": {
+            "ja": "詰まされないように、王手の駒を取ってください。",
+            "en": "Take the checking piece without getting mated."
+          },
+          "text": {
+            "ja": "玉が、ねらわれていた場所から離れました。覚えよう：玉で取るか、金で取るか、毎回たしかめる。",
+            "en": "Your king moved away from the danger. Remember: king or gold? Check it every time."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6i7i"
+          ],
+          "text": {
+            "ja": "金で取ってみます。",
+            "en": "Try taking with the gold."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*8g"
+              ],
+              "text": {
+                "ja": "玉の頭に、銀を打たれました。",
+                "en": "A silver lands on your king’s head."
+              }
+            },
+            {
+              "moves": [
+                "7h8g",
+                "8f8g+"
+              ],
+              "text": {
+                "ja": "銀で取っても、歩に取り返されて詰みです。",
+                "en": "Take it with your silver, and the pawn takes back with mate."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　ふさぐ：支えのあるマスに",
+        "en": "2. Block it: on a protected square"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/9/9/6PPP/1r5K1/6SNL b P 1",
       "steps": [
         {
           "text": {
-            "ja": "桂４五は金３七と金５七の両方に跳ねられます。銀を使うなら、桂に取られず桂へ当たる場所を探します。",
-            "en": "The knight on ４五 can jump onto either gold, on ３七 or ５七. Find a silver drop that attacks the knight without being capturable by it."
+            "ja": "遠くからの王手は、あいだに駒を置いて止められます。これが「合駒」です。",
+            "en": "A check from far away can be stopped by a piece in between. That is a block."
           },
-          "marks": {
-            "boxes": [
-              "4e",
-              "3g",
-              "5g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車と玉のあいだで、銀が支えているマスを二つタップしよう。",
+              "en": "Between the rook and your king, tap the two squares your silver protects."
+            },
+            "squares": [
+              "3h",
+              "4h"
+            ],
+            "done": {
+              "ja": "３筋にはもう歩がいるので、歩を打てるのは片方だけです。",
+              "en": "File 3 already has your pawn, so you can drop a pawn on only one of them."
+            }
           }
         },
         {
           "moves": [
-            "S*4f"
+            "P*4h"
           ],
           "ask": {
-            "ja": "桂に当てながら、左右のどちらへ跳ばれても取り返せる形にします。銀をどこに打ちますか？",
-            "en": "Attack the knight and stay ready to recapture whichever gold it jumps onto. Where does the silver go?"
+            "ja": "持ち駒で、取られても取り返せるようにふさいでください。",
+            "en": "Block with the piece in your hand, so that you can take back."
           },
           "text": {
-            "ja": "▲４六銀打。銀は前の４五を狙い、金５七が銀を守ります。桂は真後ろの銀を取れません。",
-            "en": "▲４六銀打 attacks ４五, with support from the gold on ５七. The knight cannot capture the silver directly behind it."
+            "ja": "飛車が取れば、銀で取り返せます。覚えよう：合駒は、支えのあるマスに安い駒。",
+            "en": "If the rook takes, your silver takes back. Remember: block on a protected square, with a cheap piece."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*5h"
+          ],
+          "text": {
+            "ja": "もう一つ遠くに打ってみます。",
+            "en": "Try one square further away."
           },
-          "marks": {
-            "boxes": [
-              "4f"
+          "steps": [
+            {
+              "moves": [
+                "8h5h+"
+              ],
+              "text": {
+                "ja": "ただで取られ、また王手です。歩を一枚損しました。",
+                "en": "It is taken for free, and you are in check again. You lost a pawn."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　ふさぐ（自分で）",
+        "en": "2. Block it, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7nk/6sgl/6ppp/9/1+r7/9/P1PP5/1KG2+r3/LN7 b P 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉と龍のあいだのマスを、二つタップしよう。",
+              "en": "Tap the two squares between your king and the dragon."
+            },
+            "squares": [
+              "8f",
+              "8g"
             ],
-            "arrows": [
-              "4f4e"
-            ]
+            "done": {
+              "ja": "支えがあるのは、どちらでしょう。",
+              "en": "Which of them is protected?"
+            }
           }
         },
         {
           "moves": [
-            "4e3g",
-            "4f3g"
+            "P*8g"
+          ],
+          "ask": {
+            "ja": "王手を止めてください。受かる手は一つだけです。",
+            "en": "Stop the check. Only one move works."
+          },
+          "text": {
+            "ja": "玉と金が支えています。覚えよう：玉のとなりなら、合駒に支えがある。",
+            "en": "Your king and gold both protect it. Remember: next to the king, a block has support."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*8f"
           ],
           "text": {
-            "ja": "△３七桂不成なら▲同銀。成っても同じく▲同銀です。先手は金を失いますが、桂を取り返せます。両方の金を無傷で救う手と誤解せず、損害を比べる受けとして読みます。",
-            "en": "After △３七桂不成 (the knight not promoting), ▲同銀 recaptures; ▲同銀 also answers the promotion. Sente loses a gold but takes the knight. This defense changes the exchange; it does not save both golds intact."
+            "ja": "一つ遠くに打ってみます。",
+            "en": "Try one square further away."
           },
-          "marks": {
-            "arrows": [
-              "4f3g"
+          "steps": [
+            {
+              "moves": [
+                "8e8f"
+              ],
+              "text": {
+                "ja": "ただで取られ、また王手です。",
+                "en": "It is taken for free, and you are in check again."
+              }
+            },
+            {
+              "moves": [
+                "8h7i",
+                "4h5i"
+              ],
+              "text": {
+                "ja": "逃げた先で、もう一枚の龍に詰まされました。",
+                "en": "You run, and the other dragon mates you."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8h7i"
+          ],
+          "text": {
+            "ja": "すぐに逃げてみます。",
+            "en": "Try running at once."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4h5i"
+              ],
+              "text": {
+                "ja": "もう一枚の龍が待っていました。詰みです。",
+                "en": "The other dragon was waiting. You are mated."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　逃げる：広い方へ",
+        "en": "3. Run: toward open space"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/9/6n2/5P1PP/4G1SK1/5G1NL b g 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂の王手は、ふさげません。取れる駒もありません。",
+            "en": "A knight’s check cannot be blocked, and nothing can take it."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square your king can move to now."
+            },
+            "squares": [
+              "1h",
+              "3g",
+              "3i"
             ],
-            "boxes": [
-              "3g"
-            ]
+            "done": {
+              "ja": "三つあります。安全なのは、一つだけです。",
+              "en": "Three. Only one of them is safe."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h3g"
+          ],
+          "ask": {
+            "ja": "次に金を打たれても、詰まない所へ逃げてください。",
+            "en": "Run to the square where a gold drop does not mate you."
+          },
+          "text": {
+            "ja": "上が広くあいています。覚えよう：隅より、広い方へ逃げる。",
+            "en": "There is open space above. Remember: run toward open space, not into the corner."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h1h"
+          ],
+          "text": {
+            "ja": "隅へ逃げてみます。",
+            "en": "Try the corner."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2h"
+              ],
+              "text": {
+                "ja": "桂に支えられた金で、詰まされました。",
+                "en": "A gold supported by the knight mates you."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2h3i"
+          ],
+          "text": {
+            "ja": "下へ逃げてみます。",
+            "en": "Try going down."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2h"
+              ],
+              "text": {
+                "ja": "ここでも金を打たれて、詰みです。",
+                "en": "The gold drop mates you here too."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　逃げる（自分で）",
+        "en": "3. Run, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/6+b2/6n2/5P1PP/4G1SK1/5G1NL b s 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "さっきの形に、敵の馬が加わりました。",
+            "en": "The same position as before, with an enemy horse added."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square your king can move to now."
+            },
+            "squares": [
+              "1h",
+              "3g",
+              "3i"
+            ],
+            "done": {
+              "ja": "同じ三つです。でも今度は、馬が上を見ています。",
+              "en": "The same three. But this time the horse watches the space above."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h1h"
+          ],
+          "ask": {
+            "ja": "安全な所へ逃げてください。",
+            "en": "Run to safety."
+          },
+          "text": {
+            "ja": "相手の持ち駒は銀なので、隅でも詰みません。覚えよう：似た形でも、毎回数え直す。",
+            "en": "Gote holds a silver, so even the corner is safe. Remember: a familiar shape still needs a fresh count."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h3g"
+          ],
+          "text": {
+            "ja": "上へ逃げてみます。",
+            "en": "Try going up."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*2h"
+              ],
+              "text": {
+                "ja": "上は馬に見張られていました。銀を打たれて詰みです。",
+                "en": "The horse was watching. The silver drop mates you."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2h3i"
+          ],
+          "text": {
+            "ja": "下へ逃げてみます。",
+            "en": "Try going down."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*2h"
+              ],
+              "text": {
+                "ja": "銀を打たれて、詰まされました。",
+                "en": "The silver drop mates you."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　底歩：金の下の歩",
+        "en": "4. The pawn under the gold"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/9/9/3P1PPPP/4G1SK1/3+r3NL b Pgsl 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の龍が、一番下の段に入ってきました。",
+            "en": "Gote’s dragon has come in on your back rank."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "龍が右へ動けるマスを全部タップしよう。駒を取るマスも数えます。",
+              "en": "Tap every square the dragon can move to on the right, including one where it takes a piece."
+            },
+            "squares": [
+              "5i",
+              "4i",
+              "3i",
+              "2i"
+            ],
+            "done": {
+              "ja": "玉のすぐ下まで届いています。放っておくと詰みます。",
+              "en": "It reaches right below your king. Ignore it, and you are mated."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*5i"
+          ],
+          "ask": {
+            "ja": "一番安い駒で、龍の道を止めてください。取られても取り返せる所です。",
+            "en": "Stop the dragon with your cheapest piece, where you can take back."
+          },
+          "text": {
+            "ja": "龍は入ってこられません。「底歩」といい、金の下の歩は岩より固いと言われます。",
+            "en": "The dragon cannot get in. This is the bottom pawn. They say a pawn under a gold is harder than rock."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "龍がこの歩を取ったら、取り返せるあなたの駒はどれ？",
+              "en": "If the dragon takes this pawn, which of your pieces takes back?"
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "覚えよう：龍が入ってきたら、金の下に歩。",
+              "en": "Remember: when a dragon comes in, put a pawn under the gold."
+            }
           }
         }
       ],
@@ -407,12 +614,440 @@
         {
           "from": 1,
           "moves": [
-            "4e5g",
-            "4f5g"
+            "L*5a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "底歩は縦に弱い形です。香でねらわれても、同じ筋に歩は足せません。そのときは金を動かします。",
+            "en": "A bottom pawn is weak from above. When a lance aims at it, you cannot add a second pawn on the file. Then you move the gold."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "4g4f"
           ],
           "text": {
-            "ja": "もう一方の△５七桂不成にも▲同銀と取れます。桂が跳ねた先へ銀が斜めに下がれるかまで確かめます。",
-            "en": "The other jump, △５七桂不成 (without promoting), is also met by ▲同銀. Check that the silver can retreat diagonally to the knight’s destination."
+            "ja": "気づかずに歩を突いてみます。",
+            "en": "Push a pawn without noticing."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*3i"
+              ],
+              "text": {
+                "ja": "龍に支えられた銀の王手です。",
+                "en": "A silver check, supported by the dragon."
+              }
+            },
+            {
+              "moves": [
+                "2h1h",
+                "G*2h"
+              ],
+              "text": {
+                "ja": "逃げても、金を打たれて詰みです。",
+                "en": "You run, and the gold drop mates you."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　底歩（自分で）",
+        "en": "4. Bottom pawn, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7nk/6sgl/6ppp/9/9/9/PPP1P4/1KSG5/LN3+r3 b Pgs 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "龍が左へ動けるマスを全部タップしよう。駒を取るマスも数えます。",
+              "en": "Tap every square the dragon can move to on the left, including one where it takes a piece."
+            },
+            "squares": [
+              "5i",
+              "6i",
+              "7i",
+              "8i"
+            ],
+            "done": {
+              "ja": "このうち一つを、歩でふさぎます。",
+              "en": "You will close one of these with a pawn."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*6i"
+          ],
+          "ask": {
+            "ja": "持ち駒を使って、詰みを消してください。",
+            "en": "Use the piece in your hand to remove the mate."
+          },
+          "text": {
+            "ja": "金が歩を支えています。覚えよう：底歩は、歩のいない筋で、金の真下に。",
+            "en": "The gold protects the pawn. Remember: the bottom pawn goes right under the gold, on a file without your pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5g5f"
+          ],
+          "text": {
+            "ja": "気づかずに歩を突いてみます。",
+            "en": "Push a pawn without noticing."
+          },
+          "steps": [
+            {
+              "moves": [
+                "S*7i"
+              ],
+              "text": {
+                "ja": "龍に支えられた銀の王手です。",
+                "en": "A silver check, supported by the dragon."
+              }
+            },
+            {
+              "moves": [
+                "8h9h",
+                "G*8h"
+              ],
+              "text": {
+                "ja": "逃げても、金を打たれて詰みです。",
+                "en": "You run, and the gold drop mates you."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "５　王手の前に逃げる",
+        "en": "5. Leave before the check"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "k8/9/9/9/9/9/2P3s2/9/8K b g 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が次に金を打つと、あなたが詰むマスをタップしよう。",
+              "en": "Tap the square where Gote’s gold would mate you next."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "まだ王手ではありません。今なら間に合います。",
+              "en": "It is not check yet. There is still time."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1i1h"
+          ],
+          "ask": {
+            "ja": "玉を一歩動かして、その詰みを消してください。",
+            "en": "Move your king one step and remove that mate."
+          },
+          "text": {
+            "ja": "一歩上がると、次に１七へも逃げられます。",
+            "en": "One step up, and the king can go on to 1g next."
+          }
+        },
+        {
+          "moves": [
+            "G*2h",
+            "1h1g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "それでも金を打ってきました。どうしますか？",
+              "en": "Gote drops the gold anyway. What do you do?"
+            }
+          },
+          "text": {
+            "ja": "金は、斜め後ろには利きません。覚えよう：玉は、王手の前に動くと強い。",
+            "en": "A gold does not cover the diagonal behind it. Remember: a king is strongest when it moves before the check."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7g7f"
+          ],
+          "text": {
+            "ja": "遠くの歩を突いてみます。",
+            "en": "Try pushing a far pawn."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2h"
+              ],
+              "text": {
+                "ja": "一手おくれました。詰まされています。",
+                "en": "One move too late. You are mated."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "５　早めに逃げる（自分で）",
+        "en": "5. Leave early, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kn7/lgs6/ppp6/9/9/9/5PPP1/+r5SK1/5b1NL b g 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square your king can move to now."
+            },
+            "squares": [
+              "1g",
+              "1h",
+              "3i"
+            ],
+            "done": {
+              "ja": "三つです。下の段は、龍と角がねらっています。",
+              "en": "Three. The dragon and the bishop aim at the lower rows."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h1g"
+          ],
+          "ask": {
+            "ja": "王手が来る前に、安全な所へ動いてください。",
+            "en": "Move to safety before the check comes."
+          },
+          "text": {
+            "ja": "龍の横の利きから外れました。覚えよう：下から攻められたら、上へ。",
+            "en": "Your king is off the dragon’s row. Remember: attacked from below, go up."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h1h"
+          ],
+          "text": {
+            "ja": "隅へ動いてみます。",
+            "en": "Try the corner."
+          },
+          "steps": [
+            {
+              "moves": [
+                "9h3h"
+              ],
+              "text": {
+                "ja": "銀を取られて、王手です。",
+                "en": "The dragon takes your silver with check."
+              }
+            },
+            {
+              "moves": [
+                "1h1g",
+                "3h2g"
+              ],
+              "text": {
+                "ja": "上がっても、龍に追いつかれて詰みです。",
+                "en": "You go up, but the dragon catches you. Mate."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "６　跳ねすぎた桂は、歩でねらう",
+        "en": "6. A pawn catches the early knight"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "l1sgkgsnl/1r5b1/p2pppppp/1pp6/3n5/2P4P1/PP1PPPP1P/1BK1G2R1/LNSG2SNL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の桂が、一枚だけで攻めてきました。",
+            "en": "Gote’s knight has come to attack all alone."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この桂が次に跳べるマスを、二つタップしよう。",
+              "en": "Tap the two squares this knight can jump to next."
+            },
+            "squares": [
+              "5g",
+              "7g"
+            ],
+            "done": {
+              "ja": "どちらも、あなたの駒が守っています。後ろへは戻れません。",
+              "en": "Your pieces guard both. And it cannot go back."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6g6f"
+          ],
+          "ask": {
+            "ja": "いちばん安い駒で、この桂をねらってください。",
+            "en": "Attack this knight with your cheapest piece."
+          },
+          "text": {
+            "ja": "桂は、すぐ前の駒を取れません。",
+            "en": "A knight cannot take the piece right in front of it."
+          }
+        },
+        {
+          "moves": [
+            "6c6d",
+            "6f6e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は歩で支えました。それでも取れますか？",
+              "en": "Gote supports it with a pawn. Can you still take it?"
+            }
+          },
+          "text": {
+            "ja": "歩は取り返されますが、桂と歩の交換なら得です。覚えよう：桂の高跳び、歩のえじき。",
+            "en": "Gote can take the pawn back, but a knight for a pawn is a good trade. Remember: a knight that jumps too far is food for a pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "6e5g+",
+            "5h5g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩を取って跳ねてきたら、金で取り返します。",
+            "en": "If it jumps and takes a pawn, your gold takes it back."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8h7g"
+          ],
+          "text": {
+            "ja": "角を上がって受けてみます。",
+            "en": "Try defending by moving the bishop up."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6e7g+"
+              ],
+              "text": {
+                "ja": "桂の利きに入って、角を取られました。取り返しても、角と桂では損です。",
+                "en": "It stepped into the knight’s reach. Even if you take back, a bishop for a knight is a bad trade."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "６　桂をねらう（自分で）",
+        "en": "6. Catch the knight, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkgs1l/1r5b1/ppppp2pp/6p2/5n3/2PP5/PP2P1PPP/1B1RG1SK1/LNS2G1NL b Pp 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の桂が次に跳べるマスを、二つタップしよう。",
+              "en": "Tap the two squares Gote’s knight can jump to next."
+            },
+            "squares": [
+              "3g",
+              "5g"
+            ],
+            "done": {
+              "ja": "金と銀が守っています。",
+              "en": "Your gold and silver guard them."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*4f"
+          ],
+          "ask": {
+            "ja": "持ち駒を使って、この桂を追いつめてください。",
+            "en": "Use the piece in your hand to trap this knight."
+          },
+          "text": {
+            "ja": "桂の頭に歩を打ちました。次に取れます。",
+            "en": "You dropped a pawn on the knight’s head. Next you can take it."
+          }
+        },
+        {
+          "moves": [
+            "8b4b",
+            "4f4e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は飛車で支えました。それでも取れますか？",
+              "en": "Gote supports it with the rook. Can you still take it?"
+            }
+          },
+          "text": {
+            "ja": "歩を取り返されても、桂が手に入ります。覚えよう：桂の弱点は、頭。",
+            "en": "Even if Gote takes the pawn back, you have the knight. Remember: a knight’s weak point is its head."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4e5g+",
+            "5h5g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩を取って跳ねてきたら、金で取り返します。",
+            "en": "If it jumps and takes a pawn, your gold takes it back."
           }
         }
       ]

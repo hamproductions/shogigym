@@ -92,18 +92,35 @@
             }
           },
           "text": {
-            "ja": "金を一枚取りました。これも次から、あなたの持ち駒です。",
-            "en": "You took a gold, and now that is yours to drop as well."
+            "ja": "金を一枚取りました。これも次から、あなたの持ち駒です。覚えておこう：打つ前に、二枚同時にねらえる場所を探す。",
+            "en": "You took a gold, and now that is yours to drop as well. Remember: before you drop, look for a square that threatens two pieces."
           },
           "marks": {
             "last": "7d"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "B*5b"
+          ],
           "text": {
-            "ja": "覚えておこう：打つ前に、二枚同時にねらえる場所を探す。",
-            "en": "Remember: before you drop, look for a square that threatens two pieces."
-          }
+            "ja": "ここからも、金を二枚ねらえます。でも、王のすぐ前です。",
+            "en": "From here the bishop threatens both golds too. But it stands right in front of the king."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5a5b"
+              ],
+              "text": {
+                "ja": "王に取られました。ねらう前に、取られない場所かどうかを見ましょう。",
+                "en": "The king took it. Before you threaten something, check that your own piece is safe."
+              }
+            }
+          ]
         }
       ]
     },
@@ -164,17 +181,11 @@
             }
           },
           "text": {
-            "ja": "取ったばかりの駒が、もう攻めに働いています。",
-            "en": "The piece you took a moment ago is already attacking."
+            "ja": "取ったばかりの駒が、もう攻めに働いています。覚えておこう：取った成駒は、表に戻って手に入る。",
+            "en": "The piece you took a moment ago is already attacking. Remember: a promoted piece you take comes to you unpromoted."
           },
           "marks": {
             "last": "6d"
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：取った成駒は、表に戻って手に入る。",
-            "en": "Remember: a promoted piece you take comes to you unpromoted."
           }
         }
       ]
@@ -224,18 +235,56 @@
             "en": "Drop it where your king can take back if the rook captures."
           },
           "text": {
-            "ja": "玉と金がくっついて、守りがかたくなりました。",
-            "en": "King and gold stand together, and the shield holds."
+            "ja": "玉と金がくっついて、守りがかたくなりました。覚えておこう：守りの駒は、玉のすぐそばに打つ。",
+            "en": "King and gold stand together, and the shield holds. Remember: drop a defender right next to your king."
           },
           "marks": {
             "last": "5h"
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*5g"
+          ],
+          "text": {
+            "ja": "飛車の道はふさがりました。では、この金を守っている味方は？",
+            "en": "The rook is blocked. But which piece of yours protects this gold?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "5e5g"
+              ],
+              "text": {
+                "ja": "だれもいません。金をただで取られ、また王手です。",
+                "en": "None. The gold is lost for nothing, and you are in check."
+              }
+            }
+          ]
         },
         {
+          "from": 0,
+          "moves": [
+            "G*5f"
+          ],
           "text": {
-            "ja": "覚えておこう：守りの駒は、玉のすぐそばに打つ。",
-            "en": "Remember: drop a defender right next to your king."
-          }
+            "ja": "飛車の目の前でふさぎました。玉からは遠い場所です。",
+            "en": "You blocked right in front of the rook, far away from your king."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5e5f"
+              ],
+              "text": {
+                "ja": "玉の助けが届かず、金をただで取られました。",
+                "en": "Your king could not help, and the gold was lost for nothing."
+              }
+            }
+          ]
         }
       ]
     },
@@ -317,8 +366,8 @@
             "en": "Now attack: drop the knight so that it threatens the rook and the gold together."
           },
           "text": {
-            "ja": "左右どちらへ跳んでも、相手の駒が取れます。",
-            "en": "Whichever way it jumps, it takes a piece."
+            "ja": "左右どちらへ跳んでも、相手の駒が取れます。覚えておこう：動けないマスと、歩の二枚目はだめ。",
+            "en": "Whichever way it jumps, it takes a piece. Remember: no drop where it cannot move, and no second pawn on a file."
           },
           "marks": {
             "arrows": [
@@ -326,11 +375,17 @@
               "7c6a"
             ]
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
+          "moves": [
+            "N*6c"
+          ],
           "text": {
-            "ja": "覚えておこう：動けないマスと、歩の二枚目はだめ。",
-            "en": "Remember: no drop where it cannot move, and no second pawn on a file."
+            "ja": "王手です。でも、この桂が跳べる先に、飛車も金もいません。",
+            "en": "That is check. But neither the rook nor the gold stands where this knight can jump."
           }
         }
       ]

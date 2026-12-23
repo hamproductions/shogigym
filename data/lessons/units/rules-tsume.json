@@ -10,8 +10,8 @@
     "en": "How to solve a mate puzzle"
   },
   "intro": {
-    "ja": "詰将棋は、王手を続けて王を詰ませるパズルです。一手で詰む問題から始めて、最後は三手の問題を自分で解きます。",
-    "en": "A tsume problem is a puzzle: keep giving check until the king is mated. Start with a mate in one and finish by solving a mate in three."
+    "ja": "詰将棋は、王手を続けて王を詰ませるパズルです。一手、三手と進み、最後は相手が間に駒を打って守ってきます。",
+    "en": "A tsume problem is a puzzle: keep giving check until the king is mated. Start with a mate in one, go on to a mate in three, and end with a defender who drops a piece in between."
   },
   "check": {
     "question": {
@@ -43,8 +43,8 @@
       "steps": [
         {
           "text": {
-            "ja": "あなたは攻める側です。指す手は、全部王手でなければいけません。",
-            "en": "You are the attacker. Each move you play must be check."
+            "ja": "あなたは攻める側で、指す手は全部王手です。詰将棋では自分の玉を省き、見えない駒は全部相手が持ちます。",
+            "en": "You are the attacker, and each move must be check. Puzzles leave out your own king and give the defender every piece you do not see."
           },
           "task": {
             "kind": "tap",
@@ -74,8 +74,8 @@
             "en": "Use the rook’s watch and the knight’s support to give mate in one."
           },
           "text": {
-            "ja": "一手詰です。左は金、右は飛車がふさぎ、金は桂が守っています。",
-            "en": "Mate in one. The gold closes the left, the rook closes the right, and the knight protects the gold."
+            "ja": "一手詰です。左は金、右は飛車がふさぎ、金は桂が守っています。覚えておこう：王手の候補を並べて、逃げ道が残らないものを選ぶ。",
+            "en": "Mate in one. The gold closes the left, the rook closes the right, and the knight protects the gold. Remember: list the checks, then pick the one that leaves no exit."
           },
           "marks": {
             "arrows": [
@@ -83,12 +83,71 @@
               "6d5b"
             ]
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*4b"
+          ],
+          "text": {
+            "ja": "王の真ん前です。でも、桂の支えはここに届きません。",
+            "en": "Right in front of the king. But the knight does not support this square."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4a4b"
+              ],
+              "text": {
+                "ja": "王に取られ、持ち駒もなくなりました。",
+                "en": "The king took it, and your hand is empty."
+              }
+            }
+          ]
         },
         {
+          "from": 0,
+          "moves": [
+            "G*3b"
+          ],
           "text": {
-            "ja": "覚えておこう：王手の候補を並べて、逃げ道が残らないものを選ぶ。",
-            "en": "Remember: list the checks, then pick the one that leaves no exit."
-          }
+            "ja": "飛車が守っているので、この金は取られません。",
+            "en": "The rook protects this gold, so the king cannot take it."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4a5a"
+              ],
+              "text": {
+                "ja": "でも、空いていた左へ逃げられました。",
+                "en": "But the left side was open, and the king walked out."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "G*5a"
+          ],
+          "text": {
+            "ja": "左の逃げ道に金を打ちました。支える味方はいるでしょうか。",
+            "en": "You dropped the gold on the left exit. Does anything support it?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "4a5a"
+              ],
+              "text": {
+                "ja": "支えがないので、王に取られました。",
+                "en": "Nothing does, so the king took it."
+              }
+            }
+          ]
         }
       ]
     },
@@ -172,18 +231,56 @@
             }
           },
           "text": {
-            "ja": "詰みです。もう一つの逃げ方でも、同じ場所に金を打てば詰みます。",
-            "en": "Checkmate. Had the king gone the other way, a gold on the same square would have mated too."
+            "ja": "詰みです。もう一つの逃げ方でも、同じ場所に金を打てば詰みます。覚えておこう：詰みの手数は、両方の手を数える。",
+            "en": "Checkmate. Had the king gone the other way, a gold on the same square would have mated too. Remember: the length of a mate counts the moves of both sides."
           },
           "marks": {
             "last": "4b"
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "S*4b"
+          ],
+          "text": {
+            "ja": "桂に守られた王手です。ふさいだのは左側でした。",
+            "en": "The knight protects this silver. But it closes the left side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a3b"
+              ],
+              "text": {
+                "ja": "王は前へ出ました。もう三手では詰みません。",
+                "en": "The king stepped forward. It is no longer mate in three."
+              }
+            }
+          ]
         },
         {
+          "from": 0,
+          "moves": [
+            "G*2b"
+          ],
           "text": {
-            "ja": "覚えておこう：詰みの手数は、両方の手を数える。",
-            "en": "Remember: the length of a mate counts the moves of both sides."
-          }
+            "ja": "先に金を使いました。右側はふさがっています。",
+            "en": "You used the gold first. The right side is closed."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a4a"
+              ],
+              "text": {
+                "ja": "左へ逃げられました。とどめに使う金が、もうありません。",
+                "en": "The king ran to the left, and the gold for the finish is gone."
+              }
+            }
+          ]
         }
       ]
     },
@@ -235,17 +332,11 @@
             }
           },
           "text": {
-            "ja": "取って詰みです。防いでもすぐ取られて詰むだけの駒は、手数に数えません。",
-            "en": "You took it, and it is mate. A block that is taken with mate at once is not counted in the length."
+            "ja": "取って詰みです。防いでもすぐ取られて詰むだけの駒は、手数に数えません。覚えておこう：遠くからの王手は、間に駒を打って防げる。",
+            "en": "You took it, and it is mate. A block that is taken with mate at once is not counted in the length. Remember: a check from far away can be blocked."
           },
           "marks": {
             "last": "2b"
-          }
-        },
-        {
-          "text": {
-            "ja": "覚えておこう：遠くからの王手には、間に打つ受けがある。",
-            "en": "Remember: a check from far away can be blocked."
           }
         }
       ]

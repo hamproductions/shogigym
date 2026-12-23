@@ -501,17 +501,23 @@
             }
           },
           "text": {
-            "ja": "また銀の斜め後ろでした。相手の駒は、もう盤にありません。",
-            "en": "Diagonally behind the silver again. No enemy pieces are left."
+            "ja": "また銀の斜め後ろでした。相手の駒は、もう盤にありません。覚えておこう：横と真後ろは金、斜め後ろは銀。",
+            "en": "Diagonally behind the silver again. No enemy pieces are left. Remember: sideways and straight back is gold, diagonally back is silver."
           },
           "marks": {
             "last": "4g"
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 1,
+          "moves": [
+            "6e5e"
+          ],
           "text": {
-            "ja": "覚えておこう：横と真後ろは金、斜め後ろは銀。",
-            "en": "Remember: sideways and straight back is gold, diagonally back is silver."
+            "ja": "金で桂を取りました。でも、それは真横の駒です。斜め後ろへ動けるのはどちらでしょう。",
+            "en": "Your gold took the knight, but that was sideways. Which of the two can go diagonally back?"
           }
         }
       ]
@@ -574,8 +580,8 @@
         },
         {
           "text": {
-            "ja": "灰色のマスをつなぐと、角の通り道になります。角は、いつまでもこの色の上です。",
-            "en": "The grey squares are the bishop’s roads. It stays on them for the whole game."
+            "ja": "灰色のマスをつなぐと、角の通り道になります。角のままなら、いつまでもこの色の上です。",
+            "en": "The grey squares are the bishop’s roads. As long as it stays a bishop, it never leaves them."
           },
           "marks": {
             "ghosts": [
@@ -624,22 +630,22 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "何手かけても、この角では取れない相手の駒はどれ？",
-              "en": "Which enemy piece can this bishop never take, however many moves it makes?"
+              "ja": "角のままでは、何手かけても取れない相手の駒はどれ？",
+              "en": "Which enemy piece can this bishop never take while it stays a bishop?"
             },
             "squares": [
               "8f"
             ],
             "done": {
-              "ja": "まっすぐ左なのに届きません。となりの色には一生入れないのです。",
-              "en": "It is straight to the left, yet out of reach. A bishop never changes to the other squares."
+              "ja": "まっすぐ左なのに届きません。角のままでは、となりの色に入れないのです。",
+              "en": "It is straight to the left, yet out of reach. A plain bishop never changes to the other squares."
             }
           }
         },
         {
           "text": {
-            "ja": "長い動きで、盤のすみまで行きます。",
-            "en": "Long moves carry it to the edge of the board."
+            "ja": "今度は、回る順番を考えます。",
+            "en": "Now plan the whole trip."
           },
           "task": {
             "kind": "collect",
@@ -721,7 +727,7 @@
             "best": 2,
             "done": {
               "ja": "縦に一手、横に一手。曲がるたびに一手です。",
-              "en": "One move down, one move across. Each turn costs a move."
+              "en": "One move down, one move across. Each corner costs a move."
             }
           }
         },
@@ -751,8 +757,8 @@
         },
         {
           "text": {
-            "ja": "隣に味方の歩がいて、まっすぐは行けません。",
-            "en": "Your own pawn blocks the direct way."
+            "ja": "左に味方の歩がいて、まっすぐは行けません。",
+            "en": "Your own pawn on the left blocks the direct way."
           },
           "task": {
             "kind": "collect",
@@ -923,8 +929,8 @@
             ],
             "best": 3,
             "done": {
-              "ja": "斜め、横、斜め。飛車のときより近道です。",
-              "en": "Diagonal, across, diagonal. That is a shortcut no rook has."
+              "ja": "走る動きと斜めの一歩を合わせて三手。飛車なら四手です。",
+              "en": "Runs and diagonal steps together: three moves. A rook needs four."
             }
           }
         },
@@ -953,8 +959,8 @@
         },
         {
           "text": {
-            "ja": "角のままなら、下の星には一生届きません。",
-            "en": "A plain bishop could never reach this star."
+            "ja": "角のままなら、どちらの星にも一生届きません。",
+            "en": "A plain bishop could never reach these stars."
           },
           "task": {
             "kind": "collect",
