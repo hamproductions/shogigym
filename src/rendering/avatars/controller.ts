@@ -8,7 +8,8 @@ import handMotion from './handMotion.json'
 import { clamp01, damp, ease } from './ik'
 import { playSound } from '@/appearance/settings'
 import { disposePiece } from '@/rendering/board3d/piece'
-import { animatedBounds } from './bounds'
+import { uploadOnce } from '@/rendering/board3d/uploads'
+import { animatedBounds, type Sight } from './bounds'
 import {
   AVATAR_MODELS,
   type AvatarInspect,
@@ -39,6 +40,8 @@ const SHAPES = {
 }
 const MOCAP = 0
 const PAD_DEPTH = 0.15
+const WAKE_STEPS = 4
+const SETTLE = 2
 
 const topOf = (mesh: THREE.Object3D) => {
   if (mesh.userData.top !== undefined) return mesh.userData.top as number
@@ -102,8 +105,12 @@ type Actor = {
   char: Character
   casters: THREE.Mesh[]
   outlines: { material: THREE.Material; visible: boolean }[]
-  updateBounds: () => void
+  bounds: ReturnType<typeof animatedBounds>
   uniforms: Fade
+  still: number
+  rested: number
+  sight: Sight
+  thinking: boolean
   action: Action | null
   out: number
   glance: number
@@ -174,7 +181,7 @@ function decodeEmbeddedImages(parser: GLTFParser) {
     const image = (parser.getDependency('bufferView', source.bufferView) as Promise<ArrayBuffer>)
       .then((buffer) => createImageBitmap(new Blob([buffer], { type: source.mimeType }), { ...loader.options, colorSpaceConversion: 'none' }))
       .then((bitmap) => {
-        const texture = new THREE.Texture(bitmap)
+        const texture = uploadOnce(new THREE.Texture(bitmap))
         texture.needsUpdate = true
         Object.assign(texture.userData, source.extras, { mimeType: source.mimeType })
         return texture
@@ -240,8 +247,12 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       outlines: [...new Set(casters.flatMap((mesh) => (Array.isArray(mesh.material) ? mesh.material : [mesh.material])))]
         .filter((material) => (material as { isOutline?: boolean }).isOutline)
         .map((material) => ({ material, visible: material.visible })),
-      updateBounds: animatedBounds(char.vrm.scene),
+      bounds: animatedBounds(char.vrm.scene),
       uniforms: uniforms[i],
+      still: 0,
+      rested: 0,
+      sight: 'unknown',
+      thinking: false,
       action: null,
       out: 1,
       glance: 0,
@@ -257,7 +268,7 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     a.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
     a.char.update(1 / 60)
     a.char.settle()
-    a.updateBounds()
+    a.bounds.update()
   }
   let cues: AvatarCues = { thinking: null, resigned: null, bowKey: '', nodKey: '', nodColor: null }
   const actorOf = (color: Color) => actors.find((a) => a.color === color)!
@@ -511,8 +522,19 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   const target = new THREE.Vector3()
   const rootAt = new THREE.Vector3()
   const camAt = new THREE.Vector3()
-  const update = (dt: number, flip: number, orbit: boolean) => {
+  const view = new THREE.Matrix4()
+  const boardView = new THREE.Matrix4()
+  const lastView = new THREE.Matrix4()
+  let preparedFrames = 0
+  const wake = (actor: Actor) => {
+    if (!actor.rested) return
+    for (let i = 0; i < WAKE_STEPS; i++) actor.char.update(actor.rested / WAKE_STEPS)
+    actor.rested = 0
+  }
+  const update = (dt: number, flip: number, orbit: boolean, prepared = true, staged = false) => {
     const flinch = flip !== 0
+    if (prepared && preparedFrames < 2) preparedFrames++
+    const mayRest = preparedFrames > 1 && !staged && !flinch
     clock += dt
     if (flinch)
       for (const actor of actors)
@@ -522,6 +544,10 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
         }
     root.updateWorldMatrix(true, false)
     root.getWorldPosition(rootAt)
+    camera.updateMatrixWorld()
+    view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    const viewMoved = !boardView.multiplyMatrices(view, root.matrixWorld).equals(lastView)
+    lastView.copy(boardView)
     const distance = camera.position.distanceTo(rootAt)
     const cam = root.worldToLocal(camAt.copy(camera.position))
     for (const actor of actors) {
@@ -538,10 +564,13 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       const shadows = near < 0.5 && top < 0.5
       if (actor.casters[0]?.castShadow !== shadows) for (const m of actor.casters) m.castShadow = shadows
       const st = actor.char.state
+      const thinking = cues.thinking === actor.color
+      if (!mayRest || actor.action || thinking !== actor.thinking) wake(actor)
+      actor.thinking = thinking
       st.flinchTarget = flinch ? ((actor.color === Color.BLACK) === flip > 0 ? 0.4 : 1) : 0
       stepAction(actor, dt)
       const busy = !!actor.action
-      st.thinkTarget = cues.thinking === actor.color && !busy && st.reachW < 0.3 ? 1 : 0
+      st.thinkTarget = thinking && !busy && st.reachW < 0.3 ? 1 : 0
       st.slump = damp(st.slump, cues.resigned === actor.color ? 1 : 0, 3, dt)
       st.sad = damp(st.sad, cues.resigned === actor.color ? 1 : 0, 3, dt)
       actor.happyFor = Math.max(0, actor.happyFor - dt)
@@ -572,8 +601,24 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
         target.copy(root.localToWorld(new THREE.Vector3(wander, 0, actor.color === Color.BLACK ? 1.2 : -1.2)))
       }
       st.lookAt.lerp(target, 1 - Math.exp(-dt * 8))
+      const { scene } = actor.char.vrm
+      const calm = mayRest && !actor.action && st.reachW < 0.001 && !shadows
+      const slumped = cues.resigned === actor.color ? 1 : 0
+      const posing = actor.bow > 0 || actor.nod > 0 || Math.abs(st.slump - slumped) > 0.001 || Math.abs(st.think - st.thinkTarget) > 0.001
+      if (viewMoved || posing) {
+        actor.sight = 'unknown'
+        actor.bounds.restart()
+      }
+      if (calm && near < 1 && actor.sight === 'unknown') actor.sight = actor.bounds.search(view)
+      actor.still = calm ? actor.still + dt : 0
+      scene.visible = !(actor.still > SETTLE && (near === 1 || actor.sight === 'outside'))
+      if (!scene.visible) {
+        actor.rested += dt
+        continue
+      }
+      wake(actor)
       actor.char.update(dt)
-      actor.updateBounds()
+      actor.bounds.update()
       actor.char.arms(actor.uniforms.arms.value)
       for (const v of actor.uniforms.arms.value.slice(4)) v.setScalar(1e6)
       attach(actor, dt)
@@ -593,12 +638,26 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     for (const actor of actors) {
       if (actor.action) release(actor.action)
       for (const step of actor.action?.steps ?? []) for (const o of [step.flip, step.mesh]) if (o?.parent === root) o.removeFromParent()
-      Object.assign(actor, { action: null, out: 1, glance: 0, nextGlance: 3 + random() * 5, focus: null, focusFor: 0, nod: 0, bow: 0, happyFor: 0 })
+      actor.bounds.restart()
+      Object.assign(actor, {
+        still: 0,
+        rested: 0,
+        sight: 'unknown',
+        action: null,
+        out: 1,
+        glance: 0,
+        nextGlance: 3 + random() * 5,
+        focus: null,
+        focusFor: 0,
+        nod: 0,
+        bow: 0,
+        happyFor: 0,
+      })
       actor.char.reset()
       actor.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
       actor.char.update(1 / 60)
       actor.char.settle()
-      actor.updateBounds()
+      actor.bounds.update()
     }
   }
 

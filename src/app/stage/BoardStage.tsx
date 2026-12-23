@@ -15,7 +15,8 @@ import type { Watch } from '@/app/modes/view/useWatch'
 import type { TsumeState } from '@/app/modes/tsume/useTsume'
 import { Plate } from '@/app/panels/Plate'
 import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
-import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, STRENGTH, useSettings, type Settings } from '@/appearance/settings'
+import { opponentName } from '@/data/opponents'
+import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, useSettings, type Settings } from '@/appearance/settings'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { isGameMode } from '@/app/types'
@@ -252,7 +253,7 @@ export function BoardStage({
         : side === userSide
           ? t('app.you')
           : mode === 'spar'
-            ? t('plate.ai', { level: STRENGTH[spar.config.opponent].label })
+            ? opponentName(spar.config.opponent)
             : t('app.opponent')
   const plate = (place: 'top' | 'bottom') => {
     const side: Side = (place === 'top') === flipped ? 'sente' : 'gote'

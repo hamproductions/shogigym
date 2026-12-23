@@ -46,6 +46,9 @@
 
 Recovery screens retain the existing theme and saved language. Primary reload preserves the open session; session reset remains a separate collapsed recovery option. Stand and hand resizing must rebuild together when assets are ready, never move stands independently. Rail capacity must use measured tool heights and react to font/button size changes.
 
+- The board draws only when something in the picture changed (`src/rendering/board3d/picture.ts`). A new effect that changes pixels through anything other than object transforms, material values, texture versions, lights or the camera must be recorded there, or it will not appear.
+- Pictures marked `uploadOnce` (characters, board surface) are released from page memory after the upload. Their pixels cannot be read or uploaded again; after a lost graphics context the whole scene is rebuilt.
+
 ## Styling system
 
 - UI primitives use Park UI on Ark UI with Panda CSS v2. Park registry files live in `src/components/ui` and `src/theme`; port any newly added Park file to v2 (`createSlotRecipeContext` / `createRecipeContext`, no `createStyleContext`), and use `src/app/icons` rather than Lucide.

@@ -816,6 +816,11 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
               side={userSide}
               preset={spar.newGamePreset}
               onClose={() => spar.setNewGameOpen(false)}
+              onHelp={(unit) => {
+                spar.setNewGameOpen(false)
+                enterMode('lesson')
+                lesson.setPickerSetup(`lesson-${unit}`)
+              }}
               onStart={(side, isRandom) => {
                 spar.setNewGameOpen(false)
                 startSpar(side, isRandom)
@@ -873,7 +878,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
               onLearnBasics={welcomeDone(() => firstLesson && lesson.open(firstLesson, 'study'))}
               onPlayAi={welcomeDone(() => {
                 load(InitialPositionSFEN.STANDARD, 'sente', 'spar', null)
-                spar.setNewGameOpen(true, { opponent: levels.level === 'new' ? 'beginner' : 'club' })
+                spar.setNewGameOpen(true, { opponent: levels.level === 'new' ? 'first' : 'club' })
               })}
               onTsume={welcomeDone(() => enterMode('tsume'))}
               onLookAround={welcomeDone()}

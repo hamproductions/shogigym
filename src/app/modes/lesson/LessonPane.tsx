@@ -7,7 +7,7 @@ import { catalogLoaded, useCourseVersion, type Course, type JosekiNode } from '@
 import { moveText } from '@/utils/shogi'
 import { useSession } from '@/app/hooks/session'
 import { FlipMarks } from '@/app/ui/SideMark'
-import { lessonText, mainBranch, setupOf } from '@/utils/book'
+import { lessonText, lineOf, mainBranch, setupOf } from '@/utils/book'
 import { mistakeHeadline, mistakeIsBad, type ShownMistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveGloss } from '@/app/pieces'
@@ -70,24 +70,22 @@ export function LessonPane({ onPlayOut, ...pane }: LessonPaneProps) {
 
 function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, onBack, learn }: Omit<LessonPaneProps, 'onPlayOut'>) {
   const { t } = useTranslation()
-  const { course, cursor, liveSfen: sfen, userSide, lastMove, prevSfen, playing, preview, atEnd, flipped } = useSession()
+  const { course, game, cursor, liveSfen: sfen, userSide, lastMove, prevSfen, playing, preview, atEnd, flipped } = useSession()
   const { lessonMode, score, justRight, checking, progress, done, asking, offBook, good, showAnswer } = lesson
   useCourseVersion()
   useEffect(() => {
     if (!done || !course || !lesson.readingComplete) return
-    let end = course.root
-    for (let branch = mainBranch(end); branch?.child; branch = mainBranch(end)) end = branch.child
-    if (lesson.node?.id !== end.id) return
+    if (lesson.node?.id !== lineOf(course, lessonMode === 'quiz' ? game.moves : []).end.id) return
     markChapterFinished(course.id)
     logPractice(trackOf(course), course.id)
-  }, [done, course, lesson.readingComplete, lesson.node?.id])
+  }, [done, course, lessonMode, game.moves, lesson.readingComplete, lesson.node?.id])
   if (!course && !catalogLoaded()) return <PanelSkeleton />
   if (!course) return <LearnPage lesson={lesson} level={level} {...learn} />
   const side = sideMark(userSide)
   const series = seriesOf(course, lesson)
   const nextCourse = series ? null : nextCourseAfter(course)
   const whatIf = preview && !mistake ? preview.title : null
-  const theirs = reply ?? mainBranch(lesson.node)
+  const theirs = reply ?? (lessonMode === 'quiz' ? undefined : mainBranch(lesson.node))
   const card = paneCard({ study: lessonMode === 'study' })
   const setup = setupOf(course)
   const tried = mistake && !mistake.note ? triedLine(lesson.node, mistake.usi, i18n.language, course) : []

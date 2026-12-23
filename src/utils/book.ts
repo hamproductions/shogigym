@@ -1,7 +1,7 @@
 import i18n from '@/utils/i18n'
 import { bookLookup } from './kifu'
 import { strategiesAt } from './catalog'
-import { COURSE_SIDES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
+import { COURSE_SIDES, FAMILIES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
 import {
   COURSES,
   SETUPS,
@@ -151,7 +151,7 @@ export const hasStrategyCourses = (strategyId: string, side: Side) => {
 
 export function resolveAiStrategy(id: string, side: Side) {
   if (id !== 'random') return aiStrategyId(id)
-  const options = STRATEGIES.filter((strategy) => hasStrategyCourses(strategy.id, side))
+  const options = STRATEGIES.filter((strategy) => FAMILIES[strategy.family] && hasStrategyCourses(strategy.id, side))
   return options[Math.floor(Math.random() * options.length)]?.id ?? ''
 }
 

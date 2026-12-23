@@ -41,7 +41,7 @@ export function instanceTextureKey(texture: THREE.Texture) {
   ])
 }
 
-function textureArray(textures: THREE.Texture[]) {
+function textureArray(textures: THREE.Texture[], once: boolean) {
   const source = textures[0]
   const { width, height } = source.image as HTMLCanvasElement
   const stride = width * 4
@@ -65,10 +65,11 @@ function textureArray(textures: THREE.Texture[]) {
   array.anisotropy = source.anisotropy
   array.generateMipmaps = source.generateMipmaps
   array.needsUpdate = true
+  if (once) array.onUpdate = () => (array.image = { ...array.image, data: null })
   return array
 }
 
-export function instanceTextures(meshes: THREE.Mesh[], capacity: number) {
+export function instanceTextures(meshes: THREE.Mesh[], capacity: number, once = false) {
   const source = meshes[0]
   const originals = Array.isArray(source.material) ? source.material : [source.material]
   const materials = originals.map((material) => material.clone())
@@ -88,7 +89,7 @@ export function instanceTextures(meshes: THREE.Mesh[], capacity: number) {
       const key = unique.map((texture) => texture.uuid).join('/')
       let texture = arrays.get(key)
       if (!texture) {
-        texture = textureArray(unique)
+        texture = textureArray(unique, once)
         arrays.set(key, texture)
         textures.push(texture)
       }

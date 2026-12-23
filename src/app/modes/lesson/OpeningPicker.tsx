@@ -27,6 +27,7 @@ import { Marks } from '@/app/ui/SideMark'
 import { Input } from '@/components/ui'
 import { styled, Wrap } from 'styled-system/jsx'
 import { BackLink, Muted, SubHeading } from '@/app/panels/panels.styles'
+import { ChapterPicture } from './ChapterPicture'
 import { CrumbLink, LibEn, LibJa, NextCard, PickerIntro, PickerTitle, ProgressLine, SetupButton, SetupGo, StageNumber, Tag } from './lesson.styles'
 import { LessonCard } from './LessonCard'
 import { LessonReferences } from './LessonReferences'
@@ -253,25 +254,33 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
               </Button>
             )}
             {open.courses.length > 1 && (
-              <styled.ol m="{spacing.2} 0 0" pl="5">
-                {open.courses.map((course) => {
-                  return (
-                    <li key={course.id}>
-                      <styled.button
-                        minH="11"
-                        p="{spacing.2} 0"
-                        color="fg.default"
-                        fontSize="sm"
-                        textAlign="left"
-                        _hover={{ color: 'accent' }}
-                        onClick={() => (store(RANDOM_KEY, null), onOpen(course, 'study'))}
-                      >
+              <styled.ol role="list" display="grid" gap="1" m="{spacing.2} 0 0" p="0" listStyle="none">
+                {open.courses.map((course, index) => (
+                  <li key={course.id}>
+                    <styled.button
+                      display="flex"
+                      alignItems="center"
+                      gap="3"
+                      w="100%"
+                      p="1.5"
+                      borderRadius="md"
+                      color="fg.default"
+                      fontSize="sm"
+                      textAlign="left"
+                      _hover={{ color: 'accent' }}
+                      onClick={() => (store(RANDOM_KEY, null), onOpen(course, 'study'))}
+                    >
+                      <ChapterPicture course={loaded?.[index]} />
+                      <styled.span flex="1" minW="0">
+                        <styled.span display="block" color="fg.muted" fontSize="xs" fontWeight="bold">
+                          {ja ? `第${index + 1}章` : `Chapter ${index + 1}`}
+                        </styled.span>
                         <Marks>{chapterName(course, open.setup)}</Marks>
                         {finished.has(course.id) && <Tag>{ja ? '済' : 'Done'}</Tag>}
-                      </styled.button>
-                    </li>
-                  )
-                })}
+                      </styled.span>
+                    </styled.button>
+                  </li>
+                ))}
               </styled.ol>
             )}
             {open.setup.check && open.courses.every((course) => finished.has(course.id)) && (
@@ -457,11 +466,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
     <div>
       {backToGame}
       <PickerTitle>{ja ? '将棋を学ぶ' : 'Learn shogi'}</PickerTitle>
-      <PickerIntro data-spaced>
-        {ja
-          ? '説明と盤面を見比べながら手順を進めます。読んだ章は、矢印のないクイズで練習できます。'
-          : 'Read each explanation beside its board position. Then practise the chapter in a quiz without arrows.'}
-      </PickerIntro>
+      <PickerIntro data-spaced>{ja ? 'どのレッスンも、盤の上の一手から始まります。' : 'Every lesson starts with a move on the board.'}</PickerIntro>
       {level === 'new' && <PickerIntro data-spaced>{t('picker.clickAnyPieceOnThe')}</PickerIntro>}
       {search}
       {results}

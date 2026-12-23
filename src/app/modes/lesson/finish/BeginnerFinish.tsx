@@ -53,7 +53,7 @@ export function BeginnerFinish({ course, lesson, actions, unitEnd, check, classN
     <Card tone="good" className={className}>
       <FinishHeader course={course} lesson={lesson} moves={moves} />
       {line && (
-        <Box my="4" p="4" borderRadius="lg" bg="warning.soft">
+        <Box my="3" p="3" borderRadius="lg" bg="warning.soft">
           <styled.span display="block" color="highlight" fontSize="xs" fontWeight="bold">
             {t('finish.line')}
           </styled.span>

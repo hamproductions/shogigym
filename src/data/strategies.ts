@@ -263,6 +263,8 @@ export const STRATEGIES: Strategy[] = [
   { id: 'maruyama', side: 'ibisha', family: 'taikou', ja: '丸山ワクチン', en: 'Maruyama Vaccine', level: 2, castles: ['舟囲い'], about: { ja: 'ゴキゲン中飛車が5筋に飛車を振った瞬間に、居飛車から▲2二角成と角を交換する対策。中飛車の形が整う前に角を盤上から消す。', en: 'An answer to Gokigen Central Rook: Static Rook trades bishops with ▲2二角成 right after the rook swing, before the central set-up is complete.' } },
   { id: 'torisashi', side: 'ibisha', family: 'kishu', ja: '鳥刺し・嬉野流', en: 'Bird Catcher (Ureshino)', level: 3, castles: [], about: { ja: '左銀を端側から繰り出す変則的な居飛車。', en: 'An unorthodox Static Rook system that swings the left silver up the edge side.' } },
   { id: 'sujichigai', side: 'ibisha', family: 'kishu', ja: '筋違い角', en: 'Wrong-diagonal Bishop', level: 2, castles: [], about: { ja: '序盤で角を交換し、すぐ4五(または6五)に角を打って歩を取りにいく奇襲。1手損し、筋の悪い角を持つ欠点がある。', en: 'A surprise opening: trade bishops at once and drop the bishop on 4五 to win a pawn. It costs a tempo and leaves an awkward bishop.' } },
+  { id: 'onigoroshi', side: 'furibisha', family: 'kishu', ja: '鬼殺し', en: 'Oni-goroshi', level: 1, castles: [], about: { ja: '３手目に桂を跳ね、角交換と７筋の飛車を合わせて一気に攻める奇襲。桂の行き先を先に守れば攻めは続かない。', en: 'A surprise attack that jumps a knight on move three and adds a bishop trade and a rook on the seventh file. Guard the landing squares first and it runs out.' } },
+  { id: 'pacman', side: 'furibisha', family: 'kishu', ja: 'パックマン', en: 'Pac-Man', level: 1, castles: [], about: { ja: '後手が２手目に４筋の歩をただで差し出し、角で取らせて飛車で狙う奇襲。取らずに２筋を攻めるのがやさしい。', en: 'Gote offers the fourth-file pawn on move two, hoping the bishop takes it so the rook can swing in behind. The simple answer is to leave it and attack the second file.' } },
   {
     id: 'elmo',
     side: 'ibisha',
@@ -313,6 +315,8 @@ export const STRATEGIES: Strategy[] = [
     castles: ['ミレニアム'],
     about: { ja: '2000年頃に藤井システム対策として現れた囲い。玉を8九に置いて角筋から外す。穴熊ほど堅くなく、組むのに手数がかかる。', en: 'Millennium appeared around 2000 as a counter to the Fujii System: the king on 8九 stays off the bishop diagonal. Less solid than Anaguma and slow to build.' },
   },
+  { id: 'komaochi-shitate', side: 'ibisha', family: 'handicap', ja: '駒落ち・下手', en: 'Handicap, weaker side', level: 1, castles: [], about: { ja: '全部の駒を持って先手で戦う側。相手に無い駒が守るはずだった場所を攻める。', en: 'The side with every piece. Attack the places their missing pieces would have guarded.' } },
+  { id: 'komaochi-uwate', side: 'ibisha', family: 'handicap', ja: '駒落ち・上手', en: 'Handicap, stronger side', level: 1, castles: [], about: { ja: '駒を落として戦う強い側。先に指す。数の足りない守りで時間を稼いでくる。', en: 'The stronger player, who gives up pieces and moves first, and plays for time with few defenders.' } },
 ]
 
 const m = (main: string, vs: string, courseIds: string[], plan: Text, extra: Partial<Matchup> = {}): Matchup => ({
@@ -368,11 +372,20 @@ export const MATCHUPS: Matchup[] = [
 
   m('ibisha', 'shikenbisha', ['tateishi--gote'], { ja: '後手の立石流では飛車が４二から４四へ浮く。３筋の歩交換で横移動が変わる点を読む。', en: 'Against Gote Tateishi, watch the rook rise from 4b to 4d and how the third-file pawn exchange changes its sideways route.' }, { level: 1 }),
   m('ibisha', 'sankenbisha', ['sankenbisha-vs-ibisha--basic', 'sankenbisha-vs-ibisha--sente'], { ja: '三間飛車の基本形に対する居飛車の組み方。', en: 'The Static Rook build against the basic Third File Rook.' }, { level: 1 }),
-  m('ibisha', 'hayaishida', ['ibisha-vs-hayaishida--42gyoku'], { ja: '▲7五歩を見たらすぐ△4二玉と上がり、王手飛車や角交換の筋を消してから駒組みに入る。', en: 'As soon as ▲7五歩 appears, play △4二玉 to remove the rook-fork and bishop-trade tricks, then build normally.' }),
+  m('ibisha', 'hayaishida', ['hayaishida-uke--72kin', 'ibisha-vs-hayaishida--42gyoku'], { ja: '▲7五歩を見たらすぐ△4二玉と上がり、王手飛車や角交換の筋を消してから駒組みに入る。', en: 'As soon as ▲7五歩 appears, play △4二玉 to remove the rook-fork and bishop-trade tricks, then build normally.' }),
   m('ibisha', 'gokigen', ['nakabisha-vs-ibisha--gokigen24'], { ja: '▲2四歩の速攻を仕掛けた場合に、ゴキゲン中飛車側の△3三角からの反撃を学ぶ。', en: 'What happens when you try the quick ▲2四歩: Gokigen’s △3三角 counter.' }),
   m('ibisha', 'ishida', ['ishida-vs-62hisha', 'ishida-vs-ibisha--honkumi'], { ja: '石田流の７六飛に６筋から接点を作り、本組みの７七桂・９七角による取り返しと８筋の飛車の利きを数える。', en: 'Create sixth-file contact against Ishida’s rook on 7f; count the recaptures by its knight on 7g and bishop on 9g alongside your rook’s eighth-file reach.' }, { level: 2 }),
   m('ibisha', 'mukaibisha', ['direct-mukaibisha--gote'], { ja: '角６六打で２二飛への斜線を作り、角の応酬後は角５六打から３四歩を狙う。', en: 'Use B*6f to target the rook on 2b; after the bishop exchange, B*5f targets the pawn on 3d.' }, { title: { ja: '対ダイレクト向かい飛車', en: 'vs Direct Opposing Rook' } }),
   m('ibisha', 'kakukoukan-furi', ['shikenbisha-vs-ibisha--kakukoukan'], { ja: '角交換振り飛車に対する居飛車側の指し方。', en: 'The Static Rook side against Bishop-exchange Ranging Rook.' }),
+
+  m('ibisha', 'onigoroshi', ['onigoroshi--64fu'], { ja: '△６四歩で桂の跳び先を消し、それでも跳んできたら角交換より先に桂を取る。', en: 'Take away the knight’s landing square with △6四歩. If it jumps anyway, capture the knight before trading bishops.' }, { level: 1, title: { ja: '鬼殺しを受ける', en: 'Meeting Oni-goroshi' } }),
+  m('ibisha', 'pacman', ['pacman-uke--26fu'], { ja: '差し出された歩には触らず、守りの薄い２筋を攻める。取るなら▲５三角成まで覚えておく。', en: 'Leave the offered pawn alone and attack the thin second file. If you take it, know the follow-up ▲5三角成.' }, { level: 1, title: { ja: 'パックマンを受ける', en: 'Meeting Pac-Man' } }),
+  m('ibisha', 'sujichigai', ['sujichigai-uke--52kin'], { ja: '△５二金右で成り込みを防ぎ、歩を一枚渡す代わりに角を追って駒組みを進める。', en: 'Stop every promotion with △5二金右, let one pawn go, and gain time by chasing the bishop.' }, { level: 1, title: { ja: '筋違い角を受ける', en: 'Meeting the Wrong-Diagonal Bishop' } }),
+  m('ibisha', 'bougin', ['shoki-bougin--uke'], { ja: '角・銀・金で２筋を固め、銀が前へ出たら反対側の８筋で動けない角を攻める。', en: 'Hold the second file with bishop, silver and gold. When the silver has gone forward, attack the trapped bishop on the eighth file.' }, { level: 1, title: { ja: '囲う前の棒銀を受ける', en: 'Meeting an early Climbing Silver' } }),
+  m('komaochi-shitate', 'komaochi-uwate', ['handicap--8'], { ja: '３三の一点に飛車・角・桂の三枚を集め、金一枚の守りを破る。', en: 'Aim rook, bishop and knight at 3c and outnumber its single guard.' }, { id: 'komaochi-8', title: { ja: '八枚落ち', en: 'Eight-piece handicap' } }),
+  m('komaochi-shitate', 'komaochi-uwate', ['handicap--6'], { ja: '桂も香もない端へ、飛車・桂・香を集めて破る。', en: 'Break the edge, which has no knight or lance, with rook, knight and lance.' }, { id: 'komaochi-6', title: { ja: '六枚落ち', en: 'Six-piece handicap' } }),
+  m('komaochi-shitate', 'komaochi-uwate', ['handicap--4'], { ja: '４筋に銀・飛車・角を集め、銀を交換して敵陣へ入る。', en: 'Gather silver, rook and bishop on the fourth file, trade silvers and break in.' }, { id: 'komaochi-4', level: 2, title: { ja: '四枚落ち', en: 'Four-piece handicap' } }),
+  m('komaochi-shitate', 'komaochi-uwate', ['handicap--2'], { ja: '歩を４五と３五へ伸ばし、３筋をぶつけて角の道を隅まで通す。', en: 'Advance pawns to 4e and 3e, then clash on the third file to open the bishop’s road to the corner.' }, { id: 'komaochi-2', level: 2, title: { ja: '二枚落ち', en: 'Two-piece handicap' } }),
 
   m('bougin', 'shikenbisha', ['shikenbisha-vs-bougin--sente', 'shikenbisha-vs-bougin--gote', 'shikenbisha-vs-kakugawari-bougin--gote'], { ja: '銀を3七→2六→3五と繰り出し、飛車・銀・歩で2〜3筋を破る。久保流の△6五歩の反撃に注意。', en: 'Bring the silver 3七→2六→3五 and break the 2–3 files with rook, silver and pawn. Watch for the Kubo-style △6五歩 counter.' }, { level: 1 }),
   m('bougin', 'sankenbisha', ['ibisha-vs-sankenbisha--bougin', 'ibisha-vs-sankenbisha--gote'], { ja: '銀を2六へ繰り出し、3五歩〜3四歩と取り込んでから4五歩と突く。', en: 'Bring the silver to 2六, take on 3四 with the pawn after ▲3五歩, then push ▲4五歩.' }),
@@ -533,6 +546,15 @@ export const COURSE_SIDES: Record<string, [string[], string[]]> = {
   'kakugawari--koshikakegin': [['koshikakegin', 'kakugawari'], ['kakugawari']],
   'yagura-vs-gangi': [['yagura'], ['gangi']],
   'sujichigaikaku--basic': [['sujichigai'], ['ibisha']],
+  'onigoroshi--64fu': [['onigoroshi'], ['ibisha']],
+  'hayaishida-uke--72kin': [['hayaishida'], ['ibisha']],
+  'pacman-uke--26fu': [['ibisha'], ['pacman']],
+  'shoki-bougin--uke': [['bougin'], ['ibisha']],
+  'sujichigai-uke--52kin': [['sujichigai'], ['ibisha']],
+  'handicap--8': [['komaochi-shitate'], ['komaochi-uwate']],
+  'handicap--6': [['komaochi-shitate'], ['komaochi-uwate']],
+  'handicap--4': [['komaochi-shitate'], ['komaochi-uwate']],
+  'handicap--2': [['komaochi-shitate'], ['komaochi-uwate']],
   'yagura--24te': [['yagura'], ['yagura']],
   'yagura--36gin37kei': [['yagura'], ['yagura']],
   'yagura--gote': [['yagura'], ['yagura']],
@@ -647,4 +669,4 @@ export const DEFAULT_MAIN = SH
 
 export const strategyById = (id: string) => STRATEGIES.find((s) => s.id === id)
 
-export const mainStrategies = () => STRATEGIES.filter((s) => MATCHUPS.some((x) => x.main === s.id))
+export const mainStrategies = () => STRATEGIES.filter((s) => FAMILIES[s.family] && MATCHUPS.some((x) => x.main === s.id))

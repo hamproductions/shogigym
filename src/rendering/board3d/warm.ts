@@ -1,17 +1,13 @@
 import * as THREE from 'three'
 import { nextTask } from '@/utils/nextTask'
+import { texturesOf } from './uploads'
 
 const SLICE = 6
 
 function drawnTextures(scene: THREE.Scene) {
   const textures = new Set<THREE.Texture>()
   scene.traverseVisible((object) => {
-    const material = (object as THREE.Mesh).material
-    for (const item of Array.isArray(material) ? material : material ? [material] : []) {
-      const uniforms = item instanceof THREE.ShaderMaterial ? Object.values(item.uniforms).map((uniform) => uniform.value) : []
-      for (const value of [...Object.values(item), ...uniforms])
-        if (value instanceof THREE.Texture && !value.isRenderTargetTexture && value.version && value.image) textures.add(value)
-    }
+    for (const texture of texturesOf(object)) if (!texture.isRenderTargetTexture && texture.version && texture.image) textures.add(texture)
   })
   return textures
 }

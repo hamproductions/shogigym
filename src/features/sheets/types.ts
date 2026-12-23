@@ -28,4 +28,4 @@ export type SheetLink = { kind: 'lesson' | 'course' | 'tesuji' | 'tsume'; id: st
 
 export type Sheet = { id: string; order: number; group: SheetGroup; title: Text; remember: Text; blocks: SheetBlock[]; links?: SheetLink[] }
 
-export type SheetEntry = Pick<Sheet, 'id' | 'order' | 'group' | 'title' | 'remember'> & { cover?: SheetBoard }
+export type SheetEntry = Pick<Sheet, 'id' | 'order' | 'group' | 'title' | 'remember'> & { cover?: SheetBoard; recall?: number }

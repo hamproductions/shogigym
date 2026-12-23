@@ -141,7 +141,10 @@ export function finishMask(map: THREE.Texture, finish: PieceFinish) {
       const i = y * size + x
       if (distance[i]) distance[i] = nearest(distance, i, 1, size)
     }
-  if (glyph) glyphDistanceCache.set(glyph, { distance: Float32Array.from(distance, (value) => Math.min(1, value / ((14 * size) / 512))), size })
+  if (glyph) {
+    glyphDistanceCache.set(glyph, { distance: distance.map((value) => Math.min(1, value / ((14 * size) / 512))), size })
+    return finishMask(map, finish)
+  }
   const sample: Ink = (u, v) => {
     const x = Math.max(0, Math.min(size - 1, Math.round(u * (size - 1))))
     const y = Math.max(0, Math.min(size - 1, Math.round((1 - v) * (size - 1))))

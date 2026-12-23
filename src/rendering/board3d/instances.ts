@@ -161,7 +161,7 @@ export class PieceInstances {
         if (!batch.mesh || batch.mesh.instanceMatrix.count < batch.entries.size || (batch.textures && !meshes.every(batch.textures.covers))) {
           this.release(batch)
           const capacity = Math.max(4, 2 ** Math.ceil(Math.log2(batch.entries.size)))
-          if (this.textureVariants) batch.textures = instanceTextures(meshes, capacity)
+          if (this.textureVariants) batch.textures = instanceTextures(meshes, capacity, this.retained)
           const material = batch.textures?.material ?? (Array.isArray(source.material) ? source.material.map((item) => item.clone()) : source.material.clone())
           batch.mesh = new THREE.InstancedMesh(batch.textures?.geometry ?? source.geometry, batch.textures?.material ?? material, capacity)
           batch.mesh.castShadow = source.castShadow
@@ -228,6 +228,10 @@ export class PieceInstances {
 
   render(source: THREE.Group, draw: () => void) {
     this.sync(source)
+    this.draw(draw)
+  }
+
+  draw(draw: () => void) {
     const visibility = this.visibility
     visibility.clear()
     for (const entries of this.pieces.values())
@@ -240,6 +244,10 @@ export class PieceInstances {
     } finally {
       for (const [mesh, visible] of visibility) mesh.visible = visible
     }
+  }
+
+  batched(piece: THREE.Object3D) {
+    return !!this.pieces.get(piece)
   }
 
   dispose() {

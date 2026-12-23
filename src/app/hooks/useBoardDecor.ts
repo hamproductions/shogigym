@@ -153,7 +153,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
           : checkHelp)))
 
   const beginner = mode === 'lesson' && !!course && isBeginnerUnit(course)
-  const named = !beginner ? [Color.BLACK, Color.WHITE] : course?.setupId === 'lesson-castles-first' ? [sideColor(userSide)] : []
+  const named = !beginner ? [Color.BLACK, Color.WHITE] : course?.setupId.startsWith('lesson-castles-') ? [sideColor(userSide)] : []
   const castles = named.flatMap((color) => {
     const f = formationOf(position, color, { sfens, moves: game.moves, cursor, detectionPreset: game.detectionPreset })
     return f.castle && f.castle !== '居玉' && f.squares.length

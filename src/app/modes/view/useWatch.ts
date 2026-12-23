@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Record } from 'tsshogi'
-import { scoreWinRate } from '@/utils/analysis'
 import { analyze, engineSupported, useEngineStatus } from '@/utils/engine'
 import { applyUsi, colorSide, enginePositionIssue, otherSide, positionOf } from '@/utils/shogi'
 import { STRENGTH, useSettings, type AiStrength } from '@/appearance/settings'
@@ -9,6 +8,7 @@ import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Load } from '@/app/hooks/useModeSwitch'
 import type { Game } from '@/app/types'
 import { aiStrategyId, resolveAiStrategy, strategyReply } from '@/utils/book'
+import { chooseOpponentMove } from '@/utils/opponentMove'
 
 export function useWatch(session: BoardSession, load: Load, reviewReady: boolean, tossing: boolean) {
   const { t } = useTranslation()
@@ -67,7 +67,7 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
     const level = STRENGTH[strength]
     const command = `position sfen ${game.start}${game.moves.length ? ` moves ${game.moves.join(' ')}` : ''}`
     const analysis = (async () => {
-      const planned = strategy ? await strategyReply(strategy, session.toMove, sfen, game.moves.length) : undefined
+      const planned = strategy && game.moves.length < level.bookPlies ? await strategyReply(strategy, session.toMove, sfen, game.moves.length) : undefined
       if (cancelled) return { bestmove: '', candidates: [] }
       return planned
         ? { bestmove: planned.usi, candidates: [] }
@@ -81,9 +81,9 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
           setState({ game, winner, ending: t(analysis.bestmove === 'win' ? 'watch.declaration' : 'watch.resigned', { side: t(`common.${winner}`) }) })
           return
         }
-        const top = analysis.candidates[0] ? scoreWinRate(analysis.candidates[0].score) : 0
-        const pool = analysis.candidates.filter((c) => top - scoreWinRate(c.score) <= level.maxLoss)
-        const usi = pool[Math.floor(Math.random() * pool.length)]?.move ?? analysis.bestmove
+        const usi = analysis.candidates.length
+          ? chooseOpponentMove({ sfen, strength, maxLoss: level.maxLoss, analysis, history: game.moves })
+          : analysis.bestmove
         if (!usi || !applyUsi(sfen, usi)) throw new Error(t('watch.invalidMove'))
         timer = setTimeout(() => {
           if (!cancelled) play(usi)

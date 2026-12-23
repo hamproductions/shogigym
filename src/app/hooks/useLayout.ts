@@ -9,7 +9,7 @@ type PanelPrefs = { width: number; hidden: boolean; side?: boolean }
 const PANEL_KEY = 'joseki-practice:panel:v1'
 const SHEET_KEY = 'joseki-practice:sheet:v1'
 
-const LIBRARY_SHEET = 68
+const LIBRARY_SHEET = 78
 export const LESSON_SHEET = 42
 
 const roomyPanel = () => Math.round(Math.min(400, Math.max(330, window.innerWidth * 0.26)))

@@ -8,6 +8,7 @@ import { flipCameraOffset, resetTableFlip, saveSnapshot, startTableFlip, stepTab
 import { createFurigoma3D } from '@/rendering/board3d/furigoma'
 import { bindPointer } from '@/rendering/board3d/interaction'
 import { arrangeStands, cameraFit, zoneReporter } from '@/rendering/board3d/layout'
+import { pictureWatch } from '@/rendering/board3d/picture'
 import { drawMarks } from '@/rendering/board3d/marks'
 import { liftSelected, piecePreparation, rebuild, stepAnimations } from '@/rendering/board3d/pieces'
 import { createPower, moveEvent, type Power } from '@/rendering/board3d/power'
@@ -18,7 +19,7 @@ import { disposePiece, pieceMesh } from '@/rendering/board3d/piece'
 import { clearFaceTextures } from '@/rendering/board3d/textures'
 import { disposeUnusedResource } from '@/rendering/board3d/resources'
 import { shadowUpdater } from '@/rendering/board3d/shadows'
-import { warmUp } from '@/rendering/board3d/warm'
+import { shaderKeeper } from '@/rendering/board3d/shaders'
 import type { Board3DProps, SceneState } from '@/rendering/board3d/types'
 import { SNAPSHOT_EVENT, TABLE_FLIP_EVENT } from '@/utils/events'
 import { getSettings, loadBoardFont, playSound, subscribeSettings } from '@/appearance/settings'
@@ -140,39 +141,27 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     let reportFactory = zoneFactory.current
     let reportZones = reportFactory(s, latest)
     const updateShadows = shadowUpdater(s.scene)
+    const picture = pictureWatch(renderer, s.scene, s.camera, (object) => s.instances.batched(object))
+    let beforeRender = s.scene.onBeforeRender
+    const renderWithShadows: THREE.Scene['onBeforeRender'] = (...args) => {
+      beforeRender.apply(s.scene, args)
+      updateShadows()
+    }
+    const draw = () => renderer.render(s.scene, s.camera)
 
     let frame = 0
+    let stale = true
     let rendered = false
     let warmed = false
     let live = true
     let boardFontReady = false
-    let compiling = false
-    const compiled = new WeakMap<THREE.Material, number>()
-    const programsReady = () => {
-      if (!rendered) s.instances.sync(s.pieces)
-      const pending = new Map<THREE.Material, number>()
-      s.scene.traverse((object) => {
-        const material = (object as THREE.Mesh).material
-        for (const item of Array.isArray(material) ? material : material ? [material] : [])
-          if (compiled.get(item) !== item.version) pending.set(item, item.version)
-      })
-      if (!compiling && pending.size) {
-        compiling = true
-        const compilation = s.instances.compile(s.pieces, () => warmUp(renderer, s.scene, s.camera, () => live))
-        pending.forEach((_, material) => pending.set(material, material.version))
-        const warned = compilation.catch((error) => console.warn('board not prepared ahead', error))
-        void warned.then(() => {
-          if (!live) return
-          pending.forEach((version, material) => compiled.set(material, version))
-          compiling = false
-        })
-      }
-      return !compiling
-    }
+    let prepared = false
+    const shaders = shaderKeeper(s, () => live)
     const loop = (time: number) => {
       const dt = Math.min(0.5, (time - (s.lastTime ?? time)) / 1000)
       s.lastTime = time
       if (renderer.domElement.parentElement !== el) {
+        stale = true
         frame = requestAnimationFrame(loop)
         return
       }
@@ -191,31 +180,30 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       stepAnimations(s, time)
       furigoma.current?.step(dt)
       power.current?.update(dt)
-      s.avatars?.update(dt * (power.current?.timeScale() ?? 1), s.flip?.way ?? 0, !!s.controls)
+      s.avatars?.update(dt * (power.current?.timeScale() ?? 1), s.flip?.way ?? 0, !!s.controls, prepared, !!power.current)
       const shake = flipCameraOffset(s, time)
       if (shake) s.camera.position.add(shake)
       const restoreCamera = power.current?.applyCamera()
-      const drew = (piecesReady.current || !warmed) && programsReady()
+      s.instances.sync(s.pieces)
+      stale = picture.changed() || bufferPending || !rendered || stale
+      prepared = (piecesReady.current || !warmed) && shaders.ready()
+      const drew = stale && prepared
       if (drew) {
         warmed = true
         if (bufferPending) {
           renderer.setDrawingBufferSize(width, height, pixelRatio)
           bufferPending = false
         }
-        const before = s.scene.onBeforeRender
-        s.scene.onBeforeRender = (...args) => {
-          before.apply(s.scene, args)
-          updateShadows()
-        }
+        beforeRender = s.scene.onBeforeRender
+        s.scene.onBeforeRender = renderWithShadows
         try {
-          s.instances.render(s.pieces, () => renderer.render(s.scene, s.camera))
-          s.scene.traverse((object) => {
-            const material = (object as THREE.Mesh).material
-            for (const item of Array.isArray(material) ? material : material ? [material] : []) compiled.set(item, item.version)
-          })
+          s.instances.draw(draw)
         } finally {
-          s.scene.onBeforeRender = before
+          s.scene.onBeforeRender = beforeRender
         }
+        stale = false
+        picture.drawn()
+        shaders.drawn()
       }
       if (drew && !rendered && piecesReady.current && boardFontReady) {
         rendered = true
@@ -296,18 +284,8 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     // A browser may drop the GL context under memory pressure; once restored, rebuild every texture and piece.
     const onContextRestored = () => {
       window.clearTimeout(lostTimer)
-      const environment = preparePieceEnvironment(renderer)
-      s.scene.traverse((object) => {
-        const material = (object as THREE.Mesh).material
-        for (const item of Array.isArray(material) ? material : material ? [material] : [])
-          if (item instanceof THREE.MeshStandardMaterial && item.envMap) {
-            item.envMap = environment
-            item.needsUpdate = true
-          }
-      })
       clearFaceTextures()
-      refresh()
-      updateShadows(true)
+      latest.current.onContextLost()
     }
     const recoverIfLost = () => {
       if (live && renderer.getContext().isContextLost()) latest.current.onContextLost()
@@ -319,6 +297,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     }
     const onReturn = () => {
       if (document.visibilityState === 'hidden') return
+      stale = true
       window.clearTimeout(lostTimer)
       lostTimer = window.setTimeout(recoverIfLost, 1000)
     }

@@ -267,7 +267,7 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
     if (id === session) listener?.(line)
   })
   if (evalFile) engine.FS!.writeFile('/nn.bin', evalFile.bytes)
-  for (const file of files) engine.FS!.writeFile(`/${file.name}`, file.bytes)
+  for (const file of files) engine.FS!.writeFile(`/${file.name}`, file.bytes, { canOwn: true })
   if (network) engine.FS!.writeFile('/nn.bin', network, { canOwn: true })
   let name = ''
   await waitFor(engine, 'usi', 'usiok', (line) => {

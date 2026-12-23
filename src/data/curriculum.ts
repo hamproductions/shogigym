@@ -167,7 +167,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '奇襲戦法と対策', en: 'Surprise openings and answers' },
     about: { ja: '鬼殺し・筋違い角・パックマン・アヒルなど、早い罠と正しい受け方。', en: 'Oni-goroshi, Wrong-diagonal Bishop, Pac-Man, Duck and others: the early traps and how to meet them.' },
     units: ['tutorial-onigoroshi', 'kishu-onigoroshi', 'tutorial-sujichigai', 'kishu-sujichigai', 'kishu-pacman', 'tutorial-ahiru', 'kishu-ahiru'],
-    mains: ['sujichigai'],
+    mains: ['sujichigai', 'onigoroshi', 'pacman'],
   },
   {
     id: 'ureshino',
@@ -183,7 +183,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '駒落ち', en: 'Handicap games' },
     about: { ja: '上手が駒を落とした将棋で、下手の勝ち方を覚える。', en: 'Games where the stronger player removes pieces. Learn how the weaker side wins.' },
     units: ['handicap-8', 'handicap-6', 'handicap-4', 'handicap-2'],
-    mains: [],
+    mains: ['komaochi-shitate'],
   },
 ]
 

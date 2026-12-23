@@ -11,7 +11,7 @@ import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
-import { courseNodeAt, goodBranches, lessonText, mainBranch, setupOf, strip } from '@/utils/book'
+import { courseNodeAt, goodBranches, lessonText, lineOf, setupOf, strip } from '@/utils/book'
 import { isWeak } from '@/utils/mistake'
 import { sideMark, squareName } from '@/utils/notation'
 import { markOpened } from '@/app/practice'
@@ -50,22 +50,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   const progress = useMemo(() => {
     if (!course) return null
-    let node: JosekiNode | null | undefined = course.root
-    let total = 0
-    let done = 0
-    let ply = 0
     const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
-    while (node) {
-      const next = mainBranch(node)
-      if (!next) break
-      if (ply >= leadIn && sideToMove(node) === course.userSide) {
-        total++
-        if (ply < cursor && game.moves[ply] === next.usi) done++
-      }
-      node = next.child
-      ply++
-    }
-    return { done, total }
+    const asked = lineOf(course, game.moves)
+      .steps.map((step, ply) => ({ ...step, ply }))
+      .filter(({ node, ply }) => ply >= leadIn && sideToMove(node) === course.userSide)
+    return { done: asked.filter(({ usi, ply }) => ply < cursor && game.moves[ply] === usi).length, total: asked.length }
   }, [course, cursor, game.moves])
 
   const active = mode === 'lesson' && !!course

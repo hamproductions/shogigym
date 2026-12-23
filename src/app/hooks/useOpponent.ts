@@ -54,6 +54,7 @@ export function useOpponent(
   useEffect(() => {
     if ((spar && !atEnd) || (mode !== 'lesson' && !spar) || (mode === 'lesson' && !course) || turn === userSide || halted || gameOver) return
     let cancelled = false
+    const controller = new AbortController()
     const started = performance.now()
     const sharp = positionOf(base).checked || (!!prev && pieces(base) < pieces(prev))
     const landAt = (book: boolean) => started + paceRef.current({ book, sharp })
@@ -78,6 +79,7 @@ export function useOpponent(
             movetime: level.movetime,
             book: !!strategy && !playsLikeHuman(sparGame.opponent),
             purpose: 'playing',
+            signal: controller.signal,
           })
         : undefined
       if (cancelled) return
@@ -100,6 +102,7 @@ export function useOpponent(
     })
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [
     mode,
@@ -145,7 +148,7 @@ export function useOpponent(
   const armed = atEnd
   useEffect(() => {
     if (!due || !armed || (spar && hold) || session.visualMoving || (mode === 'lesson' && lessonMode === 'study')) return
-    const wait = spar ? Math.max(900, (due.until ?? 0) - performance.now()) : 1000
+    const wait = spar ? Math.max(0, (due.until ?? 0) - performance.now()) : 1000
     const timer = setTimeout(() => (spar ? playRef.current(due.usi, endRef.current) : playRef.current(due.usi)), wait)
     return () => clearTimeout(timer)
   }, [due, armed, spar, hold, mode, lessonMode, playRef, endRef, session.visualMoving])

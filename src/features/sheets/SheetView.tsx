@@ -1,10 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Square } from 'tsshogi'
 import { Box, Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { Icon } from '@/app/icons'
-import { usePlanBoard } from '@/app/modes/lesson/usePlanBoard'
 import { BackLink, Muted } from '@/app/panels/panels.styles'
 import { Button } from '@/app/ui/Button'
 import { MiniBoard } from './MiniBoard'
@@ -13,26 +11,11 @@ import { SheetPrint } from './SheetPrint'
 import { SheetStatus } from './SheetStatus'
 import { BlockTitle, HiddenText, Remember, SheetTitle } from './sheets.styles'
 import { markSeen, togglePin, useSheetMarks } from './sheetMarks'
+import { useSheetBoard } from './useSheetBoard'
 import { boardsOf, recallCards, useSheet, useText } from './useSheets'
 import type { Sheet, SheetBoard, SheetLink } from './types'
 
-const GOOD = { color: 0x4f8a2a, opacity: 0.45 }
-const BAD = { color: 0xc4442a, opacity: 0.45, label: '✕', badge: '#c4442a' }
-
-const tint = <Look extends object>(squares: string[] | undefined, look: Look) =>
-  (squares ?? []).flatMap((usi) => {
-    const square = Square.newByUSI(usi)
-    return square ? [{ square, ...look }] : []
-  })
-
 type Actions = { onLink?: (link: SheetLink) => void; onRecall?: (id: string) => void }
-
-function useBigBoard(board: SheetBoard) {
-  const place = useMemo(() => ({ sfen: board.sfen, side: board.flip ? ('gote' as const) : ('sente' as const) }), [board])
-  const yours = useMemo(() => board.arrows ?? (board.answer ? [board.answer] : undefined), [board])
-  const heat = useMemo(() => [...tint(board.dots, GOOD), ...tint(board.good, { ...GOOD, label: '○', badge: '#4f8a2a' }), ...tint(board.bad, BAD)], [board])
-  usePlanBoard(place, board.theirs, yours, heat)
-}
 
 function OpenSheet({ sheet, onLink, onRecall }: { sheet: Sheet } & Actions) {
   const { t } = useTranslation()
@@ -43,7 +26,7 @@ function OpenSheet({ sheet, onLink, onRecall }: { sheet: Sheet } & Actions) {
   const [tapped, setShown] = useState<SheetBoard | null>(null)
   const shown = tapped ?? boardsOf(sheet)[0]
   const isPinned = pinned.includes(sheet.id)
-  useBigBoard(shown)
+  useSheetBoard(shown)
   useEffect(() => markSeen(sheet.id), [sheet.id])
   return (
     <article>

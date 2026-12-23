@@ -16,6 +16,7 @@ import { BOARD_TONE } from '@/rendering/koma'
 import type { SceneState, Stand } from './types'
 import { disposePiece } from './piece'
 import { PieceInstances } from './instances'
+import { uploadOnce } from './uploads'
 
 let sharedRenderer: THREE.WebGLRenderer | null = null
 let rendererUsers = 0
@@ -51,6 +52,13 @@ export function createRenderer(activateEnvironment = true) {
   rendererUsers++
   return renderer
 }
+
+if (typeof window !== 'undefined')
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted || !sharedRenderer) return
+    destroyRenderer(sharedRenderer)
+    sharedRenderer = null
+  })
 
 export function disposeRenderer(renderer: THREE.WebGLRenderer) {
   if (renderer === sharedRenderer) {
@@ -142,6 +150,7 @@ function addBoard(root: THREE.Group) {
   const style = getSettings().boardStyle
   const tone = BOARD_TONE[style]
   const top = boardTopMaterial(style)
+  uploadOnce(top.map!)
   const board = new THREE.Mesh(new THREE.BoxGeometry(2 * HALF_W, THICK, 2 * HALF_D), [
     woodMaterial(tone.edge, 3),
     woodMaterial(tone.edge, 5),

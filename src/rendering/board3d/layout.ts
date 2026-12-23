@@ -94,6 +94,7 @@ export function projectedZoneReporter(options: ZoneProjection) {
     const docked = shell && !shell.matches('[data-zoned], [data-panel-hidden], [data-fs]') ? shell.querySelector<HTMLElement>(':scope > .app-panel') : null
     const w = canvas.clientWidth + (docked?.offsetWidth ?? 0)
     const h = canvas.clientHeight
+    if (!w || !h) return
     const rect = canvas.getBoundingClientRect()
     const scene = canvas.closest('.app-board-scene')
     const captions = Array.from(scene?.querySelectorAll<HTMLElement>('.app-plate.top, .app-board-caption') ?? [])

@@ -44,7 +44,7 @@ export type AvatarInspect = {
 export type AvatarController = {
   playMove: (move: AvatarMove) => void
   cue: (cues: AvatarCues) => void
-  update: (dt: number, flip: number, orbit: boolean) => void
+  update: (dt: number, flip: number, orbit: boolean, prepared?: boolean, staged?: boolean) => void
   walls: () => Wall[]
   swap: (from: THREE.Object3D, to: THREE.Object3D) => void
   reset: () => void
@@ -125,7 +125,7 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
       cues = next
       controller?.cue(next)
     },
-    update: (dt: number, flip: number, orbit: boolean) => controller?.update(dt, flip, orbit),
+    update: (dt: number, flip: number, orbit: boolean, prepared?: boolean, staged?: boolean) => controller?.update(dt, flip, orbit, prepared, staged),
     dispose: () => {
       disposed = true
       cancel?.()

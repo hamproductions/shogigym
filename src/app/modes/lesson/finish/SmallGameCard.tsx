@@ -12,8 +12,8 @@ export function SmallGameCard({ smallGame, played, won, onPlay }: SmallGameCardP
   const lang = i18n.language === 'ja' ? 'ja' : 'en'
   const name = smallGame.name[lang]
   return (
-    <Box mt="4">
-      <Grid gridTemplateColumns="minmax(112px, 168px) minmax(0, 1fr)" gap="3" alignItems="center">
+    <Box mt="3">
+      <Grid gridTemplateColumns="minmax(112px, 144px) minmax(0, 1fr)" gap="3" alignItems="center">
         <MiniBoard board={smallGame.picture} label={t('finish.small.picture', { name })} />
         <Box minW="0">
           <styled.span display="block" color="fg.muted" fontSize="xs" fontWeight="bold">
