@@ -6,21 +6,21 @@
     "手筋"
   ],
   "title": {
-    "ja": "桂の手筋：跳躍と連携を使う",
-    "en": "Knight techniques: jumps and coordination"
+    "ja": "桂の手筋：二つ先へ跳ぶ",
+    "en": "Knight tricks: land two rows ahead"
   },
   "intro": {
-    "ja": "桂は前へ二段、横へ一筋に跳び、途中の駒を越えます。桂頭への攻め、成りと不成、両取り、控えの桂、継ぎ桂、歩頭の桂とつるし桂を、相手の応手と一緒に学びます。",
-    "en": "A knight jumps two ranks forward and one file sideways, passing over intervening pieces. Study attacks on the knight’s head, promotion choices, forks, reserved and supporting knights, the knight before a pawn and the hanging knight alongside possible replies."
+    "ja": "桂は駒を飛び越えて、二つ前の左右に着きます。だから守りが間に合いません。でも後ろへは下がれず、目の前は弱点です。七つの手筋を、二回ずつ指してみましょう。",
+    "en": "A knight jumps over pieces and lands two rows ahead, to the left or right. That makes it hard to stop. It can never go back, though, and the square in front of it is its weak spot. Play each of seven tricks twice."
   },
   "check": {
     "question": {
-      "ja": "桂が敵陣三段目へ跳ねられるとき、成るかどうかを何で決めますか？",
-      "en": "When a knight can land on the third rank, how do you decide whether to promote?"
+      "ja": "桂を打つ前に、どこを見ますか？",
+      "en": "Where do you look before you drop a knight?"
     },
     "answer": {
-      "ja": "成桂の一マスの利きと、不成の桂が次に跳べる二か所を比べます。次の跳躍で取る駒があるなら、成らない選択も検討します。",
-      "en": "Compare the promoted knight's one-square reach with the two squares the unpromoted knight can jump to next. If a valuable target lies on a next jump, consider declining promotion."
+      "ja": "二つ前の左右です。相手の大事な駒が一つおきに並んでいれば、両取りになります。",
+      "en": "Two rows ahead, left and right. If two valuable enemy pieces stand there with one file between them, it is a fork."
     }
   },
   "references": [
@@ -34,276 +34,362 @@
   "chapters": [
     {
       "title": {
-        "ja": "跳ねる前に桂頭を読む",
-        "en": "Check the square in front of the knight"
+        "ja": "桂の弱点は頭",
+        "en": "A knight’s weak spot is its head"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2P3P2/PP1PPP1PP/1B5R1/LNSGKGSNL b - 1",
+      "start": "8k/9/5np2/9/9/5S3/PPP6/1KG6/9 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "開始局面から▲７六歩、△３四歩、▲３六歩、△８四歩と進んだ局面です。先手の桂２九は、味方の歩２七を越えて前へ跳べます。跳ねた後、桂の前の升も確認します。",
-            "en": "After ▲７六歩, △３四歩, ▲３六歩 and △８四歩 from the opening position, Sente’s knight on ２九 can jump forward over the pawn on ２七. Also examine the square in front of its destination."
+            "ja": "相手の桂は、あなたのほうへ向かって跳びます。",
+            "en": "Enemy knights jump toward you."
           },
-          "marks": {
-            "boxes": [
-              "2i",
-              "2g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の桂が跳べるマスを、二つともタップしてください。",
+              "en": "Tap both squares the enemy knight can jump to."
+            },
+            "squares": [
+              "3e",
+              "5e"
+            ],
+            "done": {
+              "ja": "どちらも、あなたの銀が見張っています。",
+              "en": "Your silver is watching both of them."
+            }
           }
         },
         {
           "moves": [
-            "2i3g"
+            "P*4d"
           ],
           "ask": {
-            "ja": "歩を突いて空けた升へ、右の駒を跳ばせます。着いた先の正面が安全かも考えながら指してください。",
-            "en": "Bring a piece on the right into the square your pawn has vacated. Think about whether the square in front of it is safe."
+            "ja": "桂は、すぐ前の駒を取れません。その弱点を突いてください。",
+            "en": "A knight cannot take the piece right in front of it. Use that weakness."
           },
           "text": {
-            "ja": "▲３七桂。桂は歩を飛び越えましたが、３六の歩は後手の歩３四から狙われています。",
-            "en": "▲３七桂 jumps over the pawn, but the pawn on ３六 is exposed to Gote’s pawn on ３四."
+            "ja": "桂の目の前を「桂の頭」といいます。残れば歩に、跳べば銀に取られます。",
+            "en": "The square in front is called the knight’s head. If it stays, the pawn takes it. If it jumps, the silver does."
           }
         },
         {
           "moves": [
-            "3d3e"
+            "4c3e",
+            "4f3e"
           ],
-          "text": {
-            "ja": "△３五歩。次に３六の歩を取れば、桂の前に後手の歩が来ます。",
-            "en": "△３五歩 prepares to capture on ３六 and place a pawn directly in front of the knight."
-          }
-        },
-        {
-          "moves": [
-            "9g9f"
-          ],
-          "text": {
-            "ja": "▲９六歩と別の場所を進める応手を例として見ます。桂頭への攻めを放置した弱い手です。",
-            "en": "The illustrative reply ▲９六歩 plays elsewhere and is weak because it ignores the threat against the knight."
-          },
-          "kind": "deviation"
-        },
-        {
-          "moves": [
-            "3e3f"
-          ],
-          "text": {
-            "ja": "△３六歩と歩を取ります。後手の歩は次に３七の桂を取れます。桂は真前へ進めず、目の前の歩を取れません。",
-            "en": "△３六歩 captures the pawn and threatens the knight on ３七. The knight cannot move straight forward to capture the pawn in front of it."
-          }
-        },
-        {
-          "moves": [
-            "3g2e"
-          ],
-          "ask": {
-            "ja": "正面の歩に取られる前に跳び出します。飛車と同じ筋に着く手はどれですか？",
-            "en": "Jump away before the pawn in front captures you. Which move lands on the same file as your rook?"
+          "asks": {
+            "1": {
+              "ja": "桂が跳びました。見張り役で取ってください。",
+              "en": "The knight jumped. Take it with the piece on watch."
+            }
           },
           "text": {
-            "ja": "▲２五桂と跳ねて３七を離れます。２五でも相手の歩や駒の利きがあるため、着地点が安全か続けて確認します。",
-            "en": "▲２五桂 leaves ３七. The new square also needs checking for opposing pawns and defenders; moving away does not guarantee safety."
+            "ja": "歩一枚で桂がつかまりました。覚えよう：桂の弱点は頭。歩で叩く。",
+            "en": "One pawn caught a knight. Remember: a knight’s weak spot is its head, so hit it with a pawn."
           }
         }
       ],
-      "variations": []
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1a2b",
+            "4d4c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂が動かなければ、歩で取って成れます。",
+            "en": "If the knight stays, your pawn takes it and promotes."
+          }
+        }
+      ]
     },
     {
       "title": {
-        "ja": "不成で次の跳躍を残す",
-        "en": "Decline promotion to keep the next jump"
+        "ja": "どちらの桂をねらう？（自分で）",
+        "en": "Which knight? On your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg2rnl/1k1s1b2g/pppp2ppp/9/4N4/9/PPPPPPPPP/1B5R1/LNSGKGS1L b 2p 1",
+      "start": "9/3k5/2n1p1n2/9/9/3P2S2/PP7/1KG6/9 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の桂５五は敵陣三段目へ跳べます。そこでは成るか選べますが、不成なら次の跳躍で３一の飛車を狙える場合があります。",
-            "en": "The knight on ５五 can jump to the third rank of the enemy camp. Promotion is optional there; declining it can keep a later jump to the rook on ３一."
-          },
-          "marks": {
-            "boxes": [
-              "5e",
-              "3a"
-            ]
+            "ja": "相手の桂が二枚います。歩でつかまえられるのは、片方だけです。",
+            "en": "There are two enemy knights and you hold one pawn. The pawn can catch only one of them."
           }
         },
         {
-          "text": {
-            "ja": "▲４三桂不成。成桂は金の動きになり、３一へ跳べなくなります。",
-            "en": "▲４三桂不成 keeps the jump. A promoted knight moves like a gold and cannot jump to ３一."
-          },
           "moves": [
-            "5e4c"
+            "P*3d"
           ],
           "ask": {
-            "ja": "次の一跳ねで３一の飛車を取れる形にします。どこへ跳び、成りと不成のどちらを選びますか？",
-            "en": "Set up a jump that takes the rook on ３一 next. Where do you land now, and do you promote?"
+            "ja": "逃げられないほうの桂をねらってください。",
+            "en": "Attack the knight that cannot escape."
+          },
+          "text": {
+            "ja": "跳べる先は、二つとも銀が見張っています。",
+            "en": "Your silver watches both of its landing squares."
           }
         },
         {
-          "text": {
-            "ja": "△７二玉と飛車を放置する弱い応手を例にします。後手は飛車を逃がすなど別の手を選べます。",
-            "en": "The illustrative reply △７二玉 is weak because it leaves the rook in place. Gote can instead move the rook or choose another response."
-          },
           "moves": [
-            "8b7b"
+            "6b7b",
+            "3d3c+"
           ],
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "▲３一桂成で飛車を取ります。最終段に到達する桂は必ず成ります。",
-            "en": "▲３一桂成 captures the rook. A knight must promote when it reaches the final rank."
+          "asks": {
+            "1": {
+              "ja": "相手は、もう一枚の桂を守りました。ねらった桂は助かりません。",
+              "en": "Your opponent looks after the other knight. The one you attacked cannot be saved."
+            }
           },
-          "moves": [
-            "4c3a+"
-          ],
-          "ask": {
-            "ja": "飛車は逃げませんでした。残しておいた跳躍で取ってください。",
-            "en": "The rook stayed where it was. Use the jump you kept in reserve to capture it."
-          }
-        },
-        {
           "text": {
-            "ja": "成りを選ぶ前に、不成で残る次の跳躍と、成った駒が守れるマスを比べます。",
-            "en": "Before promoting, compare the next jump retained by the knight with the squares a promoted knight would defend."
+            "ja": "桂を取って、と金もできました。覚えよう：桂を叩く前に、跳ぶ先を見る。",
+            "en": "You won the knight and made a tokin. Remember: check where a knight can jump before you hit it."
           }
         }
       ],
-      "variations": []
-    },
-    {
-      "title": {
-        "ja": "離れた桂の王手と飛車への狙い",
-        "en": "Knight check and a threat to the rook"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsg2snl/1k1r1b2g/pppp1pppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGS1L b Np 1",
-      "steps": [
+      "variations": [
         {
-          "text": {
-            "ja": "持ち桂の打ち場所によっては、後手玉８二に離れた場所から王手し、飛車６二も狙えます。飛車は銀７一に守られています。",
-            "en": "From the right square, a dropped knight checks the king on ８二 from a distance and also attacks the rook on ６二. The silver on ７一 defends the rook."
-          },
-          "marks": {
-            "boxes": [
-              "8b",
-              "6b",
-              "7a"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "▲７四桂は王手です。桂は玉に隣接しないため、玉はその場から桂を取れません。",
-            "en": "▲７四桂 checks. The knight is not adjacent to the king, so the king cannot capture it from its current square."
-          },
+          "from": 0,
           "moves": [
-            "N*7d"
+            "P*7d"
           ],
-          "ask": {
-            "ja": "８二の玉と６二の飛車の両方へ、一跳びで届く打ち場所はどこですか？",
-            "en": "Which drop square is one jump away from both the king on ８二 and the rook on ６二?"
-          }
-        },
-        {
           "text": {
-            "ja": "△９二玉と逃げられます。王手でも逃げ道があるので詰みではありません。",
-            "en": "△９二玉 escapes. This is check, not mate: the king has a legal escape."
+            "ja": "左の桂をねらってみます。",
+            "en": "Try the knight on the left."
           },
-          "moves": [
-            "8b9b"
+          "steps": [
+            {
+              "moves": [
+                "7c8e"
+              ],
+              "text": {
+                "ja": "だれもいない所へ跳んで逃げました。",
+                "en": "It jumps away to a square nobody watches."
+              }
+            }
           ]
-        },
-        {
-          "text": {
-            "ja": "▲６二桂成と飛車を取っても、△同銀と成桂を取り返されます。飛車を取れることと、桂が残ることは別です。",
-            "en": "After ▲６二桂成 captures the rook, △同銀 recaptures the promoted knight. Capturing the rook does not mean the knight survives."
-          },
-          "moves": [
-            "7d6b+",
-            "7a6b"
-          ],
-          "ask": {
-            "ja": "玉は逃げましたが、もう一つの狙いが残っています。守りの銀がいることも計算に入れて、成って取ってください。",
-            "en": "The king has escaped, but the other target remains. Take it with promotion, and count the silver that defends it."
-          }
-        },
-        {
-          "text": {
-            "ja": "桂の王手では玉の逃げ先と、もう一つの着地点を守る駒を調べます。",
-            "en": "For a knight check, examine the king’s escapes and defenders of the knight’s other target."
-          }
         }
-      ],
-      "variations": []
+      ]
     },
     {
       "title": {
-        "ja": "ふんどしの桂：二つの駒を同時に狙う",
-        "en": "Knight fork: attack two pieces at once"
+        "ja": "成らずに跳ぶ",
+        "en": "Jump without promoting"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg2snl/1k1r1b2g/pppp1pppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGS1L b Np 1",
+      "start": "2gk1r3/9/4p2pp/9/5N3/9/PPP6/1KG6/9 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "持ち桂一枚で、後手の飛車６二と角４二を同時に狙えます。ただし、飛車６二は銀７一に守られています。",
-            "en": "One knight drop can attack both the rook on ６二 and the bishop on ４二, but the silver on ７一 protects the rook."
+            "ja": "桂が歩を取って、印のマスへ跳べます。成らなければ、次もまた跳べます。",
+            "en": "Your knight can take the pawn on the marked square. If it does not promote, it can jump again next time."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "桂のまま印のマスに着くと、次に取れる駒はどれですか？二つタップ。",
+              "en": "If it lands there as a knight, which two pieces does it attack?"
+            },
+            "squares": [
+              "4a",
+              "6a"
+            ],
+            "done": {
+              "ja": "玉と飛車です。成ると金の動きに変わり、どちらにも届きません。",
+              "en": "King and rook. Once promoted it moves like a gold and reaches neither."
+            }
           },
           "marks": {
             "boxes": [
-              "6b",
-              "4b",
-              "7a"
+              "5c"
             ]
           }
         },
         {
-          "text": {
-            "ja": "▲５四桂。飛車と角の両方に利きが届きます。",
-            "en": "▲５四桂 attacks both rook and bishop."
-          },
           "moves": [
-            "N*5d"
+            "4e5c"
           ],
           "ask": {
-            "ja": "飛車６二と角４二はどちらも二段目にいます。両方へ同時に跳べる打ち場所を見つけてください。",
-            "en": "The rook on ６二 and the bishop on ４二 share a rank. Find the drop square that can jump to either one."
+            "ja": "その二枚を同時にねらってください。成りますか、成りませんか？",
+            "en": "Attack those two at once. Do you promote or not?"
+          },
+          "text": {
+            "ja": "王手で、飛車にも当たっています。成らない手を「不成（ならず）」といいます。",
+            "en": "It is check, and the rook is attacked too. Choosing not to promote kept the jump alive."
           }
         },
         {
-          "text": {
-            "ja": "△７二飛と飛車を逃がす例では、角４二が残ります。",
-            "en": "After the illustrative reply △７二飛 saves the rook, the bishop remains on ４二."
-          },
           "moves": [
-            "6b7b"
+            "6a6b",
+            "5c4a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。残った大きな駒を取ってください。",
+              "en": "The king ran. Take the big piece it left behind."
+            }
+          },
+          "text": {
+            "ja": "飛車が取れました。いちばん奥の二段では、桂は必ず成ります。覚えよう：成る前に、次に跳べる二か所を見る。",
+            "en": "You won the rook. On the last two rows a knight must promote. Remember: before promoting, look at the next two landing squares."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4e5c+"
+          ],
+          "text": {
+            "ja": "いつものように成ってみます。王手になりません。",
+            "en": "Promote as usual, and it is not even check."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4a1a"
+              ],
+              "text": {
+                "ja": "飛車はゆっくり逃げました。",
+                "en": "The rook walks away at its leisure."
+              }
+            }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "成らずに跳ぶ（自分で）",
+        "en": "Jump without promoting, alone"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3s2k1r/9/2p1p4/9/6N2/9/PPP6/1KG6/9 b - 1",
+      "steps": [
         {
           "text": {
-            "ja": "▲４二桂成で角を取ります。相手の応手次第で取れる駒は変わります。",
-            "en": "▲４二桂成 captures the bishop. Which target can be taken depends on Gote’s reply."
-          },
-          "moves": [
-            "5d4b+"
-          ],
-          "ask": {
-            "ja": "飛車が逃げて、もう一枚の大駒が残りました。成りながら取ってください。",
-            "en": "The rook has moved, leaving the other major piece behind. Capture it with promotion."
+            "ja": "玉と飛車が、一つおきに並んでいます。あなたの桂は、あと一回で届きます。",
+            "en": "The king and the rook stand with one square between them. Your knight is one jump away."
           }
         },
         {
+          "moves": [
+            "3e2c"
+          ],
+          "ask": {
+            "ja": "一回跳ぶだけで、二枚とも困らせてください。",
+            "en": "Trouble both of them with a single jump."
+          },
           "text": {
-            "ja": "両取りを見つけたら、それぞれの駒の逃げ道と、取ったマスの守りを数えます。",
-            "en": "After spotting a fork, check both targets’ escape squares and the defenders of each capture square."
+            "ja": "王手なので、飛車を逃がす時間はありません。",
+            "en": "It is check, so there is no time to save the rook."
+          }
+        },
+        {
+          "moves": [
+            "3a3b",
+            "2c1a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。もう一枚を取ってください。",
+              "en": "The king ran. Take the other one."
+            }
+          },
+          "text": {
+            "ja": "飛車が取れました。覚えよう：桂は、着いた先のもう一つ先を見る。",
+            "en": "You won the rook. Remember: with a knight, look one landing further."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3e2c+"
+          ],
+          "text": {
+            "ja": "成って着いてみます。となりのマスにしか利きません。",
+            "en": "Promote on landing. Now it only covers squares right next to it."
+          },
+          "steps": [
+            {
+              "moves": [
+                "1a1i+"
+              ],
+              "text": {
+                "ja": "王手ではないので、飛車は逃げながら成りました。",
+                "en": "It is not check, so the rook escapes and promotes in your camp."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "ふんどしの桂：一枚で二枚",
+        "en": "Knight fork: one hits two"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/5k3/3b1r3/9/9/9/PPP6/1KG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂は、二つ前の左右に利きます。角と飛車が、一つおきに並んでいます。",
+            "en": "A knight covers two squares: two rows ahead, left and right. The bishop and the rook stand with one square between them."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "桂を打つと、角と飛車の両方に当たるマスをタップしてください。",
+              "en": "Tap the square where a dropped knight attacks both the bishop and the rook."
+            },
+            "squares": [
+              "5e"
+            ],
+            "done": {
+              "ja": "二枚のちょうど真ん中の、二つ手前です。",
+              "en": "Exactly between them, two rows closer to you."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*5e"
+          ],
+          "ask": {
+            "ja": "大きな駒を二枚、同時にねらってください。",
+            "en": "Attack two big pieces at the same time."
+          },
+          "text": {
+            "ja": "桂は飛び越えて取るので、間に駒を入れても防げません。",
+            "en": "A knight jumps, so nothing can block it."
+          }
+        },
+        {
+          "moves": [
+            "4c5c",
+            "5e6c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が横に寄って、角を守りました。それでも得です。成って取ってください。",
+              "en": "The rook slides over to protect the bishop. Taking still pays. Take it and promote."
+            }
+          },
+          "text": {
+            "ja": "取り返されても、桂と角の交換です。この両取りを「ふんどしの桂」といいます。覚えよう：一つおきに並んだら、桂。",
+            "en": "Even if it is taken back, you gave a knight for a bishop. This is called a knight fork. Remember: two pieces with a gap between them, think knight."
           }
         }
       ],
@@ -311,271 +397,532 @@
         {
           "from": 1,
           "moves": [
-            "4b5c",
-            "5d6b+",
-            "7a6b"
+            "6c4e",
+            "5e4c+"
           ],
+          "kind": "alt",
           "text": {
-            "ja": "△５三角と角を逃がすと、▲６二桂成には△同銀があります。飛車を取っても桂は残りません。",
-            "en": "After △５三角 saves the bishop, ▲６二桂成 is met by △同銀. The knight does not survive the rook capture."
+            "ja": "角が逃げれば、今度は飛車が取れます。",
+            "en": "If the bishop runs, you take the rook instead."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "控えの桂：次の跳躍を準備する",
-        "en": "A reserved knight: prepare the next jump"
+        "ja": "ふんどしの桂（自分で）",
+        "en": "Knight fork, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg2snl/1k1r1b2g/pppp1pppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGS1L b Np 1",
+      "start": "6g2/2k1r4/9/9/9/9/PPP6/1KG6/9 b N 1",
       "steps": [
         {
           "text": {
-            "ja": "持ち桂をすぐ両取りの地点に打つ代わりに、手前へ打ち、次の跳躍を狙うのが控えの桂です。ここでは次に５四へ跳ぶことを目指します。",
-            "en": "A reserved knight is dropped farther back to prepare a later jump. Here the aim is to jump to ５四 next."
-          },
-          "marks": {
-            "boxes": [
-              "5d",
-              "6b",
-              "4b"
-            ]
+            "ja": "玉と飛車が横に並んでいます。持ち駒は桂です。",
+            "en": "A king and a rook stand on the same row. You hold a knight."
           }
         },
         {
           "moves": [
-            "N*6f"
+            "N*6d"
           ],
           "ask": {
-            "ja": "次に５四へ跳べる控えの場所は二つあります。後手の飛車と同じ筋にある方へ打ってください。",
-            "en": "Two reserve squares lead to ５四 on the next jump. Drop on the one that shares a file with Gote’s rook."
+            "ja": "王手をかけながら、もう一枚もねらってください。",
+            "en": "Give check and attack the other piece too."
           },
           "text": {
-            "ja": "▲６六桂。次に５四へ跳べば、飛車６二と角４二を同時に狙います。",
-            "en": "▲６六桂 prepares a jump to ５四, where the knight would attack both the rook on ６二 and bishop on ４二."
+            "ja": "相手は玉を逃がすしかありません。",
+            "en": "Your opponent can only move the king."
           }
         },
         {
           "moves": [
-            "9c9d"
+            "7b8b",
+            "6d5b+"
           ],
-          "text": {
-            "ja": "△９四歩と別の場所を進める協力的な応手を例にします。実戦では後手も狙いに応じて指せます。",
-            "en": "The cooperative reply △９四歩 plays elsewhere. In a game Gote can respond to the threat."
-          },
-          "kind": "deviation"
-        },
-        {
-          "moves": [
-            "6f5d"
-          ],
-          "ask": {
-            "ja": "後手は備えませんでした。用意していた飛車と角の両取りをかけてください。",
-            "en": "Gote did not prepare. Now jump to the fork of rook and bishop that you had planned."
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。大きいほうを取ってください。",
+              "en": "The king ran. Take the big one."
+            }
           },
           "text": {
-            "ja": "▲５四桂で飛車と角の両取りです。それぞれの守りと逃げ道を確認します。",
-            "en": "▲５四桂 forks the rook and bishop. Check their defenders and escape squares."
-          }
-        },
-        {
-          "text": {
-            "ja": "控えの桂は、今の利きだけでなく、次に跳んだ地点で何を狙えるかを見て探します。",
-            "en": "To find a reserved knight, consider the targets from its next landing square as well as its immediate attacks."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "6b7b"
-          ],
-          "text": {
-            "ja": "△７二飛と先に飛車を動かすと、５四に跳ねても飛車と角の両取りにはなりません。",
-            "en": "△７二飛 moves the rook first, so a later jump to ５四 no longer forks rook and bishop."
+            "ja": "桂一枚が飛車になりました。覚えよう：玉と飛車が一つおきなら、桂を探す。",
+            "en": "One knight turned into a rook. Remember: king and rook with a gap between them, look for the knight."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "継ぎ桂：控えた桂の利きに重ねる",
-        "en": "Supporting knight: reinforce the landing square"
+        "ja": "控えの桂：一つ手前で待つ",
+        "en": "Waiting knight: one jump away"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsg2snl/1k1r1b2g/ppppppppp/9/9/3N5/PPPPPPPPP/1B5R1/L1SGKGS1L b N 1",
+      "start": "3k1b1r1/9/3pppppp/9/9/9/PPPPPPPPP/1KG6/9 b N 1",
       "steps": [
         {
           "text": {
-            "ja": "桂６六は５四に利いています。控えた桂の利きに持ち桂を重ねて打つと、後手が歩で取った後、控えた桂で同じ地点へ跳べます。",
-            "en": "The knight on ６六 controls ５四. When a knight is dropped where the waiting knight already reaches, the waiting one can jump there if Gote captures with the pawn."
+            "ja": "印のマスに桂がいれば両取りです。でも、今は相手の歩がいて打てません。",
+            "en": "A knight on either marked square would be a fork. But enemy pawns stand there, so you cannot drop one."
           },
-          "marks": {
-            "boxes": [
-              "6f",
-              "5c",
-              "6b",
-              "4b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "N*5d"
-          ],
-          "ask": {
-            "ja": "控えの桂に支えてもらいながら、飛車と角を同時に狙います。持ち駒をどこに打ちますか？",
-            "en": "Attack the rook and bishop together while the waiting knight supports you. Where do you drop the piece in hand?"
-          },
-          "text": {
-            "ja": "▲５四桂打。飛車６二と角４二を狙い、後ろの桂が５四を支えています。",
-            "en": "▲５四桂打 attacks the rook on ６二 and bishop on ４二; the other knight supports ５四."
-          }
-        },
-        {
-          "moves": [
-            "5c5d"
-          ],
-          "text": {
-            "ja": "△同歩と桂を取る応手を見ます。後手は桂を持ち駒にしました。",
-            "en": "Examine △同歩 capturing the dropped knight. Gote gains a knight in hand."
-          }
-        },
-        {
-          "moves": [
-            "6f5d"
-          ],
-          "ask": {
-            "ja": "一枚目は歩に取られました。控えていた駒で取り返し、もう一度両取りをかけてください。",
-            "en": "The pawn has taken the first knight. Recapture with the one in reserve and renew the fork."
-          },
-          "text": {
-            "ja": "▲同桂と歩を取り返すと、もう一枚の桂が５四に到着し、再び飛車と角を狙います。ただし後手に渡した桂と、各駒の守りも数える必要があります。",
-            "en": "▲同桂 recaptures the pawn. The second knight reaches ５四 and attacks rook and bishop again, but Gote has gained a knight and the targets have defenders."
-          }
-        },
-        {
-          "text": {
-            "ja": "継ぎ桂では、先に打つ地点への控えの桂の利きと、交換後の持ち駒を確認します。",
-            "en": "For a supporting knight, verify that the waiting knight controls the drop square and count the pieces in hand after the exchange."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "6b7b"
-          ],
-          "text": {
-            "ja": "△７二飛と飛車を逃がす手もあります。歩で桂を取る手順は強制ではありません。",
-            "en": "Gote can also move the rook with △７二飛; capturing the knight with the pawn is not forced."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "歩頭の桂：歩を動かして打ち場所を作る",
-        "en": "Knight before a pawn: open a drop square"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsg2snl/3r1k1bg/ppppppppp/9/3N5/9/PPPPPPPPP/1B5R1/L1SGK1S1L b GN 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手の歩５三に桂を取らせて前へ誘い、５三を空ける筋を見ます。空いた地点に金を打てますが、ここでは詰みとは限りません。",
-            "en": "Letting the pawn on ５三 capture a knight can draw the pawn forward and open ５三 for a gold drop. In this position that does not necessarily produce mate."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のマスの桂なら取れる、一段目の駒を三枚タップしてください。",
+              "en": "Tap the three pieces on the top row that a knight on those squares would attack."
+            },
+            "squares": [
+              "2a",
+              "4a",
+              "6a"
+            ],
+            "done": {
+              "ja": "玉、角、飛車。どちらに着いても、二枚に当たります。",
+              "en": "King, bishop and rook. Either square hits two of them."
+            }
           },
           "marks": {
             "boxes": [
               "5c",
-              "6e",
-              "4b"
+              "3c"
             ]
           }
         },
         {
           "moves": [
-            "N*5d"
+            "N*4e"
           ],
           "ask": {
-            "ja": "玉に王手をかけながら、５三の歩に取らせる位置へ捨て駒を打ちます。どこですか？",
-            "en": "Offer a piece that checks the king and that the pawn on ５三 can take. Where do you drop it?"
+            "ja": "次に、印のどちらへも跳びこめる場所で待ってください。",
+            "en": "Wait on the square from which you can jump to either mark."
           },
           "text": {
-            "ja": "▲５四桂。後手の歩５三はこの桂を取れます。",
-            "en": "▲５四桂 places the knight where the pawn on ５三 can capture it."
+            "ja": "打てない所には、一つ手前から跳びこみます。この桂を「控えの桂」といいます。",
+            "en": "You cannot drop there, so you will jump in from one step back. This is a waiting knight."
           }
         },
         {
           "moves": [
-            "5c5d"
+            "6a7b",
+            "4e3c"
           ],
-          "text": {
-            "ja": "△同歩と取れば５三が空きます。取らずに対応する手もあります。",
-            "en": "△同歩 captures the knight and vacates ５三. Gote may instead respond without capturing."
-          }
-        },
-        {
-          "moves": [
-            "G*5c"
-          ],
-          "ask": {
-            "ja": "歩が動いて空いた升には、６五の桂が利いています。そこを使って王手をかけてください。",
-            "en": "The knight on ６五 guards the square the pawn left. Use that square to give check."
+          "asks": {
+            "1": {
+              "ja": "玉が離れました。角と飛車に当たるほうへ、桂のまま跳んでください。",
+              "en": "The king moved off. Jump to where you hit the bishop and the rook, and stay a knight."
+            }
           },
           "text": {
-            "ja": "▲５三金と打って玉４二に王手します。桂６五は５三を守るため、玉は金を直接取れません。",
-            "en": "▲５三金 checks the king on ４二. The knight on ６五 defends the gold, so the king cannot capture it directly."
+            "ja": "歩を取って両取りです。成らなかったので、奥の二枚に届いています。",
+            "en": "You took a pawn and made a fork. Because you did not promote, you reach both pieces at the back."
           }
         },
         {
           "moves": [
-            "4b3b"
+            "2a2b",
+            "3c4a+"
           ],
+          "asks": {
+            "1": {
+              "ja": "飛車が逃げました。残った駒を取ってください。",
+              "en": "The rook ran. Take the piece that stayed."
+            }
+          },
           "text": {
-            "ja": "△３二玉と逃げられます。これは詰みではなく、歩を動かして打ち場所を得る仕組みの例です。",
-            "en": "△３二玉 escapes. This is not mate; it illustrates opening a drop square by drawing the pawn forward."
-          }
-        },
-        {
-          "text": {
-            "ja": "歩頭に捨てる前に、空くマスへの打ち駒、守り、玉の逃げ先を確かめます。",
-            "en": "Before sacrificing in front of a pawn, check the piece available for the vacated square, its support and the king’s escapes."
+            "ja": "角が取れました。覚えよう：打てない所には、一つ手前から跳ぶ。",
+            "en": "You won the bishop. Remember: if you cannot drop there, jump in from one step back."
           }
         }
-      ],
-      "variations": []
+      ]
     },
     {
       "title": {
-        "ja": "つるし桂：離れた位置から詰ます",
-        "en": "Hanging knight: mate from a distance"
+        "ja": "控えの桂（自分で）",
+        "en": "Waiting knight, on your own"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k1G6/2R6/9/9/9/9/9/9/8K b Nr2b3g4s3n4l18p 1",
+      "start": "2k3b1r/4l4/2p1ppppp/9/9/9/PPPPPPPPP/1KG6/9 b N 1",
       "steps": [
         {
           "text": {
-            "ja": "これは一手詰の作図です。表示した持ち駒を使い、残りの駒はすべて後手の持ち駒とします。玉９一の逃げ先を飛車７二と金７一が抑えています。",
-            "en": "This is a composed mate-in-one. Use the displayed hands; all remaining pieces are in Gote’s hand. The rook on ７二 and gold on ７一 cover the escapes of the king on ９一."
+            "ja": "角と飛車が、一つおきに並んでいます。でも両取りのマスには歩がいます。",
+            "en": "The bishop and the rook stand with a gap between them. But a pawn sits on the forking square."
+          }
+        },
+        {
+          "moves": [
+            "N*3e"
+          ],
+          "ask": {
+            "ja": "次に、歩を取りながら両取りになる場所で待ってください。",
+            "en": "Wait where your next jump takes that pawn and makes the fork."
           },
-          "marks": {
-            "boxes": [
-              "9a",
-              "8a",
-              "8b",
-              "9b",
-              "7a",
-              "7b"
-            ]
+          "text": {
+            "ja": "次の一跳びで、二枚に当たります。",
+            "en": "The next jump will hit two pieces."
+          }
+        },
+        {
+          "moves": [
+            "7a7b",
+            "3e2c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は気づいていません。今です。成りますか？",
+              "en": "Your opponent has not noticed. Now is the time. Do you promote?"
+            }
+          },
+          "text": {
+            "ja": "桂のまま入ったので、奥の角と飛車に当たっています。",
+            "en": "It went in as a knight, so it hits the bishop and the rook at the back."
+          }
+        },
+        {
+          "moves": [
+            "1a1b",
+            "2c3a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が逃げました。残ったほうを取ってください。",
+              "en": "The rook ran. Take the one that stayed."
+            }
+          },
+          "text": {
+            "ja": "角が取れました。覚えよう：一手待てば、桂は二枚をねらえる。",
+            "en": "You won the bishop. Remember: one quiet move, and a knight attacks two pieces."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "継ぎ桂：二枚目が控えている",
+        "en": "Double knights: the second one waits"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/4k1r2/5p3/9/9/6N2/PPP6/1KG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂は盤に一枚、手に一枚あります。",
+            "en": "You have one knight on the board and one in your hand."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "盤の桂が跳べるマスを、二つともタップしてください。",
+              "en": "Tap both squares the knight on the board can jump to."
+            },
+            "squares": [
+              "2d",
+              "4d"
+            ],
+            "done": {
+              "ja": "左のマスは玉と飛車に当たります。でも、歩が見張っています。",
+              "en": "The left one would hit king and rook, but a pawn is watching it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*4d"
+          ],
+          "ask": {
+            "ja": "歩に取られても、もう一度同じ攻めができるように指してください。",
+            "en": "Attack so that you can repeat it if the pawn takes."
+          },
+          "text": {
+            "ja": "王手飛車です。後ろの桂も、同じマスをにらんでいます。",
+            "en": "Check, and the rook is attacked. The knight behind watches the same square."
+          }
+        },
+        {
+          "moves": [
+            "4c4d",
+            "3f4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩に取られました。二枚目の出番です。",
+              "en": "The pawn took it. Time for the second knight."
+            }
+          },
+          "text": {
+            "ja": "また王手飛車です。もう、桂を取れる歩はいません。",
+            "en": "Check and rook attack again. This time no pawn can take the knight."
+          }
+        },
+        {
+          "moves": [
+            "5b5c",
+            "4d3b+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。ねらっていた駒を取りましょう。",
+              "en": "The king ran. Take the piece you were after."
+            }
+          },
+          "text": {
+            "ja": "桂二枚の連続技を「継ぎ桂」といいます。覚えよう：一枚目は取らせて、二枚目で決める。",
+            "en": "Two knights in a row on one square work together. Remember: let them take the first knight, finish with the second."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3f4d"
+          ],
+          "text": {
+            "ja": "盤の桂から先に跳んでみます。",
+            "en": "Jump with the knight on the board first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4c4d"
+              ],
+              "text": {
+                "ja": "歩に取られて、後ろに続く桂がいません。",
+                "en": "The pawn takes it, and no knight is waiting behind."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "継ぎ桂（自分で）",
+        "en": "Double knights, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/6r1k/6pp1/9/9/8N/PPP6/1KG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "端の玉と飛車が、一つおきに並んでいます。桂は盤に一枚、手に一枚です。",
+            "en": "The king on the edge and the rook stand with a gap between them. You have a knight on the board and one in hand."
+          }
+        },
+        {
+          "moves": [
+            "N*2d"
+          ],
+          "ask": {
+            "ja": "歩に取られても続く攻めを始めてください。",
+            "en": "Start an attack that goes on even if a pawn takes."
+          },
+          "text": {
+            "ja": "王手飛車です。歩が取りにきても、あわてません。",
+            "en": "Check with an attack on the rook. Let the pawn come."
+          }
+        },
+        {
+          "moves": [
+            "2c2d",
+            "1f2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が取りました。続けてください。",
+              "en": "The pawn took. Keep going."
+            }
+          },
+          "text": {
+            "ja": "歩がいなくなって、今度は取られません。",
+            "en": "The pawn is gone, so nothing can take you now."
+          }
+        },
+        {
+          "moves": [
+            "1b1c",
+            "2d3b+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "仕上げです。",
+              "en": "Finish it."
+            }
+          },
+          "text": {
+            "ja": "飛車が取れました。覚えよう：同じマスに二回跳びこめば、歩の守りは切れる。",
+            "en": "You won the rook. Remember: go to the same square twice and one pawn cannot hold it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "歩頭の桂：歩に取らせる",
+        "en": "Knight in front of a pawn"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7ns/8k/7p1/8+P/9/9/PPP6/1KG6/9 b GN 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "端の玉を、と金が押さえています。と金は、歩が裏返った駒です。",
+            "en": "Your tokin, a flipped pawn, is pressing the king on the edge."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉が今動けるマスをタップしてください。",
+              "en": "Tap the square the king can still move to."
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "一か所だけです。もうすぐつかまります。",
+              "en": "Only one. It is nearly caught."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*2d"
+          ],
+          "ask": {
+            "ja": "歩に取られる場所でもかまいません。桂で王手をかけてください。",
+            "en": "Never mind that a pawn can take it. Give check with the knight."
+          },
+          "text": {
+            "ja": "歩が取れば、歩のいた所が空きます。",
+            "en": "If the pawn takes, the square it stood on becomes empty."
+          }
+        },
+        {
+          "moves": [
+            "2c2d",
+            "G*2c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が動いて、玉のななめ前が空きました。とどめです。",
+              "en": "The pawn moved and left a gap diagonally in front of the king. Finish it."
+            }
+          },
+          "text": {
+            "ja": "詰みです。と金が金を守っています。歩の目の前に打つ桂を「歩頭の桂」といいます。覚えよう：歩を動かして、空いた所へ金。",
+            "en": "Checkmate. The tokin protects the gold. Remember: make the pawn move, then drop a gold in the gap."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1b2b",
+            "G*3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が逃げても、横から金を打って詰みです。",
+            "en": "If the king runs instead, a gold from the side is also mate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "歩頭の桂（自分で）",
+        "en": "Knight in front of a pawn, alone"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "sn7/k8/1p7/G8/9/9/6PPP/6GK1/9 b GN 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は左の端です。盤の金が、玉を押さえています。",
+            "en": "Now the left edge. Your gold on the board is holding the king."
+          }
+        },
+        {
+          "moves": [
+            "N*8d"
+          ],
+          "ask": {
+            "ja": "歩を動かす王手をかけてください。",
+            "en": "Give a check that makes the pawn move."
+          },
+          "text": {
+            "ja": "取られても、玉の前に穴があきます。",
+            "en": "If it is taken, a hole opens near the king."
+          }
+        },
+        {
+          "moves": [
+            "8c8d",
+            "G*8c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が取りました。空いた所を使ってください。",
+              "en": "The pawn took. Use the gap."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：じゃまな歩は、桂を取らせてどかす。",
+            "en": "Checkmate. Remember: move a pawn out of the way by letting it take a knight."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "9b8b",
+            "G*7b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が逃げても、金で詰みです。",
+            "en": "If the king runs, a gold still mates."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "吊るし桂：動けない玉に一枚",
+        "en": "Hanging knight: one knight, no escape"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "kgS6/l8/9/9/9/9/PPP6/1KG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "玉はすみで、自分の金と香に囲まれています。",
+            "en": "The king sits in the corner, boxed in by its own gold and lance."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、空いているマスをタップしてください。",
+              "en": "Tap the empty square next to the king."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "そこは銀が見張っています。玉はもう動けません。",
+              "en": "Your silver watches it. The king cannot move at all."
+            }
           }
         },
         {
@@ -583,22 +930,59 @@
             "N*8c"
           ],
           "ask": {
-            "ja": "玉の隣の升はすべて押さえてあります。合駒のできない王手で、離れた所から詰ませてください。",
-            "en": "Every square beside the king is covered. Deliver mate from a distance with a check that cannot be blocked."
+            "ja": "動けない玉に、離れた所から王手をかけてください。",
+            "en": "The king cannot move. Give check from a distance."
           },
           "text": {
-            "ja": "▲８三桂まで詰み。桂は離れた場所から９一へ王手します。９二と８二は飛車、８一は金が抑え、桂の王手には合駒もできません。",
-            "en": "▲８三桂 is mate. The knight checks ９一 from a distance. The rook covers ９二 and ８二, the gold covers ８一, and a knight check cannot be blocked."
+            "ja": "詰みです。桂の王手は、間に駒を入れて防げません。これを「吊るし桂」といいます。覚えよう：動けない玉には、桂一枚。",
+            "en": "Checkmate. You cannot block a knight. This is called a hanging knight. Remember: a king that cannot move falls to a single knight."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "吊るし桂（自分で）",
+        "en": "Hanging knight, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7gk/7b1/5S2P/9/9/9/PPP6/1KG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "反対のすみです。玉のとなりに、空きマスが一つあります。",
+            "en": "The other corner. There is one empty square next to the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "その空きマスを見張っている、あなたの駒をタップしてください。",
+              "en": "Tap your piece that watches that empty square."
+            },
+            "squares": [
+              "1c"
+            ],
+            "done": {
+              "ja": "歩が前をふさいでいます。",
+              "en": "Your pawn keeps the king from stepping out."
+            }
           }
         },
         {
+          "moves": [
+            "N*2c"
+          ],
+          "ask": {
+            "ja": "一手で詰ませてください。",
+            "en": "Checkmate in one move."
+          },
           "text": {
-            "ja": "つるし桂は、玉の逃げ道が塞がれたところへ、離れた桂で王手できないか探します。",
-            "en": "Look for a hanging knight when a distant knight check can reach a king whose escape squares are already covered."
+            "ja": "詰みです。角も金も、この桂を取れません。覚えよう：玉が自分の駒に囲まれたら、桂の出番。",
+            "en": "Checkmate. Neither the bishop nor the gold can take the knight. Remember: when a king is boxed in by its own pieces, look for a knight."
           }
         }
-      ],
-      "variations": []
+      ]
     }
   ]
 }

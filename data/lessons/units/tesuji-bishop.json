@@ -6,21 +6,21 @@
     "手筋"
   ],
   "title": {
-    "ja": "角の手筋：斜めの線と持ち角を使う",
-    "en": "Bishop techniques: diagonals and drops"
+    "ja": "角の手筋：遠くからななめに",
+    "en": "Bishop tricks: long diagonals"
   },
   "intro": {
-    "ja": "角は遮る駒のない斜めの線を進みます。攻防の角、線を開く歩、馬の動き、角と桂の連携、筋違い角を相手の応手と一緒に学びます。",
-    "en": "A bishop travels along clear diagonals. Study a bishop used in attack and defense, opening a line with a pawn, the horse’s movement, bishop-and-knight coordination and an off-diagonal drop alongside possible replies."
+    "ja": "角はななめに、何マスでも進めます。遠くから二枚を守ったり、玉の前の駒を動けなくしたり。成って馬になると、となりにも一歩動けます。五つの手筋を、二回ずつ指してみましょう。",
+    "en": "A bishop slides diagonally as far as it likes. From far away it can guard two pieces or freeze the one in front of a king. Promoted to a horse, it also steps to the squares next to it. Play each of five tricks twice."
   },
   "check": {
     "question": {
-      "ja": "歩を動かして角筋を開けた後、角で狙う駒をすぐ取れると判断してよいですか？",
-      "en": "Once a pawn opens your bishop's line, can you assume the bishop will capture its target?"
+      "ja": "自分の駒が二枚同時にねらわれました。角を持っています。どうしますか？",
+      "en": "Two of your pieces are attacked at once, and you hold a bishop. What can you do?"
     },
     "answer": {
-      "ja": "いいえ。角筋が通っても相手に一手あります。狙う駒が逃げる手や角筋を遮る手を確認し、実際の応手で目標が残った場合だけ取りを示します。",
-      "en": "No. The defender gets a move after the line opens. Check whether the target can move or the diagonal can be blocked; the capture shown works only if the target remains available."
+      "ja": "二枚の両方にななめで届くマスを探して、そこに打ちます。取られても取り返せます。",
+      "en": "Look for a square that reaches both of them diagonally and drop it there. Whatever is taken, you take back."
     }
   },
   "references": [
@@ -34,66 +34,61 @@
   "chapters": [
     {
       "title": {
-        "ja": "角で受けながら飛車を狙う",
-        "en": "Block a check while targeting a rook"
+        "ja": "角の守り：一枚で二枚を守る",
+        "en": "One bishop guards two pieces"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lnsgkgsnl/9/ppppppppp/5r3/b8/9/PP1PPPPPP/1S5R1/LN1GKGSNL b Bp 1",
+      "start": "1k7/9/pppp5/9/9/3S2r2/PPP3N2/1KG6/9 b B 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の角９五が玉５九を王手しています。持ち角で角筋を遮ることができ、打つ場所によっては飛車４四にも利きます。ただし、打った角は後手の角にも狙われます。",
-            "en": "Gote’s bishop on ９五 checks the king on ５九. A bishop drop can block the check, and from the right square it also attacks the rook on ４四, but Gote’s bishop then attacks the dropped bishop."
+            "ja": "飛車が、あなたの駒を二枚同時にねらっています。",
+            "en": "The enemy rook attacks two of your pieces at once."
           },
-          "marks": {
-            "boxes": [
-              "9e",
-              "4d",
-              "8h",
-              "5i"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ねらわれている、あなたの駒を二枚タップしてください。",
+              "en": "Tap the two pieces of yours that are under attack."
+            },
+            "squares": [
+              "3g",
+              "6f"
+            ],
+            "done": {
+              "ja": "銀と桂です。一枚だけ逃がすと、もう一枚を取られます。",
+              "en": "A silver and a knight. If you save one, you lose the other."
+            }
           }
         },
         {
           "moves": [
-            "B*7g"
+            "B*5e"
           ],
           "ask": {
-            "ja": "王手を止めながら、後手の飛車にも利かせます。合駒をどこに打ちますか？",
-            "en": "Stop the check and attack Gote’s rook with the same drop. Where does the blocking piece go?"
+            "ja": "持ち駒を一枚使って、二枚とも守ってください。",
+            "en": "Protect both of them with the piece in your hand."
           },
           "text": {
-            "ja": "▲７七角で王手を防ぎます。飛車４四への利きはありますが、角９五から玉５九への線を遮っているため、この角は線を離れられません。",
-            "en": "▲７七角 blocks the check and targets the rook. The bishop is pinned on the line between Gote’s bishop and the king, so it cannot capture the rook immediately."
+            "ja": "角の利きが、左右の駒に届いています。",
+            "en": "The bishop reaches the silver on one side and the knight on the other."
           }
         },
         {
           "moves": [
-            "9e7g"
+            "3f3g+",
+            "5e3g"
           ],
-          "text": {
-            "ja": "△同角不成と先手の角を取る応手を見ます。△同角成も合法です。",
-            "en": "Examine △同角不成, capturing Sente’s bishop. △同角成 is also legal."
-          }
-        },
-        {
-          "moves": [
-            "8h7g"
-          ],
-          "ask": {
-            "ja": "角を取り返せる駒は二枚あります。桂を動かさずに王手を解く取り方はどちらですか？",
-            "en": "Two pieces can recapture the bishop. Which one ends the check while leaving the knight at home?"
+          "asks": {
+            "1": {
+              "ja": "それでも桂を取ってきました。",
+              "en": "The rook takes the knight anyway."
+            }
           },
           "text": {
-            "ja": "▲同銀で取り返して王手を解きます。角を交換しただけで、飛車４四は残っています。",
-            "en": "▲同銀 recaptures and ends the check. The bishops are exchanged and the rook remains on ４四."
-          }
-        },
-        {
-          "text": {
-            "ja": "攻防に使う角が相手に取られないか、また玉への線に縛られていないかを確かめます。",
-            "en": "Check whether an attacking and defending bishop can be captured or is pinned to its king."
+            "ja": "飛車が取れました。覚えよう：角は、ななめに二枚を同時に守れる。",
+            "en": "You won the rook. Remember: one bishop can guard two pieces along its diagonals."
           }
         }
       ],
@@ -101,377 +96,556 @@
         {
           "from": 0,
           "moves": [
-            "5i5h"
+            "3g2e"
           ],
           "text": {
-            "ja": "▲５八玉と角筋から玉を動かし、持ち角を残す手もあります。",
-            "en": "▲５八玉 also leaves the diagonal while keeping the bishop in hand."
-          },
-          "kind": "alt"
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "歩を進めて角筋を開く",
-        "en": "Open a bishop diagonal with a pawn"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "knsg1gsnl/7bl/pprpppppp/9/9/5P3/PPPPP2PP/3R3B1/LNSGKGSNL b 2p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "角２八から飛車７三へ向かう線を、先手の歩４六が塞いでいます。飛車の奥には後手玉９一がいます。",
-            "en": "Sente’s pawn on ４六 blocks the bishop on ２八 from the rook on ７三. Gote’s king on ９一 stands beyond the rook."
-          },
-          "marks": {
-            "boxes": [
-              "2h",
-              "4f",
-              "7c",
-              "9a",
-              "8a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "4f4e"
-          ],
-          "ask": {
-            "ja": "角の利きは自分の駒で止まっています。飛車とその奥の玉まで、筋を通してください。",
-            "en": "Your own piece blocks the bishop. Open the line that runs to the rook and the king behind it."
-          },
-          "text": {
-            "ja": "▲４五歩で角筋を開くと、飛車７三は玉９一の前で縛られます。飛車が線を離れると玉に王手がかかります。",
-            "en": "▲４五歩 opens the diagonal, pinning the rook on ７三 in front of the king on ９一. Moving the rook off the line would expose the king to check."
-          }
-        },
-        {
-          "moves": [
-            "9a9b"
-          ],
-          "text": {
-            "ja": "△９二玉と動く応手を見ます。玉は７三から離れますが、桂８一は７三を守っています。",
-            "en": "Examine △９二玉. The king moves away from ７三, but the knight on ８一 still protects it."
-          }
-        },
-        {
-          "moves": [
-            "2h7c+",
-            "8a7c"
-          ],
-          "ask": {
-            "ja": "開いた筋を使って、成りながら飛車を取ります。桂の守りがあることも数えに入れてください。",
-            "en": "Use the open line to capture the rook with promotion. Remember that a knight defends that square."
-          },
-          "text": {
-            "ja": "▲７三角成と飛車を取ると、△同桂で馬を取り返されます。角筋が通っただけで、ただで取れるとは限りません。",
-            "en": "After ▲７三角成 captures the rook, △同桂 recaptures the horse. An open diagonal does not guarantee a free capture."
-          }
-        },
-        {
-          "text": {
-            "ja": "線を開いた後は相手に一手あり、狙う駒とその着地点の守りを確認します。",
-            "en": "After opening a line, the opponent gets a move; check the target and the defenders of its square."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "9a8b",
-            "2h7c+",
-            "8b7c"
-          ],
-          "text": {
-            "ja": "△８二玉なら７三を玉で守り、▲７三角成には△同玉と取れます。",
-            "en": "△８二玉 protects ７三 with the king; ▲７三角成 can then be answered by △同玉."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "馬が増やす横の一歩",
-        "en": "The horse gains a sideways step"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "knsg1gs1l/3npr1bl/pppp2ppp/6B2/9/9/PPPPPPPPP/3R5/LNSGKGSNL b p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "角３四は５二の歩を取って成れますが、その馬は飛車４二に取られます。今は５二の歩が飛車の横の道を止めています。馬が５二から６二へ動くと５二が空き、飛車４二から６二まで通ります。",
-            "en": "The bishop on 3d can capture the pawn on 5b and promote, but Rook4b can then capture it. The pawn on 5b currently blocks the rook’s horizontal line. If the horse leaves 5b for 6b, that square clears and the rook’s line reaches 6b."
-          },
-          "marks": {
-            "boxes": [
-              "3d",
-              "5b",
-              "6b",
-              "4b"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "3d5b+"
-          ],
-          "text": {
-            "ja": "▲５二角成で歩を取ります。馬は角の斜めの利きに、上下左右一マスが加わります。",
-            "en": "▲５二角成 captures the pawn. The horse retains bishop diagonals and gains one-square orthogonal moves."
-          },
-          "kind": "deviation"
-        },
-        {
-          "moves": [
-            "9a9b"
-          ],
-          "text": {
-            "ja": "△９二玉と馬を取らずに動く弱い応手を例にします。飛車で馬を取る手もあります。",
-            "en": "The weaker reply △９二玉 leaves the horse in place; the rook can capture it instead."
-          },
-          "kind": "deviation"
-        },
-        {
-          "moves": [
-            "5b6b",
-            "4b6b"
-          ],
-          "text": {
-            "ja": "▲６二馬と横に動いて桂を取る弱い手には、△同飛と馬を取られます。馬の新しい利きと、着地点の守りは別に確認します。",
-            "en": "After the weak capture ▲６二馬, △同飛 takes the horse. Distinguish the horse’s new movement from the defenders of its destination."
-          },
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "馬の横や縦の一歩を使う前に、相手の飛車や金銀の利きを確認します。",
-            "en": "Before using a horse’s orthogonal step, check opposing rook and general attacks."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "4b5b"
-          ],
-          "text": {
-            "ja": "△同飛と、後手は５二の馬をすぐに取ることもできます。",
-            "en": "Gote can also capture the horse immediately with △同飛."
-          },
-          "kind": "alt"
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "角筋と桂を組み合わせる",
-        "en": "Combine a bishop pin with a knight check"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "knsg1gsnl/1p1r3bl/p2pppppp/9/9/9/PPPPPP1PP/3R3B1/LNSGKGS1L b N2p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "角２八と玉９一を結ぶ斜めの途中に後手の歩８二がいます。歩が動くと自玉に角の利きが通ります。",
-            "en": "Gote’s pawn on ８二 blocks the diagonal between the bishop on ２八 and king on ９一. Moving the pawn would expose the king to the bishop."
-          },
-          "marks": {
-            "boxes": [
-              "2h",
-              "8b",
-              "9a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "N*8c"
-          ],
-          "ask": {
-            "ja": "８二の歩は、動くと玉が角に取られるため動けません。その歩の目の前から王手できる場所はどこですか？",
-            "en": "The pawn on ８二 is pinned to its king by your bishop. Where can you give check right under its nose?"
-          },
-          "text": {
-            "ja": "▲８三桂は玉９一への王手です。歩８二で桂を取ると角筋が開いて自玉に王手が残るため、その取りは不合法です。",
-            "en": "▲８三桂 checks the king on ９一. The pawn cannot capture the knight: moving it would expose the king to the bishop."
-          }
-        },
-        {
-          "moves": [
-            "9a9b"
-          ],
-          "text": {
-            "ja": "△９二玉と逃げられるため、この局面は詰みではありません。角筋から玉が離れ、歩の制約も変わります。",
-            "en": "△９二玉 escapes, so this position is not mate. The king leaves the diagonal, changing the pawn’s restriction."
-          }
-        },
-        {
-          "text": {
-            "ja": "角と桂を組み合わせるときは、間の駒が本当に動けないかと、玉の逃げ先を確かめます。",
-            "en": "When combining bishop and knight, verify that the intervening piece is actually pinned and check the king’s escapes."
-          }
-        }
-      ],
-      "variations": []
-    },
-    {
-      "title": {
-        "ja": "筋違い角：角交換後に打つ",
-        "en": "Off-diagonal bishop after an exchange"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "互いの角道を開けて角交換した後、持ち角を元とは違う斜めの筋に打つ筋違い角を見ます。後手も持ち角を使えるため、打ち返しを確認します。",
-            "en": "After both bishop lines open and the bishops are exchanged, examine an off-diagonal bishop drop, placed on squares the original bishop could not reach. Gote also has a bishop in hand, so check possible counter-drops."
-          }
-        },
-        {
-          "moves": [
-            "7g7f",
-            "3c3d"
-          ],
-          "ask": {
-            "ja": "角交換へ進む準備です。自分の角の前をふさぐ歩をどう動かしますか？",
-            "en": "You are heading for a bishop exchange. How do you move the pawn that shuts in your own bishop?"
-          },
-          "text": {
-            "ja": "▲７六歩、△３四歩と互いの角道を開きます。",
-            "en": "▲７六歩 and △３四歩 open both bishop diagonals."
-          }
-        },
-        {
-          "moves": [
-            "8h2b+",
-            "3a2b"
-          ],
-          "ask": {
-            "ja": "双方の角道が開きました。先手から成って取り、角を持ち合う形にしてください。",
-            "en": "Both diagonals are open. Capture first, with promotion, so that each side ends up with a bishop in hand."
-          },
-          "text": {
-            "ja": "▲２二角成、△同銀で角交換。双方が角を持ち駒にします。",
-            "en": "▲２二角成, △同銀 exchanges the bishops; each side receives a bishop in hand."
-          }
-        },
-        {
-          "moves": [
-            "B*4e"
-          ],
-          "ask": {
-            "ja": "持ち駒を一枚打って、３四と６三の歩を同時に狙います。どちらにも斜めに届く場所はどこですか？",
-            "en": "Drop your piece in hand to attack the pawns on ３四 and ６三 together. Which square reaches both diagonally?"
-          },
-          "text": {
-            "ja": "▲４五角と筋違いに打ち、３四と６三の歩を両方狙います。",
-            "en": "▲４五角 is an off-diagonal drop attacking the pawns on ３四 and ６三."
-          }
-        },
-        {
-          "moves": [
-            "7a6b",
-            "4e3d"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手は二つの狙いのうち、片方だけを守りました。残った方を取ってください。",
-              "en": "Gote has defended only one of the two targets. Take the one that is left."
-            }
-          },
-          "marks": {
-            "last": "3d",
-            "boxes": [
-              "6c",
-              "3d"
-            ]
-          },
-          "text": {
-            "ja": "後手は△６二銀で６三の歩を守りました。守りのない３四の歩を▲同角と取ります。狙いが二つあると、片方を受けられてももう片方が残ります。",
-            "en": "Gote guards the pawn on ６三 with △６二銀, so Sente takes the unguarded one with ▲３四角. With two targets, one is left even when the other is defended."
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "3d5f"
-          ],
-          "marks": {
-            "last": "5f",
-            "arrows": [
-              "2b3c"
-            ]
-          },
-          "text": {
-            "ja": "歩を取った角は敵陣の近くに残っています。△３三銀などで追われる前に、▲５六角と引いて使いやすい位置に落ち着けます。",
-            "en": "The bishop that took the pawn is still close to the enemy camp. Before a move such as △３三銀 chases it, ▲５六角 brings it back to a comfortable post."
-          }
-        },
-        {
-          "text": {
-            "ja": "筋違い角では両方の狙い、相手の持ち角、着地点への反撃を確認します。歩を一枚得しますが、持ち角を先に手放すので、形勢は少し後手が指しやすくなります。歩得を生かしてじっくり指す作戦です。",
-            "en": "For an off-diagonal bishop, check both targets, the opponent’s bishop in hand and attacks on the bishop’s landing square. Sente wins a pawn but gives up the bishop in hand first, so Gote has a slightly easier game. It is a plan for playing patiently with the extra pawn."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 3,
-          "moves": [
-            "B*5d",
-            "4e5d",
-            "5c5d"
-          ],
-          "text": {
-            "ja": "△５四角と角を合わせ、▲同角には△同歩と取り返せます。角の打ち返しも考えます。",
-            "en": "△５四角 meets the bishop; after ▲同角, △同歩 recaptures. Account for a bishop counter-drop."
-          }
-        },
-        {
-          "from": 3,
-          "moves": [
-            "8c8d"
-          ],
-          "text": {
-            "ja": "後手が狙いに気づかず、△８四歩と別の場所を進めた場合です。３四と６三の両方が取れます。",
-            "en": "Here Gote misses the threat and plays △８四歩 elsewhere. Both pawns, on ３四 and ６三, can be taken."
+            "ja": "桂だけ逃がしてみます。",
+            "en": "Move only the knight to safety."
           },
           "steps": [
             {
               "moves": [
-                "4e6c+"
+                "3f6f"
               ],
-              "marks": {
-                "last": "6c"
-              },
               "text": {
-                "ja": "▲６三角成が正解です。６三は敵陣なので、歩を取りながら馬になれます。３四を取っても歩は一枚で、角は成れません。",
-                "en": "▲６三角成 is the move. ６三 lies in the enemy camp, so the bishop takes a pawn and promotes. Capturing on ３四 also wins one pawn, but without promotion."
-              }
-            },
-            {
-              "moves": [
-                "7a6b",
-                "6c3f"
-              ],
-              "marks": {
-                "last": "3f"
-              },
-              "text": {
-                "ja": "△６二銀と馬に当てられたら、▲３六馬と自陣へ引きます。歩を一枚得したうえに、馬が守りにも働きます。",
-                "en": "When △６二銀 attacks the horse, ▲３六馬 brings it home. Sente is a pawn up, and the horse helps the defense too."
+                "ja": "銀を取られました。",
+                "en": "You lose the silver."
               }
             }
           ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3f6f",
+            "5e6f"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を取ってきても、同じように取り返せます。",
+            "en": "If it takes the silver instead, you take back in the same way."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角の守り（自分で）",
+        "en": "Guard two, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/6k2/r1S3ppp/9/9/9/G5PPP/6GK1/9 b B 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "左の飛車が、あなたの銀と金を同時にねらっています。",
+            "en": "The rook on the left attacks your silver and your gold at the same time."
+          }
+        },
+        {
+          "moves": [
+            "B*6d"
+          ],
+          "ask": {
+            "ja": "どちらを取られても取り返せるようにしてください。",
+            "en": "Make sure you can take back whichever one it takes."
+          },
+          "text": {
+            "ja": "銀はすぐななめ前、金は長いななめの先です。",
+            "en": "The silver is right beside it on the diagonal, the gold at the far end."
+          }
+        },
+        {
+          "moves": [
+            "9c9g+",
+            "6d9g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金を取ってきました。",
+              "en": "It takes the gold."
+            }
+          },
+          "text": {
+            "ja": "遠くの角が見ていました。飛車が取れました。覚えよう：二枚ねらわれたら、両方に届くマスを探す。",
+            "en": "Your bishop was watching from afar. You won the rook. Remember: two pieces attacked, look for the square that reaches both."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "9c7c",
+            "6d7c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を取ってきても、飛車が取れます。",
+            "en": "If it takes the silver, you win the rook too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角道を開ける：歩がどくと働く",
+        "en": "Open the diagonal: move your own pawn"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/1r4k2/4s2pp/9/4P4/9/PPP6/1KG4B1/9 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "右下の角は、左上の飛車まで届くはずでした。",
+            "en": "Your bishop in the bottom right could reach the rook in the top left."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の道をふさいでいる駒をタップしてください。",
+              "en": "Tap the piece that blocks its way."
+            },
+            "squares": [
+              "5e"
+            ],
+            "done": {
+              "ja": "自分の歩です。どかせば、角が働きだします。",
+              "en": "Your own pawn. Move it, and the bishop wakes up."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5e5d"
+          ],
+          "ask": {
+            "ja": "一手で、相手の駒を二枚同時にねらってください。",
+            "en": "Attack two enemy pieces with a single move."
+          },
+          "text": {
+            "ja": "歩は銀を、角は飛車をねらっています。道を開けながらの攻めです。",
+            "en": "The pawn attacks the silver, and the bishop attacks the rook. You opened the road and attacked at the same time."
+          }
+        },
+        {
+          "moves": [
+            "8b5b",
+            "5d5c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車は、逃げながら銀を守りました。それでも取って得です。",
+              "en": "The rook escapes and protects the silver. Taking still pays."
+            }
+          },
+          "text": {
+            "ja": "取り返されても、歩と銀の交換です。覚えよう：角の前の歩を突けば、一手で二つ攻められる。",
+            "en": "Even if they take back, you gave a pawn for a silver. Remember: push the pawn in front of your bishop, and one move makes two threats."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "5c5d",
+            "2h8b+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀が歩を取れば、角で飛車が取れます。",
+            "en": "If the silver takes the pawn, your bishop takes the rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角道を開ける（自分で）",
+        "en": "Open the diagonal, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3s5/5k3/5s1r1/9/5P3/9/6PPP/2B3GK1/9 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "左下の角の先に、相手の飛車がいます。",
+            "en": "Far ahead of your bishop, on its diagonal, stands an enemy rook."
+          }
+        },
+        {
+          "moves": [
+            "4e4d"
+          ],
+          "ask": {
+            "ja": "一手で、二枚を同時に攻めてください。",
+            "en": "Attack two pieces with one move."
+          },
+          "text": {
+            "ja": "歩が銀に当たり、開いた道から角が飛車をねらいます。",
+            "en": "The pawn hits the silver, and through the open road the bishop hits the rook."
+          }
+        },
+        {
+          "moves": [
+            "2c2b",
+            "4d4c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が逃げました。",
+              "en": "The rook ran."
+            }
+          },
+          "text": {
+            "ja": "歩が銀を取って、と金になりました。覚えよう：自分の歩が、角の道をふさいでいないか見る。",
+            "en": "Your pawn took the silver and became a tokin. Remember: check whether your own pawn is blocking your bishop."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4c4d",
+            "7h2c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀が歩を取れば、飛車が取れます。",
+            "en": "If the silver takes the pawn, you take the rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "馬の一歩：となりにも動ける",
+        "en": "The horse: one step to the side"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6gk1/9/3p2+Bg1/9/9/9/PPP6/1KG6/9 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "角が成ると馬。ななめに加えて、上下左右へ一歩動けます。",
+            "en": "A promoted bishop is a horse. It keeps its diagonals and also steps one square up, down, left or right."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この馬が今すぐ取れる駒をタップしてください。",
+              "en": "Tap the piece this horse can take right now."
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "真横の金です。角のままなら届きません。",
+              "en": "The gold right beside it. A plain bishop could not reach it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3c2c"
+          ],
+          "ask": {
+            "ja": "ただで取れる駒を取ってください。",
+            "en": "Take the piece that is free."
+          },
+          "text": {
+            "ja": "馬の一歩で金が取れました。覚えよう：馬は、角の動きにとなりへの一歩を足した駒。",
+            "en": "One small step won a gold. Remember: a horse is a bishop plus one step to any side."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3c4b"
+          ],
+          "text": {
+            "ja": "ななめに玉へ近づいてみます。",
+            "en": "Move closer to the king along the diagonal."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a4b"
+              ],
+              "text": {
+                "ja": "金に馬を取られました。",
+                "en": "The gold takes your horse."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "馬の一歩（自分で）",
+        "en": "The horse’s step, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3s5/4kS3/6p2/4+B4/9/9/PPP6/1KG6/9 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "馬と銀が、相手の玉のそばにいます。",
+            "en": "Your horse and your silver are close to the enemy king."
+          }
+        },
+        {
+          "moves": [
+            "5d5c"
+          ],
+          "ask": {
+            "ja": "一手で詰ませてください。",
+            "en": "Checkmate in one move."
+          },
+          "text": {
+            "ja": "詰みです。まっすぐ一歩進んで、銀が馬を守っています。覚えよう：詰ませるときは、馬の短い一歩も見る。",
+            "en": "Checkmate. One step straight ahead, with the silver protecting your horse. Remember: when you look for mate, look at the horse’s short steps too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角でしばる：動けない駒をねらう",
+        "en": "Pin: attack a piece that cannot leave"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5b3/7k1/3p2g2/9/4B4/9/PPP6/1KG6/9 b P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "角の道の先に、相手の金がいます。",
+            "en": "An enemy gold stands on your bishop’s diagonal."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金のさらに奥にいる駒をタップしてください。",
+              "en": "Tap the piece right behind that gold, on the same diagonal."
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "玉です。金が角の道から外れると、玉を取られてしまいます。",
+              "en": "The king. If the gold leaves the diagonal, the bishop would take the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*3d"
+          ],
+          "ask": {
+            "ja": "動きにくくなった金を、安い駒でねらってください。",
+            "en": "The gold can hardly move. Attack it with something cheap."
+          },
+          "text": {
+            "ja": "金はこの歩を取れません。取ると、玉に王手がかかるからです。",
+            "en": "The gold may not take this pawn, because that would leave its king in check."
+          }
+        },
+        {
+          "moves": [
+            "3c4d",
+            "5e4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金は、角の道の上しか動けません。",
+              "en": "The gold can only move along the diagonal."
+            }
+          },
+          "text": {
+            "ja": "金がただで取れました。覚えよう：玉の前でしばられた駒は、歩でねらう。",
+            "en": "The gold was free. Remember: a piece stuck in front of its king is a target for a pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "6c6d",
+            "3d3c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金が残れば、歩で取れます。角が守るので、玉は取り返せません。",
+            "en": "If the gold stays, your pawn takes it. The bishop protects the pawn, so the king cannot take back."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角でしばる（自分で）",
+        "en": "Pin, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7nk/7sl/9/6p2/9/9/PP7/KBG6/9 b N 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "角が、長いななめの道をにらんでいます。",
+            "en": "Your bishop looks down the long diagonal."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の盾になっていて、道から外れられない駒をタップしてください。",
+              "en": "Tap the piece that shields the king and may not leave the diagonal."
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "この銀は、となりの駒を取りにいけません。",
+              "en": "This silver cannot step away to take anything."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*2c"
+          ],
+          "ask": {
+            "ja": "それを利用して、一手で詰ませてください。",
+            "en": "Use that to give checkmate in one move."
+          },
+          "text": {
+            "ja": "詰みです。銀は桂を取れるように見えて、取れません。覚えよう：しばられた駒は、守りに数えない。",
+            "en": "Checkmate. The silver seems to guard that square, but it is stuck. Remember: a pinned piece does not count as a guard."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "筋違い角：いつもと違うななめ",
+        "en": "Off-diagonal bishop"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "1g4r2/6k2/pnppp2p1/1p4p1p/9/9/PPPPPPPPP/1KG6/9 b B 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "盤の角が通れるのは、全部のマスの半分だけです。持ち駒なら、残りの半分にも打てます。",
+            "en": "A bishop on the board only ever visits half of the squares. A bishop in hand can also be dropped on the other half."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のマスに角を打つと当たる、相手の駒を二枚タップしてください。",
+              "en": "Tap the two enemy pieces a bishop on the marked square would attack."
+            },
+            "squares": [
+              "3b",
+              "8c"
+            ],
+            "done": {
+              "ja": "玉と桂です。桂を守る駒はいません。",
+              "en": "The king and a knight. Nothing protects the knight."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "6e"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "B*6e"
+          ],
+          "ask": {
+            "ja": "王手をかけながら、もう一枚もねらってください。",
+            "en": "Give check and attack the other piece as well."
+          },
+          "text": {
+            "ja": "いつもの角とは違うななめに打つので「筋違い角」といいます。",
+            "en": "It works on diagonals the first bishop never uses, so it is called an off-diagonal bishop."
+          }
+        },
+        {
+          "moves": [
+            "3b3c",
+            "6e8c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。残った駒を取ってください。",
+              "en": "The king ran. Take the piece that stayed."
+            }
+          },
+          "text": {
+            "ja": "桂を取って、馬ができました。覚えよう：持ち駒の角は、ふだん行けないマスにも打てる。",
+            "en": "You won a knight and made a horse. Remember: a bishop in hand can go where the one on the board never could."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "筋違い角（自分で）",
+        "en": "Off-diagonal bishop, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7g1/2k5g/pp5pp/3p1pp2/9/9/PPPPPPPPP/1KG6/9 b B 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の玉は左、守りのない金は右の奥にいます。",
+            "en": "The enemy king is on the left. A gold without protection stands in the far right corner."
+          }
+        },
+        {
+          "moves": [
+            "B*5d"
+          ],
+          "ask": {
+            "ja": "その二枚に、一手で当ててください。",
+            "en": "Hit both of them with one drop."
+          },
+          "text": {
+            "ja": "王手なので、金を逃がす時間はありません。",
+            "en": "It is check, so there is no time to save the gold."
+          }
+        },
+        {
+          "moves": [
+            "7b7a",
+            "5d2a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。",
+              "en": "The king ran."
+            }
+          },
+          "text": {
+            "ja": "金を取って、馬もできました。覚えよう：角を打つ前に、両方向のななめをたどる。",
+            "en": "You won the gold and made a horse. Remember: before you drop a bishop, trace its diagonals both ways."
+          }
         }
       ]
     }

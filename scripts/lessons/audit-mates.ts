@@ -111,16 +111,18 @@ for (const id of ids) {
     const ch = unit.chapters[ci],
       start = Position.newBySFEN(ch.start === 'startpos' ? STARTPOS : ch.start)!
     const course = courses[ci]
+    const learner = ch.side === 'sente' ? Color.BLACK : Color.WHITE
+    const proof = (n: any) => n.branches.filter((b: any) => b.kind !== 'deviation' || Position.newBySFEN(n.sfen)!.color !== learner)
     const positions = new Set<string>()
     const leaves: string[] = []
     const leafDepths: number[] = []
     const walk = (n: any, depth = 0) => {
       positions.add(n.sfen)
-      if (!n.branches.length) {
+      if (!proof(n).length) {
         leaves.push(n.sfen)
         leafDepths.push(depth)
       }
-      n.branches.forEach((b: any) => walk(b.child, depth + 1))
+      proof(n).forEach((b: any) => walk(b.child, depth + 1))
     }
     walk(course.root)
     for (const s of positions) {
@@ -208,7 +210,7 @@ for (const id of ids) {
             extra: [...represented].filter((u) => !required.has(u)),
           })
         }
-        n.branches.forEach((b: any) => inspect(b.child))
+        proof(n).forEach((b: any) => inspect(b.child))
       }
       inspect(course.root)
       row.checkNodeCoverage = checkNodes
@@ -233,7 +235,7 @@ for (const id of ids) {
             extra: [...represented].filter((u) => !required.has(u)),
           })
         }
-        n.branches.forEach((b: any) => inspect(b.child))
+        proof(n).forEach((b: any) => inspect(b.child))
       }
       inspect(course.root)
       row.checkNodeCoverage = checkNodes
@@ -248,7 +250,7 @@ const invalid = results.some(
     unit.physicalProblems.length ||
     unit.chapters.some(
       (chapter: any) =>
-        (unit.id !== 'endgame-mate1' && chapter.sourceLeaves !== chapter.sourceMateLeaves) ||
+        chapter.sourceLeaves !== chapter.sourceMateLeaves ||
         chapter.checkNodeCoverage?.some((node: any) => node.missing.length || node.extra.length) ||
         (unit.id === 'endgame-mate1'
           ? !chapter.answerMate || !chapter.allUnassignedMaterialToDefender.answerMate

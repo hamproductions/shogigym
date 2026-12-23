@@ -168,8 +168,8 @@
           ],
           "kind": "deviation",
           "text": {
-            "ja": "先に角の道を開けると、飛車はまだ右の端のほうにいます。打ち込まれた角を取れません。次は馬を作られます。",
-            "en": "Open the bishop’s line first, and your rook is still far to the right. It cannot take the dropped bishop, which will soon become a horse."
+            "ja": "先に角の道を開けたので、飛車はまだ右の端のほうです。打ち込まれた角を取れません。次は馬を作られます。",
+            "en": "You opened the bishop’s line first, so your rook is still far to the right. It cannot take the dropped bishop, which will soon become a horse."
           }
         }
       ]
@@ -393,6 +393,109 @@
           "text": {
             "ja": "歩で取ってきたら、飛車で取り返します。真ん中の歩が消えて、飛車の道が通りました。",
             "en": "If they take with the pawn, take back with the rook. The middle is clear, and your rook has an open road."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "飛車が出かけた跡を守る",
+        "en": "Guard the square your rook left"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "5g5f",
+            "3c3d",
+            "2h5h",
+            "8c8d",
+            "7g7f",
+            "2b8h+",
+            "7i8h",
+            "3a2b"
+          ],
+          "text": {
+            "ja": "角を交換した相手は、打ち込まずに銀を上げて待っています。よい指し方です。",
+            "en": "This opponent traded bishops, but moves a silver up and keeps theirs in hand. Well played."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手は角を手に持っています。あなたの飛車が、最初にいた升をタップしよう。",
+              "en": "Your opponent holds a bishop. Tap the square where your rook stood at the start."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "空き家です。ここに角を打たれると困ります。",
+              "en": "An empty house. A bishop dropped here could hurt."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "その升を守っている、あなたの駒を二枚タップしよう。",
+              "en": "Tap your two pieces that guard that square."
+            },
+            "squares": [
+              "3i",
+              "5h"
+            ],
+            "done": {
+              "ja": "銀と、横に利く飛車です。銀が左へ上がると、飛車の道までふさぎます。",
+              "en": "The silver, and the rook along the rank. A silver stepping left would block the rook too."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5i4h"
+          ],
+          "ask": {
+            "ja": "右の銀には残ってもらいます。玉を、右斜め前へ一歩運んでください。",
+            "en": "The right silver stays. Take your king one step diagonally forward, to the right."
+          },
+          "text": {
+            "ja": "玉は家のほうへ動きました。空き家は、銀が守っています。",
+            "en": "The king heads for its house. The silver still guards the empty square."
+          }
+        },
+        {
+          "moves": [
+            "B*2h",
+            "3i2h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "それでも角を打ってきました。留守番の駒で取ってください。",
+              "en": "They drop the bishop there anyway. Take it with the piece that stayed home."
+            }
+          },
+          "text": {
+            "ja": "角をただで取りました。覚えよう：相手が角を持ったら、飛車の跡を銀で守る。",
+            "en": "You won a bishop for nothing. Remember: when they hold a bishop, a silver guards the square your rook left."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "3i4h",
+            "B*2h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "守っていた銀を動かして、飛車の道もふさぎました。打たれた角は、次に香を取って馬になります。",
+            "en": "You moved the silver that stood guard, and it blocks your rook too. The bishop drops in, takes your lance next and becomes a horse."
           }
         }
       ]

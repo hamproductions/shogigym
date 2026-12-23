@@ -6,21 +6,21 @@
     "手筋"
   ],
   "title": {
-    "ja": "香の手筋：長い利きを攻めと受けに使う",
-    "en": "Lance techniques: use the long file in attack and defense"
+    "ja": "香の手筋：まっすぐ、どこまでも",
+    "en": "Lance tricks: straight ahead, any distance"
   },
   "intro": {
-    "ja": "香は前へ何マスでも進めますが、横や後ろには動けません。香を打つ位置、手前の駒を動かした後の利き、飛車と重ねたときの取り返しを読みます。",
-    "en": "A lance moves any distance forward but cannot move sideways or backward. Calculate where to drop it, what it attacks after a piece moves, and the recapture when it is backed by a rook."
+    "ja": "香は前にだけ、何マスでも進めます。だから、遠くから二枚をねらったり、飛車と縦に重なって力を合わせたりできます。三つの手筋を、二回ずつ指してみましょう。",
+    "en": "A lance only goes forward, but as far as it likes. That lets it aim at two pieces in a line, or join forces with a rook on the same file. Play each of three tricks twice."
   },
   "check": {
     "question": {
-      "ja": "香と飛車を同じ筋に重ねる前に、何を調べますか？",
-      "en": "What should you check before lining up a lance and rook?"
+      "ja": "相手の駒が縦に二枚並びました。どこに香を打ちますか？",
+      "en": "Two enemy pieces stand in a line on one file. Where does your lance go?"
     },
     "answer": {
-      "ja": "間をふさぐ駒、相手の歩や駒の利き、交換の最後に残る駒を確かめます。",
-      "en": "Check blockers, opposing pawn drops and defenders, and the material left after the exchange."
+      "ja": "二枚の下の、取られないマスです。手前が逃げれば、奥の駒が取れます。",
+      "en": "Below both of them, on a square where nothing can take it. If the front one runs, you take the one behind."
     }
   },
   "references": [
@@ -40,66 +40,61 @@
   "chapters": [
     {
       "title": {
-        "ja": "底香：金の後ろから受ける",
-        "en": "Bottom lance: defend from behind the gold"
+        "ja": "底香：歩が打てないときの守り",
+        "en": "Bottom lance: when a pawn is not allowed"
       },
       "side": "sente",
       "kind": "position",
-      "start": "lng3snl/1ks2r3/pp1gpp1pp/2pp2b2/9/2PP5/PPS1PPP1P/1KGBG2R1/1N4SNL b L2P 1",
+      "start": "9/1ks6/pppp5/9/9/2+R1SP3/6P2/5GGS1/3r2KNL b Ls 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の角３四が、４五・５六・６七を通って先手の金７八を狙っています。７筋には先手の歩７六があるため、同じ筋への歩打ちは二歩です。",
-            "en": "Gote’s bishop on ３四 attacks Sente’s gold on ７八 through ４五, ５六 and ６七. Sente already has a pawn on ７六, so dropping another pawn on that file would be nifu."
+            "ja": "飛車が横から王手をかけています。間に駒を打てば止まります。",
+            "en": "A rook gives check from the side. A piece dropped in between stops it."
           },
-          "marks": {
-            "boxes": [
-              "3d",
-              "7h",
-              "7f"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車と玉の間のマスを、二つともタップしてください。",
+              "en": "Tap both squares between the rook and your king."
+            },
+            "squares": [
+              "4i",
+              "5i"
+            ],
+            "done": {
+              "ja": "一つは金の真下です。もう一つは、だれも守っていません。",
+              "en": "One is right under your gold. Nobody protects the other."
+            }
           }
         },
         {
-          "text": {
-            "ja": "▲７九香と金の後ろに打ちます。角が７八の金を取れば、香が前へ進んで取り返せます。",
-            "en": "▲７九香 drops the lance behind the gold. If the bishop captures on ７八, the lance can recapture forward."
-          },
           "moves": [
-            "L*7i"
+            "L*4i"
           ],
           "ask": {
-            "ja": "角に金を取られても、縦の利きで取り返せるようにします。二歩にならない持ち駒をどこに打ちますか？",
-            "en": "Prepare to recapture along the file if the bishop takes the gold. Which drop does this without breaking the nifu rule?"
+            "ja": "取られても取り返せるほうのマスで、王手を止めてください。",
+            "en": "Stop the check on the square where you could take back."
+          },
+          "text": {
+            "ja": "金と玉が、この香を守っています。",
+            "en": "The gold and the king both protect this lance."
           }
         },
         {
-          "text": {
-            "ja": "△７八角成と取る失敗を見ます。馬が玉８八に隣接して王手です。",
-            "en": "Examine the mistake △７八角成. The horse gives check beside the king on ８八."
-          },
           "moves": [
-            "3d7h+"
+            "6i4i+",
+            "4h4i"
           ],
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "▲同香で馬を取り返します。この局面では玉で馬を取る手も合法です。後手には、角で７八の金を取る代わりに別の手を選ぶ余地がありました。",
-            "en": "▲同香 recaptures the horse. Here the king can also capture it. Gote was not forced to capture the gold on 7h with the bishop and could have chosen another reply."
+          "asks": {
+            "1": {
+              "ja": "それでも取ってきました。取り返してください。",
+              "en": "They take it anyway. Take back."
+            }
           },
-          "moves": [
-            "7i7h"
-          ],
-          "ask": {
-            "ja": "馬は玉でも取れますが、ここでは金の後ろに備えた駒を使って取り返してください。",
-            "en": "The king could take the horse too, but this time recapture with the piece you placed behind the gold."
-          }
-        },
-        {
           "text": {
-            "ja": "底香を探すときは、香の前の駒、二歩の有無、香そのものへの攻撃まで確かめます。",
-            "en": "When considering a bottom lance, check its front square, nifu and attacks on the lance itself."
+            "ja": "飛車が取れました。自分の歩がいる筋に、二枚目の歩は打てません。香なら打てます。これを「底香」といいます。覚えよう：歩が打てないなら、金の下に香。",
+            "en": "You won a rook. Your pawn is on this file, so a second pawn is not allowed, but a lance is. This is a bottom lance. Remember: no pawn allowed? Put a lance under the gold."
           }
         }
       ],
@@ -107,236 +102,490 @@
         {
           "from": 0,
           "moves": [
-            "7h6g",
-            "3d6g+"
+            "L*5i"
           ],
           "text": {
-            "ja": "▲６七金と動くと、角の同じ斜めの筋に残り、△同角成で取られます。",
-            "en": "After ▲６七金 the gold remains on the same diagonal and △同角成 captures it."
-          }
-        },
-        {
-          "from": 1,
-          "moves": [
-            "4c4d"
-          ],
-          "text": {
-            "ja": "△４四歩と別の場所を進めることもできます。角で金を取る手順は強制されません。",
-            "en": "Gote can also play △４四歩 elsewhere; the bishop capture is not forced."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "田楽刺し：手前と奥を同じ筋で狙う",
-        "en": "Lance skewer: target front and rear pieces"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lng3snl/1ks2r3/pp1gp2pp/2pp1bp2/9/2PP5/PPSGP1P1P/1KGB3R1/LN4SN1 b L2Pp 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "４筋に後手の角４四と飛車４二が並び、先手は持ち香があります。間の４三は空いています。香を下から打つと、手前の角が動いた後に飛車へ利きが届きます。",
-            "en": "Gote’s bishop on ４四 and rook on ４二 share a file, with ４三 empty. A lance dropped below them can reach the rook if the bishop moves."
+            "ja": "もう一つのマスに打ってみます。",
+            "en": "Try the other square."
           },
-          "marks": {
-            "boxes": [
-              "4d",
-              "4b"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "▲４七香。角を狙いながら、角の後ろの飛車も見ています。後手の銀３一は４二を守っている点にも注意します。",
-            "en": "▲４七香 attacks the bishop and looks through it toward the rook. Gote’s silver on ３一 also protects ４二."
-          },
-          "moves": [
-            "L*4g"
-          ],
-          "ask": {
-            "ja": "角と飛車を縦に串刺しにします。自陣の歩が並ぶ段の、空いたすき間から打ってください。",
-            "en": "Skewer the bishop and rook on their file. Drop into the gap in your own row of pawns to do it."
-          }
-        },
-        {
-          "text": {
-            "ja": "△５五角と逃げる弱い応手を見ます。４筋から角が外れますが、途中で歩を取る手もあります。",
-            "en": "Examine the weaker reply △５五角, moving the bishop off the fourth file. Gote can instead capture a pawn on the way."
-          },
-          "moves": [
-            "4d5e"
-          ],
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "▲４二香成で飛車を取ります。成香は金と同じ動きになり、横にも一マス動けます。",
-            "en": "▲４二香成 captures the rook. The promoted lance moves like a gold, including one square sideways."
-          },
-          "moves": [
-            "4g4b+"
-          ],
-          "ask": {
-            "ja": "手前の角が筋から外れました。奥に残った大駒を、成りながら取ってください。",
-            "en": "The front piece has left the file. Capture the major piece behind it, promoting as you go."
-          }
-        },
-        {
-          "text": {
-            "ja": "△同銀で成香を取られます。先手は飛車を、後手は香を手にしました。長い利きだけでなく、取った地点の守りも数えます。",
-            "en": "△同銀 recaptures the promoted lance. Sente gains a rook and Gote gains a lance; count the defenders of the destination as well as the line."
-          },
-          "moves": [
-            "3a4b"
-          ]
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "4d1g+",
-            "2i1g"
-          ],
-          "text": {
-            "ja": "△１七角成と歩を取りながら逃げる手には、▲同桂と馬を取れます。香の両狙いでも、相手の途中の攻めを見落とせません。",
-            "en": "Against △１七角成, which captures a pawn while moving away, ▲同桂 captures the horse. Even in a skewer, examine the opponent’s intervening threats."
-          }
-        },
-        {
-          "from": 1,
-          "moves": [
-            "4b4c",
-            "4g4d",
-            "4c4d"
-          ],
-          "text": {
-            "ja": "△４三飛と飛車で角を支えると、▲４四香には△同飛と取り返せます。",
-            "en": "After △４三飛 supports the bishop, ▲４四香 is met by △同飛."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "二段ロケット：香と飛車の交換を読む",
-        "en": "Stacked lance and rook: calculate the exchange"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lng3snl/1ks2rg2/pp2ppbpp/2pp5/6p2/2PP5/PPSGPPP1P/1KGB3R1/LN4SN1 b LP 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手の飛車２八の前には香を打てます。２筋に先手の歩はありません。後手の角３三は２四に利き、金３二は２三を守っています。",
-            "en": "Sente can drop a lance in front of the rook on ２八; there is no Sente pawn on the second file. Gote’s bishop on ３三 controls ２四, and the gold on ３二 protects ２三."
-          },
-          "marks": {
-            "boxes": [
-              "2h",
-              "2d",
-              "3c"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "▲２七香。香と飛車が同じ筋に並び、香が前へ動いた後も飛車の利きが残ります。",
-            "en": "▲２七香 places lance and rook on the same file, so the rook can follow after the lance moves."
-          },
-          "moves": [
-            "L*2g"
-          ],
-          "ask": {
-            "ja": "２筋で香と飛車の力を重ねます。後手の利きから最も離れ、飛車が後ろから支えられる打ち場所はどこですか？",
-            "en": "Combine lance and rook on the second file. Which drop keeps farthest from Gote’s pieces with the rook right behind it?"
-          }
-        },
-        {
-          "text": {
-            "ja": "△２四歩と進める弱い応手を見ます。銀を２二へ上がる別の受けもあります。",
-            "en": "Examine the weaker reply △２四歩. Gote can also defend by moving the silver to ２二."
-          },
-          "moves": [
-            "2c2d"
-          ],
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "▲同香で歩を取ると、３三の角から２四の香が見えます。",
-            "en": "▲同香 captures the pawn, placing the lance on a square reached by the bishop on ３三."
-          },
-          "moves": [
-            "2g2d"
-          ],
-          "ask": {
-            "ja": "進んできた歩を取ると、角の利きに入ります。後ろの飛車を頼りに、前の駒で取ってください。",
-            "en": "Taking the advanced pawn puts you in the bishop’s path. Trust the rook behind and capture with the front piece."
-          }
-        },
-        {
-          "text": {
-            "ja": "△同角と取る弱い応手には、後ろの飛車が働きます。",
-            "en": "Against the weaker capture △同角, the rook behind the lance can act."
-          },
-          "moves": [
-            "3c2d"
-          ],
-          "kind": "deviation"
-        },
-        {
-          "text": {
-            "ja": "▲同飛で角を取り返します。ただし後手は持ち香を得ており、２三に香を打って飛車を狙う手など、続きの受けを読む必要があります。",
-            "en": "▲同飛 recaptures the bishop. Gote has gained a lance and can, for example, drop it on ２三 to attack the rook; calculate the continuation."
-          },
-          "moves": [
-            "2h2d"
-          ],
-          "ask": {
-            "ja": "香は取られましたが、二段に重ねた意味が残っています。角を取り返してください。",
-            "en": "The lance is gone, but this is why you stacked two pieces. Recapture the bishop."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 1,
-          "moves": [
-            "3a2b"
-          ],
-          "text": {
-            "ja": "△２二銀と受ける手を比べます。２三への銀の利きが加わりました。",
-            "en": "Compare △2二銀, adding the silver’s control of 2c."
-          },
-          "kind": "alt",
           "steps": [
             {
               "moves": [
-                "2g2c+",
-                "2b2c"
+                "6i5i+"
               ],
-              "kind": "deviation",
               "text": {
-                "ja": "▲２三香成は△同銀で香を取られる手です。続く飛車の取り返しにも金の利きが残っています。",
-                "en": "▲2三香成 allows △同銀 to capture the lance. The gold still guards the rook’s possible recapture square."
-              }
-            },
-            {
-              "moves": [
-                "2h2c+",
-                "3b2c"
-              ],
-              "kind": "deviation",
-              "text": {
-                "ja": "△２二銀と受けられた後に▲２三香成、△同銀、▲同飛成と進むと、△同金で飛車も取られます。重ねた駒だけでなく最後の受け駒まで数えます。",
-                "en": "After △２二銀, the sequence ▲２三香成, △同銀, ▲同飛成, △同金 loses the rook as well. Count the final defender, not just the stacked pieces."
+                "ja": "ただで取られて、また王手です。",
+                "en": "It is taken for free, and you are in check again."
               }
             }
           ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6i4i+",
+            "3i4i"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉で取り返しても正解です。",
+            "en": "Taking back with the king is right too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "底香（自分で）",
+        "en": "Bottom lance, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/6sk1/5pppp/9/9/3P1S+R2/2P6/1SGG5/LNK2r3 b Ls 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は右から王手です。印の歩がいるので、その筋に歩は打てません。",
+            "en": "The check comes from the right this time. The marked pawn is yours, so no second pawn may go on that file."
+          },
+          "marks": {
+            "boxes": [
+              "6f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "L*6i"
+          ],
+          "ask": {
+            "ja": "守りのしっかりしたマスで、王手を止めてください。",
+            "en": "Stop the check on a well protected square."
+          },
+          "text": {
+            "ja": "玉のとなりで、金の真下。いちばん安全な所です。",
+            "en": "Next to the king and right under a gold: the safest square there is."
+          }
+        },
+        {
+          "moves": [
+            "4i6i+",
+            "6h6i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "また取ってきました。",
+              "en": "They take again."
+            }
+          },
+          "text": {
+            "ja": "また飛車が取れました。覚えよう：王手は、味方のとなりで止める。",
+            "en": "Another rook for a lance. Remember: stop a check right next to your own pieces."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "L*5i"
+          ],
+          "text": {
+            "ja": "飛車のすぐ横に打ってみます。",
+            "en": "Drop it right beside the rook."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4i5i+"
+              ],
+              "text": {
+                "ja": "ただで取られて、また王手です。",
+                "en": "It is taken for free, and you are in check again."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "4i6i+",
+            "7i6i"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉で取り返しても正解です。",
+            "en": "Taking back with the king is right too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "田楽刺し：縦の二枚を串刺し",
+        "en": "Skewer: two pieces on one stick"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/8k/3pr3p/4b4/9/1P2P4/P1P6/1KG6/9 b L 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "香は前へ、何マスでも進めます。",
+            "en": "A lance goes forward any number of squares."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印のマスから見て、まっすぐ前にいる相手の駒を二枚タップしてください。",
+              "en": "Tap the two enemy pieces straight ahead of the marked square."
+            },
+            "squares": [
+              "5c",
+              "5d"
+            ],
+            "done": {
+              "ja": "角のすぐ後ろに飛車。大きな駒が縦に並んでいます。",
+              "en": "A bishop with a rook right behind it: two big pieces in a line."
+            }
+          },
+          "marks": {
+            "boxes": [
+              "5e"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "L*5e"
+          ],
+          "ask": {
+            "ja": "二枚を、下から一度にねらってください。",
+            "en": "Attack both of them at once, from below."
+          },
+          "text": {
+            "ja": "角が逃げれば、奥の飛車に届きます。飛車が逃げれば、角が取れます。",
+            "en": "If the bishop runs, the lance reaches the rook behind it. If the rook runs, you take the bishop."
+          }
+        },
+        {
+          "moves": [
+            "5c3c",
+            "5e5d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が逃げました。残った駒を取ってください。",
+              "en": "The rook ran. Take the piece that stayed."
+            }
+          },
+          "text": {
+            "ja": "角が取れました。二枚を串に刺すような形なので「田楽刺し」といいます。覚えよう：縦に二枚並んだら、下から香。",
+            "en": "You won the bishop. Two pieces on one stick: this is called a skewer. Remember: two pieces in a line, lance from below."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "5d3b",
+            "5e5c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "角が逃げれば、奥の飛車が取れます。",
+            "en": "If the bishop runs, you take the rook behind it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "田楽刺し（自分で）",
+        "en": "Skewer, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k2/9/6bs1/3pp2pp/9/6P2/PPP6/1KG6/9 b L 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "角の真後ろに、玉がいます。",
+            "en": "The king stands right behind the bishop."
+          }
+        },
+        {
+          "moves": [
+            "L*3e"
+          ],
+          "ask": {
+            "ja": "角が逃げられないようにねらってください。",
+            "en": "Attack the bishop so that it cannot run."
+          },
+          "text": {
+            "ja": "角が動くと、香が玉に届きます。だから角は動けません。",
+            "en": "If the bishop moved, the lance would reach the king. So the bishop has to stay."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "3e3c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が角を守りにきました。取っても得でしょうか？",
+              "en": "The king comes to protect the bishop. Does taking still pay?"
+            }
+          },
+          "text": {
+            "ja": "得です。取り返されても、香が角に変わりました。覚えよう：奥が玉なら、手前の駒は動けない。",
+            "en": "It does. Even if they take back, your lance turned into a bishop. Remember: with the king behind it, the front piece is stuck."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "L*3d"
+          ],
+          "text": {
+            "ja": "角のすぐ前に打ってみます。",
+            "en": "Drop it right in front of the bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2c3d"
+              ],
+              "text": {
+                "ja": "となりの銀に取られました。",
+                "en": "The silver beside it takes your lance."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3a2b",
+            "3e3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "成らずに取っても正解です。",
+            "en": "Taking without promoting is right too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二段ロケット：香と飛車を重ねる",
+        "en": "Two-stage rocket: lance and rook"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "8b/3k3g1/1ppppp1sp/9/9/7R1/PPPPPPP1P/1KG6/9 b L 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車が銀をにらんでいます。",
+            "en": "Your rook looks straight at a silver."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "その銀を守っている相手の駒をタップしてください。",
+              "en": "Tap the enemy piece that protects this silver."
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "一枚で守っています。飛車だけで攻めると、取り返されます。",
+              "en": "One guard is enough to take back if the rook attacks alone."
+            }
+          }
+        },
+        {
+          "moves": [
+            "L*2e"
+          ],
+          "ask": {
+            "ja": "同じ筋に、攻める駒をもう一枚重ねてください。",
+            "en": "Stack a second attacker on the same file."
+          },
+          "text": {
+            "ja": "攻めは香と飛車の二枚、守りは金一枚です。",
+            "en": "Two attackers, lance and rook, against one guard."
+          }
+        },
+        {
+          "moves": [
+            "6b5a",
+            "2e2c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は守りを足せません。前の駒から攻めこんでください。",
+              "en": "They cannot add a guard. Attack with the front piece first."
+            }
+          },
+          "text": {
+            "ja": "銀を取りました。取り返されても、後ろに飛車がいます。",
+            "en": "You took the silver. If they take back, your rook is right behind."
+          }
+        },
+        {
+          "moves": [
+            "2b2c",
+            "2f2c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金が取り返しました。二枚目の出番です。",
+              "en": "The gold took back. Time for the second stage."
+            }
+          },
+          "text": {
+            "ja": "香一枚で、銀と金が取れました。この形を「二段ロケット」といいます。覚えよう：攻める駒の数を、守りより一枚多く。",
+            "en": "One lance won a silver and a gold. This is called a two-stage rocket. Remember: bring one more attacker than they have guards."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2f2c+"
+          ],
+          "text": {
+            "ja": "飛車だけで取ってみます。",
+            "en": "Take with the rook alone."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b2c"
+              ],
+              "text": {
+                "ja": "金に取り返されました。飛車と銀の交換は損です。",
+                "en": "The gold takes back. A rook for a silver is a bad deal."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "6b5a",
+            "2e2c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "成らずに取っても正解です。",
+            "en": "Taking without promoting is right too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二段ロケット（自分で）",
+        "en": "Two-stage rocket, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5bk2/1g4g2/psppppp2/9/9/1R7/P1PPPPPPP/6GK1/9 b L 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は左です。ここでも、銀を金が守っています。",
+            "en": "On the left this time. Again a gold protects the silver."
+          }
+        },
+        {
+          "moves": [
+            "L*8e"
+          ],
+          "ask": {
+            "ja": "一対一では足りません。攻めを厚くしてください。",
+            "en": "One against one is not enough. Make your attack stronger."
+          },
+          "text": {
+            "ja": "香が前、飛車が後ろ。二段に重なりました。",
+            "en": "Lance in front, rook behind: two stages on one file."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "8e8c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "攻めこんでください。",
+              "en": "Launch the attack."
+            }
+          },
+          "text": {
+            "ja": "まず香が銀を取りました。",
+            "en": "The lance goes first and takes the silver."
+          }
+        },
+        {
+          "moves": [
+            "8b8c",
+            "8f8c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "続けてください。",
+              "en": "Keep going."
+            }
+          },
+          "text": {
+            "ja": "銀と金が取れて、竜もできました。覚えよう：香が先、飛車は後ろ。",
+            "en": "A silver, a gold, and your rook became a dragon. Remember: lance first, rook behind."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "L*8d"
+          ],
+          "text": {
+            "ja": "銀のすぐ前に打ってみます。",
+            "en": "Drop it right in front of the silver."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8c8d"
+              ],
+              "text": {
+                "ja": "銀に取られました。前すぎる香は、逆にねらわれます。",
+                "en": "The silver takes it. A lance dropped too close becomes a target."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3a2b",
+            "8e8c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "成らずに取っても正解です。",
+            "en": "Taking without promoting is right too."
+          }
         }
       ]
     }
