@@ -12,11 +12,11 @@ export default {
   goalLabel: '銀を止め、動けない角を取る',
   ideas: [
     {
-      ja: '飛車の前の歩と銀が進んできたら、二つがぶつかる升を数えます。角と金を先に利かせておけば、囲いがなくても破られません。',
+      ja: '飛車の前の歩と銀が進んできたら、二つがぶつかるマスを数えます。角と金を先に利かせておけば、囲いがなくても破られません。',
       en: 'When a pawn and silver advance in front of a rook, count who controls the square where they will strike. Bishop and gold placed there early hold it even without a castle.',
     },
     {
-      ja: '前に出た銀を見たら、角の斜めと歩の一つ前を確かめます。相手が急ぐほど、ただで取れる升へ入ってきます。',
+      ja: '前に出た銀を見たら、角の斜めと歩の一つ前を確かめます。相手が急ぐほど、ただで取れるマスへ入ってきます。',
       en: 'When a silver marches out, check your bishop’s diagonal and the squares in front of your pawns. The more they hurry, the more often it steps where you can take it.',
     },
     {
@@ -60,7 +60,7 @@ export default {
       9: '△8四歩 starts Gote’s own rook pawn. The second file has enough guards, so it is time to play on the other side.',
     },
     asks: {
-      3: '次に２筋の歩がぶつかります。飛車が出てくる升を、遠くまで利く駒で見張ってください。',
+      3: '次に２筋の歩がぶつかります。飛車が出てくるマスを、遠くまで利く駒で見張ってください。',
       7: '銀と飛車の二枚が２筋に集まります。２三を守る駒をもう一枚増やしてください。',
       9: '２筋の守りは三枚そろいました。相手が銀を動かしている間に、どこで手を作りますか？',
     },
@@ -111,7 +111,7 @@ export default {
                 },
                 asks: {
                   0: '銀は遠くへ出ました。相手が一手もかけていない側に目を向けてください。',
-                  2: '８八の角が逃げられる升を数えてください。持ち駒の一枚で、その角を取りにいけます。',
+                  2: '８八の角が逃げられるマスを数えてください。持ち駒の一枚で、その角を取りにいけます。',
                 },
                 asksEn: {
                   0: 'The silver has gone far from home. Turn to the side where they have not spent a single move.',
@@ -136,8 +136,8 @@ export default {
                       4: '△8七銀 attacks the rook. If the rook takes it, the bishop takes the rook, so Sente has to run.',
                     },
                     asks: {
-                      2: '角と銀が持ち駒にあります。まず、二つの方向へ攻められる中央の升に大きい駒を打ってください。',
-                      4: '打った大駒の利きが届く升なら、もう一枚打っても取り返せます。飛車に当ててください。',
+                      2: '角と銀が持ち駒にあります。まず、二つの方向へ攻められる中央のマスに大きい駒を打ってください。',
+                      4: '打った大駒の利きが届くマスなら、もう一枚打っても取り返せます。飛車に当ててください。',
                     },
                     asksEn: {
                       2: 'You hold a bishop and a silver. Start with the big piece, on a central square that works in two directions.',
@@ -187,7 +187,7 @@ export default {
                 },
                 punishNote: '銀の利きに歩を打っても受けになりません。▲同銀で歩を取られ、角まで追われます。',
                 punishNoteEn: 'A pawn dropped inside the silver’s reach is not a defense. ▲同銀 wins the pawn and chases the bishop.',
-                comment: '受けの歩を打つ前に、その升に相手の駒が利いているかを見ます。ここは８筋で先に攻めるのが正解でした。',
+                comment: '受けの歩を打つ前に、そのマスに相手の駒が利いているかを見ます。ここは８筋で先に攻めるのが正解でした。',
                 commentEn:
                   'Before dropping a defensive pawn, check whether an enemy piece already controls the square. Striking first on the eighth file was right.',
               },
@@ -273,7 +273,7 @@ export default {
           2: '▲３五銀と２四を狙って出てきました。',
           3: '△同歩で銀を取れます。歩の一つ前に入ってきていました。',
           4: '▲２四飛と走ってきますが、',
-          5: '△同角で飛車まで取れました。３三の角は、最初からこの升を見張っていました。',
+          5: '△同角で飛車まで取れました。３三の角は、最初からこのマスを見張っていました。',
         },
         notesEn: {
           0: '▲2四歩 strikes at once.',

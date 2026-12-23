@@ -13,15 +13,15 @@ export default {
   goalLabel: '隙を埋めて、左の銀を６六へ出す',
   ideas: [
     {
-      ja: '角交換を自分からするなら、先に玉を中央から離します。角を打たれて王手になる心配が減ります。交換のあとは、角のいた升を自分の銀の通り道に使います。',
+      ja: '角交換を自分からするなら、先に玉を中央から離します。角を打たれて王手になる心配が減ります。交換のあとは、角のいたマスを自分の銀の通り道に使います。',
       en: 'If you are the one trading bishops, move your king off the center first, so drops with check are less of a worry. Then use the square your bishop left as a road for your silver.',
     },
     {
-      ja: '角を持ち合うと、相手はあなたの駒ではなく、駒と駒の間の空いた升を見ています。銀を上げたら、その後ろを金で埋めて、打ち込める升を先に減らします。',
+      ja: '角を持ち合うと、相手はあなたの駒ではなく、駒と駒の間の空いたマスを見ています。銀を上げたら、その後ろを金で埋めて、打ち込めるマスを先に減らします。',
       en: 'With bishops in hand, they are studying the gaps between your pieces. When a silver goes up, fill the space behind it with a gold before they find a square to drop on.',
     },
     {
-      ja: '銀の通り道を空けるために歩をぶつけたら、取った相手の歩が次にどこへ利くかを見ます。空いた升へ銀を急ぐと、その歩に取られます。先に歩を片づけてから銀を出します。',
+      ja: '銀の通り道を空けるために歩をぶつけたら、取った相手の歩が次にどこへ利くかを見ます。空いたマスへ銀を急ぐと、その歩に取られます。先に歩を片づけてから銀を出します。',
       en: 'When you push a pawn to clear a road for your silver, look at what the capturing pawn now attacks. Often it is the square you cleared, so deal with that pawn before the silver steps in.',
     },
     {
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln5nl/1r2ggk2/p3spsp1/2ppp1p1p/1p7/2PSP3P/PP3PPP1/2G1G1SK1/LN1R3NL w BPb 1',
   rootComment:
-    '四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。お互いに角を持つと、駒の間の空いた升が角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。',
+    '四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。お互いに角を持つと、駒の間の空いたマスが角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。',
   rootCommentEn:
     'Fourth File Rook puts the rook on the fourth file from the left. In this version Sente leaves the bishop’s diagonal open and starts the bishop trade. With a bishop in each hand, every empty square between the pieces is a landing spot. Sente closes those gaps with the left silver and gold, and drops the bishop as soon as Gote leaves a gap first.',
   line: {
@@ -102,7 +102,7 @@ export default {
               4: '△３二玉。玉が２二の銀に近づき、守りが一枚増えました。',
               5: '▲３八銀。玉の横を固めます。左の銀は戦い、右の銀は玉のそばに残る、と役割を分けます。',
               6: '△３三銀。２四と４四に利かせ、角を打ち込まれる場所を減らしました。',
-              7: '▲５八金。玉と真ん中の間を金でつなぎ、空いた升を減らします。',
+              7: '▲５八金。玉と真ん中の間を金でつなぎ、空いたマスを減らします。',
               8: '△５二金。後手も同じように、金で隙間を埋めました。',
             },
             notesEn: {
@@ -121,8 +121,8 @@ export default {
                 kind: 'main',
                 moves: '6i7h 4a4b 8h7g 1c1d 1g1f 5c5d 5g5f 6c6d',
                 asks: {
-                  0: '左側には、まだ角を打ち込まれる升があります。銀の後ろを一枚で埋めてください。',
-                  2: '後手は△８六歩から歩を交換したがっています。その升に利きを足してください。',
+                  0: '左側には、まだ角を打ち込まれるマスがあります。銀の後ろを一枚で埋めてください。',
+                  2: '後手は△８六歩から歩を交換したがっています。そのマスに利きを足してください。',
                   4: '形はほとんど完成です。金や銀は動かさず、端に玉の逃げ道を作りながら一手待ってください。',
                 },
                 asksEn: {
@@ -131,7 +131,7 @@ export default {
                   4: 'Your formation is almost ready. Wait one move without touching a gold or a silver, and give your king a way out at the edge.',
                 },
                 notes: {
-                  0: '▲７八金。８七、７七、６七を一枚で守ります。角を打たれる升が減り、銀が前へ出ても後ろに金が残ります。',
+                  0: '▲７八金。８七、７七、６七を一枚で守ります。角を打たれるマスが減り、銀が前へ出ても後ろに金が残ります。',
                   2: '▲７七銀。８六に利かせて、飛車の前の歩の交換を防ぎます。銀は次に６六へ出ることも考えています。',
                   4: '▲１六歩。端を突いて玉の逃げ道を作ります。形を崩さずに一手待つ手でもあります。',
                   6: '▲５六歩。５五に利かせて、後手の銀が中央へ出てくるのを抑えます。',
@@ -208,7 +208,7 @@ export default {
                           {
                             kind: 'deviation',
                             moves: '7g6f 6e6f 6h6f',
-                            punishNote: '空いた６六へすぐ銀を出すと、△同歩で銀を取られます。歩を取った相手の歩が、ちょうどその升に利いているからです。',
+                            punishNote: '空いた６六へすぐ銀を出すと、△同歩で銀を取られます。歩を取った相手の歩が、ちょうどそのマスに利いているからです。',
                             punishNoteEn:
                               'Stepping into the empty square at once loses the silver to △同歩. The pawn that made the capture covers exactly that square.',
                             notes: {
@@ -219,7 +219,7 @@ export default {
                               1: '△同歩. A pawn takes the silver.',
                               2: '▲同飛 takes the pawn, but a silver for a pawn is a bad trade.',
                             },
-                            comment: '空いている升と、安全な升は別です。駒を進める前に、その升に利いている相手の駒を確かめます。',
+                            comment: '空いているマスと、安全なマスは別です。駒を進める前に、そのマスに利いている相手の駒を確かめます。',
                             commentEn: 'An empty square is not always a safe one. Before a piece steps forward, check which enemy pieces cover the square.',
                           },
                         ],
@@ -229,7 +229,7 @@ export default {
                         moves: '7c7d 6e6d 5c6d 6h6d',
                         asks: {
                           1: 'ぶつけた歩を放っておかれました。取れるものを取って、前へ進んでください。',
-                          3: '銀が前へ出てきました。その升を後ろから見ている駒はありませんか？',
+                          3: '銀が前へ出てきました。そのマスを後ろから見ている駒はありませんか？',
                         },
                         asksEn: {
                           1: 'They left your pawn alone. Take what you can and move forward.',
@@ -265,7 +265,7 @@ export default {
                       1: '△9四歩 answers on the edge.',
                     },
                     comment:
-                      '待つのも立派な作戦です。待つ間も、相手が角を打てる升と、△８六歩からの歩の交換を毎回確かめます。戦いたくなったら▲６六歩から始めます。',
+                      '待つのも立派な作戦です。待つ間も、相手が角を打てるマスと、△８六歩からの歩の交換を毎回確かめます。戦いたくなったら▲６六歩から始めます。',
                     commentEn:
                       'Waiting is a plan too. Meanwhile, keep checking where a bishop could be dropped and whether △8六歩 is coming. To start a fight, begin with ▲6六歩.',
                   },

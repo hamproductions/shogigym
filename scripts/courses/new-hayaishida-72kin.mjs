@@ -116,7 +116,7 @@ export default {
             asks: {
               7: '７筋の攻めは止まりました。まだ動いていない、あなたのいちばん強い駒の前を開けてください。',
               13: '飛車を交換する必要はありません。持ち駒で、相手の飛車だけを動かしてください。',
-              15: '８七の歩が次に成ろうとしています。遠くからその升を助けられる場所に、持ち駒を打ってください。',
+              15: '８七の歩が次に成ろうとしています。遠くからそのマスを助けられる場所に、持ち駒を打ってください。',
             },
             asksEn: {
               7: 'The attack on the seventh file is over. Clear the way for your strongest piece, which has not moved yet.',

@@ -102,7 +102,7 @@ export default {
                   3: '▲７七角と安全な所へ戻ります。遠くからでも斜めの利きは同じです。',
                   4: '△５二金と中央を固めました。',
                   5: '▲１四歩と、取られるのを承知で突きます。１三の守りを動かすためです。',
-                  6: '△同歩と取りました。１三の升が空きました。',
+                  6: '△同歩と取りました。１三のマスが空きました。',
                 },
                 notesEn: {
                   0: '△2二銀 puts a lid in front of the king.',
@@ -139,7 +139,7 @@ export default {
                       3: '△同桂 takes back.',
                       4: '▲1四香 takes a pawn and comes forward. The knight on 1c is next.',
                     },
-                    asks: { 0: '１筋に空いた升ができました。香で取り返す前に、持ち駒で相手の守りを引き寄せてください。' },
+                    asks: { 0: '１筋に空いたマスができました。香で取り返す前に、持ち駒で相手の守りを引き寄せてください。' },
                     asksEn: { 0: 'A square is open on the edge. Before taking back, use a piece in hand to drag a defender onto it.' },
                     comment: '端に味方の香、斜めに角がいます。次は１三の桂を取り、持ち駒の香を足して、玉が逃げ出す前に攻めます。',
                     commentEn:

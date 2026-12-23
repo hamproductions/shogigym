@@ -12,7 +12,7 @@ export default {
   goalLabel: '二枚の銀と桂の攻めを受け止めた形',
   ideas: [
     {
-      ja: '相手の桂が一つ上がったら、次に跳ねてあなたの角を追うつもりです。角がどくと、角の守っていた筋を突かれます。追われる前に、角が今どの升を守っているかを確かめておきます。',
+      ja: '相手の桂が一つ上がったら、次に跳ねてあなたの角を追うつもりです。角がどくと、角の守っていた筋を突かれます。追われる前に、角が今どのマスを守っているかを確かめておきます。',
       en: 'When their knight comes up one jump, the next jump will chase your bishop, and the file it was guarding gets hit as soon as it leaves. Know which square your bishop is holding before that happens.',
     },
     {

@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln3g1nl/1r1s2sk1/p2p1gbpp/2p1ppp2/1p7/2PP2P2/PPBSP1NPP/5RSK1/LN1G1G2L w P 1',
   rootComment:
-    '左美濃は、玉を２二に入れて３二の銀で守る後手の囲いです。先手は四間飛車（飛車を左から４筋目に置く戦法）で先に玉を囲い、それから飛車を玉に近い４筋へ移して歩をぶつけます。前へ出た飛車は歩で追われます。下がって安全な升と、角に取られる升を見分けるところが山場です。',
+    '左美濃は、玉を２二に入れて３二の銀で守る後手の囲いです。先手は四間飛車（飛車を左から４筋目に置く戦法）で先に玉を囲い、それから飛車を玉に近い４筋へ移して歩をぶつけます。前へ出た飛車は歩で追われます。下がって安全なマスと、角に取られるマスを見分けるところが山場です。',
   rootCommentEn:
     'In a Left Mino, Gote’s king sits on 2b behind a silver on 3b. Sente plays Fourth File Rook, with the rook on the fourth file from the left, and castles first. Then the rook shifts to the fourth file near Gote’s king and starts a pawn trade. A pawn will chase it back, so the key moment is telling a safe retreat from a square the bishop covers.',
   line: {
@@ -171,7 +171,7 @@ export default {
                               5: 'Use the path you opened and bring out a piece that joins the attack on the fourth file.',
                             },
                             notes: {
-                              0: '△７四歩。次に△７五歩とぶつけ、７七の角の頭（すぐ前の升）を攻めるつもりです。',
+                              0: '△７四歩。次に△７五歩とぶつけ、７七の角の頭（すぐ前のマス）を攻めるつもりです。',
                               1: '▲６七銀。７六と６六の歩を両方守ります。△７五歩と来ても、歩で取るか銀で受けるかを選べます。',
                               2: '△４三金。金を上げて、４四の歩を守る駒を増やしました。',
                               3: '▲３六歩。桂が跳ねる３七を空けます。桂が４五に利けば、次の攻めで飛車を助けられます。',

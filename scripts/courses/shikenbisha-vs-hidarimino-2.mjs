@@ -21,7 +21,7 @@ export default {
       en: 'When your bishop is blocked but the rook’s file is alive, keep pushing that pawn until it makes contact. Let them take, recapture, and the rook reaches the front in a single move.',
     },
     {
-      ja: '飛車が敵陣の近くまで出たら、相手は次に銀を近づけて追ってきます。歩を取って喜ぶ前に、一番近い銀の動ける升と飛車の帰り道を見ておきます。',
+      ja: '飛車が敵陣の近くまで出たら、相手は次に銀を近づけて追ってきます。歩を取って喜ぶ前に、一番近い銀の動けるマスと飛車の帰り道を見ておきます。',
       en: 'When your rook reaches the edge of their camp, they will bring a silver closer to chase it. Before grabbing more pawns, check where the nearest silver can step and how your rook gets home.',
     },
   ],
@@ -184,7 +184,7 @@ export default {
                               2: '△５四歩。銀が５三へ出る道を作り、飛車を追う準備をしました。',
                               3: '▲６八飛。銀に追われる前に、自分から帰ります。歩を得したので、飛車の仕事はもう終わっています。',
                               4: '△４五歩。角の道を開け直し、７七の角に当ててきました。',
-                              5: '▲７八金。左側の空いた升を金で埋めます。角を交換されても打ち込まれにくく、８七の銀も後ろから支えられます。',
+                              5: '▲７八金。左側の空いたマスを金で埋めます。角を交換されても打ち込まれにくく、８七の銀も後ろから支えられます。',
                             },
                             notesEn: {
                               0: '△7五歩 dodges the rook and runs into the pawn on 7f.',
@@ -223,7 +223,7 @@ export default {
                                 notes: {
                                   0: '▲６八飛。来た道をまっすぐ帰ります。飛車は無事で、持ち駒の歩は二枚あります。',
                                   1: '△４五歩。角の道を開けて、角の交換を迫ってきました。',
-                                  2: '▲７八金。左側の空いた升を金で埋めます。角を交換したあと、打ち込まれる場所が少なくなります。',
+                                  2: '▲７八金。左側の空いたマスを金で埋めます。角を交換したあと、打ち込まれる場所が少なくなります。',
                                 },
                                 notesEn: {
                                   0: '▲6八飛 goes straight home. The rook is safe, and Sente holds two pawns.',
@@ -246,7 +246,7 @@ export default {
                                 notesEn: {
                                   1: '△同銀. Sente gave a rook and got one pawn.',
                                 },
-                                comment: '銀が一つ動くと、守られる升も変わります。前の手までただで取れた歩でも、取る前にもう一度確かめます。',
+                                comment: '銀が一つ動くと、守られるマスも変わります。前の手までただで取れた歩でも、取る前にもう一度確かめます。',
                                 commentEn:
                                   'When a silver steps, the squares it covers change too. A pawn that was free a move ago needs a second look before it is taken.',
                               },

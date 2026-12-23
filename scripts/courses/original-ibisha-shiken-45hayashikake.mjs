@@ -227,7 +227,7 @@ export default {
                     kind: 'alt',
                     moves: '4c3b 2d2b+ 4e4f B*7g',
                     comment:
-                      '飛車が龍になり、角も桂をにらんでいます。成り込みを防ぐ駒が出てきても、その駒が守っていない隣の升を探すと突破できます。次は３三の桂を取りにいきます。',
+                      '飛車が龍になり、角も桂をにらんでいます。成り込みを防ぐ駒が出てきても、その駒が守っていない隣のマスを探すと突破できます。次は３三の桂を取りにいきます。',
                     commentEn:
                       'The rook has become a dragon, and the bishop aims at the knight as well. When a defender blocks one promotion square, look for the next one it does not cover. Next, go after the knight on 3c.',
                     notes: {
@@ -243,7 +243,7 @@ export default {
                       3: '▲7七角打 attacks the knight on 3c. Dragon and bishop now aim at the same piece.',
                     },
                     asks: {
-                      1: '銀は２筋の入口を守りました。守られていない升が、もう一つ奥にないか見てください。',
+                      1: '銀は２筋の入口を守りました。守られていないマスが、もう一つ奥にないか見てください。',
                       3: '龍だけでは、守りのある桂を取り切れません。持ち駒を加えて、同じ駒を遠くから狙ってください。',
                     },
                     asksEn: {

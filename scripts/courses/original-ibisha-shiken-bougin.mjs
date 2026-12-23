@@ -11,11 +11,11 @@ export default {
   goalLabel: '飛車の間に残る銀を誘い出す',
   ideas: [
     {
-      ja: '歩をぶつける前に、その升を守る相手の駒を数えます。守りがいなければすぐ攻めます。角が利いていれば待って、別の筋に攻めの駒を集めます。',
+      ja: '歩をぶつける前に、そのマスを守る相手の駒を数えます。守りがいなければすぐ攻めます。角が利いていれば待って、別の筋に攻めの駒を集めます。',
       en: 'Before you offer a pawn exchange, count what guards that square. If nothing does, attack at once. If a bishop covers it, wait and gather your pieces on another file.',
     },
     {
-      ja: '相手の駒が歩を取りに動いたら、その駒がいた升を見ます。止まっていた飛車や角の道が開いて、歩よりずっと大きな駒が取れることがあります。',
+      ja: '相手の駒が歩を取りに動いたら、その駒がいたマスを見ます。止まっていた飛車や角の道が開いて、歩よりずっと大きな駒が取れることがあります。',
       en: 'When an enemy piece moves to take your pawn, look at the square it left. A line for your rook or bishop may have opened, and something far bigger than a pawn may be there.',
     },
     {
@@ -65,10 +65,10 @@ export default {
               1: '△４二飛。飛車を横へ動かし、４筋から戦う四間飛車にしました。',
               2: '▲６八玉。戦いは盤の右側で起こるので、玉は左へ逃がし始めます。',
               4: '▲７八玉で、戦う場所から玉が離れました。右側で駒を取り合っても、すぐ王手になりにくい位置です。',
-              6: '▲５六歩で５七の升を空けます。あとで左の銀をここへ上げ、中央を守る準備です。',
+              6: '▲５六歩で５七のマスを空けます。あとで左の銀をここへ上げ、中央を守る準備です。',
               8: '▲３六歩。銀の通り道になる３七を空けます。この歩は、あとで３五へ突いて攻めを始める歩にもなります。',
               10: '▲５八金で中央を守ります。攻めの銀が出ていくと玉の近くが薄くなるので、先に補います。',
-              12: '▲３七銀。空けておいた升へ銀が出ました。次に２六へ進めば、３五で歩を取られても取り返せます。',
+              12: '▲３七銀。空けておいたマスへ銀が出ました。次に２六へ進めば、３五で歩を取られても取り返せます。',
               14: '▲２六銀。３五に銀が利きました。そこで歩を取られても、銀が前へ出ながら取り返せます。',
               15: '△４三銀で３四の歩を守りました。',
             },
@@ -305,7 +305,7 @@ export default {
                                   0: '▲3三角成 stops halfway along the same diagonal, right in front of the rook, where Gote has many defenders.',
                                   1: '△同飛. Sente has lost the bishop and taken nothing for it.',
                                 },
-                                comment: '道が開いたら、途中の升に何枚の守りがいるかを数えます。守りのない一番奥まで進むのが、安全で得な手でした。',
+                                comment: '道が開いたら、途中のマスに何枚の守りがいるかを数えます。守りのない一番奥まで進むのが、安全で得な手でした。',
                                 commentEn:
                                   'When a line opens, count the defenders on each square along it. Going all the way to the unguarded end was both safe and better.',
                               },
@@ -335,7 +335,7 @@ export default {
                         asks: {
                           1: '大きな駒が前へ出てきました。自分の飛車に守られながら、その駒に当てられる場所を探してください。',
                           3: '相手の飛車が下がりました。また出てくる前に、出口をふさいでください。',
-                          5: '歩を取った駒を見てください。その升には、自分の駒が何枚利いていますか。',
+                          5: '歩を取った駒を見てください。そのマスには、自分の駒が何枚利いていますか。',
                         },
                         asksEn: {
                           1: 'A big piece has come forward. Find a place where you attack it while your own rook protects you.',
@@ -356,7 +356,7 @@ export default {
                       2: '△３四歩と打ち、銀を追い返そうとします。',
                       3: '▲２四歩。銀を引かずに攻めます。もし△３五歩と銀を取られても、▲２三歩成で角に当たります。',
                       5: '▲同銀。角に当たり、後ろの飛車が銀を守っています。',
-                      6: '△同角と銀を取りました。角が、飛車の利いている升に来ました。',
+                      6: '△同角と銀を取りました。角が、飛車の利いているマスに来ました。',
                       7: '▲同飛。銀を渡して、もっと強い角を手に入れました。飛車の前には何もいません。',
                     },
                     notesEn: {

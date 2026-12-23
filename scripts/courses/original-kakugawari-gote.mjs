@@ -9,11 +9,11 @@ export default {
   source:
     '通常の角換わりで後手が銀４四・６三、桂７三、玉４二を配置する標準的な構想から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '後手玉４二、金３二・５二、銀５三・６三、桂７三、飛８一。４五の歩で狙われた銀を５三へ引き、２三へ歩を打って飛車を止め、飛車を一段目へ下げた形。双方に角の持ち駒があるため、打ち込まれる升が残っていないことを確かめる。',
+    '後手玉４二、金３二・５二、銀５三・６三、桂７三、飛８一。４五の歩で狙われた銀を５三へ引き、２三へ歩を打って飛車を止め、飛車を一段目へ下げた形。双方に角の持ち駒があるため、打ち込まれるマスが残っていないことを確かめる。',
   goalLabel: '銀を引き、角を打たれる隙をなくした形',
   ideas: [
     {
-      ja: '相手の銀と桂が同じ升に利いたら、次はそこへ歩を突いてきます。銀で取ると桂に取り返されて大損なので、先に銀の引き場所を用意しておきます。',
+      ja: '相手の銀と桂が同じマスに利いたら、次はそこへ歩を突いてきます。銀で取ると桂に取り返されて大損なので、先に銀の引き場所を用意しておきます。',
       en: 'When the opponent’s silver and knight cover the same square, a pawn push there comes next. Have a retreat ready for your silver, because if it takes that pawn the knight takes back and you lose a silver for a pawn.',
     },
     {
@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'lr5nl/4gkg2/p1nssp1pp/2ppp1p2/1p3P3/2PPS1P2/PPS1P1N1P/2GKG2R1/LN6L b BPb 1',
   rootComment:
-    '後手番で角を取り合い、二枚の銀と桂を中央に集める戦い方です。角は盤から消えても、おたがいの手にあります。空いた升にいつでも打たれるので、駒を動かしたら後ろに穴ができていないかを見ます。先に攻めてきた相手の隙に、こちらの角を打ち返すのが楽しみです。',
+    '後手番で角を取り合い、二枚の銀と桂を中央に集める戦い方です。角は盤から消えても、おたがいの手にあります。空いたマスにいつでも打たれるので、駒を動かしたら後ろに穴ができていないかを見ます。先に攻めてきた相手の隙に、こちらの角を打ち返すのが楽しみです。',
   rootCommentEn:
     'Playing Gote, trade bishops and gather two silvers and a knight in the center. The bishops leave the board but stay in both hands and can be dropped on any empty square, so after each move check for a hole behind it. When Sente attacks too early, Gote’s own bishop drop is the reward.',
   line: {

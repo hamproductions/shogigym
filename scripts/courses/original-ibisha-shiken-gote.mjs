@@ -12,7 +12,7 @@ export default {
   goalLabel: '舟囲いを完成させ、６筋の攻めに備える',
   ideas: [
     {
-      ja: '飛車の前の歩を交換する前に、ぶつかる升を守る相手の駒を数えます。角や金が利いていれば待ち、誰も守っていなければすぐ交換します。',
+      ja: '飛車の前の歩を交換する前に、ぶつかるマスを守る相手の駒を数えます。角や金が利いていれば待ち、誰も守っていなければすぐ交換します。',
       en: 'Before trading the pawn in front of your rook, count what guards the square where the pawns meet. If a bishop or gold covers it, wait. If nothing does, trade at once.',
     },
     {
@@ -20,7 +20,7 @@ export default {
       en: 'Once both sides hold a bishop, check whether your king and rook share a diagonal. If they do, step the king aside before you attack.',
     },
     {
-      ja: '相手の飛車と銀が一つの歩の後ろに並んだら、次はその歩を突いてきます。ぶつかる升に自分の歩を利かせておけば、突かれても歩で取れます。',
+      ja: '相手の飛車と銀が一つの歩の後ろに並んだら、次はその歩を突いてきます。ぶつかるマスに自分の歩を利かせておけば、突かれても歩で取れます。',
       en: 'When the enemy rook and silver line up behind one pawn, that pawn is about to be pushed. Place a pawn of your own to cover the point of contact, and you can answer the push by taking it.',
     },
     {

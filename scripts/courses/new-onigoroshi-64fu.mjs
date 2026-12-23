@@ -12,7 +12,7 @@ export default {
   goalLabel: '桂を取り、角の両取りもかわす',
   ideas: [
     {
-      ja: '跳ねてくる桂には、着地する升へ先に歩を利かせます。桂は後ろへ戻れないので、降りる場所がなければ攻めになりません。',
+      ja: '跳ねてくる桂には、着地するマスへ先に歩を利かせます。桂は後ろへ戻れないので、降りる場所がなければ攻めになりません。',
       en: 'Against a jumping knight, cover its landing square with a pawn first. A knight cannot go back, so with nowhere to land it has no attack.',
     },
     {
@@ -71,7 +71,7 @@ export default {
               5: '△同歩 wins a pawn. If the rook recaptures, the silver takes the rook.',
               6: '▲6五桂 jumps anyway. With the knight gone from the diagonal the bishops face each other too, so Gote has two captures to choose from.',
             },
-            asks: { 3: '７筋で歩がぶつかりそうです。飛車が出てくる升に、先に守り駒を利かせてください。' },
+            asks: { 3: '７筋で歩がぶつかりそうです。飛車が出てくるマスに、先に守り駒を利かせてください。' },
             asksEn: { 3: 'Pawns are about to clash on the seventh file. Cover the square where the rook would arrive.' },
             branches: [
               {
@@ -114,7 +114,7 @@ export default {
                       6: '△7二金 tidies up the rook’s side. The holes are gone and the extra knight remains.',
                     },
                     asks: {
-                      0: '角が飛車と銀を同時に狙っています。片方を安全な升へ動かし、そこからもう片方も守ってください。',
+                      0: '角が飛車と銀を同時に狙っています。片方を安全なマスへ動かし、そこからもう片方も守ってください。',
                       4: '角はまだあなたの隅まで見ています。支えのある駒で、その線をふさいでください。',
                     },
                     asksEn: {
@@ -253,7 +253,7 @@ export default {
                 },
                 punishNote: '飛車と銀の間に駒を置くと、守りの線が切れます。△６二銀の瞬間に２二の銀が取られます。',
                 punishNoteEn: 'Put a piece between rook and silver and the protection is cut. The moment △6二銀 is played, the silver on 2b falls.',
-                comment: '守っている駒の線は、自分の駒でも切れます。動かす前に、その升を誰が通っているかを見てください。',
+                comment: '守っている駒の線は、自分の駒でも切れます。動かす前に、そのマスを誰が通っているかを見てください。',
                 commentEn: 'Your own piece can cut a line of protection. Before you move, check who is looking through that square.',
               },
             ],
@@ -271,7 +271,7 @@ export default {
               6: '▲６四歩と取ってきます。',
               7: '△同銀と取り返すと、銀が前へ出て飛車がその後ろに控えます。',
               8: '▲５六歩で銀の進みを止めようとします。',
-              9: '△６五歩で、桂が降りたい升を自分の歩で埋めました。',
+              9: '△６五歩で、桂が降りたいマスを自分の歩で埋めました。',
             },
             notesEn: {
               0: '▲6八飛 swings the rook to the sixth file to force open the knight’s landing square.',
@@ -287,7 +287,7 @@ export default {
             },
             asks: {
               5: '歩を取ると相手の駒が出てきます。取らずに、ぶつかった筋へ味方を増やしてください。',
-              9: '手に入れた歩を使います。桂がずっと狙っていた升をどうすれば使えなくできますか？',
+              9: '手に入れた歩を使います。桂がずっと狙っていたマスをどうすれば使えなくできますか？',
             },
             asksEn: {
               5: 'Taking the pawn would help their pieces forward. Leave it and add a friend to the file where the pawns met.',
@@ -328,7 +328,7 @@ export default {
               10: '▲5五角 attacks the rook on 8b and the knight on 3c.',
               11: '△3二銀 protects the knight on 3c. The silver on 7a already guards the rook, so taking it costs Sente the bishop.',
             },
-            asks: { 3: '飛車の前の歩が次に交換を狙っています。来る升を角で守ってください。' },
+            asks: { 3: '飛車の前の歩が次に交換を狙っています。来るマスを角で守ってください。' },
             asksEn: { 3: 'The pawn in front of the rook wants to trade next. Use your bishop to guard the square it will reach.' },
             comment: '後手は桂を一枚得したままです。角の線は残っているので、次に相手の角が動いたら必ず行き先を確かめ、歩で追い返します。',
             commentEn: 'Gote is still a knight ahead. The bishop’s diagonals are open, so check its targets each time it moves and push it back with pawns.',

@@ -13,7 +13,7 @@ export default {
   goalLabel: '相手の角を押し込め、自分の角は持ち駒に残す',
   ideas: [
     {
-      ja: '遠くへ打たれた角が飛車を狙ったら、飛車を逃がさず、桂が守る升へ自分の角を打って間に入れます。相手の角に当て返せて、交換になれば桂が前へ出ます。',
+      ja: '遠くへ打たれた角が飛車を狙ったら、飛車を逃がさず、桂が守るマスへ自分の角を打って間に入れます。相手の角に当て返せて、交換になれば桂が前へ出ます。',
       en: 'When a bishop dropped far away hits your rook, do not run. Drop your own bishop in between, on a square your knight guards: it hits back, and if they trade, your knight develops with the recapture.',
     },
     {
@@ -79,7 +79,7 @@ export default {
             kind: 'main',
             moves: '7a8b B*6f',
             asks: {
-              0: '相手は角を持っています。飛車がいた升へ別の駒を入れて、打ち込まれやすくなった側を守ってください。',
+              0: '相手は角を持っています。飛車がいたマスへ別の駒を入れて、打ち込まれやすくなった側を守ってください。',
             },
             asksEn: {
               0: 'Sente has a bishop in hand. Move another piece to the square your rook left and guard that side against a drop.',
@@ -216,7 +216,7 @@ export default {
                             moves: '2e2d 2c2d P*2c 3b2c 5f2c+ 2b2c',
                             asks: {
                               1: '歩がぶつかりました。相手の飛車が出てきたらどうなるかを考えて、応じてください。',
-                              3: '強い駒のすぐ前に歩を打たれました。この升に利いている駒を、お互いに何枚ずつあるか数えてから取ってください。',
+                              3: '強い駒のすぐ前に歩を打たれました。このマスに利いている駒を、お互いに何枚ずつあるか数えてから取ってください。',
                               5: '角で突っ込んできました。数えたとおりに、最後まで取り返してください。',
                             },
                             asksEn: {

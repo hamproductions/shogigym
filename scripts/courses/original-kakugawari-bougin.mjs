@@ -271,7 +271,7 @@ export default {
                               '早く成りたくて１三で止まると、△同桂で香をただで取られます。桂は前へ二つ、横へ一つ跳ぶので、２一から１三に届きます。奥の１一まで走れば取られません。',
                             punishNoteEn:
                               'Promoting early on 1c loses the lance for nothing to △同桂. A knight on 2a reaches 1c. Run on to 1a, where it cannot be taken.',
-                            comment: '端を破るはずの香がなくなり、後手の歩成りだけが残りました。成る前に、その升へ跳べる桂がいないか見ます。',
+                            comment: '端を破るはずの香がなくなり、後手の歩成りだけが残りました。成る前に、そのマスへ跳べる桂がいないか見ます。',
                             commentEn:
                               'The lance that was breaking the edge is gone, and Gote’s pawn still promotes. Before promoting, check whether a knight can jump to that square.',
                           },
@@ -355,7 +355,7 @@ export default {
                   1: '▲１四歩と歩を取り込みます。次に１三で成れば、玉のすぐそばに入れます。',
                   2: '△４五銀と、３六の歩を狙ってきました。攻め合いなら、どちらが玉に近いかを比べます。',
                   3: '▲１三歩成と捨てます。取った駒を１三へ呼び出すのが狙いです。',
-                  4: '△同桂と取りました。桂の頭（すぐ前の升）は、桂自身では守れません。',
+                  4: '△同桂と取りました。桂の頭（すぐ前のマス）は、桂自身では守れません。',
                   5: '▲１四歩打。後ろに香がいるので、この歩は取られにくい形です。桂は２五へ跳んでも銀に取られます。',
                 },
                 notesEn: {
@@ -395,7 +395,7 @@ export default {
               '端の歩が一つ前へ出たあとで銀を出ると、△同歩とただで取られます。香も飛車もまだ助けに行けません。先に▲１六歩と突き、香の応援をつけてから攻めます。',
             punishNoteEn:
               'Once the edge pawn stands on 1d, it simply takes the silver, and neither lance nor rook can help yet. Push ▲1六歩 first so the lance supports the attack.',
-            comment: '攻めの主役の銀を失い、手に入った駒はありません。前へ出る前に、その升に相手の歩が利いていないかを確かめましょう。',
+            comment: '攻めの主役の銀を失い、手に入った駒はありません。前へ出る前に、そのマスに相手の歩が利いていないかを確かめましょう。',
             commentEn: 'Sente lost the main attacker and got nothing for it. Before stepping forward, check whether an enemy pawn covers that square.',
           },
         ],

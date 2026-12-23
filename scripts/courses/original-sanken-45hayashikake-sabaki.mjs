@@ -13,7 +13,7 @@ export default {
   goalLabel: '５五の角で飛車と香を同時にねらう',
   ideas: [
     {
-      ja: '歩がぶつかったら、囲いより先に答えます。角のいる升を味方が何枚で支えているかを数え、足りていれば歩を取って平気です。',
+      ja: '歩がぶつかったら、囲いより先に答えます。角のいるマスを味方が何枚で支えているかを数え、足りていれば歩を取って平気です。',
       en: 'When pawns touch, answer before you go on castling. Count how many of your pieces support the bishop’s square. If there are enough, you can take the pawn without fear.',
     },
     {
@@ -21,7 +21,7 @@ export default {
       en: 'When several pieces can recapture, compare what each one stops guarding once it moves. Take back with the piece that still keeps their rook out.',
     },
     {
-      ja: '相手の桂が跳ねたら、桂がいた升を見ます。そこから大事な駒まで斜めの道が開いていれば、角を打つチャンスです。',
+      ja: '相手の桂が跳ねたら、桂がいたマスを見ます。そこから大事な駒まで斜めの道が開いていれば、角を打つチャンスです。',
       en: 'When their knight jumps, look at the square it left. If a diagonal to a big piece has opened there, you have a chance to drop a bishop.',
     },
     {
@@ -49,7 +49,7 @@ export default {
       5: '△3三角 watches 2d. If the rook comes out there, the bishop can take it.',
     },
     asks: {
-      5: '先手は次に、飛車の前の歩をぶつけてきます。飛車が出てくる升を、先に見張ってください。',
+      5: '先手は次に、飛車の前の歩をぶつけてきます。飛車が出てくるマスを、先に見張ってください。',
     },
     asksEn: {
       5: 'Next, Sente will push the pawn in front of the rook. Put a guard on the square the rook wants to reach.',
@@ -81,7 +81,7 @@ export default {
           14: '▲4五歩 is the early attack, before the castle is done. If the pawn on 4d moves, the bishops’ line opens.',
         },
         asks: {
-          1: '角のいる升は、これから戦いの中心になります。後ろから支え、反撃する筋も決めてください。',
+          1: '角のいるマスは、これから戦いの中心になります。後ろから支え、反撃する筋も決めてください。',
         },
         asksEn: {
           1: 'Your bishop’s square will be the center of the fight. Support it from behind and choose the file for your counterattack.',
@@ -97,7 +97,7 @@ export default {
               0: '△同歩 takes the pawn. The rook, silver and knight all support 3c, so a bishop trade is nothing to fear.',
             },
             asks: {
-              0: '囲いを仕上げる時間はありません。角のいる升を何枚で支えているか数えて、ぶつかった歩に答えてください。',
+              0: '囲いを仕上げる時間はありません。角のいるマスを何枚で支えているか数えて、ぶつかった歩に答えてください。',
             },
             asksEn: {
               0: 'There is no time to finish the castle. Count how many pieces support your bishop’s square, then answer the pawn.',
@@ -152,8 +152,8 @@ export default {
                             moves: '8h3c+ 4b3c 3g4e',
                             notes: {
                               0: '▲３三角成。歩が成られる前に、先手から角を交換してきました。',
-                              1: '△同銀。銀で取り返せば、２四の守りが残ります。手に入れた角は好きな升に打てます。',
-                              2: '▲４五桂。歩を取って銀に当てました。でも桂が跳ねたので、３七の升が空いています。',
+                              1: '△同銀。銀で取り返せば、２四の守りが残ります。手に入れた角は好きなマスに打てます。',
+                              2: '▲４五桂。歩を取って銀に当てました。でも桂が跳ねたので、３七のマスが空いています。',
                             },
                             notesEn: {
                               0: '▲3三角成. Sente trades bishops before Gote’s pawn can promote.',
@@ -177,7 +177,7 @@ export default {
                                   0: '△5五角 supports the silver on 3c and attacks both the rook on 2h and the lance on 9i. Sente can save only one of them.',
                                 },
                                 asks: {
-                                  0: '銀がねらわれましたが、桂がいた升を通る道が開いています。守りながら、二つの駒を同時にねらってください。',
+                                  0: '銀がねらわれましたが、桂がいたマスを通る道が開いています。守りながら、二つの駒を同時にねらってください。',
                                 },
                                 asksEn: {
                                   0: 'Your silver is attacked, but a line has opened through the square the knight left. Defend and attack two pieces with one move.',
@@ -335,7 +335,7 @@ export default {
                                   3: '△2八角成 takes the rook and makes a horse.',
                                 },
                                 asks: {
-                                  1: '玉が前へ出て取り返しました。王手をかけながら、もう一つ大きな駒もねらえる升を探してください。',
+                                  1: '玉が前へ出て取り返しました。王手をかけながら、もう一つ大きな駒もねらえるマスを探してください。',
                                   3: '相手は王手を受けました。残った獲物を取ってください。',
                                 },
                                 asksEn: {
@@ -365,7 +365,7 @@ export default {
                           3: '△9九角成 takes the piece that was left and makes a horse, a promoted bishop.',
                         },
                         asks: {
-                          1: '先手の大きな駒が前へ出てきました。その升に、あなたのどの駒が届くかを見てください。',
+                          1: '先手の大きな駒が前へ出てきました。そのマスに、あなたのどの駒が届くかを見てください。',
                           3: '飛車は逃げました。あなたの駒は、もう一つ別の駒もねらっています。',
                         },
                         asksEn: {
@@ -391,7 +391,7 @@ export default {
                       2: '△同歩 recaptures, but 3c is empty now.',
                       4: '△同歩 has to take, or the pawn promotes on 2c.',
                     },
-                    comment: '取る前に、その駒が今どの升を守っているかを思い出します。守りの角は、動かさずにすむなら残します。',
+                    comment: '取る前に、その駒が今どのマスを守っているかを思い出します。守りの角は、動かさずにすむなら残します。',
                     commentEn: 'Before a piece captures, remember which square it is guarding now. If the bishop is a guard, let another piece do the taking.',
                   },
                 ],
@@ -426,7 +426,7 @@ export default {
                     asks: {
                       0: '取り返せる駒は三つあります。動いたあとも２筋を守れるのはどれですか？',
                       4: '桂が、前に出た歩を取ろうとしています。その歩を真後ろから支えてください。',
-                      6: '相手の桂が、支えのある升へ飛びこんできました。',
+                      6: '相手の桂が、支えのあるマスへ飛びこんできました。',
                     },
                     asksEn: {
                       0: 'Three pieces can recapture. Which one still guards the second file afterwards?',
@@ -463,7 +463,7 @@ export default {
               'Finishing the castle with △7二銀 is one move too late. ▲4四歩 takes the pawn and attacks the bishop, and after △同角 ▲同角 the bishop is lost.',
             notes: {
               1: '▲４四歩。歩を取りながら、３三の角に当てました。',
-              2: '△同角。歩は取り返せますが、角が守りのない升へ出ました。',
+              2: '△同角。歩は取り返せますが、角が守りのないマスへ出ました。',
             },
             notesEn: {
               1: '▲4四歩 takes the pawn and attacks the bishop on 3c.',
@@ -480,7 +480,7 @@ export default {
         notes: {
           0: '▲２四歩。準備をせずに、いきなり２筋を攻めてきました。',
           1: '△同歩。歩で取れば、角は３三に残って２四を見張り続けます。',
-          2: '▲同飛。飛車が、角の見張っている升へ出てきました。',
+          2: '▲同飛。飛車が、角の見張っているマスへ出てきました。',
           3: '△同角。飛車をただで取りました。',
         },
         notesEn: {
@@ -490,8 +490,8 @@ export default {
           3: '△同角 takes the rook for free.',
         },
         asks: {
-          1: 'いきなり歩がぶつかりました。飛車が来る升の見張りを残したまま取ってください。',
-          3: '飛車が前へ出てきました。その升には、あなたの駒が利いていませんか？',
+          1: 'いきなり歩がぶつかりました。飛車が来るマスの見張りを残したまま取ってください。',
+          3: '飛車が前へ出てきました。そのマスには、あなたの駒が利いていませんか？',
         },
         asksEn: {
           1: 'A pawn runs into yours at once. Take it, but keep a guard on the square the rook wants.',

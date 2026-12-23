@@ -246,7 +246,7 @@ export default {
               3: 'Your bishop is gone. Take back and put your defense in order again.',
             },
             comment:
-              '角を渡して飛車と歩をもらったので、先手の得です。後手は二枚の角で空いた升を狙ってきます。守りを確かめながら、取った飛車を後手の陣地へ打ち込む場所を探します。',
+              '角を渡して飛車と歩をもらったので、先手の得です。後手は二枚の角で空いたマスを狙ってきます。守りを確かめながら、取った飛車を後手の陣地へ打ち込む場所を探します。',
             commentEn:
               'Sente gave a bishop and got a rook and a pawn, a clear gain. Gote will use two bishops to aim at empty squares, so check your defense and look for a place to drop the captured rook in Gote’s camp.',
           },

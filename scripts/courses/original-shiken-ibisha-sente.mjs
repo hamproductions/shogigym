@@ -21,7 +21,7 @@ export default {
       en: 'When two rooks face each other, check your rook before you move the piece between them. If the enemy rook captures that piece instead, your rook behind it can take back.',
     },
     {
-      ja: '桂は前へしか跳べません。相手の桂が上がってきたら、その前の歩を交換し、空いた升に歩を打って桂を攻めます。',
+      ja: '桂は前へしか跳べません。相手の桂が上がってきたら、その前の歩を交換し、空いたマスに歩を打って桂を攻めます。',
       en: 'A knight can only jump forward. When theirs comes up, trade the pawn in front of it and drop your own pawn on the empty square to attack it.',
     },
   ],
@@ -84,7 +84,7 @@ export default {
               9: '▲２八玉。後手の飛車がいる８筋からいちばん遠い側に着き、銀が玉の隣に並びました。',
               11: '▲７八銀。左の銀を中央へ運び、６筋の歩を守りに行きます。',
               13: '▲５八金で４九の金とつながり、横からの攻めに備えます。美濃囲いの完成です。',
-              15: '▲５六歩で５五の升を見張り、後手の歩や銀が中央へ進むのを抑えます。',
+              15: '▲５六歩で５五のマスを見張り、後手の歩や銀が中央へ進むのを抑えます。',
               16: '△４四歩で、後手は自分の角を閉じ込めました。斜めの線が止まり、先手の飛車が動きやすくなります。',
               17: '▲４六歩で４五を見張ります。後手が△４五歩と角道を開き直しに来たら、この歩で取れます。',
             },
@@ -374,7 +374,7 @@ export default {
                         kind: 'alt',
                         moves: '8b8e 8h8e P*8c 8e8c+',
                         asks: {
-                          1: '後手の飛車が歩を取り返しました。その升を見ている自分の駒を探してください。',
+                          1: '後手の飛車が歩を取り返しました。そのマスを見ている自分の駒を探してください。',
                           3: '歩で飛車の道をふさいできました。その歩を守る駒があるか調べてください。',
                         },
                         asksEn: {
@@ -494,7 +494,7 @@ export default {
             punishNote: '８七の歩を守る駒がないので、そのまま取られて龍を作られます。受けるなら▲７八金で８七を守ります。',
             punishNoteEn: 'Nothing protects the pawn on 8g, so the rook takes it and becomes a dragon. The way to defend is ▲7八金, which guards 8g.',
             notes: {
-              0: '▲８七歩と打ちたくなりますが、８八の角は真上の升を守れません。',
+              0: '▲８七歩と打ちたくなりますが、８八の角は真上のマスを守れません。',
               1: '△同飛成。龍ができて、目の前の角にも当たっています。',
             },
             notesEn: {

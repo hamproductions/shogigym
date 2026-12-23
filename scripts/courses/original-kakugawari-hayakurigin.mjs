@@ -263,7 +263,7 @@ export default {
                                                   1: '△同金と取りました。金が６一を離れ、角が成りたい５一を守る駒がいなくなりました。',
                                                   2: '▲５一角成で馬（成った角）を作ります。次は▲５二馬の詰みがねらいです。後手がどう受けても、もう詰みは防げません。',
                                                   3: '△８二飛と引きましたが、自分の金がじゃまで５二まで届きません。',
-                                                  4: '▲５二馬で詰みです。３二の龍が馬を守り、玉が逃げる升も残っていません。',
+                                                  4: '▲５二馬で詰みです。３二の龍が馬を守り、玉が逃げるマスも残っていません。',
                                                 },
                                                 notesEn: {
                                                   0: '▲7二銀 is check. Sente gives up a silver to move the gold on 6a. If the king runs with △7四玉, dropping a gold with ▲7五金 is mate.',
@@ -465,7 +465,7 @@ export default {
             },
             asks: {
               1: '後手は別の場所で攻めてきました。守りの銀は動かさずに、ぶつかった歩に応じてください。',
-              3: '後手の飛車が飛び込んできました。その升に利いている自分の駒を探してください。',
+              3: '後手の飛車が飛び込んできました。そのマスに利いている自分の駒を探してください。',
             },
             asksEn: {
               1: 'Gote attacks somewhere else. Answer the pawn, and leave your defending silver where it is.',
@@ -500,7 +500,7 @@ export default {
         asks: {
           1: '後手はぶつかった歩を放っておきました。その歩を働かせて、相手に受けさせてください。',
           3: '前へ出た銀の逃げ道を数えてください。いちばん安い持ち駒で追い詰められます。',
-          5: '銀が歩を取って逃げてきました。その升に利いている駒を探してください。',
+          5: '銀が歩を取って逃げてきました。そのマスに利いている駒を探してください。',
         },
         asksEn: {
           1: 'Gote left the pawn contact alone. Use that pawn to make Gote defend.',

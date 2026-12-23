@@ -17,7 +17,7 @@ export default {
       en: 'When the enemy bishop waits behind its own pawn and your pawn stands further along the same line, one push becomes a bishop attack. Count the guards of your pawn before that diagonal opens.',
     },
     {
-      ja: '同じ升へ飛車と角の両方で行けるときは、安い角から先に取ります。取り返されても角と角の交換で済み、最後に飛車が無事に残ります。',
+      ja: '同じマスへ飛車と角の両方で行けるときは、安い角から先に取ります。取り返されても角と角の交換で済み、最後に飛車が無事に残ります。',
       en: 'When your rook and your bishop can both take on a square, send the cheaper bishop first. If it is taken back you have only traded bishops, and your rook arrives last and stays.',
     },
     {
@@ -38,7 +38,7 @@ export default {
       2: '▲６六歩。角道を閉じて、角の交換を断ります。これで金と銀をゆっくり並べられます。',
       3: '△８四歩。飛車の前の歩を伸ばします。後手の攻めは８筋から来ます。',
       4: '▲６八銀。次に７七へ上がり、８筋の守りに間に合わせます。',
-      6: '▲７七銀。６六の歩と８六の升を一枚で守ります。壁の中心になる銀です。',
+      6: '▲７七銀。６六の歩と８六のマスを一枚で守ります。壁の中心になる銀です。',
       7: '△４四歩。後手も角道を閉じました。この歩が動くと、角道はまた開きます。',
       8: '▲７八金。後手の飛車がにらんでいる８七を守ります。',
       9: '△４二銀。６二の銀と横に並びました。これが雁木の形です。',
@@ -120,7 +120,7 @@ export default {
               1: 'The king will walk left from 5i. One piece blocks its first step. Move that piece to where it also works on the right side.',
               9: 'The castle is finished and it is your turn to attack. Start in front of your rook.',
             },
-            comment: '囲いが完成しました。ここから後手が歩をぶつけてきます。ぶつかった升に自分の駒が何枚利いているかを見て、答えを選びます。',
+            comment: '囲いが完成しました。ここから後手が歩をぶつけてきます。ぶつかったマスに自分の駒が何枚利いているかを見て、答えを選びます。',
             commentEn:
               'The castle is complete. Gote will now start pushing pawns into Sente’s. At each contact, count how many of Sente’s pieces reach the square.',
             branches: [
@@ -171,7 +171,7 @@ export default {
                         },
                         asks: {
                           1: '歩を取り返しながら、守りにいた駒を前の働く場所へ出してください。',
-                          3: '飛車と、いま前へ出た駒の力が、同じ升に集まっています。そこで戦いを始めてください。',
+                          3: '飛車と、いま前へ出た駒の力が、同じマスに集まっています。そこで戦いを始めてください。',
                         },
                         asksEn: {
                           1: 'Take back and, in the same move, bring a defending piece out to where it works.',
@@ -196,7 +196,7 @@ export default {
                               4: '▲3四飛 takes an unguarded pawn. A rook also looks sideways, so always check the pawns next to it.',
                             },
                             asks: {
-                              0: '取れる駒は二枚あります。でも、後手の角もこの升を見ています。取り返されたとき、損が小さいのはどちらですか？',
+                              0: '取れる駒は二枚あります。でも、後手の角もこのマスを見ています。取り返されたとき、損が小さいのはどちらですか？',
                               4: '前へ出た駒のそばに、守りのない駒がいます。何が取れるか探してください。',
                             },
                             asksEn: {
@@ -216,7 +216,7 @@ export default {
                             punishNoteEn:
                               'If the rook takes first, △同角 captures it. ▲同角 takes back, but Sente has given a rook for a bishop and a pawn. Taking with the bishop first would have traded equal pieces.',
                             notes: {
-                              0: '▲同飛。飛車から取りました。でも、３三の角もこの升を見ています。',
+                              0: '▲同飛。飛車から取りました。でも、３三の角もこのマスを見ています。',
                               1: '△同角。飛車を取られました。',
                               2: '▲同角。角は取り返しましたが、飛車のほうが大きな駒です。',
                             },
@@ -225,7 +225,7 @@ export default {
                               1: '△同角 takes the rook.',
                               2: '▲同角 takes the bishop back, but the rook was worth more.',
                             },
-                            comment: '同じ升へ二枚で行けるときは、安い駒が先です。いちばん大事な駒は、最後に入るようにします。',
+                            comment: '同じマスへ二枚で行けるときは、安い駒が先です。いちばん大事な駒は、最後に入るようにします。',
                             commentEn: 'When two pieces can take on the same square, the cheaper one goes first. Let the most valuable piece arrive last.',
                           },
                         ],
@@ -234,7 +234,7 @@ export default {
                         kind: 'alt',
                         moves: '3c6f 5g6f 4e4f 6f1a+',
                         notes: {
-                          0: '△６六角。開いた道を通って、角で歩を取ってきました。でも、そこは三枚で守っている升です。',
+                          0: '△６六角。開いた道を通って、角で歩を取ってきました。でも、そこは三枚で守っているマスです。',
                           1: '▲同角。歩一枚で角が手に入りました。角で取ると、後手の陣地の隅まで見通せます。',
                           2: '△４六歩。後手も歩を取りましたが、もっと大事なところが空いています。',
                           3: '▲１一角成。隅の香を取り、馬（成った角。上下左右にも一つ動ける）ができました。',
@@ -349,7 +349,7 @@ export default {
                     },
                     punishNote: '▲８六同銀と歩を取り返すと、△同飛と銀を取られ、王手にもなります。',
                     punishNoteEn: 'Taking back with ▲8六同銀 lets △同飛 win the silver, with check.',
-                    comment: '取り返す前に、その升へ利く相手の駒と自分の守りを数えます。守りがゼロなら、取った駒はそのまま取られます。',
+                    comment: '取り返す前に、そのマスへ利く相手の駒と自分の守りを数えます。守りがゼロなら、取った駒はそのまま取られます。',
                     commentEn:
                       'Before taking back, count the enemy pieces that reach the square and the guards behind it. With no guard at all, the piece that takes is lost.',
                   },
@@ -363,7 +363,7 @@ export default {
             notes: {
               0: '△８六歩。囲いができる前に、飛車の力で破ろうとしてきました。',
               1: '▲同歩。歩には歩で応じます。７七の銀は動かさず、８六を見張らせておきます。',
-              2: '△同飛。歩を取り返して前へ出てきましたが、そこは銀が見張っている升です。',
+              2: '△同飛。歩を取り返して前へ出てきましたが、そこは銀が見張っているマスです。',
               3: '▲同銀。飛車をただで取りました。早めに上がった銀が、待ち伏せになっていました。',
             },
             notesEn: {
@@ -374,7 +374,7 @@ export default {
             },
             asks: {
               1: '歩をぶつけられました。次に飛車が出てくることまで考えて、取る駒を選んでください。',
-              3: '飛車が前へ出てきました。その升に届くあなたの駒はいませんか？',
+              3: '飛車が前へ出てきました。そのマスに届くあなたの駒はいませんか？',
             },
             asksEn: {
               1: 'A pawn has run into yours. Think ahead to the rook coming forward, then choose what takes.',

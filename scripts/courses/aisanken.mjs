@@ -108,7 +108,7 @@ export default {
               0: '▲6八角 clears the way for the rook. With the file open first, the rook can take back as soon as the pawns meet.',
             },
             asks: {
-              0: '７四で歩を交換したいのに、飛車の力がそこまで届きません。前に空けておいた升を使って、先に道を通してください。',
+              0: '７四で歩を交換したいのに、飛車の力がそこまで届きません。前に空けておいたマスを使って、先に道を通してください。',
             },
             asksEn: {
               0: 'You want to trade pawns on 7d, but your rook’s power does not reach that far. Use the square you emptied earlier and clear the road first.',
@@ -199,7 +199,7 @@ export default {
                               0: '▲6四飛. One more pawn seemed free to take.',
                               1: '△同銀. The rook is gone for a single pawn.',
                             },
-                            comment: '飛車が敵陣の近くにいるときほど、取れそうな歩には守りが付いています。取る前に、銀と桂の動ける升を確かめます。',
+                            comment: '飛車が敵陣の近くにいるときほど、取れそうな歩には守りが付いています。取る前に、銀と桂の動けるマスを確かめます。',
                             commentEn:
                               'The closer the rook stands to the enemy camp, the more likely a pawn there is guarded. Before taking, check where the silvers and knights can move.',
                           },
@@ -241,7 +241,7 @@ export default {
                       0: '△３六歩。後手は７筋を受けずに、３筋で攻め合ってきました。',
                       1: '▲７三歩成。歩が成って、玉に王手がかかりました。守りの駒を前へ引き出します。',
                       2: '△同銀。後手は銀で取りましたが、銀が玉のそばから離れました。',
-                      3: '▲７四歩。飛車が守る升へ歩を打ち直し、前へ出た銀に当てます。',
+                      3: '▲７四歩。飛車が守るマスへ歩を打ち直し、前へ出た銀に当てます。',
                       4: '△３七歩成。後手も、と金（成った歩）を作って王手をかけてきました。',
                       5: '▲同銀。あわてずに取ります。３三の角が後手の飛車の前をふさいでいるので、続く攻めがありません。',
                     },
@@ -255,7 +255,7 @@ export default {
                     },
                     asks: {
                       1: '後手は受けずに攻めてきました。角の道を先に通したあなたのほうが早いはずです。玉に響く手で先に攻めてください。',
-                      3: '守りの銀が前へ引き出されました。戻られる前に、飛車の後押しがある升で攻めてください。',
+                      3: '守りの銀が前へ引き出されました。戻られる前に、飛車の後押しがあるマスで攻めてください。',
                       5: 'と金が玉のすぐそばに来ました。後手の飛車の前には何がいますか？続きの攻めがあるかを確かめて、受けてください。',
                     },
                     asksEn: {
@@ -289,7 +289,7 @@ export default {
               4: '▲同飛 wins the pawn back, but the rook stops one square short of the main line. In return it attacks the pawn on 3e sideways.',
             },
             asks: {
-              2: '歩を取られましたが、飛車ではまだ取り返せません。じゃまな駒を、空けておいた後ろの升へ引いて、その歩に当ててください。',
+              2: '歩を取られましたが、飛車ではまだ取り返せません。じゃまな駒を、空けておいた後ろのマスへ引いて、その歩に当ててください。',
               4: '歩が自分から近づいてきました。じゃまな駒をどけた効果を、ここで生かしてください。',
             },
             asksEn: {

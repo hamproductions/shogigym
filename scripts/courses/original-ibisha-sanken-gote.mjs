@@ -20,7 +20,7 @@ export default {
       en: 'When the side facing your rook is still undeveloped, advance the rook’s pawn early. The bishop has to step up and guard, and from then on it is tied to that job.',
     },
     {
-      ja: '持っている角は、二つの物に同時に当たる升を探して打ちます。飛車が逃げても、もう一方を取って成れます。',
+      ja: '持っている角は、二つの物に同時に当たるマスを探して打ちます。飛車が逃げても、もう一方を取って成れます。',
       en: 'With a bishop in hand, look for a square that hits two things at once. When the rook runs, take the other target and promote.',
     },
   ],
@@ -149,7 +149,7 @@ export default {
                     },
                     asks: {
                       1: '相手の銀が前に出てきました。それを取れる一番安い駒はどれですか？',
-                      3: '取った銀をすぐ使えます。相手の陣地で、二つの駒に同時に当たる升を探してください。',
+                      3: '取った銀をすぐ使えます。相手の陣地で、二つの駒に同時に当たるマスを探してください。',
                       5: '飛車は逃げました。残ったほうの駒を取ってください。',
                     },
                     asksEn: {
@@ -270,7 +270,7 @@ export default {
               1: '銀は中央を抑える仕事を終えました。後ろで待っている大きな駒の道を開けてください。',
               3: '角の道を最後にふさいでいる歩があります。その歩にぶつけてください。',
               5: '角どうしが向かい合いました。持ち駒にして、好きな場所へ打てるようにしてください。',
-              7: '相手の陣地に、飛車ともう一つの駒を同時に狙える升があります。持っている角を使ってください。',
+              7: '相手の陣地に、飛車ともう一つの駒を同時に狙えるマスがあります。持っている角を使ってください。',
               9: '角が狙われました。もう一つの狙いを取りながら逃げてください。',
             },
             asksEn: {

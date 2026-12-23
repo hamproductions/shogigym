@@ -17,7 +17,7 @@ export default {
       en: 'When you prepare an attack with your king still at home, keep the bishop line closed. An early bishop trade would leave too many squares around the king open to drops.',
     },
     {
-      ja: '相手の玉が隅へ向かって角の近くに来たら、桂の次の一跳ねと自分の角の利きを、同じ升に重ねます。その升にいる相手の角は、二枚に狙われて守りにくくなります。',
+      ja: '相手の玉が隅へ向かって角の近くに来たら、桂の次の一跳ねと自分の角の利きを、同じマスに重ねます。そのマスにいる相手の角は、二枚に狙われて守りにくくなります。',
       en: 'When their king walks toward the corner behind its bishop, aim your knight’s next jump and your own bishop at the same square. The bishop standing there now faces two attackers.',
     },
     {

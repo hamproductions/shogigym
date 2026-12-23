@@ -21,11 +21,11 @@ export default {
       en: 'When your bishop stands in front of your rook on the file they are attacking, pull it back before the pawns are traded. The rook then defends the file directly, and the bishop can return on another diagonal as a counterattacker.',
     },
     {
-      ja: '歩交換で前へ出た銀には、手に入れた歩をその正面へ打ちます。守りのある升なら、銀は下がるか、損な取り合いに入るかしかありません。攻めが一度止まり、あなたの手番が生まれます。',
+      ja: '歩交換で前へ出た銀には、手に入れた歩をその正面へ打ちます。守りのあるマスなら、銀は下がるか、損な取り合いに入るかしかありません。攻めが一度止まり、あなたの手番が生まれます。',
       en: 'When a silver comes forward through a pawn trade, drop the pawn you gained right in front of it, on a guarded square. It must go back or enter a losing exchange, and their attack pauses while you get time.',
     },
     {
-      ja: '同じ升を金と銀のどちらでも取り返せるなら、銀から取ります。相手にもう一枚取られるかもしれないので、先に出す駒は安いほうがよく、最後に取る駒は手元に残ります。',
+      ja: '同じマスを金と銀のどちらでも取り返せるなら、銀から取ります。相手にもう一枚取られるかもしれないので、先に出す駒は安いほうがよく、最後に取る駒は手元に残ります。',
       en: 'If a gold or a silver can recapture on the same square, take with the silver first. The piece that goes in first may be taken, so let it be the cheaper one; the last to capture stays on the board.',
     },
   ],
@@ -140,13 +140,13 @@ export default {
                       {
                         moves: 'P*3d',
                         notes: {
-                          0: '△３四歩打。交換で得た歩を、銀と飛車に守られた升へ打って先手の銀を追います。３筋の穴もふさがりました。',
+                          0: '△３四歩打。交換で得た歩を、銀と飛車に守られたマスへ打って先手の銀を追います。３筋の穴もふさがりました。',
                         },
                         notesEn: {
                           0: '△3四歩打 drops the captured pawn on a square guarded by the silver and rook. It attacks Sente’s silver and closes the third file.',
                         },
                         asks: {
-                          0: '先手の銀が３五まで来ました。交換で得たものを使い、守りのある升から追い返すにはどうしますか？',
+                          0: '先手の銀が３五まで来ました。交換で得たものを使い、守りのあるマスから追い返すにはどうしますか？',
                         },
                         asksEn: {
                           0: 'Sente’s silver has reached 3e. How can you use what you gained in the exchange to drive it back from a protected square?',
@@ -155,7 +155,7 @@ export default {
                           {
                             moves: '3e2f 7c7d 9f9e 6d6e',
                             notes: {
-                              0: '▲２六銀。銀が元の升へ戻り、先手の攻めは一度止まりました。',
+                              0: '▲２六銀。銀が元のマスへ戻り、先手の攻めは一度止まりました。',
                               1: '△７四歩。５一の角が７三へ出る場所を作ります。',
                               2: '▲９五歩。先手は玉側の端で歩を伸ばしました。',
                               3: '△６五歩。６四を空け、７三から先手陣へ向かう角の道を通します。',
@@ -201,7 +201,7 @@ export default {
                                 asks: {
                                   1: '先手は囲いに手を戻しました。道が開いた今、待たせておいた反撃を始めてください。',
                                   3: '先手の銀が下がり、３筋の前が空きました。後ろの飛車を頼りに、場所を広げてください。',
-                                  5: '３筋の歩が前へ進み、後ろに空いた升ができました。攻めにも守りにも動ける形を作ってください。',
+                                  5: '３筋の歩が前へ進み、後ろに空いたマスができました。攻めにも守りにも動ける形を作ってください。',
                                 },
                                 asksEn: {
                                   1: 'Sente has gone back to castling. The road is open, so start the counterattack you have been preparing.',
@@ -287,7 +287,7 @@ export default {
                             kind: 'alt',
                             moves: '3e4d 4c4d 8h4d 5c4d',
                             notes: {
-                              0: '▲４四銀。先手は下がらず、歩を取って突っ込んできました。しかし、そこは二枚で守っている升です。これは誤りです。',
+                              0: '▲４四銀。先手は下がらず、歩を取って突っ込んできました。しかし、そこは二枚で守っているマスです。これは誤りです。',
                               1: '△同銀。まず銀で取ります。取り返される駒は、金より安い銀のほうがよいからです。',
                               2: '▲同角。先手は角で銀を取りました。４四は敵陣の外なので、角は成れません。',
                               3: '△同金。控えていた金で角を取ります。二枚で守っていたので、最後に取るのは後手です。',
@@ -300,7 +300,7 @@ export default {
                             },
                             asks: {
                               1: '４四は二枚で守っています。次に取り返されてもよいのは、どちらの駒ですか？',
-                              3: '角が守りの升に飛び込んできました。もう一枚の守りを働かせてください。',
+                              3: '角が守りのマスに飛び込んできました。もう一枚の守りを働かせてください。',
                             },
                             asksEn: {
                               1: 'Two of your pieces guard 4d. Which one can you better afford to have captured next?',
@@ -371,7 +371,7 @@ export default {
                   2: '▲３八飛。今度は飛車で３四の銀を狙います。',
                   3: '△５一角。３四の銀は、飛車の力が届けば守れます。間にいる角をどかします。',
                   4: '▲３五銀。先手の誤りです。後ろに飛車がいるので大丈夫だと考えました。',
-                  5: '△同銀。ぶつかってきた銀を取ります。３五は、後手の飛車もにらんでいる升です。',
+                  5: '△同銀。ぶつかってきた銀を取ります。３五は、後手の飛車もにらんでいるマスです。',
                   6: '▲同飛。先手は飛車で銀を取り返しました。',
                   7: '△同飛。飛車を取りました。角を先にどかしておいたので、飛車の力が３五まで届きました。',
                 },
@@ -450,7 +450,7 @@ export default {
           5: '△3六歩. The pawn is one step from Sente’s camp. If it promotes next, it lands close to Sente’s rook.',
         },
         asks: {
-          1: '銀が一枚で飛び込んできました。その升を見張っている駒はありますか？',
+          1: '銀が一枚で飛び込んできました。そのマスを見張っている駒はありますか？',
           3: '銀を一枚得しました。攻めの駒がいなくなった筋で、飛車を生かして攻め返してください。',
           5: '端の攻めと、あなたの攻めのどちらが早いですか？飛車の前をもう一歩進めてください。',
         },

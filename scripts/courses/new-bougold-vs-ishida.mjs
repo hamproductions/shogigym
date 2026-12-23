@@ -318,7 +318,7 @@ export default {
           2: '▲同飛 takes with the rook and overlooks the gold.',
           3: '△同金 takes the rook. The gold on 8c covers 7d, diagonally in front of it.',
         },
-        asks: { 3: '先手の飛車が目の前に来ました。その升に利いている駒はありませんか。' },
+        asks: { 3: '先手の飛車が目の前に来ました。そのマスに利いている駒はありませんか。' },
         asksEn: { 3: 'Sente’s rook has come right up to you. Does one of your pieces cover that square?' },
         comment: '飛車をまるごと得しました。取った飛車を敵陣へ打ち込めば、すぐに攻められます。',
         commentEn: 'Gote has won a whole rook. Drop it into Sente’s camp and attack.',

@@ -131,13 +131,13 @@ export default {
                   {
                     moves: '7f7d',
                     notes: {
-                      0: '△７四飛。７三の歩が守る升まで引き、７七の桂をにらみ続けます。取った歩を生かすため、飛車を捕まらない場所へ戻しました。',
+                      0: '△７四飛。７三の歩が守るマスまで引き、７七の桂をにらみ続けます。取った歩を生かすため、飛車を捕まらない場所へ戻しました。',
                     },
                     notesEn: {
                       0: '△7四飛 returns to a square protected by the pawn on 7c while still eyeing the knight on 7g. The rook gets to safety with its extra pawn.',
                     },
                     asks: {
-                      0: '王手は桂で止まりました。守りのある升へ戻りながら、その桂への当たりを残すにはどうしますか？',
+                      0: '王手は桂で止まりました。守りのあるマスへ戻りながら、その桂への当たりを残すにはどうしますか？',
                     },
                     asksEn: {
                       0: 'A knight has blocked the check. How do you return to a protected square and keep pressure on that knight?',

@@ -17,7 +17,7 @@ export default {
       en: 'When they push the rook’s pawn before moving their king, they want the rook out before you can guard the file. Do not only defend: look for the unguarded pieces their hurry has left behind.',
     },
     {
-      ja: '出てきた飛車に守りがなければ、角を交換して相手の銀を角のいた升へ呼びます。そのあと、飛車と銀に同時に当たる升へ角を打てば、飛車が逃げるだけでは銀を助けられません。',
+      ja: '出てきた飛車に守りがなければ、角を交換して相手の銀を角のいたマスへ呼びます。そのあと、飛車と銀に同時に当たるマスへ角を打てば、飛車が逃げるだけでは銀を助けられません。',
       en: 'If the rook that came out is unguarded, trade bishops and pull their silver onto the bishop’s old square. A bishop drop that hits rook and silver together cannot be answered just by running with the rook.',
     },
     {
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'lnsg1g1nl/1k3s1r1/pppp1pb1p/4p1p2/9/P1P4p1/1PNPPPP1P/1SK3SR1/L2G1G1NL b BP 1',
   rootComment:
-    '角の道を開けたまま飛車を中央へ振る、後手の作戦です。先手が玉を囲う前に▲２四歩と攻めてきた場合を学びます。飛車が中央へ行ったので２筋は手薄に見えますが、角を使った反撃があります。先手の飛車が出てきた升と、８八へ動いた銀に、守りがついているかを見てください。',
+    '角の道を開けたまま飛車を中央へ振る、後手の作戦です。先手が玉を囲う前に▲２四歩と攻めてきた場合を学びます。飛車が中央へ行ったので２筋は手薄に見えますが、角を使った反撃があります。先手の飛車が出てきたマスと、８八へ動いた銀に、守りがついているかを見てください。',
   rootCommentEn:
     'Gote swings the rook to the center while keeping the bishop’s diagonal open. Here Sente attacks at once with ▲2四歩, before castling. The second file looks thin with Gote’s rook in the center, but the bishop gives Gote a counterattack. Watch whether anything protects Sente’s rook when it comes out, and the silver when it moves to 8h.',
   line: {
@@ -362,7 +362,7 @@ export default {
                       'Taking the silver at once loses the bishop to ▲同飛. The rook on 2h guards the silver along the rank, so Gote gives a bishop for a silver.',
                     notes: { 1: '▲同飛。横にまっすぐ動いて、角を取りました。' },
                     notesEn: { 1: '▲同飛 slides along the rank and takes the bishop.' },
-                    comment: '両取りをかけたあとも、相手が逃げた升から何を守っているかを確かめます。先に飛車の前へ歩を打てば、この守りを外しにいけます。',
+                    comment: '両取りをかけたあとも、相手が逃げたマスから何を守っているかを確かめます。先に飛車の前へ歩を打てば、この守りを外しにいけます。',
                     commentEn:
                       'Even after a fork, check what the piece that ran away now protects. Dropping a pawn in front of the rook first is how Gote tries to break that protection.',
                   },

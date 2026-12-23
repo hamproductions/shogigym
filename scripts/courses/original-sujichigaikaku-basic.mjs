@@ -12,11 +12,11 @@ export default {
   goalLabel: '角・飛車・銀・桂で８筋をねらう形',
   ideas: [
     {
-      ja: '早く角を交換したら、守りのない歩を二つ同時に狙える升へ打ちます。相手は一手で両方を守りにくく、残ったほうを取れます。どちらも守られなければ、成れるほうを選びます。',
+      ja: '早く角を交換したら、守りのない歩を二つ同時に狙えるマスへ打ちます。相手は一手で両方を守りにくく、残ったほうを取れます。どちらも守られなければ、成れるほうを選びます。',
       en: 'After an early bishop trade, drop yours where it hits two unguarded pawns. They can hardly cover both in one move, so you take the other. If they guard neither, take the one that lets you promote.',
     },
     {
-      ja: '敵陣の近くで歩を取った角は、次に歩や飛車で追われます。もう一枚と欲張らず、早めに自陣へ戻します。戻り先は、相手の弱い歩をまだにらめる升にします。',
+      ja: '敵陣の近くで歩を取った角は、次に歩や飛車で追われます。もう一枚と欲張らず、早めに自陣へ戻します。戻り先は、相手の弱い歩をまだにらめるマスにします。',
       en: 'A bishop that has grabbed a pawn near their camp will soon be chased by pawns and rooks. Do not get greedy for another one. Bring it home early, to a square where it still eyes a weak pawn.',
     },
     {
@@ -24,7 +24,7 @@ export default {
       en: 'When a pawn attacks your bishop, look for a piece that can take the pawn before you move away. If a silver can, the bishop stays where it is and you gain a pawn in hand.',
     },
     {
-      ja: '角が遠くからにらんでいる升へ、飛車や銀の力も重ねます。角に守られた升なら、玉のすぐ前に歩を打っても玉では取れません。遠くの駒が支えると、歩一枚でも玉に迫れます。',
+      ja: '角が遠くからにらんでいるマスへ、飛車や銀の力も重ねます。角に守られたマスなら、玉のすぐ前に歩を打っても玉では取れません。遠くの駒が支えると、歩一枚でも玉に迫れます。',
       en: 'Point your rook and silver at the square your distant bishop already eyes. A pawn dropped there, right in front of the king, cannot be taken by the king. With far-off support, even one pawn is a real threat.',
     },
   ],
@@ -271,7 +271,7 @@ export default {
                                         },
                                         asks: {
                                           3: '後手の角が、あなたの歩を遠くからねらっています。その歩一枚と、玉のそばの攻め。どちらが大きいか比べてください。',
-                                          5: '玉のすぐ近くに、守りのうすい升ができました。遠くにいる大駒が見張っている升です。そこに攻めの足場を作ってください。',
+                                          5: '玉のすぐ近くに、守りのうすいマスができました。遠くにいる大駒が見張っているマスです。そこに攻めの足場を作ってください。',
                                         },
                                         asksEn: {
                                           3: 'Gote’s bishop aims at one of your pawns from far away. Compare that pawn with an attack next to the king. Which is bigger?',

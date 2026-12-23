@@ -266,7 +266,7 @@ export default {
         },
         asks: {
           1: '先手は守りを後回しにしました。飛車の前の筋に守りの駒がいるか、見てください。',
-          5: '先手は玉を動かしました。飛車の一つ先の升は、守られていますか？',
+          5: '先手は玉を動かしました。飛車の一つ先のマスは、守られていますか？',
         },
         asksEn: {
           1: 'Sente put off a defensive move. Look whether anything guards the file in front of your rook.',

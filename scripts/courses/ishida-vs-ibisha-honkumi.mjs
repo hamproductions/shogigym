@@ -21,7 +21,7 @@ export default {
       en: 'A quiet bishop deep in their camp is waiting for your piece on its diagonal to move. Before your knight jumps, check whether the line behind it runs all the way to your lance.',
     },
     {
-      ja: '前へ跳ねた桂が銀に追われても、桂は後ろへ戻れません。取られるのを待たず、歩を取りながら飛車に当たる升へ成り捨てます。同じ一枚を渡すなら、相手にも一手使わせます。',
+      ja: '前へ跳ねた桂が銀に追われても、桂は後ろへ戻れません。取られるのを待たず、歩を取りながら飛車に当たるマスへ成り捨てます。同じ一枚を渡すなら、相手にも一手使わせます。',
       en: 'A knight chased by a silver cannot go back. Do not wait to lose it: take a pawn with promotion on a square that hits their rook. If the piece must go, make it cost them a move.',
     },
   ],
@@ -384,7 +384,7 @@ export default {
               5: '▲同銀 recaptures, and Sente stays a full rook ahead.',
             },
             asks: {
-              3: '後手の飛車が飛び込んできました。その升に、あなたの駒がどこから利いているか見渡してください。',
+              3: '後手の飛車が飛び込んできました。そのマスに、あなたの駒がどこから利いているか見渡してください。',
               5: '大きく得をした直後です。油断せず、取られた駒を取り返してください。',
             },
             asksEn: {

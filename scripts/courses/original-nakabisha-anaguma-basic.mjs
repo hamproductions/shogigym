@@ -13,7 +13,7 @@ export default {
   goalLabel: '銀冠を完成させ、中央へ飛車を進める',
   ideas: [
     {
-      ja: '相手の銀が中央の手前まで来たら、次に出られる升を探します。攻めにつながるほうへ先に歩を利かせれば、銀は別の道を選ぶしかなく、その間にあなたは形を整えられます。',
+      ja: '相手の銀が中央の手前まで来たら、次に出られるマスを探します。攻めにつながるほうへ先に歩を利かせれば、銀は別の道を選ぶしかなく、その間にあなたは形を整えられます。',
       en: 'When their silver arrives just behind the center, find the squares it can step to next. Cover the one that leads to an attack with a pawn: the silver has to take another road while you improve your position.',
     },
     {
@@ -25,7 +25,7 @@ export default {
       en: 'Against a castle you cannot match, rebuild while nothing is attacking you: silver above the king, gold beside it. There is a hole at the side halfway through, so it is too late once the fight has started.',
     },
     {
-      ja: '歩をぶつける前に、その升へ届く駒を両方とも数えます。味方の駒で道がふさがった角は数えません。相手のほうが多いなら待ち、相手の銀が離れてからぶつけます。',
+      ja: '歩をぶつける前に、そのマスへ届く駒を両方とも数えます。味方の駒で道がふさがった角は数えません。相手のほうが多いなら待ち、相手の銀が離れてからぶつけます。',
       en: 'Before you push a pawn into theirs, count the pieces on both sides that reach that square. Do not count a bishop blocked by your own piece. If they have more, wait until their silver has moved away.',
     },
   ],
@@ -302,7 +302,7 @@ export default {
                     punishNote: '△４四銀は攻めに駒を足したつもりでも、自分の角の道をふさぎます。▲５六銀と支えられて歩を取り返せず、４五の歩まで狙われます。',
                     punishNoteEn:
                       '△4四銀 looks like an extra attacker, but it blocks Gote’s own bishop. ▲5六銀 supports the pawn, which can no longer be won back, and attacks the pawn on 4e too.',
-                    comment: '銀を一枚足したのに、角が働かなくなりました。攻めの強さは、前に出した駒の数ではなく、その升に本当に届く駒の数で決まります。',
+                    comment: '銀を一枚足したのに、角が働かなくなりました。攻めの強さは、前に出した駒の数ではなく、そのマスに本当に届く駒の数で決まります。',
                     commentEn:
                       'Gote added a silver but lost the use of the bishop. What counts is not how many pieces moved forward, but how many really reach the square.',
                   },
@@ -312,7 +312,7 @@ export default {
                 kind: 'alt',
                 moves: '5g4f 4e4f 7g3c+ 2a3c 4g4f B*3i 2h2g 3i8d+',
                 notes: {
-                  0: '▲４六銀。歩が利いている升へ、銀がそのまま出てきました。',
+                  0: '▲４六銀。歩が利いているマスへ、銀がそのまま出てきました。',
                   1: '△同歩。歩で銀を取ります。角の道も開いているので、角の交換が起こることも頭に入れておきます。',
                   2: '▲３三角成。先手は歩を取り返す前に、角を交換しました。',
                   3: '△同桂。桂で取り返します。金と銀は守りの場所に残ります。',
@@ -332,7 +332,7 @@ export default {
                   7: '△8四角成 runs back along the diagonal, becomes a horse (a promoted bishop) and guards the square above the king.',
                 },
                 asks: {
-                  1: '銀が前へ出てきました。その升に、あなたの何が利いているかを見てください。',
+                  1: '銀が前へ出てきました。そのマスに、あなたの何が利いているかを見てください。',
                   5: '先手の金銀は玉の側に集まっています。守りのいない奥から、強い駒に働きかけてください。',
                   7: '打ち込んだ駒を敵陣に置き去りにせず、強くして玉の近くへ帰してください。',
                 },
@@ -394,8 +394,8 @@ export default {
             notes: {
               0: '▲２四歩。先手は準備をせずに、飛車の前の歩をぶつけてきました。',
               1: '△同歩。まず歩で取ります。角が２四に利いているので、続けて飛車が来ても心配ありません。',
-              2: '▲同飛。飛車で歩を取りましたが、後手の角が見張っている升です。',
-              3: '△同角。飛車を取りました。△３三角と先に上がったのは、この升を守るためでした。',
+              2: '▲同飛。飛車で歩を取りましたが、後手の角が見張っているマスです。',
+              3: '△同角。飛車を取りました。△３三角と先に上がったのは、このマスを守るためでした。',
               4: '▲４四角。守りのいなくなった歩を取り、１一の香も狙っています。',
               5: '△３三角。角を戻して、１一への道をふさぎます。飛車を得しているので、角の交換は歓迎です。',
               7: '△同桂。角を取り返し、桂も前へ出ました。',
@@ -410,7 +410,7 @@ export default {
               7: '△同桂 wins the bishop back and develops the knight.',
             },
             asks: {
-              3: '飛車が前へ出てきました。その升を誰が見張っていたかを思い出してください。',
+              3: '飛車が前へ出てきました。そのマスを誰が見張っていたかを思い出してください。',
               5: '先手の角が、隅の香まで続く道に立ちました。道をふさぎながら、得をしている側らしく交換を誘ってください。',
             },
             asksEn: {

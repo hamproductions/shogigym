@@ -16,7 +16,7 @@ export default {
       en: 'When they shut their bishop in, push your pawn and open your own line. While the bishops would face each other, the very same push lets them trade and break in.',
     },
     {
-      ja: '角が向かい合ったら、囲いの続きより先に、伸ばした歩と開いた線を見ます。銀一枚で歩を守り、線もふさげる升があれば、そこが急所です。',
+      ja: '角が向かい合ったら、囲いの続きより先に、伸ばした歩と開いた線を見ます。銀一枚で歩を守り、線もふさげるマスがあれば、そこが急所です。',
       en: 'When the bishops face each other, look at your advanced pawn and the open line before you go on castling. A square where one silver guards the pawn and blocks the line is the one you want.',
     },
     {
@@ -197,7 +197,7 @@ export default {
                               0: '▲３七桂。桂が４五に利き、今度は▲４五歩と打つ手が本当の狙いになります。',
                               1: '△３五歩。桂は前にしか跳べないので、すぐ前から攻められると困ります。次に△３六歩と進み、桂を狙います。',
                               2: '▲２六飛。飛車が３六を守りに回りました。守りに使った分だけ、先手の攻めは遅れます。',
-                              3: '△４五歩と打ち、４六の銀に当てます。先手が歩を打ちたかった升を先に取りました。４四の銀が後ろで守っています。',
+                              3: '△４五歩と打ち、４六の銀に当てます。先手が歩を打ちたかったマスを先に取りました。４四の銀が後ろで守っています。',
                               4: '▲５七銀。攻めに出た銀が、元の場所まで帰りました。',
                               5: '△５四歩。５五へ先手の歩が来て銀を追うのを防ぎます。５三も空き、銀の引き場所が増えました。',
                             },

@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'ln3kbnl/1r1sg1g2/p2p2spp/1pp1ppp2/9/2PPP1P2/PPSG1P1PP/2G2S1R1/LNBK3NL b - 1',
   rootComment:
-    '金銀を玉の前に並べる「矢倉」に先手と同じように組み、玉を２二へ入れて先手の攻めを受け止める戦い方です。先手は３筋の歩をぶつけ、銀を前へ出して攻めてきます。角と持ち歩を使って、その銀が前へ出る升を押さえられるかに注目してください。',
+    '金銀を玉の前に並べる「矢倉」に先手と同じように組み、玉を２二へ入れて先手の攻めを受け止める戦い方です。先手は３筋の歩をぶつけ、銀を前へ出して攻めてきます。角と持ち歩を使って、その銀が前へ出るマスを押さえられるかに注目してください。',
   rootCommentEn:
     'Gote builds the same Yagura as Sente, a castle with golds and silver in front of the king, brings the king to 2b, and absorbs the attack. Sente will strike on the third file and try to push a silver forward. Watch for ways to use Gote’s bishop and a pawn in hand to control the square that silver needs.',
   line: {
@@ -79,7 +79,7 @@ export default {
         notes: {
           0: '▲３七銀で、先手は３筋の歩を突いて銀を前へ出す準備をしています。',
           1: '△４三金で３二を空けます。金は４四の歩と３三の銀を支えるので、守りの働きも残ります。',
-          3: '△３二玉と、空いた升を通ります。',
+          3: '△３二玉と、空いたマスを通ります。',
           5: '△２二玉で、玉が囲いに入りました。先手が３筋から動く前に間に合ったことが大切です。',
           6: '▲３五歩は３筋の歩をぶつける仕掛けです。後手は取らずに角を活用する余裕があります。',
           7: '△６四角は５五と４六を通して３七の銀に当たります。先手の角が４六へ出てくれば、角どうしの交換にもなります。',
@@ -135,13 +135,13 @@ export default {
                   3: '△3五歩 controls 3f, so ▲3六銀 loses the silver to △同歩. The original third-file pawn is gone, so this is not two pawns on one file.',
                 },
                 asks: {
-                  3: '先手の銀は、次に一つ前へ出て飛車と協力しようとしています。持ち歩一枚で、その升を取れる場所にしてください。',
+                  3: '先手の銀は、次に一つ前へ出て飛車と協力しようとしています。持ち歩一枚で、そのマスを取れる場所にしてください。',
                 },
                 asksEn: {
                   3: 'Sente’s silver wants to step forward and work with the rook. Use one pawn in hand to make that step cost a piece.',
                 },
                 comment:
-                  '打った歩が３六を守るので、先手の銀は前へ出ると取られます。相手の攻め駒が通りたい升を、一番安い駒で押さえました。次は動いていない左の銀を使います。',
+                  '打った歩が３六を守るので、先手の銀は前へ出ると取られます。相手の攻め駒が通りたいマスを、一番安い駒で押さえました。次は動いていない左の銀を使います。',
                 commentEn:
                   'The dropped pawn covers 3f, so Sente’s silver is lost if it steps forward. The cheapest piece now holds the square the attacker needs. Next, bring out the silver that has not moved yet.',
                 branches: [
@@ -161,7 +161,7 @@ export default {
                           2: '△1四歩 gives the king an escape square on 1c and some breathing space on the edge.',
                         },
                         asks: {
-                          0: '相手の銀は止まりました。今のうちに、動いていない左の銀が前へ出る升を作ってください。',
+                          0: '相手の銀は止まりました。今のうちに、動いていない左の銀が前へ出るマスを作ってください。',
                         },
                         asksEn: {
                           0: 'Sente’s silver is held back. Use the time to make room for your undeveloped left silver to advance.',
@@ -189,7 +189,7 @@ export default {
                           2: '△3三金 strengthens the defense, but the gold had to leave its place behind the pawn on 4d.',
                           3: '▲2五歩 brings the rook in, and Sente’s attack goes on.',
                         },
-                        comment: '相手の駒を止めている歩は、動かさないほうが働くことがあります。突く前に、次の升で守られているかを数えます。',
+                        comment: '相手の駒を止めている歩は、動かさないほうが働くことがあります。突く前に、次のマスで守られているかを数えます。',
                         commentEn:
                           'A pawn that blocks an enemy piece often does more by staying put. Before pushing it, check whether it will be guarded on the next square.',
                       },

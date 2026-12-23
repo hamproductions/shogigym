@@ -14,7 +14,7 @@ export default {
   goalLabel: '金を手に入れ、相手の反撃にも備える',
   ideas: [
     {
-      ja: '相手の飛車の利きの上でも、銀が支えている升なら桂を打てます。飛車で取ってきたら、銀で取り返して桂と飛車の交換です。',
+      ja: '相手の飛車の利きの上でも、銀が支えているマスなら桂を打てます。飛車で取ってきたら、銀で取り返して桂と飛車の交換です。',
       en: 'You can drop a knight in the path of their rook if a silver backs the square. If the rook takes the knight, your silver takes the rook.',
     },
     {
@@ -22,17 +22,17 @@ export default {
       en: 'When the gold you target is protected, take it with the knight anyway. Compare the price of what you give and what you get, not the number of guards: you gain even after the recapture.',
     },
     {
-      ja: '駒の交換が終わったら、渡した駒を打たれて困る升がないかを見ます。桂を渡した後は、玉ともう一枚を同時に狙われる升を先に守ります。',
+      ja: '駒の交換が終わったら、渡した駒を打たれて困るマスがないかを見ます。桂を渡した後は、玉ともう一枚を同時に狙われるマスを先に守ります。',
       en: 'After a trade, ask where the piece you gave away could be dropped against you. If you gave a knight, guard the square where it would hit your king and another piece.',
     },
     {
-      ja: '得をした直後は、攻めの前に相手の大駒が成れる升を守ります。一手で二つの升を守れる銀の動きがあれば、それがいちばん働きます。',
+      ja: '得をした直後は、攻めの前に相手の大駒が成れるマスを守ります。一手で二つのマスを守れる銀の動きがあれば、それがいちばん働きます。',
       en: 'Right after winning material, cover the squares where their bishop or rook could promote. A silver move that covers two of them at once is the best value.',
     },
   ],
   goalSfen: 'ln1gkg1nl/1r4sb1/pp1pp2pp/1sp2pB2/3P5/2P6/PP2PPPPP/3RG1SK1/L1S4NL b NPg 1',
   rootComment:
-    '先手は美濃囲いで、５八の金と７八の角が、一筋空けて横に並んでいます。後手の持ち駒は桂一枚。この桂で両方を狙い、逃げなかったほうを取ります。前に出ている７五の銀が、どの升を支えているかも見てください。',
+    '先手は美濃囲いで、５八の金と７八の角が、一筋空けて横に並んでいます。後手の持ち駒は桂一枚。この桂で両方を狙い、逃げなかったほうを取ります。前に出ている７五の銀が、どのマスを支えているかも見てください。',
   rootCommentEn:
     'Sente is in a Mino castle, and the gold on 5h and the bishop on 7h stand side by side with one file between them. Gote has one knight in hand. Attack both and take the one that stays. Also look at which squares the advanced silver on 7e supports.',
   line: {
@@ -42,7 +42,7 @@ export default {
         kind: 'main',
         moves: 'N*6f',
         asks: {
-          0: '持ち駒を打って、金と角を同時に狙える升があります。銀に支えてもらえるのはどこですか？',
+          0: '持ち駒を打って、金と角を同時に狙えるマスがあります。銀に支えてもらえるのはどこですか？',
         },
         asksEn: {
           0: 'One drop from your hand attacks Sente’s gold and bishop together. Which square does your silver support?',
@@ -88,7 +88,7 @@ export default {
                     kind: 'main',
                     moves: '3a3b 7g7f 7e8d',
                     asks: {
-                      0: '金を得ましたが、相手の角と持ち桂が自陣を狙っています。一手で二つの升を守ってください。',
+                      0: '金を得ましたが、相手の角と持ち桂が自陣を狙っています。一手で二つのマスを守ってください。',
                       2: '前に出ていた駒が歩に当てられました。取られない場所へ下げてください。',
                     },
                     asksEn: {
@@ -124,7 +124,7 @@ export default {
                       1: '▲2三角成 escapes, promotes and attacks the bishop on 2b.',
                       2: '△3二飛 guards the bishop, but the gold does little on 3e and the horse stays in Gote’s camp.',
                     },
-                    comment: '大駒を追うときは、逃げ道に成れる升がないかを先に調べます。ここは守りが先でした。',
+                    comment: '大駒を追うときは、逃げ道に成れるマスがないかを先に調べます。ここは守りが先でした。',
                     commentEn: 'Before chasing a big piece, check whether it can escape by promoting. Here the defense had to come first.',
                   },
                 ],
@@ -158,7 +158,7 @@ export default {
             moves: '7h6g 6f5h+ 4i5h 3a3b',
             asks: {
               1: '角が一つ前へ逃げ、金を守る利きも増えました。それでも得になる取り方はどれですか？',
-              3: '交換が終わりました。相手の持ち駒になった桂を打たれて困る升を、先に守ってください。',
+              3: '交換が終わりました。相手の持ち駒になった桂を打たれて困るマスを、先に守ってください。',
             },
             asksEn: {
               1: 'The bishop stepped forward and now also protects the gold. Which capture still gains material?',
@@ -267,7 +267,7 @@ export default {
               2: '▲同銀 takes the promoted knight.',
               3: '△8四銀 steps back, so the silver is saved too.',
             },
-            comment: '相手の攻めを見ても、先に大きい駒を取ったので角の得です。次は桂を打たれそうな升を守ります。',
+            comment: '相手の攻めを見ても、先に大きい駒を取ったので角の得です。次は桂を打たれそうなマスを守ります。',
             commentEn: 'By taking the bigger piece first, Gote won a bishop for a knight. Next, guard the squares where Sente could drop that knight.',
           },
         ],
@@ -275,7 +275,7 @@ export default {
       {
         kind: 'deviation',
         moves: 'N*4f 4g4f',
-        punishNote: '△４六桂も金と銀に当たりますが、▲同歩とただで取られます。打つ升の前に、相手の歩がいないかを見ます。',
+        punishNote: '△４六桂も金と銀に当たりますが、▲同歩とただで取られます。打つマスの前に、相手の歩がいないかを見ます。',
         punishNoteEn: '△4六桂 also attacks a gold and a silver, but ▲同歩 takes it for free. Check for a pawn in front of the square before you drop.',
         notes: {
           1: '▲同歩で桂がなくなりました。両取りの形でも、取られてしまえば狙いは残りません。',

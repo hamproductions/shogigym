@@ -17,7 +17,7 @@ export default {
       en: 'When a pawn backed by a silver makes contact, first see how far the silver comes if you take. If capturing only invites it forward, leave the pawn and open your bishop line elsewhere.',
     },
     {
-      ja: '角道を開くと、相手の角にこちらの角が当たります。相手が別の手を指したら角を取り込み、飛車と銀を同時に狙える升へ打ちます。',
+      ja: '角道を開くと、相手の角にこちらの角が当たります。相手が別の手を指したら角を取り込み、飛車と銀を同時に狙えるマスへ打ちます。',
       en: 'Opening your bishop line attacks their bishop. If they play elsewhere, take it and drop your new bishop where it hits a rook and a silver at once.',
     },
     {
@@ -25,7 +25,7 @@ export default {
       en: 'When a bishop attacks your rook, see what stands behind it before you run. Sometimes it is better to leave the rook there and make sure you can recapture.',
     },
     {
-      ja: '相手が飛車を持ったら、空いた升だけでなく、そこに利く駒も数えます。金は真後ろには利きますが、斜め後ろには利きません。',
+      ja: '相手が飛車を持ったら、空いたマスだけでなく、そこに利く駒も数えます。金は真後ろには利きますが、斜め後ろには利きません。',
       en: 'When they have a rook in hand, look at the empty squares and at who covers them. A gold covers the square straight behind it but not the diagonal ones.',
     },
   ],
@@ -209,8 +209,8 @@ export default {
                               3: 'A pawn attacks your knight, but you have a bigger chance. Use a piece in hand to attack two things at once.',
                             },
                             notes: {
-                              0: '△６七飛と、金の真後ろに打ち込んできました。攻めているように見えますが、そこは金が下がれる升です。',
-                              1: '▲同金で飛車を取ります。金は真後ろへも動けるので、背後の升も守っています。',
+                              0: '△６七飛と、金の真後ろに打ち込んできました。攻めているように見えますが、そこは金が下がれるマスです。',
+                              1: '▲同金で飛車を取ります。金は真後ろへも動けるので、背後のマスも守っています。',
                               2: '△７六歩。後手は桂を取って、少しでも損を減らそうとします。',
                               3: '▲５五角。８二の飛車と１一の香に同時に当たります。飛車が逃げれば、香を取って馬を作れます。',
                             },
@@ -221,7 +221,7 @@ export default {
                               3: '▲5五角 attacks the rook on 8b and the lance on 1a together. If the rook runs, Sente takes the lance and makes a horse.',
                             },
                             comment:
-                              '飛車をただで取り、さらに飛車と香を狙う角も打てました。飛車を持っていても、相手の駒が利く升へ打てば取られるだけです。次は当たっている二つのうち、残った方を取ります。',
+                              '飛車をただで取り、さらに飛車と香を狙う角も打てました。飛車を持っていても、相手の駒が利くマスへ打てば取られるだけです。次は当たっている二つのうち、残った方を取ります。',
                             commentEn:
                               'Sente won a rook for nothing and then attacked a rook and a lance. Holding a rook does not help if it is dropped on a covered square. Next, take whichever of the two targets Gote leaves behind.',
                           },

@@ -17,7 +17,7 @@ export default {
       en: 'Before you castle, ask what they could do on the next move. If a trade would let them break through somewhere, guard that place first. Your king still has time afterwards.',
     },
     {
-      ja: '角を取り返すときは、取る駒を選ぶ前に、守りのなくなる升を探します。相手は交換した角を、すぐそこへ打てます。',
+      ja: '角を取り返すときは、取る駒を選ぶ前に、守りのなくなるマスを探します。相手は交換した角を、すぐそこへ打てます。',
       en: 'When you take a bishop back, look for the square that would lose its guard before you choose the piece. They can drop the traded bishop there at once.',
     },
     {
@@ -223,7 +223,7 @@ export default {
                         kind: 'alt',
                         moves: '7g3c+ 2a3c 2e2d 2c2d 2h2d P*2c 2d2h 5a6b',
                         asks: {
-                          1: '角を取り返してください。今度は、さっき上げた守りの駒が、打ち込まれやすい升を見張っています。',
+                          1: '角を取り返してください。今度は、さっき上げた守りの駒が、打ち込まれやすいマスを見張っています。',
                           5: '飛車が目の前まで来ました。手に入れたいちばん安い駒を、飛車のすぐ前に打って止めてください。',
                           7: '攻めは止まりました。後回しにしていた仕事を始めてください。',
                         },
@@ -302,7 +302,7 @@ export default {
                     kind: 'main',
                     moves: '3b3c B*6e 4a3b 6e8c+ B*7d 8c7d 7c7d',
                     asks: {
-                      0: '角は銀でも桂でも取り返せます。相手は次に、取った角を打ち込む場所を探します。空いた升に利きが残るのはどちらですか？',
+                      0: '角は銀でも桂でも取り返せます。相手は次に、取った角を打ち込む場所を探します。空いたマスに利きが残るのはどちらですか？',
                       2: '角が二つの方向で成ろうとしています。両方は守れません。取られると損が大きいほうへの道をふさいでください。',
                       4: '強い馬を作られました。持ち駒を使って、馬を盤の上から消してください。',
                       6: '相手が交換に応じました。取り返して、馬を消す仕事を終えてください。',
@@ -342,7 +342,7 @@ export default {
                     punishNoteEn:
                       'If the knight takes, ▲2二角 drops in behind it and attacks the lance on 1a and the knight on 3c. Even if the lance runs, the bishop promotes in the corner.',
                     notes: {
-                      1: '▲２二角。この升を守る駒がいないので、安全に打ち込めました。',
+                      1: '▲２二角。このマスを守る駒がいないので、安全に打ち込めました。',
                       2: '△１二香。香は逃げましたが、角が成るのは止められません。',
                       3: '▲１一角成。馬ができて、１二の香と３三の桂を両方狙っています。',
                     },
@@ -351,7 +351,7 @@ export default {
                       2: '△1二香 saves the lance for now, but nothing stops the bishop from promoting.',
                       3: '▲1一角成 makes a horse that attacks both the lance on 1b and the knight on 3c.',
                     },
-                    comment: '角を取り返すときは、取った後に守りのなくなる升を見ます。相手は交換した角を、すぐそこへ打てるからです。',
+                    comment: '角を取り返すときは、取った後に守りのなくなるマスを見ます。相手は交換した角を、すぐそこへ打てるからです。',
                     commentEn:
                       'When recapturing a bishop, look for the square that ends up unguarded. The other side can drop the traded bishop there at once.',
                   },
@@ -363,7 +363,7 @@ export default {
                 asks: {
                   1: 'あなたの飛車がいる筋で、歩がぶつかりました。この筋を開く前に、向かい合っている強い駒どうしを片づけてください。',
                   3: '準備ができました。いちばん前でぶつかっている駒から動いて、飛車の道を開いてください。',
-                  5: '銀が守りにつきました。それでも、その升に利いている駒の数は、あなたのほうが多くなっています。',
+                  5: '銀が守りにつきました。それでも、そのマスに利いている駒の数は、あなたのほうが多くなっています。',
                   7: '守りの銀が、あなたの飛車の道の上に出てきました。',
                 },
                 asksEn: {

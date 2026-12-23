@@ -13,7 +13,7 @@ export default {
   goalLabel: '桂を取り、龍には駒のつながりで備える',
   ideas: [
     {
-      ja: '相手が歩を突いて右の桂の跳ねる升を空けたら、早い攻めの合図です。桂が来る前に銀を上げ、桂を取る歩の後ろを厚くしておきます。',
+      ja: '相手が歩を突いて右の桂の跳ねるマスを空けたら、早い攻めの合図です。桂が来る前に銀を上げ、桂を取る歩の後ろを厚くしておきます。',
       en: 'When they push a pawn to clear a square for the right knight, a quick attack is coming. Raise a silver before the knight jumps, so that the pawn that will take it has support behind it.',
     },
     {

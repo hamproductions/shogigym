@@ -14,11 +14,11 @@ export default {
   goalLabel: '角を得て、飛車・銀・角を６筋へ向ける',
   ideas: [
     {
-      ja: '相手の歩が前へ進んだ筋では、その歩の後ろの升に桂を打てないか考えます。歩は後ろに戻れないので、一番安い駒で追い払われる心配がありません。',
+      ja: '相手の歩が前へ進んだ筋では、その歩の後ろのマスに桂を打てないか考えます。歩は後ろに戻れないので、一番安い駒で追い払われる心配がありません。',
       en: 'When one of their pawns has moved far ahead, think about dropping a knight behind it. Pawns never go back, so their cheapest piece cannot drive the knight away.',
     },
     {
-      ja: '持ち桂があるときは、玉から桂の利きを逆にたどって、もう一枚狙える升を探します。王手なら玉が先に動くしかなく、もう一方の駒は助かりません。',
+      ja: '持ち桂があるときは、玉から桂の利きを逆にたどって、もう一枚狙えるマスを探します。王手なら玉が先に動くしかなく、もう一方の駒は助かりません。',
       en: 'With a knight in hand, trace the knight’s jump backward from the king and look for a square that hits a second piece. Check forces the king to answer, so the other piece cannot be saved.',
     },
     {
@@ -96,7 +96,7 @@ export default {
                     notes: {
                       0: '△４五角と打ちます。角は５六、６七を通って、玉の隣の７八の銀まで届きます。',
                       1: '▲７七銀で角の狙いから外れました。その代わり、７八と６七を守る駒が減っています。',
-                      2: '△６二飛で飛車を６筋へ回します。６筋の歩を交換して道が開けば、角と飛車の両方が６七の升に届きます。',
+                      2: '△６二飛で飛車を６筋へ回します。６筋の歩を交換して道が開けば、角と飛車の両方が６七のマスに届きます。',
                       3: '▲４六歩は、次に▲４五歩と角を取る狙いです。攻めを続ける前に、この角を見ておきます。',
                     },
                     notesEn: {
@@ -162,8 +162,8 @@ export default {
                               3: 'A gold now attacks the piece you sent in. Keep what you have won.',
                             },
                             notes: {
-                              0: '▲６七金は、狙われた升に自分から入ってしまう手です。この金を守る駒はありません。',
-                              1: '△６七角成で金をただで取ります。角は馬（成った角）になり、縦と横にも一升動けます。',
+                              0: '▲６七金は、狙われたマスに自分から入ってしまう手です。この金を守る駒はありません。',
+                              1: '△６七角成で金をただで取ります。角は馬（成った角）になり、縦と横にも一マス動けます。',
                               2: '▲６八金で馬を追ってきました。',
                               3: '△３四馬と戻ります。金を得して、馬も無事です。３四なら自分の陣地も守れます。',
                             },

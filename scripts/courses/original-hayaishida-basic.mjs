@@ -16,7 +16,7 @@ export default {
       en: 'When their king is still on its starting square and one pawn closes the diagonal to it, push a pawn at that pawn. If it captures, the line opens, and a bishop drop can give check and hit a loose rook together.',
     },
     {
-      ja: 'いつでも取り返せる歩は後に回し、先に角を交換します。取り返した相手の銀が守りのない升へ動くので、角を打つときの狙いが一つ増えます。',
+      ja: 'いつでも取り返せる歩は後に回し、先に角を交換します。取り返した相手の銀が守りのないマスへ動くので、角を打つときの狙いが一つ増えます。',
       en: 'A pawn you can regain at any time can wait; trade the bishops first. Their silver is pulled to an unguarded square by the recapture, which gives your bishop drop one more target.',
     },
     {
@@ -175,7 +175,7 @@ export default {
                             moves: '7c7d 5e8b+ B*4d 8b8a 4d9i+ 8a9a',
                             notes: {
                               0: '△７四同銀。ただで飛車を取れたように見えます。でも、銀が動いたので角の道が開きました。',
-                              1: '▲８二角成。飛車を取り返し、馬を作ります。馬は角に、上下左右の一升ずつを足した強い駒です。',
+                              1: '▲８二角成。飛車を取り返し、馬を作ります。馬は角に、上下左右の一マスずつを足した強い駒です。',
                               2: '△４四角。９九の香を狙って打ちました。先手は受けずに、もっと速く駒を取ります。',
                               3: '▲８一馬。桂を取ります。先に取り始めた先手が、取り合いで一歩先を行きます。',
                               4: '△９九角成。後手も香を取り、馬を作りました。',
@@ -209,7 +209,7 @@ export default {
                               0: '△６四歩。歩で角の道をふさぎました。でも、７三の銀を守っているのは桂一枚のままです。',
                               1: '▲７三飛成。飛車で銀を取ります。取り返されますが、桂が前へ引き出され、歩で攻められる形になります。',
                               2: '△同桂。桂は真上の駒を取れません。そこを歩で攻められます。',
-                              3: '▲７四歩。桂の頭（すぐ前の升）に歩を打ちました。桂はこの歩を取れず、逃げるしかありません。',
+                              3: '▲７四歩。桂の頭（すぐ前のマス）に歩を打ちました。桂はこの歩を取れず、逃げるしかありません。',
                               4: '△６五桂。桂は逃げましたが、７三がまた空きました。',
                               5: '▲６四角。歩を取りながら、空いた道の先にある８二の飛車を狙います。',
                               6: '△９二飛。端へ逃げました。',
@@ -255,7 +255,7 @@ export default {
                           0: '▲2二角成 takes the silver that had no protector a move ago, and misses that it now has one.',
                           1: '△同飛 slides across and takes the bishop. The main piece of Sente’s attack is gone.',
                         },
-                        comment: '相手が一手指すと、守られている駒も変わります。取る前に、その升へ利く相手の駒をもう一度数えてください。',
+                        comment: '相手が一手指すと、守られている駒も変わります。取る前に、そのマスへ利く相手の駒をもう一度数えてください。',
                         commentEn: 'Every move can change which pieces are protected. Before capturing, count again how many enemy pieces reach that square.',
                       },
                     ],

@@ -12,7 +12,7 @@ export default {
   goalLabel: '７筋の歩を交換し、飛車と角を一緒に働かせる',
   ideas: [
     {
-      ja: '玉の近くでぶつけた歩を相手が放っておいたら、取られるとわかっていても成ります。守りの銀が前へ引き出されるので、飛車が利く升へ歩を打ち直し、戻る前に攻めます。',
+      ja: '玉の近くでぶつけた歩を相手が放っておいたら、取られるとわかっていても成ります。守りの銀が前へ引き出されるので、飛車が利くマスへ歩を打ち直し、戻る前に攻めます。',
       en: 'When they ignore your pawn contact near their king, promote even though it will be captured. A defending silver is dragged forward, and you drop another pawn against it, backed by your rook, before it can go home.',
     },
     {
@@ -20,11 +20,11 @@ export default {
       en: 'When your knight has blocked your bishop, do not rush the knight forward again. Push the edge pawn and give the bishop a new way out, on a diagonal that opens together with your rook when you trade the pawn in front of it.',
     },
     {
-      ja: '相手の銀が中央の歩の横に並んだら、次はその歩を突いて破ってきます。突かれる升に自分の銀を利かせておき、もっと早い攻めが見つかるまで持ち場を離れません。',
+      ja: '相手の銀が中央の歩の横に並んだら、次はその歩を突いて破ってきます。突かれるマスに自分の銀を利かせておき、もっと早い攻めが見つかるまで持ち場を離れません。',
       en: 'When their silver draws level with the central pawn, pushing that pawn is their next break. Keep your own silver covering the square in front of it, and leave that post only when you have a faster attack.',
     },
     {
-      ja: '前へ浮いた飛車は、横にも守れます。同じ段にいる自分の歩をどかしておくと、離れた中央の升まで力が届き、そこを破りに来た駒を取れます。',
+      ja: '前へ浮いた飛車は、横にも守れます。同じ段にいる自分の歩をどかしておくと、離れた中央のマスまで力が届き、そこを破りに来た駒を取れます。',
       en: 'A rook that has floated forward also defends sideways. Clear your own pawns off its rank, and it reaches all the way to the center and captures whatever tries to break in there.',
     },
   ],
@@ -59,7 +59,7 @@ export default {
     },
     asks: {
       4: '後手は真ん中の歩を進めました。あなたは別の筋で、歩を後ろから押せる形を作ってください。',
-      8: '真ん中の歩が、次は５六へ入ってきそうです。その升を見張る駒を用意してください。',
+      8: '真ん中の歩が、次は５六へ入ってきそうです。そのマスを見張る駒を用意してください。',
     },
     asksEn: {
       4: 'Gote is advancing in the center. On a different file, put power behind one of your own pawns.',
@@ -207,7 +207,7 @@ export default {
                           0: '▲3四飛 takes a pawn along the rank while running away.',
                           1: '△同銀 steps back and takes the rook.',
                         },
-                        comment: '前へ出た銀も、斜め後ろの升は守っています。遠くの歩を取る前に、後ろ向きに動ける駒がいないかを確かめます。',
+                        comment: '前へ出た銀も、斜め後ろのマスは守っています。遠くの歩を取る前に、後ろ向きに動ける駒がいないかを確かめます。',
                         commentEn:
                           'Even an advanced silver guards the squares diagonally behind it. Before taking a distant pawn, look for pieces that can step backward.',
                       },
@@ -327,7 +327,7 @@ export default {
                   0: '△９五歩。後手は７筋を放っておき、端を進めました。',
                   1: '▲７三歩成。歩を成って玉に王手をかけます。取られても、渡すのは歩一枚です。',
                   2: '△同銀。王手は防ぎましたが、銀が玉の横から前へ引き出されました。',
-                  3: '▲７四歩。飛車が守る升へ歩を打ち直し、前へ出た銀に当てます。',
+                  3: '▲７四歩。飛車が守るマスへ歩を打ち直し、前へ出た銀に当てます。',
                 },
                 notesEn: {
                   0: '△9五歩 leaves the seventh file alone and plays on the edge.',
@@ -337,7 +337,7 @@ export default {
                 },
                 asks: {
                   1: '後手は、ぶつけた歩に応じませんでした。歩一枚を渡すつもりで、玉の守りを崩してください。',
-                  3: '守りの銀が前に引き出されました。戻られる前に、飛車の後押しがある升で攻めてください。',
+                  3: '守りの銀が前に引き出されました。戻られる前に、飛車の後押しがあるマスで攻めてください。',
                 },
                 asksEn: {
                   1: 'Gote did not answer the pawn clash. Spend one pawn to disturb the king’s defenders.',
@@ -363,7 +363,7 @@ export default {
                     asksEn: {
                       1: 'Gote took the dropped pawn with the silver. See whether anything protects that silver, then continue.',
                     },
-                    comment: '歩二枚で銀を手に入れました。打つ歩は、後ろの飛車がにらんでいる升に置くと取られにくくなります。',
+                    comment: '歩二枚で銀を手に入れました。打つ歩は、後ろの飛車がにらんでいるマスに置くと取られにくくなります。',
                     commentEn: 'Sente won a silver for two pawns. A dropped pawn is hard to take when a rook stands behind it.',
                   },
                 ],
@@ -408,7 +408,7 @@ export default {
           3: '▲同銀. The silver that came up to 6g takes the rook for free.',
         },
         asks: {
-          1: 'もう歩がぶつかりました。その升を守っている味方を確かめ、いちばん安い駒で応じてください。',
+          1: 'もう歩がぶつかりました。そのマスを守っている味方を確かめ、いちばん安い駒で応じてください。',
           3: '後手の大きな駒が前へ出てきました。用意しておいた守りの駒に仕事をさせてください。',
         },
         asksEn: {

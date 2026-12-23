@@ -13,7 +13,7 @@ export default {
   goalLabel: '飛車で先手の角を追う',
   ideas: [
     {
-      ja: '角交換になりそうなときは、交換の前に、自分の飛車へ斜めに届く升を探しておきます。角を持った相手が最初に狙うのは、たいてい飛車だからです。',
+      ja: '角交換になりそうなときは、交換の前に、自分の飛車へ斜めに届くマスを探しておきます。角を持った相手が最初に狙うのは、たいてい飛車だからです。',
       en: 'When a bishop trade is coming, look beforehand for squares that reach your rook diagonally. The rook is usually the first thing an opponent with a bishop in hand will aim at.',
     },
     {
@@ -250,7 +250,7 @@ export default {
                   3: '△4五飛 advances and attacks the bishop on 6e along the rank.',
                 },
                 asks: {
-                  1: '先手の銀が前へ出てきました。その升に利いている自分の駒はありますか？',
+                  1: '先手の銀が前へ出てきました。そのマスに利いている自分の駒はありますか？',
                   3: '４筋が開きました。前へ動けるようになった駒で、横にいる相手の駒にも当ててください。',
                 },
                 asksEn: {

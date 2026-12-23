@@ -13,7 +13,7 @@ export default {
   goalLabel: '４筋の銀の取り返し',
   ideas: [
     {
-      ja: '歩をぶつける前に、取り返す銀をその升に利かせておきます。順番を守ると、交換が終わったときに銀が一段前へ進んでいます。',
+      ja: '歩をぶつける前に、取り返す銀をそのマスに利かせておきます。順番を守ると、交換が終わったときに銀が一段前へ進んでいます。',
       en: 'Before you make pawn contact, have a silver covering that square. In that order, the exchange ends with your silver one step further forward.',
     },
     {
@@ -108,7 +108,8 @@ export default {
             notesEn: {
               0: '△3二金 adds protection to 3c and 2c.',
             },
-            comment: '銀が歩を取り返しながら３四まで進みました。ここから先は、取り返される升とされない升があります。次の一手で何と何が交換になるかを数えます。',
+            comment:
+              '銀が歩を取り返しながら３四まで進みました。ここから先は、取り返されるマスとされないマスがあります。次の一手で何と何が交換になるかを数えます。',
             commentEn:
               'The silver has worked its way forward to 3d, taking pawns as it went. From here, some squares are safe and some are not. Count what would be exchanged before you choose the next move.',
             branches: [
@@ -125,7 +126,7 @@ export default {
                   0: '▲2三銀成 jumps onto a square covered by both a silver and a gold.',
                   1: '△同銀 wins a silver for one pawn, and that silver had been in position to trade itself for the bishop on 3c.',
                 },
-                comment: '２三の歩は、ただでは取れません。進む前に、その升に利いている相手の駒を数えます。',
+                comment: '２三の歩は、ただでは取れません。進む前に、そのマスに利いている相手の駒を数えます。',
                 commentEn: 'The pawn on 2c is not free. Before you step forward, count the enemy pieces that cover the square.',
               },
               {

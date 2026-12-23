@@ -21,7 +21,7 @@ export default {
       en: 'After a pawn trade on your rook’s file, bring the rook back to where it was. They spend their pawn to close the file and you keep yours in hand, ready for the next attack.',
     },
     {
-      ja: '守りの銀の前へ歩を突き捨てると、取った銀は元の升を離れます。その後ろに空いた斜線へ角を打ち、飛車に当てながら馬を作れないかを探します。',
+      ja: '守りの銀の前へ歩を突き捨てると、取った銀は元のマスを離れます。その後ろに空いた斜線へ角を打ち、飛車に当てながら馬を作れないかを探します。',
       en: 'Push a pawn at a defending silver and give it up: the silver that captures has left its square. Look for a bishop drop on the diagonal it opened, hitting the rook and coming back as a horse.',
     },
     {
@@ -135,7 +135,7 @@ export default {
                       2: '▲6五歩 opens the closed diagonal and offers a bishop trade. The knight and gold guard 7g.',
                     },
                     asks: {
-                      0: 'もうすぐ角を交換します。相手に角を打たれて困る升が自陣の奥にあります。戦う前に、その心配を消してください。',
+                      0: 'もうすぐ角を交換します。相手に角を打たれて困るマスが自陣の奥にあります。戦う前に、その心配を消してください。',
                       2: '打ち込まれる隙は消えました。休ませていた角を働かせて、戦いを始めてください。',
                     },
                     asksEn: {
@@ -150,7 +150,7 @@ export default {
                           0: '△５三銀。中央に銀を足しました。この銀が、中央を守る最後の一枚です。',
                           1: '▲３三角成。先手から角を交換します。自陣の隙は消してあるので、角を渡しても怖くありません。',
                           2: '△同銀。取り返した銀は、穴熊のふたになっていた駒です。',
-                          3: '▲７七桂。角のいた升へ桂を跳ね、６五の歩を支えます。遊んでいた桂が一手で攻めに加わりました。',
+                          3: '▲７七桂。角のいたマスへ桂を跳ね、６五の歩を支えます。遊んでいた桂が一手で攻めに加わりました。',
                           4: '△２二銀。銀を戻して玉のふたを閉め直しました。後手はここに一手を使いました。',
                           5: '▲５五歩。中央の歩をぶつけます。後ろに飛車がいるので、取られても取り返せます。',
                         },
@@ -163,7 +163,7 @@ export default {
                           5: '▲5五歩 makes contact in the center. The rook stands behind, so the pawn can be won back.',
                         },
                         asks: {
-                          3: '角のいた升が空きました。まだ一度も動いていない駒を使い、前に出た歩を後ろから支えてください。',
+                          3: '角のいたマスが空きました。まだ一度も動いていない駒を使い、前に出た歩を後ろから支えてください。',
                           5: '攻めに使う歩が手元にありません。飛車の力を生かして、歩を一枚手に入れに行ってください。',
                         },
                         asksEn: {
@@ -296,7 +296,7 @@ export default {
                                       1: '▲１五歩。相手が受けたので攻めを急ぎません。玉の逃げ道を広げ、後手玉の頭の上にも圧力をかけます。',
                                       2: '△７四歩。後手も桂を使う準備を始めました。',
                                       3: '▲４七銀。前に突いた４六の歩の後ろへ銀を上げ、上からの攻めに強くします。',
-                                      5: '▲３八金。銀のいた升に金を入れ、玉の横を閉じ直します。４七の銀も後ろから支えます。',
+                                      5: '▲３八金。銀のいたマスに金を入れ、玉の横を閉じ直します。４七の銀も後ろから支えます。',
                                     },
                                     notesEn: {
                                       0: '△4二金寄 brings a gold back, and it now protects the silver on 5c. If Sente tries ▲6四歩 △同歩 ▲7一角, the bishop that takes the silver is taken by the gold.',
@@ -324,7 +324,7 @@ export default {
                                 kind: 'deviation',
                                 moves: '5e5d 5c5d',
                                 punishNote:
-                                  '▲５四飛と歩を取ると、５三の銀に飛車を取られます。歩一枚と飛車の交換では大損です。取る前に、その升に利いている相手の駒を見ます。',
+                                  '▲５四飛と歩を取ると、５三の銀に飛車を取られます。歩一枚と飛車の交換では大損です。取る前に、そのマスに利いている相手の駒を見ます。',
                                 punishNoteEn:
                                   '▲5四飛 grabs a pawn that the silver on 5c protects, and the rook is lost for it. Before taking anything, look at which enemy pieces reach that square.',
                                 notes: { 1: '△同銀。銀は斜め前だけでなく、まっすぐ前にも利いています。' },
@@ -353,7 +353,7 @@ export default {
                             },
                             asks: {
                               1: '後手はぶつかった歩に触れませんでした。得をしながら、次の駒にも当ててください。',
-                              3: '銀が逃げて、前の升ががら空きです。後ろの飛車の力を借りて踏み込んでください。',
+                              3: '銀が逃げて、前のマスががら空きです。後ろの飛車の力を借りて踏み込んでください。',
                             },
                             asksEn: {
                               1: 'Gote left the pawns touching. Win something and attack the next piece at the same time.',
@@ -416,7 +416,7 @@ export default {
                             punishNoteEn:
                               'Taking with the gold leaves a hole where it stood. △6八角打 attacks the gold, and while it steps away Gote’s bishop takes the pawn on 4f and becomes a horse.',
                             notes: {
-                              1: '△６八角打。金がいなくなった奥の升へ打ち込みました。７七の金に当たっています。',
+                              1: '△６八角打。金がいなくなった奥のマスへ打ち込みました。７七の金に当たっています。',
                               2: '▲７八金。金は逃げましたが、角の反対側の斜めの道は止まりません。',
                               3: '△４六角成。歩を取って馬になり、先手玉の近くに居座りました。',
                             },
@@ -500,8 +500,8 @@ export default {
             notes: {
               0: '△８六歩。後手は待ちきれずに、飛車の前の歩をぶつけてきました。',
               1: '▲同歩。まず歩で取ります。角が８六に利いているので、続けて飛車が来ても心配ありません。',
-              2: '△同飛。飛車が歩を取りましたが、そこは先手の角が見張っている升です。',
-              3: '▲同角。飛車を取りました。▲７七角と上がっておいたのは、この升を守るためでした。',
+              2: '△同飛。飛車が歩を取りましたが、そこは先手の角が見張っているマスです。',
+              3: '▲同角。飛車を取りました。▲７七角と上がっておいたのは、このマスを守るためでした。',
               4: '△６六角。角が７七からいなくなったので、守りの外れた歩を取られました。',
               5: '▲７七角。８六の角を戻して、後手の角にぶつけます。大駒を得しているので、交換は歓迎です。',
               7: '▲同桂。角を取り返しながら、桂も前へ出ました。',
@@ -516,7 +516,7 @@ export default {
               7: '▲同桂 wins the bishop back and develops the knight.',
             },
             asks: {
-              3: '飛車が前へ出てきました。その升を誰が見張っていたかを思い出してください。',
+              3: '飛車が前へ出てきました。そのマスを誰が見張っていたかを思い出してください。',
               5: '後手の角が中央へ出てきました。得をしている側なので、強い駒を減らしにいってください。',
             },
             asksEn: {

@@ -342,7 +342,7 @@ export default {
             },
             asks: {
               1: '早くも攻めてきました。８六を守っている駒を確かめてから、応じてください。',
-              3: '飛車が前に出てきました。その升は、あなたのどの駒が見張っていますか？',
+              3: '飛車が前に出てきました。そのマスは、あなたのどの駒が見張っていますか？',
               5: '後手の角の道が開きました。どの歩に当たっているかを見て、先に守ってください。',
             },
             asksEn: {
@@ -378,7 +378,7 @@ export default {
         },
         punishNote: '飛車を先に振ると、８六を守る駒がいません。△８六歩から飛車が出て、すぐに龍を作られます。',
         punishNoteEn: 'If the rook swings first, nothing guards 8f. △8六歩 brings Gote’s rook out, and it soon becomes a dragon.',
-        comment: '玉を囲う前に龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは▲７七角が先です。',
+        comment: '玉を囲う前に龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来るマスを守っておきます。次からは▲７七角が先です。',
         commentEn:
           'Gote has a dragon before Sente could castle, and both the bishop and rook are under attack. Guard the square their rook wants before swinging your own. Next time, play ▲7七角 first.',
       },

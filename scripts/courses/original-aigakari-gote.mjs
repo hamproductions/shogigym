@@ -12,7 +12,7 @@ export default {
   goalLabel: '飛車が８四に浮き、角を手に持つ形',
   ideas: [
     {
-      ja: '相手の銀が上がり始めたら、二手先に立ちたい升を読み、歩を突いてそこへ利かせます。歩に取られる升には銀が立てず、攻めは遠回りになります。',
+      ja: '相手の銀が上がり始めたら、二手先に立ちたいマスを読み、歩を突いてそこへ利かせます。歩に取られるマスには銀が立てず、攻めは遠回りになります。',
       en: 'When the opponent’s silver starts climbing, work out where it wants to stand two moves from now and push a pawn that covers that square. A silver cannot stop where a pawn takes it, so the attack has to go the long way round.',
     },
     {
@@ -56,7 +56,7 @@ export default {
       9: '△2三歩 protects the bishop and chases the rook at once. The gold on 3b supports the pawn.',
     },
     asks: {
-      1: '先手は飛車の前の歩を伸ばしてきます。攻められる前に、角の頭（角のすぐ前の升）を守ってください。',
+      1: '先手は飛車の前の歩を伸ばしてきます。攻められる前に、角の頭（角のすぐ前のマス）を守ってください。',
       9: '飛車が角に当たっています。取ったばかりの駒を使い、守りながら飛車を追ってください。',
     },
     asksEn: {
@@ -395,7 +395,7 @@ export default {
           7: '△8二飛 goes home safely. With such a big lead there is no reason to stay in danger.',
         },
         asks: {
-          1: '飛車が歩を取り、龍になりました。あわてずに、その升を守っていた駒を思い出してください。',
+          1: '飛車が歩を取り、龍になりました。あわてずに、そのマスを守っていた駒を思い出してください。',
           3: '飛車を一枚得しました。今度は自分の飛車が前へ出る道を開けてください。',
         },
         asksEn: {

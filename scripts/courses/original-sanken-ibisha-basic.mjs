@@ -12,7 +12,7 @@ export default {
   goalLabel: '美濃囲いで受けてから、飛車・桂・歩で攻め返す',
   ideas: [
     {
-      ja: '角交換で取り返す前に、消えた角がどの升を守っていたかを思い出します。同じ升に利く銀で取れば守りが続きます。飛車で取ると強そうでも、相手の飛車の前が空いてしまいます。',
+      ja: '角交換で取り返す前に、消えた角がどのマスを守っていたかを思い出します。同じマスに利く銀で取れば守りが続きます。飛車で取ると強そうでも、相手の飛車の前が空いてしまいます。',
       en: 'Before you recapture after a bishop trade, remember which square your bishop was guarding. A silver that covers the same square keeps the defense going. The rook may look stronger there, but it leaves the file open to their rook.',
     },
     {
@@ -98,7 +98,7 @@ export default {
             asks: {
               1: '玉を８筋の側に囲い、角の後ろから攻めの力を加える作戦です。その方針を決める手はどれですか？',
               5: '攻め駒は、戦いの起きる側へ移りました。同じ側にいると危ない駒を、先に遠ざけるにはどうしますか？',
-              11: '玉は端に近い升に着きましたが、横からの攻めに弱い状態です。壁を作る手はどれですか？',
+              11: '玉は端に近いマスに着きましたが、横からの攻めに弱い状態です。壁を作る手はどれですか？',
               13: 'まだ囲いに参加していない守り駒が一枚あります。中央も守りながら、囲いを完成させてください。',
             },
             asksEn: {
@@ -207,8 +207,8 @@ export default {
                                       3: '△4五桂. The pawn and knight both aim at 3g. With the rook behind it, the knight is hard to remove.',
                                     },
                                     asks: {
-                                      1: '３筋は歩で止められました。桂が次に跳ねる升を後ろから支えられる、空いた筋を探してください。',
-                                      3: '歩だけでは３七を破れません。同じ升を狙う味方をもう一枚増やしてください。',
+                                      1: '３筋は歩で止められました。桂が次に跳ねるマスを後ろから支えられる、空いた筋を探してください。',
+                                      3: '歩だけでは３七を破れません。同じマスを狙う味方をもう一枚増やしてください。',
                                     },
                                     asksEn: {
                                       1: 'The third file is blocked. Find an open file from which you can support your knight’s next jump.',
@@ -279,7 +279,7 @@ export default {
                                   5: '△4五銀. Gote takes the knight. A knight that jumps early often has no road home.',
                                 },
                                 asks: {
-                                  1: '先手の歩が一つ前へ動き、桂の前の升が空きました。後ろへ下がれない駒は、どこから攻めると困りますか？',
+                                  1: '先手の歩が一つ前へ動き、桂の前のマスが空きました。後ろへ下がれない駒は、どこから攻めると困りますか？',
                                   3: '銀に当てられました。逃げながら、跳んできた桂を逆に狙える場所はありますか？',
                                   5: '前に出すぎた駒に守りがないことを確かめて、得をしてください。',
                                 },
@@ -341,7 +341,7 @@ export default {
                         },
                         asks: {
                           1: '２筋で歩をぶつけられました。角はもういませんが、２四を守っている駒はありますか？',
-                          3: '飛車が勢いよく出てきました。その升に利いている駒を確かめてください。',
+                          3: '飛車が勢いよく出てきました。そのマスに利いている駒を確かめてください。',
                         },
                         asksEn: {
                           1: 'Sente’s pawn has run into yours. The bishop is gone, but does something still guard 2d?',
@@ -405,7 +405,7 @@ export default {
             },
             asks: {
               1: '早くも攻めてきました。２四を守っている駒を確かめてから、応じてください。',
-              3: '飛車が前に出てきました。その升は、あなたのどの駒が見張っていますか？',
+              3: '飛車が前に出てきました。そのマスは、あなたのどの駒が見張っていますか？',
               5: '飛車を手に入れました。欲張る前に、元の守りの仕事がなくなっていないか確かめてください。',
             },
             asksEn: {
@@ -441,7 +441,7 @@ export default {
         },
         punishNote: '飛車を先に振ると、２四を守る駒がいません。▲２四歩から飛車が出て、二手後には龍を作られます。',
         punishNoteEn: 'If the rook swings first, nothing guards 2d. ▲2四歩 brings Sente’s rook out, and it soon becomes a dragon.',
-        comment: '玉も囲えないうちに龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは△３三角が先です。',
+        comment: '玉も囲えないうちに龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来るマスを守っておきます。次からは△３三角が先です。',
         commentEn:
           'Sente has a dragon before Gote could castle, and both the bishop and rook are under attack. Guard the square their rook wants before swinging your own. Next time, play △3三角 first.',
       },

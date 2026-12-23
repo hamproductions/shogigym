@@ -16,15 +16,15 @@ export default {
       en: 'When their rook lines up with your king, trade a pawn on your own rook’s file before they open theirs. If you take back with check, they must spend the pawn they won on the block and have none left for the attack.',
     },
     {
-      ja: '飛車を歩交換に出す前に、戻る升を銀で守っておきます。歩を打たれて追われても、同じ筋の安全な場所へ引けるので、攻めの形も持ち歩も残ります。',
+      ja: '飛車を歩交換に出す前に、戻るマスを銀で守っておきます。歩を打たれて追われても、同じ筋の安全な場所へ引けるので、攻めの形も持ち歩も残ります。',
       en: 'Before sending your rook out to trade pawns, guard its way home with a silver. When a dropped pawn chases it, the rook steps back safely on the same file, and you keep both your attack and your pawn in hand.',
     },
     {
-      ja: '正面から飛車で王手をかけられたら、玉を逃がす前に、玉と銀が守る升へ歩を打てないかを見ます。王手が止まり、飛車にも当たるので、相手は次の手を退却に使います。',
+      ja: '正面から飛車で王手をかけられたら、玉を逃がす前に、玉と銀が守るマスへ歩を打てないかを見ます。王手が止まり、飛車にも当たるので、相手は次の手を退却に使います。',
       en: 'When a rook checks your king from the front, do not run first. See whether you can drop a pawn on a square the king and silver guard: it stops the check and attacks the rook, so their next move is a retreat.',
     },
     {
-      ja: '相手が歩を突くと、その歩がいた升を通る斜めの道が開きます。あなたの角から相手の飛車まで届くようになっていないか、毎回確かめます。',
+      ja: '相手が歩を突くと、その歩がいたマスを通る斜めの道が開きます。あなたの角から相手の飛車まで届くようになっていないか、毎回確かめます。',
       en: 'Every pawn push opens the diagonal through the square it left. Each time, check whether your bishop can now reach their rook.',
     },
   ],
@@ -64,7 +64,7 @@ export default {
         notes: {
           1: '△６二玉。飛車の近くは戦場になるので、玉を反対側へ移し始めます。',
           2: '▲６七銀。６六の歩を支える銀です。',
-          3: '△７二玉。囲いの場所まであと一升です。７一の銀が玉の横へ上がれるように、さらに奥へ進みます。',
+          3: '△７二玉。囲いの場所まであと一マスです。７一の銀が玉の横へ上がれるように、さらに奥へ進みます。',
           4: '▲８八飛。先手も飛車を動かし、後手玉が向かう８筋に置きました。',
           5: '△８二玉。囲いの場所ですが、先手の飛車と同じ筋です。すぐ上の８三を守る駒を増やします。',
           7: '△７二銀。玉と銀の二枚で８三を守りました。そこへ歩を打って受けるときも、この二枚が支えになります。',
@@ -73,7 +73,7 @@ export default {
           12: '▲５八金上。金が二枚、横に並びました。先手は金無双という囲いを作っています。',
           13: '△４四歩。４三を空け、銀が上がる場所を作ります。自分の角の道は止まりますが、今は飛車で攻めるので困りません。',
           14: '▲２八銀。金無双が完成しました。',
-          15: '△４三銀。３四を守りました。飛車が前へ出て追われても、銀が守るこの升へ帰れます。',
+          15: '△４三銀。３四を守りました。飛車が前へ出て追われても、銀が守るこのマスへ帰れます。',
           16: '▲８六歩。先手が動き始めました。歩を伸ばし、後手玉の上を狙っています。',
           17: '△５四歩。戦いの前に、５三へ駒が動ける余裕を作ります。飛車の帰り道はもう用意できています。',
         },
@@ -95,7 +95,7 @@ export default {
         },
         asks: {
           7: '先手の飛車は、玉の真上から攻めてきます。玉の頭を守る駒を、もう一枚増やしてください。',
-          15: 'もうすぐ飛車が前へ出ます。追われたときに帰れる、味方に守られた升を作ってください。',
+          15: 'もうすぐ飛車が前へ出ます。追われたときに帰れる、味方に守られたマスを作ってください。',
         },
         asksEn: {
           7: 'Sente’s rook will attack from straight above your king. Add one more guard to the square over its head.',
@@ -155,7 +155,7 @@ export default {
                         kind: 'main',
                         moves: '3f3d 8e8d 8c8d 8h8d',
                         notes: {
-                          0: '△３四飛。４三の銀が守る升へ帰ります。手に入れた歩は、まだ持ち駒に残っています。',
+                          0: '△３四飛。４三の銀が守るマスへ帰ります。手に入れた歩は、まだ持ち駒に残っています。',
                           1: '▲８四歩。今度は先手が、玉の上で歩をぶつけてきました。',
                           2: '△同歩。取って、先手の飛車を前へ呼びます。飛車が出てきた瞬間に、歩を打って当てられます。',
                           3: '▲同飛。８三に何もないので、８二の玉への王手です。',
@@ -167,7 +167,7 @@ export default {
                           3: '▲同飛 checks the king on 8b, because 8c is empty.',
                         },
                         asks: {
-                          0: '歩を打たれ、前へ出た駒に当てられました。同じ筋に残れて、銀が守っている升へ帰ってください。',
+                          0: '歩を打たれ、前へ出た駒に当てられました。同じ筋に残れて、銀が守っているマスへ帰ってください。',
                           2: '玉の上で歩がぶつかりました。あとで飛車を追い返せるように、まず応じてください。',
                         },
                         asksEn: {
@@ -195,7 +195,7 @@ export default {
                                 kind: 'main',
                                 moves: '8d8f',
                                 notes: {
-                                  0: '▲８六飛。角に守られた升まで下がりました。８筋の攻めは、ここで止まりました。',
+                                  0: '▲８六飛。角に守られたマスまで下がりました。８筋の攻めは、ここで止まりました。',
                                 },
                                 notesEn: {
                                   0: '▲8六飛 retreats to a square its bishop guards. The eighth-file attack has stopped.',
@@ -221,14 +221,14 @@ export default {
                                   3: '△8七飛 drops the new rook in Sente’s camp, right beside the bishop on 7g. Nothing can take the rook there.',
                                 },
                                 asks: {
-                                  1: '先手の飛車が歩を取って逃げました。その升を見張っていた駒はどれですか？',
+                                  1: '先手の飛車が歩を取って逃げました。そのマスを見張っていた駒はどれですか？',
                                   3: '大きな駒が手に入りました。守りの少なくなった８筋から入り、敵の角を狙ってください。',
                                 },
                                 asksEn: {
                                   1: 'Sente’s rook took a pawn as it ran. Which of your pieces was watching that square?',
                                   3: 'You have a big piece in hand. Enter through the empty eighth file and aim at the enemy bishop.',
                                 },
-                                comment: '飛車を丸ごと得し、次は７七の角も狙えます。逃げる駒が何かを取ったときは、その升に味方の利きがないかを必ず見ます。',
+                                comment: '飛車を丸ごと得し、次は７七の角も狙えます。逃げる駒が何かを取ったときは、そのマスに味方の利きがないかを必ず見ます。',
                                 commentEn:
                                   'Gote is a whole rook ahead and now aims at the bishop on 7g. When a fleeing piece captures something, always look for a friendly piece that covers that square.',
                               },
@@ -242,7 +242,7 @@ export default {
                               'After running with △7一玉, Sente gets to drop ▲8三歩 first. If △同銀, ▲同飛成 takes the silver and makes a dragon, a promoted rook.',
                             notes: {
                               0: '△７一玉。王手からは逃げましたが、８筋の守りから玉がいなくなりました。',
-                              1: '▲８三歩。後手が打ちたかった升に、先に打たれました。銀に当たり、次に成る手もあります。',
+                              1: '▲８三歩。後手が打ちたかったマスに、先に打たれました。銀に当たり、次に成る手もあります。',
                               2: '△同銀。銀で取っても、玉はもうこの銀を守っていません。',
                               3: '▲同飛成。銀を取り、玉のすぐ近くに龍ができました。',
                             },
@@ -252,7 +252,7 @@ export default {
                               2: '△同銀 takes, but the king no longer protects this silver.',
                               3: '▲同飛成 wins the silver, and a dragon stands right beside the king.',
                             },
-                            comment: '玉が逃げると、玉が守っていた升も弱くなります。王手には、まず間に駒を打って止める手を考えます。',
+                            comment: '玉が逃げると、玉が守っていたマスも弱くなります。王手には、まず間に駒を打って止める手を考えます。',
                             commentEn:
                               'When the king runs, the squares it was guarding fall too. Against a check from a distance, first look for a drop in between.',
                           },
@@ -284,7 +284,7 @@ export default {
                       0: '▲３七銀。歩を使わず、囲いの銀で王手を止めました。',
                       1: '△３二飛。今度は一番後ろまで引きます。３四だと、前へ出てきた銀にまた追われるからです。',
                       2: '▲２八玉。先手の玉は、飛車の正面から逃げました。',
-                      3: '△３六歩。銀の頭（すぐ前の升）に、手に入れた歩を打ちます。銀が取れば、飛車で取り返せます。',
+                      3: '△３六歩。銀の頭（すぐ前のマス）に、手に入れた歩を打ちます。銀が取れば、飛車で取り返せます。',
                       4: '▲４六銀。銀は逃げましたが、３六の歩が先手玉のすぐ近くに残りました。',
                       5: '△３四銀。歩の後ろに銀を足します。飛車と合わせて三枚の攻めになりました。',
                     },

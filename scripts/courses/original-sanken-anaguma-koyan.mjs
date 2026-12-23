@@ -13,7 +13,7 @@ export default {
   goalLabel: '角の線で銀を止め、桂・歩・香で端を攻める',
   ideas: [
     {
-      ja: 'あなたの角、相手の銀、相手の玉が斜めの一本の線に並んだら、その銀は線の外へ出られません。守りの数から外して数え、守りが足りない升を攻めます。',
+      ja: 'あなたの角、相手の銀、相手の玉が斜めの一本の線に並んだら、その銀は線の外へ出られません。守りの数から外して数え、守りが足りないマスを攻めます。',
       en: 'When your bishop, their silver and their king stand on one diagonal, that silver cannot leave the line. Do not count it as a defender, and attack the square that is one guard short.',
     },
     {
@@ -49,7 +49,7 @@ export default {
       4: '▲7七角 guards 8f, so Gote cannot trade pawns there and bring the rook out.',
     },
     asks: {
-      4: '後手は次に、８筋の歩をぶつけて飛車を出してきます。ぶつかる升に、先に守りを付けてください。',
+      4: '後手は次に、８筋の歩をぶつけて飛車を出してきます。ぶつかるマスに、先に守りを付けてください。',
     },
     asksEn: {
       4: 'Next, Gote will push the eighth-file pawn into yours and bring the rook out. Put a guard on the square where they will meet.',
@@ -64,7 +64,7 @@ export default {
           5: '▲４八玉。飛車が左へ動いたので、玉は反対の右側へ向かいます。',
           7: '▲３八銀。玉があとで銀の後ろに入れるように、先に上げておきます。',
           9: '▲５八金。玉と中央をつなぐ守りです。',
-          10: '△１二香。玉が入る隅の升を空けました。「穴熊」に組む合図です。',
+          10: '△１二香。玉が入る隅のマスを空けました。「穴熊」に組む合図です。',
           11: '▲５六歩。５七に銀が入る場所を作ります。',
           13: '▲４六歩。４七に金が上がる場所を作ります。',
           14: '△１一玉。玉が隅に入りました。堅い場所ですが、逃げ道はありません。',
@@ -371,7 +371,7 @@ export default {
                       3: '▲6八飛 brings the rook behind the pawn on 6e. Next, ▲6四歩 opens a second front.',
                     },
                     asks: {
-                      1: '線をふさぎにきた駒があります。あなたのどの駒が、その升に届きますか？',
+                      1: '線をふさぎにきた駒があります。あなたのどの駒が、そのマスに届きますか？',
                       3: '大きな得をしました。まだ働いていない攻め駒を、前へ進んだ歩の後ろで使ってください。',
                     },
                     asksEn: {
@@ -438,7 +438,7 @@ export default {
         notes: {
           0: '△８六歩。準備をせずに、８筋の歩をぶつけてきました。',
           1: '▲同歩。歩で取ります。角は７七に残って、８六を見張り続けます。',
-          2: '△同飛。飛車が、角の見張っている升へ出てきました。',
+          2: '△同飛。飛車が、角の見張っているマスへ出てきました。',
           3: '▲同角。飛車をただで取りました。',
         },
         notesEn: {
@@ -448,8 +448,8 @@ export default {
           3: '▲同角 takes the rook for free.',
         },
         asks: {
-          1: '歩がぶつかりました。飛車が来る升の見張りを残したまま取ってください。',
-          3: '飛車が前へ出てきました。その升に、あなたのどの駒が利いているか見てください。',
+          1: '歩がぶつかりました。飛車が来るマスの見張りを残したまま取ってください。',
+          3: '飛車が前へ出てきました。そのマスに、あなたのどの駒が利いているか見てください。',
         },
         asksEn: {
           1: 'The pawns have met. Take, but keep a guard on the square the rook wants.',

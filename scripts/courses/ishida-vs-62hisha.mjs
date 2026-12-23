@@ -17,11 +17,11 @@ export default {
       en: 'When their rook and bishop start aiming at the same pawn, put a silver right behind that pawn before the clash. Keep as many defenders as they have attackers.',
     },
     {
-      ja: '前へ出てきた相手の飛車に守りがなければ、自分の飛車を、味方が守る升で正面からぶつけます。取り合いになって困るのは相手だけです。',
+      ja: '前へ出てきた相手の飛車に守りがなければ、自分の飛車を、味方が守るマスで正面からぶつけます。取り合いになって困るのは相手だけです。',
       en: 'When their rook comes forward with nothing protecting it, face it with your own rook on a square your pieces guard. Only they lose out if the rooks start capturing.',
     },
     {
-      ja: '相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方をねらえる升を探します。王手が入れば、飛車は逃げられません。',
+      ja: '相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方をねらえるマスを探します。王手が入れば、飛車は逃げられません。',
       en: 'When their king and a loose rook stand apart, look for one square from which a bishop hits both. If it is check, the rook has no time to run.',
     },
   ],
@@ -34,7 +34,7 @@ export default {
     moves: '7g7f 3c3d 7f7e 8c8d 2h7h 8b6b 7h7f 6c6d 6g6f',
     notes: {
       0: '▲７六歩。角の前を開けます。７筋の歩は、このあともう一つ進みます。',
-      2: '▲７五歩。７六の升を空けます。ここに飛車が立つと「石田流」です。',
+      2: '▲７五歩。７六のマスを空けます。ここに飛車が立つと「石田流」です。',
       4: '▲７八飛。飛車を７五の歩の後ろへ回します。次に▲７六飛と上がる準備です。',
       5: '△６二飛。飛車が６筋へ来ました。６筋だけを集中して攻める「右四間飛車」です。８筋からは飛車がいなくなりました。',
       6: '▲７六飛。７五の歩を支えながら、横にも利かせます。このあと６六を守る力になります。',
@@ -131,7 +131,7 @@ export default {
                       0: '▲6六飛 faces the rook head-on. A bishop and a silver protect Sente’s rook, so captures are welcome. It also closes the bishops’ line.',
                     },
                     asks: {
-                      0: '前へ出てきた飛車には守りがありません。味方が守っている升から、正面で止めてください。',
+                      0: '前へ出てきた飛車には守りがありません。味方が守っているマスから、正面で止めてください。',
                     },
                     asksEn: {
                       0: 'The rook that came forward has no protector. Stop it head-on from a square your own pieces guard.',
@@ -141,7 +141,7 @@ export default {
                         kind: 'main',
                         moves: '6e6b 6f6b+ 5b6b 7e7d 7c7d',
                         notes: {
-                          0: '△６二飛。守りのない飛車を、金が守る升まで戻しました。６筋の攻めは止まりました。',
+                          0: '△６二飛。守りのない飛車を、金が守るマスまで戻しました。６筋の攻めは止まりました。',
                           1: '▲同飛成。自分から飛車を交換します。取り返す金が、玉のそばから離れるからです。',
                           2: '△同金。金が６二へ動き、玉の横に隙間ができました。',
                           3: '▲７四歩。今度は７筋で歩をぶつけます。７三の歩が動くと、奥まで斜めの道が通ります。',
@@ -167,7 +167,7 @@ export default {
                             kind: 'main',
                             moves: '7g3c+ 3b3c B*6d 4b3b 6d9a+',
                             notes: {
-                              0: '▲３三角成。先に角を交換し、好きな升に打てる持ち駒にします。王手なので、相手は取り返すしかありません。',
+                              0: '▲３三角成。先に角を交換し、好きなマスに打てる持ち駒にします。王手なので、相手は取り返すしかありません。',
                               1: '△同金。守りの金が、また一枚動きました。',
                               2: '▲６四角。４二の玉に王手しながら、反対側では９一の香をねらいます。',
                               3: '△３二玉。王手を避けたので、香を守る時間はありません。',
@@ -182,7 +182,7 @@ export default {
                             },
                             asks: {
                               0: '角どうしが向かい合ったままです。好きな場所で使えるように、先に動いてください。',
-                              2: '相手の玉は斜めから見えています。王手をかけながら、反対側の駒もねらえる升を探してください。',
+                              2: '相手の玉は斜めから見えています。王手をかけながら、反対側の駒もねらえるマスを探してください。',
                               4: '王手は受けられました。もう一つのねらいを忘れずに。',
                             },
                             asksEn: {
@@ -269,7 +269,7 @@ export default {
                         },
                         asks: {
                           1: '飛車を交換されました。取り返した駒が、そのまま相手の陣地もねらえる取り方を選んでください。',
-                          5: '相手の角が二つの駒をねらっています。取られても取り返せる升で、道をふさいでください。',
+                          5: '相手の角が二つの駒をねらっています。取られても取り返せるマスで、道をふさいでください。',
                         },
                         asksEn: {
                           1: 'The rooks were traded. Choose the recapture that also aims at their camp.',
@@ -315,7 +315,7 @@ export default {
                 },
                 asks: {
                   1: '角を取られました。取り返した駒が、前へ出た歩も守れるように取ってください。',
-                  3: '相手の飛車が歩を取りました。その升に、あなたの駒が利いていませんか？',
+                  3: '相手の飛車が歩を取りました。そのマスに、あなたの駒が利いていませんか？',
                 },
                 asksEn: {
                   1: 'Your bishop was taken. Recapture so that the piece also guards your advanced pawn.',

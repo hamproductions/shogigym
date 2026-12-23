@@ -15,7 +15,7 @@ export default {
       en: 'When their rook sits in the center, take your king to the farthest corner. Use one silver and two golds for the castle and keep the other silver out, so a safe king does not cost you your attack.',
     },
     {
-      ja: '銀を出したい升に相手の歩が利いていたら、先に自分の歩をぶつけます。歩が交換されたあとなら、銀は取り返しながら前へ出られ、すぐには歩に取られません。',
+      ja: '銀を出したいマスに相手の歩が利いていたら、先に自分の歩をぶつけます。歩が交換されたあとなら、銀は取り返しながら前へ出られ、すぐには歩に取られません。',
       en: 'When an enemy pawn covers the square your silver wants, send your own pawn first. After the trade the silver advances by recapturing, and the pawn that would have taken it is gone.',
     },
     {
@@ -73,7 +73,7 @@ export default {
           16: '▲5八金 watches the center and can still join the castle.',
         },
         asks: {
-          0: '玉を左へ深く入れたいのに、角が途中の升にいます。８筋の守りにもなる位置へ動かしてください。',
+          0: '玉を左へ深く入れたいのに、角が途中のマスにいます。８筋の守りにもなる位置へ動かしてください。',
           6: 'ここで止まらず、もっと遠くまで玉を運びます。最後の目的地をふさいでいる駒を上げてください。',
           12: '隅の玉には、まだ斜めから王手をかけられる道があります。左の銀を使ってふさいでください。',
           14: 'ふたの銀を取られたときに、すぐ取り返せる駒が欲しいところです。左の金を寄せてください。',
@@ -133,7 +133,7 @@ export default {
                   0: '▲3五歩 sends the pawn in before the silver.',
                 },
                 asks: {
-                  0: '銀を出したい升には、相手の歩が利いています。その歩をどかすには、何を先に行かせますか？',
+                  0: '銀を出したいマスには、相手の歩が利いています。その歩をどかすには、何を先に行かせますか？',
                 },
                 asksEn: {
                   0: 'An enemy pawn covers the square your silver wants. What should go first to clear it away?',
@@ -212,7 +212,7 @@ export default {
                     asks: {
                       1: '銀が狙われ、角どうしも向かい合いました。先に決着をつけるのはどちらですか？',
                       3: '角の交換が終わりました。歩に狙われている駒を助けてください。',
-                      5: '角が手の中にあります。相手の飛車と金に同時に当たる升を探してください。',
+                      5: '角が手の中にあります。相手の飛車と金に同時に当たるマスを探してください。',
                       7: '相手は当たりを放っておきました。大きいほうの駒を取ってください。',
                     },
                     asksEn: {
@@ -231,7 +231,7 @@ export default {
                 kind: 'deviation',
                 moves: '4f3e 3d3e 3f3e',
                 notes: {
-                  0: '▲３五銀。空いている升に見えますが、歩の利きに入っています。',
+                  0: '▲３五銀。空いているマスに見えますが、歩の利きに入っています。',
                   1: '△同歩で銀を取られました。',
                   2: '▲同歩と取り返しても、銀と歩の交換です。',
                 },

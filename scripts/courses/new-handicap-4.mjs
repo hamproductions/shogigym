@@ -17,7 +17,7 @@ export default {
       en: 'March the silver in front of the rook. If silvers are traded, they lose a defender and your rook gets an open road.',
     },
     {
-      ja: '歩が利いている升へは、銀を進めません。歩がなくなった升を選べば、銀は安全に前へ出られます。',
+      ja: '歩が利いているマスへは、銀を進めません。歩がなくなったマスを選べば、銀は安全に前へ出られます。',
       en: 'Never step a silver onto a square a pawn controls. Wait for squares where their pawn is gone.',
     },
     {
@@ -120,9 +120,9 @@ export default {
                   11: '▲3一銀成. The promoted silver moves like a gold and attacks the knight beside it and the silver behind it at once.',
                 },
                 asks: {
-                  1: '飛車と角の両方が支えている升があります。そこへ前の駒を進めて、交換を迫ってください。',
+                  1: '飛車と角の両方が支えているマスがあります。そこへ前の駒を進めて、交換を迫ってください。',
                   5: '４筋は止まりました。前へ出た大駒の横の道に、取れる駒がないか見てください。',
-                  9: '交換で手に入れた駒を使います。３二の銀の利きが届かない、後ろの升を探してください。',
+                  9: '交換で手に入れた駒を使います。３二の銀の利きが届かない、後ろのマスを探してください。',
                 },
                 asksEn: {
                   1: 'There is a square that both rook and bishop support. Advance your lead attacker there and force a trade.',
@@ -182,7 +182,7 @@ export default {
               0: '△３二銀と、歩を突かずに守ってきました。',
               1: '▲４五歩と進め、４筋で自分の場所を広げます。',
               2: '△４四歩と、歩をぶつけて押し返してきました。',
-              3: '▲同歩と取ります。取り返されても、その升には飛車と角が利いています。',
+              3: '▲同歩と取ります。取り返されても、そのマスには飛車と角が利いています。',
               4: '△同銀と取り返しましたが、出てきた銀を守る駒がありません。',
             },
             notesEn: {

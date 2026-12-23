@@ -193,7 +193,7 @@ export default {
                     },
                     punishNote: '４五の歩は、３三へ跳んだ桂が守っています。△同桂で銀を取られ、歩一枚と交換になります。',
                     punishNoteEn: 'The knight that jumped to 3c protects the pawn on 4e. △同桂 takes the silver, and Sente got only a pawn for it.',
-                    comment: '銀を失い、相手の桂が中央へ跳び出しました。取る前に、その升に届く相手の駒を数えます。',
+                    comment: '銀を失い、相手の桂が中央へ跳び出しました。取る前に、そのマスに届く相手の駒を数えます。',
                     commentEn:
                       'The silver is gone and Gote’s knight has jumped into the center. Before capturing, count the enemy pieces that reach that square.',
                   },
@@ -257,7 +257,7 @@ export default {
                   3: '△同歩と取ります。',
                   4: '▲同飛。飛車が前へ出て、２三で成る手を狙います。',
                   5: '△２二歩と打って受けました。下からの守りで、飛車の成り込みを防ぐつもりです。',
-                  6: '▲２一角。桂がいなくなった升に打って、３二の飛車に当てます。',
+                  6: '▲２一角。桂がいなくなったマスに打って、３二の飛車に当てます。',
                   7: '△３一飛と逃げながら、角に当て返しました。',
                   8: '▲５四角成。歩を取りながら逃げて、馬（成った角）ができました。',
                 },
@@ -276,7 +276,7 @@ export default {
                   0: '銀の行き先は押さえられましたが、別の線が開きました。攻めの主役を切り替えてください。',
                   2: '角の交換で守りが減った筋はどこですか？',
                   6: '持っている角の出番です。相手の桂が動いて空いた場所を使えませんか？',
-                  8: '角が狙われました。逃げる道の途中に、取れる駒と成れる升がないか見てください。',
+                  8: '角が狙われました。逃げる道の途中に、取れる駒と成れるマスがないか見てください。',
                 },
                 asksEn: {
                   0: 'The silver’s square is covered, but another line has opened. Switch to a different attacker.',

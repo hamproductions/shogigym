@@ -13,11 +13,11 @@ export default {
   goalLabel: '３三を破って龍を作る',
   ideas: [
     {
-      ja: '攻める升を一つ決め、そこに届く自分の駒と相手の駒を数えます。自分のほうが多ければ突破できます。',
+      ja: '攻めるマスを一つ決め、そこに届く自分の駒と相手の駒を数えます。自分のほうが多ければ突破できます。',
       en: 'Pick one square and count who can reach it on each side. If you have more, you can break through.',
     },
     {
-      ja: '飛車は縦、角は斜め、桂は一つ飛ばしに利きます。違う方向から同じ升を狙うと、一枚の守り駒では受けられません。',
+      ja: '飛車は縦、角は斜め、桂は一つ飛ばしに利きます。違う方向から同じマスを狙うと、一枚の守り駒では受けられません。',
       en: 'The rook works along files, the bishop along diagonals, the knight by jumping. Aimed at one square from different directions, they overwhelm a single guard.',
     },
     {
@@ -169,9 +169,9 @@ export default {
                               3: '△同金 takes, and',
                               4: '▲同角成 wins the gold and promotes the bishop.',
                             },
-                            asks: { 0: '次に使う駒の行き先は二つあります。歩に取られず、同じ升を狙えるのはどちらですか？' },
+                            asks: { 0: '次に使う駒の行き先は二つあります。歩に取られず、同じマスを狙えるのはどちらですか？' },
                             asksEn: { 0: 'Your next attacker has two squares to choose from. Which one is safe from pawns and still hits the same target?' },
-                            comment: '跳ぶ先を変えても、狙う升は同じです。金を取って馬ができました。次は飛車も成り込みます。',
+                            comment: '跳ぶ先を変えても、狙うマスは同じです。金を取って馬ができました。次は飛車も成り込みます。',
                             commentEn: 'A different jump, the same target. You won the gold and promoted your bishop. The rook comes in next.',
                           },
                           {
@@ -179,7 +179,7 @@ export default {
                             moves: '3g2e 2d2e',
                             notes: { 0: '▲２五桂と予定どおり跳ぶと、歩の目の前に降りてしまいます。', 1: '△同歩で桂をただで取られました。' },
                             notesEn: { 0: '▲2五桂 follows the plan, but lands right in front of a pawn.', 1: '△同歩 takes the knight for nothing.' },
-                            punishNote: '２四の歩が２五に利いています。桂は跳ぶと戻れないので、降りる升を先に確かめます。',
+                            punishNote: '２四の歩が２五に利いています。桂は跳ぶと戻れないので、降りるマスを先に確かめます。',
                             punishNoteEn: 'The pawn on 2d covers 2e. A knight cannot come back, so check the landing square first.',
                             comment: '攻め駒が一枚減り、３三を破る数が足りなくなりました。相手の一手で何が変わったかを見てから跳びます。',
                             commentEn: 'You are one attacker short again. Before jumping, look at what the last move changed.',
@@ -191,14 +191,14 @@ export default {
                   {
                     kind: 'deviation',
                     moves: '3d6d 6c6d',
-                    notes: { 0: '▲６四飛は歩を取れますが、そのすぐ後ろに玉がいます。', 1: '△同玉で飛車を取られました。玉も隣の升の駒を取れます。' },
+                    notes: { 0: '▲６四飛は歩を取れますが、そのすぐ後ろに玉がいます。', 1: '△同玉で飛車を取られました。玉も隣のマスの駒を取れます。' },
                     notesEn: {
                       0: '▲6四飛 grabs a pawn, but the king stands right behind it.',
                       1: '△同玉 takes the rook. A king can capture on the squares next to it.',
                     },
                     punishNote: '６四の歩は玉が守っています。歩一枚のために飛車を失います。',
                     punishNoteEn: 'The king protects the pawn on 6d. You lose a rook for one pawn.',
-                    comment: '歩を取る前に、その升を誰が守っているかを見ます。玉も立派な守り駒です。',
+                    comment: '歩を取る前に、そのマスを誰が守っているかを見ます。玉も立派な守り駒です。',
                     commentEn: 'Before taking a pawn, see who protects it. The king counts as a defender too.',
                   },
                 ],

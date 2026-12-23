@@ -13,7 +13,7 @@ export default {
   goalLabel: '角を誘い出し、５五の取り合いに勝つ',
   ideas: [
     {
-      ja: '狙う升の守りが多くて破れないときは、離れた筋の歩を差し出し、守りの角を誘い出します。守りが一枚減れば、さっきまで損だった取り合いが得に変わります。',
+      ja: '狙うマスの守りが多くて破れないときは、離れた筋の歩を差し出し、守りの角を誘い出します。守りが一枚減れば、さっきまで損だった取り合いが得に変わります。',
       en: 'When a square has too many defenders, offer a pawn on another file and lure the defending bishop away. With one defender gone, the exchange that was losing a move ago can work.',
     },
     {
@@ -313,7 +313,7 @@ export default {
             },
             punishNote: '５五は銀、角、飛車の三枚に守られています。攻める駒が銀と角だけでは足りず、銀と角を続けて取られます。',
             punishNoteEn: 'Silver, bishop and rook all guard 5e. A silver and a bishop are not enough attackers, and Sente loses both.',
-            comment: '攻めは二枚、守りは三枚でした。取り合いを始める前に、その升に届く駒を両方とも数えます。足りなければ、もう一枚の銀を待ちます。',
+            comment: '攻めは二枚、守りは三枚でした。取り合いを始める前に、そのマスに届く駒を両方とも数えます。足りなければ、もう一枚の銀を待ちます。',
             commentEn:
               'It was two attackers against three defenders. Before starting an exchange, count both sides’ pieces that reach the square. If you are short, wait for the second silver.',
           },
@@ -326,7 +326,7 @@ export default {
           0: '△８八角成と、いきなり角を交換してきました。',
           1: '▲同銀と取り返します。角は両方の持ち駒になりました。',
           2: '△２二飛と、飛車を２筋へ回して守りました。',
-          3: '▲５三角。相手が中央の歩を突いたので、この升に穴ができています。８六と２六の両方へ成って戻れます。',
+          3: '▲５三角。相手が中央の歩を突いたので、このマスに穴ができています。８六と２六の両方へ成って戻れます。',
           4: '△４二銀と角に当てました。',
           5: '▲８六角成。安全な場所へ戻りながら、馬（成った角）ができました。',
         },

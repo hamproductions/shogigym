@@ -22,7 +22,7 @@ export default {
       en: 'The same pair can be hit from behind. Drop a silver between them, one rank deeper: silvers also move diagonally backward, so it attacks both.',
     },
     {
-      ja: '打ちたい升に相手の駒が利いていても、自分の角などが支えていれば打てます。取られても取り返せるので、桂一枚で守りの銀を囲いから引き出せます。',
+      ja: '打ちたいマスに相手の駒が利いていても、自分の角などが支えていれば打てます。取られても取り返せるので、桂一枚で守りの銀を囲いから引き出せます。',
       en: 'When an enemy piece covers the square you want, you can still drop there if your bishop supports it. After the recapture you have pulled a silver out of the castle for a knight.',
     },
     {
@@ -32,7 +32,7 @@ export default {
   ],
   goalSfen: 'lnsgkgsnl/1r7/pppppp1pp/6p2/5P3/2P1Pb3/PP1P2PPP/1S4K2/L2GR2NL w GSNb 1',
   rootComment:
-    '木村美濃は、金が３八、銀が４七にいる囲いです。金と飛車が一筋空けて横に並ぶと、桂一枚で両方を狙われます。後手の持ち駒は桂一枚。真ん中の５五にいる角が、どの升を支えているかも見てください。',
+    '木村美濃は、金が３八、銀が４七にいる囲いです。金と飛車が一筋空けて横に並ぶと、桂一枚で両方を狙われます。後手の持ち駒は桂一枚。真ん中の５五にいる角が、どのマスを支えているかも見てください。',
   rootCommentEn:
     'Kimura Mino is a castle with the gold on 3h and the silver on 4g. When the gold and the rook stand side by side with one file between them, a single knight can hit both. Gote has one knight in hand. Also look at which squares the bishop on 5e supports.',
   line: {
@@ -42,7 +42,7 @@ export default {
         kind: 'main',
         moves: 'N*4f',
         asks: {
-          0: '持ち駒を打って、金と飛車を一度に狙える升があります。角の支えも受けられるのはどこですか？',
+          0: '持ち駒を打って、金と飛車を一度に狙えるマスがあります。角の支えも受けられるのはどこですか？',
         },
         asksEn: {
           0: 'One drop from your hand attacks both the gold and the rook. Which square also has your bishop’s support?',
@@ -328,7 +328,7 @@ export default {
         notesEn: {
           1: '▲同銀 takes the knight for free. The gold and the rook are both safe.',
         },
-        comment: '王手よりも、支えのある升で二枚を狙うほうが得です。角の斜めの線の上を探してください。',
+        comment: '王手よりも、支えのあるマスで二枚を狙うほうが得です。角の斜めの線の上を探してください。',
         commentEn: 'A supported fork is worth more than a check. Search along your bishop’s diagonal.',
       },
     ],

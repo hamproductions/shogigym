@@ -9,11 +9,11 @@ export default {
   source:
     '角換わりと腰掛け銀の基本配置をもとに、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。銀５六以降の攻めと、角打ち・飛車先の変化は合法手とエンジンで検証して独自に構成し、解説は書き下ろし。',
   goalFormation:
-    '先手は銀５六・桂３七・玉６八の形から４五で歩をぶつけ、銀を４五へ進めた。後手の銀を３四の歩で追い返し、２四の歩で飛車の道も開ける。後手も角を持っているので、空いた升への打ち込みに注意しながら攻めを続ける局面。',
+    '先手は銀５六・桂３七・玉６八の形から４五で歩をぶつけ、銀を４五へ進めた。後手の銀を３四の歩で追い返し、２四の歩で飛車の道も開ける。後手も角を持っているので、空いたマスへの打ち込みに注意しながら攻めを続ける局面。',
   goalLabel: '４筋を破り、３四の歩で玉に迫る',
   ideas: [
     {
-      ja: '守りの銀が前の歩を支えていたら、その歩に自分の歩をぶつけます。取らせて空いた升へ歩を打つと、銀は下がるしかなく、玉の近くにあなたの歩が残ります。',
+      ja: '守りの銀が前の歩を支えていたら、その歩に自分の歩をぶつけます。取らせて空いたマスへ歩を打つと、銀は下がるしかなく、玉の近くにあなたの歩が残ります。',
       en: 'When a silver is holding up the pawn in front of it, offer that pawn one of yours. Once it captures, drop a pawn on the square it left. The silver has to retreat, and your pawn stays close to their king.',
     },
     {
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln5nl/1r2gkgs1/3sp2pp/p1pp2PP1/1p3Sp2/2PP5/PPS1P1N1P/2GK3R1/LN3G2L w Bb2p 1',
   rootComment:
-    '角を交換し、右の銀を盤の真ん中の５六へ運んで戦う作戦です。この形を腰掛け銀と呼びます。銀が着いたら玉を安全な側へ動かし、桂も加えて４筋から攻めます。交換した角は、どちらも好きな升に打てます。駒が動くたびに、空いた場所へ打たれないかを見てください。',
+    '角を交換し、右の銀を盤の真ん中の５六へ運んで戦う作戦です。この形を腰掛け銀と呼びます。銀が着いたら玉を安全な側へ動かし、桂も加えて４筋から攻めます。交換した角は、どちらも好きなマスに打てます。駒が動くたびに、空いた場所へ打たれないかを見てください。',
   rootCommentEn:
     'Sente trades bishops and carries the right silver to 5f, the middle of the board. This is the reclining silver. Once it is there, the king moves to the safe side, the knight joins in and the attack starts on the fourth file. Both sides can drop a bishop anywhere, so each time a piece moves, check the square it left.',
   line: {
@@ -102,7 +102,7 @@ export default {
                 moves: '5a4b 3h4g 7a6b 4g5f 6c6d',
                 notes: {
                   0: '△４二玉。後手は玉を自分の飛車から離します。攻められやすい飛車のそばは、玉には危ない場所です。',
-                  1: '▲４七銀。空けておいた升を通ります。次に５六へ出られます。',
+                  1: '▲４七銀。空けておいたマスを通ります。次に５六へ出られます。',
                   2: '△６二銀。後手の銀も動き始めました。',
                   3: '▲５六銀。これが腰掛け銀の形です。後ろの５七の歩に支えられ、４五と６五のどちらへも出られます。',
                   4: '△６四歩。後手も６三を通って、銀を真ん中へ運ぶつもりです。',
@@ -216,7 +216,7 @@ export default {
                               9: 'The silver has retreated. Open the road for your strongest piece, which has not joined the attack yet.',
                             },
                             comment:
-                              '３四の歩が玉の近くに残り、飛車・銀・桂が後手玉の頭に集まりました。△同歩なら▲同飛と走ります。後手の反撃は角打ちなので、４七のような空いた升も見ておいてください。',
+                              '３四の歩が玉の近くに残り、飛車・銀・桂が後手玉の頭に集まりました。△同歩なら▲同飛と走ります。後手の反撃は角打ちなので、４七のような空いたマスも見ておいてください。',
                             commentEn:
                               'The pawn on 3d is stuck close to Gote’s king, and the rook, silver and knight all point that way. If △同歩, play ▲同飛. Gote will hit back with a bishop drop, so keep an eye on empty squares such as 4g.',
                           },
@@ -334,7 +334,7 @@ export default {
                           4: '▲2八飛 goes home. Only Sente still has a pawn in hand, and from here the rook also guards its own camp.',
                         },
                         asks: {
-                          4: '進みすぎた駒が歩に追われています。途中で止まらず、初めにいた升まで一気に帰してください。',
+                          4: '進みすぎた駒が歩に追われています。途中で止まらず、初めにいたマスまで一気に帰してください。',
                         },
                         asksEn: {
                           4: 'A pawn attacks your advanced piece. Bring it all the way back to where it started, so that it helps both attack and defense.',
@@ -482,7 +482,7 @@ export default {
         notes: {
           1: '△２七角。飛車が動いた跡に打たれました。角はもう先手の陣地の中にいます。',
           2: '▲２八飛。戻って角に当てますが、一手遅れています。',
-          3: '△５四角成。引きながら成り、真ん中に馬ができました。馬は角の動きに、上下左右の一升を足した強い駒です。',
+          3: '△５四角成。引きながら成り、真ん中に馬ができました。馬は角の動きに、上下左右の一マスを足した強い駒です。',
         },
         notesEn: {
           1: '△2七角 lands on the square the rook left. The bishop is already inside Sente’s camp.',

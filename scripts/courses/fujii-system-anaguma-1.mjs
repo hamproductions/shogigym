@@ -21,7 +21,7 @@ export default {
       en: 'When a well-guarded pawn could step up and hit their rook, leave it where it is. One step takes it out of your pieces’ reach, and the pawn that made the threat is simply lost.',
     },
     {
-      ja: '相手がどこから来るか分からないうちは、銀を二方向へ動ける升で待たせます。攻める筋が決まってから上がれば、一手で受けが間に合います。',
+      ja: '相手がどこから来るか分からないうちは、銀を二方向へ動けるマスで待たせます。攻める筋が決まってから上がれば、一手で受けが間に合います。',
       en: 'While you cannot tell where they will attack, keep a silver on a square from which it can go two ways. Once the file is clear, one move is enough to defend it.',
     },
   ],
@@ -204,7 +204,7 @@ export default {
               2: '▲同桂 recaptures. Both sides now hold a bishop, which hurts whoever has more gaps to drop into.',
               3: '△2八角打. The right silver and gold have gone forward, so nothing covers 2h.',
             },
-            comment: '角を持ち合うと、先手だけが自陣の隙を心配することになります。角道を開ける前に、打ち込まれて困る升がないかを確かめます。',
+            comment: '角を持ち合うと、先手だけが自陣の隙を心配することになります。角道を開ける前に、打ち込まれて困るマスがないかを確かめます。',
             commentEn:
               'With bishops in hand, it is Sente’s camp that has the holes. Before opening the diagonal, check for squares where a bishop drop would hurt.',
           },
@@ -217,7 +217,7 @@ export default {
           0: '△同飛と、飛車で歩を取り返してきました。８六には角が利いています。',
           1: '▲同角で飛車を取ります。７七から８六は、角の利きのすぐ隣です。',
           2: '△８八歩打で、８九の桂を取りながら成り、「と金」を作ろうとしています。',
-          3: '▲７七桂と、狙われた桂を逃がします。角がいた升へ跳べました。',
+          3: '▲７七桂と、狙われた桂を逃がします。角がいたマスへ跳べました。',
         },
         notesEn: {
           0: '△同飛 takes the pawn back with the rook, but the bishop covers 8f.',
@@ -226,7 +226,7 @@ export default {
           3: '▲7七桂 moves the threatened knight to the square the bishop left.',
         },
         asks: {
-          1: '後手の飛車が一気に出てきました。その升に利いている自分の駒を探してください。',
+          1: '後手の飛車が一気に出てきました。そのマスに利いている自分の駒を探してください。',
           3: '飛車は取れましたが、後手の歩が次に駒を取って成ろうとしています。狙われた駒を動かしてください。',
         },
         asksEn: {

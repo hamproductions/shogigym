@@ -13,15 +13,15 @@ export default {
   goalLabel: '歩を得して、二枚の銀で中央を押さえた形',
   ideas: [
     {
-      ja: '角を持ち駒にしたら、守りの薄い駒を二つ同時ににらむ升を探します。すぐに取れなくても、相手の飛車が守りに回れば、その飛車がいた筋の攻めは止まります。',
+      ja: '角を持ち駒にしたら、守りの薄い駒を二つ同時ににらむマスを探します。すぐに取れなくても、相手の飛車が守りに回れば、その飛車がいた筋の攻めは止まります。',
       en: 'With a bishop in hand, look for a square that eyes two thinly guarded targets. Even if it wins nothing at once, their rook may have to come and defend, and its own attack stops.',
     },
     {
-      ja: '中央で歩がぶつかりそうなら、急いで自分から突かず、その升に利く駒を増やして待ちます。相手が突いてきたら、後ろに支えを残して前の銀で取れます。',
+      ja: '中央で歩がぶつかりそうなら、急いで自分から突かず、そのマスに利く駒を増やして待ちます。相手が突いてきたら、後ろに支えを残して前の銀で取れます。',
       en: 'When a clash in the center is near, you do not have to start it. Add pieces that cover the square and wait: if they push, your front silver takes the pawn with support still behind it.',
     },
     {
-      ja: '角交換のあとに相手の飛車の前の歩が伸びていたら、次はその歩をぶつけてきます。角が守っていた升には、銀を早めに出して代わりをさせます。',
+      ja: '角交換のあとに相手の飛車の前の歩が伸びていたら、次はその歩をぶつけてきます。角が守っていたマスには、銀を早めに出して代わりをさせます。',
       en: 'After a bishop trade, an advanced pawn in front of their rook means the next push is coming. The bishop was guarding that square, so bring a silver out early to take over the job.',
     },
   ],
@@ -120,7 +120,7 @@ export default {
               {
                 moves: '5f5e 4d5e',
                 notes: {
-                  0: '▲５五歩。中央の歩を交換しに来ましたが、後手はこの升に銀・角・歩の三枚を利かせています。',
+                  0: '▲５五歩。中央の歩を交換しに来ましたが、後手はこのマスに銀・角・歩の三枚を利かせています。',
                   1: '△同銀。歩を取って前に進み、６六の歩に当てます。角は６四に残り、この銀を支えます。',
                 },
                 notesEn: {

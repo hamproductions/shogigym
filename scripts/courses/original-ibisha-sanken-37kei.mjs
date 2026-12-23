@@ -20,7 +20,7 @@ export default {
       en: 'When opening a file would wake up the enemy bishop, first give up the pawn next to it to draw an enemy pawn onto the diagonal. Blocked by its own pawn, the bishop does little when the file opens.',
     },
     {
-      ja: '銀を前へ出す升は、相手の歩が利いていない所を選びます。その銀の後ろに自分の角がいるなら、次に銀が動くだけで角の道が開き、二つの狙いが同時に生まれます。',
+      ja: '銀を前へ出すマスは、相手の歩が利いていない所を選びます。その銀の後ろに自分の角がいるなら、次に銀が動くだけで角の道が開き、二つの狙いが同時に生まれます。',
       en: 'Advance your silver to a square no enemy pawn covers. If your bishop stands behind it on the same diagonal, the silver’s next move opens the bishop’s line and creates two threats together.',
     },
   ],
@@ -130,7 +130,7 @@ export default {
                 asks: {
                   1: '相手は取らずに守りました。桂が跳ぶ先を支え、中央の歩にも当たる手を選んでください。',
                   3: 'ぶつけておいた歩が残っています。４筋を開いてください。',
-                  5: '相手の銀が前に出てきました。桂と銀が利いている升に、持っている歩を使ってください。',
+                  5: '相手の銀が前に出てきました。桂と銀が利いているマスに、持っている歩を使ってください。',
                 },
                 asksEn: {
                   1: 'Gote defended instead of taking. Support the knight’s landing square and attack the central pawn at the same time.',
@@ -210,7 +210,7 @@ export default {
                         kind: 'main',
                         moves: '4f5e 5b6c 5e6d 6c6d 8h2b+',
                         notes: {
-                          0: '▲５五銀で歩を取ります。この升には、相手の歩が利いていません。',
+                          0: '▲５五銀で歩を取ります。このマスには、相手の歩が利いていません。',
                           1: '△６三金。次に狙われる６四の歩を守りましたが、２二の飛車には気づいていません。',
                           2: '▲６四銀。歩を取って金に当て、同時に８八の角の道を開けました。角は２二の飛車まで届いています。',
                           3: '△同金と銀を取りましたが、飛車への当たりが残っています。',
@@ -253,7 +253,7 @@ export default {
                           '３五には３四の歩が利いています。△同歩で銀を取られ、取り返せるのは歩だけです。同じ銀でも、５五へ進めば安全に歩を取れました。',
                         punishNoteEn:
                           'The pawn on 3d covers 3e. △同歩 takes the silver, and Sente only gets a pawn back. Going to 5e instead would have won a pawn safely.',
-                        comment: '銀を歩一枚と交換してしまいました。銀を進める升は、相手の歩が利いていない所から選びます。',
+                        comment: '銀を歩一枚と交換してしまいました。銀を進めるマスは、相手の歩が利いていない所から選びます。',
                         commentEn: 'Sente traded a silver for a pawn. Choose squares for your silver that no enemy pawn covers.',
                       },
                     ],
@@ -271,7 +271,7 @@ export default {
               2: '▲３三角成。角の道が開いたので交換しますが、桂の損は消えません。',
               3: '△同桂。相手の桂が、４五の歩を守る場所に来ました。',
               4: '▲４五歩と歩を取り返します。',
-              5: '△同桂。先手が跳びたかった升に、相手の桂が立ちました。',
+              5: '△同桂。先手が跳びたかったマスに、相手の桂が立ちました。',
             },
             notesEn: {
               0: '▲4五桂 attacks the bishop, so the jump is tempting.',
@@ -281,7 +281,7 @@ export default {
               4: '▲4五歩 takes the pawn back.',
               5: '△同桂. Gote’s knight now stands where Sente’s wanted to be.',
             },
-            punishNote: '４五はまだ相手の歩が利いている升です。△同歩で桂を取られます。先に４筋の歩を交換して、跳ぶ場所を作る必要がありました。',
+            punishNote: '４五はまだ相手の歩が利いているマスです。△同歩で桂を取られます。先に４筋の歩を交換して、跳ぶ場所を作る必要がありました。',
             punishNoteEn:
               'Gote’s pawn still covers 4e, so △同歩 takes the knight. Sente first had to trade pawns on the fourth file to clear a landing square.',
             comment: '桂を歩と交換し、相手の桂だけが前へ出ました。桂を跳ねる前に、行き先に歩が利いていないかを必ず見ます。',
@@ -323,9 +323,9 @@ export default {
         moves: '2c2d 2e2d 3c2d 2h2d',
         notes: {
           0: '△２四歩。飛車先を自分からぶつけてきました。２四は３三の角が守っているつもりです。',
-          1: '▲同歩。角で取り返されても、２八の飛車がその升に利いています。',
+          1: '▲同歩。角で取り返されても、２八の飛車がそのマスに利いています。',
           2: '△同角と取り返しました。この角を守る駒はいません。',
-          3: '▲同飛で角を取りました。飛車も前へ出て、２一の桂や２三の升を狙っています。',
+          3: '▲同飛で角を取りました。飛車も前へ出て、２一の桂や２三のマスを狙っています。',
         },
         notesEn: {
           0: '△2四歩 challenges on the rook’s file, trusting the bishop on 3c to guard 2d.',

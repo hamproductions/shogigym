@@ -238,7 +238,7 @@ export default {
               2: '▲同角 recaptures, but the silver on 5c is waiting.',
               3: '△同銀 takes the bishop.',
             },
-            comment: '一番大事な角がなくなりました。取り返す前に、その升を守っている駒を数えてください。',
+            comment: '一番大事な角がなくなりました。取り返す前に、そのマスを守っている駒を数えてください。',
             commentEn: 'Your most important piece is gone. Before recapturing, count who guards that square.',
           },
         ],

@@ -15,7 +15,7 @@ export default {
       en: 'When the pawn in front of the opponent’s rook reaches the middle rank, a trade comes next and the rook will hit your bishop. Put a gold beside the bishop first, and a dropped pawn can then drive the rook away.',
     },
     {
-      ja: '銀と飛車で狙った升を角に守られたら、無理に突っ込まず、自分の角道を開けて交換を迫ります。守りの角が消えれば、同じ攻めがまた通りやすくなります。',
+      ja: '銀と飛車で狙ったマスを角に守られたら、無理に突っ込まず、自分の角道を開けて交換を迫ります。守りの角が消えれば、同じ攻めがまた通りやすくなります。',
       en: 'When a bishop steps up to guard the square your silver and rook are aiming at, do not force your way in. Open your own bishop’s line and offer a trade, because the attack gains strength again once that guard is gone.',
     },
     {
@@ -57,7 +57,7 @@ export default {
           1: '▲7八金 steps beside the bishop and guards 8g. If Gote’s rook comes, a dropped pawn can now stop it.',
         },
         asks: {
-          1: '後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭（角のすぐ前の升）を守ってください。',
+          1: '後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭（角のすぐ前のマス）を守ってください。',
         },
         asksEn: {
           1: 'Gote’s pawn has reached the middle too. Before you attack, guard the square in front of your bishop.',
