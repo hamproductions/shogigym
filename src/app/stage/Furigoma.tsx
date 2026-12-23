@@ -129,7 +129,7 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
             }
           }
           const pawn = Math.cos(item.angle) >= 0
-          item.image.src = sprites.baked!.pieces.get(spriteKey(pawn ? PieceType.PAWN : PieceType.PROM_PAWN, Color.BLACK, true))!
+          item.image.src = sprites.baked!.pieces.get(spriteKey(pawn ? PieceType.PAWN : PieceType.PROM_PAWN, Color.BLACK))!
           item.image.style.transform = `translate(calc(-50% + ${item.x * host.current!.clientWidth}px), calc(-50% - ${(item.y * 0.55 - item.z) * host.current!.clientHeight}px)) scaleY(${Math.max(0.06, Math.abs(Math.cos(item.angle)))}) rotate(${item.y > 0 ? item.angle * 15 : item.yaw}deg)`
         })
         for (let i = 0; i < items.length; i++)

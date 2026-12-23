@@ -21,11 +21,10 @@ async function run(request: EncodeRequest) {
   drawSheet(sheet.ctx, new Uint8Array(request.pixels), width, height)
   const cell = surface(px, px)
   const urls: string[] = []
-  for (let index = 0; index < count; index++)
-    for (const up of [true, false]) {
-      drawCell(cell.ctx, sheet.canvas, index, width / px, px, up)
-      urls.push(await encode(cell.canvas, { type: 'image/png' }))
-    }
+  for (let index = 0; index < count; index++) {
+    drawCell(cell.ctx, sheet.canvas, index, width / px, px)
+    urls.push(await encode(cell.canvas, { type: 'image/png' }))
+  }
   return urls
 }
 

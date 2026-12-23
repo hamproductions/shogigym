@@ -7,7 +7,6 @@ export const dialog = defineSlotRecipe({
   base: {
     backdrop: {
       background: 'scrim',
-      backdropFilter: 'blur(3px)',
       inset: '0',
       position: 'fixed',
       zIndex: 'calc({zIndex.modal} + var(--layer-index, 0))',

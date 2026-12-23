@@ -67,12 +67,19 @@ const list = (dir, path) => {
 }
 list(out, '')
 files.sort((a, b) => a.url.localeCompare(b.url))
+const heavy = /^assets\/(rapier|ort\.bundle|ort-wasm|TaikyokuPage|controller|room)[.-]/
+const app = (url) => url.startsWith('look/') || (/^assets\/.*\.(js|css)$/.test(url) && !heavy.test(url))
 const shell = (url) => url.endsWith('.html') || url === 'manifest.webmanifest' || url.startsWith('icon-') || url === 'favicon.svg'
 const version = createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 12)
 const toUrl = (url) => (url.endsWith('/index.html') ? url.slice(0, -'index.html'.length) : url === 'index.html' ? './' : url)
 writeFileSync(
   join(out, 'precache.json'),
-  JSON.stringify({ version, shell: files.filter((f) => shell(f.url)).map((f) => toUrl(f.url)), rest: files.filter((f) => !shell(f.url)).map((f) => f.url) }),
+  JSON.stringify({
+    version,
+    shell: files.filter((f) => shell(f.url)).map((f) => toUrl(f.url)),
+    app: files.filter((f) => app(f.url)).map((f) => f.url),
+    rest: files.filter((f) => !shell(f.url) && !app(f.url)).map((f) => f.url),
+  }),
 )
 const sw = join(out, 'coi-sw.js')
 writeFileSync(sw, readFileSync(sw, 'utf8').replace("'shogigym-v1'", `'shogigym-${version}'`))

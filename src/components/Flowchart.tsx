@@ -254,18 +254,7 @@ export function LessonMap({ course, currentNodeId, onJump, onClose }: Props & { 
   }, [stages, currentNodeId, course.root.id])
   return (
     <styled.div color="fg.default">
-      <styled.div
-        position="fixed"
-        inset="0"
-        zIndex="modal"
-        display="grid"
-        placeItems="center"
-        p="6"
-        bg="scrim"
-        backdropFilter="blur(3px)"
-        _narrow={{ p: '3' }}
-        onMouseDown={onClose}
-      >
+      <styled.div position="fixed" inset="0" zIndex="modal" display="grid" placeItems="center" p="6" bg="scrim" _narrow={{ p: '3' }} onMouseDown={onClose}>
         <styled.div
           w="min(1400px, 100%)"
           maxH="100%"

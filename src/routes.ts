@@ -17,6 +17,7 @@ export default [
     : [
         route('dev/komadai', 'routes/komadai.tsx'),
         route('dev/pieces', 'routes/pieces.tsx'),
+        route('dev/look', 'routes/look.tsx'),
         route('dev/hands', 'routes/hands.tsx'),
         route('dev/reel', 'routes/reel.tsx'),
         route('dev/historical', 'routes/historical.tsx'),

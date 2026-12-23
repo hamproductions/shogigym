@@ -25,7 +25,8 @@ import { useOpponent } from '@/app/hooks/useOpponent'
 import { usePersistedSession } from '@/app/hooks/usePersistedSession'
 import { useAutoRate } from '@/app/hooks/useAutoRate'
 import { useKifuDrop } from '@/app/hooks/useKifuDrop'
-import { useRouteMode } from '@/app/hooks/useRouteMode'
+import { useArrived } from '@/app/hooks/useArrived'
+import { MODE_SLUG, useRouteMode } from '@/app/hooks/useRouteMode'
 import { useShortcuts } from '@/app/hooks/useShortcuts'
 import { useTransient } from '@/app/hooks/useTransient'
 import { useView } from '@/app/hooks/useView'
@@ -217,6 +218,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   })
   stepFinished.current = training.done
   useRouteMode(mode, enterMode, routeMode, routeMain, restored, lesson.leave)
+  const arrived = useArrived(restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume))
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(session, mode === 'spar' && !spar.over && !spar.assist)
   const flow = useFlowLanes(session, evaluation.analysis)
   const upcoming = useAutoplay(session, evaluation.best?.move)
@@ -661,6 +663,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             watch={watch}
             tsume={tsume.tsume}
             hasDrillCard={!!drill.item}
+            arrived={arrived}
             phoneTask={phoneTask}
             announce={announce}
             onZones={layout.setZones}

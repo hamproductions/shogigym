@@ -2,12 +2,12 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import type { StandZones } from '@/rendering/board3d/types'
 import type { Mode } from '@/app/types'
 import { useLatest } from './useLatest'
+import { PHONE_SCREEN } from '@/utils/screens'
 
 type PanelPrefs = { width: number; hidden: boolean; side?: boolean }
 
 const PANEL_KEY = 'joseki-practice:panel:v1'
 const SHEET_KEY = 'joseki-practice:sheet:v1'
-const PHONE_QUERY = '(max-width: 820px), (max-width: 1024px) and (orientation: portrait)'
 
 const LIBRARY_SHEET = 68
 export const LESSON_SHEET = 42
@@ -44,7 +44,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
   const [sheetH, setSheetH] = useState<number | null>(null)
   useLayoutEffect(() => {
     setViewport({ w: window.innerWidth, h: window.innerHeight })
-    setCompact(window.matchMedia(PHONE_QUERY).matches)
+    setCompact(window.matchMedia(PHONE_SCREEN).matches)
     setPanelPrefs(loadPanelPrefs())
     setSheetH(loadSheetHeight())
   }, [])
@@ -57,7 +57,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     return () => window.removeEventListener('resize', on)
   }, [])
   useEffect(() => {
-    const mq = window.matchMedia(PHONE_QUERY)
+    const mq = window.matchMedia(PHONE_SCREEN)
     const on = () => setCompact(mq.matches)
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)

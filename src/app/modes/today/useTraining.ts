@@ -44,6 +44,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const { mainStrategy } = useSettings()
   const [step, setStepState] = useState<StepKind | null>(storedStep)
   const [requested, setRequested] = useState(atRoot)
+  const [started, setStarted] = useState(false)
   const asked = useRef(false)
   const log = dayLog()
   const steps = stepsOf(log.goals)
@@ -82,6 +83,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const start = (kind: StepKind | undefined = open[0] ?? steps[0]) => {
     if (!kind) return
     setStep(kind)
+    setStarted(true)
     if (kind === 'tsume') enter('tsume', () => tsume.start(suggestedMate(tsume.history, level), undefined, true))
     if (kind === 'review') enter('drill', () => void drill.start('today'))
     if (kind === 'tesuji') enter('tesuji', () => tesuji.start('all'))
@@ -120,6 +122,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     },
     end: () => setStep(null),
     advance: () => (upcoming ? start(upcoming) : setStep(null)),
+    waiting: (requested && !welcome) || (started && !!step && mode !== STEP_MODE[step]),
     gameFinished: logGame,
   }
 }

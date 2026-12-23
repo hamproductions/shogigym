@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Color, PieceType, promotedPieceType } from 'tsshogi'
 import { spriteKey, type Baked, type PromotionAtlas } from '@/rendering/sprites'
 import { forgetStoredBake, likelyStored, storeBake, storedBake } from '@/rendering/bakeStore'
+import { hasLook, loadLook } from '@/rendering/look'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { getSettings, loadPieceFont, PIECE_FONTS, useSettings, type PieceFont, type Settings } from '@/appearance/settings'
@@ -17,7 +18,7 @@ async function atlasFromSprites(baked: Baked, types: PieceType[]): Promise<Promo
   const images = await Promise.all(
     types.map(async (type) => {
       const image = new Image()
-      image.src = baked.pieces.get(spriteKey(type, Color.BLACK, true))!
+      image.src = baked.pieces.get(spriteKey(type, Color.BLACK))!
       await image.decode()
       return image
     }),
@@ -120,6 +121,7 @@ async function bakeBoard(key: string, settings: Settings, scope: 'board' | 'furi
 
 export async function preloadBakedPieces() {
   const settings = getSettings()
+  if (hasLook(settings)) return void (await loadLook())
   const key = bakeKey(settings)
   if (!likelyStored(key)) void loadBake().catch(() => undefined)
   if (await storedBake(key)) return
@@ -127,6 +129,14 @@ export async function preloadBakedPieces() {
   const { warmBakeRenderer } = await loadBake()
   await warmBakeRenderer()
 }
+
+const readyMade = (key: string, settings: Settings) =>
+  hasLook(settings)
+    ? loadLook().catch((error: unknown) => {
+        console.warn('ready-made pieces unavailable', error)
+        return storedBake(key)
+      })
+    : storedBake(key)
 
 function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma') {
   const existing = jobs.get(key)
@@ -138,7 +148,7 @@ function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma
   const job: BakeJob = {
     controller,
     users: 1,
-    promise: storedBake(key)
+    promise: readyMade(key, settings)
       .then((baked) => {
         controller.signal.throwIfAborted()
         return baked ?? bakeBoard(key, settings, scope, controller.signal)

@@ -15,12 +15,10 @@ function localSheet(pixels: Uint8Array, width: number, height: number, px: numbe
   const sheet = canvas2d(width, height)
   drawSheet(sheet.ctx, pixels, width, height)
   const cell = canvas2d(px, px)
-  return Array.from({ length: count }, (_, index) =>
-    [true, false].map((up) => {
-      drawCell(cell.ctx, sheet.canvas, index, width / px, px, up)
-      return cell.canvas.toDataURL('image/png')
-    }),
-  ).flat()
+  return Array.from({ length: count }, (_, index) => {
+    drawCell(cell.ctx, sheet.canvas, index, width / px, px)
+    return cell.canvas.toDataURL('image/png')
+  })
 }
 
 export function createSpriteEncoder() {

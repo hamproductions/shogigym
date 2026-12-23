@@ -17,14 +17,14 @@ const manifest = () =>
 
 self.addEventListener('install', () => self.skipWaiting())
 
-// The page asks for the remaining files once it is idle, so the first visit is never slowed down; each file is skipped if already cached.
-let precaching
-const precacheRest = async () => {
+// A browser visit keeps the app itself plus whatever gets used; an installed app also keeps every optional file (voices, characters, camera, other engines).
+let keeping = Promise.resolve()
+const keep = async (everything) => {
   const conn = self.navigator?.connection
   const constrained = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g')
   const [cache, list] = await Promise.all([caches.open(CACHE), manifest()])
   const shell = list?.shell ?? ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png']
-  const queue = constrained ? [...shell] : [...shell, ...(list?.rest ?? [])]
+  const queue = constrained ? [...shell] : [...shell, ...(list?.app ?? []), ...(everything ? (list?.rest ?? []) : [])]
   const concurrency = constrained ? 1 : 2
   const worker = async () => {
     for (let url = queue.shift(); url; url = queue.shift()) {
@@ -38,9 +38,9 @@ const precacheRest = async () => {
   await Promise.all(Array.from({ length: concurrency }, worker))
 }
 self.addEventListener('message', (event) => {
-  if (local || event.data !== 'precache') return
-  precaching ??= precacheRest().finally(() => (precaching = undefined))
-  event.waitUntil(precaching)
+  if (local || !['keep-app', 'keep-all'].includes(event.data)) return
+  keeping = keeping.then(() => keep(event.data === 'keep-all')).catch((error) => console.warn('files not kept', error))
+  event.waitUntil(keeping)
 })
 
 self.addEventListener('activate', (event) => event.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('shogigym-') && k !== CACHE).map((k) => caches.delete(k))))])))

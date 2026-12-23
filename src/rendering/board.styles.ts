@@ -20,8 +20,12 @@ export const flat = cva({
       false: {},
       true: { m: '34px {spacing.2} 40px' },
     },
+    over: {
+      false: {},
+      true: { position: 'absolute', inset: '0', m: '0' },
+    },
   },
-  defaultVariants: { wood: false },
+  defaultVariants: { wood: false, over: false },
 })
 
 export const komaLift = cva({

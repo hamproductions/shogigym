@@ -400,13 +400,14 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
             power.current?.onMove({ ...event, promoted: false, check: null, mate: false, delay: 0, carried: true })
           }
         : null
-    s.onLand = stepped
-      ? () => {
-          if (getSettings().environment !== 'battlefield') playSound(stepped.capture ? 'capture' : 'move')
-          latest.current.onMoveLanded?.(props.position.sfen)
-          if (event) power.current?.onMove({ ...event, capture: impacted ? null : event.capture, delay: 0, carried: true })
-        }
-      : null
+    s.onLand =
+      stepped && !latest.current.behind
+        ? () => {
+            if (getSettings().environment !== 'battlefield') playSound(stepped.capture ? 'capture' : 'move')
+            latest.current.onMoveLanded?.(props.position.sfen)
+            if (event) power.current?.onMove({ ...event, capture: impacted ? null : event.capture, delay: 0, carried: true })
+          }
+        : null
     rebuild(s, latest.current, changed && (!dragged || !!latest.current.lastMove?.endsWith('+')), prev, changed && dragged)
     piecesReady.current = true
     if (s.onLand && event) fx?.onMove({ ...event, delay: dragged ? 0 : 0.22 })
@@ -517,6 +518,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
   return (
     <styled.div
       className="board3d"
+      data-board-host
       ref={host}
       position={props.cover ? 'absolute' : 'relative'}
       inset={props.cover ? '0' : undefined}

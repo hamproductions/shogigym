@@ -13,13 +13,7 @@ export function drawSheet(ctx: Context, pixels: Uint8Array, width: number, heigh
   ctx.putImageData(image, 0, 0)
 }
 
-export function drawCell(ctx: Context, sheet: CanvasImageSource, index: number, columns: number, px: number, up: boolean) {
+export function drawCell(ctx: Context, sheet: CanvasImageSource, index: number, columns: number, px: number) {
   ctx.clearRect(0, 0, px, px)
-  ctx.save()
-  if (!up) {
-    ctx.translate(px, px)
-    ctx.rotate(Math.PI)
-  }
   ctx.drawImage(sheet, (index % columns) * px, Math.floor(index / columns) * px, px, px, 0, 0, px, px)
-  ctx.restore()
 }

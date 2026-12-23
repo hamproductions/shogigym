@@ -15,6 +15,7 @@
 
 ## 3D rendering
 
+- First load: `src/boot/look.ts` is bundled into the page (`virtual:boot-look`) and draws the board before any app script runs; `BoardFlat standIn` then shows the same picture, already playable, until `Board3D` is ready. Both place the board with `src/rendering/board3d/framing.ts`, so camera or stand changes belong there. Their pictures in `public/look` are made by the app itself: after changing the default pieces, board, stands, floor or lights, start the dev server and run `bun run look http://localhost:5173`. Other looks still wait for the 3D board. Order after the board: AI engine, then characters (their hands move the pieces in the top view, so they are part of the default look), then the files kept for offline use (`APP_SETTLED`). A browser visit keeps only the app (`app` in `precache.json`) and what gets used; an installed app keeps everything.
 - Piece-sound samples should retain 2–3 kHz body beneath a bright, brief wooden contact snap. Isolate each reference impact and inspect onset/tail boundaries before matching its spectrogram; whole-recording spectra and unchecked fixed-length crops do not establish a match. Retain quiet pre-contact onset with generous pre-roll. Original audition clips preserve source stereo PCM and level without filters, normalization or fades. Obtain sample approval before changing application synthesis.
 
 - Tile appearance changes must preserve the board renderer, scene and avatars. Preview bakes must use the same WebGL context with render-target state restored before returning to the board.

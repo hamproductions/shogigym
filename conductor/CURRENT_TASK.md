@@ -35,13 +35,18 @@ Started 2026-12-22. Checkout `~/code/shogigym-daily`, branch `feat/daily-trainin
 | `standsFor` picks the stand layout that gives the largest board; strips narrow from 1.15 to 0.92 squares, empty stands disappear on phones, wood margins are thinner | One square: 1280x800 56 to 67 px, phone in a lesson 20 to 40 px |
 | Every move in AI games gets its idea, for both sides, with the next threat; pasted games get a short review with up to three questions (`src/utils/coach`, `GameReview`, `MoveCard`) | The coach listed engine moves |
 | Panel tabs and playback controls appear only when they do something | Dead controls in drills and lessons |
+| The page itself draws the default board from ready-made pictures (`public/look`, 0.6 MB, about 140 KB on a first visit) and `BoardFlat` keeps it playable until the 3D board is ready | The board waited for the app, the 3D library and pieces drawn on the device |
+| A first visit waits for its one reload before the app starts | The app, the AI model and the 3D board started twice |
+| Order after the board: AI, characters, files for offline use. A browser visit keeps the app and what gets used (about 17 MB sent), an installed app keeps everything (140 MB) | 3,597 files were downloaded behind every first visit |
+| Dialogs no longer blur the board | The first thing a new visitor saw was a blurred board, and the blur was recalculated for every 3D frame |
 
 The day changes at 04:00 local time. Data: `joseki-practice:daily:v1` (log and goals), `joseki-practice:srs:v2` (keys `pos#`, `mistake#`, `tsume#`, `tesuji#`).
 
 ## State
 
 - Questions: 1,725 in 162 lesson units (`ask`, `asks`, variations included) and 652 in all 86 joseki courses (`asks`, `asksEn`). Every joseki note has a reason and an English version; mistake notes have `punishNoteEn`.
-- Performance work is merged; the separate worktree is removed. Phone, repeat visit: board after 1.2 s (3.5 s before); first visit 5.5 s (6.4 s before).
+- Performance work is merged; the separate worktree is removed. First visit at 20 Mbit/s, middle of three runs, old and new build side by side: board visible on a PC after 0.8 s (2.7 s before) and playable after 1.2 s (2.7 s); at phone size visible after 0.6 s (3.1 s) and playable after 1.0 s (3.1 s). The live 3D board takes over at about 3.1 s.
+- First-load checks on the production build: picture and finished app agree within 0.5 px at five sizes, nine look settings, a move made before the 3D board exists, the hands in the top view, three pages with the server switched off, missing piece pictures. Independent review: 4 findings, all fixed.
 - Lesson moves: every move the stronger model rejected is settled (53, then 12, then the last 8). The moves changed by that last repair were judged again at 4 s: 0 over the limit. `bougin-middlegame` chapter 2 now attacks the edge after Gote starts to castle, because the old position had a better move than the one it asked for. A few moves remain slightly over the limit (tesuji-bishop 5, tutorial-yoko-85hi 1 to 3, the lance drop in bougin-middlegame 4, whose text says Gote stands better).
 - Independent review round 2: 8 confirmed findings, all fixed.
 - Final production build checked in the browser: daily session 10/10 on desktop and phone width, 20 flowcharts with 144 branches, AI game with coach, pasted 130-move game with review, return from flowcharts to a running game. Lint, format and types are clean.

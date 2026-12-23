@@ -1,5 +1,6 @@
 import type * as THREE from 'three'
 import { Color } from 'tsshogi'
+import { whenSettled } from '@/utils/settled'
 import { getSettings, subscribeSettings, type Environment } from '@/appearance/settings'
 
 export type Knock = 'move' | 'capture'
@@ -69,13 +70,6 @@ export const avatarRoom = (environment: Environment) => (environment === 'tradit
 
 export const loadAvatars = (options: AvatarOptions) => import('./controller').then((m) => m.createAvatars(options))
 
-let prefetched = false
-function prefetchAvatars() {
-  if (prefetched) return
-  prefetched = true
-  void import('./controller').catch(() => undefined)
-}
-
 export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>) {
   const base = import.meta.env.BASE_URL
   const environment = avatarRoom(getSettings().environment)
@@ -110,23 +104,13 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
     if (!enabled()) drop()
     else if (wanted) start()
   })
-  const idle = environment
-    ? window.setTimeout(
-        () =>
-          (window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1)))(() => {
-            if (!enabled()) return
-            prefetchAvatars()
-            wanted = true
-            start()
-          }),
-        1500,
-      )
-    : 0
+  const request = () => {
+    wanted = true
+    start()
+  }
+  const cancel = environment ? whenSettled(request) : undefined
   return {
-    request: () => {
-      wanted = true
-      start()
-    },
+    request,
     ready: () => !!controller,
     reset: () => controller?.reset(),
     walls: () => controller?.walls() ?? [],
@@ -144,7 +128,7 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
     update: (dt: number, flip: number, orbit: boolean) => controller?.update(dt, flip, orbit),
     dispose: () => {
       disposed = true
-      window.clearTimeout(idle)
+      cancel?.()
       unsubscribe()
       drop()
     },

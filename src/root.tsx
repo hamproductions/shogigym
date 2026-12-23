@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError } from 'react-router'
 import '@/styles/panda.css'
 import { styled } from 'styled-system/jsx'
+import { APP_SETTLED } from '@/utils/events'
 import { NotFound } from './routes/not-found'
 import { StatusPage } from './routes/StatusPage'
 import { StatusDetails, StatusSummary, StatusText, statusAction, useDocumentEnglish } from './routes/status'
@@ -36,6 +37,9 @@ const themeScript = `(() => {
 const isolationScript = `if (window.isSecureContext && 'serviceWorker' in navigator) {
   const reloadKey = 'coi-controlled-reload-v2:${base}'
   if (window.crossOriginIsolated) sessionStorage.removeItem(reloadKey)
+  let start = () => {}
+  if (!window.crossOriginIsolated && !sessionStorage.getItem(reloadKey)) window.__isolating = new Promise((resolve) => (start = resolve))
+  setTimeout(() => start(), 2500)
   const reloadWhenControlled = () => {
     if (!window.crossOriginIsolated && navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
       sessionStorage.setItem(reloadKey, '1')
@@ -43,9 +47,19 @@ const isolationScript = `if (window.isSecureContext && 'serviceWorker' in naviga
     }
   }
   navigator.serviceWorker.addEventListener('controllerchange', reloadWhenControlled)
-  navigator.serviceWorker.register('${base}coi-sw.js?mode=${import.meta.env.MODE}', { scope: '${base}' }).then(reloadWhenControlled)
-  const precache = () => navigator.serviceWorker.ready.then((registration) => registration.active?.postMessage('precache'))
-  addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(precache, { timeout: 10000 }) : setTimeout(precache, 5000)))
+  navigator.serviceWorker.register('${base}coi-sw.js?mode=${import.meta.env.MODE}', { scope: '${base}' }).then(reloadWhenControlled, () => start())
+  const installed = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true
+  const keep = (message) => navigator.serviceWorker.ready.then((registration) => registration.active?.postMessage(message))
+  const whenIdle = (run) => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 10000 }) : setTimeout(run, 5000))
+  let kept = false
+  const keepFiles = () => {
+    if (kept) return
+    kept = true
+    whenIdle(() => keep(installed() ? 'keep-all' : 'keep-app'))
+  }
+  addEventListener('${APP_SETTLED}', keepFiles)
+  addEventListener('load', () => setTimeout(keepFiles, 30000))
+  addEventListener('appinstalled', () => keep('keep-all'))
 }`
 
 export function Layout({ children }: { children: ReactNode }) {

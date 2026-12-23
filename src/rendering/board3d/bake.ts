@@ -127,11 +127,7 @@ async function bakeFlatWith(
     retired.splice(0).forEach((mesh) => disposePiece(mesh))
     const [surface, board, stand, ...urls] = await Promise.all([surfaceUrl, boardUrl, standUrl, ...sheets])
     signal.throwIfAborted()
-    const pieces = new Map(
-      colors.flatMap((color, sheet) =>
-        types.flatMap((type, index) => [true, false].map((up, turn): [string, string] => [spriteKey(type, color, up), urls[sheet][index * 2 + turn]])),
-      ),
-    )
+    const pieces = new Map(colors.flatMap((color, sheet) => types.map((type, index): [string, string] => [spriteKey(type, color), urls[sheet][index]])))
     return { pieces, board, surface, stand }
   } finally {
     encoder.dispose()

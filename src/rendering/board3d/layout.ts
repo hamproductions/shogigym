@@ -1,18 +1,13 @@
 import * as THREE from 'three'
 import type { Color } from 'tsshogi'
-import { HALF_D, HALF_W, STAND_TOP, framing, sideStandsFit, standWidth } from './dimensions'
-import { arrangeStands, layout, standPoint, standSize } from './standLayout'
-export { arrangeStands, layout, standSize }
+import { HALF_D, HALF_W, STAND_TOP, sideStandsFit, standWidth } from './dimensions'
+import { arrangeStands, cameraFit, layout, standPoint, standSize } from './standLayout'
+export { arrangeStands, cameraFit, layout, standSize }
 import type { Latest, SceneState, StandZones } from './types'
 
 export function standCenter(color: Color) {
   const { x, y, z } = standPoint(color)
   return new THREE.Vector3(x, y, z)
-}
-
-export function cameraFit(aspect: number, tilt: number, sideRoom: number, portrait = layout.portrait, narrow = layout.narrow, vertical = layout.vertical) {
-  const room = framing(!portrait ? 'sides' : vertical ? 'columns' : 'strips', { narrow, sideRoom })
-  return Math.max(room.width / aspect, room.height + (portrait ? 0 : 1.3 * tilt)) * (1 + (portrait ? 0.06 : 0.16) * tilt)
 }
 
 export function cameraFitFor(

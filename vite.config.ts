@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import pandacss from '@pandacss/vite'
 import { reactRouter } from '@react-router/dev/vite'
-import { defineConfig, type Plugin } from 'vite'
+import { build, defineConfig, type Plugin } from 'vite'
 import { positionHash } from './src/utils/positionHash.ts'
 import { lessonLeadIn } from './src/utils/lessonLeadIn.ts'
 import { DERIVED, derive } from './src/utils/derivedCourses.ts'
@@ -61,6 +61,42 @@ const woff2Only = (): Plugin => ({
     return stable ? css.replace(/font-display:\s*swap/g, 'font-display: optional') : css
   },
 })
+
+const alias = {
+  '@': fileURLToPath(new URL('./src', import.meta.url)),
+  'styled-system': fileURLToPath(new URL('./styled-system', import.meta.url)),
+}
+
+const bootLook = (): Plugin => {
+  const id = 'virtual:boot-look'
+  const entry = fileURLToPath(new URL('./src/boot/look.ts', import.meta.url))
+  let script: Promise<string> | null = null
+  const bundle = async () => {
+    const result = await build({
+      configFile: false,
+      publicDir: false,
+      logLevel: 'warn',
+      base: process.env.BASE_PATH ?? '/',
+      resolve: { alias },
+      build: { write: false, minify: true, lib: { entry, formats: ['iife'], name: 'bootLook', fileName: 'boot-look' } },
+    })
+    const [output] = [result].flat()
+    if (!('output' in output)) throw new Error('boot look not bundled')
+    return output.output[0].code
+  }
+  return {
+    name: 'boot-look',
+    resolveId: (source) => (source === id ? `\0${id}` : undefined),
+    async load(source) {
+      if (source !== `\0${id}`) return
+      this.addWatchFile(entry)
+      return `export default ${JSON.stringify(await (script ??= bundle()))}`
+    },
+    watchChange() {
+      script = null
+    },
+  }
+}
 
 const compactJoseki = (): Plugin => ({
   name: 'compact-joseki',
@@ -227,10 +263,7 @@ export default defineConfig({
   define: { __RENDER_VERSION__: JSON.stringify(renderVersion()) },
   resolve: {
     dedupe: ['three'],
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-      'styled-system': fileURLToPath(new URL('./styled-system', import.meta.url)),
-    },
+    alias,
   },
   optimizeDeps: {
     include: [
@@ -272,7 +305,7 @@ export default defineConfig({
       'tsshogi',
     ],
   },
-  plugins: [sharedPreviewPlugin(), isolationHeaders(), compactJoseki(), courseIndex(), englishMoveFacts(), woff2Only(), pandacss(), reactRouter()],
+  plugins: [sharedPreviewPlugin(), bootLook(), isolationHeaders(), compactJoseki(), courseIndex(), englishMoveFacts(), woff2Only(), pandacss(), reactRouter()],
   build: {
     chunkSizeWarningLimit: 1500,
     rolldownOptions: {

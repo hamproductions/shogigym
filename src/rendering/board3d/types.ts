@@ -48,6 +48,7 @@ export type Board3DProps = {
   sideRoom?: number
   cues?: AvatarCues
   cover?: boolean
+  behind?: boolean
 }
 
 export type Latest = { readonly current: Board3DProps }

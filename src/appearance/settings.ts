@@ -1,4 +1,6 @@
 import type { PieceSet } from './pieceSets'
+import { DEFAULT_LOOK } from './defaultLook'
+import { FLAT_SCREEN } from '@/utils/screens'
 import { applyTheme, type Theme } from '@/utils/theme'
 import i18n, { navigatorLang, SETTINGS_KEY } from '@/utils/i18n'
 import { useSyncExternalStore } from 'react'
@@ -65,7 +67,7 @@ const KEY = SETTINGS_KEY
 
 function defaultEnvironment(): Environment {
   try {
-    return matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1024px)').matches ? 'flat' : 'traditional'
+    return matchMedia(FLAT_SCREEN).matches ? 'flat' : 'traditional'
   } catch {
     return 'traditional'
   }
@@ -77,17 +79,9 @@ const DEFAULTS: Settings = {
   sound: true,
   voice: true,
   volume: 0.6,
-  pieceStyle: 'two',
-  pieceGuide: 'none',
-  pieceFont: 'mincho',
-  pieceSet: 'letters',
-  pieceFinish: 'moriage',
-  pieceMaterial: 'satsuma',
-  pieceColor: 'natural',
-  pieceGrain: 'masame',
+  ...DEFAULT_LOOK,
   coordinateMode: 'auto',
   environment: defaultEnvironment(),
-  boardStyle: 'kaya',
   thinkMs: 1500,
   candidates: 3,
   opponent: 'beginner',

@@ -1,14 +1,12 @@
 import { Color } from 'tsshogi'
-import { HALF_D, HALF_W, STAND_TOP, STRIP_GAP, setStripDepth, standWidth, standsFor, stripDepth, stripLength } from './dimensions'
+import { STAND_TOP, framing, setStripDepth, standsFor, stripDepth, tableNow } from './dimensions'
+import { NARROW, standSpot, type Stands } from './framing'
 
 export const layout = { portrait: false, narrow: false, vertical: false }
 
-export const stripZ = () => HALF_D + STRIP_GAP + stripDepth() / 2
-export const stripX = () => HALF_W + STRIP_GAP + stripDepth() / 2
-
 export function arrangeStands(w: number, h: number, empty = false) {
   const { stands, depth } = standsFor(w, h, empty)
-  const next = { portrait: stands !== 'sides', vertical: stands === 'columns', narrow: w < 560 }
+  const next = { portrait: stands !== 'sides', vertical: stands === 'columns', narrow: w < NARROW }
   const changed =
     next.portrait !== layout.portrait || next.vertical !== layout.vertical || next.narrow !== layout.narrow || Math.abs(depth - stripDepth()) > 0.005
   Object.assign(layout, next)
@@ -16,15 +14,22 @@ export function arrangeStands(w: number, h: number, empty = false) {
   return { stands, changed }
 }
 
+const standsNow = ({ portrait, vertical }: Pick<typeof layout, 'portrait' | 'vertical'>): Stands => (!portrait ? 'sides' : vertical ? 'columns' : 'strips')
+
+const spotNow = () => standSpot(standsNow(layout), tableNow(), stripDepth())
+
 export function standSize() {
-  if (!layout.portrait) return { width: standWidth(), depth: standWidth() }
-  return layout.vertical ? { width: stripDepth(), depth: stripLength() } : { width: stripLength(), depth: stripDepth() }
+  const { width, depth } = spotNow()
+  return { width, depth }
 }
 
 export function standPoint(color: Color) {
   const sign = color === Color.BLACK ? 1 : -1
-  if (layout.portrait && layout.vertical) return { x: sign * stripX(), y: STAND_TOP, z: 0 }
-  return layout.portrait
-    ? { x: 0, y: STAND_TOP, z: sign * stripZ() }
-    : { x: sign * (HALF_W + 0.4 + standWidth() / 2), y: STAND_TOP, z: sign * (HALF_D - standWidth() / 2) }
+  const { x, z } = spotNow()
+  return { x: sign * x, y: STAND_TOP, z: sign * z }
+}
+
+export function cameraFit(aspect: number, tilt: number, sideRoom: number, portrait = layout.portrait, narrow = layout.narrow, vertical = layout.vertical) {
+  const room = framing(standsNow({ portrait, vertical }), { narrow, sideRoom })
+  return Math.max(room.width / aspect, room.height + (portrait ? 0 : 1.3 * tilt)) * (1 + (portrait ? 0.06 : 0.16) * tilt)
 }

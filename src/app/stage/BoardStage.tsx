@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EvalBar, EvalSlot } from './EvalBar'
-import { Color } from 'tsshogi'
+import { Color, InitialPositionSFEN } from 'tsshogi'
 import type { Side } from '@/utils/shogi'
 import { avatarCues } from '@/rendering/avatars'
 import { useSession } from '@/app/hooks/session'
@@ -14,45 +14,51 @@ import type { Spar } from '@/app/modes/spar/useSpar'
 import type { Watch } from '@/app/modes/view/useWatch'
 import type { TsumeState } from '@/app/modes/tsume/useTsume'
 import { Plate } from '@/app/panels/Plate'
-import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, STRENGTH, useSettings } from '@/appearance/settings'
+import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, STRENGTH, useSettings, type Settings } from '@/appearance/settings'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { isGameMode } from '@/app/types'
 import { AnnounceBadge, PromotionPicker, TsumePlate } from './BoardOverlays'
+import { useBootLook } from '@/boot/useBootLook'
+import { BoardFlat } from '@/rendering/BoardFlat'
 import { BoardLoading } from '@/rendering/BoardLoading'
+import { hasLook, loadLook } from '@/rendering/look'
 import { useHydrated } from '@/utils/hydrated'
 import { SourceIllustration } from '@/app/modes/lesson/SourceIllustration'
 import { Button } from '@/app/ui/Button'
 import { preloadBakedPieces, usePromotionFaces } from '@/app/hooks/useBakedPieces'
+import { markSettled } from '@/utils/settled'
 import { engineSupported, getEngine, holdEngine } from '@/utils/engine'
 import { styled } from 'styled-system/jsx'
-import { BoardScene, BoardWrap, peek } from './stage.styles'
+import { BoardBox, BoardScene, BoardWrap, peek } from './stage.styles'
 
 import type { StandZones } from '@/rendering/board3d/types'
 import { Marks } from '@/app/ui/SideMark'
 
 const Board2D = lazy(() => import('@/rendering/Board2D').then((m) => ({ default: m.Board2D })))
-const loadBoardFlat = () => import('@/rendering/BoardFlat')
-const BoardFlat = lazy(() => loadBoardFlat().then((m) => ({ default: m.BoardFlat })))
 const loadBoard3D = () => import('@/rendering/Board3D')
 const Board3D = lazy(() => loadBoard3D().then((m) => ({ default: m.Board3D })))
 
+const showsStandIn = (settings: Settings) => settings.environment === 'traditional' && hasLook(settings)
+
 function preloadBoard() {
-  const { environment, pieceFont } = getSettings()
+  const settings = getSettings()
+  const { environment, pieceFont } = settings
   if (environment === 'diagram' || environment === 'broadcast') return
   if (environment === 'flat') {
-    void Promise.all([loadBoardFlat(), preloadBakedPieces()]).catch(() => undefined)
+    void preloadBakedPieces().catch(() => undefined)
     return
   }
+  if (showsStandIn(settings)) void loadLook().catch(() => undefined)
   void Promise.all([
     loadBoard3D(),
     loadPieceFont(pieceFont),
     loadBoardFont(),
-    import('@/rendering/board3d/scene').then(({ createRenderer, disposeRenderer }) => disposeRenderer(createRenderer())),
+    showsStandIn(settings) || import('@/rendering/board3d/scene').then(({ createRenderer, disposeRenderer }) => disposeRenderer(createRenderer())),
   ]).catch(() => undefined)
 }
 
-function useEnginePreload(boardReady: boolean) {
+function useEnginePreload(boardShown: boolean, boardReady: boolean) {
   const release = useRef<(() => void) | null>(null)
   useEffect(() => {
     release.current = holdEngine()
@@ -62,8 +68,10 @@ function useEnginePreload(boardReady: boolean) {
     if (boardReady) release.current?.()
   }, [boardReady])
   useEffect(() => {
+    if (!boardShown) return
     const start = () => {
-      if (engineSupported()) getEngine().catch((error) => console.warn('engine preload failed', error))
+      const engine = engineSupported() ? getEngine().catch((error) => console.warn('engine preload failed', error)) : Promise.resolve()
+      void engine.then(markSettled)
     }
     if (typeof window.requestIdleCallback !== 'function') {
       const timer = window.setTimeout(start, 200)
@@ -71,7 +79,7 @@ function useEnginePreload(boardReady: boolean) {
     }
     const idle = window.requestIdleCallback(start, { timeout: 2000 })
     return () => window.cancelIdleCallback(idle)
-  }, [])
+  }, [boardShown])
 }
 
 type BoardStageProps = {
@@ -90,6 +98,7 @@ type BoardStageProps = {
   watch: Watch
   tsume: TsumeState | null
   hasDrillCard: boolean
+  arrived: boolean
   phoneTask: { text: string; action?: string; run?: () => void } | null
   announce: Announcement | null
   onZones: (zones: StandZones | null) => void
@@ -138,6 +147,7 @@ export function BoardStage({
   watch,
   tsume,
   hasDrillCard,
+  arrived,
   phoneTask,
   announce,
   onZones,
@@ -154,8 +164,11 @@ export function BoardStage({
   const hydrated = useHydrated()
   const [boardReady, setBoardReady] = useState(false)
   const [flatReady, setFlatReady] = useState(false)
-  useEnginePreload(boardReady || flatReady)
   const threeD = settings.environment !== 'diagram' && settings.environment !== 'broadcast' && settings.environment !== 'flat'
+  const tilted = (view.tilted || settings.environment === 'battlefield') && !view.flatView
+  const standIn = threeD && !boardReady && !tilted && !furigoma && showsStandIn(settings)
+  const [standInShown, setStandInShown] = useState(false)
+  useEnginePreload(boardReady || flatReady || standInShown, boardReady || flatReady)
   const assetsReady = assetsKey === `${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.boardStyle}`
   const {
     mode,
@@ -176,6 +189,7 @@ export function BoardStage({
     sourceMarks,
     cursor,
   } = useSession()
+  useBootLook(arrived && (boardReady || flatReady || standInShown), sfen === InitialPositionSFEN.STANDARD && !flipped)
   const { faces: promotionFaces } = usePromotionFaces(boardReady || !!promotion, assetsReady)
   const picking = mode === 'lesson' && !course
   const playing = mode === 'spar' || mode === 'view' || (mode === 'lesson' && !!course)
@@ -287,36 +301,42 @@ export function BoardStage({
       )}
       <BoardScene className="app-board-scene">
         {evalRate !== null ? <EvalBar rate={evalRate} flipped={flipped} /> : evalSlot && <EvalSlot />}
-        {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady)) && <BoardLoading />}
-        <Suspense fallback={threeD ? null : <BoardLoading />}>
-          {!hydrated ? null : settings.environment !== 'diagram' &&
-            settings.environment !== 'broadcast' &&
-            settings.environment !== 'flat' &&
-            (!assetsKey || assetsKey.startsWith('error:')) ? (
-            assetsKey.startsWith('error:') && <BoardLoading error={assetsKey.slice(6)} />
-          ) : settings.environment === 'diagram' || settings.environment === 'broadcast' ? (
-            <Board2D style={settings.environment} {...board} tilted={false} onReady={setFlatReady} />
-          ) : settings.environment === 'flat' ? (
-            <BoardFlat {...board} tilted={false} onZones={onZones} onReady={setFlatReady} />
-          ) : (
-            <Board3D
-              key={`${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`}
-              assetsReady={assetsReady}
-              appearanceKey={`${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${assetsKey}`}
-              {...board}
-              furigoma={furigoma}
-              onFurigoma={onFurigoma}
-              onMoveLanded={onMoveLanded}
-              onReady={setBoardReady}
-              tilted={(view.tilted || settings.environment === 'battlefield') && !view.flatView}
-              snapKey={`${mode}|${game.start}|${course?.id ?? ''}|${tsume?.problem.id ?? ''}`}
-              onZones={onZones}
-              orbit={view.orbit && !view.flatView}
-              sideRoom={settings.environment === 'battlefield' ? 4.2 : 0}
-              cues={cues}
-            />
-          )}
-        </Suspense>
+        {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady && !standIn)) && <BoardLoading />}
+        <BoardBox>
+          <Suspense fallback={threeD ? null : <BoardLoading />}>
+            {!hydrated ? null : settings.environment !== 'diagram' &&
+              settings.environment !== 'broadcast' &&
+              settings.environment !== 'flat' &&
+              (!assetsKey || assetsKey.startsWith('error:')) ? (
+              assetsKey.startsWith('error:') && <BoardLoading error={assetsKey.slice(6)} />
+            ) : settings.environment === 'diagram' || settings.environment === 'broadcast' ? (
+              <Board2D style={settings.environment} {...board} tilted={false} onReady={setFlatReady} />
+            ) : settings.environment === 'flat' ? (
+              <BoardFlat {...board} tilted={false} onZones={onZones} onReady={setFlatReady} />
+            ) : (
+              (standInShown || !standIn) && (
+                <Board3D
+                  key={`${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`}
+                  assetsReady={assetsReady}
+                  appearanceKey={`${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${assetsKey}`}
+                  {...board}
+                  furigoma={furigoma}
+                  onFurigoma={onFurigoma}
+                  onMoveLanded={onMoveLanded}
+                  onReady={setBoardReady}
+                  tilted={tilted}
+                  snapKey={`${mode}|${game.start}|${course?.id ?? ''}|${tsume?.problem.id ?? ''}`}
+                  behind={standIn}
+                  onZones={standIn ? undefined : onZones}
+                  orbit={view.orbit && !view.flatView}
+                  sideRoom={settings.environment === 'battlefield' ? 4.2 : 0}
+                  cues={cues}
+                />
+              )
+            )}
+          </Suspense>
+          {hydrated && standIn && <BoardFlat {...board} standIn tilted={false} onZones={onZones} onMoveLanded={onMoveLanded} onReady={setStandInShown} />}
+        </BoardBox>
         {!picking && (mode === 'tsume' ? <TsumePlate place="top" flipped={flipped} userSide={userSide} /> : plate('top'))}
         <styled.div
           className="app-board-caption"

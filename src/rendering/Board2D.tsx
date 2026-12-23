@@ -129,7 +129,7 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
           {t.koma && baked && (
             <g className={`app-koma-lift ${komaLift({ on })}`}>
               <image
-                href={baked.pieces.get(spriteKey(type, color, true))}
+                href={baked.pieces.get(spriteKey(type, color))}
                 x={-SPRITE_BOX * 45}
                 y={-SPRITE_BOX * 45}
                 width={SPRITE_BOX * 90}
@@ -338,7 +338,7 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
                   {t.koma ? (
                     baked && (
                       <image
-                        href={baked.pieces.get(spriteKey(piece.type, piece.color, true))}
+                        href={baked.pieces.get(spriteKey(piece.type, piece.color))}
                         x={-SPRITE_BOX * 50}
                         y={-SPRITE_BOX * 50}
                         width={SPRITE_BOX * 100}

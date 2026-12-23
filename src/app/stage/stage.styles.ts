@@ -102,6 +102,8 @@ export const BoardScene = styled('div', {
   },
 })
 
+export const BoardBox = styled('div', { base: { position: 'relative', display: 'flex', flex: '1', minW: '0', minH: '0' } })
+
 export const peek = cva({
   base: {
     zIndex: 'hud',
