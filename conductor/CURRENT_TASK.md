@@ -38,23 +38,24 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 01:15)
+## State (2026-12-24 02:45)
+
+Released five times tonight. Live: everything below that is not marked open.
 
 | Track | State |
 | --- | --- |
-| Beginner lessons (21 units) | rebuilt: 439 of 487 steps ask for an action. Independent reader found 39 defects in 15 units; a writer fixes them |
-| Existing joseki (86 courses) | 32 pass the course gate; four lanes check those and write the rest, a second crew owns 29 (`.cache/swarm/claims`) |
-| New joseki | 8 strategies finished and wired; 9 more (traps, handicaps) being written, not wired yet |
-| Cheat sheets (28) | finished, 34 reader findings fixed. Flow charts for 20 strategies |
-| Tactics practice | ten tricks one at a time, wired |
-| First minute, tasks on the board, play-out against the AI, notebook, recall | finished. Design review: 17 must-fixes applied |
-| Small first games, sheet collection, welcome as a move | being written |
-| Opponents, speed | being written |
+| Beginner lessons (21 units), castles (8), castle breaking (4), endgame (6) | rebuilt as lessons you play, read and corrected by someone who did not write them |
+| First strategies (10 units), tactics (9 units) | rebuilt; reader at work |
+| Existing joseki (86 courses) | all reworked and through the course gate; two readers at work |
+| New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); the last 9 are being read |
+| Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
+| First minute, small first games, ten opponents, tactics one trick at a time | live |
+| Speed | board draws only on change, engine starts at first use, first visit about 290 MB (was 890 at the peak) |
 
 How the work is organised:
 
-- Workers write only their own files; briefs, reports and the course gate are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
-- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs are ended, TypeScript jobs run under node because bun needs 1.2 GB per engine and sometimes hangs).
+- Workers write only their own files; briefs, reports, the course gate and `RELEASE.md` are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
+- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs are ended, TypeScript jobs run under node).
 - A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
 
 ## Before shipping
