@@ -28,7 +28,7 @@
             "en": "A bishop cannot step forward. When its pawn is gone, you break in right next to the king."
           },
           "board": {
-            "sfen": "5g1nl/4gskb1/5p1pp/6p2/7P1/9/9/1K5R1/9 b - 1",
+            "sfen": "5g1nl/4gskb1/5p1pp/6p2/7P1/9/9/2K4R1/9 b - 1",
             "crop": [
               6,
               1,
@@ -68,7 +68,7 @@
             "en": "The corner"
           },
           "text": {
-            "ja": "隅の香を守る駒がない。端から竜が入ると、香を取って玉の近くに残れる。",
+            "ja": "隅の香を守る駒がない。端から龍が入ると、香を取って玉の近くに残れる。",
             "en": "Nothing guards the lance in the corner. A dragon coming in on the edge takes it and stays close."
           },
           "board": {
@@ -84,7 +84,8 @@
             ],
             "good": [
               "1a"
-            ]
+            ],
+            "answer": "1d1a"
           }
         }
       ]
@@ -125,7 +126,7 @@
             "en": "From the head: finish"
           },
           "text": {
-            "ja": "玉が下へ逃げた。先に打った金が支えるマスに、もう一枚の金を打って詰み。",
+            "ja": "玉が奥へ逃げた。先に打った金が支えるマスに、もう一枚の金を打って詰み。",
             "en": "The king stepped back. Drop the second gold where the first one guards: mate."
           },
           "board": {
@@ -144,11 +145,11 @@
         },
         {
           "title": {
-            "ja": "横から：竜と金",
+            "ja": "横から：龍と金",
             "en": "From the side: dragon, gold"
           },
           "text": {
-            "ja": "竜が隅にいて、桂が玉の前をにらむ。玉のとなりに金を打って詰み。",
+            "ja": "龍が隅にいて、桂が玉の前をにらむ。玉のとなりに金を打って詰み。",
             "en": "The dragon sits in the corner and your knight watches the front. Gold beside the king: mate."
           },
           "board": {
@@ -197,14 +198,26 @@
               },
               "to": "corner"
             }
-          ]
+          ],
+          "board": {
+            "sfen": "5g1nl/4gskb1/5p1pp/6p2/7P1/9/9/2K4R1/9 b - 1",
+            "crop": [
+              6,
+              1,
+              1,
+              6
+            ],
+            "good": [
+              "2c"
+            ]
+          }
         },
         {
           "id": "golds",
           "kind": "question",
           "text": {
-            "ja": "金を二枚持っている？",
-            "en": "Do I have two golds?"
+            "ja": "角が消えて、金を二枚持っている？",
+            "en": "Is the bishop gone, and do I have two golds?"
           },
           "next": [
             {
@@ -230,7 +243,19 @@
             "ja": "歩の支えに金を打ち、もう一枚で決める",
             "en": "Drop one gold by the pawn, finish with the other."
           },
-          "next": []
+          "next": [],
+          "board": {
+            "sfen": "5g1nl/4gsk2/5p2p/6pP1/9/9/9/1K7/9 b 2G 1",
+            "crop": [
+              6,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "G*2c"
+            ]
+          }
         },
         {
           "id": "trade",
@@ -245,7 +270,7 @@
           "id": "corner",
           "kind": "question",
           "text": {
-            "ja": "竜が一段目にいる？",
+            "ja": "龍が一段目にいる？",
             "en": "Is my dragon on the back rank?"
           },
           "next": [
@@ -263,7 +288,22 @@
               },
               "to": "enter"
             }
-          ]
+          ],
+          "board": {
+            "sfen": "5g1nl/4gsk2/5p1p1/6p1+R/9/9/9/1K7/9 b - 1",
+            "crop": [
+              6,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "1d1a"
+            ],
+            "good": [
+              "1a"
+            ]
+          }
         },
         {
           "id": "do-side",
@@ -272,7 +312,19 @@
             "ja": "桂を玉の前に利かせ、金を打つ",
             "en": "Aim a knight at the front, then drop a gold."
           },
-          "next": []
+          "next": [],
+          "board": {
+            "sfen": "5g1n+R/4gsk2/5p1pp/6p2/5N3/9/9/1K7/9 b G 1",
+            "crop": [
+              6,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "G*2b"
+            ]
+          }
         },
         {
           "id": "enter",

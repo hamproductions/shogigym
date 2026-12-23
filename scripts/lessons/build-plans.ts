@@ -18,7 +18,14 @@ type Branch = {
   detect: string[]
   practise: string
 }
-type Plan = { id: string; goal: Text; insight: Text; build: { at: At; steps: Text[] }; branches: Branch[]; mistakes: { do: Text; because: Text }[] }
+type Plan = {
+  id: string
+  goal: Text
+  insight: Text
+  build: { at: At; steps: Text[] }
+  branches: Branch[]
+  mistakes: { do: Text; instead: Text; because: Text }[]
+}
 type Node = { sfen: string; branches: { usi: string; kind: string; child?: Node }[] }
 type Course = { id: string; mySide: string; userSide?: string; myStrategy: string; root: Node }
 
@@ -168,9 +175,12 @@ for (const file of readdirSync(IN).filter((name) => name.endsWith('.json'))) {
   if (plan.branches.length < 4 || plan.branches.length > 9) fail(plan.id, `${plan.branches.length} branches; use 4 to 9`)
   if (plan.branches.at(-1)?.detect.length) fail(plan.id, 'the last branch is the "nothing special" case and detects nothing')
   if (plan.mistakes.length < 2 || plan.mistakes.length > 4) fail(plan.id, 'needs 2 to 4 mistakes')
-  plan.mistakes.forEach(
-    (mistake, i) => (text(mistake.do, `${plan.id} mistake ${i + 1}`, { ja: 40, en: 90 }), text(mistake.because, `${plan.id} mistake ${i + 1}`)),
-  )
+  plan.mistakes.forEach((mistake, i) => {
+    const where = `${plan.id} mistake ${i + 1}`
+    text(mistake.do, where, { ja: 40, en: 90 })
+    text(mistake.instead, `${where} instead`, { ja: 40, en: 90 })
+    text(mistake.because, where)
+  })
   const built = {
     ...plan,
     build: { steps: plan.build.steps, ...place(plan.build.at, `${plan.id} build`)?.position },

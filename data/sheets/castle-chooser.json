@@ -7,14 +7,14 @@
     "en": "Which castle should I build?"
   },
   "remember": {
-    "ja": "飛を振ったら美濃。振らないなら相手の飛を見る",
+    "ja": "飛車を左へ動かしたら美濃。動かさないなら相手の飛車を見る",
     "en": "Rook moved left? Mino. Rook at home? Look at their rook"
   },
   "blocks": [
     {
       "kind": "flow",
       "title": {
-        "ja": "飛の場所で決める",
+        "ja": "飛車の場所で決める",
         "en": "Let the rooks decide"
       },
       "start": "mine",
@@ -23,7 +23,7 @@
           "id": "mine",
           "kind": "question",
           "text": {
-            "ja": "自分の飛はどこで戦う？",
+            "ja": "自分の飛車はどこで戦う？",
             "en": "Where will my rook fight?"
           },
           "board": {
@@ -45,7 +45,7 @@
                 "ja": "左へ動かす",
                 "en": "It moves left"
               },
-              "to": "mino"
+              "to": "both"
             },
             {
               "label": {
@@ -53,6 +53,42 @@
                 "en": "It stays right"
               },
               "to": "theirs"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "kind": "question",
+          "text": {
+            "ja": "相手の飛車も横へ動いた？",
+            "en": "Has their rook moved across too?"
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/1pppp2pp/p4pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+            "crop": [
+              8,
+              1,
+              3,
+              5
+            ],
+            "theirs": [
+              "8b4b"
+            ]
+          },
+          "next": [
+            {
+              "label": {
+                "ja": "いいえ",
+                "en": "No"
+              },
+              "to": "mino"
+            },
+            {
+              "label": {
+                "ja": "はい",
+                "en": "Yes"
+              },
+              "to": "golds"
             }
           ]
         },
@@ -81,10 +117,34 @@
           "next": []
         },
         {
+          "id": "golds",
+          "kind": "do",
+          "text": {
+            "ja": "金を二枚並べる囲い。上からの攻めに強い。",
+            "en": "Two golds side by side. It holds against attacks from above."
+          },
+          "board": {
+            "sfen": "ln5nl/1skgg2b1/ppppps2p/5prp1/9/1RPP5/P1BSPPPPP/4GGKS1/LN5NL b Pp 1",
+            "crop": [
+              6,
+              5,
+              1,
+              9
+            ],
+            "good": [
+              "3h",
+              "2h",
+              "4h",
+              "5h"
+            ]
+          },
+          "next": []
+        },
+        {
           "id": "theirs",
           "kind": "question",
           "text": {
-            "ja": "相手の飛はどこにいる？",
+            "ja": "相手の飛車はどこにいる？",
             "en": "Where is their rook?"
           },
           "board": {

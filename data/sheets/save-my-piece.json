@@ -23,8 +23,8 @@
           "id": "take",
           "kind": "question",
           "text": {
-            "ja": "ねらってきた駒を、ただで取れる？",
-            "en": "Can I take the attacker for free?"
+            "ja": "ねらってきた駒を、損せずに取れる？",
+            "en": "Can I take the attacker without losing out?"
           },
           "board": {
             "sfen": "9/7k1/6pp1/9/9/5s3/1PP2P3/2G6/1K7 b - 1",
@@ -72,8 +72,8 @@
           "id": "run",
           "kind": "question",
           "text": {
-            "ja": "逃げながら、相手の駒を取るかねらえる？",
-            "en": "Can I run and take or attack something?"
+            "ja": "取られないマスへ逃げられる？",
+            "en": "Can it move to a square where nothing takes it?"
           },
           "board": {
             "sfen": "5k3/1r4g2/3p1p3/4p1p2/4B4/9/1PP6/2G6/1K7 b - 1",
@@ -112,8 +112,8 @@
           "id": "do-run",
           "kind": "do",
           "text": {
-            "ja": "その場所へ逃げる。相手は次に困る",
-            "en": "Run there. Now they have the problem."
+            "ja": "そこへ逃げる。駒を取れるマスなら一番よい",
+            "en": "Go there. Best is a square where it takes or attacks something."
           },
           "next": []
         },
@@ -121,11 +121,11 @@
           "id": "guard",
           "kind": "question",
           "text": {
-            "ja": "ほかの駒で守れる？取られたら取り返す",
-            "en": "Can another piece guard it, so I can take back?"
+            "ja": "守れる？相手の駒と同じか安い駒のときだけ",
+            "en": "Can I guard it, and is it worth no more than the attacker?"
           },
           "board": {
-            "sfen": "9/4r2k1/6pp1/9/9/4S4/1PP6/2G6/1K7 b - 1",
+            "sfen": "9/7k1/6pp1/4r4/9/4S4/1PP6/2G6/1K7 b - 1",
             "crop": [
               8,
               4,
@@ -137,6 +137,9 @@
             ],
             "good": [
               "5f"
+            ],
+            "theirs": [
+              "5d5f"
             ]
           },
           "next": [
@@ -160,8 +163,8 @@
           "id": "do-guard",
           "kind": "do",
           "text": {
-            "ja": "守る。同じ価値か、安い駒なら十分",
-            "en": "Guard it. That is enough if it is worth no more than the attacker."
+            "ja": "守る。取られたら取り返す",
+            "en": "Guard it. If they take, you take back."
           },
           "next": []
         },
@@ -173,7 +176,7 @@
             "en": "Is it a rook, bishop or lance I can block with a pawn?"
           },
           "board": {
-            "sfen": "9/4r2k1/6pp1/9/9/9/1PP6/2G1G4/1K7 b P 1",
+            "sfen": "9/7k1/6pp1/9/4r4/9/1PP6/2G1G4/1K7 b P 1",
             "crop": [
               7,
               5,
@@ -185,6 +188,9 @@
             ],
             "good": [
               "5h"
+            ],
+            "theirs": [
+              "5e5h"
             ]
           },
           "next": [
@@ -221,7 +227,7 @@
             "en": "Can I attack something bigger instead?"
           },
           "board": {
-            "sfen": "7n1/7k1/5pr2/9/4p1P2/4S4/1PP6/2G6/1K7 b - 1",
+            "sfen": "7n1/6sk1/3p1prpp/9/4p1P2/4N1L2/PPPP1P1PP/1KG4R1/9 b - 1",
             "crop": [
               6,
               2,
@@ -236,7 +242,8 @@
             ],
             "good": [
               "3c"
-            ]
+            ],
+            "answer": "3e3d"
           },
           "next": [
             {
@@ -259,8 +266,8 @@
           "id": "do-bigger",
           "kind": "do",
           "text": {
-            "ja": "ねらい返す。銀と飛車の交換なら得",
-            "en": "Hit back. A silver for a rook is a good trade."
+            "ja": "ねらい返す。桂と飛車の交換なら得",
+            "en": "Hit back. A knight for a rook is a good trade."
           },
           "next": []
         },
@@ -268,7 +275,7 @@
           "id": "let-go",
           "kind": "stop",
           "text": {
-            "ja": "あきらめて、別の場所で得をする手をさす",
+            "ja": "あきらめて、別の場所で得をする手を指す",
             "en": "Let it go. Make a useful move somewhere else."
           },
           "next": []

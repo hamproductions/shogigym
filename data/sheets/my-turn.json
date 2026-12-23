@@ -23,8 +23,8 @@
           "id": "check",
           "kind": "question",
           "text": {
-            "ja": "自分の玉が王手されている？",
-            "en": "Is my king in check?"
+            "ja": "王手：自分の玉がねらわれている？",
+            "en": "Check: is my king attacked?"
           },
           "board": {
             "sfen": "7k1/9/7p1/9/4r4/9/3P1PB2/9/3GK4 b - 1",
@@ -59,8 +59,8 @@
           "id": "escape",
           "kind": "do",
           "text": {
-            "ja": "王手の駒を取る。無理なら玉を逃がす。",
-            "en": "Take the checking piece. If you cannot, move the king."
+            "ja": "まず取る。だめなら逃げるか、間に駒を入れる。",
+            "en": "Take it if you can. If not, move the king or put a piece in between."
           },
           "board": {
             "sfen": "7k1/9/7p1/9/4r4/9/3P1PB2/9/3GK4 b - 1",
@@ -81,8 +81,8 @@
           "id": "mate",
           "kind": "question",
           "text": {
-            "ja": "次の１手で相手の玉が詰む？",
-            "en": "Can I mate their king with one move?"
+            "ja": "詰み：次の１手で勝てる？",
+            "en": "Mate: can I win with one move?"
           },
           "board": {
             "sfen": "2s1k4/9/2p1PG3/9/9/9/9/9/1K7 b - 1",
@@ -139,8 +139,8 @@
           "id": "danger",
           "kind": "question",
           "text": {
-            "ja": "自分の駒がねらわれている？",
-            "en": "Is one of my pieces attacked?"
+            "ja": "危ない駒：自分の駒がねらわれている？",
+            "en": "Danger: is one of my pieces attacked?"
           },
           "board": {
             "sfen": "l6k1/9/7p1/1p7/9/1PpP5/P1B6/3KG4/9 b - 1",
@@ -175,8 +175,8 @@
           "id": "save",
           "kind": "do",
           "text": {
-            "ja": "いちばん高い駒を、安全なマスへ。",
-            "en": "Move the most valuable one to a safe square."
+            "ja": "取れるなら取る。だめなら玉、高い駒の順に逃がす。",
+            "en": "Take the attacker, or move the king or your best piece to safety."
           },
           "board": {
             "sfen": "l6k1/9/7p1/1p7/9/1PpP5/P1B6/3KG4/9 b - 1",
@@ -197,8 +197,8 @@
           "id": "free",
           "kind": "question",
           "text": {
-            "ja": "ただで取れる駒がある？",
-            "en": "Can I take something for free?"
+            "ja": "ただの駒：ただで取れる駒がある？",
+            "en": "Free piece: can I take something for nothing?"
           },
           "board": {
             "sfen": "2g6/2k6/4p1p2/5s3/9/9/1P2P1P2/5R3/1K7 b - 1",
@@ -255,8 +255,8 @@
           "id": "wake",
           "kind": "do",
           "text": {
-            "ja": "動いていない駒を１枚、前へ。",
-            "en": "Pick one piece that has not moved and step it up."
+            "ja": "眠る駒：まだ動いていない駒を１枚、前へ。",
+            "en": "Sleeping piece: move one that has not moved yet."
           },
           "board": {
             "sfen": "lnsg1gsnl/2k2r3/ppppp1bpp/5pp2/7P1/2P6/PP1PPPP1P/1BK1G2R1/LNSG2SNL b - 1",
