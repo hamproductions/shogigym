@@ -55,6 +55,8 @@ SFEN
 
 For an actual claim, feed the exact relevant before/after positions and legal alternatives. Compare perspectives correctly: after the side-to-move flips, negate its score before comparing. The main-line diagnostics use `score(before) + score(after)` for that reason. Do not treat this formula across arbitrary same-turn positions as a mover loss.
 
+When judging many moves, treat a short search as a filter only. Search every position at 400 ms, repeat the moves that lose more than 300 at 900 ms, and settle what still loses more than 350 at 4 s. Many flags disappear at the longer search. Leave out moves inside a line that is meant to be a mistake. If the asked move is not the best one, first check whether the position has a better move that belongs to another plan; changing the position is often the right repair.
+
 Record engine/package identity, SFENs and move prefixes, Threads/Hash, search budget, output, and score perspective. If a short search leaves a material claim or recommendation uncertain, run a targeted larger bounded search or inspect raw USI output/PV with the existing engine integration. Replay a captured PV legally. Longer search or engine agreement still does not certify strategic optimality or a complete mate/hisshi proof.
 
 Investigate the exact move responsible for a loss. A later mistaken recapture does not by itself prove that the initial move loses that material; compare the legal continuation that avoids it before retaining a mistake label.

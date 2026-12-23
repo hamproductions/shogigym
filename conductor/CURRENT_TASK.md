@@ -1,6 +1,6 @@
 # Current task: daily training, active lessons, less clutter, faster start
 
-Started 2026-12-22. Checkout `~/code/shogigym-daily`, branch `feat/daily-training`, base `origin/main` 87f4629. The dirty checkout `~/code/joseki-practice` is untouched; its content is already in `origin/main` except old handoff documents.
+Status: **done and deployed** (2026-12-22 to 2026-12-23). Everything is on `main` and live at https://hamproductions.github.io/shogigym/. The work checkout is removed; start from a new worktree of `origin/main`, because `~/code/joseki-practice` holds the owner's uncommitted changes and an old `main`.
 
 ## Requirements
 
@@ -50,7 +50,18 @@ The day changes at 04:00 local time. Data: `joseki-practice:daily:v1` (log and g
 - Lesson moves: every move the stronger model rejected is settled (53, then 12, then the last 8). The moves changed by that last repair were judged again at 4 s: 0 over the limit. `bougin-middlegame` chapter 2 now attacks the edge after Gote starts to castle, because the old position had a better move than the one it asked for. A few moves remain slightly over the limit (tesuji-bishop 5, tutorial-yoko-85hi 1 to 3, the lance drop in bougin-middlegame 4, whose text says Gote stands better).
 - Independent review round 2: 8 confirmed findings, all fixed.
 - Final production build checked in the browser: daily session 10/10 on desktop and phone width, 20 flowcharts with 144 branches, AI game with coach, pasted 130-move game with review, return from flowcharts to a running game. Lint, format and types are clean.
-- Not checked: a real phone or tablet.
 - Shipped 2026-12-23 on `main` and deployed to https://hamproductions.github.io/shogigym/. Checked on the live site: daily session 10/10, an AI game, 20 flowcharts with all 144 branches and a pasted 130-move game at phone size, a first visit with an empty browser, the reworked `bougin-middlegame` chapter 2 to its end without clipping, and six reloads in a row with the page between 403 and 737 MB (peak 915 MB, 154 MB when idle).
-- `~/code/shogigym-coach` is merged into this checkout and can be removed by its owner.
-- Owner decision: idle animation of the seated characters runs at 60 fps and uses about 23% of a core; 30 fps would reduce it but changes the look.
+- First load, live site: touch phone emulation plays a move, a move made before the 3D board is ready is kept, home, lessons and tsume open with the network off.
+
+## Open
+
+| Item | Who | Note |
+| --- | --- | --- |
+| Open the site once on a real phone, Safari included | Owner | Only emulated phones in Chromium were used |
+| `~/code/shogigym-coach`, 1.4 GB | Owner | Uncommitted changes of the coaching work. Every file also exists on `main`; 174 differ because `main` moved on |
+| `~/code/joseki-practice` | Owner | Uncommitted changes and two local commits (23bf05e, 89ce61b) that were never pushed. Their content is on `main` in another form, except old handoff documents (checked 2026-12-22) |
+| Idle animation of the characters: 60 to 30 fps saves part of the 23% of a core it uses, but changes the look | Owner | Not changed |
+| Other piece and board styles still wait for the 3D board on the first load | Next task, if wanted | Their pictures would have to be stored after the first visit, as the flat board already does |
+| Moves slightly weaker than the engine's choice: tesuji-bishop 5, tutorial-yoko-85hi 1 to 3, bougin-middlegame 4 | Next lesson task | Small losses, texts are correct |
+
+First next action: `git -C ~/code/joseki-practice fetch origin && git -C ~/code/joseki-practice worktree add ~/code/shogigym-<topic> -b <type>/<topic> origin/main`, then `bun install` there, and link `.cache/reference` and `.cache/curriculum-source` from `~/code/joseki-practice/.cache` before running the lesson originality check. Rules are in `CLAUDE.md` (Product direction, 3D rendering), lessons in `docs/lessons.md`, first load in `docs/performance/first-load.md`.
