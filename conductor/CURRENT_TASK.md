@@ -38,9 +38,9 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 03:30)
+## State (2026-12-24 04:05)
 
-Six releases are live (`main` at 9aff7d0). The sixth carries the corrections of the strategy and tactics reader and most of the first joseki reader.
+Seven releases are live (`main` at 1683d75). The seventh carries all corrections of the readers and accepts the best move at 12 more places.
 
 | Track | State |
 | --- | --- |
@@ -60,13 +60,13 @@ How the work is organised:
 
 ## Next action
 
-1. Release seven (`.cache/swarm/RELEASE.md`), after freeing disk space: all corrections of both joseki readers, 龍 instead of 竜 (only the term 一間竜 stays), and the best move accepted at 12 more places.
-2. Click through the rebuilt lessons at phone size.
+1. Release eight (`.cache/swarm/RELEASE.md`): the phone fix below. Then open the live site once at phone size.
 
 Done on 2026-12-24:
 
 - Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it. Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
 - All 471 chapters of the 58 rebuilt units played in a browser at desktop size, no page error.
+- Phone size (390 x 844): the button bar covered the explanation after a solved task and under longer texts. Fixed in `LessonGuide.tsx` and `TaskCard.tsx`. All 471 chapters played on the fixed version: 3,982 steps, no error, no covered text except at chapter ends, where only the result card below the text needs a scroll.
 
 ## Before shipping
 
