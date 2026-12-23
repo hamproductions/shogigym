@@ -450,7 +450,7 @@ export default {
           4: '△５二金右と玉のまわりを固めましたが、３四の歩はそのままです。',
           5: '▲３四馬と、二枚目の歩も取ります。この歩を守る駒がいないので、安心して取れます。',
           6: '△３二金と、近くの歩をまとめて守りました。',
-          7: '▲５六馬と自陣まで帰ります。近くの歩は守られたので、欲張りません。中央の馬は攻めにも守りにも使えます。',
+          7: '▲５六馬と引きます。残りの歩には守りが付いたので、ここで満足します。真ん中に馬がいれば、敵陣にも自分の玉の近くにもすぐ行けます。',
         },
         notesEn: {
           0: '△9四歩 answers neither of Sente’s two threats.',
@@ -460,7 +460,7 @@ export default {
           4: '△5二金右 strengthens the king’s guard but leaves the pawn on 3d alone.',
           5: '▲3四馬 takes a second pawn. Nothing guards it, so this is safe.',
           6: '△3二金 guards the nearby pawns together.',
-          7: '▲5六馬 comes all the way home. The nearby pawns are guarded now, so Sente does not get greedy. A horse in the center helps in both attack and defense.',
+          7: '▲5六馬 drops back. The remaining pawns are guarded now, so two are enough. From the middle the horse can reach Gote’s camp or its own king quickly.',
         },
         asks: {
           1: 'どちらの歩も取れます。取ったあと、自分の駒がより強くなるほうを選んでください。',

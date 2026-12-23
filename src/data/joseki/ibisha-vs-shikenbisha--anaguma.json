@@ -19,8 +19,8 @@
    "en": "When your king reaches the corner, close the square diagonally in front of it with a silver at once, then support the silver with a gold. A cornered king has few places to run, so it is weakest before the lid is on."
   },
   {
-   "ja": "自分の玉が遠くて固いときに歩がぶつかったら、受け身にならず取って戦います。同じように駒を交換しても、先に玉が危なくなるのは相手です。",
-   "en": "When pawns meet and your king is far away and solid, take and fight instead of sitting back. If equal pieces are exchanged, the other king is the first to be in danger."
+   "ja": "自分の玉が固いときは、相手の駒が歩の前に出てきたら、まず取れないかを見ます。同じように駒を交換しても、先に玉が危なくなるのは相手です。",
+   "en": "When your king is solid and an enemy piece steps in front of your pawn, first look whether you can take it. If equal pieces are exchanged, the other king is the first to be in danger."
   }
  ],
  "goalSfen": "l2g3nl/1ks2r3/ppng1sbpp/2ppppp2/7P1/P1P1P4/1PBPSPP1P/LS2G2R1/KNG4NL b - 1",
@@ -33,6 +33,10 @@
    {
     "usi": "2g2f",
     "kind": "main",
+    "note": "▲２六歩で、飛車の前の歩を進めます。この飛車を右に置いたまま戦うのが「居飛車」です。",
+    "noteEn": "▲2六歩 advances the pawn in front of the rook. Keeping the rook on this side is called Static Rook.",
+    "ask": "飛車を今いる筋のまま使います。前へ進めるように、最初にどこを動かしますか？",
+    "askEn": "You want to use your rook on the file where it stands. What do you move first to give it room?",
     "child": {
      "id": "n_0",
      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL w - 1",
@@ -47,6 +51,8 @@
          {
           "usi": "7g7f",
           "kind": "main",
+          "note": "▲７六歩で角の道を開けます。後で角が７七へ上がれば、玉の通り道もできます。",
+          "noteEn": "▲7六歩 opens the bishop’s line. When the bishop later steps to 7g, the king gets a path as well.",
           "child": {
            "id": "n_2",
            "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL w - 1",
@@ -63,6 +69,8 @@
                {
                 "usi": "2f2e",
                 "kind": "main",
+                "note": "▲２五歩で、次に２四での歩の交換を見せます。後手は角を３三へ上げて受けることになります。",
+                "noteEn": "▲2五歩 threatens a pawn trade on 2d, so Gote will need the bishop on 3c.",
                 "child": {
                  "id": "n_4",
                  "sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL w - 1",
@@ -90,8 +98,10 @@
                         {
                          "usi": "2b3c",
                          "kind": "main",
+                         "note": "△３三角で２四を守りました。ここで▲２四歩から交換しに行くと、飛車が角に取られます。",
+                         "noteEn": "△3三角 guards 2d. If Sente now tries to trade pawns there, the bishop takes the rook.",
                          "child": {
-                          "id": "n_7",
+                          "id": "nb0_0",
                           "sfen": "lnsgkgsnl/5r3/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/7R1/LNSGKGSNL b - 1",
                           "branches": [
                            {
@@ -100,14 +110,14 @@
                             "note": "▲６八玉から左の隅を目指します。７八、８八と一つずつ進みます。",
                             "noteEn": "▲6八玉 starts for the corner, one square at a time through 7h and 8h.",
                             "child": {
-                             "id": "n_8",
+                             "id": "nb0b0_0",
                              "sfen": "lnsgkgsnl/5r3/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/3K3R1/LNSG1GSNL w - 1",
                              "branches": [
                               {
                                "usi": "3a3b",
                                "kind": "main",
                                "child": {
-                                "id": "n_9",
+                                "id": "nb0b0_1",
                                 "sfen": "lnsgkg1nl/5rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/3K3R1/LNSG1GSNL b - 1",
                                 "branches": [
                                  {
@@ -116,14 +126,14 @@
                                   "note": "▲７八玉と進みました。ここで止まれば急戦の形、さらに進めば穴熊です。",
                                   "noteEn": "▲7八玉 continues. Stopping here suits a quick attack; going on leads to the Anaguma.",
                                   "child": {
-                                   "id": "n_10",
+                                   "id": "nb0b0_2",
                                    "sfen": "lnsgkg1nl/5rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/2K4R1/LNSG1GSNL w - 1",
                                    "branches": [
                                     {
                                      "usi": "5a6b",
                                      "kind": "main",
                                      "child": {
-                                      "id": "n_11",
+                                      "id": "nb0b0_3",
                                       "sfen": "lnsg1g1nl/3k1rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/2K4R1/LNSG1GSNL b - 1",
                                       "branches": [
                                        {
@@ -134,14 +144,14 @@
                                         "ask": "玉を隅まで入れるつもりです。そこに今いる駒を、一段だけ前へ動かしてください。",
                                         "askEn": "You intend to put the king in the corner. Move the piece now standing there forward one step.",
                                         "child": {
-                                         "id": "n_12",
+                                         "id": "nb0b0_4",
                                          "sfen": "lnsg1g1nl/3k1rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/L1K4R1/1NSG1GSNL w - 1",
                                          "branches": [
                                           {
                                            "usi": "7a7b",
                                            "kind": "main",
                                            "child": {
-                                            "id": "n_13",
+                                            "id": "nb0b0_5",
                                             "sfen": "ln1g1g1nl/2sk1rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/L1K4R1/1NSG1GSNL b - 1",
                                             "branches": [
                                              {
@@ -150,14 +160,14 @@
                                               "note": "▲８八玉と隅の手前まで来ました。",
                                               "noteEn": "▲8八玉 stands one step from the corner.",
                                               "child": {
-                                               "id": "n_14",
+                                               "id": "nb0b0_6",
                                                "sfen": "ln1g1g1nl/2sk1rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/LK5R1/1NSG1GSNL w - 1",
                                                "branches": [
                                                 {
                                                  "usi": "6b7a",
                                                  "kind": "main",
                                                  "child": {
-                                                  "id": "n_15",
+                                                  "id": "nb0b0_7",
                                                   "sfen": "lnkg1g1nl/2s2rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/LK5R1/1NSG1GSNL b - 1",
                                                   "branches": [
                                                    {
@@ -166,14 +176,14 @@
                                                     "note": "▲９九玉で最も遠い場所に入りました。ただし、まだ周りに守りの金銀がいません。",
                                                     "noteEn": "▲9九玉 reaches the farthest square, but no gold or silver stands beside it yet.",
                                                     "child": {
-                                                     "id": "n_16",
+                                                     "id": "nb0b0_8",
                                                      "sfen": "lnkg1g1nl/2s2rs2/ppppp1bpp/5pp2/7P1/2P6/PPBPPPP1P/L6R1/KNSG1GSNL w - 1",
                                                      "branches": [
                                                       {
                                                        "usi": "6c6d",
                                                        "kind": "main",
                                                        "child": {
-                                                        "id": "n_17",
+                                                        "id": "nb0b0_9",
                                                         "sfen": "lnkg1g1nl/2s2rs2/ppp1p1bpp/3p1pp2/7P1/2P6/PPBPPPP1P/L6R1/KNSG1GSNL b - 1",
                                                         "branches": [
                                                          {
@@ -184,7 +194,7 @@
                                                           "ask": "玉は隅に入りましたが、斜め前がまだ開いています。近くの駒でふたをしてください。",
                                                           "askEn": "The king is in the corner, but the square diagonally in front of it is open. Close the lid with a nearby piece.",
                                                           "child": {
-                                                           "id": "n_18",
+                                                           "id": "nb0b0_10",
                                                            "sfen": "lnkg1g1nl/2s2rs2/ppp1p1bpp/3p1pp2/7P1/2P6/PPBPPPP1P/LS5R1/KN1G1GSNL w - 1",
                                                            "branches": [
                                                             {
@@ -193,7 +203,7 @@
                                                              "note": "△７四歩で、後手は桂を跳ねて攻める準備をしています。",
                                                              "noteEn": "△7四歩 prepares to develop Gote’s knight for an attack.",
                                                              "child": {
-                                                              "id": "n_19",
+                                                              "id": "nb0b0_11",
                                                               "sfen": "lnkg1g1nl/2s2rs2/pp2p1bpp/2pp1pp2/7P1/2P6/PPBPPPP1P/LS5R1/KN1G1GSNL b - 1",
                                                               "branches": [
                                                                {
@@ -201,10 +211,10 @@
                                                                 "kind": "main",
                                                                 "note": "▲７九金で８八の銀を支え、横からの攻めにも備えます。",
                                                                 "noteEn": "▲7九金 supports the silver on 8h and guards against attacks from the side.",
-                                                                "ask": "ふたにした銀を支える駒が必要です。左の金を、玉にも銀にも近い場所へ寄せてください。",
-                                                                "askEn": "The silver on the lid needs support. Bring the left gold close to both king and silver.",
+                                                                "ask": "ふたの駒には、後ろの支えが必要です。玉のすぐ隣で守りにもなる手はどれですか？",
+                                                                "askEn": "The lid needs support from behind. Which move gives it that and also guards the square beside your king?",
                                                                 "child": {
-                                                                 "id": "n_20",
+                                                                 "id": "nb0b0_12",
                                                                  "sfen": "lnkg1g1nl/2s2rs2/pp2p1bpp/2pp1pp2/7P1/2P6/PPBPPPP1P/LS5R1/KNG2GSNL w - 1",
                                                                  "branches": [
                                                                   {
@@ -213,7 +223,7 @@
                                                                    "note": "△４三銀で後手も攻めに使う銀を上げてきました。",
                                                                    "noteEn": "△4三銀 brings up Gote’s attacking silver.",
                                                                    "child": {
-                                                                    "id": "n_21",
+                                                                    "id": "nb0b0_13",
                                                                     "sfen": "lnkg1g1nl/2s2r3/pp2psbpp/2pp1pp2/7P1/2P6/PPBPPPP1P/LS5R1/KNG2GSNL b - 1",
                                                                     "branches": [
                                                                      {
@@ -222,7 +232,7 @@
                                                                       "note": "▲５六歩で５七を空け、右の銀が中央へ出る場所を作ります。",
                                                                       "noteEn": "▲5六歩 frees 5g for the right silver.",
                                                                       "child": {
-                                                                       "id": "n_22",
+                                                                       "id": "nb0b0_14",
                                                                        "sfen": "lnkg1g1nl/2s2r3/pp2psbpp/2pp1pp2/7P1/2P1P4/PPBP1PP1P/LS5R1/KNG2GSNL w - 1",
                                                                        "branches": [
                                                                         {
@@ -231,21 +241,23 @@
                                                                          "note": "△７三桂は６五への跳躍を見せ、７七の角を狙います。",
                                                                          "noteEn": "△7三桂 eyes a jump to 6e that would hit the bishop on 7g.",
                                                                          "child": {
-                                                                          "id": "n_23",
+                                                                          "id": "nb0b0_15",
                                                                           "sfen": "l1kg1g1nl/2s2r3/ppn1psbpp/2pp1pp2/7P1/2P1P4/PPBP1PP1P/LS5R1/KNG2GSNL b - 1",
                                                                           "branches": [
                                                                            {
                                                                             "usi": "3i4h",
                                                                             "kind": "main",
+                                                                            "note": "▲４八銀で右の銀を動かします。この銀は囲いに入れず、中央の守りに使います。",
+                                                                            "noteEn": "▲4八銀 develops the right silver. It stays out of the castle and will guard the center.",
                                                                             "child": {
-                                                                             "id": "n_24",
+                                                                             "id": "nb0b0_16",
                                                                              "sfen": "l1kg1g1nl/2s2r3/ppn1psbpp/2pp1pp2/7P1/2P1P4/PPBP1PP1P/LS3S1R1/KNG2G1NL w - 1",
                                                                              "branches": [
                                                                               {
                                                                                "usi": "5c5d",
                                                                                "kind": "main",
                                                                                "child": {
-                                                                                "id": "n_25",
+                                                                                "id": "nb0b0b0_0",
                                                                                 "sfen": "l1kg1g1nl/2s2r3/ppn2sbpp/2ppppp2/7P1/2P1P4/PPBP1PP1P/LS3S1R1/KNG2G1NL b - 1",
                                                                                 "branches": [
                                                                                  {
@@ -254,14 +266,14 @@
                                                                                   "note": "▲５八金で中央を守ります。囲いに寄せすぎず、後手の攻めを正面で受ける駒です。",
                                                                                   "noteEn": "▲5八金 guards the center. It stays out of the castle to meet Gote’s attack head-on.",
                                                                                   "child": {
-                                                                                   "id": "n_26",
+                                                                                   "id": "nb0b0b0_1",
                                                                                    "sfen": "l1kg1g1nl/2s2r3/ppn2sbpp/2ppppp2/7P1/2P1P4/PPBP1PP1P/LS2GS1R1/KNG4NL w - 1",
                                                                                    "branches": [
                                                                                     {
                                                                                      "usi": "7a8b",
                                                                                      "kind": "main",
                                                                                      "child": {
-                                                                                      "id": "n_27",
+                                                                                      "id": "nb0b0b0_2",
                                                                                       "sfen": "l2g1g1nl/1ks2r3/ppn2sbpp/2ppppp2/7P1/2P1P4/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
                                                                                       "branches": [
                                                                                        {
@@ -272,21 +284,23 @@
                                                                                         "ask": "玉の周りは固まりました。後手が４筋や中央から動く前に、右側の駒をその受けに参加させてください。",
                                                                                         "askEn": "The king is secure. Before Gote moves on the fourth file or center, bring a piece from the right to help there.",
                                                                                         "child": {
-                                                                                         "id": "n_28",
+                                                                                         "id": "nb0b0b0_3",
                                                                                          "sfen": "l2g1g1nl/1ks2r3/ppn2sbpp/2ppppp2/7P1/2P1P4/PPBPSPP1P/LS2G2R1/KNG4NL w - 1",
                                                                                          "branches": [
                                                                                           {
                                                                                            "usi": "4a5b",
                                                                                            "kind": "main",
                                                                                            "child": {
-                                                                                            "id": "n_29",
+                                                                                            "id": "nb0b0b0_4",
                                                                                             "sfen": "l2g3nl/1ks1gr3/ppn2sbpp/2ppppp2/7P1/2P1P4/PPBPSPP1P/LS2G2R1/KNG4NL b - 1",
                                                                                             "branches": [
                                                                                              {
                                                                                               "usi": "9g9f",
                                                                                               "kind": "main",
+                                                                                              "note": "▲９六歩で端に余裕を作ります。香が９八にいるので、９筋から攻められても受けやすくなります。",
+                                                                                              "noteEn": "▲9六歩 makes room on the edge. With the lance on 9h it helps against an attack there.",
                                                                                               "child": {
-                                                                                               "id": "n_30",
+                                                                                               "id": "nb0b0b0_5",
                                                                                                "sfen": "l2g3nl/1ks1gr3/ppn2sbpp/2ppppp2/7P1/P1P1P4/1PBPSPP1P/LS2G2R1/KNG4NL w - 1",
                                                                                                "branches": [
                                                                                                 {
@@ -295,16 +309,16 @@
                                                                                                  "note": "△６三金で後手は６筋と中央を厚くしました。",
                                                                                                  "noteEn": "△6三金 thickens Gote’s sixth file and center.",
                                                                                                  "child": {
-                                                                                                  "id": "n_31",
+                                                                                                  "id": "nb0b0b0_6",
                                                                                                   "sfen": "l2g3nl/1ks2r3/ppng1sbpp/2ppppp2/7P1/P1P1P4/1PBPSPP1P/LS2G2R1/KNG4NL b - 1",
                                                                                                   "branches": [
                                                                                                    {
                                                                                                     "usi": "4g4f",
                                                                                                     "kind": "alt",
-                                                                                                    "note": "▲４六歩は、次に４五で歩をぶつける準備です。穴熊が堅いうちに、自分から戦いを起こします。",
-                                                                                                    "noteEn": "▲4六歩 prepares contact on 4e, taking the initiative while the castle is solid.",
+                                                                                                    "note": "▲４六歩は、次に４五で歩をぶつける準備です。玉が固いうちに、自分から戦いを起こします。",
+                                                                                                    "noteEn": "▲4六歩 prepares contact on 4e. The king is solid, so Sente can start the fight.",
                                                                                                     "child": {
-                                                                                                     "id": "nb0_0",
+                                                                                                     "id": "nb0b0b0b0_0",
                                                                                                      "sfen": "l2g3nl/1ks2r3/ppng1sbpp/2ppppp2/7P1/P1P1PP3/1PBPS1P1P/LS2G2R1/KNG4NL w - 1",
                                                                                                      "branches": [
                                                                                                       {
@@ -313,7 +327,7 @@
                                                                                                        "note": "△４五歩と後手から先にぶつけ、同時に角道も開いてきました。",
                                                                                                        "noteEn": "△4五歩 makes contact first and opens the bishops’ diagonal.",
                                                                                                        "child": {
-                                                                                                        "id": "nb0_1",
+                                                                                                        "id": "nb0b0b0b0_1",
                                                                                                         "sfen": "l2g3nl/1ks2r3/ppng1sbpp/2ppp1p2/5p1P1/P1P1PP3/1PBPS1P1P/LS2G2R1/KNG4NL b - 1",
                                                                                                         "branches": [
                                                                                                          {
@@ -322,31 +336,92 @@
                                                                                                           "note": "▲同歩で歩を取ります。角を交換されても、玉が遠いので慌てる必要がありません。",
                                                                                                           "noteEn": "▲同歩 wins the pawn. Even if bishops are traded, Sente’s distant king is in no hurry.",
                                                                                                           "child": {
-                                                                                                           "id": "nb0_2",
+                                                                                                           "id": "nb0b0b0b0_2",
                                                                                                            "sfen": "l2g3nl/1ks2r3/ppng1sbpp/2ppp1p2/5P1P1/P1P1P4/1PBPS1P1P/LS2G2R1/KNG4NL w P 1",
                                                                                                            "branches": [
                                                                                                             {
                                                                                                              "usi": "4c4d",
                                                                                                              "kind": "main",
-                                                                                                             "note": "△４四銀は角道を止め直し、４五の歩を取り返そうとしています。",
-                                                                                                             "noteEn": "△4四銀 closes the diagonal again and aims to regain the pawn on 4e.",
+                                                                                                             "note": "△４四銀は歩を取り返しに来た手ですが、先手の歩のすぐ前に出てしまいました。",
+                                                                                                             "noteEn": "△4四銀 wants the pawn back, but the silver has stepped right in front of Sente’s pawn.",
                                                                                                              "child": {
-                                                                                                              "id": "nb0_3",
+                                                                                                              "id": "nb0b0b0b0_3",
                                                                                                               "sfen": "l2g3nl/1ks2r3/ppng2bpp/2pppsp2/5P1P1/P1P1P4/1PBPS1P1P/LS2G2R1/KNG4NL b P 1",
                                                                                                               "branches": [
                                                                                                                {
                                                                                                                 "usi": "5g4f",
                                                                                                                 "kind": "main",
-                                                                                                                "note": "▲４六銀で４五の歩を支えます。中央に銀を残しておいたので、すぐ応援に行けました。",
-                                                                                                                "noteEn": "▲4六銀 supports the pawn on 4e. Keeping a silver in the center made this quick response possible.",
-                                                                                                                "ask": "取った歩を取り返されそうです。中央に控えていた駒を前へ出し、その歩を支えてください。",
-                                                                                                                "askEn": "Gote is about to regain the pawn. Step forward with the piece waiting in the center and support it.",
+                                                                                                                "note": "▲４六銀でも４五の歩は守れます。ただし▲同歩なら銀をただ同然で取れるので、そちらが大きな得です。",
+                                                                                                                "noteEn": "▲4六銀 does hold the pawn on 4e. But ▲同歩 takes the silver for a pawn, which is far better.",
+                                                                                                                "ask": "歩を取り返しに、相手の駒が目の前まで出てきました。あなたの歩が何に当たっているか見てください。",
+                                                                                                                "askEn": "A piece has come right up to win the pawn back. Look at what your own pawn is attacking.",
                                                                                                                 "child": {
-                                                                                                                 "id": "nb0_4",
+                                                                                                                 "id": "nb0b0b0b0b0_0",
                                                                                                                  "sfen": "l2g3nl/1ks2r3/ppng2bpp/2pppsp2/5P1P1/P1P1PS3/1PBP2P1P/LS2G2R1/KNG4NL w P 1",
                                                                                                                  "branches": [],
-                                                                                                                 "comment": "囲いの駒はそのままでも、右銀は５七から４六へ移りました。先手は歩を一枚持ち、後手銀４四と先手歩４五が向かい合います。自玉の周りと、中央で動いた駒を分けて確認してください。",
-                                                                                                                 "commentEn": "The castle’s pieces stay in place while the right silver moves from 5g to 4f. Sente holds one pawn, with Gote’s silver on 4d facing Sente’s pawn on 4e. Inspect the king’s surroundings separately from the pieces that changed in the center."
+                                                                                                                 "comment": "歩は守れましたが、銀を取る機会は過ぎました。相手の駒が自分の歩の前に来たら、守る手より先に取る手を探します。",
+                                                                                                                 "commentEn": "The pawn is safe, but the chance to win the silver has passed. When a piece lands in front of a pawn, look for the capture before the defense."
+                                                                                                                }
+                                                                                                               },
+                                                                                                               {
+                                                                                                                "usi": "4e4d",
+                                                                                                                "kind": "alt",
+                                                                                                                "note": "▲同歩で銀を取りました。歩一枚で銀が手に入る大きな得です。",
+                                                                                                                "noteEn": "▲同歩 takes the silver. A silver for one pawn is a big gain.",
+                                                                                                                "child": {
+                                                                                                                 "id": "nb0b0b0b0b1_0",
+                                                                                                                 "sfen": "l2g3nl/1ks2r3/ppng2bpp/2pppPp2/7P1/P1P1P4/1PBPS1P1P/LS2G2R1/KNG4NL w SP 1",
+                                                                                                                 "branches": [
+                                                                                                                  {
+                                                                                                                   "usi": "3c4d",
+                                                                                                                   "kind": "main",
+                                                                                                                   "note": "△同角と歩を取り返しました。",
+                                                                                                                   "noteEn": "△同角 takes the pawn back.",
+                                                                                                                   "child": {
+                                                                                                                    "id": "nb0b0b0b0b1_1",
+                                                                                                                    "sfen": "l2g3nl/1ks2r3/ppng3pp/2pppbp2/7P1/P1P1P4/1PBPS1P1P/LS2G2R1/KNG4NL b SPp 1",
+                                                                                                                    "branches": [
+                                                                                                                     {
+                                                                                                                      "usi": "7g4d",
+                                                                                                                      "kind": "main",
+                                                                                                                      "note": "▲同角と角も交換します。駒を得しているときの交換は、得した側に有利です。",
+                                                                                                                      "noteEn": "▲同角 trades the bishops too. When ahead in material, even trades help the side that is ahead.",
+                                                                                                                      "child": {
+                                                                                                                       "id": "nb0b0b0b0b1_2",
+                                                                                                                       "sfen": "l2g3nl/1ks2r3/ppng3pp/2pppBp2/7P1/P1P1P4/1P1PS1P1P/LS2G2R1/KNG4NL w BSPp 1",
+                                                                                                                       "branches": [
+                                                                                                                        {
+                                                                                                                         "usi": "4b4d",
+                                                                                                                         "kind": "main",
+                                                                                                                         "note": "△同飛で飛車が前に出てきました。次は４九へ成り込もうとしています。",
+                                                                                                                         "noteEn": "△同飛 brings the rook forward, aiming to promote on 4i.",
+                                                                                                                         "child": {
+                                                                                                                          "id": "nb0b0b0b0b1_3",
+                                                                                                                          "sfen": "l2g3nl/1ks6/ppng3pp/2ppprp2/7P1/P1P1P4/1P1PS1P1P/LS2G2R1/KNG4NL b BSPbp 1",
+                                                                                                                          "branches": [
+                                                                                                                           {
+                                                                                                                            "usi": "P*4f",
+                                                                                                                            "kind": "main",
+                                                                                                                            "note": "▲４六歩と打って飛車の道を止めます。先手は銀を得したまま、玉も固い形です。",
+                                                                                                                            "noteEn": "▲4六歩 blocks the rook. Sente keeps the extra silver and a solid king.",
+                                                                                                                            "child": {
+                                                                                                                             "id": "nb0b0b0b0b1_4",
+                                                                                                                             "sfen": "l2g3nl/1ks6/ppng3pp/2ppprp2/7P1/P1P1PP3/1P1PS1P1P/LS2G2R1/KNG4NL w BSbp 1",
+                                                                                                                             "branches": [],
+                                                                                                                             "comment": "銀を一枚得しました。持ち駒の角と銀があり、玉も固いので、次は▲６六角と打って飛車を追い、攻めに回ります。",
+                                                                                                                             "commentEn": "Sente is a silver ahead, with a bishop and a silver in hand and a solid king. Next ▲6六角打 can chase the rook and start the attack."
+                                                                                                                            }
+                                                                                                                           }
+                                                                                                                          ]
+                                                                                                                         }
+                                                                                                                        }
+                                                                                                                       ]
+                                                                                                                      }
+                                                                                                                     }
+                                                                                                                    ]
+                                                                                                                   }
+                                                                                                                  }
+                                                                                                                 ]
                                                                                                                 }
                                                                                                                }
                                                                                                               ]
@@ -362,8 +437,8 @@
                                                                                                     }
                                                                                                    }
                                                                                                   ],
-                                                                                                  "comment": "玉９九・香９八・銀８八に金７九が加わっています。金５八と銀５七は中央側です。穴熊という名前だけで守りの駒数を決めつけず、後手の歩４四と飛車４二の動きも見て次を選びます。",
-                                                                                                  "commentEn": "The king on 9i has a lance on 9h, silver on 8h and gold on 7i nearby. The gold on 5h and silver on 5g remain nearer the center. Count the actual guards, and choose the next move with Gote’s pawn on 4d and rook on 4b in view."
+                                                                                                  "comment": "玉は隅に入り、香、銀、金に囲まれました。金５八と銀５七は中央に残り、後手が動く場所へ行けます。次は▲４六歩から自分で戦いを始めるか、▲３六歩と桂の道を開けます。",
+                                                                                                  "commentEn": "The king is in the corner behind a lance, a silver and a gold. The gold on 5h and silver on 5g stay central and can go wherever Gote strikes. Next Sente can start the fight with ▲4六歩 or open a path for the knight with ▲3六歩."
                                                                                                  }
                                                                                                 }
                                                                                                ]
@@ -373,6 +448,233 @@
                                                                                            }
                                                                                           }
                                                                                          ]
+                                                                                        }
+                                                                                       }
+                                                                                      ]
+                                                                                     }
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 }
+                                                                                ]
+                                                                               }
+                                                                              },
+                                                                              {
+                                                                               "usi": "4d4e",
+                                                                               "kind": "alt",
+                                                                               "note": "△４五歩と、早めに角道を開けてきました。角と角が向かい合っています。",
+                                                                               "noteEn": "△4五歩 opens the bishop’s line early. The bishops now face each other.",
+                                                                               "child": {
+                                                                                "id": "nb0b0b1_0",
+                                                                                "sfen": "l1kg1g1nl/2s2r3/ppn1psbpp/2pp2p2/5p1P1/2P1P4/PPBP1PP1P/LS3S1R1/KNG2G1NL b - 1",
+                                                                                "branches": [
+                                                                                 {
+                                                                                  "usi": "7g3c+",
+                                                                                  "kind": "main",
+                                                                                  "note": "▲３三角成と交換します。玉が隅にいるので、角を打ち込まれても王手になりにくい形です。",
+                                                                                  "noteEn": "▲3三角成 trades. With the king in the corner, bishop drops rarely come with check.",
+                                                                                  "child": {
+                                                                                   "id": "nb0b0b1_1",
+                                                                                   "sfen": "l1kg1g1nl/2s2r3/ppn1ps+Bpp/2pp2p2/5p1P1/2P1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL w B 1",
+                                                                                   "branches": [
+                                                                                    {
+                                                                                     "usi": "2a3c",
+                                                                                     "kind": "main",
+                                                                                     "note": "△同桂と取り返しました。２四を守っていた角がいなくなり、２一も空いています。",
+                                                                                     "noteEn": "△同桂 recaptures. The bishop no longer guards 2d, and 2a is empty.",
+                                                                                     "child": {
+                                                                                      "id": "nb0b0b1_2",
+                                                                                      "sfen": "l1kg1g2l/2s2r3/ppn1psnpp/2pp2p2/5p1P1/2P1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL b Bb 1",
+                                                                                      "branches": [
+                                                                                       {
+                                                                                        "usi": "2e2d",
+                                                                                        "kind": "main",
+                                                                                        "note": "▲２四歩と突きます。守りの角が消えた今なら、飛車が前へ出られます。",
+                                                                                        "noteEn": "▲2四歩 strikes. With the guarding bishop gone, the rook can come out.",
+                                                                                        "ask": "角の交換で、２筋を守る駒が減りました。右側の大駒を使うために、最初にどう突きますか？",
+                                                                                        "askEn": "The bishop trade removed a guard from the second file. What push brings your right-side major piece to life?",
+                                                                                        "child": {
+                                                                                         "id": "nb0b0b1_3",
+                                                                                         "sfen": "l1kg1g2l/2s2r3/ppn1psnpp/2pp2pP1/5p3/2P1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL w Bb 1",
+                                                                                         "branches": [
+                                                                                          {
+                                                                                           "usi": "2c2d",
+                                                                                           "kind": "main",
+                                                                                           "note": "△同歩と取ります。",
+                                                                                           "noteEn": "△同歩 takes.",
+                                                                                           "child": {
+                                                                                            "id": "nb0b0b1_4",
+                                                                                            "sfen": "l1kg1g2l/2s2r3/ppn1psn1p/2pp2pp1/5p3/2P1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL b Bbp 1",
+                                                                                            "branches": [
+                                                                                             {
+                                                                                              "usi": "2h2d",
+                                                                                              "kind": "main",
+                                                                                              "note": "▲同飛と出て、次は敵陣に入り、強い駒の「龍」に成る手を見せます。",
+                                                                                              "noteEn": "▲同飛 comes forward and threatens to enter the camp and become a dragon.",
+                                                                                              "child": {
+                                                                                               "id": "nb0b0b1_5",
+                                                                                               "sfen": "l1kg1g2l/2s2r3/ppn1psn1p/2pp2pR1/5p3/2P1P4/PP1P1PP1P/LS3S3/KNG2G1NL w BPbp 1",
+                                                                                               "branches": [
+                                                                                                {
+                                                                                                 "usi": "4a3b",
+                                                                                                 "kind": "main",
+                                                                                                 "note": "△３二金で２三を守りましたが、２一には利いていません。",
+                                                                                                 "noteEn": "△3二金 guards 2c but leaves the way to 2a open.",
+                                                                                                 "child": {
+                                                                                                  "id": "nb0b0b1_6",
+                                                                                                  "sfen": "l1kg4l/2s2rg2/ppn1psn1p/2pp2pR1/5p3/2P1P4/PP1P1PP1P/LS3S3/KNG2G1NL b BPbp 1",
+                                                                                                  "branches": [
+                                                                                                   {
+                                                                                                    "usi": "2d2a+",
+                                                                                                    "kind": "main",
+                                                                                                    "note": "▲２一飛成。桂が跳ねて空いた隅に入り、龍ができました。",
+                                                                                                    "noteEn": "▲2一飛成 enters the corner the knight left and makes a dragon.",
+                                                                                                    "ask": "一つ奥の守りは固められました。桂が跳ねた跡を見てください。どこまで進めますか？",
+                                                                                                    "askEn": "The nearest square is guarded. Look at the spot the knight left behind. How far can you go?",
+                                                                                                    "child": {
+                                                                                                     "id": "nb0b0b1_7",
+                                                                                                     "sfen": "l1kg3+Rl/2s2rg2/ppn1psn1p/2pp2p2/5p3/2P1P4/PP1P1PP1P/LS3S3/KNG2G1NL w BPbp 1",
+                                                                                                     "branches": [],
+                                                                                                     "comment": "龍ができ、先手の玉は隅で安全です。次は１一の香を取り、持ち駒の角を打ち込む場所を探します。△２二角と打たれても▲２三歩と押さえられます。",
+                                                                                                     "commentEn": "Sente has a dragon and a safe king in the corner. Next take the lance on 1a and look for a bishop drop. If △2二角打 shuts the dragon in, ▲2三歩打 hits back."
+                                                                                                    }
+                                                                                                   }
+                                                                                                  ]
+                                                                                                 }
+                                                                                                }
+                                                                                               ]
+                                                                                              }
+                                                                                             }
+                                                                                            ]
+                                                                                           }
+                                                                                          }
+                                                                                         ]
+                                                                                        }
+                                                                                       }
+                                                                                      ]
+                                                                                     }
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 }
+                                                                                ]
+                                                                               }
+                                                                              },
+                                                                              {
+                                                                               "usi": "7c6e",
+                                                                               "kind": "alt",
+                                                                               "note": "△６五桂と、桂が一人で跳ねてきました。７七の角を狙っています。",
+                                                                               "noteEn": "△6五桂 jumps in alone and attacks the bishop on 7g.",
+                                                                               "child": {
+                                                                                "id": "nb0b0b2_0",
+                                                                                "sfen": "l1kg1g1nl/2s2r3/pp2psbpp/2pp1pp2/3n3P1/2P1P4/PPBP1PP1P/LS3S1R1/KNG2G1NL b - 1",
+                                                                                "branches": [
+                                                                                 {
+                                                                                  "usi": "7g8f",
+                                                                                  "kind": "main",
+                                                                                  "note": "▲８六角とよけながら、６四の歩をにらみます。桂は後ろへ戻れません。",
+                                                                                  "noteEn": "▲8六角 dodges and eyes the pawn on 6d. The knight cannot go back.",
+                                                                                  "ask": "大駒が狙われました。逃げるだけでなく、相手の陣地もにらめる場所はどこですか？",
+                                                                                  "askEn": "A big piece is under attack. Where does it escape and also look into Gote’s camp?",
+                                                                                  "child": {
+                                                                                   "id": "nb0b0b2b0_0",
+                                                                                   "sfen": "l1kg1g1nl/2s2r3/pp2psbpp/2pp1pp2/3n3P1/1BP1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL w - 1",
+                                                                                   "branches": [
+                                                                                    {
+                                                                                     "usi": "4c5d",
+                                                                                     "kind": "main",
+                                                                                     "note": "△５四銀で桂を支えに来ました。",
+                                                                                     "noteEn": "△5四銀 comes to support the knight.",
+                                                                                     "child": {
+                                                                                      "id": "nb0b0b2b0_1",
+                                                                                      "sfen": "l1kg1g1nl/2s2r3/pp2p1bpp/2ppspp2/3n3P1/1BP1P4/PP1P1PP1P/LS3S1R1/KNG2G1NL b - 1",
+                                                                                      "branches": [
+                                                                                       {
+                                                                                        "usi": "6g6f",
+                                                                                        "kind": "main",
+                                                                                        "note": "▲６六歩と突いて桂に当てます。桂は斜め前の決まった場所にしか進めないので、逃げられません。",
+                                                                                        "noteEn": "▲6六歩 attacks the knight. It can only jump forward, and it has no safe landing square.",
+                                                                                        "ask": "跳ねてきた駒は後ろへ戻れません。いちばん安い駒でつかまえるにはどうしますか？",
+                                                                                        "askEn": "The piece that jumped in cannot go back. How do you catch it with your cheapest piece?",
+                                                                                        "child": {
+                                                                                         "id": "nb0b0b2b0_2",
+                                                                                         "sfen": "l1kg1g1nl/2s2r3/pp2p1bpp/2ppspp2/3n3P1/1BPPP4/PP3PP1P/LS3S1R1/KNG2G1NL w - 1",
+                                                                                         "branches": [
+                                                                                          {
+                                                                                           "usi": "4b6b",
+                                                                                           "kind": "main",
+                                                                                           "note": "△６二飛と回り、取られた後に取り返す用意をしました。",
+                                                                                           "noteEn": "△6二飛 swings over, ready to recapture.",
+                                                                                           "child": {
+                                                                                            "id": "nb0b0b2b0_3",
+                                                                                            "sfen": "l1kg1g1nl/2sr5/pp2p1bpp/2ppspp2/3n3P1/1BPPP4/PP3PP1P/LS3S1R1/KNG2G1NL b - 1",
+                                                                                            "branches": [
+                                                                                             {
+                                                                                              "usi": "6f6e",
+                                                                                              "kind": "main",
+                                                                                              "note": "▲６五歩で桂を取りました。歩と桂の交換なら、先手の得です。",
+                                                                                              "noteEn": "▲6五歩 takes the knight. Losing a pawn for it is a good deal.",
+                                                                                              "child": {
+                                                                                               "id": "nb0b0b2b0_4",
+                                                                                               "sfen": "l1kg1g1nl/2sr5/pp2p1bpp/2ppspp2/3P3P1/1BP1P4/PP3PP1P/LS3S1R1/KNG2G1NL w N 1",
+                                                                                               "branches": [
+                                                                                                {
+                                                                                                 "usi": "5d6e",
+                                                                                                 "kind": "main",
+                                                                                                 "note": "△同銀と歩を取り返しましたが、後手は桂を一枚損しています。",
+                                                                                                 "noteEn": "△同銀 regains the pawn, but Gote has given up a knight for it.",
+                                                                                                 "child": {
+                                                                                                  "id": "nb0b0b2b0_5",
+                                                                                                  "sfen": "l1kg1g1nl/2sr5/pp2p1bpp/2pp1pp2/3s3P1/1BP1P4/PP3PP1P/LS3S1R1/KNG2G1NL b Np 1",
+                                                                                                  "branches": [],
+                                                                                                  "comment": "歩と交換で桂を手に入れました。次は▲５八金から▲６七金と上がり、６筋を厚くして銀も追い返します。",
+                                                                                                  "commentEn": "Sente has won a knight for a pawn. Next bring the gold up with ▲5八金 and ▲6七金 to strengthen the sixth file and push the silver back."
+                                                                                                 }
+                                                                                                }
+                                                                                               ]
+                                                                                              }
+                                                                                             }
+                                                                                            ]
+                                                                                           }
+                                                                                          }
+                                                                                         ]
+                                                                                        }
+                                                                                       }
+                                                                                      ]
+                                                                                     }
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                  "usi": "4i5h",
+                                                                                  "kind": "deviation",
+                                                                                  "punishNote": "囲いを急いで▲５八金と上がると、△７七桂成で角を取られます。取り返しても桂一枚なので、大きな損です。相手の桂が跳ねたら、まず何が狙われたかを見ます。",
+                                                                                  "punishNoteEn": "If ▲5八金 carries on with the castle, △7七桂成 takes the bishop. Sente gets only a knight for it. When a knight jumps, check first what it attacks.",
+                                                                                  "child": {
+                                                                                   "id": "nb0b0b2b1_0",
+                                                                                   "sfen": "l1kg1g1nl/2s2r3/pp2psbpp/2pp1pp2/3n3P1/2P1P4/PPBP1PP1P/LS2GS1R1/KNG4NL w - 1",
+                                                                                   "branches": [
+                                                                                    {
+                                                                                     "usi": "6e7g+",
+                                                                                     "kind": "main",
+                                                                                     "note": "△７七桂成で角を取られました。",
+                                                                                     "noteEn": "△7七桂成 takes the bishop.",
+                                                                                     "child": {
+                                                                                      "id": "nb0b0b2b1_1",
+                                                                                      "sfen": "l1kg1g1nl/2s2r3/pp2psbpp/2pp1pp2/7P1/2P1P4/PP+nP1PP1P/LS2GS1R1/KNG4NL b b 1",
+                                                                                      "branches": [
+                                                                                       {
+                                                                                        "usi": "8i7g",
+                                                                                        "kind": "main",
+                                                                                        "note": "▲同桂と取り返しても、角と桂の交換です。",
+                                                                                        "noteEn": "▲同桂 recaptures, but it is a bishop for a knight.",
+                                                                                        "child": {
+                                                                                         "id": "nb0b0b2b1_2",
+                                                                                         "sfen": "l1kg1g1nl/2s2r3/pp2psbpp/2pp1pp2/7P1/2P1P4/PPNP1PP1P/LS2GS1R1/K1G4NL w Nb 1",
+                                                                                         "branches": [],
+                                                                                         "comment": "角を桂と交換してしまいました。囲いの手は、狙われた駒を助けてからでも間に合います。",
+                                                                                         "commentEn": "The bishop went for a knight. The castle can wait until the attacked piece is safe."
                                                                                         }
                                                                                        }
                                                                                       ]
@@ -421,6 +723,132 @@
                                            }
                                           }
                                          ]
+                                        }
+                                       }
+                                      ]
+                                     }
+                                    }
+                                   ]
+                                  }
+                                 }
+                                ]
+                               }
+                              }
+                             ]
+                            }
+                           },
+                           {
+                            "usi": "2e2d",
+                            "kind": "deviation",
+                            "punishNote": "角が３三に上がった後の▲２四歩は間に合いません。△同歩に▲同飛と取ると、３三の角に△同角と飛車を取られます。歩をぶつける前に、角の利きを斜めにたどって確かめます。",
+                            "punishNoteEn": "▲2四歩 is too late once the bishop stands on 3c. After △同歩 ▲同飛 the bishop takes the rook with △同角. Trace the bishop’s diagonal before making contact.",
+                            "child": {
+                             "id": "nb0b1_0",
+                             "sfen": "lnsgkgsnl/5r3/ppppp1bpp/5ppP1/9/2P6/PPBPPPP1P/7R1/LNSGKGSNL w - 1",
+                             "branches": [
+                              {
+                               "usi": "2c2d",
+                               "kind": "main",
+                               "note": "△同歩と取られました。２四には３三の角が利いています。",
+                               "noteEn": "△同歩 takes, and the bishop on 3c covers 2d.",
+                               "child": {
+                                "id": "nb0b1_1",
+                                "sfen": "lnsgkgsnl/5r3/ppppp1b1p/5ppp1/9/2P6/PPBPPPP1P/7R1/LNSGKGSNL b p 1",
+                                "branches": [
+                                 {
+                                  "usi": "2h2d",
+                                  "kind": "main",
+                                  "note": "▲同飛と歩を取り返しましたが、ここは角の通り道です。",
+                                  "noteEn": "▲同飛 regains the pawn but steps onto the bishop’s diagonal.",
+                                  "child": {
+                                   "id": "nb0b1_2",
+                                   "sfen": "lnsgkgsnl/5r3/ppppp1b1p/5ppR1/9/2P6/PPBPPPP1P/9/LNSGKGSNL w Pp 1",
+                                   "branches": [
+                                    {
+                                     "usi": "3c2d",
+                                     "kind": "main",
+                                     "note": "△同角で飛車を取られました。",
+                                     "noteEn": "△同角 takes the rook.",
+                                     "child": {
+                                      "id": "nb0b1_3",
+                                      "sfen": "lnsgkgsnl/5r3/ppppp3p/5ppb1/9/2P6/PPBPPPP1P/9/LNSGKGSNL b Prp 1",
+                                      "branches": [],
+                                      "comment": "飛車を失い、歩一枚では釣り合いません。角が３三にいる間は、先に玉を囲います。",
+                                      "commentEn": "A rook is gone for a single pawn. While the bishop stands on 3c, work on the castle first."
+                                     }
+                                    }
+                                   ]
+                                  }
+                                 }
+                                ]
+                               }
+                              }
+                             ]
+                            }
+                           }
+                          ]
+                         }
+                        },
+                        {
+                         "usi": "3a3b",
+                         "kind": "alt",
+                         "note": "△３二銀は、２四を守る前に銀を動かした手です。３三の角がまだいません。",
+                         "noteEn": "△3二銀 moves a silver before guarding 2d. The bishop is not on 3c yet.",
+                         "child": {
+                          "id": "nb1_0",
+                          "sfen": "lnsgkg1nl/5rsb1/ppppp2pp/5pp2/7P1/2P6/PPBPPPP1P/7R1/LNSGKGSNL b - 1",
+                          "branches": [
+                           {
+                            "usi": "2e2d",
+                            "kind": "main",
+                            "note": "▲２四歩とすぐにぶつけます。２四に後手の駒が利いていないので、飛車が安全に出られます。",
+                            "noteEn": "▲2四歩 strikes at once. No Gote piece covers 2d, so the rook can come out safely.",
+                            "ask": "いつもなら角が守っている場所が、今は空いています。飛車を働かせるチャンスです。どうしますか？",
+                            "askEn": "The square the bishop normally guards is open now. This is the rook’s chance. What do you play?",
+                            "child": {
+                             "id": "nb1_1",
+                             "sfen": "lnsgkg1nl/5rsb1/ppppp2pp/5ppP1/9/2P6/PPBPPPP1P/7R1/LNSGKGSNL w - 1",
+                             "branches": [
+                              {
+                               "usi": "2c2d",
+                               "kind": "main",
+                               "note": "△同歩と取ります。取らなければ▲２三歩成が厳しくなります。",
+                               "noteEn": "△同歩 takes. Otherwise ▲2三歩成 would hurt.",
+                               "child": {
+                                "id": "nb1_2",
+                                "sfen": "lnsgkg1nl/5rsb1/ppppp3p/5ppp1/9/2P6/PPBPPPP1P/7R1/LNSGKGSNL b p 1",
+                                "branches": [
+                                 {
+                                  "usi": "2h2d",
+                                  "kind": "main",
+                                  "note": "▲同飛で歩を取り返し、飛車が前へ出ました。横の３四にも歩が浮いています。",
+                                  "noteEn": "▲同飛 regains the pawn. The rook is out, and the pawn on 3d stands loose beside it.",
+                                  "child": {
+                                   "id": "nb1_3",
+                                   "sfen": "lnsgkg1nl/5rsb1/ppppp3p/5ppR1/9/2P6/PPBPPPP1P/9/LNSGKGSNL w Pp 1",
+                                   "branches": [
+                                    {
+                                     "usi": "P*2c",
+                                     "kind": "main",
+                                     "note": "△２三歩で飛車の成り込みを防ぎました。",
+                                     "noteEn": "△2三歩 stops the rook from promoting.",
+                                     "child": {
+                                      "id": "nb1_4",
+                                      "sfen": "lnsgkg1nl/5rsb1/ppppp2pp/5ppR1/9/2P6/PPBPPPP1P/9/LNSGKGSNL b P 1",
+                                      "branches": [
+                                       {
+                                        "usi": "2d3d",
+                                        "kind": "main",
+                                        "note": "▲３四飛と横の歩を取りました。３四を守る駒はいません。",
+                                        "noteEn": "▲3四飛 takes the pawn next to it. Nothing guards 3d.",
+                                        "ask": "前への道は歩でふさがれました。横を見てください。守られていない駒はありませんか？",
+                                        "askEn": "A pawn blocks the way forward. Look sideways. Is anything unprotected?",
+                                        "child": {
+                                         "id": "nb1_5",
+                                         "sfen": "lnsgkg1nl/5rsb1/ppppp2pp/5pR2/9/2P6/PPBPPPP1P/9/LNSGKGSNL w 2P 1",
+                                         "branches": [],
+                                         "comment": "歩を一枚得しました。飛車は３五か３六へ引き、狙われない場所に落ち着かせます。その後は玉を６八、７八と運びます。",
+                                         "commentEn": "Sente is a pawn ahead. Bring the rook back to 3e or 3f where it is safe, then start moving the king to 6h and 7h."
                                         }
                                        }
                                       ]

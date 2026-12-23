@@ -245,9 +245,9 @@ export default {
                               4: 'With the silver gone, little can stop your advanced pawn. Make it as strong as it can be.',
                               6: 'Their rook has fled to the edge. Look at the pawn that has your rook behind it.',
                             },
-                            comment: 'と金が相手の陣地に残り、飛車は端で動けません。次は▲３三歩成で、と金を二枚にして玉へ近づきます。',
+                            comment: 'と金が相手の陣地に残り、飛車は端へ追われました。次は▲３三歩成で、と金を二枚にして玉へ近づきます。',
                             commentEn:
-                              'A tokin sits in Gote’s camp and the rook is stuck on the edge. Next, ▲3三歩成 makes a second tokin and moves toward the king.',
+                              'A tokin sits in Gote’s camp and the rook has been driven to the edge. Next, ▲3三歩成 makes a second tokin and moves toward the king.',
                           },
                         ],
                       },

@@ -14,7 +14,7 @@ export default {
   ideas: [
     {
       ja: '歩がぶつかったら、取る前に、その歩がどけたあとの角の道を見ます。自分の角に守りがなければ、歩を取り返しただけで角をただで取られます。',
-      en: 'When pawns meet, look at the bishop line that opens if your pawn moves. If nothing protects your bishop, simply taking the pawn can lose the bishop for free.',
+      en: 'When pawns meet, look at the bishop line that opens if your pawn moves. If nothing protects your bishop, taking the pawn can lose the bishop for free.',
     },
     {
       ja: '狙われた歩の真後ろに飛車を置いておきます。歩がなくなると飛車どうしが向かい合い、先に前へ出たほうが取られます。待っている側が得をします。',

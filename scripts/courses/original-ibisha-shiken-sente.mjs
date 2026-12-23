@@ -293,11 +293,11 @@ export default {
                               3: '▲3六飛 steps back. Sente keeps the silver, and the rook is safe.',
                             },
                             asks: {
-                              1: '銀が戻ってきました。後ろの飛車が守っているように見えますが、その間に何が立っていますか？',
+                              1: '銀が元の場所へ逃げ帰りました。３筋を上から下までたどって、並んでいる駒の順番を見てください。',
                               3: '得をしたあとに当てられました。取り返されない場所まで、いったん下がってください。',
                             },
                             asksEn: {
-                              1: 'The silver is back. The rook behind it seems to guard it, but what stands in between?',
+                              1: 'The silver ran home. Look down the third file from top to bottom and check in which order the pieces stand.',
                               3: 'You made your gain and now you are attacked. Step back to where nothing can take you.',
                             },
                             comment:
