@@ -79,6 +79,16 @@ export const STRATEGIES: Strategy[] = [
     about: { ja: '7筋の歩を早く伸ばし、角交換から▲5五角などで7筋を飛車と角で攻める三間飛車の速攻型。', en: 'A fast Third File Rook that pushes the 7-file pawn early and attacks the 7th file with rook and bishop, typically after a bishop trade and ▲5五角.' },
   },
   {
+    id: 'tomahawk',
+    side: 'furibisha',
+    family: 'sanken',
+    ja: 'トマホーク',
+    en: 'Tomahawk',
+    level: 2,
+    castles: [],
+    about: { ja: '三間飛車から右の桂を端へ跳ね、居飛車穴熊の玉がいる隅を角・桂・香で攻める作戦。', en: 'A Third File Rook plan that jumps the right knight along the edge and attacks the Anaguma corner with bishop, knight and lance.' },
+  },
+  {
     id: 'ishida',
     side: 'furibisha',
     family: 'sanken',
@@ -173,6 +183,7 @@ export const STRATEGIES: Strategy[] = [
     about: { ja: 'お互いに飛車先の歩を早く伸ばし、飛車先を交換し合う相居飛車。', en: 'Both sides push the rook pawn early and trade it off.' },
   },
   { id: 'yokofudori', side: 'ibisha', family: 'aiibisha', ja: '横歩取り', en: 'Side Pawn Capture', level: 3, castles: ['中原囲い'], about: { ja: '先手が飛車で3四の歩(横歩)を取る激しい相居飛車。', en: 'A sharp Double Static Rook line where sente’s rook takes the side pawn on 3四.' } },
+  { id: 'yoko-aono', side: 'ibisha', family: 'aiibisha', ja: '横歩取り青野流', en: 'Side Pawn: Aono style', level: 3, castles: [], about: { ja: '横歩を取った飛車を３四に置いたまま、玉を５八へ寄せて桂を跳ね、先手から激しく攻める指し方。', en: 'Sente leaves the rook on 3四 after taking the side pawn, steps the king to 5八 and attacks quickly with the knight.' } },
   { id: 'yoko-85hi', side: 'ibisha', family: 'aiibisha', ja: '横歩取り△8五飛', en: 'Side Pawn: △8五飛', level: 3, castles: ['中原囲い'], about: { ja: '横歩を取らせた後手が飛車を8五に引いて構える形。飛車が5筋・7筋へも横に利き、桂を△7三に跳ねて攻める。', en: 'Gote lets the side pawn go and parks the rook on 8五, where it covers the 5th and 7th files sideways; the knight jumps to △7三 to attack.' } },
   { id: 'yoko-45kaku', side: 'ibisha', family: 'aiibisha', ja: '横歩取り△4五角', en: 'Side Pawn: △4五角', level: 3, castles: [], about: { ja: '横歩を取られた後手が、角を交換してすぐ△4五角と打ち、先手の飛車と6七の地点を同時に狙う激しい戦法。', en: 'A sharp gambit: after the side pawn is taken, gote trades bishops and drops △4五角, hitting the rook and 6七 at once.' } },
   { id: 'ittezon', side: 'ibisha', family: 'aiibisha', ja: '一手損角換わり', en: 'Tempo-loss Bishop Exchange', level: 2, castles: ['片矢倉'], about: { ja: '後手が自分から△8八角成と角を交換する角換わり。1手損を承知で、角交換の時期を自分で選ぶ。', en: 'A Bishop Exchange where gote trades bishops itself with △8八角成, giving up a tempo to choose when the trade happens.' } },
@@ -252,6 +263,26 @@ export const STRATEGIES: Strategy[] = [
   { id: 'maruyama', side: 'ibisha', family: 'taikou', ja: '丸山ワクチン', en: 'Maruyama Vaccine', level: 2, castles: ['舟囲い'], about: { ja: 'ゴキゲン中飛車が5筋に飛車を振った瞬間に、居飛車から▲2二角成と角を交換する対策。中飛車の形が整う前に角を盤上から消す。', en: 'An answer to Gokigen Central Rook: Static Rook trades bishops with ▲2二角成 right after the rook swing, before the central set-up is complete.' } },
   { id: 'torisashi', side: 'ibisha', family: 'kishu', ja: '鳥刺し・嬉野流', en: 'Bird Catcher (Ureshino)', level: 3, castles: [], about: { ja: '左銀を端側から繰り出す変則的な居飛車。', en: 'An unorthodox Static Rook system that swings the left silver up the edge side.' } },
   { id: 'sujichigai', side: 'ibisha', family: 'kishu', ja: '筋違い角', en: 'Wrong-diagonal Bishop', level: 2, castles: [], about: { ja: '序盤で角を交換し、すぐ4五(または6五)に角を打って歩を取りにいく奇襲。1手損し、筋の悪い角を持つ欠点がある。', en: 'A surprise opening: trade bishops at once and drop the bishop on 4五 to win a pawn. It costs a tempo and leaves an awkward bishop.' } },
+  {
+    id: 'elmo',
+    side: 'ibisha',
+    family: 'kyusen',
+    ja: 'エルモ囲い急戦',
+    en: 'Elmo Castle attack',
+    level: 2,
+    castles: ['エルモ囲い'],
+    about: { ja: '玉の真下に金、横に銀を置くエルモ囲いに素早く組み、振り飛車の準備が終わる前に３筋や４筋から攻める急戦。', en: 'Build the small Elmo castle quickly, with a gold behind the king and a silver beside it, then attack on the 3rd or 4th file before Ranging Rook is ready.' },
+  },
+  {
+    id: 'bougold',
+    side: 'ibisha',
+    family: 'kyusen',
+    ja: '棒金',
+    en: 'Climbing Gold',
+    level: 2,
+    castles: ['舟囲い'],
+    about: { ja: '石田流に対し、飛車側の金をまっすぐ前へ進め、浮いた飛車と角の動ける場所をなくす作戦。', en: 'Against Ishida, march the gold on your rook side straight up and take away the squares the floating rook and the bishop need.' },
+  },
   {
     id: 'ibisha-anaguma',
     side: 'ibisha',
@@ -385,6 +416,14 @@ export const MATCHUPS: Matchup[] = [
   m('yoko-45kaku', 'yokofudori', ['yokofu-vs-45kaku'], { ja: '飛車２二で備える本線と角４五打を急ぐ変化を比べ、２筋の歩打ちを先に読む。', en: 'Compare the main line prepared by R2b with a rushed B*4e variation, first checking the second-file pawn drop.' }),
   m('gangi', 'yagura', ['yagura-vs-gangi'], { ja: '銀４二・６二と４四歩を保ち、４筋の歩交換と８二飛からの８筋の取り返しを比べる。', en: 'Keep the silvers on 4b and 6b with the pawn on 4d; compare the fourth-file exchange with eighth-file recaptures by the rook on 8b.' }),
   m('sujichigai', 'ibisha', ['sujichigaikaku--basic'], { ja: '早い角交換から4五に角を打って歩を得し、飛車を8筋へ回して銀・桂と組み合わせて攻める。1手損している点は忘れない。', en: 'Trade bishops early, drop on 4五 to win a pawn, then swing the rook to the 8th file and attack with silver and knight. Remember you are a tempo down.' }, { id: 'sujichigai-basics', basics: true, title: { ja: '基本の手順', en: 'Basic line' } }),
+  m('migigyoku', 'kakugawari', ['migigyoku-vs-kakugawari'], { ja: '玉を右へ動かして広く構え、４筋から跳ねてきた桂を歩で取って反撃する。', en: 'Move the king to the right, wait in a wide formation, and win the knight that jumps in on the fourth file with a pawn.' }, { title: { ja: '対角換わり', en: 'vs Bishop Exchange' } }),
+  m('elmo', 'shikenbisha', ['elmo-vs-shikenbisha'], { ja: 'エルモ囲いに組んだら３筋の歩を突き、銀と飛車を角の前に集めて２筋から破る。', en: 'Once the Elmo castle is ready, push the third-file pawn, gather silver and rook in front of the bishop, and break the second file.' }),
+  m('bougold', 'ishida', ['bougold-vs-ishida'], { ja: '金を８四まで進めて待ち、角が端へ出たら９筋の歩を突いて、逃げ場のない飛車を取る。', en: 'March the gold to 8四 and wait; when the bishop goes to the edge, push the ninth-file pawn and trap the rook.' }),
+  m('bougin', 'yagura', ['yagura-vs-yagura--bougin'], { ja: '左を銀と金で守りながら右の銀を１五へ進め、２四で守りの銀と交換する。', en: 'Guard the left with silver and gold, bring the right silver to 1五, and trade it for the defending silver on 2四.' }, { title: { ja: '矢倉棒銀', en: 'Yagura Climbing Silver' }, level: 2 }),
+  m('nakabisha', 'ibisha', ['nakabisha-vs-ibisha--center-break'], { ja: '飛車・銀・歩を５筋にそろえ、相手の角が斜めの道から外れたら５四歩と突いて角を成る。', en: 'Line up rook, silver and pawn on the fifth file, and push to 5四 once their bishop has left the long diagonal.' }, { title: { ja: '５筋からの攻め', en: 'Center break' } }),
+  m('migishiken', 'yagura', ['migishiken-vs-yagura'], { ja: '歩・銀・桂・飛車を４五に向け、囲いが終わる前に４五歩と突いて桂で二枚の銀をねらう。', en: 'Aim pawn, silver, knight and rook at 4五, push before the castle is finished, and fork two silvers with the knight.' }),
+  m('tomahawk', 'ibisha-anaguma', ['tomahawk-vs-anaguma'], { ja: '端の歩を伸ばして桂を２五へ跳ね、６五歩で角の道を開けてから１筋を破る。', en: 'Advance the edge pawn, jump the knight to 2五, open the bishop with ▲6五歩, and break the first file.' }),
+  m('yoko-aono', 'yokofudori', ['yokofu-aono'], { ja: '飛車を追われたら３五へ一つ引き、角と交換してから４六角で銀と香をねらう。', en: 'When the rook is chased, step back to 3五, trade it for the bishop, and fork silver and lance with ▲4六角.' }),
 ]
 
 export const TECHNIQUES: Technique[] = [
@@ -412,6 +451,14 @@ const SH = 'shikenbisha'
 const ANA = 'ibisha-anaguma'
 
 export const COURSE_SIDES: Record<string, [string[], string[]]> = {
+  'migigyoku-vs-kakugawari': [['kakugawari'], ['migigyoku']],
+  'elmo-vs-shikenbisha': [['elmo'], ['shikenbisha']],
+  'bougold-vs-ishida': [['ishida'], ['bougold']],
+  'yagura-vs-yagura--bougin': [['yagura', 'bougin'], ['yagura']],
+  'nakabisha-vs-ibisha--center-break': [['nakabisha'], ['ibisha']],
+  'migishiken-vs-yagura': [['migishiken'], ['yagura']],
+  'tomahawk-vs-anaguma': [['tomahawk'], ['ibisha-anaguma']],
+  'yokofu-aono': [['yokofudori', 'yoko-aono'], ['yokofudori']],
   'gokigen-vs-chousoku--56fu': [['chousoku'], ['gokigen']],
   'gokigen-vs-maruyama': [['maruyama'], ['gokigen']],
   'yagura-vs-akutsu-kyusen': [['yagura'], ['kyusen-yagura']],

@@ -7,75 +7,225 @@
  "mySide": "gote",
  "userSide": "gote",
  "source": "美濃囲いの玉２八・銀３八・金４九と補助の金５八を用い、アプリ用の練習局面・手順・解説を独自に作成。合法手と評価はやねうら王（https://github.com/yaneurao/YaneuraOu）で確認した。",
- "goalFormation": "後手の桂６六打は金５八と角７八を同時に狙う。先手が角で３四の歩を取る例では、桂が金５八を取る。残る金４九は桂を取り返して５八へ移るが、後手は金を持ち、先手は桂と歩を持っている。囲いが崩れ切ったとは言えず、手番ごとに次の脅威を数える。",
- "goalLabel": "桂で金を取り、残る金を４九から動かす",
+ "goalFormation": "後手は桂を渡して金を取り、美濃囲いの金を一枚にした。３二の銀が２三と４三を守り、８四へ引いた銀も歩の当たりを避けている。先手も桂と歩を持ち、角が３四で働いているので、形勢はほぼ互角。ここから持ち駒の金を生かして戦う。",
+ "goalLabel": "金を手に入れ、相手の反撃にも備える",
  "ideas": [
   {
-   "ja": "相手の飛車の利きの上でも、銀が支えている升なら桂を打てます。飛車で取れば桂と飛車の交換になるので、相手は取りにくくなります。",
-   "en": "You can drop a knight in the path of their rook if a silver backs the square. Taking it would cost them a rook for a knight, so the rook usually cannot."
+   "ja": "相手の飛車の利きの上でも、銀が支えている升なら桂を打てます。飛車で取ってきたら、銀で取り返して桂と飛車の交換です。",
+   "en": "You can drop a knight in the path of their rook if a silver backs the square. If the rook takes the knight, your silver takes the rook."
   },
   {
    "ja": "狙った金が守られていても、桂で取れるなら取ります。守りの枚数より、渡す駒ともらう駒の値段の差を見ると、取り返されても得だと分かります。",
    "en": "When the gold you target is protected, take it with the knight anyway. Compare the price of what you give and what you get, not the number of guards: you gain even after the recapture."
   },
   {
-   "ja": "両取りをかける前に、相手の大駒が何かを取りながら逃げる手を探します。強い相手はただ逃げずに働く場所へ出てくるので、そこまで読んで得かどうかを決めます。",
-   "en": "Before you fork, look for a way their major piece can escape while capturing something. Good opponents do not just run, so judge your profit after the most active escape."
+   "ja": "駒の交換が終わったら、渡した駒を打たれて困る升がないかを見ます。桂を渡した後は、玉ともう一枚を同時に狙われる升を先に守ります。",
+   "en": "After a trade, ask where the piece you gave away could be dropped against you. If you gave a knight, guard the square where it would hit your king and another piece."
   },
   {
-   "ja": "美濃囲いの上の金を取ると、下の金が取り返しに上がります。形は戻って見えても一番下の段から金が消えているので、次の攻めはそこを見ます。",
-   "en": "When you take the upper gold of a Mino, the lower gold comes up to recapture. The shape looks repaired, but the bottom rank has lost its gold, so look there next."
+   "ja": "得をした直後は、攻めの前に相手の大駒が成れる升を守ります。一手で二つの升を守れる銀の動きがあれば、それがいちばん働きます。",
+   "en": "Right after winning material, cover the squares where their bishop or rook could promote. A silver move that covers two of them at once is the best value."
   }
  ],
- "goalSfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pB2/2sP5/9/PPP1PPPPP/3RG1SK1/L1S4NL w NPg 1",
+ "goalSfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/1sp2pB2/3P5/2P6/PP2PPPPP/3RG1SK1/L1S4NL b NPg 1",
  "root": {
   "id": "n0",
   "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/9/PPP1PPPPP/2BRG1SK1/L1S2G1NL w n 1",
-  "comment": "美濃囲いの５八の金は、離れた場所から打つ桂で狙われやすい駒です。この練習用の局面では、金と角を同時に狙う桂を打ち、相手がどちらを助けるかに応じて残った方を取ります。打った桂を飛車に取られないように支えている銀と、取った後に取り返されるところまで数えてください。",
-  "commentEn": "The gold on 5h in a Mino castle is a frequent target of knight drops from a distance. In this practice position, drop a knight that attacks the gold and bishop together, then take whichever one Sente leaves behind. Check the silver that protects Gote’s knight from the rook, and count each exchange through the recapture.",
+  "comment": "先手は美濃囲いで、５八の金と７八の角が、一筋空けて横に並んでいます。後手の持ち駒は桂一枚。この桂で両方を狙い、逃げなかったほうを取ります。前に出ている７五の銀が、どの升を支えているかも見てください。",
+  "commentEn": "Sente is in a Mino castle, and the gold on 5h and the bishop on 7h stand side by side with one file between them. Gote has one knight in hand. Attack both and take the one that stays. Also look at which squares the advanced silver on 7e supports.",
   "branches": [
    {
     "usi": "N*6f",
     "kind": "main",
-    "note": "△６六桂で５八の金と７八の角を両取りにします。６八の飛車の正面ですが、７五の銀が守っているので、取られても取り返せます。",
-    "noteEn": "△6六桂 forks the gold on 5h and the bishop on 7h. It stands in front of the rook on 6h, but the silver on 7e protects it.",
-    "ask": "先手の金と角を同時に狙う桂の打ち場所があります。銀に支えてもらえるのはどこですか？",
-    "askEn": "One knight drop attacks Sente’s gold and bishop together. Which square does your silver support?",
+    "note": "△６六桂で５八の金と７八の角を同時に狙います。６八の飛車の正面ですが、取られても７五の銀で飛車を取れます。",
+    "noteEn": "△6六桂 attacks the gold on 5h and the bishop on 7h at once. The rook on 6h can take it, but then the silver on 7e takes the rook.",
+    "ask": "持ち駒を打って、金と角を同時に狙える升があります。銀に支えてもらえるのはどこですか？",
+    "askEn": "One drop from your hand attacks Sente’s gold and bishop together. Which square does your silver support?",
     "child": {
-     "id": "n_0",
+     "id": "nb0_0",
      "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/3n5/PPP1PPPPP/2BRG1SK1/L1S2G1NL b - 1",
      "branches": [
       {
        "usi": "7h3d",
        "kind": "main",
-       "note": "▲３四角は歩を取りながら逃げる、先手の最も働いた逃げ方の一つです。角は２三にも利いています。",
-       "noteEn": "▲3四角 escapes with a gain by taking a pawn, and the bishop also covers 2c.",
+       "note": "▲３四角は、歩を取りながら逃げるよい手です。角は２三と４三にも成り込みを見せています。",
+       "noteEn": "▲3四角 is a good escape that also takes a pawn. The bishop now eyes promotion on 2c and 4c.",
        "child": {
-        "id": "nb0_0",
+        "id": "nb0b0_0",
         "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pB2/2sP5/3n5/PPP1PPPPP/3RG1SK1/L1S2G1NL w P 1",
         "branches": [
          {
           "usi": "6f5h+",
           "kind": "main",
-          "note": "△５八桂成で金を取ります。▲同金と取り返されても、桂と金の交換です。",
-          "noteEn": "△5八桂成 takes the gold. Even after ▲同金 it is a knight for a gold.",
+          "note": "△５八桂成で金を取ります。取り返されても、桂と金の交換なら得です。",
+          "noteEn": "△5八桂成 takes the gold. Even after a recapture, a gold for a knight is a good trade.",
           "ask": "角は歩を取りながら逃げました。残った標的を取り、美濃囲いの守りを削ってください。",
           "askEn": "The bishop escaped while taking a pawn. Capture the remaining target and strip a defender from the Mino.",
           "child": {
-           "id": "nb0_1",
+           "id": "nb0b0b0_0",
            "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pB2/2sP5/9/PPP1PPPPP/3R+n1SK1/L1S2G1NL b Pg 1",
            "branches": [
             {
              "usi": "4i5h",
              "kind": "main",
-             "note": "▲同金で形は戻ったように見えますが、４九から金が動き、美濃の守りは一枚少なくなりました。",
-             "noteEn": "▲同金 seems to restore the shape, but the gold came from 4i, so the Mino has one defender fewer.",
+             "note": "▲同金で形は戻ったように見えますが、囲いの金は二枚から一枚に減りました。",
+             "noteEn": "▲同金 seems to restore the shape, but the castle now has one gold instead of two.",
              "child": {
-              "id": "nb0_2",
+              "id": "nb0b0b0_1",
               "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pB2/2sP5/9/PPP1PPPPP/3RG1SK1/L1S4NL w NPg 1",
-              "branches": [],
-              "comment": "後手は桂を渡して金を得ました。先手も歩と桂を持ち、角を３四へ進めています。金を取っただけで詰みや必至とは判定せず、次の手番の受けと反撃を読みます。",
-              "commentEn": "Gote gave a knight for a gold. Sente also holds a pawn and a knight and has an active bishop on 3d. Winning the gold is not yet a mate, so read the defense and counterplay of the next few moves."
+              "branches": [
+               {
+                "usi": "3a3b",
+                "kind": "main",
+                "note": "△３二銀で、２三と４三を一度に守ります。角の成り込みも、４三への桂打ちも防げます。",
+                "noteEn": "△3二銀 guards 2c and 4c at once. It stops the bishop from promoting there and a knight drop on 4c.",
+                "ask": "金を得ましたが、相手の角と持ち桂が自陣を狙っています。一手で二つの升を守ってください。",
+                "askEn": "You won a gold, but their bishop and their knight in hand aim at your camp. Guard two squares with one move.",
+                "child": {
+                 "id": "nb0b0b0b0_0",
+                 "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pB2/2sP5/9/PPP1PPPPP/3RG1SK1/L1S4NL b NPg 1",
+                 "branches": [
+                  {
+                   "usi": "7g7f",
+                   "kind": "main",
+                   "note": "▲７六歩は、７五の銀を追いながら左側の駒を動かす手です。",
+                   "noteEn": "▲7六歩 attacks the silver on 7e and frees Sente’s left side.",
+                   "child": {
+                    "id": "nb0b0b0b0_1",
+                    "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pB2/2sP5/2P6/PP2PPPPP/3RG1SK1/L1S4NL w NPg 1",
+                    "branches": [
+                     {
+                      "usi": "7e8d",
+                      "kind": "main",
+                      "note": "△８四銀と引きます。銀を取られず、得した金を持ったまま戦えます。",
+                      "noteEn": "△8四銀 steps back. The silver is safe, and Gote still holds the gold.",
+                      "ask": "前に出ていた駒が歩に当てられました。取られない場所へ下げてください。",
+                      "askEn": "A pawn attacks your advanced piece. Bring it back to where it cannot be taken.",
+                      "child": {
+                       "id": "nb0b0b0b0_2",
+                       "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/1sp2pB2/3P5/2P6/PP2PPPPP/3RG1SK1/L1S4NL b NPg 1",
+                       "branches": [],
+                       "comment": "金を得ましたが、先手の角と飛車も働いていて、形勢はほぼ互角です。次は▲５五桂と６三の歩を狙われる手に備え、６一の金で守りを固めます。",
+                       "commentEn": "Gote has won a gold, but Sente’s bishop and rook are active, so the game is about even. Next, be ready for a knight drop on 5e aimed at the pawn on 6c, and use the gold on 6a to guard it."
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "usi": "G*3e",
+                "kind": "deviation",
+                "punishNote": "△３五金と角を追うと、▲２三角成で馬（成った角）を作られます。追う前に、相手の逃げ先を見ます。",
+                "punishNoteEn": "Chasing with △3五金 lets the bishop escape with ▲2三角成 and become a horse, a promoted bishop. Look at where it can run before you chase it.",
+                "child": {
+                 "id": "nb0b0b0b1_0",
+                 "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pB2/2sP2g2/9/PPP1PPPPP/3RG1SK1/L1S4NL b NP 1",
+                 "branches": [
+                  {
+                   "usi": "3d2c+",
+                   "kind": "main",
+                   "note": "▲２三角成と逃げながら成り、２二の角にも当ててきました。",
+                   "noteEn": "▲2三角成 escapes, promotes and attacks the bishop on 2b.",
+                   "child": {
+                    "id": "nb0b0b0b1_1",
+                    "sfen": "ln1gkgsnl/1r5b1/pp1pp2+Bp/2p2p3/2sP2g2/9/PPP1PPPPP/3RG1SK1/L1S4NL w N2P 1",
+                    "branches": [
+                     {
+                      "usi": "8b3b",
+                      "kind": "main",
+                      "note": "△３二飛で角を守りますが、得した金は３五で働かず、馬だけが残りました。",
+                      "noteEn": "△3二飛 guards the bishop, but the gold does little on 3e and the horse stays in Gote’s camp.",
+                      "child": {
+                       "id": "nb0b0b0b1_2",
+                       "sfen": "ln1gkgsnl/6rb1/pp1pp2+Bp/2p2p3/2sP2g2/9/PPP1PPPPP/3RG1SK1/L1S4NL b N2P 1",
+                       "branches": [],
+                       "comment": "大駒を追うときは、逃げ道に成れる升がないかを先に調べます。ここは守りが先でした。",
+                       "commentEn": "Before chasing a big piece, check whether it can escape by promoting. Here the defense had to come first."
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "usi": "3a3b",
+          "kind": "deviation",
+          "punishNote": "先に△３二銀と守ると、▲６七金と逃げながら桂に当てられます。金も角も逃げてしまい、桂まで取られます。",
+          "punishNoteEn": "Defending first with △3二銀 lets ▲6七金 escape and attack the knight. Both targets get away, and the knight is lost as well.",
+          "child": {
+           "id": "nb0b0b1_0",
+           "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pB2/2sP5/3n5/PPP1PPPPP/3RG1SK1/L1S2G1NL b P 1",
+           "branches": [
+            {
+             "usi": "5h6g",
+             "kind": "main",
+             "note": "▲６七金で、狙われていた金が桂を取りに来ました。",
+             "noteEn": "▲6七金 turns the target into an attacker: the gold now threatens the knight.",
+             "child": {
+              "id": "nb0b0b1_1",
+              "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pB2/2sP5/3n5/PPPGPPPPP/3R2SK1/L1S2G1NL w P 1",
+              "branches": [
+               {
+                "usi": "8b6b",
+                "kind": "main",
+                "note": "△６二飛と守りを足しても、間に合いません。",
+                "noteEn": "△6二飛 adds support, but it is not enough.",
+                "child": {
+                 "id": "nb0b0b1_2",
+                 "sfen": "ln1gkg1nl/3r2sb1/pp1pp2pp/2p2pB2/2sP5/3n5/PPPGPPPPP/3R2SK1/L1S2G1NL b P 1",
+                 "branches": [
+                  {
+                   "usi": "6g6f",
+                   "kind": "main",
+                   "note": "▲６六金で桂を取ります。",
+                   "noteEn": "▲6六金 takes the knight.",
+                   "child": {
+                    "id": "nb0b0b1_3",
+                    "sfen": "ln1gkg1nl/3r2sb1/pp1pp2pp/2p2pB2/2sP5/3G5/PPP1PPPPP/3R2SK1/L1S2G1NL w NP 1",
+                    "branches": [
+                     {
+                      "usi": "7e6f",
+                      "kind": "main",
+                      "note": "△同銀と金を取り返します。",
+                      "noteEn": "△同銀 takes the gold.",
+                      "child": {
+                       "id": "nb0b0b1_4",
+                       "sfen": "ln1gkg1nl/3r2sb1/pp1pp2pp/2p2pB2/3P5/3s5/PPP1PPPPP/3R2SK1/L1S2G1NL b NPg 1",
+                       "branches": [
+                        {
+                         "usi": "6h6f",
+                         "kind": "main",
+                         "note": "▲同飛で銀も取られました。後手は桂と銀を渡し、もらったのは金一枚です。",
+                         "noteEn": "▲同飛 takes the silver. Gote has given a knight and a silver for one gold.",
+                         "child": {
+                          "id": "nb0b0b1_5",
+                          "sfen": "ln1gkg1nl/3r2sb1/pp1pp2pp/2p2pB2/3P5/3R5/PPP1PPPPP/6SK1/L1S2G1NL w SNPg 1",
+                          "branches": [],
+                          "comment": "△３二銀はよい形ですが、順番が逆でした。二枚を狙ったら先に取り、守りはその次です。",
+                          "commentEn": "△3二銀 is a good move at the wrong time. Collect from the fork first, then defend."
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
              }
             }
            ]
@@ -86,37 +236,49 @@
       },
       {
        "usi": "7h6g",
-       "kind": "deviation",
-       "note": "▲６七角は角を逃がしながら金を守る手ですが、金と桂の価値の差は埋まりません。",
-       "noteEn": "▲6七角 saves the bishop and adds protection to the gold, but it does not change the difference in value between a gold and a knight.",
-       "punishNote": "角だけを逃がすと、５八の金を桂に取られます。もう一枚の金で取り返しても、金と桂の交換で損です。",
-       "punishNoteEn": "Saving only the bishop lets the knight take the gold on 5h. The other gold recaptures, but a gold has gone for a knight.",
+       "kind": "alt",
+       "note": "▲６七角は、逃げながら金も守る手です。でも、桂と金の値段の差は変わりません。",
+       "noteEn": "▲6七角 escapes and guards the gold, but a gold is still worth more than a knight.",
        "child": {
-        "id": "nb1_0",
+        "id": "nb0b1_0",
         "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/3n5/PPPBPPPPP/3RG1SK1/L1S2G1NL w - 1",
         "branches": [
          {
           "usi": "6f5h+",
           "kind": "main",
-          "note": "△５八桂成と取ります。何枚で守られていても、桂で金を取れば駒の交換としては得です。",
-          "noteEn": "△5八桂成 captures. However many pieces protect the gold, taking it with a knight is a profitable exchange.",
+          "note": "△５八桂成で金を取ります。何枚で守られていても、桂で金を取れば得です。",
+          "noteEn": "△5八桂成 takes the gold. However many pieces guard it, a gold for a knight is a good trade.",
           "ask": "角が一つ前へ逃げ、金を守る利きも増えました。それでも得になる取り方はどれですか？",
           "askEn": "The bishop stepped forward and now also protects the gold. Which capture still gains material?",
           "child": {
-           "id": "nb1_1",
+           "id": "nb0b1_1",
            "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/9/PPPBPPPPP/3R+n1SK1/L1S2G1NL b g 1",
            "branches": [
             {
              "usi": "4i5h",
              "kind": "main",
-             "note": "▲同金で取り返し、金と桂の交換が終わりました。",
-             "noteEn": "▲同金 recaptures and completes the exchange of a gold for a knight.",
+             "note": "▲同金で交換が終わりました。先手は桂を持ち駒にしています。",
+             "noteEn": "▲同金 ends the trade. Sente now has a knight in hand.",
              "child": {
-              "id": "nb1_2",
+              "id": "nb0b1_2",
               "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/9/PPPBPPPPP/3RG1SK1/L1S4NL w Ng 1",
-              "branches": [],
-              "comment": "この変化は先手角を７八から６七へ移す選択です。主順の３四角による歩得は起きず、同じ金桂の交換でも盤上の攻め駒が異なります。",
-              "commentEn": "Here Sente chose to move the bishop to 6g. It does not win a pawn as on 3d, so the same exchange of gold for knight leaves a different attacking force on the board."
+              "branches": [
+               {
+                "usi": "3a3b",
+                "kind": "main",
+                "note": "△３二銀で４三を守ります。ここに桂を打たれると、玉と銀を同時に狙われるところでした。",
+                "noteEn": "△3二銀 guards 4c. A knight dropped there would have attacked the king and the silver together.",
+                "ask": "交換が終わりました。相手の持ち駒になった桂を打たれて困る升を、先に守ってください。",
+                "askEn": "The trade is over. Guard the square where the knight you gave away could hurt you.",
+                "child": {
+                 "id": "nb0b1_3",
+                 "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pp2/2sP5/9/PPPBPPPPP/3RG1SK1/L1S4NL b Ng 1",
+                 "branches": [],
+                 "comment": "桂と金の交換で後手の得です。次は金を持ったまま玉の守りを固め、角を追える形を作ります。",
+                 "commentEn": "Gote has a gold for a knight. Next, keep the gold in hand, strengthen the king and prepare to chase the bishop."
+                }
+               }
+              ]
              }
             }
            ]
@@ -127,37 +289,207 @@
       },
       {
        "usi": "5h4h",
-       "kind": "deviation",
+       "kind": "alt",
        "note": "▲４八金は囲いを固める手ですが、角が桂に当たったままです。",
        "noteEn": "▲4八金 firms up the castle but leaves the bishop under attack.",
-       "punishNote": "金だけを逃がすと、７八の角を桂に取られます。飛車で取り返せますが、角と桂の交換で損です。",
-       "punishNoteEn": "Saving only the gold lets the knight take the bishop on 7h. The rook recaptures, but a bishop has gone for a knight.",
        "child": {
-        "id": "nb2_0",
+        "id": "nb0b2_0",
         "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/3n5/PPP1PPPPP/2BR1GSK1/L1S2G1NL w - 1",
         "branches": [
          {
           "usi": "6f7h+",
           "kind": "main",
-          "note": "△７八桂成で角を取り、桂と角の交換にします。成桂は６八の飛車にも当たっています。",
-          "noteEn": "△7八桂成 takes the bishop for a knight. The promoted knight also attacks the rook on 6h.",
+          "note": "△７八桂成で角を取ります。成った桂は６八の飛車にも当たっています。",
+          "noteEn": "△7八桂成 takes the bishop. The promoted knight also attacks the rook on 6h.",
           "ask": "金が玉の近くへ逃げ、もう一方が残りました。大駒を取ってください。",
           "askEn": "The gold moved closer to the king and left the other target. Capture the major piece.",
           "child": {
-           "id": "nb2_1",
+           "id": "nb0b2_1",
            "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/9/PPP1PPPPP/2+nR1GSK1/L1S2G1NL b b 1",
            "branches": [
             {
              "usi": "6h7h",
              "kind": "main",
-             "note": "▲同飛で取り返しましたが、後手の持ち駒には角が入りました。飛車も６筋から離れています。",
-             "noteEn": "▲同飛 recaptures, but Gote now holds a bishop, and the rook has left the sixth file.",
+             "note": "▲同飛で取り返しましたが、桂と角の交換です。飛車も６筋から離れました。",
+             "noteEn": "▲同飛 recaptures, but Gote has a bishop for a knight, and the rook has left the sixth file.",
              "child": {
-              "id": "nb2_2",
+              "id": "nb0b2_2",
               "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/9/PPP1PPPPP/2R2GSK1/L1S2G1NL w Nb 1",
-              "branches": [],
-              "comment": "先手は飛車で桂を取り返せるため、後手の角得も無償ではありません。金４八と飛車７八への配置変化まで確認します。",
-              "commentEn": "Sente recaptures with the rook, so the bishop is not completely free. Check the new positions of the gold on 4h and rook on 7h as well."
+              "branches": [
+               {
+                "usi": "3a3b",
+                "kind": "main",
+                "note": "△３二銀で、王手と銀取りになる４三への桂打ちを防ぎます。",
+                "noteEn": "△3二銀 stops a knight drop on 4c, which would check the king and attack the silver.",
+                "ask": "角を手に入れました。今度は、渡した桂で自分が同じことをされないように守ってください。",
+                "askEn": "You have won a bishop. Now make sure the knight you gave away cannot fork you in return.",
+                "child": {
+                 "id": "nb0b2_3",
+                 "sfen": "ln1gkg1nl/1r4sb1/pp1pp2pp/2p2pp2/2sP5/9/PPP1PPPPP/2R2GSK1/L1S2G1NL b Nb 1",
+                 "branches": [],
+                 "comment": "桂一枚が角になりました。次は７五の銀を安全にしてから、持ち駒の角を打つ場所を探します。",
+                 "commentEn": "One knight became a bishop. Next, keep the silver on 7e safe, then look for a good square to drop the bishop."
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "usi": "6h6f",
+       "kind": "alt",
+       "note": "▲同飛は、飛車を渡してでも金と角の両方を助ける思い切った受けです。",
+       "noteEn": "▲同飛 gives up the rook to save both the gold and the bishop.",
+       "child": {
+        "id": "nb0b3_0",
+        "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/3R5/PPP1PPPPP/2B1G1SK1/L1S2G1NL w N 1",
+        "branches": [
+         {
+          "usi": "7e6f",
+          "kind": "main",
+          "note": "△同銀で飛車を取ります。桂一枚で飛車が手に入りました。",
+          "noteEn": "△同銀 takes the rook. Gote got a rook for a knight.",
+          "ask": "桂が飛車に取られました。最初に桂を支えていた駒の出番です。",
+          "askEn": "The rook took your knight. Now use the piece that was supporting it.",
+          "child": {
+           "id": "nb0b3_1",
+           "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/3P5/3s5/PPP1PPPPP/2B1G1SK1/L1S2G1NL b Nr 1",
+           "branches": [
+            {
+             "usi": "N*4c",
+             "kind": "main",
+             "note": "▲４三桂は、取った桂での両取り（二枚を同時に狙う手）です。５一の玉に王手しながら、３一の銀も狙っています。",
+             "noteEn": "▲4三桂 is a fork, an attack on two pieces at once: check to the king on 5a and an attack on the silver on 3a.",
+             "child": {
+              "id": "nb0b3_2",
+              "sfen": "ln1gkgsnl/1r5b1/pp1ppN1pp/2p2pp2/3P5/3s5/PPP1PPPPP/2B1G1SK1/L1S2G1NL w r 1",
+              "branches": [
+               {
+                "usi": "5a6b",
+                "kind": "main",
+                "note": "△６二玉とかわします。銀は取られますが、飛車を得ているので慌てません。",
+                "noteEn": "△6二玉 steps away. The silver will be lost, but Gote is a rook up and can stay calm.",
+                "ask": "同じ手をやり返されました。王手から逃げ、相手の角が狙う側から遠ざかってください。",
+                "askEn": "They used the same trick on you. Leave the check and move away from the side the bishop will attack.",
+                "child": {
+                 "id": "nb0b3_3",
+                 "sfen": "ln1g1gsnl/1r1k3b1/pp1ppN1pp/2p2pp2/3P5/3s5/PPP1PPPPP/2B1G1SK1/L1S2G1NL b r 1",
+                 "branches": [
+                  {
+                   "usi": "4c3a+",
+                   "kind": "main",
+                   "note": "▲３一桂成で銀を取られました。",
+                   "noteEn": "▲3一桂成 takes the silver.",
+                   "child": {
+                    "id": "nb0b3_4",
+                    "sfen": "ln1g1g+Nnl/1r1k3b1/pp1pp2pp/2p2pp2/3P5/3s5/PPP1PPPPP/2B1G1SK1/L1S2G1NL w Sr 1",
+                    "branches": [
+                     {
+                      "usi": "2b3a",
+                      "kind": "main",
+                      "note": "△同角と取り返します。金を使わないので、玉のまわりの形が崩れません。",
+                      "noteEn": "△同角 takes back. No gold had to move, so the king keeps its cover.",
+                      "ask": "銀を取られました。玉のそばの金を動かさずに取り返してください。",
+                      "askEn": "Your silver was taken. Take back without moving a gold away from your king.",
+                      "child": {
+                       "id": "nb0b3_5",
+                       "sfen": "ln1g1gbnl/1r1k5/pp1pp2pp/2p2pp2/3P5/3s5/PPP1PPPPP/2B1G1SK1/L1S2G1NL b Srn 1",
+                       "branches": [
+                        {
+                         "usi": "7h3d",
+                         "kind": "main",
+                         "note": "▲３四角と歩を取り、２三と４三への成り込みを見せます。",
+                         "noteEn": "▲3四角 takes a pawn and threatens to promote on 2c or 4c.",
+                         "child": {
+                          "id": "nb0b3_6",
+                          "sfen": "ln1g1gbnl/1r1k5/pp1pp2pp/2p2pB2/3P5/3s5/PPP1PPPPP/4G1SK1/L1S2G1NL w SPrn 1",
+                          "branches": [
+                           {
+                            "usi": "4a3b",
+                            "kind": "main",
+                            "note": "△３二金で２三と４三を守ります。これで角はすぐには成れません。",
+                            "noteEn": "△3二金 guards both 2c and 4c, so the bishop cannot promote there for free.",
+                            "ask": "角が２か所で成ろうとしています。一手で両方を守ってください。",
+                            "askEn": "The bishop wants to promote in two places. Guard both with one move.",
+                            "child": {
+                             "id": "nb0b3_7",
+                             "sfen": "ln1g2bnl/1r1k2g2/pp1pp2pp/2p2pB2/3P5/3s5/PPP1PPPPP/4G1SK1/L1S2G1NL b SPrn 1",
+                             "branches": [],
+                             "comment": "後手は桂と銀を渡し、飛車と桂を得ました。次は持ち駒の飛車を、守りの少ない先手陣の左側へ打ち込みます。",
+                             "commentEn": "Gote gave a knight and a silver and got a rook and a knight. Next, look for a rook drop on Sente’s left side, where there are few defenders."
+                            }
+                           }
+                          ]
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "usi": "7g7f",
+       "kind": "alt",
+       "note": "▲７六歩は、金と角を狙われたまま７五の銀に当て返す手です。",
+       "noteEn": "▲7六歩 leaves both targets hanging and attacks the silver on 7e instead.",
+       "child": {
+        "id": "nb0b4_0",
+        "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/2Pn5/PP2PPPPP/2BRG1SK1/L1S2G1NL w - 1",
+        "branches": [
+         {
+          "usi": "6f7h+",
+          "kind": "main",
+          "note": "△７八桂成で角を取ります。歩が銀を取るより、こちらの得のほうが大きく、飛車にも当たっています。",
+          "noteEn": "△7八桂成 takes the bishop. That is worth more than the silver, and the rook is attacked as well.",
+          "ask": "狙いを無視して、銀に当ててきました。どちらを先に取るのがいちばん得ですか？",
+          "askEn": "They ignored your threat and attacked your silver. Which capture gains the most?",
+          "child": {
+           "id": "nb0b4_1",
+           "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/2P6/PP2PPPPP/2+nRG1SK1/L1S2G1NL b b 1",
+           "branches": [
+            {
+             "usi": "7i7h",
+             "kind": "main",
+             "note": "▲同銀で成った桂を取り返しました。",
+             "noteEn": "▲同銀 takes the promoted knight.",
+             "child": {
+              "id": "nb0b4_2",
+              "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/2P6/PP2PPPPP/2SRG1SK1/L4G1NL w Nb 1",
+              "branches": [
+               {
+                "usi": "7e8d",
+                "kind": "main",
+                "note": "△８四銀と引いて、銀も助けます。",
+                "noteEn": "△8四銀 steps back, so the silver is saved too.",
+                "ask": "角を得ました。まだ歩に当てられている駒を助けてください。",
+                "askEn": "You won a bishop. Now save the piece that the pawn is still attacking.",
+                "child": {
+                 "id": "nb0b4_3",
+                 "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/1sp2pp2/3P5/2P6/PP2PPPPP/2SRG1SK1/L4G1NL b Nb 1",
+                 "branches": [],
+                 "comment": "相手の攻めを見ても、先に大きい駒を取ったので角の得です。次は桂を打たれそうな升を守ります。",
+                 "commentEn": "By taking the bigger piece first, Gote won a bishop for a knight. Next, guard the squares where Sente could drop that knight."
+                }
+               }
+              ]
              }
             }
            ]
@@ -167,8 +499,33 @@
        }
       }
      ],
-     "comment": "両取りでも、先手は角を逃がしながら攻める余地があります。桂で何を取れるかだけでなく、先手の取り返しと角の行き先を確かめます。",
-     "commentEn": "Even in a fork, Sente can move the bishop with a gain. Check not only what the knight can take but also the recapture and where the bishop goes."
+     "comment": "先手は二枚を一度には助けられません。どちらを逃がすかを見て、残ったほうを取ります。",
+     "commentEn": "Sente cannot save both pieces in one move. See which one runs, then take the other."
+    }
+   },
+   {
+    "usi": "N*4f",
+    "kind": "deviation",
+    "punishNote": "△４六桂も金と銀に当たりますが、▲同歩とただで取られます。打つ升の前に、相手の歩がいないかを見ます。",
+    "punishNoteEn": "△4六桂 also attacks a gold and a silver, but ▲同歩 takes it for free. Check for a pawn in front of the square before you drop.",
+    "child": {
+     "id": "nb1_0",
+     "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/5n3/PPP1PPPPP/2BRG1SK1/L1S2G1NL b - 1",
+     "branches": [
+      {
+       "usi": "4g4f",
+       "kind": "main",
+       "note": "▲同歩で桂がなくなりました。両取りの形でも、取られてしまえば狙いは残りません。",
+       "noteEn": "▲同歩 removes the knight, and both threats disappear with it.",
+       "child": {
+        "id": "nb1_1",
+        "sfen": "ln1gkgsnl/1r5b1/pp1pp2pp/2p2pp2/2sP5/5P3/PPP1P1PPP/2BRG1SK1/L1S2G1NL w N 1",
+        "branches": [],
+        "comment": "６筋の先手の歩は、もう６五まで進んでいます。歩が通り過ぎた筋なら、桂は歩で取られません。",
+        "commentEn": "Sente’s sixth-file pawn has already gone past. On a file like that, no pawn can take the knight."
+       }
+      }
+     ]
     }
    }
   ]

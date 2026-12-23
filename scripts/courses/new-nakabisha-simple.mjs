@@ -1,0 +1,263 @@
+export default {
+  id: 'nakabisha-vs-ibisha--center-break',
+  title: '先手中飛車：５筋の一突きで角を成る',
+  titleEn: 'Sente Central Rook: One Center Push Opens the Bishop',
+  myStrategy: 'nakabisha',
+  opponentStrategy: 'ibisha',
+  mySide: 'sente',
+  userSide: 'sente',
+  source:
+    '7手目までは新ペタショック定跡（やねうら王、MIT、https://github.com/yaneurao/YaneuraOu）の候補手を参照。その先の駒組みと５筋の攻めはこのアプリ用に組み立ててエンジンで検証。最善で受けられるとほぼ互角。説明はすべて書き下ろし。',
+  goalFormation: '飛５八、銀５六、玉３八。５四の歩突きから角が１一へ成り、香を取った形。',
+  goalLabel: '中央を突いて角を成る',
+  ideas: [
+    {
+      ja: '自分の歩が角の道をふさいでいたら、その歩を突くだけで角の攻めになります。歩を取られても、角の道が通ります。',
+      en: 'If your own pawn blocks your bishop, pushing it is an attack in itself. Even if the pawn is taken, the line is open.',
+    },
+    {
+      ja: '突く前に、斜めの線の先を見ます。相手の角が向かい側にいれば待ち、いなくなったら突きます。',
+      en: 'Before you push, look along the diagonal. If their bishop faces yours, wait. Once it has left, push.',
+    },
+    {
+      ja: '中飛車では、銀を５六まで進めてから攻めます。飛車・銀・歩が中央にそろい、攻めが続きます。',
+      en: 'In Central Rook, bring a silver to 5f before you attack. With rook, silver and pawn in the center, the attack keeps going.',
+    },
+  ],
+  goalSfen: 'ln3gbn1/3sg1ks+B/p2p1p1pp/2p1p1p2/9/1rP1S4/P2P1PPPP/1PG1R1K2/LN3GSNL w L2p 1',
+  rootComment:
+    '中飛車は、飛車を真ん中の筋に置く作戦です。覚える攻めは一つだけ、５五の歩を５四へ突く手です。いつ突くとうまくいき、いつ突くと失敗するかを、相手の角の場所で見分けます。',
+  rootCommentEn:
+    'Central Rook puts the rook on the middle file. There is one attack to learn: pushing the pawn from 5e to 5d. The position of Gote’s bishop tells you when it works and when it fails.',
+  line: {
+    moves: '5g5f 8c8d 7g7f 8d8e 8h7g 3c3d 5f5e',
+    notes: {
+      0: '▲５六歩と、真ん中の歩から始めます。飛車を中央に置く合図です。',
+      2: '▲７六歩で角の道を開けます。',
+      3: '△８五歩と、次に△８六歩を狙ってきました。',
+      4: '▲７七角と上がり、８六を守ります。この角は、あとで１一まで走ります。',
+      6: '▲５五歩と伸ばします。中央を広く取り、角どうしの交換も防ぎます。',
+    },
+    notesEn: {
+      0: '▲5六歩 starts with the center pawn, a sign that the rook will go there.',
+      2: '▲7六歩 opens the bishop’s line.',
+      3: '△8五歩 plans to push on to 8f.',
+      4: '▲7七角 guards 8f. Later this bishop will run all the way to 1a.',
+      6: '▲5五歩 takes space in the center and also stops a bishop trade.',
+    },
+    asks: { 4: '相手の歩が８筋を進んできました。角を働かせながら受けてください。' },
+    asksEn: { 4: 'Their pawn is coming down the eighth file. Defend, and put your bishop to work at the same time.' },
+    branches: [
+      {
+        kind: 'main',
+        moves: '7a6b 2h5h 5a4b 7i6h 4b3b 5i4h 6a5b 4h3h',
+        notes: {
+          1: '▲５八飛と真ん中に回ります。歩の後ろから飛車が押します。',
+          3: '▲６八銀と、中央へ向かう銀を動かします。',
+          5: '▲４八玉と右へ動きます。飛車がいなくなった右側に玉を囲います。',
+          7: '▲３八玉と、もう一つ離します。中央の戦いから遠くなりました。',
+        },
+        notesEn: {
+          1: '▲5八飛 swings to the center, pushing from behind the pawn.',
+          3: '▲6八銀 starts the silver toward the center.',
+          5: '▲4八玉 goes right, into the space the rook left.',
+          7: '▲3八玉 takes one more step away from the center fight.',
+        },
+        asks: { 1: '真ん中の歩が五段目まで進みました。後ろから一番強い駒で支えてください。' },
+        asksEn: { 1: 'Your center pawn has reached the fifth rank. Put your strongest piece behind it.' },
+        branches: [
+          {
+            kind: 'main',
+            moves: '3a4b 6h5g 7c7d 5g5f 2b3a 5e5d',
+            notes: {
+              1: '▲５七銀と中央に進めます。',
+              3: '▲５六銀と出ます。飛車・銀・歩が真ん中にそろいました。',
+              4: '△３一角と角を引きました。１一までの斜めの道から、角がいなくなりました。',
+              5: '▲５四歩と突きます。△同歩なら、７七の角の前が１一まで開きます。',
+            },
+            notesEn: {
+              1: '▲5七銀 moves into the center.',
+              3: '▲5六銀 comes out. Rook, silver and pawn are lined up in the middle.',
+              4: '△3一角 pulls the bishop back, off the long diagonal to 1a.',
+              5: '▲5四歩 pushes. If △同歩, the bishop on 7g sees all the way to 1a.',
+            },
+            asks: {
+              3: '中央の攻めに、もう一枚加えたいところです。歩のすぐ後ろへ進めてください。',
+              5: '相手の角が場所を変えました。７七の角から右上へ、線をたどってください。じゃまをしている駒はどれですか。',
+            },
+            asksEn: {
+              3: 'You want one more piece in the center attack. Move it right behind the pawn.',
+              5: 'Their bishop has moved. Follow the diagonal from your bishop on 7g. Which piece is in the way?',
+            },
+            branches: [
+              {
+                kind: 'main',
+                moves: '5c5d',
+                notes: { 0: '△同歩と、自然に取り返しました。５五が空きました。' },
+                notesEn: { 0: '△同歩 takes back, as most players would. Now 5e is empty.' },
+                branches: [
+                  {
+                    kind: 'main',
+                    moves: '7g1a+ 4b3c 6i7h 3c2b 1a1b 8e8f 8g8f 8b8f P*8h',
+                    notes: {
+                      0: '▲１一角成と飛び込みます。香を取り、馬もできました。',
+                      1: '△３三銀と、馬の帰り道をふさぎました。',
+                      2: '▲７八金と上がり、角がいなくなった８筋を守ります。',
+                      3: '△２二銀と馬に当ててきました。',
+                      4: '▲１二馬と一つ下がってかわします。',
+                      5: '△８六歩と、８筋から攻めてきました。',
+                      6: '▲同歩と取ります。',
+                      8: '▲８八歩と打って飛車を止めます。香を得したまま受け切れます。',
+                    },
+                    notesEn: {
+                      0: '▲1一角成 dives in, takes the lance and becomes a horse.',
+                      1: '△3三銀 blocks the horse’s way home.',
+                      2: '▲7八金 guards the eighth file, which the bishop has left.',
+                      3: '△2二銀 attacks the horse.',
+                      4: '▲1二馬 steps back one square.',
+                      5: '△8六歩 attacks on the eighth file.',
+                      6: '▲同歩 takes.',
+                      8: '▲8八歩 stops the rook. Sente keeps the extra lance and holds.',
+                    },
+                    asks: {
+                      0: '歩が一枚動いて、長い道が開きました。走れる駒を走らせてください。',
+                      2: '攻めは成功しました。今度は、角が守っていた場所が空いています。',
+                    },
+                    asksEn: {
+                      0: 'One pawn moved and a long road opened. Send the piece that can use it.',
+                      2: 'The attack worked. Now look at the place your bishop used to guard.',
+                    },
+                    comment: '香を得して馬ができ、先手が優勢です。持ち駒の香を５筋に打つと、飛車と一緒に中央を攻められます。',
+                    commentEn:
+                      'Sente won a lance and made a horse, and is clearly better. Drop the lance on the fifth file to attack the center together with the rook.',
+                  },
+                  {
+                    kind: 'deviation',
+                    moves: '5f4e 3a2b',
+                    notes: {
+                      0: '▲４五銀と、銀を進めることを急ぎました。',
+                      1: '△２二角と戻られ、開いた道がまたふさがりました。',
+                    },
+                    notesEn: {
+                      0: '▲4五銀 hurries the silver forward instead.',
+                      1: '△2二角 returns, and the open road is blocked again.',
+                    },
+                    punishNote: '角が成れるのは今だけです。一手待つと、相手の角が斜めの道に戻ってきます。',
+                    punishNoteEn: 'The bishop can promote only now. Wait one move, and their bishop comes back to the diagonal.',
+                  },
+                ],
+              },
+              {
+                kind: 'alt',
+                moves: '4c4d 5d5c+ 6b5c P*5d 5c6d 7g4d 3a2b 4d2b+',
+                notes: {
+                  0: '△４四歩と突いて、角の道を止めました。',
+                  1: '▲５三歩成と取り込み、中央の守りを崩します。',
+                  2: '△同銀と取りました。',
+                  3: '▲５四歩と打って銀を追います。',
+                  4: '△６四銀と逃げました。４四の歩を守る駒が減りました。',
+                  5: '▲４四角と歩を取ります。角がまた前へ出られました。',
+                  6: '△２二角とぶつけてきました。',
+                  7: '▲同角成と交換します。一歩得で、５四の歩も敵陣の前に残りました。',
+                },
+                notesEn: {
+                  0: '△4四歩 closes the bishop’s line.',
+                  1: '▲5三歩成 breaks into the center.',
+                  2: '△同銀 takes.',
+                  3: '▲5四歩 chases the silver.',
+                  4: '△6四銀 runs, leaving 4d with one defender less.',
+                  5: '▲4四角 takes the pawn, and the bishop is out in front again.',
+                  6: '△2二角 offers a trade.',
+                  7: '▲同角成 trades. Sente is a pawn up, and the pawn on 5d stays at Gote’s door.',
+                },
+                asks: { 5: '銀が追われて動きました。守られていない歩が残っています。' },
+                asksEn: { 5: 'The silver was chased away. A pawn has been left without protection.' },
+                comment: '一歩得で、５四の歩が後手の金と銀をじゃましています。飛車と銀で中央から攻め続けます。',
+                commentEn: 'Sente is a pawn ahead, and the pawn on 5d cramps Gote’s generals. Keep attacking the center with rook and silver.',
+              },
+            ],
+          },
+          {
+            kind: 'alt',
+            moves: '2b3c 6h5g 3b2b 5g5f 4a3b',
+            notes: {
+              0: '△３三角と上がり、角を斜めの道に残しました。',
+              1: '▲５七銀と中央に進めます。',
+              3: '▲５六銀と、いつもの形を作ります。',
+              4: '△３二金と玉を固めました。角はまだ７七の角と向かい合っています。',
+            },
+            notesEn: {
+              0: '△3三角 keeps the bishop on the long diagonal.',
+              1: '▲5七銀 moves into the center.',
+              3: '▲5六銀 builds the usual shape.',
+              4: '△3二金 firms up the king. The bishops still face each other.',
+            },
+            branches: [
+              {
+                kind: 'main',
+                moves: '5f4e 5c5d 5e5d',
+                notes: {
+                  0: '▲４五銀と出て、３四の歩をねらいます。５四へは、まだ突きません。',
+                  1: '△５四歩と、後手から中央を突いてきました。',
+                  2: '▲同歩と取ります。５四の歩が後手の陣地に食い込みました。',
+                },
+                notesEn: {
+                  0: '▲4五銀 comes out and aims at the pawn on 3d. Sente does not push to 5d yet.',
+                  1: '△5四歩 is Gote’s own push in the center.',
+                  2: '▲同歩 takes, and this pawn now digs into Gote’s position.',
+                },
+                asks: { 0: '相手の角が、あなたの角と向かい合っています。中央を突く代わりに、別の目標を探してください。' },
+                asksEn: { 0: 'Their bishop faces yours. Instead of pushing in the center, find another target.' },
+                comment: '３四の歩取りが残り、５四の歩も働いています。先手が指しやすい形です。',
+                commentEn: 'Sente still threatens the pawn on 3d, and the pawn on 5d is strong. Sente has the easier game.',
+              },
+              {
+                kind: 'deviation',
+                moves: '5e5d 3c7g+ 8i7g 8e8f 8g8f 8b8f',
+                notes: {
+                  0: '▲５四歩と突きました。しかし、後手の角が向かい側にいます。',
+                  1: '△７七角成と、先に角を交換されました。',
+                  2: '桂で取り返しました。８筋を守る駒がいなくなりました。',
+                  3: '△８六歩と、薄くなった８筋を攻められます。',
+                  4: '▲同歩と取っても、飛車が出てくるのは止められません。',
+                  5: '△同飛と、飛車が敵陣の前まで来ました。',
+                },
+                notesEn: {
+                  0: '▲5四歩 pushes, but Gote’s bishop is right across from Sente’s.',
+                  1: '△7七角成 trades bishops first.',
+                  2: 'The knight takes back, and nobody guards the eighth file any more.',
+                  3: '△8六歩 attacks there.',
+                  4: '▲同歩 takes, but it cannot keep the rook out.',
+                  5: '△同飛 brings the rook to the edge of Sente’s camp.',
+                },
+                punishNote: '角が向かい合ったまま歩を突くと、相手から角を交換できます。８筋の守りが消え、飛車に攻め込まれます。',
+                punishNoteEn:
+                  'If you push while the bishops face each other, Gote can trade first. Your guard on the eighth file disappears and the rook breaks in.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'alt',
+        moves: '8e8f 8g8f 8b8f 7g8f',
+        notes: {
+          0: '△８六歩と、早くも歩をぶつけてきました。',
+          1: '▲同歩と取ります。角が８六を守っているので、あわてる必要はありません。',
+          2: '△同飛と、飛車で取ってきました。これは見落としです。',
+          3: '▲同角と飛車をただで取ります。',
+        },
+        notesEn: {
+          0: '△8六歩 makes contact early.',
+          1: '▲同歩 takes. The bishop guards 8f, so there is nothing to fear.',
+          2: '△同飛 takes with the rook. Gote has missed something.',
+          3: '▲同角 takes the rook for nothing.',
+        },
+        asks: { 3: '相手の飛車が前へ出てきました。あなたの角は、どこまで利いていますか。' },
+        asksEn: { 3: 'Their rook has come forward. How far does your bishop reach?' },
+        comment: '飛車をまるごと得しました。７七に角を置いた効果です。玉を囲ってから、取った飛車を打ち込みます。',
+        commentEn: 'Sente has won a whole rook, thanks to the bishop on 7g. Castle first, then drop the rook into Gote’s camp.',
+      },
+    ],
+  },
+}

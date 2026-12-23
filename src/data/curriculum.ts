@@ -67,7 +67,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '横歩取り', en: 'Side Pawn Capture' },
     about: { ja: '先手が飛車で３四の歩を取る激しい相居飛車。', en: "A sharp Double Static Rook line where Sente's rook takes the pawn on 3d." },
     units: ['yokofu-basics', 'yokofu-23fu', 'yokofu-45kaku', 'aiyokofu', 'yokofu-85hisha', 'tutorial-yoko-85hi', 'yokofu-aono', 'yokofu-yuuki', 'yokofu-avoid'],
-    mains: ['yokofudori', 'yoko-85hi', 'yoko-45kaku'],
+    mains: ['yokofudori', 'yoko-85hi', 'yoko-45kaku', 'yoko-aono'],
   },
   {
     id: 'taifuri',
@@ -95,7 +95,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
       'tutorial-maruyama',
       'taifuri-vs-kakukoukan',
     ],
-    mains: ['funa-kyusen', 'hayashikake45', 'hayashikake35', 'kei37', 'naname', 'yamada', 'saginomiya', 'ponponkei', 'chousoku', 'maruyama', 'ibisha-anaguma', 'hidarimino', 'millennium'],
+    mains: ['funa-kyusen', 'hayashikake45', 'hayashikake35', 'kei37', 'naname', 'yamada', 'saginomiya', 'ponponkei', 'chousoku', 'maruyama', 'ibisha-anaguma', 'hidarimino', 'millennium', 'elmo', 'bougold'],
   },
   {
     id: 'shikenbisha',
@@ -127,7 +127,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     name: { ja: '三間飛車', en: 'Third File Rook' },
     about: { ja: '飛車を３筋へ振り、相手の右側の攻めに飛車を近づけて受ける。', en: 'Swing the rook to the third file, close to where Static Rook usually attacks.' },
     units: ['sanken-basics', 'sanken-vs-bougin', 'sanken-tomahawk'],
-    mains: ['sankenbisha'],
+    mains: ['sankenbisha', 'tomahawk'],
   },
   {
     id: 'ishida',
