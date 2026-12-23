@@ -1,0 +1,181 @@
+{
+  "id": "piece-values",
+  "order": 120,
+  "group": "start",
+  "title": {
+    "ja": "駒の値段",
+    "en": "What each piece is worth"
+  },
+  "remember": {
+    "ja": "小さい駒で、大きい駒を取る",
+    "en": "Use a small piece to win a big one"
+  },
+  "blocks": [
+    {
+      "kind": "ladder",
+      "title": {
+        "ja": "歩を１点とすると",
+        "en": "If a pawn is 1 point"
+      },
+      "items": [
+        {
+          "piece": "P",
+          "value": 1
+        },
+        {
+          "piece": "L",
+          "value": 3
+        },
+        {
+          "piece": "N",
+          "value": 4
+        },
+        {
+          "piece": "S",
+          "value": 5
+        },
+        {
+          "piece": "G",
+          "value": 6
+        },
+        {
+          "piece": "B",
+          "value": 8
+        },
+        {
+          "piece": "R",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": {
+        "ja": "取り返されたら何点？",
+        "en": "They take back. Who gained?"
+      },
+      "pairs": [
+        {
+          "good": {
+            "title": {
+              "ja": "歩で銀を取る",
+              "en": "Pawn takes silver"
+            },
+            "text": {
+              "ja": "５点もらい、１点返す。４点の得。",
+              "en": "You get 5 and give back 1. You gain 4."
+            },
+            "tone": "good",
+            "board": {
+              "sfen": "7k1/9/4p4/4s4/5s3/5P3/9/9/1K7 b - 1",
+              "crop": [
+                7,
+                3,
+                3,
+                7
+              ],
+              "arrows": [
+                "4f4e"
+              ],
+              "theirs": [
+                "5d4e"
+              ],
+              "answer": "4f4e"
+            }
+          },
+          "bad": {
+            "title": {
+              "ja": "銀で歩を取る",
+              "en": "Silver takes pawn"
+            },
+            "text": {
+              "ja": "１点もらい、５点返す。４点の損。",
+              "en": "You get 1 and give back 5. You lose 4."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "7k1/9/4p4/4s4/5p3/5S3/9/9/1K7 b - 1",
+              "crop": [
+                7,
+                3,
+                3,
+                7
+              ],
+              "arrows": [
+                "4f4e"
+              ],
+              "theirs": [
+                "5d4e"
+              ]
+            }
+          }
+        },
+        {
+          "good": {
+            "title": {
+              "ja": "桂で金を取る",
+              "en": "Knight takes gold"
+            },
+            "text": {
+              "ja": "６点もらい、４点返す。２点の得。",
+              "en": "You get 6 and give back 4. You gain 2."
+            },
+            "tone": "good",
+            "board": {
+              "sfen": "7k1/9/4p4/4g4/9/5N3/9/9/1K7 b - 1",
+              "crop": [
+                7,
+                3,
+                3,
+                7
+              ],
+              "arrows": [
+                "4f5d"
+              ],
+              "theirs": [
+                "5c5d"
+              ],
+              "answer": "4f5d"
+            }
+          },
+          "bad": {
+            "title": {
+              "ja": "飛で金を取る",
+              "en": "Rook takes gold"
+            },
+            "text": {
+              "ja": "６点もらい、10点返す。４点の損。",
+              "en": "You get 6 and give back 10. You lose 4."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "7k1/9/4p4/4g4/9/9/9/4R4/1K7 b - 1",
+              "crop": [
+                7,
+                3,
+                3,
+                8
+              ],
+              "arrows": [
+                "5h5d"
+              ],
+              "theirs": [
+                "5c5d"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "basics-value",
+      "label": {
+        "ja": "駒の損得を数える",
+        "en": "Count gains and losses"
+      }
+    }
+  ]
+}

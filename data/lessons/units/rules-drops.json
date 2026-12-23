@@ -6,21 +6,21 @@
     "ルール"
   ],
   "title": {
-    "ja": "持ち駒を盤上で生かす",
-    "en": "Put pieces in hand to work on the board"
+    "ja": "取った駒を打つ",
+    "en": "Drop the pieces you took"
   },
   "intro": {
-    "ja": "相手から取った駒は持ち駒になり、自分の手番に盤上へ打って使えます。打つ手は相手の玉を直接脅かすことも、自分の玉を守ることもできます。置き場所には空きマスや駒ごとの制限があり、打つだけで一手が終わります。",
-    "en": "A piece captured from the opponent becomes a piece in hand that you can drop on your turn. A drop can threaten the opposing king or help protect your own. The square must be empty and some pieces have placement restrictions; dropping uses the whole move."
+    "ja": "取った駒を、好きな番に盤へ戻せるのが将棋の面白さです。攻めに打つ、守りに打つ、打てない場所を見分ける。全部、自分の手で試しましょう。",
+    "en": "In shogi the pieces you take come back on your side. Drop them to attack, drop them to defend, and find out where a drop is not allowed."
   },
   "check": {
     "question": {
-      "ja": "先手の歩が４七にあり、持ち駒にも歩があります。持ち駒の歩を４四に打てますか？",
-      "en": "Sente has a pawn on 4g and another pawn in hand. May the hand pawn be dropped on 4d?"
+      "ja": "自分の歩がいる縦の列に、もう一枚歩を打てますか？",
+      "en": "Your pawn already stands on a file, one of the columns of the board. May you drop another pawn there?"
     },
     "answer": {
-      "ja": "打てません。同じ筋に自分の未成の歩を二枚置く二歩になります。",
-      "en": "No. That would place two of sente's unpromoted pawns on the same file, which is nifu."
+      "ja": "打てません。「二歩（にふ）」という反則です。",
+      "en": "No. That is a foul called two pawns (二歩, nifu)."
     }
   },
   "references": [
@@ -34,67 +34,106 @@
   "chapters": [
     {
       "title": {
-        "ja": "持ち駒から王手を始める",
-        "en": "Start a check from the hand"
+        "ja": "打って二枚をねらう",
+        "en": "One drop, two targets"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/6G2/9/9/9/9/9/4K4 b S 1",
+      "start": "4k4/9/9/2g3g2/9/9/9/9/4K4 b B 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の玉は５一、先手の金は３三にいます。先手は銀を持ち、玉のまわりのマスは空いています。盤上にある駒のように、持ち駒も自分の手番で使えます。",
-            "en": "Gote's king is on 5a and sente's gold on 3c. Sente holds a silver, and the squares around Gote's king are empty. A piece in hand can be used on your turn just like a piece already on the board."
+            "ja": "持ち駒は角が一枚。空いたマスなら、敵陣にも自分の陣地にも打てます。",
+            "en": "You have a bishop in hand. It can go on any empty square, near or far."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "離れた二枚の金を、角で同時にねらえる安全な場所は？",
+              "en": "Where can the bishop safely threaten both golds at once?"
+            },
+            "squares": [
+              "5f"
+            ],
+            "done": {
+              "ja": "左右の斜めが、どちらの金にも届きます。",
+              "en": "Its two diagonals reach both golds."
+            }
           }
         },
         {
           "moves": [
-            "S*4b"
+            "B*5f"
           ],
           "ask": {
-            "ja": "持ち駒で王手をかけましょう。玉に取られないように、金が利いているマスを選んでください。",
-            "en": "Give check with the piece in hand. Which checking square does your gold protect, so that the king cannot take the piece?"
+            "ja": "そこへ角を打とう。",
+            "en": "Drop the bishop there."
           },
           "text": {
-            "ja": "銀を４二に打つと、５一の玉に王手がかかります。３三の金が４二を守っているため、玉は銀を取れません。持ち駒を打った手でも王手をかけられ、敵陣に打った銀は表向きのままです。",
-            "en": "Dropping the silver on 4b checks the king on 5a. Sente's gold on 3c protects 4b, so the king cannot capture the silver. A drop may give check immediately, and the silver stays unpromoted even though it lands in the enemy zone."
+            "ja": "一手で二枚をねらいました。相手は一度に一枚しか動かせません。",
+            "en": "One move, two threats. Your opponent can move only one gold."
           },
           "marks": {
             "arrows": [
-              "S*4b"
-            ],
-            "last": "4b"
+              "5f3d",
+              "5f7d"
+            ]
           }
         },
         {
           "moves": [
-            "5a5b"
+            "3d3e",
+            "5f7d"
           ],
+          "asks": {
+            "1": {
+              "ja": "片方は動きました。もう片方は？",
+              "en": "One gold has moved. What about the other?"
+            }
+          },
           "text": {
-            "ja": "後手は玉を５二へ動かして王手を外しました。持ち駒を打った時点で先手の手番は終わり、先手が続けて別の駒を動かすことはできません。",
-            "en": "Gote moves the king to 5b to escape check. Sente's turn ended with the drop, so it could not also move another piece before gote replied."
+            "ja": "金を一枚取りました。これも次から、あなたの持ち駒です。",
+            "en": "You took a gold, and now that is yours to drop as well."
           },
           "marks": {
-            "arrows": [
-              "5a5b"
-            ]
+            "last": "7d"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：打つ前に、二枚同時にねらえる場所を探す。",
+            "en": "Remember: before you drop, look for a square that threatens two pieces."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "取った成駒は元の姿で戻ってくる",
-        "en": "A captured promoted piece returns to its base form"
+        "ja": "成った駒を取ると、表に戻る",
+        "en": "A promoted piece turns back when taken"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/5+p3/4B4/9/9/9/4K4 b - 1",
+      "start": "4k4/9/3n5/5+p3/4B4/9/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の４四にはと金があり、先手の角は５五にいます。成った駒を取ると、何が先手の持ち駒になるかを見ます。",
-            "en": "A tokin stands on 4d, with sente's bishop on 5e. This position shows what enters sente's hand when it captures a promoted piece."
+            "ja": "相手の歩が一枚、と金に成っています。",
+            "en": "One enemy pawn has promoted to a tokin."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの角が今すぐ取れる駒はどれ？",
+              "en": "Which piece can your bishop take right now?"
+            },
+            "squares": [
+              "4d"
+            ],
+            "done": {
+              "ja": "斜め前の「と」です。",
+              "en": "The tokin, diagonally in front."
+            }
           }
         },
         {
@@ -102,48 +141,78 @@
             "5e4d"
           ],
           "ask": {
-            "ja": "相手の成った駒を取れる手はどれですか？駒台に何が加わるかも予想してみましょう。",
-            "en": "Which move captures the promoted enemy piece? Try to predict what will appear in your hand."
+            "ja": "取ろう。横の台には、どんな駒が入るかな？",
+            "en": "Take it, and watch what lands on your stand."
           },
           "text": {
-            "ja": "角が４四のと金を取りました。駒台に加わるのは成った歩ではなく、表向きの歩です。持ち駒は相手にも見えるように置きます。",
-            "en": "The bishop captures the tokin on 4d. A face-up pawn enters the hand, not a promoted pawn. Pieces in hand remain visible to the opponent."
+            "ja": "入ったのは、と金ではなく歩です。成った駒は、取られると表に戻ります。",
+            "en": "You got a pawn, not a tokin. A promoted piece turns back when it is taken."
           },
           "marks": {
-            "arrows": [
-              "5e4d"
-            ],
             "last": "4d"
           }
         },
         {
           "moves": [
             "5a4a",
-            "P*5f"
+            "P*6d"
           ],
+          "asks": {
+            "1": {
+              "ja": "その歩を打って、次に相手の桂を取れるようにしよう。",
+              "en": "Drop that pawn so that it can take the enemy knight next."
+            }
+          },
           "text": {
-            "ja": "後手の玉が４一へ動いたあと、先手は次の手番にその歩を５六へ打ちました。取った駒は元の種類で使えます。持ち駒を打つ手も、その手番を使い切ります。",
-            "en": "After gote's king moves to 4a, sente drops the pawn on 5f on its next turn. A captured piece is ready to use in its original form, and the drop consumes that turn."
+            "ja": "取ったばかりの駒が、もう攻めに働いています。",
+            "en": "The piece you took a moment ago is already attacking."
           },
           "marks": {
-            "last": "5f"
+            "last": "6d"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：取った成駒は、表に戻って手に入る。",
+            "en": "Remember: a promoted piece you take comes to you unpromoted."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "玉のそばに金を打つ",
-        "en": "Drop a gold beside your king"
+        "ja": "打って玉を守る",
+        "en": "Drop a shield"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/9/9/9/9/9/4K4 b G 1",
+      "start": "6k2/9/9/9/4r4/9/9/9/4K4 b G 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の玉は５九、後手の玉は５一にいて、先手は金を持っています。先手の玉のすぐ隣のマスは、どこも空いています。",
-            "en": "Sente's king is on 5i, gote's king on 5a, and sente has a gold in hand. Every square right beside sente's king is empty."
+            "ja": "相手の飛車が、まっすぐあなたの玉をねらっています。",
+            "en": "The enemy rook is aiming straight at your king."
+          },
+          "marks": {
+            "arrows": [
+              "5e5i"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金を打って、飛車の道をふさげるマスを全部タップしよう。",
+              "en": "Tap every square where dropping the gold blocks the rook."
+            },
+            "squares": [
+              "5f",
+              "5g",
+              "5h"
+            ],
+            "done": {
+              "ja": "間の三マスなら、どこでも止まります。",
+              "en": "Any of the three squares in between will stop it."
+            }
           }
         },
         {
@@ -151,99 +220,117 @@
             "G*5h"
           ],
           "ask": {
-            "ja": "二つの玉は同じ筋で向かい合っています。自玉の隣に打ち、その筋から来る攻めを止められるのはどこですか？",
-            "en": "The two kings face each other on one file. Which drop next to your king would shield it from an attack down that file?"
+            "ja": "飛車に取られても、玉で取り返せる場所に打とう。",
+            "en": "Drop it where your king can take back if the rook captures."
           },
           "text": {
-            "ja": "金を５八に打ちました。金の動きは５九にも届くので、玉の近くで守りに加われます。金を打つこの手では、玉を動かす手も同時には指せません。",
-            "en": "The gold is dropped on 5h. Its movement reaches 5i, so it can reinforce the king's nearby squares. Sente cannot move the king on the same turn as this drop."
+            "ja": "玉と金がくっついて、守りがかたくなりました。",
+            "en": "King and gold stand together, and the shield holds."
           },
           "marks": {
             "last": "5h"
           }
         },
         {
-          "moves": [
-            "5a4a"
-          ],
           "text": {
-            "ja": "後手の玉が４一へ動きました。次に先手の番が来たら、盤上の金や玉を動かす手を選べます。持ち駒の枚数に上限はありません。",
-            "en": "Gote moves its king to 4a. When sente's turn returns, it can choose a board move with the gold or king. There is no limit to the number of pieces a player may hold."
-          },
-          "marks": {
-            "arrows": [
-              "5a4a"
-            ]
+            "ja": "覚えておこう：守りの駒は、玉のすぐそばに打つ。",
+            "en": "Remember: drop a defender right next to your king."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "打つ場所には行き止まりがある",
-        "en": "Some squares are dead ends for drops"
+        "ja": "打てない場所",
+        "en": "Where you may not drop"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/9/9/9/5P3/9/4K4 b NLP 1",
+      "start": "1r1gk4/9/9/5n1n1/9/9/5P3/9/4K4 b NLP 1",
       "steps": [
         {
           "text": {
-            "ja": "先手は桂・香・歩を持ち、盤上の４七には先手の歩があります。空きマスでも、打った駒が次に動けなくなる場所は使えません。",
-            "en": "Sente holds a knight, lance and pawn, and already has a pawn on 4g. An empty square is still forbidden if the dropped piece would have no legal move afterward."
+            "ja": "次に動ける場所がないマスには打てません。桂は二段先へ跳ぶ駒です。",
+            "en": "You may not drop a piece where it could never move. A knight jumps two ranks ahead."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左上の飛車と金の間の、縦の列を見よう。桂を打てる一番奥のマスは？",
+              "en": "Look at the column between the rook and gold, top left. What is the farthest square for a knight drop?"
+            },
+            "squares": [
+              "7c"
+            ],
+            "done": {
+              "ja": "その先の二段では、桂の跳び先がなくなります。",
+              "en": "On the two ranks beyond, a knight would have nowhere to jump."
+            }
           }
         },
         {
           "text": {
-            "ja": "歩と香は前へ進めない１一から９一には打てません。",
-            "en": "A pawn or lance cannot be dropped on the last rank, 1a through 9a, because it could not move forward."
+            "ja": "香は前へ進む駒です。",
+            "en": "A lance moves straight ahead."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "同じ縦の列で、香を打てる一番奥のマスは？",
+              "en": "In the same column, what is the farthest square where you may drop a lance?"
+            },
+            "squares": [
+              "7b"
+            ],
+            "done": {
+              "ja": "一番奥だけがだめ。歩も同じです。",
+              "en": "Only the last rank is closed. The same goes for a pawn."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "歩にはもう一つ決まりがあります。自分の歩がいる縦の列には、二枚目を打てません。",
+            "en": "Pawns have one more rule. You may not drop a second pawn on a file (a column) where you already have one."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩を打って、すぐ手前からねらえる相手の桂はどっち？",
+              "en": "Which enemy knight can you threaten by dropping a pawn right below it?"
+            },
+            "squares": [
+              "2d"
+            ],
+            "done": {
+              "ja": "もう片方の列には、あなたの歩がいます。二枚目は「二歩」という反則です。",
+              "en": "Your pawn is on the other knight’s file. A second one there is the foul called nifu."
+            }
+          }
+        },
+        {
+          "moves": [
+            "N*7c"
+          ],
+          "ask": {
+            "ja": "最後は攻めです。桂を打って、飛車と金を同時にねらおう。",
+            "en": "Now attack: drop the knight so that it threatens the rook and the gold together."
+          },
+          "text": {
+            "ja": "左右どちらへ跳んでも、相手の駒が取れます。",
+            "en": "Whichever way it jumps, it takes a piece."
           },
           "marks": {
-            "dashed": [
-              "9a",
-              "8a",
-              "7a",
-              "6a",
-              "5a",
-              "4a",
-              "3a",
-              "2a",
-              "1a"
+            "arrows": [
+              "7c8a",
+              "7c6a"
             ]
           }
         },
         {
           "text": {
-            "ja": "桂は二段先へ跳ぶため、１一から９一だけでなく１二から９二にも打てません。三段目なら、次に跳べる場所が残ります。",
-            "en": "A knight jumps two ranks, so it cannot be dropped on either of the last two ranks. From the third rank it still has a possible landing square."
-          },
-          "marks": {
-            "dashed": [
-              "9a",
-              "8a",
-              "7a",
-              "6a",
-              "5a",
-              "4a",
-              "3a",
-              "2a",
-              "1a",
-              "9b",
-              "8b",
-              "7b",
-              "6b",
-              "5b",
-              "4b",
-              "3b",
-              "2b",
-              "1b"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "歩を打つときは、同じ筋にある４七の歩と重ねる二歩にも注意します。持ち歩で玉を詰ませる打ち歩詰めも禁止です。二歩と打ち歩詰めは「反則」のレッスンで確認できます。",
-            "en": "A pawn drop must also avoid nifu: the pawn already on file 4 prevents another unpromoted pawn on that file. It is also illegal to drop a pawn that checkmates the king (uchifuzume). The fouls lesson covers both restrictions."
+            "ja": "覚えておこう：動けないマスと、歩の二枚目はだめ。",
+            "en": "Remember: no drop where it cannot move, and no second pawn on a file."
           }
         }
       ]

@@ -1,0 +1,303 @@
+{
+  "id": "promoted-pieces",
+  "order": 110,
+  "group": "start",
+  "title": {
+    "ja": "成った駒の動き",
+    "en": "Promoted pieces"
+  },
+  "remember": {
+    "ja": "小さい駒は、成ればみんな金",
+    "en": "Every small piece turns into a gold"
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "裏返すとこう動く",
+        "en": "How they move once flipped"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "歩 → と金",
+            "en": "Pawn → tokin"
+          },
+          "text": {
+            "ja": "金と同じ動き。いちばん得な成り。",
+            "en": "Moves like a gold. The best bargain of all."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+P4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "4d",
+              "4e",
+              "5d",
+              "5f",
+              "6d",
+              "6e"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "香 → 成香",
+            "en": "Lance → promoted lance"
+          },
+          "text": {
+            "ja": "金と同じ動き。後ろへも下がれる。",
+            "en": "Moves like a gold. Now it can step back too."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+L4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "4d",
+              "4e",
+              "5d",
+              "5f",
+              "6d",
+              "6e"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "桂 → 成桂",
+            "en": "Knight → promoted knight"
+          },
+          "text": {
+            "ja": "金と同じ動き。もう飛び越せない。",
+            "en": "Moves like a gold. It no longer jumps."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+N4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "4d",
+              "4e",
+              "5d",
+              "5f",
+              "6d",
+              "6e"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "銀 → 成銀",
+            "en": "Silver → promoted silver"
+          },
+          "text": {
+            "ja": "金と同じ動き。ななめ後ろへは行けない。",
+            "en": "Moves like a gold. It loses the slanted steps back."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+S4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "4d",
+              "4e",
+              "5d",
+              "5f",
+              "6d",
+              "6e"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "角 → 馬",
+            "en": "Bishop → horse"
+          },
+          "text": {
+            "ja": "角の動きに、たて横１マスが加わる。",
+            "en": "Still a bishop, plus one step straight or sideways."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+B4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "3c",
+              "3g",
+              "4d",
+              "4e",
+              "4f",
+              "5d",
+              "5f",
+              "6d",
+              "6e",
+              "6f",
+              "7c",
+              "7g"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "飛 → 龍",
+            "en": "Rook → dragon"
+          },
+          "text": {
+            "ja": "飛の動きに、ななめ１マスが加わる。",
+            "en": "Still a rook, plus one step on a slant."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4+R4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "3e",
+              "4d",
+              "4e",
+              "4f",
+              "5c",
+              "5d",
+              "5f",
+              "5g",
+              "6d",
+              "6e",
+              "6f",
+              "7e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "いつ裏返せる？",
+        "en": "When can you flip?"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "奥の３段に入る",
+            "en": "Entering the last three rows"
+          },
+          "text": {
+            "ja": "印の３段が相手の陣地。入る手で成れる。",
+            "en": "The three marked rows are their camp. Flip as you move in."
+          },
+          "board": {
+            "sfen": "8k/9/p7p/4P4/5G3/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "5d5c+"
+            ],
+            "good": [
+              "3a",
+              "3b",
+              "3c",
+              "4a",
+              "4b",
+              "4c",
+              "5a",
+              "5b",
+              "5c",
+              "6a",
+              "6b",
+              "6c",
+              "7a",
+              "7b",
+              "7c"
+            ],
+            "answer": "5d5c+"
+          }
+        },
+        {
+          "title": {
+            "ja": "奥の３段から出る",
+            "en": "Leaving the last three rows"
+          },
+          "text": {
+            "ja": "中にいた駒は、外へ出る手でも成れる。",
+            "en": "A piece already inside may flip on its way out."
+          },
+          "board": {
+            "sfen": "9/3B4k/p7p/9/6s2/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              1,
+              2,
+              5
+            ],
+            "arrows": [
+              "6b3e+"
+            ],
+            "answer": "6b3e+"
+          }
+        },
+        {
+          "title": {
+            "ja": "打った駒は表のまま",
+            "en": "A dropped piece starts unflipped"
+          },
+          "text": {
+            "ja": "成れるのは、打ったあとに動かす手から。",
+            "en": "You can flip it from its next move on."
+          },
+          "board": {
+            "sfen": "9/8k/8p/9/9/9/9/9/1K7 b S 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "S*5c",
+              "5c4b+"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "rules-promotion",
+      "label": {
+        "ja": "成る手を選ぶ練習",
+        "en": "Practise when to promote"
+      }
+    }
+  ]
+}

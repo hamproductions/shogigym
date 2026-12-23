@@ -6,21 +6,21 @@
     "ルール"
   ],
   "title": {
-    "ja": "一手ずつ指して、玉を詰ます",
-    "en": "Take turns and checkmate the king"
+    "ja": "はじめの一手から、王をつかまえるまで",
+    "en": "From your first move to catching the king"
   },
   "intro": {
-    "ja": "まず一手ずつ交代する流れを見ましょう。そのあと、小さな図で勝ち方、駒の取り方、取った駒の使い方を確かめます。駒の名前や数字は、出てくるところで説明します。",
-    "en": "First follow the players taking one turn each. Then use small diagrams to explore winning, capturing, and using captured pieces. Names and square labels are explained as they appear."
+    "ja": "読むより先に、駒を動かしてみましょう。歩を進める、相手の駒を取る、取った駒を使う、王をつかまえる。この四つで将棋の対局になります。",
+    "en": "Move a piece first, read later. Push a pawn, take a piece, use the piece you took, catch the king: those four things make a game of shogi."
   },
   "check": {
     "question": {
-      "ja": "持ち駒を一枚打ちました。同じ番に、盤上の駒も動かせますか？",
-      "en": "You have dropped one piece from hand. Can you also move a piece on the board during that turn?"
+      "ja": "取った歩を盤に打ちました。同じ番に、ほかの駒も動かせますか？",
+      "en": "You put a captured pawn back on the board. Can you also move another piece in the same turn?"
     },
     "answer": {
-      "ja": "動かせません。駒を打つだけで一手です。次は相手の番になり、そのあと自分に番が戻ります。",
-      "en": "No. The drop is your whole move. Your opponent takes the next turn, then play returns to you."
+      "ja": "動かせません。打つだけで一手です。次は相手の番になります。",
+      "en": "No. Putting it on the board is your whole move, and now it is your opponent’s turn."
     }
   },
   "references": [
@@ -40,8 +40,8 @@
   "chapters": [
     {
       "title": {
-        "ja": "まずは交互に一手ずつ",
-        "en": "Start with alternating turns"
+        "ja": "歩を進める",
+        "en": "Push a pawn"
       },
       "side": "sente",
       "kind": "opening",
@@ -49,301 +49,305 @@
       "steps": [
         {
           "text": {
-            "ja": "将棋は二人で遊びます。最初に指す人を先手、その次に指す人を後手と呼びます。この章では先手側の駒を見ていきましょう。",
-            "en": "Shogi has two players. Sente plays first; Gote plays second. In this chapter, follow the pieces on Sente's side."
-          }
-        },
-        {
-          "text": {
-            "ja": "自分が指す順番を「手番」といいます。一手指したら相手の手番です。続けて二手指したり、何もせずにパスしたりはできません。",
-            "en": "Your turn is the time when you may make a move. After one move, it is your opponent's turn. You cannot take two moves in a row or pass."
-          }
-        },
-        {
-          "text": {
-            "ja": "「歩」と書かれた駒に注目してください。歩は前へ一マス進めます。色の付いた歩が、これから動かす駒です。",
-            "en": "Look for the piece marked 歩: a pawn. It moves one square forward. The highlighted pawn is the one you will move."
+            "ja": "手前に並ぶ駒が、あなたの駒です。",
+            "en": "The pieces nearest to you are yours."
           },
-          "marks": {
-            "boxes": [
-              "2g"
-            ]
+          "task": {
+            "kind": "collect",
+            "prompt": {
+              "ja": "右下の「飛」の前にいる「歩」を、星まで動かそう。",
+              "en": "Find 飛 at the lower right. Move the small piece in front of it (歩) to the star."
+            },
+            "piece": "2g",
+            "squares": [
+              "2e"
+            ],
+            "best": 2,
+            "done": {
+              "ja": "これが歩（ふ）。前へ一マスずつ進みます。",
+              "en": "That is a pawn (歩). It goes forward one square at a time."
+            }
           }
         },
         {
-          "text": {
-            "ja": "先手が歩を進めました。移動先の名前は２六です。数字はマスの住所で、今は暗記しなくて大丈夫です。先手の一手が終わり、後手の番になります。",
-            "en": "Sente has advanced the pawn. Its new square is called 2f. Square labels are addresses; you do not need to memorize them yet. Sente's move is over, so Gote plays next."
-          },
           "moves": [
             "2g2f"
           ],
           "ask": {
-            "ja": "色の付いた駒を、動ける向きへ進めてみましょう。どのマスに着きますか？",
-            "en": "Move the highlighted piece the way it is allowed to go. Which square does it reach?"
+            "ja": "ここからは相手がいます。さっきの駒を、一マスだけ進めよう。",
+            "en": "Now you have an opponent. Move that same piece one square."
+          },
+          "text": {
+            "ja": "あなたの一手が終わり、相手の番です。先に指す人を先手、あとの人を後手と呼びます。",
+            "en": "Your move is done, so it is your opponent’s turn. The player who starts is called Sente, the other one Gote."
           },
           "marks": {
-            "last": "2f",
-            "arrows": [
-              "2g2f"
-            ]
+            "last": "2f"
           }
         },
         {
-          "text": {
-            "ja": "後手も歩を一マス進めました。後手の「前」は、先手とは反対向きです。次はまた先手の番です。",
-            "en": "Gote has also advanced a pawn one square. Forward for Gote is the opposite direction from forward for Sente. Now it is Sente's turn again."
-          },
           "moves": [
-            "8c8d"
-          ],
-          "marks": {
-            "last": "8d",
-            "arrows": [
-              "8c8d"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "先手は同じ歩をもう一マス進めました。盤面を見て、今度はどちらの番か答えてみましょう。先手が指したので、次は後手です。",
-            "en": "Sente advances the same pawn once more. Look at the board and name the player who moves next. Sente has just moved, so it is Gote's turn."
-          },
-          "moves": [
+            "8c8d",
             "2f2e"
           ],
-          "ask": {
-            "ja": "先ほど動かした駒を、同じ動き方でもう一度進めてください。",
-            "en": "Take the piece you moved last time and advance it once more in the same way."
+          "asks": {
+            "1": {
+              "ja": "相手も歩を進めました。またあなたの番です。同じ駒をもう一マス進めよう。",
+              "en": "Your opponent pushed a pawn too. Your turn again: move the same piece one more square."
+            }
+          },
+          "text": {
+            "ja": "一手ずつ、かわりばんこです。二手続けて指すことも、休むこともできません。",
+            "en": "You take turns, one move each. Nobody may move twice in a row or skip a turn."
           },
           "marks": {
-            "last": "2e",
-            "arrows": [
-              "2f2e"
-            ]
+            "last": "2e"
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "玉を逃げられなくすると勝ち",
-        "en": "Win by leaving the king no escape"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "3pkp3/9/4G4/9/9/9/9/9/4K4 b R 1",
-      "steps": [
+        },
         {
           "text": {
-            "ja": "守る中心の駒が「玉」です。「王」と書かれた駒も同じ動きです。色の付いた５一のマスにある、相手の玉を探してください。",
-            "en": "The king is the piece you must protect. It may be marked 玉 or 王; both move alike. Find the opponent's king on the highlighted square, 5a."
+            "ja": "向こう側の駒は、とがった先があなたのほうを向いています。",
+            "en": "The pieces on the far side point towards you."
           },
-          "marks": {
-            "boxes": [
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の大将、「王」か「玉」と書かれた駒をタップしよう。",
+              "en": "Tap your opponent’s king, the piece marked 王 or 玉."
+            },
+            "squares": [
               "5a"
-            ]
+            ],
+            "done": {
+              "ja": "見つけました。この駒をつかまえた人が勝ちです。",
+              "en": "There it is. Whoever catches the other king wins."
+            }
           }
         },
         {
           "text": {
-            "ja": "これは勝ち方だけを見るための小さな練習図です。省いた駒は使いません。盤の外にある先手の飛車一枚だけが持ち駒で、後手の持ち駒はありません。",
-            "en": "This small practice diagram isolates the winning condition. Omitted pieces are unused. Sente has just one rook in hand beside the board; Gote has no pieces in hand."
-          }
-        },
-        {
-          "text": {
-            "ja": "持ち駒を空きマスに置くことを「打つ」といいます。先手は飛車を５二に打ちました。飛車は縦と横へ進む駒です。飛車と玉が縦に並んでいることを確かめましょう。",
-            "en": "Placing a piece from hand on an empty square is called a drop. Sente has dropped the rook on 5b. A rook moves along rows and columns. Check that the rook and king now line up."
-          },
-          "moves": [
-            "R*5b"
-          ],
-          "ask": {
-            "ja": "持ち駒を盤に置いて、玉を直接ねらいましょう。先手の金に守られている置き場所はどこですか？",
-            "en": "Place your piece from hand so that it attacks the king directly. Which square is also guarded by your gold?"
-          },
-          "marks": {
-            "last": "5b",
-            "arrows": [
-              "5b5a"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "次に玉を取られる危険がある状態を「王手」といいます。後手はこの危険をなくす手を指す必要があります。玉は隣のマスへ一歩動けますが、取られる場所には逃げられません。",
-            "en": "A direct threat to capture the king is check. Gote must make a move that removes that threat. The king can move one square to a neighboring square, but cannot move where it would be captured."
-          },
-          "marks": {
-            "boxes": [
-              "5a",
-              "5b"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "玉の左右には後手自身の歩があります。手前の４二・５二・６二は先手の金が守っています。５二の飛車を玉で取っても、金に取られてしまいます。",
-            "en": "Gote's own pawns occupy the squares beside the king. Sente's gold guards 4b, 5b, and 6b in front of it. The king cannot capture the rook on 5b because the gold protects that square."
-          },
-          "marks": {
-            "boxes": [
-              "6a",
-              "4a",
-              "6b",
-              "5b",
-              "4b",
-              "5c"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "後手の歩を動かしても、飛車の王手は消えません。飛車と玉の間に空きマスもないので、間へ駒を置くこともできません。王手から逃れる手が一つもない形が「詰み」です。",
-            "en": "Moving either pawn would leave the rook's check in place. There is no square between rook and king for a piece to block the check. Check with no legal way out is checkmate."
-          }
-        },
-        {
-          "text": {
-            "ja": "詰みになれば先手の勝ちです。実際に玉を取る手は指しません。また、負けを認めて終えることを「投了」といいます。まずは「自分の玉を守り、相手の玉を詰ます」と覚えましょう。",
-            "en": "Checkmate gives Sente the win. There is no move that actually captures the king. A player may also concede by resigning. Remember the aim: protect your king and checkmate the other king."
+            "ja": "覚えておこう：一手指したら、相手の番。",
+            "en": "Remember: one move, then it is their turn."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "取った駒は自分の持ち駒になる",
-        "en": "A captured piece becomes yours"
+        "ja": "相手の駒を取る",
+        "en": "Take a piece"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/5p3/5P3/9/9/9/4K4 b - 1",
+      "start": "4k4/9/9/2p1ppp2/5P3/2P6/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "今度は駒を取る練習図です。使うのは表示した駒だけで、持ち駒はまだありません。先手の歩のすぐ前に、後手の歩があります。向きの違いを見てください。",
-            "en": "This diagram is for learning captures. Only the displayed pieces are used, and neither player has a piece in hand yet. A Gote pawn stands directly in front of Sente's pawn. Notice their opposite orientations."
+            "ja": "進む先に相手の駒がいたら、その駒を取れます。",
+            "en": "If an enemy piece stands where yours can go, you can take it."
           },
-          "marks": {
-            "boxes": [
-              "4e",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの歩が今すぐ取れる駒はどれ？",
+              "en": "Which piece can one of your pawns take right now?"
+            },
+            "squares": [
               "4d"
-            ]
+            ],
+            "done": {
+              "ja": "歩が取れるのは、すぐ前の駒だけです。",
+              "en": "A pawn takes only the piece right in front of it."
+            }
           }
         },
         {
-          "text": {
-            "ja": "先手の歩が前の歩を取り、そのマスへ進みました。自分の駒が進める先に相手の駒があれば、このように取って同じマスへ進めます。",
-            "en": "Sente's pawn has captured the pawn in front of it and occupied its square. When an opponent's piece is on a square your piece can move to, you can capture it and occupy that square."
-          },
           "moves": [
             "4e4d"
           ],
           "ask": {
-            "ja": "相手の駒を取れる手が一つあります。どの手ですか？",
-            "en": "One move here takes an enemy piece. Can you find it?"
+            "ja": "では、その駒を取ろう。",
+            "en": "Go ahead and take it."
+          },
+          "text": {
+            "ja": "相手の駒がいたマスへ進みました。取った歩は、盤の横の台に移っています。",
+            "en": "Your pawn moved onto that square. The pawn you took now sits on the stand beside the board."
           },
           "marks": {
-            "last": "4d",
-            "arrows": [
-              "4e4d"
-            ]
+            "last": "4d"
+          }
+        },
+        {
+          "moves": [
+            "7d7e",
+            "7f7e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の歩が一マス近づきました。今度は何が取れる？",
+              "en": "An enemy pawn has stepped closer. What can you take now?"
+            }
+          },
+          "text": {
+            "ja": "これで二枚目です。取った駒は「持ち駒」と呼びます。",
+            "en": "That makes two. Pieces you have taken are called your pieces in hand."
+          },
+          "marks": {
+            "last": "7e"
           }
         },
         {
           "text": {
-            "ja": "盤上には先手の歩が一枚残りました。取った後手の歩は、先手の持ち駒になっています。盤の外の先手の駒台で、歩が一枚増えたことを確かめてください。",
-            "en": "One Sente pawn remains on the board. The captured Gote pawn now belongs to Sente and is held in hand. Check Sente's stand beside the board: it has gained one pawn."
-          },
-          "marks": {
-            "boxes": [
-              "4d"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "取った駒は捨てず、あとで自分の駒として使えます。ただし、取る手と打つ手を同じ番には指せません。今は後手の番なので、持ち駒を使うのは次の自分の番以降です。",
-            "en": "A captured piece is kept for later use on your side. Capturing and dropping cannot be combined in one turn. It is Gote's turn now, so Sente must wait until a later turn to use the pawn."
+            "ja": "覚えておこう：取った駒は、自分の駒になる。",
+            "en": "Remember: a piece you take becomes yours."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "持ち駒を打っても一手",
-        "en": "A drop takes one turn"
+        "ja": "取った駒を使う",
+        "en": "Use a piece you took"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/5P3/9/9/9/9/4K4 b P 1",
+      "start": "4k4/9/9/8n/9/9/7P1/9/4K4 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の番になったところから始めます。使うのは表示した駒だけです。先手の駒台にある歩を、盤の空きマス６五へ打ってみましょう。",
-            "en": "Start on Sente's turn, using only the displayed pieces. Take the pawn from Sente's hand and drop it on the empty square 6e."
+            "ja": "盤の横に、前に取った歩が一枚あります。空いたマスに置けます。",
+            "en": "Beside the board you have one captured pawn. You may put it on an empty square."
           },
-          "marks": {
-            "boxes": [
-              "6e"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次の番に「桂」を取りたい。歩をどこに置けばいい？",
+              "en": "You want to take the piece marked 桂 next turn. Where should the pawn go?"
+            },
+            "squares": [
+              "1e"
             ],
-            "arrows": [
-              "P*6e"
-            ]
+            "done": {
+              "ja": "すぐ手前なら、次の番に取れます。",
+              "en": "Right below it, the pawn is ready to take it next turn."
+            }
           }
         },
         {
-          "text": {
-            "ja": "持ち駒の歩が盤上に加わりました。打った歩も先手の駒なので、先手の向きに置かれます。駒台の歩がなくなったことも確かめてください。",
-            "en": "The pawn from hand has joined the board. It faces Sente's direction because it is now Sente's piece. Also check that the pawn has disappeared from Sente's hand."
-          },
           "moves": [
-            "P*6e"
-          ],
-          "marks": {
-            "last": "6e"
-          }
-        },
-        {
-          "text": {
-            "ja": "後手は玉を動かしました。これは手番の交代を見るための応手例で、決まった手ではありません。後手の一手が終わったので、次は先手の番です。",
-            "en": "Gote has moved the king. This is one possible reply to show the turn passing, not a forced move. Gote's move is complete, so Sente plays next."
-          },
-          "moves": [
-            "5a6a"
-          ],
-          "marks": {
-            "last": "6a",
-            "arrows": [
-              "5a6a"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "先手はさきほど打った歩を一マス進めました。持ち駒から打った歩も、盤上ではほかの歩と同じように動きます。先手が指したので、次は後手の番です。",
-            "en": "Sente has advanced the dropped pawn one square. Once on the board, a pawn dropped from hand moves like any other pawn. Sente has just moved, so it is Gote's turn."
-          },
-          "moves": [
-            "6e6d"
+            "P*1e"
           ],
           "ask": {
-            "ja": "先ほど打った駒を、その駒の動き方で一歩進めてみましょう。",
-            "en": "Now move the piece you dropped, following its usual way of moving."
+            "ja": "横の歩を取って、そのマスに置こう。",
+            "en": "Pick up the pawn beside the board and put it there."
+          },
+          "text": {
+            "ja": "持ち駒を盤に置くことを「打つ」といいます。打つと、それで一手です。",
+            "en": "Putting a piece in hand on the board is called a drop. A drop is your whole move."
           },
           "marks": {
-            "last": "6d",
-            "arrows": [
-              "6e6d"
-            ]
+            "last": "1e"
+          }
+        },
+        {
+          "moves": [
+            "1d2f",
+            "2g2f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂が跳んで逃げてきました。でも、取れる駒がいます。",
+              "en": "The 桂 jumped away. Look again: one of your pieces can take it."
+            }
+          },
+          "text": {
+            "ja": "逃げた先に、もう一枚の歩が待っていました。打った歩のおかげで一枚得です。",
+            "en": "Your other pawn was waiting there. The dropped pawn won you a piece."
+          },
+          "marks": {
+            "last": "2f"
           }
         },
         {
           "text": {
-            "ja": "自分の番には、盤上の駒を動かすか、持ち駒を一枚打つかを選びます。打つ先は空きマスが必要です。駒ごとの動きや打てない場所は、続くレッスンで一つずつ確かめましょう。",
-            "en": "On your turn, choose between moving a piece on the board and dropping one from hand. A drop needs an empty square. The following lessons explore each piece's moves and the restrictions on drops."
+            "ja": "覚えておこう：動かすか、打つか、一手で一つだけ。",
+            "en": "Remember: move a piece or drop one, never both in one turn."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "王をつかまえる",
+        "en": "Catch the king"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k2/9/6P2/9/9/9/9/9/2K6 b G 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "王は、まわりのマスへ一歩ずつ動けます。取られるマスには入れません。",
+            "en": "A king steps one square in any direction. It may not step where it would be taken."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の番なら、王はどこへ動ける？全部タップしよう。",
+              "en": "If it were their turn, where could the king go? Tap every square."
+            },
+            "squares": [
+              "2a",
+              "4a",
+              "2b",
+              "4b"
+            ],
+            "done": {
+              "ja": "四か所です。歩のすぐ前だけは、取られるので入れません。",
+              "en": "Four squares. The one in front of your pawn is closed, because the pawn would take it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*3b"
+          ],
+          "ask": {
+            "ja": "持ち駒の「金」は、前と横と斜め前、真後ろに一歩動けます。逃げ道を全部ふさぐ場所に打とう。",
+            "en": "Your piece in hand is a gold (金). It steps forward, sideways, diagonally forward or straight back. Drop it where it closes every escape."
+          },
+          "text": {
+            "ja": "王はもう、どこへ行っても取られます。これが「詰み」で、あなたの勝ちです。",
+            "en": "Wherever the king goes, it would be taken. That is checkmate, and you win."
+          },
+          "marks": {
+            "last": "3b"
+          }
+        },
+        {
+          "text": {
+            "ja": "王のすぐそばにいるのに、この金は取られません。",
+            "en": "The gold stands right next to the king, yet the king cannot take it."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金を後ろで支えている駒はどれ？",
+              "en": "Which piece is backing up the gold?"
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "王が金を取ると、この歩に取られてしまいます。",
+              "en": "If the king took the gold, this pawn would take the king."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：王の逃げ道をなくせば勝ち。",
+            "en": "Remember: when the king has no way out, you win."
           }
         }
       ]

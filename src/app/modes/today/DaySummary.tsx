@@ -1,0 +1,144 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
+import { Box, Flex, Grid, styled, Wrap } from 'styled-system/jsx'
+import { streak } from '@/app/daily'
+import { Icon } from '@/app/icons'
+import { Button } from '@/app/ui/Button'
+import { Dialog, DialogHeader } from '@/app/ui/Dialog'
+import { Marks } from '@/app/ui/SideMark'
+import { getSettings } from '@/appearance/settings'
+import { MiniBoard } from '@/features/sheets/MiniBoard'
+import { pictureOfToday, type DayPicture } from './dayPicture'
+import { suggestTomorrow, type Suggestion } from './tomorrow'
+import type { Training } from './useTraining'
+
+const Heading = styled('h3', { base: { m: '0', color: 'fg.muted', fontSize: 'sm', fontWeight: 'bold' } })
+
+function Picture({ picture }: { picture: DayPicture }) {
+  const { t, i18n } = useTranslation()
+  const ja = i18n.language === 'ja'
+  const idea = picture.kind === 'idea' ? picture.idea : null
+  const title = idea ? (ja ? idea.title.ja : idea.title.en) : t('finish.day.mate', { mate: picture.kind === 'mate' ? picture.mate : 0 })
+  const text = idea ? idea.text && (ja ? idea.text.ja : idea.text.en) : t('finish.day.mateArrow')
+  return (
+    <Grid gridTemplateColumns={{ base: '1fr', md: '180px minmax(0, 1fr)' }} gap="3" alignItems="center">
+      <Box w="min(220px, 100%)" mx="auto">
+        <MiniBoard board={picture.board} label={title} />
+      </Box>
+      <Box>
+        <styled.strong display="block" fontFamily="mincho" lineHeight="snug">
+          <Marks>{title}</Marks>
+        </styled.strong>
+        {text && (
+          <styled.p m="{spacing.1.5} 0 0" fontSize="sm" lineHeight="normal">
+            <Marks>{text}</Marks>
+          </styled.p>
+        )}
+      </Box>
+    </Grid>
+  )
+}
+
+export function DaySummary({ training, onPlay, onClose }: { training: Training; onPlay: () => void; onClose: () => void }) {
+  const { t, i18n } = useTranslation()
+  const { log, steps, level, history } = training
+  const [picture, setPicture] = useState<DayPicture | null>(null)
+  const [tomorrow, setTomorrow] = useState<Suggestion | null>(null)
+  const days = streak()
+
+  useEffect(() => {
+    let live = true
+    const failed = (error: unknown) => console.warn('day summary incomplete', error)
+    pictureOfToday(history).then((found) => live && setPicture(found), failed)
+    suggestTomorrow(level, getSettings().mainStrategy, history).then((found) => live && setTomorrow(found), failed)
+    return () => {
+      live = false
+    }
+  }, [history, level])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopImmediatePropagation()
+      onClose()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [onClose])
+
+  const suggestion =
+    tomorrow &&
+    (tomorrow.kind === 'review'
+      ? t('finish.day.tomorrowReview', { count: tomorrow.count })
+      : tomorrow.kind === 'lesson'
+        ? t('finish.day.tomorrowLesson', { title: i18n.language === 'ja' ? tomorrow.title.ja : tomorrow.title.en })
+        : t('finish.day.tomorrowTsume', { mate: tomorrow.mate }))
+
+  return createPortal(
+    <Dialog label={t('finish.day.title')} w="min(520px, 100%)" onBackdrop={onClose}>
+      <Grid gap="4" onKeyDown={(event) => event.stopPropagation()}>
+        <DialogHeader title={t('finish.day.title')} closeLabel={t('finish.day.close')} onClose={onClose} />
+        <Flex justify="space-between" align="flex-end" gap="4" flexWrap="wrap">
+          <styled.ul display="grid" gap="1.5" m="0" p="0" listStyle="none">
+            {steps
+              .filter((kind) => log.done[kind])
+              .map((kind) => (
+                <styled.li key={kind} display="flex" alignItems="center" gap="2">
+                  <styled.span display="inline-flex" color="success">
+                    <Icon name="check" size={16} />
+                  </styled.span>
+                  {t(`finish.day.${kind}`, { count: log.done[kind] })}
+                </styled.li>
+              ))}
+            {!!log.games && (
+              <styled.li display="flex" alignItems="center" gap="2">
+                <styled.span display="inline-flex" color="success">
+                  <Icon name="check" size={16} />
+                </styled.span>
+                {t('finish.day.games', { count: log.games })}
+              </styled.li>
+            )}
+          </styled.ul>
+          <Box textAlign="right">
+            <styled.strong display="block" fontFamily="mincho" fontSize="3xl" lineHeight="tight" color="highlight" fontVariantNumeric="tabular-nums">
+              {days}
+            </styled.strong>
+            <styled.span color="fg.muted" fontSize="xs">
+              {t('finish.day.streak', { count: days })}
+            </styled.span>
+          </Box>
+        </Flex>
+        {picture && (
+          <Grid gap="2">
+            <Heading>{t('finish.day.remember')}</Heading>
+            <Picture picture={picture} />
+          </Grid>
+        )}
+        <Box minH="12" role="status">
+          <Heading>{t('finish.day.tomorrow')}</Heading>
+          {suggestion && (
+            <styled.p m="{spacing.1} 0 0" lineHeight="normal">
+              <Marks>{suggestion}</Marks>
+            </styled.p>
+          )}
+        </Box>
+        <Wrap gap="2" justify="flex-end">
+          <Button
+            minH="11"
+            onClick={() => {
+              onClose()
+              onPlay()
+            }}
+          >
+            {t('today.play')}
+          </Button>
+          <Button minH="11" variant="primary" onClick={onClose}>
+            {t('finish.day.enough')}
+          </Button>
+        </Wrap>
+      </Grid>
+    </Dialog>,
+    document.querySelector('.app-shell') ?? document.body,
+  )
+}

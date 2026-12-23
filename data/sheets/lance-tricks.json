@@ -1,0 +1,136 @@
+{
+  "id": "lance-tricks",
+  "order": 340,
+  "group": "tactics",
+  "title": {
+    "ja": "香でできること",
+    "en": "What a lance can do"
+  },
+  "remember": {
+    "ja": "縦に二枚並んだら、香で串刺し",
+    "en": "Two pieces in one file: skewer them with a lance."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "ここを見る",
+        "en": "What to look for"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "串刺しの香",
+            "en": "Lance skewer"
+          },
+          "text": {
+            "ja": "同じ筋に角と飛車が並んでいる。前の角が逃げると、うしろの飛車が取れる。",
+            "en": "A bishop and a rook on the same file. If the front one runs, you take the one behind."
+          },
+          "board": {
+            "sfen": "9/2k2r3/4p1p2/5b3/9/5P3/1PP6/2G6/1K7 b L 1",
+            "crop": [
+              6,
+              1,
+              2,
+              6
+            ],
+            "arrows": [
+              "L*4e"
+            ],
+            "good": [
+              "4d",
+              "4b"
+            ],
+            "answer": "L*4e"
+          }
+        },
+        {
+          "title": {
+            "ja": "玉のうしろの飛車",
+            "en": "Rook behind the king"
+          },
+          "text": {
+            "ja": "玉のうしろに飛車がいる。香で王手すると、玉がよけたあとに飛車が残る。",
+            "en": "The rook hides behind its king. Check with a lance: the king steps aside, the rook stays."
+          },
+          "board": {
+            "sfen": "5r3/9/5k3/4p1p2/9/5P3/1PP6/2G6/1K7 b L 1",
+            "crop": [
+              6,
+              1,
+              2,
+              6
+            ],
+            "arrows": [
+              "L*4e"
+            ],
+            "good": [
+              "4c",
+              "4a"
+            ],
+            "answer": "L*4e"
+          }
+        },
+        {
+          "title": {
+            "ja": "動けない金",
+            "en": "Pinned gold"
+          },
+          "text": {
+            "ja": "金のうしろに玉がいる。横へ動くと玉が取られるので、金はその筋から出られない。",
+            "en": "The king stands behind the gold. If the gold leaves the file, the king is in check. It is pinned."
+          },
+          "board": {
+            "sfen": "6k2/9/5pgp1/9/9/6P2/1PP6/2G6/1K7 b L 1",
+            "crop": [
+              5,
+              1,
+              1,
+              6
+            ],
+            "arrows": [
+              "L*3e"
+            ],
+            "good": [
+              "3c"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "遠くからの香",
+            "en": "Lance from far away"
+          },
+          "text": {
+            "ja": "玉の逃げ道を金が押さえている。間に打つ駒が相手になければ、遠くからの王手で詰み。",
+            "en": "Your gold covers the exits. With nothing in their hand to put in between, a far check is mate."
+          },
+          "board": {
+            "sfen": "8k/6G2/9/9/9/9/9/9/1K7 b L 1",
+            "crop": [
+              4,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "L*1d"
+            ],
+            "answer": "L*1d"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "tesuji-lance",
+      "label": {
+        "ja": "香の手筋",
+        "en": "Lance techniques"
+      }
+    }
+  ]
+}

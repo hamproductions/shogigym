@@ -1,0 +1,289 @@
+{
+  "id": "is-it-mate",
+  "order": 420,
+  "group": "mates",
+  "title": {
+    "ja": "これは詰み？",
+    "en": "Is it mate?"
+  },
+  "remember": {
+    "ja": "逃げる、取る、さえぎる。全部だめなら詰み",
+    "en": "Run, take, block. If none works, it is mate."
+  },
+  "blocks": [
+    {
+      "kind": "flow",
+      "title": {
+        "ja": "王手がかかったら",
+        "en": "When there is a check"
+      },
+      "start": "run",
+      "nodes": [
+        {
+          "id": "run",
+          "kind": "question",
+          "text": {
+            "ja": "玉が動ける、安全なマスはある？",
+            "en": "Is there a safe square the king can move to?"
+          },
+          "board": {
+            "sfen": "4k4/9/3p5/4L4/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "theirs": [
+              "5a4b"
+            ],
+            "good": [
+              "4a",
+              "4b",
+              "6a",
+              "6b"
+            ]
+          },
+          "next": [
+            {
+              "label": {
+                "ja": "はい",
+                "en": "Yes"
+              },
+              "to": "can-run"
+            },
+            {
+              "label": {
+                "ja": "いいえ",
+                "en": "No"
+              },
+              "to": "take"
+            }
+          ]
+        },
+        {
+          "id": "can-run",
+          "kind": "stop",
+          "text": {
+            "ja": "詰みではない。玉は逃げられる",
+            "en": "Not mate. The king can run."
+          },
+          "next": []
+        },
+        {
+          "id": "take",
+          "kind": "question",
+          "text": {
+            "ja": "王手している駒を取れる？",
+            "en": "Can they take the checking piece?"
+          },
+          "board": {
+            "sfen": "3gk4/4G4/4P4/9/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "theirs": [
+              "6a5b"
+            ],
+            "bad": [
+              "5b"
+            ]
+          },
+          "next": [
+            {
+              "label": {
+                "ja": "はい",
+                "en": "Yes"
+              },
+              "to": "can-take"
+            },
+            {
+              "label": {
+                "ja": "いいえ",
+                "en": "No"
+              },
+              "to": "block"
+            }
+          ]
+        },
+        {
+          "id": "can-take",
+          "kind": "stop",
+          "text": {
+            "ja": "詰みではない。取られて王手が消える",
+            "en": "Not mate. They take it and the check is gone."
+          },
+          "next": []
+        },
+        {
+          "id": "block",
+          "kind": "question",
+          "text": {
+            "ja": "玉との間に、駒を入れられる？",
+            "en": "Can they put a piece in between?"
+          },
+          "board": {
+            "sfen": "4k2R1/9/4G4/9/9/9/9/9/1K7 w g 1",
+            "crop": [
+              7,
+              1,
+              2,
+              4
+            ],
+            "theirs": [
+              "G*4a"
+            ],
+            "good": [
+              "4a",
+              "3a"
+            ]
+          },
+          "next": [
+            {
+              "label": {
+                "ja": "はい",
+                "en": "Yes"
+              },
+              "to": "can-block"
+            },
+            {
+              "label": {
+                "ja": "いいえ",
+                "en": "No"
+              },
+              "to": "mate"
+            }
+          ]
+        },
+        {
+          "id": "can-block",
+          "kind": "stop",
+          "text": {
+            "ja": "まだ詰みではない。間の駒を取れるか考える",
+            "en": "Not mate yet. See whether you can take the blocker."
+          },
+          "next": []
+        },
+        {
+          "id": "mate",
+          "kind": "do",
+          "text": {
+            "ja": "詰み。三つともできなければ勝ち",
+            "en": "Mate. If none of the three works, the game is won."
+          },
+          "board": {
+            "sfen": "4k4/4G4/4P4/9/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ]
+          },
+          "next": []
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "見落としやすいこと",
+        "en": "Easy to miss"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "玉が取れる駒",
+            "en": "The king can take"
+          },
+          "text": {
+            "ja": "王手の駒に支えがなければ、玉が自分で取る。打つ前に支えを数える。",
+            "en": "If nothing guards the checking piece, the king takes it. Count your support first."
+          },
+          "board": {
+            "sfen": "4k4/5G3/9/9/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "theirs": [
+              "5a4b"
+            ],
+            "bad": [
+              "4b"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "となりの王手",
+            "en": "A check from next door"
+          },
+          "text": {
+            "ja": "玉のとなりからの王手は、間に駒を入れられない。逃げるか取るかの二つだけ。",
+            "en": "A check from the next square cannot be blocked. Only running or taking is left."
+          },
+          "board": {
+            "sfen": "4k4/5S3/5P3/9/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "theirs": [
+              "5a6a",
+              "5a5b"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "桂の王手",
+            "en": "A knight check"
+          },
+          "text": {
+            "ja": "桂は飛び越えるので、間に駒を入れても止まらない。",
+            "en": "A knight jumps, so nothing can be put in between."
+          },
+          "board": {
+            "sfen": "4kg3/9/3N5/9/9/9/9/9/1K7 w - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "theirs": [
+              "5a6a",
+              "5a5b"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "rules-checkmate",
+      "label": {
+        "ja": "王手と詰み",
+        "en": "Check and checkmate"
+      }
+    },
+    {
+      "kind": "tsume",
+      "id": "1",
+      "label": {
+        "ja": "1手詰を解く",
+        "en": "Solve mate in 1"
+      }
+    }
+  ]
+}

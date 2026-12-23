@@ -48,9 +48,10 @@ type CommandActions = {
   openCourse: (c: Course) => void
   play: (usi: string) => void
   newGame: () => void
+  guide: () => void
 }
 
-export function useCommands({ sfen, setMode, flip, tilt, openCourse, play, newGame }: CommandActions) {
+export function useCommands({ sfen, setMode, flip, tilt, openCourse, play, newGame, guide }: CommandActions) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   return useCallback(
@@ -77,6 +78,7 @@ export function useCommands({ sfen, setMode, flip, tilt, openCourse, play, newGa
         { id: 'taikyoku', label: t('palette.taikyoku'), hint: '大局将棋', run: () => void navigate('/taikyoku') },
         { id: 'tilt', label: t('palette.tiltTheBoard'), hint: 'T', run: tilt },
         { id: 'new', label: t('palette.newGameFromTheStart'), run: newGame },
+        { id: 'guide', label: t('welcome.guideTitle'), run: guide },
         ...mainStrategies().map((s) => ({
           id: `main-${s.id}`,
           label: `${t('strategy.switchMain')}: ${s.ja}`,
@@ -98,6 +100,6 @@ export function useCommands({ sfen, setMode, flip, tilt, openCourse, play, newGa
       ]
       return [...out, ...base.filter((c) => !q || terms.some((term) => `${c.label} ${c.hint ?? ''}`.toLowerCase().includes(term)))].slice(0, 12)
     },
-    [sfen, setMode, flip, tilt, openCourse, play, newGame, navigate, t],
+    [sfen, setMode, flip, tilt, openCourse, play, newGame, guide, navigate, t],
   )
 }

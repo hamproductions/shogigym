@@ -109,6 +109,8 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const goalOf = (kind: StepKind) => log.goals?.[kind] ?? 0
 
   return {
+    level,
+    history: tsume.history,
     log,
     steps,
     total: { done: sum((kind) => Math.min(goalOf(kind), log.done[kind] ?? 0)), goal: sum(goalOf) },

@@ -6,21 +6,21 @@
     "囲い"
   ],
   "title": {
-    "ja": "四つの囲いを、玉と守り駒の位置で覚える",
-    "en": "Learn four castles by locating the king and its guards"
+    "ja": "はじめての囲い：四つを自分の手で組む",
+    "en": "Your first castles: build four by hand"
   },
   "intro": {
-    "ja": "囲いは、玉の周りに守りの駒を集めた形です。ここでは矢倉・舟囲い・美濃・金無双を組みます。飛車を元の筋で使う居飛車、横へ移す振り飛車を見比べ、玉の場所と金銀のつながりを確かめましょう。",
-    "en": "A castle groups defensive pieces around the king. Build Yagura, Boat, Mino and Kin Muso here. Compare Static Rook, which keeps its rook on its original file, with Ranging Rook, which moves it sideways, and locate each king and its gold and silver guards."
+    "ja": "囲いは、玉のまわりに金と銀を集めた形です。矢倉、舟囲い、美濃、金無双を一手ずつ組みます。組んだあとは、守りが一枚足りない囲いを攻めて、その一枚の大切さを確かめましょう。",
+    "en": "A castle is a group of golds and silvers around the king. You will build Yagura, the Boat, Mino and Kin Muso one move at a time. After each one, you attack a copy with one guard missing and see why that guard matters."
   },
   "check": {
     "question": {
-      "ja": "舟囲いの例では、玉と右の金をどう動かしましたか？ この形だけで安全と判断してよいですか？",
-      "en": "In the Boat example, how did the king and right gold move? Is completing this shape enough to declare the king safe?"
+      "ja": "囲いを組み終わりました。次にどこを見ますか？",
+      "en": "Your castle is finished. Where do you look next?"
     },
     "answer": {
-      "ja": "玉を５九から６八、７八へ運び、右の金を４九から５八へ上げました。囲いを作る三手で早く攻めの準備に移れますが、安全かどうかは相手の攻め駒と持ち駒も見て判断します。",
-      "en": "The king went from 5i through 6h to 7h, and the right gold rose from 4i to 5h. Those three castle-building moves leave time to prepare an attack, but safety still depends on the opponent's attacking pieces and pieces in hand."
+      "ja": "玉のとなりで、金も銀も守っていない升です。相手はそこから攻めてきます。",
+      "en": "The squares next to the king that no gold or silver covers. That is where the attack will come from."
     }
   },
   "references": [
@@ -40,553 +40,576 @@
   "chapters": [
     {
       "title": {
-        "ja": "矢倉：相居飛車の基本の囲い",
-        "en": "Yagura: the basic castle for Static Rook mirrors"
+        "ja": "矢倉を組む",
+        "en": "Build the Yagura castle"
       },
-      "side": "sente",
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
           "text": {
-            "ja": "囲いの位置を先に見ます。この例の目標は玉８八、金７八・６七、銀７七です。後手も飛車を元の８筋で使う想定ですが、相居飛車なら必ず矢倉にするわけではありません。",
-            "en": "First locate the intended castle: king on 8h, golds on 7h and 6g, and silver on 7g. Gote keeps its rook on its original eighth file in this example. Yagura is one choice in a Static Rook mirror, not a requirement."
+            "ja": "矢倉は、正面からの攻めに強い囲いです。印の升が、玉と守り駒の席です。",
+            "en": "Yagura is strong against attacks from the front. The marked squares are the seats for the king and its guards."
           },
           "marks": {
             "boxes": [
               "8h",
+              "7h",
               "7g",
-              "6g",
-              "7h"
+              "6g"
             ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "使うのは金二枚と左の銀です。今いる升をタップしてください。",
+              "en": "You need both golds and the left silver. Tap them where they stand now."
+            },
+            "squares": [
+              "4i",
+              "6i",
+              "7i"
+            ],
+            "done": {
+              "ja": "この三枚を玉のまわりへ運びます。角のいる升が、玉の席です。",
+              "en": "These three will gather around the king. The king's seat is where the bishop stands now."
+            }
           }
         },
         {
           "moves": [
-            "7g7f"
+            "7g7f",
+            "8c8d"
           ],
           "ask": {
-            "ja": "完成図で銀が入る升には、まだ歩がいます。その歩を一つ進めて場所を空けてください。",
-            "en": "A pawn still stands on the square where the silver belongs in the finished castle. Advance that pawn one step to make room."
+            "ja": "角の右ななめ前は、銀の席です。そこにいる歩を進めて空けてください。",
+            "en": "The square diagonally in front of the bishop, toward the centre, is the silver's seat. Push the pawn that stands there."
           },
           "text": {
-            "ja": "先手は７六の歩を進めました。空いた７七は、あとで左の銀が入る場所です。歩の移動先と、その後ろの空きマスを見比べましょう。",
-            "en": "Sente has advanced the pawn to 7f. The vacated square 7g will later hold the left silver. Compare the pawn's new square with the space behind it."
-          },
-          "marks": {
-            "last": "7f"
+            "ja": "席が空きました。角の道も開いています。",
+            "en": "The seat is free, and the bishop has an open line too."
           }
         },
         {
           "moves": [
-            "8c8d",
-            "7i6h"
+            "7i6h",
+            "4a3b"
           ],
-          "asks": {
-            "1": {
-              "ja": "後手が飛車先を伸ばしてきました。７七に入る予定の守り駒を、金の予定地７八をふさがずに一歩進めてください。",
-              "en": "Gote is advancing the rook pawn. Bring the defender meant for 7g one step closer without blocking 7h, where a gold will go."
-            }
+          "ask": {
+            "ja": "左の銀を席に近づけます。角のとなりの席は、金のために空けておきましょう。",
+            "en": "Bring the left silver closer. Leave the seat next to the bishop free for a gold."
           },
           "text": {
-            "ja": "後手の８四歩に、先手は銀を６八へ上げました。この銀はあとで７七へ進みます。まずは初期位置７九が空いたことを確かめてください。",
-            "en": "After Gote's pawn advance to 8d, Sente lifts the silver to 6h. It will later continue to 7g. First check that its original square, 7i, is now empty."
-          },
-          "marks": {
-            "arrows": [
-              "6h7g"
-            ],
-            "last": "6h"
+            "ja": "銀が一歩上がりました。席まであと一歩です。",
+            "en": "The silver stepped up. One more step to its seat."
           }
         },
         {
           "moves": [
-            "4a3b",
-            "6i7h"
+            "6i7h",
+            "9c9d"
           ],
-          "text": {
-            "ja": "後手が金を３二へ動かし、先手は左の金を７八へ置きました。この金は横の８八へ利き、完成後の玉を支えます。",
-            "en": "Gote moves a gold to 3b, and Sente places the left gold on 7h. Its sideways move reaches 8h, where it will support the king in the finished castle."
+          "ask": {
+            "ja": "角のとなりの席に、近くの金を着けてください。",
+            "en": "Put the nearest gold on the seat next to the bishop."
           },
-          "marks": {
-            "last": "7h"
+          "text": {
+            "ja": "一枚目の金が着席しました。玉が来たら、すぐ横で守ります。",
+            "en": "The first gold is seated. It will guard the king from the side."
           }
         },
         {
           "moves": [
-            "9c9d",
-            "4i5h"
+            "4i5h",
+            "1c1d"
           ],
-          "text": {
-            "ja": "右の金が５八へ上がり、７八の金・６八の銀・５八の金が並びました。この並びはカニ囲いの形です。ここから銀と右の金をさらに動かします。",
-            "en": "The right gold rises to 5h, lining up with the silver on 6h and gold on 7h. This is the Crab castle arrangement. The silver and right gold will move again."
+          "ask": {
+            "ja": "もう一枚の金は遠くにいます。左ななめ前へ一歩寄せてください。",
+            "en": "The other gold is far away. Bring it one step diagonally to the left."
           },
-          "marks": {
-            "boxes": [
-              "7h",
-              "6h",
-              "5h"
-            ],
-            "last": "5h"
+          "text": {
+            "ja": "金と銀が横に三枚並びました。ここまでを「カニ囲い」と呼びます。",
+            "en": "Three guards stand in a row. This halfway shape is called the Crab."
           }
         },
         {
           "moves": [
-            "1c1d",
-            "5i6i"
+            "5i6i",
+            "7a6b"
           ],
-          "text": {
-            "ja": "玉が５九から６九へ寄りました。玉の行き先は８八ですが、途中の７九を通れるかも見ながら進めます。",
-            "en": "The king moves from 5i to 6i. Its destination is 8h; keep checking the route through 7i as the pieces move."
+          "ask": {
+            "ja": "守りが集まる左側へ、玉も一歩寄せます。",
+            "en": "The guards are on the left. Take the king one step that way."
           },
-          "marks": {
-            "last": "6i"
+          "text": {
+            "ja": "玉が戦いの中心から離れはじめました。",
+            "en": "The king starts to leave the centre, where the fighting will be."
           }
         },
         {
           "moves": [
-            "7a6b",
-            "6g6f"
+            "6g6f",
+            "5c5d"
           ],
-          "text": {
-            "ja": "６筋の歩を６六へ進めました。空いた６七には、あとで５八の金が上がれます。守り駒を動かす前に、その行き先を空ける準備です。",
-            "en": "The sixth-file pawn advances to 6f. Its vacated square, 6g, will receive the gold from 5h. This prepares a destination before moving the guard."
+          "ask": {
+            "ja": "二枚目の金の席にも、まだ歩がいます。空けてください。",
+            "en": "A pawn also stands on the second gold's seat. Clear it."
           },
-          "marks": {
-            "boxes": [
-              "6g"
-            ],
-            "last": "6f"
+          "text": {
+            "ja": "席が二つ空いて、銀と金を待っています。",
+            "en": "Two empty seats are waiting for the silver and the gold."
           }
         },
         {
           "moves": [
-            "5c5d",
-            "6h7g"
+            "6h7g",
+            "6b5c"
           ],
-          "asks": {
-            "1": {
-              "ja": "７六の歩にはまだ支えがなく、後手の飛車は８筋を狙っています。７六と８六の両方に利く守りを作るには、どう指しますか？",
-              "en": "The pawn on 7f has no support yet, and Gote's rook is aimed down the eighth file. Which move builds a defense that covers both 7f and 8f?"
-            }
+          "ask": {
+            "ja": "銀を席に着けてください。角の前の列、進めた歩のすぐ後ろです。",
+            "en": "Seat the silver, right behind the first pawn you pushed."
           },
           "text": {
-            "ja": "銀が６八から７七へ進みました。銀は前の７六の歩を守っています。８八にはまだ角がいるので、玉はまだ入れません。",
-            "en": "The silver moves from 6h to 7g and guards the pawn directly ahead on 7f. The bishop still occupies 8h, so the king cannot enter yet."
-          },
-          "marks": {
-            "arrows": [
-              "7g7f"
-            ],
-            "last": "7g"
+            "ja": "銀が、玉の前を守る壁になりました。",
+            "en": "The silver is now a wall in front of the king's seat."
           }
         },
         {
           "moves": [
-            "6b5c",
-            "5h6g"
+            "5h6g",
+            "5a4b"
           ],
-          "text": {
-            "ja": "金が５八から６七へ進み、７七の銀の隣に並びました。金６七は横の７七へ利きます。玉の移動だけでなく、守り駒同士の支えも見ましょう。",
-            "en": "The gold moves from 5h to 6g, beside the silver on 7g. From 6g the gold protects 7g sideways. Watch the guards support one another as well as following the king."
+          "ask": {
+            "ja": "残った金も席へ。銀のとなりです。",
+            "en": "Now the last gold. Its seat is beside the silver."
           },
-          "marks": {
-            "boxes": [
-              "7g",
-              "6g"
-            ],
-            "last": "6g"
+          "text": {
+            "ja": "金が銀を横から支えています。守り駒どうしも助け合います。",
+            "en": "The gold supports the silver from the side. Guards protect each other too."
           }
         },
         {
           "moves": [
-            "5a4b",
-            "8h7i"
+            "8h7i",
+            "6a5b"
           ],
-          "asks": {
-            "1": {
-              "ja": "玉の入る予定の８八には、まだ別の駒がいます。どうやって場所を空けますか？",
-              "en": "Another piece still occupies 8h, the square reserved for the king. How do you clear it?"
-            }
+          "ask": {
+            "ja": "玉の席には、まだ角がいます。後ろへ引いて空けてください。",
+            "en": "The bishop still sits on the king's seat. Pull it back."
           },
           "text": {
-            "ja": "角を８八から７九へ引き、玉の目標地点８八を空けました。ただし、今は角が玉の通り道７九にいます。もう一度角を動かします。",
-            "en": "The bishop retreats from 8h to 7i, freeing the king's destination, 8h. It now occupies the king's route through 7i, so it will move once more."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "7i"
+            "ja": "席は空きましたが、今度は角が玉の通り道にいます。",
+            "en": "The seat is free, but now the bishop blocks the king's way."
           }
         },
         {
           "moves": [
-            "6a5b",
-            "7i6h"
+            "7i6h",
+            "7c7d"
           ],
-          "text": {
-            "ja": "角が７九から６八へ移り、７九も空きました。玉が６九から７九を経由して８八へ入る道を、盤上でたどってください。",
-            "en": "The bishop moves from 7i to 6h, clearing 7i too. Trace the king's route from 6i through 7i to 8h on the board."
+          "ask": {
+            "ja": "角をもう一歩だけ動かして、玉の道を空けてください。",
+            "en": "Move the bishop one more step to open the king's way."
           },
-          "marks": {
-            "last": "6h"
+          "text": {
+            "ja": "玉から席まで、道がつながりました。",
+            "en": "The path from the king to its seat is open."
           }
         },
         {
           "moves": [
-            "7c7d",
-            "6i7i"
+            "6i7i",
+            "6c6d"
           ],
-          "text": {
-            "ja": "玉が６九から７九へ移りました。次の目標は、角が空けた８八です。相手が途中で攻めてきたら、予定どおり進めてよいか確かめ直します。",
-            "en": "The king moves from 6i to 7i. Its next destination is 8h, vacated by the bishop. If the opponent attacks during construction, reassess before following the planned route."
+          "ask": {
+            "ja": "玉を席のほうへ一歩進めてください。",
+            "en": "Walk the king one step toward its seat."
           },
-          "marks": {
-            "last": "7i"
+          "text": {
+            "ja": "席はもう、ななめ前です。",
+            "en": "The seat is now diagonally in front of the king."
           }
         },
         {
           "moves": [
-            "6c6d",
             "7i8h"
           ],
-          "text": {
-            "ja": "玉が８八へ入りました。玉８八、金７八・６七、銀７七の位置を、一枚ずつ指で追って確認しましょう。この章で組む矢倉の形がそろいました。",
-            "en": "The king reaches 8h. Locate the king on 8h, golds on 7h and 6g, and silver on 7g one by one. This completes the Yagura shape used in this chapter."
-          },
-          "marks": {
-            "boxes": [
-              "8h"
-            ],
-            "last": "8h"
-          }
-        },
-        {
-          "text": {
-            "ja": "７八の金は玉８八を支え、６七の金は銀７七を支えます。一方、７九・６九には駒がありません。囲いの名前だけで安全と決めず、相手の飛車や角を打てる場所も確かめます。",
-            "en": "The gold on 7h supports the king on 8h, and the gold on 6g supports the silver on 7g. Squares 7i and 6i are empty. Rather than relying on the castle's name, check possible enemy rook and bishop drops too."
-          },
-          "marks": {
-            "boxes": [
-              "7i",
-              "6i",
-              "9i"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "舟囲い：振り飛車と戦う手早い囲い",
-        "en": "Funa-gakoi: the quick castle against a Ranging Rook"
-      },
-      "side": "sente",
-      "kind": "opening",
-      "start": "startpos",
-      "steps": [
-        {
-          "text": {
-            "ja": "この例は居飛車で後手の四間飛車に向かいます。玉７八・金５八を目標に、短い手順で囲う舟囲いを選びます。攻めを急ぐ構想の一例で、対振り飛車の囲いがこれ一つに決まるわけではありません。",
-            "en": "Here Sente keeps a Static Rook against Gote's Fourth File Rook. The Boat castle aims for king 7h and gold 5h with few castle-building moves. It is one plan for preparing an early attack, not the only castle against a Ranging Rook."
-          },
-          "marks": {
-            "boxes": [
-              "7h",
-              "5h",
-              "7i",
-              "6i"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7g7f"
-          ],
           "ask": {
-            "ja": "攻めも見据えて、まず角の利きを盤の中央へ通します。どの歩を進めますか？",
-            "en": "You also want an early attack, so first let the bishop reach the center of the board. Which pawn do you push?"
+            "ja": "最後の一歩です。玉を席に着けてください。",
+            "en": "The last step. Seat the king."
           },
           "text": {
-            "ja": "７六歩で角道を開けました。角８八から７七、６六、５五へ続く斜めの道を見てください。どの駒がその道をふさぐかは、この先の手で変わります。",
-            "en": "The pawn move to 7f opens the bishop diagonal. Trace it from 8h through 7g, 6f and 5e. Later moves will change which pieces block this route."
-          },
-          "marks": {
-            "arrows": [
-              "8h4d"
-            ],
-            "last": "7f"
-          }
-        },
-        {
-          "moves": [
-            "3c3d",
-            "5g5f"
-          ],
-          "text": {
-            "ja": "５筋の歩が５六へ進み、５七が空きました。右の銀を５七へ使う構想にもつながりますが、この章ではまず玉と金を囲いの位置へ運びます。",
-            "en": "The central pawn advances to 5f, freeing 5g. That square can later be used by the right silver. This chapter first places the king and gold in the castle."
-          },
-          "marks": {
-            "last": "5f"
-          }
-        },
-        {
-          "moves": [
-            "4c4d",
-            "9g9f"
-          ],
-          "text": {
-            "ja": "先手は端の歩を９六へ進めました。９七が空いたことを確認しましょう。端歩を突くかどうかも相手の構え次第で、いつでも得になる準備ではありません。",
-            "en": "Sente advances the edge pawn to 9f. Notice that 9g is now empty. Whether to push an edge pawn depends on the opponent's setup; it is not automatically a useful move in every position."
-          },
-          "marks": {
-            "last": "9f"
-          }
-        },
-        {
-          "moves": [
-            "8b4b",
-            "5i6h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "後手は飛車を４筋へ振りました。戦いになりやすい右側から離れるために、最初に何を動かしますか？",
-              "en": "Gote has swung the rook to the fourth file. What do you move first to get away from the right side, where fighting is likely?"
-            }
-          },
-          "text": {
-            "ja": "後手が飛車を４二へ振り、先手は玉を６八へ動かしました。飛車２八を右側に残し、玉は左へ運ぶ構想です。",
-            "en": "Gote swings the rook to 4b, and Sente moves the king to 6h. Sente keeps the rook on the right at 2h and takes the king left."
-          },
-          "marks": {
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "5a6b",
-            "6h7h"
-          ],
-          "text": {
-            "ja": "玉が７八へ移りました。６九の金と７九の銀は初期位置のまま、この玉を守っています。守り駒をすべて動かさなくても、元の配置を利用できます。",
-            "en": "The king reaches 7h. The gold on 6i and silver on 7i remain on their starting squares and both guard it. A castle can make use of pieces that have not moved."
-          },
-          "marks": {
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "6b7b",
-            "4i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の位置は決まりました。右側に残る守り駒を一枚、６九の金に支えられる升まで寄せてください。",
-              "en": "The king has reached its place. Bring one defender over from the right to a square supported by the gold on 6i."
-            }
-          },
-          "text": {
-            "ja": "右の金を４九から５八へ上げました。玉を二手、金を一手動かした部分が舟囲いの骨格です。この表示手順には、その前の歩の準備も含まれています。",
-            "en": "The right gold rises from 4i to 5h. Two king moves and one gold move form the Boat castle's core. The displayed line also includes the earlier pawn preparation."
+            "ja": "矢倉の完成です。金二枚と銀一枚が、玉の前と横を囲みました。",
+            "en": "Your Yagura is complete. Two golds and a silver cover the king's front and side."
           },
           "marks": {
             "boxes": [
+              "8h",
               "7h",
-              "5h",
-              "7i",
-              "6i"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "text": {
-            "ja": "舟囲いは短い手順で玉を移し、次の手を攻めや追加の守りに使える形です。振り飛車も飛車先を攻めるので、縦の攻めを無視はできません。金銀をさらに動かすときは、玉の守りがどう変わるかも見ます。",
-            "en": "The Boat castle moves the king into shelter with few castle-building moves, leaving later moves for an attack or extra defense. A Ranging Rook can still attack along its file. When moving the guards again, check how the king's protection changes."
-          },
-          "marks": {
-            "boxes": [
-              "6h",
+              "7g",
               "6g"
             ]
           }
+        },
+        {
+          "text": {
+            "ja": "まず、強いところを見ます。",
+            "en": "First, the strong side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉にくっついて守っている金と銀を、タップしてください。",
+              "en": "Tap the gold and the silver that stand right next to the king."
+            },
+            "squares": [
+              "7h",
+              "7g"
+            ],
+            "done": {
+              "ja": "前に銀、横に金。正面から来る駒は、この二枚が止めます。",
+              "en": "A silver in front, a gold beside. They stop pieces that come from the front."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "次に、弱いところを探します。",
+            "en": "Now look for the weak side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、金も銀も守っていない空き升をタップしてください。",
+              "en": "Tap the empty square next to the king that no gold or silver covers."
+            },
+            "squares": [
+              "9h"
+            ],
+            "done": {
+              "ja": "矢倉は正面に強く、端が手薄。組んだら端を気にしましょう。",
+              "en": "Yagura: strong in front, thin at the edge. Keep an eye on the edge."
+            }
+          }
         }
-      ]
+      ],
+      "variations": [],
+      "side": "sente"
     },
     {
       "title": {
-        "ja": "美濃囲い：飛車を振って右へ囲う",
-        "en": "Mino: the standard castle for Ranging Rook"
+        "ja": "矢倉から金を一枚抜くと",
+        "en": "Yagura without one gold"
       },
+      "start": "ln3+R1nl/7k1/p1pp1gspp/1p2ppp2/9/2P1P2P1/PPSP1PP1P/1BK1G4/LNSG3NL b Grbs 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は、あなたが攻める番です。相手の矢倉には、金が一枚足りません。",
+            "en": "Now you attack. Your opponent's Yagura has one gold missing."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "本当の矢倉なら、玉の横に金がいます。その空席をタップしてください。",
+              "en": "A real Yagura has a gold beside the king. Tap the empty seat."
+            },
+            "squares": [
+              "3b"
+            ],
+            "done": {
+              "ja": "ここが空いていると、攻め駒が玉のすぐ横に入れます。",
+              "en": "With this seat empty, an attacker can land right next to the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*3b",
+            "2b1b"
+          ],
+          "ask": {
+            "ja": "竜が後ろで支えています。空席に金を打って、王手してください。",
+            "en": "Your dragon gives support from behind. Drop your gold on the empty seat with check."
+          },
+          "text": {
+            "ja": "玉は端へ逃げました。もう行き止まりです。",
+            "en": "The king ran to the edge. It has nowhere else to go."
+          }
+        },
+        {
+          "moves": [
+            "4a2a"
+          ],
+          "ask": {
+            "ja": "竜で桂を取りながら、とどめをさしてください。",
+            "en": "Finish it with the dragon, taking a knight on the way."
+          },
+          "text": {
+            "ja": "詰みです。金が一枚いれば、この攻めは入りません。玉の横の金は、簡単に動かさないようにしましょう。",
+            "en": "Checkmate. With the gold at home, this attack does not work. Do not move the gold beside your king without a good reason."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4a2a",
+            "2b2a"
+          ],
+          "text": {
+            "ja": "竜から先に行くと、玉に取られます。まず金で玉を動かし、竜は最後に使いましょう。",
+            "en": "Send the dragon first and the king takes it. Drive the king with the gold, and keep the dragon for the end."
+          }
+        }
+      ],
       "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "舟囲いを組む",
+        "en": "Build the Boat castle"
+      },
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
           "text": {
-            "ja": "この例は飛車を左へ振り、玉を右の２八へ運びます。美濃の目標は玉２八、銀３八、金４九・５八です。まず飛車を動かし、玉の行き先を空ける順番を確かめましょう。",
-            "en": "Here the rook swings left and the king travels right to 2h. The intended Mino has king 2h, silver 3h, and golds 4i and 5h. First move the rook to clear the king's destination."
+            "ja": "舟囲いは、少ない手で組める囲いです。相手が飛車を横へ動かす作戦のとき、よく使います。",
+            "en": "The Boat takes very few moves. It is common when your opponent swings the rook to the other side."
           },
           "marks": {
             "boxes": [
-              "2h",
-              "3h",
-              "5h",
-              "4i"
+              "7h",
+              "7i",
+              "6i",
+              "5h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "使うのは金二枚と左の銀です。今いる升をタップしてください。",
+              "en": "You need both golds and the left silver. Tap them where they stand now."
+            },
+            "squares": [
+              "4i",
+              "6i",
+              "7i"
+            ],
+            "done": {
+              "ja": "左の金と銀は、このまま動かしません。だから速いのです。",
+              "en": "The left gold and silver stay where they are. That is why it is quick."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "まず角の道を開けましょう。",
+            "en": "First, open the bishop's line."
+          },
+          "text": {
+            "ja": "角がななめに遠くまで働きます。",
+            "en": "The bishop now works along a long diagonal."
+          }
+        },
+        {
+          "moves": [
+            "2g2f",
+            "4c4d"
+          ],
+          "ask": {
+            "ja": "飛車は右に置いたまま戦います。飛車の前の歩を一歩進めてください。",
+            "en": "Your rook stays on the right. Push the pawn in front of it one step."
+          },
+          "text": {
+            "ja": "飛車を元の筋で使う作戦を「居飛車」と呼びます。",
+            "en": "Fighting with the rook on its home file is called Static Rook, \"ibisha\"."
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "8b4b"
+          ],
+          "ask": {
+            "ja": "右の銀を攻めに使う準備です。左ななめ前へ上げてください。",
+            "en": "Get the right silver ready to attack. Move it diagonally up to the left."
+          },
+          "text": {
+            "ja": "相手が飛車を横へ動かしました。「振り飛車」です。右側が戦場になります。",
+            "en": "Your opponent swung the rook sideways. This is Ranging Rook, \"furibisha\". The right side will be the battlefield."
+          }
+        },
+        {
+          "moves": [
+            "5i6h",
+            "5a6b"
+          ],
+          "ask": {
+            "ja": "戦場から遠い側へ、玉を一歩逃がしてください。前へ出ながら左です。",
+            "en": "Take the king away from the battle: one step up and to the left."
+          },
+          "text": {
+            "ja": "玉が左へ動きました。あと一歩で席に着きます。",
+            "en": "The king moved left. One more step to its seat."
+          }
+        },
+        {
+          "moves": [
+            "6h7h",
+            "6b7b"
+          ],
+          "ask": {
+            "ja": "玉を席まで進めてください。角のとなりです。",
+            "en": "Take the king to its seat, next to the bishop."
+          },
+          "text": {
+            "ja": "動いていない金と銀が、もう玉の後ろを守っています。",
+            "en": "The gold and silver that never moved already guard the king from behind."
+          }
+        },
+        {
+          "moves": [
+            "4i5h"
+          ],
+          "ask": {
+            "ja": "右の金を、左の金とつながる升へ上げてください。左ななめ前です。",
+            "en": "Bring the right gold up to connect with the left gold: diagonally up to the left."
+          },
+          "text": {
+            "ja": "舟囲いの完成です。玉が二手、金が一手。残りの手は攻めに使えます。",
+            "en": "Your Boat is complete: two king moves and one gold move. The rest of your moves can go into the attack."
+          },
+          "marks": {
+            "boxes": [
+              "7h",
+              "7i",
+              "6i",
+              "5h"
             ]
           }
         },
         {
+          "text": {
+            "ja": "強いところから見ます。",
+            "en": "The strong side first."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉にくっついて守っている金と銀を、タップしてください。",
+              "en": "Tap the gold and the silver that stand right next to the king."
+            },
+            "squares": [
+              "6i",
+              "7i"
+            ],
+            "done": {
+              "ja": "守りは玉の後ろにいます。下から来る攻めを止めます。",
+              "en": "The guards are behind the king. They stop attacks from below."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "では、守りがいないのはどこでしょう。",
+            "en": "So where is there no guard?"
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、金も銀も守っていない空き升をタップしてください。",
+              "en": "Tap the empty square next to the king that no gold or silver covers."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "舟囲いは速いけれど、玉の頭が弱い。",
+              "en": "The Boat is quick, but the square above the king is weak."
+            }
+          }
+        }
+      ],
+      "variations": [],
+      "side": "sente"
+    },
+    {
+      "title": {
+        "ja": "舟囲いから金を一枚抜くと",
+        "en": "The Boat without one gold"
+      },
+      "start": "ln1s1gsnl/1r4kb1/pppp2ppp/5p3/4N4/2P1P2P1/PP1P1PP1P/1BKG3R1/LNS1G3L b Gsp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の舟囲いは、上がるはずの金がいません。",
+            "en": "In your opponent's Boat, the gold that should have stepped up is missing."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "自分で組んだ形を思い出して、金の空席をタップしてください。",
+              "en": "Remember the Boat you built. Tap the empty seat of the missing gold."
+            },
+            "squares": [
+              "5b"
+            ],
+            "done": {
+              "ja": "この金は、玉のななめ前の升も守る役目でした。",
+              "en": "That gold also had to cover the square diagonally in front of the king."
+            }
+          }
+        },
+        {
           "moves": [
-            "7g7f"
+            "G*4c"
           ],
           "ask": {
-            "ja": "飛車を振る前に、角の働く道を作っておきます。最初の一手はどれですか？",
-            "en": "Before swinging the rook, give the bishop a line to work on. What is the first move?"
+            "ja": "真ん中の桂が支えている升に、金を打って詰ませてください。",
+            "en": "Your knight in the centre supports one square near the king. Drop the gold there for mate."
           },
           "text": {
-            "ja": "７六歩で角道を開けました。この段階では飛車はまだ２八にあり、玉は５九にいます。囲いの完成形と今の配置を見比べましょう。",
-            "en": "The pawn move to 7f opens the bishop diagonal. The rook is still on 2h and the king on 5i. Compare this position with the intended castle."
-          },
-          "marks": {
-            "last": "7f"
+            "ja": "詰みです。上から押さえられると、舟囲いの玉は動けません。玉の頭に相手の桂や歩が来たら、早めに受けましょう。",
+            "en": "Checkmate. Held down from above, the king in a Boat cannot move. When a knight or pawn comes near your king's head, answer early."
           }
-        },
+        }
+      ],
+      "variations": [
         {
+          "from": 0,
           "moves": [
-            "3c3d",
-            "6g6f"
+            "G*4b",
+            "4a4b"
           ],
           "text": {
-            "ja": "６六歩で角道を止め、６七を空けました。あとで６八へ振る飛車の前方が空きます。歩を動かしたマスと、空いたマスの両方を見てください。",
-            "en": "The pawn on 6f closes the bishop diagonal and vacates 6g. This clears space ahead of the rook that will move to 6h. Notice both the pawn's destination and the square it leaves."
-          },
-          "marks": {
-            "boxes": [
-              "6h"
-            ],
-            "last": "6f"
+            "ja": "横から打つと、残っている金に取られます。守りがいないのは上のほうです。",
+            "en": "From the side, the remaining gold takes yours. The gap is above the king, not beside it."
           }
-        },
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "美濃囲いを組む",
+        "en": "Build the Mino castle"
+      },
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
         {
-          "moves": [
-            "7a6b",
-            "2h6h"
-          ],
           "text": {
-            "ja": "飛車が２八から６八へ移りました。先手から見て左から四つ目の筋へ振るので、四間飛車と呼びます。空いた２八が玉の目標です。",
-            "en": "The rook moves from 2h to 6h: the fourth file from Sente's left, hence Fourth File Rook. The vacated square 2h is the king's destination."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "6h"
-          }
-        },
-        {
-          "moves": [
-            "4a3b",
-            "5i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "飛車を振った左側は、これから戦場になります。空いた２八を目指す移動を始めてください。",
-              "en": "The left side, where your rook now stands, will become the battlefield. Start the journey toward the vacant square 2h."
-            }
-          },
-          "text": {
-            "ja": "玉が５九から４八へ進みました。左の飛車から離れ、右側へ向かう最初の一歩です。相手の攻めがどこから届くかは、移動の途中でも確認します。",
-            "en": "The king moves from 5i to 4h, starting rightward away from the rook on the left. Keep checking where the opponent can attack while the king is traveling."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "8c8d",
-            "4h3h"
-          ],
-          "text": {
-            "ja": "玉が４八から３八へ進みました。次に２八へ入る道は空いています。右の銀３九は、まだ元のマスに残っています。",
-            "en": "The king continues from 4h to 3h. The route into 2h is clear, while the right silver remains on its original square, 3i."
-          },
-          "marks": {
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "3h2h"
-          ],
-          "text": {
-            "ja": "玉が２八へ着きました。飛車が元いた場所です。玉の移動が終わっても、銀と金を配置する手がまだ残っています。",
-            "en": "The king reaches 2h, the rook's original square. Its journey is complete, but the silver and gold still need to be placed."
-          },
-          "marks": {
-            "boxes": [
-              "2h"
-            ],
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "1c1d",
-            "1g1f"
-          ],
-          "text": {
-            "ja": "１六歩で１七を空けました。玉２八の斜め前に空きマスができます。ただし、実際に玉を逃がせるかは、そのときの相手の利き次第です。",
-            "en": "The pawn advances to 1f, freeing 1g diagonally ahead of the king on 2h. Whether the king can actually escape there depends on enemy control at that time."
-          },
-          "marks": {
-            "boxes": [
-              "1g"
-            ],
-            "last": "1f"
-          }
-        },
-        {
-          "moves": [
-            "5a4b",
-            "3i3h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉のすぐ横がまだ空いています。４九の金は動かさず、その金に支えられる守り駒を加えるにはどうしますか？",
-              "en": "The square beside the king is still empty. How do you add a defender that is supported by the gold on 4i, without moving that gold?"
-            }
-          },
-          "text": {
-            "ja": "銀が３九から３八へ上がりました。金４九は斜め前の銀３八を守っています。玉のそばへ銀を配置した、この段階の形は片美濃と呼ばれます。",
-            "en": "The silver rises from 3i to 3h. The gold on 4i protects it diagonally forward. This stage, with the silver placed near the king, is called Kata Mino."
-          },
-          "marks": {
-            "boxes": [
-              "3h"
-            ],
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "6a5b",
-            "6i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左側に、囲いに参加していない守り駒が残っています。４九の金と連絡する位置まで運ぶ手はどれですか？",
-              "en": "One defender on the left has not joined the castle. Which move brings it to a square connected with the gold on 4i?"
-            }
-          },
-          "text": {
-            "ja": "左の金が５八へ移り、美濃の形がそろいました。金４九は銀３八と金５八の両方を守っています。動かなかった金４九の役割にも注目しましょう。",
-            "en": "The left gold moves to 5h, completing this Mino shape. The gold on 4i protects both the silver on 3h and gold on 5h. Notice the role of the gold that stayed put."
+            "ja": "美濃は、飛車を左へ動かす人の囲いです。玉は右へ行き、飛車のいた升に入ります。",
+            "en": "Mino is for players who swing the rook to the left. The king goes right, to the square the rook leaves."
           },
           "marks": {
             "boxes": [
@@ -594,37 +617,393 @@
               "3h",
               "4i",
               "5h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "使うのは金二枚と右の銀です。今いる升をタップしてください。",
+              "en": "You need both golds and the right silver. Tap them where they stand now."
+            },
+            "squares": [
+              "3i",
+              "4i",
+              "6i"
             ],
-            "last": "5h"
+            "done": {
+              "ja": "右の金は最後まで動きません。囲いの土台になります。",
+              "en": "The right gold never moves. It is the base of the castle."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "まず角の道を開けましょう。",
+            "en": "First, open the bishop's line."
+          },
+          "text": {
+            "ja": "角と角が向かい合いました。",
+            "en": "The two bishops now face each other."
+          }
+        },
+        {
+          "moves": [
+            "6g6f",
+            "7a6b"
+          ],
+          "ask": {
+            "ja": "今は角を交換したくありません。角の道を、となりの歩で止めてください。",
+            "en": "You do not want to trade bishops yet. Close the line with the pawn beside it."
+          },
+          "text": {
+            "ja": "これで落ち着いて玉を囲えます。",
+            "en": "Now you can castle in peace."
+          }
+        },
+        {
+          "moves": [
+            "2h6h",
+            "4a3b"
+          ],
+          "ask": {
+            "ja": "飛車を左へ動かします。いま進めた歩と同じ筋です。",
+            "en": "Swing the rook to the left, behind the pawn you pushed last."
+          },
+          "text": {
+            "ja": "左から四つ目の筋なので「四間飛車」です。玉の席が空きました。",
+            "en": "The fourth file from the left: this is the Fourth File Rook, \"shikenbisha\". The king's seat is now free."
+          }
+        },
+        {
+          "moves": [
+            "5i4h",
+            "8c8d"
+          ],
+          "ask": {
+            "ja": "戦場は左になります。玉を右ななめ前へ一歩。",
+            "en": "The fight will be on the left. Take the king one step up and to the right."
+          },
+          "text": {
+            "ja": "玉が飛車から離れはじめました。",
+            "en": "The king starts to move away from the rook."
+          }
+        },
+        {
+          "moves": [
+            "4h3h",
+            "9c9d"
+          ],
+          "ask": {
+            "ja": "同じ方向へ、もう一歩。",
+            "en": "One more step the same way."
+          },
+          "text": {
+            "ja": "右の銀の頭の上まで来ました。",
+            "en": "The king is now right above the silver."
+          }
+        },
+        {
+          "moves": [
+            "3h2h",
+            "1c1d"
+          ],
+          "ask": {
+            "ja": "飛車がいた席に着きましょう。",
+            "en": "Take the seat where the rook used to be."
+          },
+          "text": {
+            "ja": "玉は着席しました。次は守り駒です。",
+            "en": "The king is seated. The guards come next."
+          }
+        },
+        {
+          "moves": [
+            "1g1f",
+            "5a4b"
+          ],
+          "ask": {
+            "ja": "玉の逃げ道を作ります。端の歩を一歩進めてください。",
+            "en": "Make an escape for the king. Push the edge pawn one step."
+          },
+          "text": {
+            "ja": "追いつめられたとき、ななめ前へ逃げられます。",
+            "en": "If the king is cornered, it can slip out diagonally forward."
+          }
+        },
+        {
+          "moves": [
+            "3i3h",
+            "6a5b"
+          ],
+          "ask": {
+            "ja": "玉の横が空いています。銀をまっすぐ上げてください。",
+            "en": "The square beside the king is empty. Move the silver straight up."
+          },
+          "text": {
+            "ja": "銀が玉の横につきました。ここまでを「片美濃」と呼びます。",
+            "en": "The silver stands beside the king. This much is called Half Mino, \"kata-mino\"."
+          }
+        },
+        {
+          "moves": [
+            "6i5h"
+          ],
+          "ask": {
+            "ja": "左に残った金を、右ななめ前へ上げてください。",
+            "en": "Bring the gold left behind on the left up diagonally to the right."
+          },
+          "text": {
+            "ja": "美濃囲いの完成です。玉、銀、金、金がななめにつながりました。",
+            "en": "Your Mino is complete. King, silver, gold and gold are all connected."
+          },
+          "marks": {
+            "boxes": [
+              "2h",
+              "3h",
+              "4i",
+              "5h"
+            ]
           }
         },
         {
           "text": {
-            "ja": "形を覚えたら、玉の周りの２七・３七や、端の１筋へどの駒が届くかを見ます。相手の飛車・角・桂や持ち駒で攻め方は変わるので、美濃なら横の攻めに必ず耐える、と決めつけないようにします。",
-            "en": "After learning the shape, examine which pieces can reach 2g, 3g and the first file near the king. Enemy rooks, bishops, knights and pieces in hand change the attack; Mino is not a guarantee against an attack from the side."
+            "ja": "美濃の強さは、一枚の金が支えています。",
+            "en": "One gold holds the whole Mino together."
           },
-          "marks": {
-            "boxes": [
-              "3g",
-              "1g"
-            ]
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉の横の銀を支えている金をタップしてください。",
+              "en": "Tap the gold that supports the silver beside the king."
+            },
+            "squares": [
+              "4i"
+            ],
+            "done": {
+              "ja": "一度も動かなかった金です。横からの攻めを、この金が止めます。",
+              "en": "The gold that never moved. It stops attacks from the side."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "弱いところも見つけましょう。",
+            "en": "Now find the thin side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、金も銀も守っていない空き升を、二つタップしてください。",
+              "en": "Tap the two empty squares next to the king that no gold or silver covers."
+            },
+            "squares": [
+              "1g",
+              "1h"
+            ],
+            "done": {
+              "ja": "美濃は横に強く、端が弱い。土台の金は動かさない。",
+              "en": "Mino: strong from the side, weak at the edge. Never move the base gold."
+            }
           }
         }
-      ]
+      ],
+      "variations": [],
+      "side": "sente"
     },
     {
       "title": {
-        "ja": "金無双：相振り飛車で使う囲い",
-        "en": "Kin Muso: the castle for Ranging Rook mirrors"
+        "ja": "美濃から土台の金を抜くと",
+        "en": "Mino without its base"
       },
+      "start": "ln3+R1nl/1ks1g1sb1/ppppp1ppp/5p3/9/2P1P2P1/PPSP1PP1P/1BKG5/LN1G3NL b GSr 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の美濃に、土台の金がいません。竜は横からねらっています。",
+            "en": "Your opponent's Mino has no base gold. Your dragon is looking in from the side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "土台の金がいるはずの升をタップしてください。",
+              "en": "Tap the square where the base gold should be."
+            },
+            "squares": [
+              "6a"
+            ],
+            "done": {
+              "ja": "ここが空くと、竜の力が玉のそばまで届きます。",
+              "en": "With this square empty, the dragon's power reaches the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*7a",
+            "8b9b"
+          ],
+          "ask": {
+            "ja": "玉のななめ後ろに銀を打って、王手してください。竜が支えています。",
+            "en": "Drop the silver diagonally behind the king with check. The dragon supports it."
+          },
+          "text": {
+            "ja": "玉は端へ逃げました。金はまだ持っています。",
+            "en": "The king ran to the edge. You still have a gold in hand."
+          }
+        },
+        {
+          "moves": [
+            "G*8b"
+          ],
+          "ask": {
+            "ja": "銀に支えられた升に金を打って、詰ませてください。",
+            "en": "Drop the gold on a square the silver supports. It is mate."
+          },
+          "text": {
+            "ja": "詰みです。土台の金がいれば、はじめの銀はすぐ取られます。美濃では、動かない金がいちばん働いています。",
+            "en": "Checkmate. With the base gold at home, your first silver would be captured at once. In a Mino, the gold that does not move works the hardest."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4a7a",
+            "8b7a"
+          ],
+          "text": {
+            "ja": "竜だけで飛び込むと、玉に取られます。支えになる駒を残して、打つ駒で王手しましょう。",
+            "en": "If the dragon jumps in alone, the king takes it. Let it support from a distance and give check with a drop."
+          }
+        }
+      ],
       "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "金無双を組む",
+        "en": "Build the Kin Muso castle"
+      },
       "kind": "opening",
       "start": "startpos",
       "steps": [
         {
           "text": {
-            "ja": "金無双は、玉３八の隣に金４八・５八を並べ、銀を２八へ置く形です。この例では双方が飛車を振ります。美濃との違いを、金二枚の場所と玉の位置で見比べましょう。",
-            "en": "Kin Muso places golds on 4h and 5h beside a king on 3h, with a silver on 2h. Both sides range their rooks in this example. Compare its king and two gold squares with Mino."
+            "ja": "二人とも飛車を横へ動かしたとき、正面からの攻めに備える囲いです。金を二枚並べます。",
+            "en": "When both players swing their rooks, attacks come from the front. This castle puts two golds side by side."
+          },
+          "marks": {
+            "boxes": [
+              "3h",
+              "4h",
+              "5h",
+              "2h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "使うのは金二枚と右の銀です。今いる升をタップしてください。",
+              "en": "You need both golds and the right silver. Tap them where they stand now."
+            },
+            "squares": [
+              "3i",
+              "4i",
+              "6i"
+            ],
+            "done": {
+              "ja": "二枚の金が玉の横に並び、銀は反対側に入ります。",
+              "en": "The two golds line up on one side of the king, and the silver goes to the other side."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h7h",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "飛車を左から三つ目の筋へ動かしてください。",
+            "en": "Swing the rook to the third file from the left."
+          },
+          "text": {
+            "ja": "「三間飛車」です。飛車がいた升は、銀の席になります。",
+            "en": "This is the Third File Rook, \"sankenbisha\". The square it left will be the silver's seat."
+          }
+        },
+        {
+          "moves": [
+            "5i4h",
+            "8b3b"
+          ],
+          "ask": {
+            "ja": "飛車と反対の側へ、玉を一歩進めてください。",
+            "en": "Take the king one step away from the rook, up and to the right."
+          },
+          "text": {
+            "ja": "相手も飛車を横へ動かしました。正面からの攻めに備えます。",
+            "en": "Your opponent swung the rook too. Get ready for an attack from the front."
+          }
+        },
+        {
+          "moves": [
+            "4h3h",
+            "5a6b"
+          ],
+          "ask": {
+            "ja": "もう一歩進んで、玉を席に着けてください。",
+            "en": "One more step, and the king is on its seat."
+          },
+          "text": {
+            "ja": "玉は二手で席に着きました。",
+            "en": "The king needed only two moves."
+          }
+        },
+        {
+          "moves": [
+            "4i4h",
+            "6b7b"
+          ],
+          "ask": {
+            "ja": "玉の左どなりに、右の金をまっすぐ上げてください。",
+            "en": "Move the right gold straight up, next to the king."
+          },
+          "text": {
+            "ja": "一枚目の金が、玉の横につきました。",
+            "en": "The first gold stands beside the king."
+          }
+        },
+        {
+          "moves": [
+            "6i5h",
+            "7b8b"
+          ],
+          "ask": {
+            "ja": "左の金も、一枚目のとなりへ上げてください。",
+            "en": "Bring the left gold up next to the first one."
+          },
+          "text": {
+            "ja": "金が二枚、横に並びました。",
+            "en": "Two golds, side by side."
+          }
+        },
+        {
+          "moves": [
+            "3i2h"
+          ],
+          "ask": {
+            "ja": "玉の反対側に、銀をななめに上げてください。",
+            "en": "Move the silver diagonally up to the other side of the king."
+          },
+          "text": {
+            "ja": "金無双の完成です。玉と金二枚、銀が横一列に並びました。",
+            "en": "Your Kin Muso is complete. Two golds, the king and the silver stand in one row."
           },
           "marks": {
             "boxes": [
@@ -636,144 +1015,121 @@
           }
         },
         {
-          "moves": [
-            "2h7h"
-          ],
-          "ask": {
-            "ja": "金無双は飛車を振って使う囲いです。先手から見て左から三つ目の筋で戦うには、初手で何を指しますか？",
-            "en": "Kin Muso goes with a ranging rook. How do you start if you want to fight on the third file from your left?"
-          },
           "text": {
-            "ja": "飛車を２八から７八へ移しました。先手から見て左から三つ目の筋を使う三間飛車です。２八が空き、あとで銀を置けるようになります。",
-            "en": "The rook moves from 2h to 7h, the third file from Sente's left: Third File Rook. This vacates 2h for the silver later."
+            "ja": "この囲いの柱を確かめます。",
+            "en": "Find the pillars of this castle."
           },
-          "marks": {
-            "boxes": [
-              "2h"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "おたがいに支え合っている二枚の金をタップしてください。",
+              "en": "Tap the two golds that protect each other."
+            },
+            "squares": [
+              "4h",
+              "5h"
             ],
-            "last": "7h"
-          }
-        },
-        {
-          "moves": [
-            "3c3d",
-            "5i4h"
-          ],
-          "text": {
-            "ja": "玉が５九から４八へ進みました。飛車を左、玉を右へ分ける最初の一歩です。",
-            "en": "The king moves from 5i to 4h, beginning to separate the king on the right from the rook on the left."
-          },
-          "marks": {
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "8b3b",
-            "4h3h"
-          ],
-          "text": {
-            "ja": "後手も飛車を３二へ振り、先手の玉は３八へ進みました。この囲いでは、玉を美濃の２八より一つ左の３八に置きます。",
-            "en": "Gote also ranges the rook to 3b, and Sente's king moves to 3h. Here the king stays one square left of Mino's king square, 2h."
-          },
-          "marks": {
-            "last": "3h"
-          }
-        },
-        {
-          "moves": [
-            "5a6b",
-            "4i4h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の左隣が空いています。横にも利く守り駒を、玉にぴったり付けてください。",
-              "en": "The square to the left of the king is empty. Place a defender that also guards sideways right next to the king."
+            "done": {
+              "ja": "どちらを取られても、もう一枚が取り返します。",
+              "en": "If one is captured, the other takes back."
             }
-          },
-          "text": {
-            "ja": "右の金が４九から４八へ上がりました。金の横の利きが、３八の玉へ届いています。",
-            "en": "The right gold rises from 4i to 4h. Its sideways control reaches the king on 3h."
-          },
-          "marks": {
-            "boxes": [
-              "4h"
-            ],
-            "last": "4h"
-          }
-        },
-        {
-          "moves": [
-            "6b7b",
-            "6i5h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "左に残るもう一枚の守り駒も使います。二枚が互いに支え合う形にするには、どこへ上げますか？",
-              "en": "Now use the matching defender still on the left. Where should it go so that the two protect each other?"
-            }
-          },
-          "text": {
-            "ja": "左の金も５八へ上がり、金４八と横に並びました。二枚の金は互いのマスを守っています。",
-            "en": "The left gold rises to 5h, standing beside the gold on 4h. The two golds protect each other's squares."
-          },
-          "marks": {
-            "boxes": [
-              "5h",
-              "4h"
-            ],
-            "last": "5h"
-          }
-        },
-        {
-          "moves": [
-            "7b8b",
-            "3i2h"
-          ],
-          "asks": {
-            "1": {
-              "ja": "玉の右側は桂と香だけで手薄です。２七と１七の両方に利く守り駒を加えてください。",
-              "en": "Only the knight and lance guard the king's right side. Add a defender that covers both 2g and 1g."
-            }
-          },
-          "text": {
-            "ja": "銀が３九から２八へ進みました。玉３八の右隣に銀が来たため、玉はそのまま２八へは動けません。銀が２七や１七へ利く働きも合わせて見ます。",
-            "en": "The silver moves from 3i to 2h, immediately right of the king on 3h. The occupied square 2h is unavailable to the king while the silver remains there. Also note the silver's control of 2g and 1g."
-          },
-          "marks": {
-            "last": "2h"
-          }
-        },
-        {
-          "moves": [
-            "9c9d",
-            "1g1f"
-          ],
-          "text": {
-            "ja": "１六歩で１七が空き、この章の金無双がそろいました。玉３八・銀２八・金４八・５八を確認してください。端歩だけで玉３八から１七へ一度に逃げられるわけではありません。",
-            "en": "The pawn move to 1f frees 1g and completes this chapter's Kin Muso. Locate king 3h, silver 2h and golds 4h and 5h. Opening 1g does not let the king jump there directly from 3h."
-          },
-          "marks": {
-            "boxes": [
-              "1g"
-            ],
-            "last": "1f"
           }
         },
         {
           "text": {
-            "ja": "金二枚が並ぶ一方、３九・４九は空いています。横からの飛車打ちを考えるときは、金の守りと玉の移動先を一緒に調べます。銀２八があるから必ず詰む、とも、この囲いなら縦に安全、とも限りません。",
-            "en": "The golds stand together, while 3i and 4i are empty. When considering an enemy rook drop from the side, examine both the golds' protection and the king's available moves. Neither the silver on 2h nor the castle's name determines whether the king is safe."
+            "ja": "玉はどこへ逃げられるでしょう。",
+            "en": "Where can the king run?"
           },
-          "marks": {
-            "boxes": [
-              "2h",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉がいま動ける升を、全部タップしてください。",
+              "en": "Tap every square the king can move to now."
+            },
+            "squares": [
               "3i",
               "4i"
-            ]
+            ],
+            "done": {
+              "ja": "金無双は前に強いが、逃げ道がせまい。銀が右をふさぐ。",
+              "en": "Kin Muso is strong in front, but escapes are few. The silver blocks the right."
+            }
           }
         }
-      ]
+      ],
+      "variations": [],
+      "side": "sente"
+    },
+    {
+      "title": {
+        "ja": "金無双から金を一枚抜くと",
+        "en": "Kin Muso without one gold"
+      },
+      "start": "ln5nl/1sk1g1+R2/ppp2p1pp/3pp1p2/9/2P2P3/PP1PP1PPP/1BS3SK1/LN1G1G1NL b Grbs 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "二枚並ぶはずの金が、一枚しかいません。",
+            "en": "There should be two golds side by side, but only one is here."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉と金の間にある、もう一枚の空席をタップしてください。",
+              "en": "Tap the empty seat between the king and the gold."
+            },
+            "squares": [
+              "6b"
+            ],
+            "done": {
+              "ja": "となりがいないので、残った金は誰にも守られていません。",
+              "en": "With no neighbour, the gold that remains has no guard at all."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3b5b",
+            "7b7a"
+          ],
+          "ask": {
+            "ja": "守りのない金を、竜で取ってください。王手にもなります。",
+            "en": "Take the unguarded gold with your dragon. It is check too."
+          },
+          "text": {
+            "ja": "玉は一番下の段へ逃げました。逃げ道はもうわずかです。",
+            "en": "The king dropped to the back row. It is almost out of squares."
+          }
+        },
+        {
+          "moves": [
+            "G*7b"
+          ],
+          "ask": {
+            "ja": "玉のすぐ前に金を打って、詰ませてください。",
+            "en": "Drop a gold right in front of the king. It is mate."
+          },
+          "text": {
+            "ja": "詰みです。二枚の金は、並んでいるから強いのです。片方だけ動かすときは、残る一枚の守りを確かめましょう。",
+            "en": "Checkmate. The two golds are strong because they stand together. Before you move one, check who guards the other."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*6b",
+            "5b6b"
+          ],
+          "text": {
+            "ja": "空席にすぐ金を打つと、残った金に取られます。まず、その金を竜で取るのが先です。",
+            "en": "Drop your gold on the empty seat at once and the other gold takes it. Remove that gold with your dragon first."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
     }
   ]
 }

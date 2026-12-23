@@ -246,6 +246,11 @@ export function OverMarks({ props, p, u, coordFill, handPoint }: { props: Board3
         })()}
       {(heat ?? []).map((h, i) => {
         if (!h.label) return null
+        if (h.badge) {
+          const held = position.board.at(h.square)
+          const [bx, by] = p(squareX(h.square.file) + (held ? 0.3 * flip : 0), squareZ(h.square.rank) - (held ? 0.3 * SQ_D * flip : 0))
+          return <Badge key={`hb${i}`} x={bx} y={by} size={(held ? 0.5 : 0.62) * u} text={h.label} color={h.badge} />
+        }
         const [x, y] = p(squareX(h.square.file) + 0.32, squareZ(h.square.rank) + 0.3)
         return (
           <text

@@ -6,21 +6,21 @@
     "ルール"
   ],
   "title": {
-    "ja": "成る手を選ぶタイミング",
-    "en": "When a move can promote"
+    "ja": "駒を裏返して強くする",
+    "en": "Flip a piece to make it stronger"
   },
   "intro": {
-    "ja": "成りは駒を盤上で動かす一手の一部です。先手の敵陣は盤の奥三段で、そこへ入る手、そこを移動する手、そこから出る手に成る機会があります。駒の種類と到着段によっては、選ぶのではなく必ず成る場合もあります。",
-    "en": "Promotion is part of moving a piece on the board. Sente's promotion zone is the far three ranks; a move into, within or out of that zone can offer the choice to promote. For some pieces and destination ranks, promotion is compulsory."
+    "ja": "相手の陣地は、駒が強くなる場所です。裏返る手を自分で指して、いつ裏返るか、いつ裏返らないほうがいいかを覚えましょう。",
+    "en": "Your opponent’s camp is where pieces grow stronger. Flip them yourself, and learn when to do it and when not to."
   },
   "check": {
     "question": {
-      "ja": "先手の桂が５四から４二へ跳びます。成らずを選べますか？",
-      "en": "Sente's knight jumps from 5d to 4b. May it decline promotion?"
+      "ja": "桂を奥から二段目へ跳ばします。裏返らずに、桂のままでいられますか？",
+      "en": "Your knight jumps to the second rank from the far edge. May it stay a plain knight?"
     },
     "answer": {
-      "ja": "選べません。二段目の桂は次に跳べる場所が盤上にないため、この手で必ず成ります。",
-      "en": "No. A knight on the second rank has no landing square for its next jump, so it must promote on this move."
+      "ja": "いられません。桂のままでは次に跳ぶ場所がないので、必ず裏返ります。",
+      "en": "No. A plain knight would have nowhere left to jump, so it must promote."
     }
   },
   "references": [
@@ -34,254 +34,266 @@
   "chapters": [
     {
       "title": {
-        "ja": "敵陣を通る一枚の飛車",
-        "en": "One rook crossing the enemy zone"
+        "ja": "敵陣に入って成る",
+        "en": "Promote on the way in"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/9/7R1/9/9/9/4K4 b - 1",
+      "start": "4k4/9/9/6p2/7R1/9/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の敵陣は盤の奥にある１段目から３段目までです。飛車は２五にいて、まだその区域の外にあります。",
-            "en": "Sente's promotion zone is the far end of the board, ranks 1 through 3. The rook is on 2e, just outside that area."
+            "ja": "奥の三段は相手の陣地で、「敵陣」といいます。そこへ入る駒は裏返れます。",
+            "en": "The three far rows, called ranks, are the enemy camp. A piece that enters them may flip over."
           },
-          "marks": {
-            "dashed": [
-              "9a",
-              "8a",
-              "7a",
-              "6a",
-              "5a",
-              "4a",
-              "3a",
-              "2a",
-              "1a",
-              "9b",
-              "8b",
-              "7b",
-              "6b",
-              "5b",
-              "4b",
-              "3b",
-              "2b",
-              "1b",
-              "9c",
-              "8c",
-              "7c",
-              "6c",
-              "5c",
-              "4c",
-              "3c",
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車が次の一手で裏返れるマスを全部タップしよう。",
+              "en": "Tap every square where the rook can flip over on its next move."
+            },
+            "squares": [
               "2c",
-              "1c"
-            ]
+              "2b",
+              "2a"
+            ],
+            "done": {
+              "ja": "奥の三段なら、どこで止まっても裏返れます。",
+              "en": "Any of the three far ranks will do."
+            }
           }
         },
         {
           "moves": [
-            "2e2c"
+            "2e2c+"
           ],
           "ask": {
-            "ja": "敵陣の入口にあたる段まで進めますが、ここではまだ成りません。どの手ですか？",
-            "en": "Move up to the first rank of the zone, but leave the piece unpromoted for now. Which move is that?"
+            "ja": "敵陣の一番手前の段で止まって、裏返ろう。",
+            "en": "Stop on the nearest rank of the enemy camp and flip over."
           },
           "text": {
-            "ja": "飛車を２三へ進めると、敵陣に入ります。この移動のあとで成るかどうかを選べます。ここでは成らずに、同じ飛車のまま続きを見ます。",
-            "en": "Moving the rook to 2c takes it into the zone. This move allows the choice to promote; here we leave it unpromoted and continue with the same rook."
+            "ja": "飛車が龍になりました。裏返ることを「成る」といいます。",
+            "en": "The rook is now a dragon. Flipping over is called promoting."
           },
           "marks": {
-            "arrows": [
-              "2e2c"
-            ],
             "last": "2c"
           }
         },
         {
           "moves": [
-            "5a4a",
-            "2c3c"
+            "5a5b",
+            "2c3d"
           ],
+          "asks": {
+            "1": {
+              "ja": "龍は斜めにも一歩動けます。取れる駒を見つけよう。",
+              "en": "A dragon can also step diagonally. Find the piece it can take."
+            }
+          },
           "text": {
-            "ja": "次に飛車を２三から３三へ動かします。出発点も到着点も敵陣の中ですが、この移動でも成れます。成らないまま動かしたのは、次の機会を残すためです。",
-            "en": "The rook now moves from 2c to 3c. Both squares are inside the zone, and this move also allows promotion. It stays unpromoted so we can follow one more opportunity."
+            "ja": "飛車のままなら取れなかった歩です。",
+            "en": "A plain rook could not have taken that pawn."
           },
           "marks": {
-            "arrows": [
-              "2c3c"
+            "last": "3d"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：敵陣は奥の三段、入ったら成れる。",
+            "en": "Remember: the far three ranks are the enemy camp, and entering lets you promote."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "中で動いても、出ても成れる",
+        "en": "Moving inside or leaving counts too"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7k1/1B7/9/2G2S3/9/5p1NP/9/9/4K4 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "敵陣に入る手だけでなく、中で動く手や、外へ出る手でも成れます。",
+            "en": "You may promote on a move into the camp, inside it, or out of it."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次の一手で成れる、あなたの駒を全部タップしよう。",
+              "en": "Tap each of your pieces that can promote on its next move."
+            },
+            "squares": [
+              "8b",
+              "4d"
             ],
+            "done": {
+              "ja": "角はもう敵陣の中、銀はあと一歩で敵陣です。",
+              "en": "The bishop is already in the camp, and the silver is one step away."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8b4f+"
+          ],
+          "ask": {
+            "ja": "敵陣から出ながら相手の駒を取って、成ろう。",
+            "en": "Leave the enemy camp, take a piece and promote, all in one move."
+          },
+          "text": {
+            "ja": "角が馬になりました。敵陣から出る手でも成れます。",
+            "en": "The bishop became a horse on its way out."
+          },
+          "marks": {
+            "last": "4f"
+          }
+        },
+        {
+          "text": {
+            "ja": "裏に何も書かれていない駒もあります。",
+            "en": "Some pieces have nothing on the back."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの駒のうち、決して成れない二枚をタップしよう。",
+              "en": "Tap the two pieces of yours that can never promote."
+            },
+            "squares": [
+              "7d",
+              "5i"
+            ],
+            "done": {
+              "ja": "金と玉には裏がありません。",
+              "en": "The gold and the king never promote."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：入る、中で動く、出る。どれでも成れる。",
+            "en": "Remember: going in, moving inside or coming out, each lets you promote."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "成らないほうがいい銀",
+        "en": "When a silver should not promote"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3k5/9/9/5nSn1/9/9/9/9/4K4 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "銀は成ると金の動きになり、斜め後ろへ動けなくなります。",
+            "en": "A promoted silver moves like a gold, so it can no longer go diagonally back."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀のまま動いて、次に桂を二枚ともねらえるマスはどこ？",
+              "en": "The silver stays a silver. From which square does it threaten both knights at once?"
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "一歩前からなら、斜め後ろの二枚に届きます。",
+              "en": "One step ahead, both knights are diagonally behind it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3d3c"
+          ],
+          "ask": {
+            "ja": "二枚を同時にねらおう。成る？ 成らない？",
+            "en": "Go and threaten both. Promote, or not?"
+          },
+          "text": {
+            "ja": "成らなかったので、二枚とも次に取れます。相手が助けられるのは一枚だけです。",
+            "en": "You did not promote, so you can take either knight next. Your opponent can save only one."
+          },
+          "marks": {
             "last": "3c"
           }
         },
         {
           "moves": [
-            "4a5a",
-            "3c3d+"
+            "2d1f",
+            "3c4d+"
           ],
           "asks": {
             "1": {
-              "ja": "成れるのは敵陣に入るときだけではありません。敵陣から一段だけ手前へ出る動きで、駒の働きを増やしてください。",
-              "en": "Entering the enemy camp is not the only chance to promote. Increase the piece's power on a move that takes it one rank out of the camp."
+              "ja": "一枚は逃げました。残ったほうを取りながら、今度は成ろう。",
+              "en": "One knight ran away. Take the other one, and promote this time."
             }
           },
           "text": {
-            "ja": "飛車は３三から３四へ進み、敵陣の外へ出ます。敵陣にいた駒が外へ動く手でも成れるので、ここで龍にしました。",
-            "en": "The rook moves from 3c to 3d, leaving the zone. A piece that starts inside the zone may promote when it moves out, so this rook becomes a dragon here."
+            "ja": "成るかどうかは、動くたびに選べます。一度成ると、盤の上では元に戻りません。",
+            "en": "You choose anew on every move. Once promoted, a piece on the board stays that way."
           },
           "marks": {
-            "arrows": [
-              "3c3d"
-            ],
-            "last": "3d"
+            "last": "4d"
           }
-        }
-      ],
-      "variations": [
+        },
         {
-          "from": 0,
-          "moves": [
-            "2e2c+"
-          ],
           "text": {
-            "ja": "入口で成る選択もできます。２五から２三へ進む同じ一手で、飛車を龍に変えます。",
-            "en": "Promotion is also available at the entrance: on the move from 2e to 2c, the rook can become a dragon."
+            "ja": "覚えておこう：銀は、成る前に斜め後ろを見る。",
+            "en": "Remember: look diagonally behind before you promote a silver."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "成るかどうかは移動ごとに決める",
-        "en": "Choose again on each move"
+        "ja": "必ず成るとき",
+        "en": "When you must promote"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/9/9/3S5/9/9/9/9/4K4 b - 1",
+      "start": "k8/4s2P1/1L4S2/3N5/9/9/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "銀は６四にいます。成れる条件を満たしても、成らない手を選べます。銀のままなら、金とは違う銀の動きが続きます。",
-            "en": "The silver is on 6d. Even when a move allows promotion, you may leave it unpromoted. It keeps the silver's movement for now."
-          }
-        },
-        {
-          "moves": [
-            "6d6c"
-          ],
-          "ask": {
-            "ja": "まっすぐ一歩進めば敵陣に入ります。元の動きを残したまま入る手を指してください。",
-            "en": "One step straight ahead enters the zone. Play it so that the piece keeps its original way of moving."
+            "ja": "動いた先で次に進むマスがなくなる駒は、必ず成ります。",
+            "en": "A piece must promote if it would have nowhere left to go."
           },
-          "text": {
-            "ja": "銀を６三へ進めて敵陣に入れましたが、ここでは成りませんでした。成るかどうかは、駒が動くたびに決められます。",
-            "en": "The silver moves to 6c and enters the zone, but does not promote. The choice is made anew each time the piece moves."
-          },
-          "marks": {
-            "arrows": [
-              "6d6c"
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "どう動いても必ず成る駒を、二枚タップしよう。",
+              "en": "Tap the two pieces of yours that must promote whichever way they move."
+            },
+            "squares": [
+              "2b",
+              "6d"
             ],
-            "last": "6c"
-          }
-        },
-        {
-          "moves": [
-            "9a8a",
-            "6c5b+"
-          ],
-          "text": {
-            "ja": "次の先手番に銀を６三から５二へ動かし、今度は成銀にしました。前の手で成らなかったことは、その後の選択を失わせません。",
-            "en": "On sente's next turn, the silver moves from 6c to 5b and promotes. Declining on the earlier move did not remove this later choice."
-          },
-          "marks": {
-            "arrows": [
-              "6c5b"
-            ],
-            "last": "5b"
-          }
-        },
-        {
-          "text": {
-            "ja": "一度成った駒は、盤上で自分から生駒には戻せません。相手に取られて持ち駒になると、成る前の駒種として扱われます。",
-            "en": "Once promoted, a piece cannot turn itself back while it remains on the board. If captured, it returns to its original unpromoted type in the new owner's hand."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "次の一手がなくなる前に成る",
-        "en": "Promote before the next move disappears"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/L7P/9/4N4/9/9/9/9/4K4 b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "香は９二、歩は１二、桂は５四にいます。香と歩は前へ、桂は二段先へ進みます。行き先によっては、成らないと次に動けなくなります。",
-            "en": "The lance is on 9b, pawn on 1b and knight on 5d. The lance and pawn move forward, and the knight jumps two ranks forward. Some destinations leave no move for the piece unless it promotes."
-          }
-        },
-        {
-          "moves": [
-            "9b9a+",
-            "5a5b",
-            "1b1a+",
-            "5b6c",
-            "5d4b+"
-          ],
-          "ask": {
-            "ja": "左端の筋にいる駒を一歩進めます。次に動けなくなるのを避けるには、どう指しますか？",
-            "en": "Advance the piece on the left edge by one square. How must you play it so that it is not left without a move?"
-          },
-          "asks": {
-            "4": {
-              "ja": "残る一枚を二段目へ跳ばします。玉に取られない側を選び、次に動けなくなることも避けてください。",
-              "en": "Jump the last piece to the second rank. Choose the side where the king cannot capture it, and avoid leaving it without a next move."
+            "done": {
+              "ja": "歩は次が一番奥。桂はどちらへ跳んでも奥の二段目です。",
+              "en": "The pawn is about to reach the last rank, and the knight lands on the second from last."
             }
-          },
-          "text": {
-            "ja": "香を９一、歩を１一、桂を４二へ進める三手です。成らないままでは香と歩は次に前へ進めず、桂も跳び先がありません。そのため、これらの到着では必ず成ります。",
-            "en": "These moves bring the lance to 9a, pawn to 1a and knight to 4b. Unpromoted, the lance and pawn could not move forward again, and the knight would have no landing square. Promotion is compulsory at these destinations."
-          },
-          "marks": {
-            "last": "4b"
-          }
-        },
-        {
-          "text": {
-            "ja": "桂は最後の段だけでなく、その一つ手前の二段目でも必ず成ります。歩と香は一段目、桂は一・二段目が対象です。",
-            "en": "A knight must promote on the second-to-last rank as well as the last one. For pawns and lances the compulsory square is the last rank; for knights it is either of the last two."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "持ち駒は表向きで盤に置く",
-        "en": "A piece from hand lands unpromoted"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/9/9/9/9/9/9/9/4K4 b S 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手は銀を持っています。持ち駒を盤上に置く手は、盤上の駒を移動する手とは別です。",
-            "en": "Sente holds a silver. Placing a piece from hand is different from moving a piece already on the board."
           }
         },
         {
           "moves": [
-            "S*2a"
+            "2b2a+"
           ],
           "ask": {
-            "ja": "打つ手では成れないので、次の移動で成る準備をします。一番奥の段で、次に１二へ動ける場所はどこですか？",
-            "en": "A drop cannot promote, so prepare to promote on the following move. Which square on the farthest rank lets this piece go to 1b next?"
+            "ja": "右の、一歩ずつしか進めない駒を、一番奥まで進めよう。",
+            "en": "On the right is a piece that only creeps forward. Take it to the last rank."
           },
           "text": {
-            "ja": "銀を２一に打ちました。敵陣のマスでも、打った瞬間は表向きの銀のままです。",
-            "en": "The silver is dropped on 2a. Even inside the promotion zone, it lands as an unpromoted silver."
+            "ja": "歩が「と金」になりました。奥からでも、金の動きで戻ってこられます。",
+            "en": "The pawn became a tokin. It can walk back from the edge like a gold."
           },
           "marks": {
             "last": "2a"
@@ -289,24 +301,118 @@
         },
         {
           "moves": [
-            "5a4a",
-            "2a1b+"
+            "9a9b",
+            "6d5b+"
           ],
+          "asks": {
+            "1": {
+              "ja": "今度は、相手の駒を取りながら成ろう。",
+              "en": "Now take an enemy piece and promote."
+            }
+          },
           "text": {
-            "ja": "次の先手番に銀を２一から１二へ動かして成りました。打った手では成れませんが、その後に成りの条件を満たす移動をすれば選べます。",
-            "en": "On sente's next turn, the silver moves from 2a to 1b and promotes. A drop cannot promote, but a later move that meets the conditions can."
+            "ja": "桂が成って銀を取りました。桂のままでは、もう跳べない場所です。",
+            "en": "The knight promoted and took a silver. A plain knight could never have moved again from there."
           },
           "marks": {
-            "arrows": [
-              "2a1b"
-            ],
-            "last": "1b"
+            "last": "5b"
           }
         },
         {
           "text": {
-            "ja": "玉と金には成駒がありません。ほかの駒は、成れる移動をしても成るかどうかを選べます。ただし行き所がなくなる場合は、この選択が必須に変わります。",
-            "en": "The king and gold do not promote. Other pieces may choose when a move allows promotion, except when staying unpromoted would leave them with no legal move."
+            "ja": "覚えておこう：歩と香は一番奥、桂は奥の二段で必ず成る。",
+            "en": "Remember: pawns and lances must promote on the last rank, knights on the last two."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "打った駒は、次の手で成る",
+        "en": "A dropped piece promotes later"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k2n1/9/6p1p/9/9/9/9/9/4K4 b P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "持ち駒は必ず表向きで打ちます。敵陣に打っても、その手では成れません。",
+            "en": "A dropped piece always lands unpromoted, even inside the enemy camp."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次の番に、桂のすぐ手前で成りたい。歩をどこに打つ？",
+              "en": "You want a pawn to promote right below the enemy knight next turn. Where do you drop it?"
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "一歩手前に打てば、次に進んで成れます。",
+              "en": "One step short of that square, so it can move up and promote."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*2c"
+          ],
+          "ask": {
+            "ja": "横の歩を取って、そこに打とう。",
+            "en": "Pick up the pawn beside the board and drop it there."
+          },
+          "text": {
+            "ja": "歩は表向きのまま置かれました。相手の桂は、自分の歩にはさまれて跳べません。",
+            "en": "The pawn landed unpromoted. The enemy knight cannot jump, because its own pawns are in the way."
+          },
+          "marks": {
+            "last": "2c"
+          }
+        },
+        {
+          "moves": [
+            "5a4a",
+            "2c2b+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "打った駒を一歩進めて、今度は成ろう。",
+              "en": "Move the dropped piece one step, and promote this time."
+            }
+          },
+          "text": {
+            "ja": "と金になり、桂をねらっています。",
+            "en": "It is a tokin now, and it threatens the knight."
+          },
+          "marks": {
+            "last": "2b"
+          }
+        },
+        {
+          "moves": [
+            "4a4b",
+            "2b2a"
+          ],
+          "asks": {
+            "1": {
+              "ja": "ねらっていた駒を取ろう。",
+              "en": "Take the piece you were after."
+            }
+          },
+          "text": {
+            "ja": "歩一枚で、桂を取れました。",
+            "en": "One small pawn won a knight."
+          },
+          "marks": {
+            "last": "2a"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：打つときは表、成るのは次に動いてから。",
+            "en": "Remember: drop first, promote on a later move."
           }
         }
       ]

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Level } from '@/app/types'
+import { useHydrated } from '@/utils/hydrated'
 
 const LEVEL_KEY = 'joseki-practice:level:v1'
 
@@ -13,9 +14,11 @@ function storedLevel() {
 
 export function useLevel() {
   const [level, setLevelState] = useState<Level>(() => (storedLevel() === 'rules' ? 'rules' : 'new'))
-  const [welcome, setWelcome] = useState(() => storedLevel() === null)
+  const [undecided, setUndecided] = useState(() => storedLevel() === null)
+  const [guide, setGuide] = useState(false)
+  const hydrated = useHydrated()
   const setLevel = (next: Level) => {
-    setWelcome(false)
+    setUndecided(false)
     setLevelState(next)
     try {
       localStorage.setItem(LEVEL_KEY, next)
@@ -23,6 +26,26 @@ export function useLevel() {
       console.warn('level not persisted', error)
     }
   }
-  const finishWelcome = () => setLevel(level)
-  return { level, previewLevel: setLevelState, setLevel, welcome, finishWelcome }
+  const finishWelcome = () => {
+    setGuide(false)
+    setLevel(level)
+  }
+  return {
+    level,
+    previewLevel: (next: Level) => (undecided ? setLevelState(next) : setLevel(next)),
+    setLevel,
+    welcome: hydrated && undecided,
+    finishWelcome,
+    guide,
+    openGuide: () => setGuide(true),
+    closeGuide: () => setGuide(false),
+  }
+}
+
+export type Levels = ReturnType<typeof useLevel>
+
+export function useStartedByMove({ welcome, finishWelcome }: Pick<Levels, 'welcome' | 'finishWelcome'>, moves: number) {
+  useEffect(() => {
+    if (welcome && moves > 0) finishWelcome()
+  }, [welcome, moves]) // eslint-disable-line react-hooks/exhaustive-deps
 }

@@ -20,6 +20,7 @@ import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { BackLink, Muted, NarrowColumn, Note, Result, TaskText } from '@/app/panels/panels.styles'
 import { Marks } from '@/app/ui/SideMark'
+import { CardWords } from '@/features/sheets/SheetBlocks'
 
 function untilText(ms: number) {
   const minutes = Math.round(ms / 60000)
@@ -58,6 +59,7 @@ function ReviewCard({
   onRetry,
   mistakePreview,
   mistakeOk,
+  onSheet,
 }: {
   drill: DrillState
   item: ReviewItem
@@ -66,6 +68,7 @@ function ReviewCard({
   onRetry: () => void
   mistakePreview: boolean
   mistakeOk: boolean
+  onSheet?: (id: string) => void
 }) {
   const { t, i18n } = useTranslation()
   const expected = moveText(startSfen, expectedMoves(item)[0])
@@ -92,10 +95,12 @@ function ReviewCard({
       ? learning
         ? t('review.newPositionPlayGreenArrow', { move: expected })
         : (question ?? t('review.yourMoveAsPlayThe', { side: sideMark(item.course.userSide) }))
-      : t('review.inGameYouPlayed', {
-          game: !item.mistake.game ? t('review.thisGame') : item.mistake.game === 'Imported game' ? t('review.anImportedGame') : item.mistake.game,
-          move: moveText(item.mistake.sfen, item.mistake.played),
-        })
+      : item.kind === 'sheet'
+        ? t('sheets.prompt', { side: sideMark(positionOf(item.card.board.sfen).color) })
+        : t('review.inGameYouPlayed', {
+            game: !item.mistake.game ? t('review.thisGame') : item.mistake.game === 'Imported game' ? t('review.anImportedGame') : item.mistake.game,
+            move: moveText(item.mistake.sfen, item.mistake.played),
+          })
   const { setSourceMarks } = session
   useEffect(() => {
     setSourceMarks(task ? figureMarks([], startSfen, false, task) : null)
@@ -106,6 +111,7 @@ function ReviewCard({
       <Muted css={{ '* + &': { mt: '3' } }}>
         {t('review.cardOf', { value: drill.index + 1, itemsCount: drill.items.length })}
         {item.kind === 'position' ? t('review.from', { title: courseTitle(item.course, i18n.language) }) : ''}
+        {item.kind === 'sheet' ? t('review.from', { title: i18n.language === 'ja' ? item.sheet.title.ja : item.sheet.title.en }) : ''}
         <Marks>
           {item.kind === 'position' && item.moves.length > 0
             ? t('review.after', {
@@ -157,6 +163,16 @@ function ReviewCard({
         <Note mt="3">
           <Marks>{lessonNote}</Marks>
         </Note>
+      )}
+      {item.kind === 'sheet' && drill.result && (
+        <Card mt="3">
+          <CardWords title={item.card.title} text={item.card.text} />
+          {onSheet && (
+            <Button mt="3" minH="11" onClick={() => onSheet(item.sheet.id)}>
+              {t('sheets.openSheet')}
+            </Button>
+          )}
+        </Card>
       )}
       {item.kind === 'mistake' && drill.result === 'wrong' && !drill.retry && item.mistake.reasons[0] && (
         <Note mt="3">
@@ -212,6 +228,7 @@ export function ReviewPane({
   mistakeOk,
   onOpenGame,
   onReturn,
+  onSheet,
 }: {
   trainer: Drill
   startSfen: string | null
@@ -219,6 +236,7 @@ export function ReviewPane({
   mistakeOk: boolean
   onOpenGame: (g: StoredGame) => void
   onReturn?: () => void
+  onSheet?: (id: string) => void
 }) {
   const { t } = useTranslation()
   const { drill, item } = trainer
@@ -235,6 +253,7 @@ export function ReviewPane({
           onRetry={trainer.retry}
           mistakePreview={mistakePreview}
           mistakeOk={mistakeOk}
+          onSheet={onSheet}
         />
       ) : (
         <EmptyQueue drill={drill} counts={counts} onQueue={trainer.start} />

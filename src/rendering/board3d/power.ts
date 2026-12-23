@@ -62,13 +62,13 @@ const smooth = (x: number) => clamp01(x) * clamp01(x) * (3 - 2 * clamp01(x))
 const envelope = (t: number, a: number, b: number, c: number, d: number) =>
   t <= a || t >= d ? 0 : t < b ? (t - a) / (b - a) : t <= c ? 1 : 1 - (t - c) / (d - c)
 const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-const board3 = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
+const placement = (sfen: string) => sfen.replace(/ [bw] (\S+).*/, ' $1')
 
 export function moveEvent(prev: ImmutablePosition, position: ImmutablePosition, usi?: string): PowerMove | null {
   if (!usi) return null
   const next = prev.clone()
   const move = next.createMoveByUSI(usi)
-  if (!move || !next.doMove(move) || board3(next.sfen) !== board3(position.sfen)) return null
+  if (!move || !next.doMove(move) || placement(next.sfen) !== placement(position.sfen)) return null
   const victim = prev.board.at(move.to)
   const king = position.checked ? position.board.findKing(position.color) : undefined
   return {

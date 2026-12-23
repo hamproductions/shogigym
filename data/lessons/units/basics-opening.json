@@ -1,23 +1,26 @@
 {
   "id": "basics-opening",
   "order": 140,
-  "path": ["はじめての将棋", "基本の考え方"],
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
   "title": {
     "ja": "駒を働かせて玉を守る",
-    "en": "Develop Pieces While Securing the King"
+    "en": "The opening: three jobs"
   },
   "intro": {
-    "ja": "序盤は先に進んだ駒の数では測れません。桂で相手の配置に問いを投げ、銀や飛車が交換を支え、開いた筋の侵入先を守りながら玉の位置を整えます。攻めと守りの利きを盤上で確かめましょう。",
-    "en": "An opening is not measured by how many pieces have advanced. Use a knight to challenge the opponent’s formation, coordinate a silver and rook through an exchange, guard the squares along an open file, and settle the king where your pieces support it."
+    "ja": "序盤の仕事は三つです。角と飛車を起こす、狙われた所を守る、玉を戦いから離す。本物の対局の始まりを、自分の手で進めます。",
+    "en": "The opening has three jobs: wake the bishop and rook, protect what is attacked, and move the king away from the fight. Play the first moves of real games yourself."
   },
   "check": {
     "question": {
-      "ja": "序盤に駒を前へ出す前、どの升を確かめますか？",
-      "en": "Which squares should you check before advancing a piece in the opening?"
+      "ja": "序盤の三つの仕事は何ですか？",
+      "en": "What are the three jobs in the opening?"
     },
     "answer": {
-      "ja": "進出先だけでなく、その駒を支える味方の利き、相手の飛車や角が入る筋、玉の移動先の安全を確かめます。",
-      "en": "Check the destination, the friendly pieces that support it, the files and diagonals the opponent’s rook or bishop can enter, and the safety of the king’s next square."
+      "ja": "角と飛車の道を開けること、狙われた所に守りを付けること、玉を飛車から離すことです。",
+      "en": "Open lines for the bishop and rook, protect what is attacked, and move the king away from the rooks."
     }
   },
   "references": [
@@ -31,179 +34,587 @@
   "chapters": [
     {
       "title": {
-        "ja": "支えを用意して桂を跳ねる",
-        "en": "Support a knight before it jumps"
+        "ja": "角と飛車を起こす",
+        "en": "Wake the bishop and rook"
       },
       "side": "sente",
-      "kind": "position",
-      "start": "k8/9/9/9/6g2/9/9/4S4/6N1K b - 1",
+      "kind": "opening",
+      "start": "startpos",
       "steps": [
         {
           "text": {
-            "ja": "先手の桂３九は、二つの跳び先のどちらからでも後手の金３五に当たります。ただし、先手の銀５八が利いているのは片方だけです。狙いの駒だけでなく、その進出先を支える駒があるかを見てください。",
-            "en": "The attacker’s knight on ３九 can attack the defender’s gold on ３五 from either of its two landing squares, but the attacker’s silver on ５八 protects only one of them. Check what supports a piece’s destination as well as which target it attacks."
+            "ja": "最初の角は、自分の歩に囲まれて寝ています。",
+            "en": "At the start your bishop is asleep behind its own pawns."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の斜め前にいる自分の歩を、二枚タップしよう。",
+              "en": "Tap your two pawns diagonally in front of the bishop."
+            },
+            "squares": [
+              "7g",
+              "9g"
+            ],
+            "done": {
+              "ja": "片方をどけると、長い道が開きます。",
+              "en": "Move one of them and a long line opens."
+            }
           }
         },
         {
-          "text": {
-            "ja": "金に働きかけながら、銀の支えが残る升へ桂を進めてください。",
-            "en": "Bring the knight to a square where it pressures the gold and remains supported by the silver."
-          }
-        },
-        {
-          "moves": ["3i4g"],
+          "moves": [
+            "7g7f"
+          ],
           "ask": {
-            "ja": "金に当たる跳び先は二つあります。跳んだあとも銀に守ってもらえるのはどちらですか？",
-            "en": "Both landing squares attack the gold. On which one does your silver protect the piece that jumps?"
+            "ja": "盤の中央へ向かって、角の道を開けてください。",
+            "en": "Open the bishop’s line toward the centre of the board."
           },
           "text": {
-            "ja": "▲４七桂で金３五を攻めました。桂は戻りにくい駒なので、相手の応手だけでなく、進んだ後に逃げ道や支援が残っているかも確かめます。",
-            "en": "▲４七桂 attacks the gold on ３五. A knight can have difficulty retreating, so check both the opponent’s reply and whether support or an escape route remains after it advances."
+            "ja": "角が相手の陣地まで見ています。",
+            "en": "Your bishop now looks all the way into the enemy camp."
           }
         },
         {
-          "moves": ["3e3f"],
+          "moves": [
+            "3c3d",
+            "2g2f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も角の道を開けました。今度は、飛車の前を進めてください。",
+              "en": "Gote opened a line too. Now make room in front of your rook."
+            }
+          },
           "text": {
-            "ja": "△３六金で金が桂へ近づきました。後手の金は次に４七へ進めますが、その升には銀５八が利いています。前へ出た駒を取られそうに見えたら、取り返せる駒まで数えてから判断します。",
-            "en": "△３六金 brings the gold closer to the knight. The gold could move to ４七, but the silver on ５八 protects that square. If an advanced piece appears capturable, count the pieces that could recapture before deciding whether it is lost."
+            "ja": "飛車も動き始めました。",
+            "en": "Your rook starts to move."
+          }
+        },
+        {
+          "moves": [
+            "8c8d",
+            "2f2e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も飛車の前を突きました。こちらも、もう一つ進めてください。",
+              "en": "Gote does the same with their rook. Take one more step with yours."
+            }
+          },
+          "text": {
+            "ja": "次は飛車の前から攻められます。覚えよう：最初の仕事は、角と飛車の道。",
+            "en": "You are ready to attack in front of the rook. Remember: the first job is lines for the bishop and rook."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "銀と飛車で交換を読み切る",
-        "en": "Calculate an exchange with silver and rook"
+        "ja": "向かい合う角に気をつける",
+        "en": "When the bishops face each other"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/5s3/4g4/5S3/9/9/9/9/4R3K b - 1",
+      "start": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の金５三は銀４四の斜め前にあり、後手の銀４二がその金を支えています。先手の飛車５九は同じ筋を通っていて、銀が動いた後の取り返しにも参加できます。最初の一手だけで交換の結果を決めないでください。",
-            "en": "The defender’s gold on ５三 is diagonally ahead of the attacker’s silver on ４四, and the defender’s silver on ４二 protects it. The attacker’s rook on ５九 is on the same file and can join after the first capture. Do not judge the exchange from its first move."
+            "ja": "二枚の角が、同じ斜めの道で向かい合いました。先に取られても、取り返せるでしょうか。",
+            "en": "The two bishops face each other on one line. If Gote takes yours, can you take back?"
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの角を守っている自分の駒を、二枚タップしよう。",
+              "en": "Tap your two pieces that protect your bishop."
+            },
+            "squares": [
+              "2h",
+              "7i"
+            ],
+            "done": {
+              "ja": "銀と、横に利いている飛車です。",
+              "en": "The silver, and the rook along the rank."
+            }
           }
         },
         {
-          "text": {
-            "ja": "まず金を取り、相手の取り返しの後に、残った駒で何を取れるかまで読みます。",
-            "en": "Take the gold first, then calculate what your remaining piece can capture after the opponent recaptures."
-          }
-        },
-        {
-          "moves": ["4d5c"],
+          "moves": [
+            "6g6f"
+          ],
           "ask": {
-            "ja": "金を取れる駒は二枚あります。価値の低い方を使い、成らずに交換を始めてください。",
-            "en": "Two pieces can take the gold. How do you start the exchange with the less valuable one, leaving it unpromoted?"
+            "ja": "角と角の間の道を、一手で閉じてください。",
+            "en": "Close the line between the two bishops in one move."
           },
           "text": {
-            "ja": "▲５三銀不成で金を取りました。金は先手の持駒に入りましたが、先手の銀は後手の銀の利きに進んでいます。",
-            "en": "▲５三銀不成 captures the gold without promoting. It enters the attacker’s hand, but the silver has moved onto the defender’s silver line."
+            "ja": "もう角は取られません。これで銀を安心して動かせます。",
+            "en": "Your bishop cannot be taken now, so your silver is free to move."
           }
         },
         {
-          "moves": ["4b5c"],
-          "text": {
-            "ja": "△５三銀で先手の銀を取り返しました。５九の飛車から５三までの道は空いています。",
-            "en": "△５三銀 recaptures the attacker’s silver. The file from the rook on ５九 to ５三 is now clear."
-          }
-        },
-        {
-          "moves": ["5i5c"],
-          "ask": {
-            "ja": "取り返してきた銀には、もう守りがありません。成らずに取って交換を締めくくってください。",
-            "en": "The silver that recaptured has no defender left. Take it without promoting to finish the exchange."
+          "moves": [
+            "8c8d",
+            "7i7h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角を守っていた隣の駒を、まっすぐ前へ進めてください。",
+              "en": "Take the piece that was protecting your bishop and move it straight ahead."
+            }
           },
           "text": {
-            "ja": "▲５三飛不成で後手の銀も取りました。銀は一枚ずつ持駒へ移り、先手は最初に取った金を残します。交換では、守り駒と攻め駒がどう連携するかを最後の取り返しまで追います。",
-            "en": "▲５三飛不成 captures the defender’s silver without promoting. Each side gains a silver in hand, and the attacker keeps the gold taken first. Trace the full sequence to see how a supporting rook changes the result."
+            "ja": "道を閉じたので安全です。覚えよう：角道が開いているときは、角の守りを外さない。",
+            "en": "The line is closed, so this is safe. Remember: while the line is open, keep your bishop protected."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7i7h"
+          ],
+          "text": {
+            "ja": "道を開けたまま、銀を上がってみます。",
+            "en": "Try moving the silver while the line is still open."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b8h+"
+              ],
+              "text": {
+                "ja": "角をタダで取られました。銀は離れ、飛車の横の利きも銀で止まっています。",
+                "en": "Gote takes your bishop for free. The silver left, and it also blocks your rook’s rank."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "7i6h"
+          ],
+          "text": {
+            "ja": "銀を反対側へ上がってみます。",
+            "en": "Try the silver on the other side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b8h+"
+              ],
+              "text": {
+                "ja": "これも角をタダで取られます。初心者がいちばん落ちやすい穴です。",
+                "en": "Your bishop is lost here too. Many beginners fall into this trap."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "相手のうっかり（自分で）",
+        "en": "Catch the slip"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkg1nl/1r3s1b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手が今、銀を上がりました。何が変わったでしょう。",
+            "en": "Gote just moved a silver. What changed?"
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の角を取れる自分の駒をタップしよう。",
+              "en": "Tap your piece that can take the enemy bishop."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "では、取り返してくる相手はいますか？",
+              "en": "And is there an enemy piece that could take back?"
+            }
+          }
+        },
+        {
+          "moves": [
+            "8h2b+"
+          ],
+          "ask": {
+            "ja": "守りがないなら、遠慮はいりません。成ってください。",
+            "en": "If nothing protects it, do not hold back. Promote."
+          },
+          "text": {
+            "ja": "角をタダで取って、馬ができました。",
+            "en": "You won a bishop for free and made a horse."
+          }
+        },
+        {
+          "moves": [
+            "4b3c",
+            "2b2a"
+          ],
+          "asks": {
+            "1": {
+              "ja": "成った駒が銀に狙われました。桂を取りながら逃げてください。",
+              "en": "A silver attacks the piece you promoted. Get away and win the knight."
+            }
+          },
+          "text": {
+            "ja": "角に続いて桂も取れました。覚えよう：相手が動いたら、守りが外れた駒を探す。",
+            "en": "First a bishop, then a knight. Remember: after every enemy move, look for what lost its protector."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "飛車の侵入先に利きを残す",
-        "en": "Keep a defended square on the rook’s file"
+        "ja": "狙われた所を守る",
+        "en": "Protect what is attacked"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/2r6/9/9/9/9/2GS5/2G6/8K b - 1",
+      "start": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/P6P1/1PPPPPP1P/1B5R1/LNSGKGSNL b - 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の飛車７二から７筋は空いています。先手の金７七を筋から外すと、飛車は７六や７七へ進めるようになります。７六には銀６七、７七には金７八が利き、金７八自身も銀６七が支えています。駒を筋から外すときは、相手の侵入先に利きが残るかも見ます。",
-            "en": "The defender’s rook on ７二 has an open route down the seventh file. If the attacker’s gold on ７七 leaves the file, the rook could enter ７六 or ７七. The silver on ６七 protects ７六, the gold on ７八 protects ７七, and the silver also protects that gold. When clearing a file, check whether the opponent’s entry squares remain defended."
+            "ja": "相手の歩と飛車が、あなたの角の前に向かっています。",
+            "en": "Gote’s pawn and rook are coming at the pawn in front of your bishop."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車の正面にいる、守りのない自分の歩をタップしよう。",
+              "en": "Tap your unprotected pawn that faces the enemy rook."
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "角は斜めだけなので、目の前を守れません。",
+              "en": "A bishop only covers diagonals, so it cannot protect the square in front of it."
+            }
           }
         },
         {
-          "text": {
-            "ja": "金を飛車の筋から外し、銀の守備がどう働くかを確かめてください。",
-            "en": "Move the gold off the rook’s file and check how the silver’s protection works."
-          }
-        },
-        {
-          "moves": ["7g6f"],
+          "moves": [
+            "6i7h"
+          ],
           "ask": {
-            "ja": "７筋を空けても、動いた駒が浮いてはいけません。銀に守られる場所へ移る手はどれですか？",
-            "en": "Clear the seventh file without leaving the moved piece loose. Which move puts it on a square your silver protects?"
+            "ja": "角と銀はそのままで、この歩に守りを付けてください。",
+            "en": "Leave the bishop and silver where they are, and protect this pawn."
           },
           "text": {
-            "ja": "▲６六金で７七が空きました。飛車が縦に進める升は増えますが、筋が開いたことだけで侵入が成功するとは限りません。",
-            "en": "▲６六金 clears ７七. More squares along the file are open, but an open route alone does not mean the invasion will succeed."
+            "ja": "金が斜めから歩を守りました。",
+            "en": "The gold protects the pawn diagonally."
           }
         },
         {
-          "moves": ["7b7f"],
-          "text": {
-            "ja": "後手が△７六飛と７筋へ進んだ場合を見ます。この升には先手の銀６七が利いていて、移動した金６六も利いています。",
-            "en": "Suppose the defender plays △７六飛 down the seventh file. The attacker’s silver on ６七 covers that square, and so does the gold now on ６六."
-          }
-        },
-        {
-          "moves": ["6g7f"],
-          "ask": {
-            "ja": "入ってきた飛車は二枚の駒で取れます。真横ではなく、前へ進みながら取る手はどちらですか？",
-            "en": "Two pieces can take the invading rook. Which capture moves forward rather than sideways?"
+          "moves": [
+            "8e8f",
+            "8g8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が歩をぶつけてきました。取ってください。",
+              "en": "Gote offers a pawn. Take it."
+            }
           },
           "text": {
-            "ja": "▲７六銀で飛車を取りました。７七へ成り込んでも金７八に、７八の金を取っても銀６七に取られます。相手の大駒が筋へ入る前に、守る升とそこへ利かせる駒を確認しておけば、無理な侵入を咎められます。",
-            "en": "▲７六銀 captures the rook. Promoting on ７七 would lose the rook to the gold on ７八, and taking that gold would lose it to the silver on ６七. By checking the squares you need to defend and the pieces that cover them before a major piece enters, you can punish an unsupported invasion."
+            "ja": "次に飛車が取り返してきます。",
+            "en": "The rook will take back."
+          }
+        },
+        {
+          "moves": [
+            "8b8f",
+            "P*8g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が目の前に来ました。持ち駒で追い返してください。",
+              "en": "The rook is right in front of you. Push it back with the piece in your hand."
+            }
+          },
+          "text": {
+            "ja": "金が歩を支えるので、飛車は入れません。覚えよう：狙われた所に、先に守りを一枚。",
+            "en": "The gold supports the pawn, so the rook cannot break in. Remember: add a protector before the attack lands."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "玉の移動先を金で支える",
-        "en": "Move the king behind a gold’s protection"
+        "ja": "守ってから攻める（自分で）",
+        "en": "Protect, then attack"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/9/9/9/9/9/4S4/5G3/3GK4 b - 1",
+      "start": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
       "steps": [
         {
           "text": {
-            "ja": "先手玉５九を金６九が横から守り、金４八は真後ろの４九に利いています。銀５七は金４八を斜め後ろに守ります。玉の移動先と元の升を別々の金が守れる配置です。",
-            "en": "The gold on ６九 protects the king on ５九 sideways, while the gold on ４八 controls ４九 directly behind it. The silver on ５七 protects the gold on ４八 on its backward diagonal. Separate golds cover the king's destination and original square."
+            "ja": "お互いに飛車の前の歩を伸ばしました。攻め合いは読むのが大変なので、先に守りを付けましょう。",
+            "en": "Both sides pushed the pawn in front of the rook. A race is hard to calculate, so protect first."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次に狙われる、守りのない自分の歩をタップしよう。",
+              "en": "Tap your unprotected pawn that will be attacked next."
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "さっきと同じ弱点です。",
+              "en": "It is the same weak spot as before."
+            }
           }
         },
         {
-          "text": {
-            "ja": "金の利きがある升へ玉を移し、残った金が元の升を守れるかを見てください。",
-            "en": "Move the king to a square protected by a gold, then check whether the other gold still covers its original square."
-          }
-        },
-        {
-          "moves": ["5i4i"],
+          "moves": [
+            "6i7h"
+          ],
           "ask": {
-            "ja": "玉を金の真後ろに隠します。もう一枚の金が元の升を守り続けるのは、どこへ移ったときですか？",
-            "en": "Tuck the king directly behind one of its golds while the other still covers the square it leaves. Where should it go?"
+            "ja": "前と同じ考え方で、守りを付けてください。",
+            "en": "Protect it the same way as before."
           },
           "text": {
-            "ja": "▲４九玉と移りました。金４八が新しい升を真後ろに守り、金６九は５九への横の利きを保っています。玉を囲う形は駒の並びを覚えるだけでは作れません。移動先の守りと、動かした後に生じる穴を同時に確かめます。",
-            "en": "▲４九玉 moves the king to a square protected by the gold on ４八 directly ahead of it. The gold on ６九 still covers ５九 sideways. A king shelter is more than memorizing a formation: check the destination's protection and the squares left behind by each move."
+            "ja": "これで安心して攻められます。",
+            "en": "Now you can attack without worry."
+          }
+        },
+        {
+          "moves": [
+            "4a3b",
+            "2e2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も同じように守りました。飛車の前から攻めてください。",
+              "en": "Gote protected in the same way. Start your attack in front of the rook."
+            }
+          },
+          "text": {
+            "ja": "歩と歩がぶつかりました。",
+            "en": "The pawns meet."
+          }
+        },
+        {
+          "moves": [
+            "2c2d",
+            "2h2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩を取られました。取り返してください。",
+              "en": "Gote took the pawn. Take back."
+            }
+          },
+          "text": {
+            "ja": "飛車が前に出て、歩が一枚駒台に入りました。覚えよう：迷ったら、守りを一枚付けてから攻める。",
+            "en": "Your rook is active and you hold a pawn. Remember: when in doubt, add a protector and then attack."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "玉を戦いから離す",
+        "en": "Move the king away from the fight"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車を左へ動かすと、右側に玉の部屋ができます。",
+            "en": "If the rook goes to the left, the right side becomes a room for your king."
+          }
+        },
+        {
+          "moves": [
+            "2h6h"
+          ],
+          "ask": {
+            "ja": "進んだ歩が二枚あります。中央に近い方を、大駒で後ろから支えてください。",
+            "en": "You have two advanced pawns. Support the one nearer the centre from behind with a big piece."
+          },
+          "text": {
+            "ja": "飛車がいた場所が空きました。",
+            "en": "The rook’s old square is free."
+          }
+        },
+        {
+          "text": {
+            "ja": "そこが玉の新しい家です。まず道順を確かめます。",
+            "en": "That is your king’s new home. First, try the way there."
+          },
+          "task": {
+            "kind": "collect",
+            "prompt": {
+              "ja": "玉を動かして、★まで連れて行こう。",
+              "en": "Walk your king to the star."
+            },
+            "piece": "5i",
+            "squares": [
+              "2h"
+            ],
+            "best": 3,
+            "done": {
+              "ja": "三手で着きます。では、本番です。",
+              "en": "It takes three moves. Now play it for real."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7a6b",
+            "5i4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も一手指しました。玉の引っ越しを始めてください。",
+              "en": "Gote made a move. Start moving your king to its new home."
+            }
+          },
+          "text": {
+            "ja": "一歩目です。",
+            "en": "The first step."
+          }
+        },
+        {
+          "moves": [
+            "5a4b",
+            "4h3h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の玉も動き出しました。続けてください。",
+              "en": "Gote’s king sets off too. Keep going."
+            }
+          },
+          "text": {
+            "ja": "あと一歩です。",
+            "en": "One more step."
+          }
+        },
+        {
+          "moves": [
+            "4b3b",
+            "3h2h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "同じ向きに、もう一歩で到着です。",
+              "en": "One more step the same way and you are there."
+            }
+          },
+          "text": {
+            "ja": "玉が戦いの場所から遠くなりました。",
+            "en": "Your king is far from the fight."
+          }
+        },
+        {
+          "moves": [
+            "5c5d",
+            "3i3h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "最後に、駒をまっすぐ上げて、玉のすぐ横に壁を作ってください。",
+              "en": "Last, move a piece straight up to build a wall right beside your king."
+            }
+          },
+          "text": {
+            "ja": "「美濃囲い」という、玉の家の形です。覚えよう：玉は、飛車と反対側へ。",
+            "en": "This is the start of the Mino castle, a home for the king. Remember: king and rook go to opposite sides."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "玉はどちらへ？（自分で）",
+        "en": "Which way should the king go?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は、飛車を右に置いたまま戦います。相手の飛車も動きました。",
+            "en": "This time your rook stays on the right. Gote’s rook has moved as well."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "自分の飛車と相手の飛車をタップしよう。",
+              "en": "Tap your rook and the enemy rook."
+            },
+            "squares": [
+              "2h",
+              "4b"
+            ],
+            "done": {
+              "ja": "どちらも盤の右側です。戦いは右で起こります。",
+              "en": "Both are on the right, so the fight will be there."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5i6h"
+          ],
+          "ask": {
+            "ja": "戦いから離れる方へ、一歩進んでください。段も一つ上がります。",
+            "en": "Take one step away from the fight, moving up a rank as you go."
+          },
+          "text": {
+            "ja": "左側へ向かいます。",
+            "en": "You head for the left side."
+          }
+        },
+        {
+          "moves": [
+            "5a6b",
+            "6h7h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "同じ方向へ、もう一歩進めてください。",
+              "en": "Take one more step the same way."
+            }
+          },
+          "text": {
+            "ja": "玉が角のとなりに着きました。",
+            "en": "Your king is next to the bishop."
+          }
+        },
+        {
+          "moves": [
+            "6b7b",
+            "4i5h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "右下に残った守りの駒を一枚、玉の方へ斜めに上げてください。",
+              "en": "Bring one defender from the bottom right diagonally up toward your king."
+            }
+          },
+          "text": {
+            "ja": "「舟囲い」の形です。覚えよう：玉は、戦いの反対側へ。",
+            "en": "This is the Boat castle. Remember: the king goes away from the fight."
           }
         }
       ]

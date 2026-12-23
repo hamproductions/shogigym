@@ -58,6 +58,7 @@ type ModeBarProps = {
   onOpenGame: () => void
   tsume: Tsume
   tesuji: Tesuji
+  recalling: boolean
   lesson: Lesson
   drill: Drill
 }
@@ -84,6 +85,7 @@ export function ModeBar({
   onOpenGame,
   tsume,
   tesuji,
+  recalling,
   lesson,
   drill,
 }: ModeBarProps) {
@@ -225,7 +227,7 @@ export function ModeBar({
           {mode === 'lesson' && course && <LessonControls lesson={lesson} />}
           {mode === 'drill' && (!training || training.finished) && <ReviewControls drill={drill} />}
           {mode === 'tsume' && <TsumeControls trainer={tsume} training={training} />}
-          {mode === 'tesuji' && <TesujiControls trainer={tesuji} training={training} />}
+          {mode === 'tesuji' && !recalling && <TesujiControls trainer={tesuji} training={training} />}
           {mode === 'analyze' && (
             <BarButton size="sm" onClick={onOpenGame} title={t('rail.openTitle')} aria-label={t('rail.open')}>
               <ControlIcon>

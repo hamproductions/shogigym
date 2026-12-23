@@ -94,6 +94,7 @@ type BoardStageProps = {
   input: ReturnType<typeof useBoardInput>
   commit: (usi: string) => void
   banners: ReactNode
+  hints?: ReactNode
   spar: Spar
   watch: Watch
   tsume: TsumeState | null
@@ -143,6 +144,7 @@ export function BoardStage({
   input,
   commit,
   banners,
+  hints,
   spar,
   watch,
   tsume,
@@ -353,6 +355,7 @@ export function BoardStage({
           _compact={{ '.app-board-wrap[data-eval] &': { left: '2' } }}
           css={{ '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' } }}
         >
+          {hints}
           {decor.note && dismissedNote !== decor.note && (
             <div className={peek({ placement: 'caption' })} role="status">
               <Marks>{decor.note}</Marks>

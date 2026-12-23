@@ -1,23 +1,26 @@
 {
   "id": "basics-value",
   "order": 100,
-  "path": ["はじめての将棋", "基本の考え方"],
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
   "title": {
     "ja": "駒の価値と駒得",
-    "en": "Piece Value and Material Gain"
+    "en": "What pieces are worth"
   },
   "intro": {
-    "ja": "駒の損得は、盤上の枚数だけでは決まりません。動ける範囲、いまの働き、成り、交換後に持駒として使えるかまで見て、二つの陣営の戦力を比べます。",
-    "en": "Material balance is more than the number of pieces on the board. Compare each side's forces by their movement, current activity, promotion, and usefulness in hand after an exchange."
+    "ja": "駒を取り合うとき、得か損かが分かれば負けにくくなります。小さな局面で実際に取ってみて、両方の駒台を見比べましょう。",
+    "en": "You lose fewer games once you can tell a good trade from a bad one. Make the captures yourself on small boards, then compare the pieces in both hands."
   },
   "check": {
     "question": {
-      "ja": "駒の点数が有利な交換でも、実際の判断で確かめるべきことは何ですか？",
-      "en": "Even when a trade looks favorable by piece values, what else should you check?"
+      "ja": "守られている駒を取る前に、何を比べますか？",
+      "en": "What do you compare before you take a protected piece?"
     },
     "answer": {
-      "ja": "駒が働いているか、玉の安全や詰みに関わるか、交換後の持駒を使えるかを確かめます。点数は局面の読みを助ける目安です。",
-      "en": "Check whether the pieces are active, whether king safety or mate is involved, and whether the resulting hand pieces can be used. Values are a guide for reading the position."
+      "ja": "渡す駒の点数と、取れる駒の点数です。取り合いが終わるまで数えます。",
+      "en": "The points you give and the points you get, counted until the captures stop."
     }
   },
   "references": [
@@ -37,201 +40,719 @@
   "chapters": [
     {
       "title": {
-        "ja": "王手ともう一つの狙い",
-        "en": "Check with a second target"
+        "ja": "タダで取れる駒",
+        "en": "A piece for free"
       },
       "side": "sente",
       "kind": "position",
-      "start": "9/9/4r1k2/9/9/9/9/9/K8 b N 1",
+      "start": "5k3/6g2/7s1/p8/9/2g4R1/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の玉は３三、飛車は５三にあります。先手の持駒は桂です。王手をかけながら、もう一枚の駒にも狙いを作る手を探してください。",
-            "en": "The defender's king is on ３三 and rook on ５三; the attacker has a knight in hand. Find a move that checks the king and creates a second threat against another piece."
+            "ja": "守る味方がいない駒は、取っても取り返されません。",
+            "en": "If no other enemy piece protects a piece, you can take it and nothing takes back."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "守る味方がいない相手の駒を、全部タップしよう（玉は別）。",
+              "en": "Tap every enemy piece that has no protector. Leave the king out."
+            },
+            "squares": [
+              "7f",
+              "9d"
+            ],
+            "done": {
+              "ja": "金と端の歩には、守る味方がいません。",
+              "en": "The gold and the edge pawn have no protector."
+            }
           }
         },
         {
-          "moves": ["N*4e"],
+          "moves": [
+            "2f7f"
+          ],
           "ask": {
-            "ja": "持駒は一度に二つのマスを狙えます。片方に玉、もう片方に飛車が入る打ち場所はどこですか？",
-            "en": "The piece in hand attacks two squares at once. Where can you drop it so that the king stands on one and the rook on the other?"
+            "ja": "守りのない駒のうち、大きい方を取ってください。",
+            "en": "Take the bigger of the two unprotected pieces."
           },
           "text": {
-            "ja": "▲４五桂打は３三玉への王手で、同時に５三飛も狙う王手飛車取りです。玉の応手を強制しながら、飛車への脅威が残ります。",
-            "en": "▲４五桂打 is a king-and-rook fork: it checks the king on ３三 while attacking the rook on ５三. The defender must answer the check while the rook remains under threat."
+            "ja": "金をタダで取りました。覚えよう：取る前に「守る駒はいる？」と見る。",
+            "en": "You won a gold for nothing. Remember: before you take, look for a protector."
           }
-        },
-        {
-          "moves": ["3c2d"],
-          "text": {
-            "ja": "△２四玉と逃げる一例です。玉の応手が済んでも、桂の利きは飛車に残っています。",
-            "en": "△２四玉 is one legal escape. Even after the king responds, the knight still attacks the rook."
-          }
-        },
-        {
-          "moves": ["4e5c+"],
-          "ask": {
-            "ja": "玉は逃げましたが、もう一つの狙いは残っています。成りながらその駒を取ってください。",
-            "en": "The king has moved away, but the second target is still there. Capture it and promote at the same time."
-          },
-          "text": {
-            "ja": "▲５三桂成で飛車を取り、その飛車を先手の持駒に加えます。桂は盤上の５三で成桂になります。王手と大駒への狙いを重ねると、相手の一手では両方に手が回らないことがあります。",
-            "en": "▲５三桂成 captures the rook and promotes the knight. Combining check with an attack on a major piece can leave the defender unable to deal with both threats in one turn."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "動きと働きで価値を見る",
-        "en": "Judge value by movement and activity"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/9/9/9/5R3/2B3G2/3S5/4P1N2/K6L1 b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "玉から離れた駒を並べた比較用の局面です。ここでは交換の点数を決めず、それぞれの駒がどの範囲へ働きかけるかを読みます。",
-            "en": "This composed position places pieces away from the kings for comparison. Rather than score a trade, look at the area each piece can influence."
-          },
-          "marks": { "boxes": ["4e", "7f", "3f", "6g", "5h", "3h", "2i"] }
-        },
-        {
-          "text": {
-            "ja": "計算の練習には、歩を１としたとき、香３・桂４・銀５・金６・角８・飛車１０という仮の点を使えます。公式の勝敗点ではなく、玉は取られれば負けなのでこの交換表には含めません。",
-            "en": "For arithmetic practice, one rough scale sets pawn at 1, lance at 3, knight at 4, silver at 5, gold at 6, bishop at 8, and rook at 10. These are not official scoring values; the king is omitted because losing it ends the game."
-          }
-        },
-        {
-          "text": {
-            "ja": "飛車は縦横、角は斜めに遠くまで利きます。成ると飛車には斜め一歩、角には縦横一歩の動きが加わり、遠くへの攻めと近くの守りを組み合わせやすくなります。",
-            "en": "The rook reaches along ranks and files; the bishop reaches diagonally. Promotion adds one-step diagonal moves to the rook and one-step orthogonal moves to the bishop, so each can combine long-range pressure with nearby defense."
-          },
-          "marks": { "arrows": ["4e4a", "4e4i", "4e9e", "4e1e", "7f2a", "7f9d", "7f9h"], "dashed": ["6g"] }
-        },
-        {
-          "text": {
-            "ja": "金は成れず、玉の近くでも形を保ちやすい駒です。銀は斜め後ろにも動けるため、前進と引き返しを使い分けられます。銀・桂・香・歩は成ると金と同じ一歩の動きになります。",
-            "en": "A gold cannot promote and keeps the same dependable step pattern near the king. A silver can also step diagonally backward, which gives it different ways to advance or regroup. Promoted silver, knight, lance, and pawn move like a gold."
-          },
-          "marks": { "arrows": ["6g6f", "6g5f", "6g7h", "3f3e", "3f2e", "3f2f", "3f4f", "3f3g"], "dashed": ["5h"] }
-        },
-        {
-          "text": {
-            "ja": "桂は駒を飛び越え、香は前方の空き筋を走り、歩は一歩ずつ進みます。使う場所や成りの機会で実力は変わり、取られれば成駒も元の種類に戻って持駒になります。",
-            "en": "The knight jumps over pieces, the lance travels along an open forward file, and the pawn advances one square at a time. Their practical strength depends on timing and promotion; when captured, a promoted piece returns to hand in its original form."
-          },
-          "marks": { "arrows": ["3h4f", "3h2f", "2i2a+", "5h5g"] }
         }
       ],
       "variations": [
         {
-          "from": 2,
-          "moves": ["4e4c+"],
+          "from": 0,
+          "moves": [
+            "2f2c+"
+          ],
           "text": {
-            "ja": "▲４三飛成と敵陣へ入ると竜になります。４三の竜は縦横に走る利きを残したまま、３二・５二・３四・５四へ斜め一歩も動けます。",
-            "en": "▲４三飛成 enters the enemy camp and promotes the rook to a dragon. From ４三 it keeps its long rank-and-file reach and can also step one square diagonally to ３二, ５二, ３四, or ５四."
-          }
+            "ja": "銀も取れます。でも、後ろの金がこの銀を守っています。",
+            "en": "You can take the silver too, but the gold behind it protects it."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3b2c"
+              ],
+              "text": {
+                "ja": "飛車を取り返されました。銀一枚のために飛車を渡しては大損です。",
+                "en": "The gold takes your rook. A rook is far too much to pay for a silver."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "盤上と持駒で交換を数える",
-        "en": "Count both the board and each hand"
+        "ja": "守りを見分ける（自分で）",
+        "en": "Spot the free piece yourself"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/6g2/5p3/5S3/9/9/9/9/K8 b RB2GS2N2L9Prbg2s2n2l8p 1",
+      "start": "1n3k3/7s1/2s3g2/9/4B4/9/6n2/9/4KG3 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の銀が４四、後手の歩が４三にあり、後手の金は３二です。銀が歩を取ったあと、金で取り返せる配置です。",
-            "en": "The attacker has a silver on ４四; the defender has a pawn on ４三 and a gold on ３二. After the silver takes the pawn, the gold can recapture."
+            "ja": "角の利きの先に、相手の駒が三枚あります。",
+            "en": "Three enemy pieces stand on your bishop’s lines."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今すぐ角で取れる相手の駒を、三枚タップしよう。",
+              "en": "Tap the three enemy pieces your bishop can take right now."
+            },
+            "squares": [
+              "3c",
+              "3g",
+              "7c"
+            ],
+            "done": {
+              "ja": "金、銀、桂の三枚です。",
+              "en": "A gold, a silver and a knight."
+            }
           }
         },
         {
-          "moves": ["4d4c"],
+          "moves": [
+            "5e3g"
+          ],
           "ask": {
-            "ja": "金に守られた歩を取ると、何を渡すことになるでしょうか？成らずに取って、交換の数え方を確かめましょう。",
-            "en": "The gold guards this pawn, so taking it has a price. Capture without promoting, then count what each side gains."
+            "ja": "取っても取り返されないのは一枚だけです。それを取ってください。",
+            "en": "Only one of them can be taken without being taken back. Take that one."
           },
           "text": {
-            "ja": "▲４三銀不成で歩を取りました。取った歩は盤から消えたのではなく、先手の持駒へ移ります。次に盤上で銀がどうなるかも見てください。",
-            "en": "▲４三銀不成 captures the pawn without promoting. It has not vanished from the position; it now belongs to the attacker's hand. Also watch what happens to the silver on the board."
+            "ja": "桂がタダで取れました。覚えよう：大きな駒より、守りのない駒。",
+            "en": "The knight was free. Remember: free comes before big."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5e3c+"
+          ],
+          "text": {
+            "ja": "金を取れました。でも、斜め後ろの銀が見ています。",
+            "en": "You get the gold, but the silver diagonally behind it is watching."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b3c"
+              ],
+              "text": {
+                "ja": "角を取り返されました。角は金より高い駒です。",
+                "en": "The silver takes your bishop, which is worth more than the gold."
+              }
+            }
+          ]
         },
         {
-          "moves": ["3b4c"],
+          "from": 0,
+          "moves": [
+            "5e7c+"
+          ],
           "text": {
-            "ja": "△４三金で銀を取り返しました。先手の持駒には歩、後手の持駒には銀が加わります。盤上の駒だけを数えると、この交換結果を取り違えます。",
-            "en": "△４三金 recaptures the silver. The attacker now holds a pawn and the defender a silver. Counting only the pieces left on the board would miss the result of this exchange."
-          }
-        },
-        {
-          "text": {
-            "ja": "このやり取りでは先手が銀を渡して歩を得た一方、後手は歩を渡して銀を得ました。先ほどの目安点なら後手側の材料が増えています。交換では取った駒の種類と、その後に使える持駒まで記録します。",
-            "en": "The attacker gave up a silver for a pawn, while the defender traded a pawn for a silver. On the rough scale above, the defender gained material. Track both the type of each captured piece and the hand it enters."
-          }
+            "ja": "銀を取れました。でも、桂は離れた所から守っています。",
+            "en": "You get the silver, but the knight protects it from a distance."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8a7c"
+              ],
+              "text": {
+                "ja": "桂が跳んで角を取りました。桂の守りは見落としやすいので注意です。",
+                "en": "The knight jumps and takes your bishop. Knight protection is easy to miss."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "二枚の合計を比べる",
-        "en": "Compare the combined value of two pieces"
+        "ja": "強い駒ほど点が高い",
+        "en": "Stronger pieces score more"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/3g5/4p4/5p3/4S4/9/9/9/4K4 b - 1",
+      "start": "4k4/9/9/3npb3/4S4/9/9/9/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "先手の銀が５五、後手の歩が４四と５三にあります。４四の歩には後手の守りがなく、５三の歩は６二の金が守っています。",
-            "en": "The attacker's silver is on ５五, and the defender has pawns on ４四 and ５三. Nothing defends the pawn on ４四, while the gold on ６二 guards the pawn on ５三."
+            "ja": "だいたいの点数は、歩１、香３、桂４、銀５、金６、角８、飛10です。よく動く駒ほど高くなります。",
+            "en": "Rough points: pawn 1, lance 3, knight 4, silver 5, gold 6, bishop 8, rook 10. The further a piece reaches, the more it scores."
           },
-          "marks": { "boxes": ["4d", "5c"], "arrows": ["6b5c"] }
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が今すぐ取れる相手の駒を、全部タップしよう。",
+              "en": "Tap every enemy piece your silver can take right now."
+            },
+            "squares": [
+              "4d",
+              "5d",
+              "6d"
+            ],
+            "done": {
+              "ja": "桂、歩、角。どれも守られていません。",
+              "en": "A knight, a pawn and a bishop. None is protected."
+            }
+          }
         },
         {
-          "moves": ["5e4d", "5a4a"],
+          "moves": [
+            "5e4d"
+          ],
           "ask": {
-            "ja": "二枚の歩のうち、守りのない方をただで取る手はどれですか？",
-            "en": "One of the two pawns has no defender. Which move takes it for free?"
+            "ja": "三枚ともタダです。いちばん点の高い駒を取ってください。",
+            "en": "All three are free. Take the one with the most points."
           },
           "text": {
-            "ja": "▲４四銀で守りのない歩を取り、先手の持駒は歩一枚になりました。△４一玉は手順を見せるための一例で、最善手という意味ではありません。",
-            "en": "▲４四銀 takes the undefended pawn, so the attacker now holds one pawn. △４一玉 is just one illustrative reply, not a claim about the best move."
+            "ja": "角で８点です。覚えよう：同じタダなら、高い駒から。",
+            "en": "A bishop, 8 points. Remember: if everything is free, take the biggest."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5e6d"
+          ],
+          "text": {
+            "ja": "桂で４点です。悪くありませんが、角はどうなるでしょう。",
+            "en": "A knight, 4 points. Not bad, but what about the bishop?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "4d8h+"
+              ],
+              "text": {
+                "ja": "角は逃げて、あなたの陣地で馬に成りました。８点を逃しています。",
+                "en": "The bishop escapes and promotes in your camp. You let 8 points go."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "どちらを取る？（自分で）",
+        "en": "Which one would you take?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/9/9/1r1g5/9/2N6/9/9/4K4 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂は二か所に跳べます。どちらにも相手の駒がいます。",
+            "en": "Your knight can jump to two squares, and an enemy piece stands on each."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "桂が跳んで取れる相手の駒を、二枚タップしよう。",
+              "en": "Tap the two enemy pieces your knight can jump onto."
+            },
+            "squares": [
+              "6d",
+              "8d"
+            ],
+            "done": {
+              "ja": "飛車10点と金６点です。",
+              "en": "A rook for 10 points and a gold for 6."
+            }
           }
         },
         {
-          "moves": ["4d5c", "6b5c"],
+          "moves": [
+            "7f8d"
+          ],
           "ask": {
-            "ja": "もう一枚の歩には金の守りがあります。それでも成らずに取ると損得はどうなるか、試してみましょう。",
-            "en": "The other pawn is guarded by the gold. Try taking it anyway, without promoting, and see how the count changes."
+            "ja": "点数と守りの両方を見て、得な方を取ってください。",
+            "en": "Look at the points and at the protection. Take the better one."
           },
           "text": {
-            "ja": "▲５三銀不成で二枚目の歩も取りましたが、△５三金で銀を取り返されました。先手の持駒は歩二枚、後手の持駒は銀一枚です。",
-            "en": "▲５三銀不成 takes a second pawn, but △５三金 recaptures the silver. The attacker now holds two pawns and the defender one silver."
+            "ja": "飛車をタダで取りました。覚えよう：点数を見て、守りを見る。",
+            "en": "You won a rook for free. Remember: check the points, then the protection."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7f6d"
+          ],
+          "text": {
+            "ja": "金を取れました。でも、飛車が横から守っていました。",
+            "en": "You get the gold, but the rook protects it along the rank."
           },
-          "marks": { "boxes": ["5c"] }
-        },
+          "steps": [
+            {
+              "moves": [
+                "8d6d"
+              ],
+              "text": {
+                "ja": "桂を取り返されました。飛車も逃がしています。",
+                "en": "The rook takes your knight back, and the rook itself got away."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "守られていても得なら取る",
+        "en": "Protected, but still worth it"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/9/4p4/4r1p2/5S3/9/9/9/3K5 b - 1",
+      "steps": [
         {
           "text": {
-            "ja": "仮の点数では銀は５、歩二枚は合わせて２です。先手は二枚を取りましたが、渡した銀と比べて３点の損です。二枚目を取らずにいれば、歩一枚の得のままでした。",
-            "en": "On the rough scale, the silver is worth 5 and the two pawns together 2. The attacker captured two pieces but is 3 points down against the silver given up. Without taking the second pawn, the attacker would still be one pawn ahead."
+            "ja": "守られた駒でも、渡す点より取る点が大きければ得です。",
+            "en": "A protected piece is still worth taking if you get more points than you give."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車を守っている相手の駒をタップしよう。",
+              "en": "Tap the enemy piece that protects the rook."
+            },
+            "squares": [
+              "5c"
+            ],
+            "done": {
+              "ja": "飛車を取れば、この歩が取り返してきます。",
+              "en": "If you take the rook, this pawn will take back."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4e5d"
+          ],
+          "ask": {
+            "ja": "５点の駒を渡して、10点の駒を取れます。その手を指してください。",
+            "en": "You can give 5 points and get 10. Play that move."
+          },
+          "text": {
+            "ja": "飛車を取りました。次は相手が取り返します。",
+            "en": "You have the rook. Now Gote takes back."
           }
         },
         {
           "text": {
-            "ja": "一枚を二枚と交換する場面では、二枚それぞれの価値を足して比べます。この図には出てきませんが、取る歩が成り込む寸前だった、渡す銀が玉を守っていた、といった局面の事情があれば実際の判断は変わります。",
-            "en": "When one piece is traded for two, add the values of both pieces before comparing. Although this diagram does not show it, the position can still change the decision: the captured pawn may have been about to promote, or the silver given up may have been shielding the king."
+            "ja": "銀５点を渡して、飛車10点が駒台に入りました。覚えよう：渡す点と取る点を比べる。",
+            "en": "You gave a silver, 5 points, and hold a rook, 10. Remember: compare what you give with what you get."
+          },
+          "moves": [
+            "5c5d"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4e3d"
+          ],
+          "text": {
+            "ja": "タダの歩を取りました。１点の得です。",
+            "en": "You take the free pawn, which is 1 point."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5d3d"
+              ],
+              "text": {
+                "ja": "飛車に銀を取られました。飛車を取れるチャンスも消えました。",
+                "en": "The rook takes your silver, and your chance to win the rook is gone."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "安い駒から取る",
+        "en": "Start with the cheap piece"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3k5/9/4p4/4s4/9/5N3/9/4R4/6K2 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "この銀は歩に守られています。取りに行ける味方は二枚います。",
+            "en": "A pawn protects this silver. Two of your pieces can take it."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀を取れる自分の駒を、二枚タップしよう。",
+              "en": "Tap your two pieces that can take the silver."
+            },
+            "squares": [
+              "4f",
+              "5h"
+            ],
+            "done": {
+              "ja": "桂は４点、飛車は10点です。",
+              "en": "The knight is worth 4 points, the rook 10."
+            }
           }
         },
         {
+          "moves": [
+            "4f5d"
+          ],
+          "ask": {
+            "ja": "最初の一枚は取り返されます。渡しても痛くない方で取ってください。",
+            "en": "Your first piece will be taken back. Capture with the one you can afford to lose."
+          },
           "text": {
-            "ja": "駒得は交換を考える道具の一つです。玉の安全、王手の続き、駒の働き、手に入れた駒の使い道も合わせて読み、数字だけで次の一手を決めないようにします。",
-            "en": "Material gain is one tool for judging an exchange. Read king safety, forcing checks, piece activity, and how the captured pieces can be used; do not let the arithmetic choose the move by itself."
+            "ja": "銀を取りました。歩が取り返してくるはずです。",
+            "en": "You have the silver. Expect the pawn to take back."
+          }
+        },
+        {
+          "moves": [
+            "5c5d",
+            "5h5d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が取り返しました。もう一枚の出番です。",
+              "en": "The pawn took back. Now bring in your second piece."
+            }
+          },
+          "text": {
+            "ja": "銀と歩で６点。渡したのは桂の４点です。覚えよう：取り合いは安い駒から。",
+            "en": "You got a silver and a pawn, 6 points, for a knight worth 4. Remember: start with the cheap piece."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5h5d"
+          ],
+          "text": {
+            "ja": "飛車から取ると、どうなるでしょう。",
+            "en": "What happens if the rook goes first?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "5c5d"
+              ],
+              "text": {
+                "ja": "飛車10点を渡して、取れたのは銀５点です。あとで桂が歩を取っても損です。",
+                "en": "You gave a rook, 10 points, for a silver worth 5. Taking the pawn later does not make up for it."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "最後まで数える（自分で）",
+        "en": "Count to the very end"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/3g1g3/4s4/3S5/5N3/9/9/4R4/4K4 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "銀は二枚の金に守られています。あなたは三枚で取りに行けます。",
+            "en": "Two golds protect this silver. Three of your pieces can take it."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "５三の銀を取れる自分の駒を、三枚タップしよう。",
+              "en": "Tap your three pieces that can take the silver on 5c."
+            },
+            "squares": [
+              "4e",
+              "5h",
+              "6d"
+            ],
+            "done": {
+              "ja": "桂４点、銀５点、飛車10点。使う順番が大切です。",
+              "en": "Knight 4, silver 5, rook 10. The order matters."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4e5c+"
+          ],
+          "ask": {
+            "ja": "いちばん安い駒から始めてください。成れます。",
+            "en": "Start with your cheapest piece. It can promote."
+          },
+          "text": {
+            "ja": "まず銀を取りました。",
+            "en": "First you win a silver."
+          }
+        },
+        {
+          "moves": [
+            "6b5c",
+            "6d5c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金が取り返しました。次に安い駒で、成りながら取ってください。",
+              "en": "A gold took back. Take it with your next cheapest piece, and promote."
+            }
+          },
+          "text": {
+            "ja": "今度は金を取りました。",
+            "en": "Now you win a gold."
+          }
+        },
+        {
+          "moves": [
+            "4b5c",
+            "5h5c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "もう一枚の金も出てきました。最後に取るのはあなたです。成ってください。",
+              "en": "The other gold came too. You make the last capture. Promote."
+            }
+          },
+          "text": {
+            "ja": "取ったのは銀と金二枚で17点、渡したのは桂と銀で９点。覚えよう：最後に取る人まで数える。",
+            "en": "You got a silver and two golds, 17 points, for a knight and a silver, 9. Remember: count until the captures stop."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5h5c+"
+          ],
+          "text": {
+            "ja": "飛車で一気に取ってみます。",
+            "en": "Try taking with the rook at once."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4b5c"
+              ],
+              "text": {
+                "ja": "最初に10点の駒を渡してしまいました。安い駒が先です。",
+                "en": "You gave away your 10-point piece first. Cheap pieces go first."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "取った駒は味方になる",
+        "en": "A captured piece joins your side"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7kl/5g3/8p/9/9/9/9/5R3/K8 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "取った駒は、次の番から空いたマスに打てます。",
+            "en": "From your next turn, you can drop a captured piece on an empty square."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりの空いているマスを、全部タップしよう。",
+              "en": "Tap every empty square next to the enemy king."
+            },
+            "squares": [
+              "1b",
+              "2b",
+              "3a",
+              "3b"
+            ],
+            "done": {
+              "ja": "どこかに金を打てたら、玉は苦しくなります。",
+              "en": "A gold dropped on one of these would trouble the king."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4h4b+"
+          ],
+          "ask": {
+            "ja": "タダの駒を取りながら、成ってください。",
+            "en": "Take the free piece and promote as you do."
+          },
+          "text": {
+            "ja": "飛車は龍になり、金が駒台に入りました。",
+            "en": "Your rook became a dragon, and the gold is in your hand."
+          }
+        },
+        {
+          "moves": [
+            "1a1b",
+            "G*2b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は香を動かしました。取ったばかりの駒で、玉を詰ませてください。",
+              "en": "Gote moved the lance. Checkmate with the piece you just won."
+            }
+          },
+          "text": {
+            "ja": "詰みです。龍が金を守るので、玉は取れません。覚えよう：取った駒は、次の武器。",
+            "en": "Checkmate. The dragon protects the gold, so the king cannot take it. Remember: what you capture, you can use."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1c1d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が歩を突いても、結果は同じです。",
+            "en": "If Gote pushes the pawn instead, nothing changes."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2b"
+              ],
+              "text": {
+                "ja": "やはり詰みです。",
+                "en": "It is mate again."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "取った駒で次を狙う（自分で）",
+        "en": "Use what you win"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "p8/4r1k2/9/9/2n6/2P6/4P4/4G4/2K6 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "タダの駒を一枚取り、それを使ってもう一枚取ります。",
+            "en": "Win one free piece, then use it to win another."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "タダの桂を取れる自分の駒をタップしよう。",
+              "en": "Tap your piece that can take the free knight."
+            },
+            "squares": [
+              "7f"
+            ],
+            "done": {
+              "ja": "歩でも桂が取れます。",
+              "en": "Even a pawn can take a knight."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7f7e"
+          ],
+          "ask": {
+            "ja": "では、その駒を取ってください。",
+            "en": "Go ahead and take it."
+          },
+          "text": {
+            "ja": "桂が駒台に入りました。桂は二か所を同時に狙えます。",
+            "en": "The knight is in your hand. A knight attacks two squares at once."
+          }
+        },
+        {
+          "moves": [
+            "9a9b",
+            "N*4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は別の所を指しました。打った駒で、玉と飛車を一度に狙ってください。",
+              "en": "Gote played elsewhere. Drop a piece that attacks the king and the rook at once."
+            }
+          },
+          "text": {
+            "ja": "玉に王手、飛車にも当たりです。相手は玉を助けるしかありません。",
+            "en": "The king is in check and the rook is attacked. Gote has to save the king."
+          }
+        },
+        {
+          "moves": [
+            "3b2b",
+            "4d5b+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。残った方を取って、成ってください。",
+              "en": "The king ran. Take what is left, and promote."
+            }
+          },
+          "text": {
+            "ja": "桂一枚が飛車になりました。覚えよう：取ったら、すぐ使い道を探す。",
+            "en": "One knight turned into a rook. Remember: when you win a piece, look for a place to use it."
           }
         }
       ]

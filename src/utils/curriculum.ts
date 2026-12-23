@@ -48,4 +48,8 @@ export type SourceDiagram = {
   pieces?: { items: [string, number, string][] }
 }
 
-export type LessonFigure = Omit<SourceDiagram, 'line' | 'sfen' | 'title' | 'explain' | 'statedMoves'>
+export type TapTask = { kind: 'tap'; prompt: Text; squares: string[]; done: Text }
+export type CollectTask = { kind: 'collect'; prompt: Text; piece: string; squares: string[]; best: number; done: Text; line?: string[] }
+export type LessonTask = TapTask | CollectTask
+
+export type LessonFigure = Omit<SourceDiagram, 'line' | 'sfen' | 'title' | 'explain' | 'statedMoves'> & { task?: LessonTask }

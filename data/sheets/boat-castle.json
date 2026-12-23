@@ -1,0 +1,256 @@
+{
+  "id": "boat-castle",
+  "order": 200,
+  "group": "castles",
+  "title": {
+    "ja": "舟囲い",
+    "en": "Boat castle"
+  },
+  "remember": {
+    "ja": "玉を左へ２つ、金を１つ。３手で出発",
+    "en": "King two left, gold up one: three moves and go"
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "形を覚える",
+        "en": "Know the shape"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "完成形",
+            "en": "The finished shape"
+          },
+          "text": {
+            "ja": "相手が飛を横へ動かしたときの、早い囲い。",
+            "en": "A fast castle for when their rook has moved across."
+          },
+          "board": {
+            "sfen": "ln1g1gsnl/1ks2r1b1/1pppp2pp/p4pp2/9/P1P1P2P1/1P1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+            "crop": [
+              9,
+              5,
+              4,
+              9
+            ],
+            "good": [
+              "7h",
+              "6i",
+              "7i",
+              "5h"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "強いところ：速さ",
+            "en": "Strong side: speed"
+          },
+          "text": {
+            "ja": "３手で囲って、右の銀がすぐ攻めに出る。",
+            "en": "Three moves, and the right silver is free to attack."
+          },
+          "board": {
+            "sfen": "ln1g1gsnl/1ks2r1b1/1pppp2pp/p4pp2/9/P1P1P2P1/1P1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+            "crop": [
+              8,
+              5,
+              3,
+              9
+            ],
+            "arrows": [
+              "4h5g",
+              "5g4f"
+            ],
+            "answer": "4h5g"
+          }
+        },
+        {
+          "title": {
+            "ja": "弱いところ：横",
+            "en": "The hole: the flank"
+          },
+          "text": {
+            "ja": "守りがうすい。下の段に飛が来ると危ない。",
+            "en": "The guard is thin. A rook on the bottom row is dangerous."
+          },
+          "board": {
+            "sfen": "ln1g1gsnl/1ks4b1/1pppp2pp/p4pp2/9/P1P1P2P1/1P1P1PP1P/1BK1GS3/LNSG3NL b Rr 1",
+            "crop": [
+              9,
+              5,
+              4,
+              9
+            ],
+            "theirs": [
+              "R*4i"
+            ],
+            "bad": [
+              "5i",
+              "6i"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "組む順番",
+        "en": "Build it in this order"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "１ 玉を左上へ",
+            "en": "1 King up and left"
+          },
+          "text": {
+            "ja": "飛から離れる１歩目。",
+            "en": "The first step away from the rook."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+            "crop": [
+              9,
+              5,
+              4,
+              9
+            ],
+            "arrows": [
+              "5i6h"
+            ],
+            "answer": "5i6h"
+          }
+        },
+        {
+          "title": {
+            "ja": "２ 玉をもう１つ左へ",
+            "en": "2 King one more left"
+          },
+          "text": {
+            "ja": "角のとなりが玉の席。",
+            "en": "The king’s seat is next to the bishop."
+          },
+          "board": {
+            "sfen": "lnsg1gsnl/3k1r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B1K1S1R1/LNSG1G1NL b - 1",
+            "crop": [
+              9,
+              5,
+              4,
+              9
+            ],
+            "arrows": [
+              "6h7h"
+            ],
+            "answer": "6h7h"
+          }
+        },
+        {
+          "title": {
+            "ja": "３ 右の金を上げる",
+            "en": "3 Right gold up"
+          },
+          "text": {
+            "ja": "これで完成。",
+            "en": "That is the whole castle."
+          },
+          "board": {
+            "sfen": "lnsg1gsnl/2k2r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1BK2S1R1/LNSG1G1NL b - 1",
+            "crop": [
+              9,
+              5,
+              4,
+              9
+            ],
+            "arrows": [
+              "4i5h"
+            ],
+            "answer": "4i5h"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": {
+        "ja": "囲ったあとの１手",
+        "en": "After it is built"
+      },
+      "pairs": [
+        {
+          "good": {
+            "title": {
+              "ja": "端の歩",
+              "en": "The edge pawn"
+            },
+            "text": {
+              "ja": "玉のせまい場所が少し広くなる。",
+              "en": "It gives a cramped king more room."
+            },
+            "tone": "good",
+            "board": {
+              "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+              "crop": [
+                9,
+                5,
+                5,
+                9
+              ],
+              "arrows": [
+                "9g9f"
+              ],
+              "answer": "9g9f"
+            }
+          },
+          "bad": {
+            "title": {
+              "ja": "囲いの金を前へ出す",
+              "en": "Push the castle gold forward"
+            },
+            "text": {
+              "ja": "玉の横に穴があき、銀の通り道もふさぐ。",
+              "en": "It opens a hole beside the king and blocks the silver."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+              "crop": [
+                9,
+                5,
+                4,
+                9
+              ],
+              "arrows": [
+                "5h5g"
+              ],
+              "bad": [
+                "5h"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "castles-funa",
+      "label": {
+        "ja": "舟囲いを組む",
+        "en": "Build the Boat castle"
+      }
+    },
+    {
+      "kind": "lesson",
+      "id": "taifuri-basics",
+      "label": {
+        "ja": "舟囲いから攻める",
+        "en": "Attack from the Boat castle"
+      }
+    }
+  ]
+}

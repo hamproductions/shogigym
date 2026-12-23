@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
 import { LABELS } from '@/utils/analysis'
-import { COURSES, SETUPS, loadBookFor, loadCatalog, useCourseVersion } from '@/utils/model'
+import { COURSES, SETUPS, courseById, loadBookFor, loadCatalog, useCourseVersion } from '@/utils/model'
 import { useCommands } from '@/app/dialogs/commands'
 import { loadSounds, useSettings } from '@/appearance/settings'
 import { loadFormations } from '@/utils/formationTags'
@@ -16,7 +16,9 @@ import { useEvaluation } from '@/app/hooks/useEvaluation'
 import { useCandidateMoves } from '@/app/hooks/useCandidateMoves'
 import { useFlowLanes } from '@/app/hooks/useFlowLanes'
 import { scrollPanelTop, useLayout } from '@/app/hooks/useLayout'
-import { useLevel } from '@/app/hooks/useLevel'
+import { useLevel, useStartedByMove } from '@/app/hooks/useLevel'
+import { Welcome } from '@/app/modes/welcome/Welcome'
+import { BoardHints } from '@/app/modes/welcome/BoardHints'
 import { useMistake } from '@/app/hooks/useMistake'
 import { useModeSlots, useModeSwitch } from '@/app/hooks/useModeSwitch'
 import { useMoveReview } from '@/app/hooks/useMoveReview'
@@ -43,6 +45,8 @@ import { useLesson } from '@/app/modes/lesson/useLesson'
 import { useSpar } from '@/app/modes/spar/useSpar'
 import { useWatch } from '@/app/modes/view/useWatch'
 import { useTesuji } from '@/app/modes/tesuji/useTesuji'
+import { useSheetRecall } from '@/features/sheets/useSheetRecall'
+import { useSheetLinks } from '@/app/hooks/useSheetLinks'
 import { firstPieceHint } from '@/app/modes/tsume/firstPiece'
 import { sideMark } from '@/utils/notation'
 import { attackerOf } from '@/app/practice'
@@ -130,6 +134,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const [confirm, setConfirm] = useState<Confirm | null>(null)
   const [nudge, setNudge] = useTransient<string>(2200)
   const levels = useLevel()
+  useStartedByMove(levels, game.moves.length)
   const view = useView(mode)
   const slots = useModeSlots()
   const { load } = slots
@@ -147,6 +152,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const stepFinished = useRef(false)
   const tsume = useTsume(session, { mistakes, load, setTab, hold: () => stepFinished.current })
   const tesuji = useTesuji(session, { mistakes, load, setTab })
+  const recall = useSheetRecall(session, { load, setTab })
   const analyze = useAnalyzeGames(session, {
     load,
     setTab,
@@ -172,6 +178,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     paused: pendingFurigoma,
     onOpenAnalyze: () => layout.setDrawer(true),
     onRematch: (side, drawn) => startSpar(side, drawn),
+    slots,
+    startNewRecord: analyze.forgetLive,
+    onBackToLesson: (id) => {
+      const target = courseById(id)
+      if (!target || slots.stashed('lesson')?.course?.id === id) return enterMode('lesson')
+      enterMode('lesson', undefined, () => void lesson.open(target, 'study'))
+    },
   })
   const opponent = useOpponent(session, {
     lessonMode: lesson.lessonMode,
@@ -196,6 +209,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     onScore: evaluation.recordEval,
   })
   const { enterMode, resume } = useModeSwitch(slots, { session, lesson, drill, tsume, tesuji, spar, analyze, mistakes, layout, setTab })
+  const learn = useSheetLinks({ mode, course, enterMode, lesson, tesuji, tsume, recall })
   const restored = usePersistedSession({ session, lesson, tsume, drill, spar, slots, resume })
   const training = useTraining({
     mode,
@@ -253,6 +267,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       session.play(usi)
       return
     }
+    if (recall.commit(usi)) return
     if (mode === 'tesuji' && tesuji.drill) return tesuji.commit(usi)
     if (mode === 'tsume' && tsume.tsume) return tsume.commit(usi)
     if (lesson.commit(usi) || drill.commit(usi) || reviewFlow.commit(usi)) return
@@ -262,7 +277,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     session.exitPreview()
     tsume.resume()
   }
-  const spoilerFree = lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer || reviewFlow.hidesAnswer
+  const spoilerFree = recall.active
+    ? recall.hidesAnswer
+    : lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer || reviewFlow.hidesAnswer
   const candidateMoves = useCandidateMoves(
     board,
     evaluation.analysis,
@@ -298,7 +315,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     showBest: evaluation.showBest && !lesson.questionOpen && !(mode === 'analyze' && tab === 'report'),
     tab,
     spoilerFree,
-    modeArrows: [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...reviewFlow.arrows],
+    modeArrows: recall.active ? recall.arrows : [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...reviewFlow.arrows],
     review: coach.review,
     reviewAt: coach.reviewAt,
     reply: opponent.reply,
@@ -366,9 +383,16 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     if (preview) return t('app.previewWatchItPlayOut')
     if (mode === 'spar' && cameraOpen && cameraLive && opponent.reply)
       return t('app.playAiMoveOnBoard', { move: moveText(session.sfens[session.sfens.length - 1], opponent.reply.usi, game.moves.at(-1)) })
+    if (recall.active) return recall.instruction()
     return { lesson, drill, tesuji, tsume, spar, view: watch, analyze }[mode].instruction()
   })()
-  const title = mode === 'lesson' ? lesson.title : mode === 'tsume' ? (tsume.title ?? analyze.title) : { drill, tesuji, spar, view: watch, analyze }[mode].title
+  const title = recall.active
+    ? recall.title
+    : mode === 'lesson'
+      ? lesson.title
+      : mode === 'tsume'
+        ? (tsume.title ?? analyze.title)
+        : { drill, tesuji, spar, view: watch, analyze }[mode].title
   const studyReply = lesson.waitingForReply ? opponent.reply : null
   const picking = mode === 'lesson' && !course
   const tsumeTask = (() => {
@@ -479,6 +503,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     openCourse: lesson.open,
     play: commit,
     newGame,
+    guide: levels.openGuide,
   })
 
   const lineAhead = useLineAhead(session, lesson)
@@ -487,8 +512,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     view,
     palette,
     togglePalette: () => setPalette((v) => !v),
-    dialogOpen: watchSetup || showSettings || showImport || showTrends || !!confirm || spar.newGameOpen || pendingFurigoma,
+    dialogOpen: watchSetup || levels.guide || showSettings || showImport || showTrends || !!confirm || spar.newGameOpen || pendingFurigoma,
     closeDialogs: () => (
+      levels.closeGuide(),
       setShowSettings(false),
       setShowImport(false),
       setShowTrends(false),
@@ -511,6 +537,21 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     levels.finishWelcome()
     next?.()
   }
+  const welcomeCard = levels.welcome && !levels.guide && !view.hideUi && (
+    <Welcome
+      place={layout.compact ? 'sheet' : 'panel'}
+      onNew={() => {
+        levels.setLevel('new')
+        training.request()
+      }}
+      onKnow={() => {
+        levels.setLevel('rules')
+        training.request()
+      }}
+      onMore={levels.openGuide}
+      onClose={levels.finishWelcome}
+    />
+  )
   const settings = useSettings()
   const three = settings.environment === 'traditional' || settings.environment === 'casual'
   const mainStrategy = settings.mainStrategy
@@ -587,6 +628,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       onOpenGame={() => setShowImport(true)}
       tsume={tsume}
       tesuji={tesuji}
+      recalling={recall.active}
       lesson={lesson}
       drill={drill}
     />
@@ -614,7 +656,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       >
         <Rail
           mode={mode}
-          training={{ on: !!training.active, start: training.request, ...training.total }}
+          training={{ on: !!training.active && !choosing, start: training.request, ...training.total }}
           onMode={(next) => {
             training.end()
             enterMode(next)
@@ -642,6 +684,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             </StageTools>
           )}
           <BoardStage
+            hints={levels.level === 'new' && !levels.welcome && <BoardHints spar={spar} lessonDone={lesson.done} />}
             hideCoordinates={(mode === 'spar' && atEnd && !spar.over) || (spoilerFree && mode !== 'tsume')}
             furigoma={pendingFurigoma && three}
             onFurigoma={(faces) => {
@@ -672,7 +715,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         <SidePanels
           head={barInPanel && !picking ? bar : undefined}
           notice={barInPanel && banners}
-          dock={cameraOpen && cameraDocked ? <Suspense fallback={null}>{camera}</Suspense> : undefined}
+          dock={welcomeCard && !layout.compact ? welcomeCard : cameraOpen && cameraDocked ? <Suspense fallback={null}>{camera}</Suspense> : undefined}
           layout={layout}
           tab={tab}
           setTab={setTab}
@@ -686,6 +729,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             drill,
             tsume,
             tesuji,
+            recall,
+            learn,
+            onSheet: learn.onSheet,
             spar,
             watch,
             analyze,
@@ -731,6 +777,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           canAutoplay={!!upcoming && autoplayAllowed}
           picking={choosing}
         />
+        {layout.compact && welcomeCard}
         <Suspense fallback={null}>
           {mode === 'view' && watchSetup && (
             <WatchDialog
@@ -800,8 +847,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           {showSettings && <SettingsDialog onClose={() => setShowSettings(false)} level={levels.level} onLevel={levels.setLevel} />}
           {showViewer && <PieceViewer onClose={() => setShowViewer(false)} />}
           {cameraOpen && !cameraDocked && camera}
-          {levels.welcome && (
+          {levels.guide && (
             <WelcomeDialog
+              onClose={levels.closeGuide}
               level={levels.level}
               onPreviewLevel={levels.previewLevel}
               onTrain={welcomeDone(training.request)}

@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { Color, Position } from 'tsshogi'
+import { Color, Position, Square } from 'tsshogi'
 
 const lessonsDir = 'src/data/lessons'
 const lessons = readdirSync(lessonsDir).map((file) => JSON.parse(readFileSync(`${lessonsDir}/${file}`, 'utf8')))
@@ -8,6 +8,7 @@ const text = (value) => value && ['ja', 'en'].every((lang) => typeof value[lang]
 let chapters = 0
 let moves = 0
 let figures = 0
+let tasks = 0
 
 const ids = new Set()
 for (const lesson of lessons) {
@@ -17,6 +18,29 @@ for (const lesson of lessons) {
   for (const ref of lesson.references ?? [])
     if (!ref.title || !/^https:\/\//.test(ref.url ?? '') || !ref.license) errors.push(`Incomplete reference ${lesson.id}`)
   if (lesson.check && (!text(lesson.check.question) || !text(lesson.check.answer))) errors.push(`Incomplete check question ${lesson.id}`)
+}
+
+const collected = ({ piece, squares, best, line }, sfen) => {
+  const position = Position.newBySFEN(sfen)
+  const mover = position.board.at(Square.newByUSI(piece))
+  if (!mover || !Array.isArray(line) || line.length !== best) return false
+  const left = new Set(squares)
+  let at = piece
+  for (const usi of line) {
+    position.setColor(mover.color)
+    const move = position.createMoveByUSI(usi)
+    if (usi.slice(0, 2) !== at || !move || !position.isValidMove(move) || !position.doMove(move)) return false
+    at = usi.slice(2, 4)
+    left.delete(at)
+  }
+  return left.size === 0
+}
+const taskError = (task, sfen) => {
+  if (!text(task.prompt) || !text(task.done)) return 'Task without prompt or done text'
+  if (!Array.isArray(task.squares) || !task.squares.length || task.squares.some((usi) => !/^[1-9][a-i]$/.test(usi))) return 'Task with wrong squares'
+  if (task.kind === 'tap') return null
+  if (task.kind !== 'collect') return `Unknown task ${task.kind}`
+  return collected(task, sfen) ? null : `Collect task is not solved in ${task.best} moves`
 }
 
 const courseIds = new Set()
@@ -35,6 +59,12 @@ for (const lesson of lessons) {
       if (node.figures) {
         figures += node.figures.length
         if (!node.comment || !node.commentEn) errors.push(`Figure without explanation ${course.id}:${node.id}`)
+        for (const { id, task } of node.figures) {
+          if (!task) continue
+          tasks++
+          const error = taskError(task, node.sfen)
+          if (error) errors.push(`${error} ${course.id}:${id}`)
+        }
       }
       for (const branch of node.branches) {
         const replay = Position.newBySFEN(node.sfen)
@@ -53,5 +83,5 @@ for (const lesson of lessons) {
   }
 }
 for (const error of errors) console.error(error)
-console.log(`${lessons.length} lessons, ${chapters} chapters, ${figures} figures, ${moves} legal moves, ${errors.length} errors`)
+console.log(`${lessons.length} lessons, ${chapters} chapters, ${figures} figures, ${tasks} tasks, ${moves} legal moves, ${errors.length} errors`)
 process.exit(errors.length ? 1 : 0)

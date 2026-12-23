@@ -1,0 +1,180 @@
+{
+  "id": "mate-near-castles",
+  "order": 410,
+  "group": "mates",
+  "title": {
+    "ja": "囲いごとの最後の一手",
+    "en": "The last move against each castle"
+  },
+  "remember": {
+    "ja": "崩れた囲いは、守りの消えた所を打つ",
+    "en": "Hit the square its defenders have left."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "囲いの最後",
+        "en": "How each castle falls"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "美濃は端から",
+            "en": "Mino: from the edge"
+          },
+          "text": {
+            "ja": "端の歩が玉のすぐ近くまで来ている。竜が一段目を止めていれば、端に金を打って詰み。",
+            "en": "Your edge pawn is close and the dragon holds the back rank. Drop the gold on the edge: mate."
+          },
+          "board": {
+            "sfen": "1n2+R4/1ks6/Ppp6/9/9/9/9/7K1/9 b G 1",
+            "crop": [
+              9,
+              1,
+              5,
+              4
+            ],
+            "arrows": [
+              "G*9b"
+            ],
+            "answer": "G*9b"
+          }
+        },
+        {
+          "title": {
+            "ja": "矢倉は頭から",
+            "en": "Yagura: from the head"
+          },
+          "text": {
+            "ja": "玉の頭に歩の支えがあり、竜が下の逃げ道を止めている。頭に金を打って詰み。",
+            "en": "A pawn supports the king’s head and the dragon shuts the back rank. Gold at the head: mate."
+          },
+          "board": {
+            "sfen": "3+R3nl/7k1/6s1p/6pP1/9/9/9/1K7/9 b G 1",
+            "crop": [
+              6,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "G*2c"
+            ],
+            "answer": "G*2c"
+          }
+        },
+        {
+          "title": {
+            "ja": "穴熊は肩から",
+            "en": "Anaguma: at the shoulder"
+          },
+          "text": {
+            "ja": "隅の玉は動けるマスがない。桂の支えがある斜め前に、金を打って詰み。",
+            "en": "The cornered king has no free square. Drop the gold diagonally in front, guarded by the knight: mate."
+          },
+          "board": {
+            "sfen": "5g1nk/8l/9/6N2/9/9/9/1K7/9 b G 1",
+            "crop": [
+              5,
+              1,
+              1,
+              4
+            ],
+            "arrows": [
+              "G*2b"
+            ],
+            "answer": "G*2b"
+          }
+        },
+        {
+          "title": {
+            "ja": "穴熊の端",
+            "en": "Anaguma: on the edge"
+          },
+          "text": {
+            "ja": "ふたの香が消え、歩が端に届いている。玉の頭に香を打って詰み。",
+            "en": "The lid is gone and your pawn has reached the edge. Drop a lance at the king’s head: mate."
+          },
+          "board": {
+            "sfen": "6gnk/7s1/8P/9/9/9/9/1K7/9 b L 1",
+            "crop": [
+              4,
+              1,
+              1,
+              4
+            ],
+            "arrows": [
+              "L*1b"
+            ],
+            "answer": "L*1b"
+          }
+        },
+        {
+          "title": {
+            "ja": "舟囲いは玉の頭",
+            "en": "Boat: at the king’s head"
+          },
+          "text": {
+            "ja": "桂と角がいなくなり、玉の頭に歩の支えがある。竜が一段目にいれば、金で詰み。",
+            "en": "Knight and bishop are gone, your pawn guards the head and a dragon is on the back rank. Gold mates."
+          },
+          "board": {
+            "sfen": "5gs1+R/4g1k2/5p3/6P2/9/9/9/1K7/9 b G 1",
+            "crop": [
+              6,
+              1,
+              1,
+              5
+            ],
+            "arrows": [
+              "G*3c"
+            ],
+            "answer": "G*3c"
+          }
+        },
+        {
+          "title": {
+            "ja": "囲わない玉に桂",
+            "en": "Uncastled king: knight"
+          },
+          "text": {
+            "ja": "両脇は自分の金でふさがり、前は銀が押さえている。桂の王手で詰み。",
+            "en": "Its own golds block both sides and your silver covers the front. A knight check is mate."
+          },
+          "board": {
+            "sfen": "3gkg3/9/2p1S1p2/9/9/9/9/1K7/9 b N 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "N*4c"
+            ],
+            "answer": "N*4c"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "castles-first",
+      "label": {
+        "ja": "囲いの基本",
+        "en": "Castle basics"
+      }
+    },
+    {
+      "kind": "tsume",
+      "id": "1",
+      "label": {
+        "ja": "1手詰を解く",
+        "en": "Solve mate in 1"
+      }
+    }
+  ]
+}

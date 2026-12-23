@@ -1,0 +1,238 @@
+{
+  "id": "forks",
+  "order": 370,
+  "group": "tactics",
+  "title": {
+    "ja": "両取り早見表",
+    "en": "Forks at a glance"
+  },
+  "remember": {
+    "ja": "一手で二つねらう。守れるのは一つ",
+    "en": "One move, two targets. They can save only one."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "駒ごとの形",
+        "en": "The shape for each piece"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "桂の両取り",
+            "en": "Knight fork"
+          },
+          "text": {
+            "ja": "二つの駒が同じ段で、一筋あいている。桂はその二段手前に打つ。",
+            "en": "Two pieces on one rank, one file between them. Drop the knight two ranks in front."
+          },
+          "board": {
+            "sfen": "7k1/2r1g4/1pp1p1p2/9/9/9/1PP6/2G6/1K7 b N 1",
+            "crop": [
+              8,
+              1,
+              4,
+              5
+            ],
+            "arrows": [
+              "N*6d"
+            ],
+            "good": [
+              "7b",
+              "5b"
+            ],
+            "answer": "N*6d"
+          }
+        },
+        {
+          "title": {
+            "ja": "銀の両取り",
+            "en": "Silver fork"
+          },
+          "text": {
+            "ja": "二つの駒が同じ段で、一筋あいている。銀はその一つ奥に打つ。",
+            "en": "Two pieces on one rank, one file between them. Drop the silver one square behind the gap."
+          },
+          "board": {
+            "sfen": "9/8k/4rpgp1/4p1p2/9/9/1PP1P4/2G6/1K7 b S 1",
+            "crop": [
+              6,
+              1,
+              2,
+              5
+            ],
+            "arrows": [
+              "S*4b"
+            ],
+            "good": [
+              "5c",
+              "3c"
+            ],
+            "answer": "S*4b"
+          }
+        },
+        {
+          "title": {
+            "ja": "金の両取り",
+            "en": "Gold fork"
+          },
+          "text": {
+            "ja": "一つは金の横、もう一つは斜め前。ずれて並んだ駒を見つける。",
+            "en": "One target beside the gold, one diagonally ahead. Look for two pieces in a slanted pair."
+          },
+          "board": {
+            "sfen": "9/1ks6/1pp3r2/4b4/6p2/9/1PP6/2G6/1K7 b G 1",
+            "crop": [
+              6,
+              2,
+              2,
+              6
+            ],
+            "arrows": [
+              "G*4d"
+            ],
+            "good": [
+              "3c",
+              "5d"
+            ],
+            "answer": "G*4d"
+          }
+        },
+        {
+          "title": {
+            "ja": "角の両取り",
+            "en": "Bishop fork"
+          },
+          "text": {
+            "ja": "守られていない金が左右にいる。角を真ん中の離れた所に打つと、二つの斜めが通る。",
+            "en": "Unguarded golds on the left and the right. A bishop in the middle, further back, sees both."
+          },
+          "board": {
+            "sfen": "4k4/2g3g2/1p5p1/2p3p2/9/9/1PP6/2G6/1K7 b B 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "B*5d"
+            ],
+            "good": [
+              "3b",
+              "7b"
+            ],
+            "answer": "B*5d"
+          }
+        },
+        {
+          "title": {
+            "ja": "飛車の両取り",
+            "en": "Rook fork"
+          },
+          "text": {
+            "ja": "玉と金が同じ段で離れている。間に飛車を打つと、王手をしながら金にも当たる。",
+            "en": "King and gold on one rank, apart. Drop the rook between them: check, and the gold is hit too."
+          },
+          "board": {
+            "sfen": "9/2sg3k1/2pp2pp1/9/9/9/1PP6/2G6/1K7 b R 1",
+            "crop": [
+              7,
+              1,
+              2,
+              5
+            ],
+            "arrows": [
+              "R*4b"
+            ],
+            "good": [
+              "2b",
+              "6b"
+            ],
+            "answer": "R*4b"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": {
+        "ja": "打つ前に確かめる",
+        "en": "Check before you drop"
+      },
+      "pairs": [
+        {
+          "good": {
+            "title": {
+              "ja": "取られないマス",
+              "en": "Nobody can take it"
+            },
+            "text": {
+              "ja": "桂のマスに相手の駒が利いていない。次に飛車か金が取れる。",
+              "en": "No enemy piece reaches the knight. You take the rook or the gold next."
+            },
+            "tone": "good",
+            "board": {
+              "sfen": "9/3rsg1k1/2pp2pp1/4N4/9/9/1PP6/2G6/1K7 b - 1",
+              "crop": [
+                7,
+                1,
+                3,
+                5
+              ],
+              "good": [
+                "4b",
+                "6b"
+              ]
+            }
+          },
+          "bad": {
+            "title": {
+              "ja": "歩で取られるマス",
+              "en": "A pawn takes it"
+            },
+            "text": {
+              "ja": "桂のすぐ前に相手の歩がいる。両方をねらっても、先に取られて終わる。",
+              "en": "An enemy pawn stands right in front. It attacks two pieces, but it is taken first."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "9/3rsg1k1/2ppp1pp1/4N4/9/9/1PP6/2G6/1K7 w - 1",
+              "crop": [
+                7,
+                1,
+                3,
+                5
+              ],
+              "theirs": [
+                "5c5d"
+              ],
+              "bad": [
+                "5d"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "basics-forks",
+      "label": {
+        "ja": "両取りの読み方",
+        "en": "Reading forks"
+      }
+    },
+    {
+      "kind": "tesuji",
+      "id": "両取り",
+      "label": {
+        "ja": "両取りを練習",
+        "en": "Practise: fork"
+      }
+    }
+  ]
+}

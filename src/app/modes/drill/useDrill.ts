@@ -6,7 +6,7 @@ import { record } from '@/utils/srs'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
-import { buildQueue, expectedMoves, loadReview, mistakeKey, reviewCounts, type ReviewItem, type ReviewQueue } from '@/app/practice'
+import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCounts, type ReviewItem, type ReviewQueue } from '@/app/practice'
 import type { Mistake } from '@/utils/mistakes'
 import type { Mode, Tab } from '@/app/types'
 import { logPractice } from '@/app/daily'
@@ -54,10 +54,11 @@ export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes
       session.setFlipped(next.course.userSide === 'gote')
       session.setCourse(next.course)
     } else {
-      session.setGame({ start: next.mistake.sfen, moves: [] })
+      const sfen = next.kind === 'sheet' ? next.card.board.sfen : next.mistake.sfen
+      session.setGame({ start: sfen, moves: [] })
       session.setCursor(0)
-      session.setPlyBase(next.mistake.ply - 1)
-      const side = colorSide(positionOf(next.mistake.sfen).color)
+      session.setPlyBase(next.kind === 'sheet' ? 0 : next.mistake.ply - 1)
+      const side = colorSide(positionOf(sfen).color)
       session.setUserSide(side)
       session.setFlipped(side === 'gote')
       session.setCourse(null)
@@ -110,15 +111,18 @@ export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes
 
   const commit = (usi: string) => {
     if (!asking || !drill || session.cursor !== drill.base || !item) return false
-    const expected = expectedMoves(item)
-    const ok = expected.includes(usi)
+    const ok = isExpected(item, usi)
     if (!drill.retry) {
       record(item.key, ok, item.kind === 'position' ? item.course.id : undefined)
       logPractice('review', item.key)
     }
     setDrill({ ...drill, result: ok ? 'right' : 'wrong', answered: drill.retry ? drill.answered : drill.answered + 1 })
     if (ok) return false
-    void mistakes.show(usi, expected[0], item.kind === 'position' ? item.node.branches.find((b) => b.usi === usi) : undefined)
+    if (item.kind === 'sheet') {
+      session.setSelection(null)
+      return true
+    }
+    void mistakes.show(usi, expectedMoves(item)[0], item.kind === 'position' ? item.node.branches.find((b) => b.usi === usi) : undefined)
     return true
   }
 

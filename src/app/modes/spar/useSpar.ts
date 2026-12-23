@@ -1,38 +1,27 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { reviewMove, type Label } from '@/utils/analysis'
+import { reviewMove } from '@/utils/analysis'
 import { saveMistakes } from '@/utils/mistakes'
-import { applyUsi, colorSide, hasLegalMove, otherSide, positionOf, type Side } from '@/utils/shogi'
+import { colorSide, hasLegalMove, otherSide, positionOf, type Side } from '@/utils/shogi'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { CoachReview } from '@/app/hooks/useMoveReview'
-import type { Load } from '@/app/hooks/useModeSwitch'
+import type { Load, ModeSlots } from '@/app/hooks/useModeSwitch'
 import { isBad } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { cachedReview, rememberReview } from '@/app/memory'
 import { removeBranch } from '@/app/tree'
-import type { Confirm, Game, Tab } from '@/app/types'
+import type { Confirm, Tab } from '@/app/types'
 import { getSettings, setSettings, sparGameOf, TIME_CONTROLS, type SparGame } from '@/appearance/settings'
+import { logGame } from '@/app/daily'
+import { gameSummary } from '@/app/modes/lesson/finish/gameSummary'
+import { unfinishedGame, type PlayOrigin, type PlayOut, type SparConfig } from '@/app/modes/lesson/finish/playOut'
+import { say } from '@/utils/voice'
 import { useGameClock } from './useGameClock'
 
 export type AiEnd = 'resign' | 'declare'
 
-export function gameSummary({ start, moves }: Game, userSide: Side) {
-  let at = start
-  let reviewed = 0
-  let bad = 0
-  let firstBad: { ply: number; sfen: string; usi: string; label: Label } | null = null
-  for (let i = 0; i < moves.length; i++) {
-    const label = colorSide(positionOf(at).color) === userSide ? cachedReview(at, moves[i])?.label : undefined
-    if (label) reviewed++
-    if (label && isBad(label)) {
-      bad++
-      firstBad ??= { ply: i + 1, sfen: at, usi: moves[i], label }
-    }
-    at = applyUsi(at, moves[i]) ?? at
-  }
-  return { moves: moves.length, reviewed, bad, firstBad }
-}
+const COUNTS_FROM = 6
 
 type SparDeps = {
   load: Load
@@ -47,11 +36,30 @@ type SparDeps = {
   paused?: boolean
   onOpenAnalyze?: () => void
   onRematch?: (side: Side, drawn: boolean) => void
+  slots?: Pick<ModeSlots, 'stash' | 'stashed'>
+  onBackToLesson?: (courseId: string) => void
+  startNewRecord?: () => void
 }
 
 export function useSpar(
   session: BoardSession,
-  { load, setTab, coach, mistakes, setNudge, setConfirm, forgetReply, openInAnalyze, preserveAnalysis, paused = false, onOpenAnalyze, onRematch }: SparDeps,
+  {
+    load,
+    setTab,
+    coach,
+    mistakes,
+    setNudge,
+    setConfirm,
+    forgetReply,
+    openInAnalyze,
+    preserveAnalysis,
+    paused = false,
+    onOpenAnalyze,
+    onRematch,
+    slots,
+    onBackToLesson,
+    startNewRecord,
+  }: SparDeps,
 ) {
   const { t } = useTranslation()
   const { mode, game, sfens, cursor, userSide, atEnd, ai, position, userTurn, opponentMoving } = session
@@ -60,7 +68,7 @@ export function useSpar(
   const [endHidden, setEndHidden] = useState('')
   const [newGame, setNewGame] = useState<{ preset: Partial<SparGame> } | null>(null)
   const [furigomaBanner, setFurigomaBanner] = useState<string | null>(null)
-  const [config, setConfig] = useState(() => sparGameOf(getSettings()))
+  const [config, setConfig] = useState<SparConfig>(() => sparGameOf(getSettings()))
   const [coachHidden, setCoachHidden] = useState(false)
   const [drawn, setDrawn] = useState(false)
   const end = useMemo(() => positionOf(sfens[sfens.length - 1]), [sfens])
@@ -78,6 +86,14 @@ export function useSpar(
   const over = resigned || !!aiEnded || !!clock.flagged || mated
   const assist = over ? !coachHidden : config.coach === 'live'
   const { review, reviewAt } = coach
+  const { origin } = config
+
+  const inPlay = useRef('')
+  useEffect(() => {
+    if (mode !== 'spar' || !origin) return
+    if (!over) inPlay.current = origin.sfen
+    else if (inPlay.current === origin.sfen && game.moves.length >= COUNTS_FROM) logGame(game.moves.join(' '))
+  }, [mode, origin, over, game.moves])
 
   useEffect(() => {
     if (mode !== 'spar' || !ai || !atEnd || game.moves.length === 0) return
@@ -119,15 +135,53 @@ export function useSpar(
     return -1
   })()
 
-  const takeBack = () => {
-    if (lastUserMove < 0) return
+  const returnTo = (ply: number) => {
     forgetReply()
     session.setPlaying(false)
     session.setSelection(null)
     mistakes.setMistake(null)
-    session.setTree((tr) => removeBranch(tr, game.moves.slice(0, lastUserMove + 1)))
-    session.truncate(lastUserMove)
+    session.setTree((tr) => removeBranch(tr, game.moves.slice(0, ply + 1)))
+    session.truncate(ply)
+  }
+
+  const takeBack = () => {
+    if (lastUserMove < 0) return
+    returnTo(lastUserMove)
     setNudge(t('app.takeBackYourLastMove'))
+  }
+
+  const reopen = () => {
+    setResigned(false)
+    setAiEnded(null)
+    setEndHidden('')
+    setCoachHidden(false)
+    clock.reset()
+  }
+
+  const retryFrom = (ply: number) => {
+    startNewRecord?.()
+    session.exitPreview()
+    returnTo(ply - 1)
+    reopen()
+    setTab('coach')
+    setNudge(t('finish.game.findBetter'))
+  }
+
+  const startFrom = (from: PlayOrigin, opponent = config.opponent) => {
+    forgetReply()
+    load(from.sfen, from.side, 'spar', null)
+    setEndHidden('')
+    setConfig({ opponent, timeControl: 'none', aiStrategy: '', coach: 'live', origin: from })
+    setTab('coach')
+    say('よろしくお願いします', true)
+  }
+
+  const playOut: PlayOut = (from, opponent) => startFrom({ ...from, parked: unfinishedGame(slots?.stashed('spar')) }, opponent)
+
+  const backToLesson = () => {
+    if (!origin) return
+    onBackToLesson?.(origin.courseId)
+    if (origin.parked) slots?.stash('spar', origin.parked)
   }
 
   const reviewGame = () => {
@@ -171,7 +225,7 @@ export function useSpar(
               : userTurn
                 ? position.checked
                   ? t('app.checkYourKingIsIn')
-                  : t('app.yourMove')
+                  : t(origin && !game.moves.length ? 'finish.game.yourMove' : 'app.yourMove')
                 : t('app.theAiIsThinking')
 
   return {
@@ -203,12 +257,18 @@ export function useSpar(
     reviewGame,
     summary: () => (mode === 'spar' ? gameSummary(game, userSide) : null),
     setDrawn,
+    origin,
+    playOut,
+    retryFrom,
+    backToLesson: origin && onBackToLesson ? backToLesson : undefined,
     rematch: () => {
+      if (origin) return startFrom(origin)
       setSettings({ opponent: config.opponent, timeControl: config.timeControl, aiStrategy: config.aiStrategy, sparCoach: config.coach })
       onRematch?.(drawn ? userSide : otherSide(userSide), drawn)
     },
-    title:
-      config.timeControl === 'none'
+    title: origin
+      ? t(`finish.goal.${origin.goal}`)
+      : config.timeControl === 'none'
         ? t('app.vsAi', { side: sideMark(userSide) })
         : `${t('app.vsAi', { side: sideMark(userSide) })} · ${TIME_CONTROLS[config.timeControl].label}`,
     furigomaBanner,
@@ -216,12 +276,9 @@ export function useSpar(
     clearFurigomaBanner: () => setFurigomaBanner(null),
     instruction,
     reset: () => {
-      setResigned(false)
-      setAiEnded(null)
+      reopen()
       setFurigomaBanner(null)
-      setCoachHidden(false)
       setConfig(sparGameOf(getSettings()))
-      clock.reset()
     },
   }
 }

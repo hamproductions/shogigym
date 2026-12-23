@@ -16,7 +16,8 @@ export type PieceGrain = 'itame' | 'masame' | 'root' | 'tiger' | 'lightning'
 export type Environment = 'battlefield' | 'traditional' | 'casual' | 'flat' | 'diagram' | 'broadcast'
 export type BoardStyle = 'kaya' | 'shin-kaya' | 'dark' | 'sunfish-light' | 'sunfish-warm' | 'sunfish-resin' | 'sunfish-dark'
 export type TimeControl = 'none' | '10s' | '3m' | '10m' | '10m30s' | '30m60s' | '5m5s'
-export type AiStrength = 'beginner' | 'club' | 'strong' | 'max'
+const AI_STRENGTHS = ['first', 'novice', 'learner', 'beginner', 'club', 'strong', 'max'] as const
+export type AiStrength = (typeof AI_STRENGTHS)[number]
 export type SparCoach = 'live' | 'after'
 export type Lang = 'en' | 'ja'
 export type EngineKind = 'yaneuraou' | 'nnue' | 'fairy' | 'tsuyoura-mini' | 'tsuyoura-micro' | 'suisho5' | 'tanuki-hao' | 'tanuki-li' | 'aobannue'
@@ -84,7 +85,7 @@ const DEFAULTS: Settings = {
   environment: defaultEnvironment(),
   thinkMs: 1500,
   candidates: 3,
-  opponent: 'beginner',
+  opponent: 'first',
   aiStrategy: 'random',
   mainStrategy: 'shikenbisha',
   assist: true,
@@ -118,6 +119,7 @@ function read(): Settings {
     if (saved.pieceFinish === 'molded' || saved.pieceFinish === 'fukabori') saved.pieceFinish = 'hori'
     if (saved.engineRevision !== ENGINE_REVISION)
       for (const key of ['engine', 'engineAnalysis', 'enginePlaying', 'engineSente', 'engineGote']) if (saved[key] === 'yaneuraou') delete saved[key]
+    if (!AI_STRENGTHS.includes(saved.opponent)) saved.opponent = Object.keys(saved).length ? 'beginner' : DEFAULTS.opponent
     return { ...DEFAULTS, ...saved, engineRevision: ENGINE_REVISION }
   } catch {
     return DEFAULTS
@@ -174,30 +176,60 @@ export const sparGameOf = ({ opponent, timeControl, aiStrategy, sparCoach }: Set
   coach: sparCoach ?? defaultSparCoach(timeControl),
 })
 
-export const STRENGTH: Record<AiStrength, { label: string; movetime: number; pickFrom: number; maxLoss: number }> = {
-  beginner: {
+export const STRENGTH: Record<AiStrength, { label: string; movetime: number; pickFrom: number; maxLoss: number; bookPlies: number }> = {
+  first: {
     get label() {
-      return i18n.t('options.beginner')
+      return i18n.t('opponents.levelFirst')
     },
-    movetime: 150,
+    movetime: 60,
     pickFrom: 4,
     maxLoss: 0.2,
+    bookPlies: 6,
+  },
+  novice: {
+    get label() {
+      return i18n.t('opponents.levelNovice')
+    },
+    movetime: 80,
+    pickFrom: 4,
+    maxLoss: 0.2,
+    bookPlies: 10,
+  },
+  learner: {
+    get label() {
+      return i18n.t('opponents.levelLearner')
+    },
+    movetime: 80,
+    pickFrom: 4,
+    maxLoss: 0.2,
+    bookPlies: 16,
+  },
+  beginner: {
+    get label() {
+      return i18n.t('opponents.levelBeginner')
+    },
+    movetime: 120,
+    pickFrom: 4,
+    maxLoss: 0.28,
+    bookPlies: 48,
   },
   club: {
     get label() {
       return i18n.t('options.clubPlayer')
     },
-    movetime: 300,
-    pickFrom: 3,
-    maxLoss: 0.07,
+    movetime: 200,
+    pickFrom: 4,
+    maxLoss: 0.13,
+    bookPlies: 48,
   },
   strong: {
     get label() {
       return i18n.t('options.strong')
     },
-    movetime: 1200,
-    pickFrom: 1,
-    maxLoss: 0,
+    movetime: 600,
+    pickFrom: 3,
+    maxLoss: 0.05,
+    bookPlies: 48,
   },
   max: {
     get label() {
@@ -206,6 +238,7 @@ export const STRENGTH: Record<AiStrength, { label: string; movetime: number; pic
     movetime: 3000,
     pickFrom: 1,
     maxLoss: 0,
+    bookPlies: 48,
   },
 }
 

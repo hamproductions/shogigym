@@ -1,23 +1,26 @@
 {
   "id": "basics-bishop-trade",
   "order": 170,
-  "path": ["はじめての将棋", "基本の考え方"],
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
   "title": {
-    "ja": "角を交換した後の斜線を読む",
-    "en": "Read the Diagonals After a Bishop Exchange"
+    "ja": "角交換のあと：角を打たれる升を探す",
+    "en": "After a bishop trade: find the drop squares"
   },
   "intro": {
-    "ja": "角を交換すると、双方の持駒に角が残ります。玉や駒の並びから斜めの道をたどり、間にある駒が何を守っているかを確かめましょう。角打ちは遠くへ利きを伸ばせますが、狙った駒が逃げたり、打った角が取られたりすることもあります。",
-    "en": "After a bishop exchange, both players may hold a bishop. Trace the diagonals from each king and piece, and check what the intervening pieces protect. A bishop drop can reach across the board, but its target may escape and the dropped bishop may be vulnerable."
+    "ja": "角を交換すると、二人とも角を持ちます。持った角は、空いた升ならどこにでも打てます。相手の陣の「角を打つ升」を見つけて使い、自分の陣の「角を打たれる升」は先に消しましょう。",
+    "en": "After a bishop trade, both players hold a bishop, and it can be dropped on almost any empty square. Find the drop squares in the enemy camp and use them. Find the ones in your own camp and close them first."
   },
   "check": {
     "question": {
-      "ja": "角を交換した後、角打ちを選ぶ前にどの斜線を調べますか？",
-      "en": "After a bishop exchange, which diagonals should you inspect before dropping a bishop?"
+      "ja": "角を交換しました。毎回、指す前に何を探しますか？",
+      "en": "The bishops are traded. What do you look for before every move?"
     },
     "answer": {
-      "ja": "双方の玉と大事な駒へ通じる斜線をたどり、途中の駒、打つ升の守り、狙われた駒の逃げ先まで確かめます。",
-      "en": "Trace diagonals toward both kings and valuable pieces. Check every blocker, whether the drop square is protected, and where a targeted piece can move."
+      "ja": "角を打たれると二枚の駒が同時に当たる升です。自分の陣にあれば消し、相手の陣にあれば打ちます。",
+      "en": "A square where a dropped bishop would attack two pieces at once. Close it in your camp, use it in the other."
     }
   },
   "references": [
@@ -31,125 +34,479 @@
   "chapters": [
     {
       "title": {
-        "ja": "玉の前の歩を角で動けなくする",
-        "en": "Pin the pawn in front of the king"
+        "ja": "角を交換してみる",
+        "en": "Trade the bishops"
       },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/3p5/9/9/9/9/9/9/8K b Bb 1",
+      "kind": "opening",
+      "start": "startpos",
       "steps": [
         {
-          "text": {
-            "ja": "後手玉５一の前には歩６二があります。先手の角の打ち場所によっては、６二を通って５一へ斜線が続きます。歩がその間にいるため、角はまだ王手ではありませんが、歩が動けば玉が王手を受けます。",
-            "en": "A pawn on ６二 stands in front of the defender’s king on ５一. From the right square, a dropped bishop has a diagonal through ６二 to ５一. The pawn blocks check for now, but moving it would expose the king."
-          }
-        },
-        {
-          "text": {
-            "ja": "その斜線の上に角を打ち、歩が玉を守る位置から動きにくくなるか確かめてください。",
-            "en": "Drop the bishop on that diagonal and check whether the pawn can safely leave its place in front of the king."
-          }
-        },
-        {
-          "moves": ["B*7c"],
+          "moves": [
+            "7g7f",
+            "3c3d"
+          ],
           "ask": {
-            "ja": "歩を貫いて玉まで続く斜線に打ちます。その線の上で、歩に一番近い空き升はどこですか？",
-            "en": "Drop onto the diagonal that runs through the pawn to the king. Which empty square on that line, beyond the pawn, is nearest to it?"
+            "ja": "角の前の道を開けましょう。どの歩を進めますか？",
+            "en": "Open the road for your bishop. Which pawn do you push?"
           },
           "text": {
-            "ja": "▲７三角打で歩６二に斜線が通りました。歩を動かすと５一の玉へ王手がかかるため、歩は玉に結び付けられています。角打ちの価値は、すぐ駒を取れるかだけでは決まりません。",
-            "en": "▲７三角打 puts the pawn on ６二 on the bishop’s diagonal. Moving the pawn would expose the king on ５一 to check, so the pawn is tied to its king. A bishop drop can restrict a piece even when it captures nothing immediately."
+            "ja": "相手も同じように道を開けました。",
+            "en": "Your opponent opened a road too."
           }
         },
         {
-          "moves": ["5a6a"],
           "text": {
-            "ja": "△６一玉と玉を斜線から外せば、歩６二は動けるようになります。玉は６二にも利いているので、角で歩を取っても玉で取り返されます。角を打たれた側にも玉を移して結び付きを解く手があるため、狙いが続くか次の局面で確かめます。",
-            "en": "△６一玉 moves the king off the diagonal, freeing the pawn on ６二. The king still guards ６二, so a bishop capture on that square would be recaptured. The defender can break the pin by moving the king, so reassess whether the attack continues in the new position."
+            "ja": "長いななめの道が、一本につながりました。",
+            "en": "One long diagonal now runs across the board."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "その道の両はしで向かい合っている、二枚の角をタップしてください。",
+              "en": "Tap the two bishops that face each other at the ends of it."
+            },
+            "squares": [
+              "8h",
+              "2b"
+            ],
+            "done": {
+              "ja": "どちらからでも、相手の角を取れる形です。",
+              "en": "Either side can take the other bishop now."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8h2b+",
+            "3a2b"
+          ],
+          "ask": {
+            "ja": "角を交換します。相手の角を取って、成ってください。",
+            "en": "Trade them: take the enemy bishop and promote."
+          },
+          "text": {
+            "ja": "銀に取り返されて、二人とも角を一枚ずつ持ちました。",
+            "en": "The silver took back. Each of you now holds a bishop."
+          }
+        },
+        {
+          "text": {
+            "ja": "角がいなくなって、あなたの陣に空いた道ができました。",
+            "en": "With your bishop gone, there is an open road into your camp."
+          },
+          "marks": {
+            "boxes": [
+              "5e"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "印の升に相手が角を打つと、どの隅の駒が取られそうですか？タップしてください。",
+              "en": "If your opponent drops a bishop on the marked square, which corner piece is in danger? Tap it."
+            },
+            "squares": [
+              "9i"
+            ],
+            "done": {
+              "ja": "角がいた升が空いたので、隅の香まで道が通っています。",
+              "en": "Your bishop's old square is empty, so the road runs all the way to the lance."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7i8h"
+          ],
+          "ask": {
+            "ja": "角のいた升を銀で埋めて、道をふさいでください。",
+            "en": "Fill the bishop's old square with a silver and close the road."
+          },
+          "text": {
+            "ja": "これで安心です。角を交換したら、まず角のいた升を見る。",
+            "en": "Safe now. After a bishop trade, look at your bishop's old square first."
           }
         }
-      ]
+      ],
+      "variations": [],
+      "side": "sente"
     },
     {
       "title": {
-        "ja": "玉を守る駒が斜線をふさいでいる",
-        "en": "A king’s guard can screen a bishop line"
+        "ja": "相手の陣のすきに打つ",
+        "en": "Drop into a hole"
       },
-      "side": "sente",
-      "kind": "position",
-      "start": "k8/9/9/9/9/9/9/1s1G5/4K4 b Bb 1",
+      "start": "ln5nl/1r2gkgs1/p1pp3pp/1p2psp2/5p3/2P1P1PP1/PP1P1P2P/1SGK3R1/LN3GSNL b Bb 1",
       "steps": [
         {
           "text": {
-            "ja": "先手玉５九と、後手が角を打てる７七の間には６八の金があります。金がそこにいる間、７七からの斜線は玉まで通りません。金を動かすときは、移動先だけでなく、空いた升から相手の角が玉へ届くかも確かめます。",
-            "en": "A gold on ６八 stands between the attacker’s king on ５九 and the square ７七 where the defender could drop a bishop. While the gold remains there, the diagonal from ７七 does not reach the king. Before moving it, check whether the newly opened route exposes the king."
+            "ja": "相手は金と銀を前へ出しました。後ろにすきができています。",
+            "en": "Your opponent moved golds and silvers forward and left a hole behind them."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角を打つと、飛車と前に出た銀の両方に当たる升をタップしてください。",
+              "en": "Tap the square where a dropped bishop attacks both the rook and the advanced silver."
+            },
+            "squares": [
+              "7a"
+            ],
+            "done": {
+              "ja": "飛車のななめ後ろです。守っていた金と銀が、もういません。",
+              "en": "Diagonally behind the rook. The guards that covered it have left."
+            }
           }
         },
         {
+          "moves": [
+            "B*7a",
+            "8b9b"
+          ],
+          "ask": {
+            "ja": "そのすきに角を打ちましょう。",
+            "en": "Drop your bishop into the hole."
+          },
           "text": {
-            "ja": "金を６七へ動かして斜線を開けた場合、後手にどんな王手が生じるかを確かめてください。",
-            "en": "Move the gold to ６七 and see what check becomes available to the defender."
+            "ja": "飛車は逃げましたが、銀は守られていません。",
+            "en": "The rook ran away, but nobody guards the silver."
           }
         },
         {
-          "moves": ["6h6g"],
+          "moves": [
+            "7a4d+"
+          ],
+          "ask": {
+            "ja": "長い道の先にいる駒を取って、成ってください。",
+            "en": "Take the piece at the far end of the road, and promote."
+          },
           "text": {
-            "ja": "▲６七金で６八が空きました。後手は持駒の角を７七へ打てます。",
-            "en": "▲６七金 clears ６八. The defender can now drop the bishop on ７七."
-          }
-        },
-        {
-          "moves": ["B*7g"],
-          "text": {
-            "ja": "△７七角打で先手玉５九に王手です。金６七で角を取る手も合法です。銀８八がその金を取り返せますが、それは先手が金を渡して角を得る交換であり、角を取れない理由にはなりません。",
-            "en": "△７七角打 checks the king on ５九. The gold on ６七 can legally capture the bishop. The silver on ８八 could then recapture the gold, but that exchanges Sente's gold for a bishop; protection does not make the bishop uncapturable."
-          }
-        },
-        {
-          "moves": ["5i4i"],
-          "text": {
-            "ja": "▲４九玉と逃げました。角の斜線から玉を外しています。角交換後は攻めに使う斜線だけでなく、自玉へ向かう斜線も毎手確認します。",
-            "en": "▲４九玉 escapes off the bishop’s diagonal. After a bishop exchange, check the lines that support your attack and the lines that point toward your own king."
+            "ja": "銀を取って、馬が盤の真ん中に来ました。金と銀が前へ出たら、その後ろに角を打つすきができる。",
+            "en": "You won the silver and your horse stands in the centre. When golds and silvers step forward, look for a hole behind them."
           }
         }
-      ]
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "alt",
+          "moves": [
+            "B*7a",
+            "8b6b",
+            "7a6b+",
+            "5b6b"
+          ],
+          "text": {
+            "ja": "飛車が道をふさいで銀を守ることもあります。その飛車を取って、取り返されても角と飛車の交換で得です。",
+            "en": "The rook may block the road to save the silver. Take the rook. Even after they take back, a rook for a bishop is a gain."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "B*5c",
+            "4b5c"
+          ],
+          "text": {
+            "ja": "銀のすぐ後ろに打つと、玉に取られます。相手の駒が届かない升を選びましょう。",
+            "en": "Drop it right behind the silver and the king takes it. Choose a square no enemy piece can reach."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
     },
     {
       "title": {
-        "ja": "遠くの金へ角の道を通す",
-        "en": "Use an open diagonal to pressure a distant gold"
+        "ja": "もう一度、すきに打つ",
+        "en": "Use the hole again"
       },
+      "start": "ln2k2nl/2gs1sg2/p1p3ppp/1r1p1p3/9/2P3P2/PP1P1P2P/1SGK3R1/LN3GSNL b B2Pb2p 1",
+      "steps": [
+        {
+          "moves": [
+            "B*5d",
+            "6b5c"
+          ],
+          "ask": {
+            "ja": "二枚の金が、左右に離れています。角一枚で両方に当たる升へ打ってください。",
+            "en": "The two golds stand far apart. Drop your bishop where it attacks both of them."
+          },
+          "text": {
+            "ja": "銀が角を追い払いに来ました。でも、金が二枚とも取れる形です。",
+            "en": "The silver came to chase your bishop. But both golds can be taken."
+          }
+        },
+        {
+          "moves": [
+            "5d3b+"
+          ],
+          "ask": {
+            "ja": "盤の右側にいる金を取って、成ってください。",
+            "en": "Take the gold on the right side of the board, and promote."
+          },
+          "text": {
+            "ja": "金をただで取りました。離れた二枚の金は、角のねらい目です。",
+            "en": "A gold for nothing. Two golds far apart are a gift for a bishop."
+          }
+        }
+      ],
+      "variations": [],
       "side": "sente",
-      "kind": "position",
-      "start": "k8/9/9/1s7/2g6/9/9/9/8K b Bb 1",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "自分の陣のすきを消す",
+        "en": "Close the hole in your camp"
+      },
+      "start": "lnsg3nl/1r3kgs1/p2p1p1pp/2p3p2/9/3P1P1R1/PPP3P1P/2GS1SG2/LN2K2NL b b2pB2P 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の金７五へは、角５三から６四を通る斜線があります。金は銀８四に守られているので、角を打てばそのまま取れるわけではありません。離れた駒を狙うときも、相手の守りと逃げ先を確認してください。",
-            "en": "The gold on ７五 lies on a diagonal from ５三 through ６四. The silver on ８四 protects the gold, so a bishop drop does not win it automatically. Check the defender and the target’s escape squares before aiming at a distant piece."
+            "ja": "今度は、あなたの金が左右に離れています。角は相手も持っています。",
+            "en": "Now your own golds stand far apart, and your opponent holds a bishop too."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が角を打つと、あなたの金が二枚とも当たる升をタップしてください。",
+              "en": "Tap the square where an enemy bishop would attack both of your golds."
+            },
+            "squares": [
+              "5f"
+            ],
+            "done": {
+              "ja": "さっき自分が打った升と、上下が逆なだけです。",
+              "en": "The same square you used a moment ago, seen from the other side."
+            }
           }
         },
         {
+          "moves": [
+            "P*5g"
+          ],
+          "ask": {
+            "ja": "その升に打たれた角を取れるようにします。持ち駒の歩を、すぐ後ろに打ってください。",
+            "en": "Make sure you can take a bishop dropped there. Put a pawn from your hand right behind it."
+          },
           "text": {
-            "ja": "角を５三へ打って金へ斜線を通し、後手が金をどう守るかを見ます。",
-            "en": "Drop the bishop on ５三 to reach the gold along the diagonal, then see how the defender protects it."
-          }
-        },
-        {
-          "moves": ["B*5c"],
-          "text": {
-            "ja": "▲５三角打で金７五に利きが届きました。角は斜線の先まで影響しますが、金を取ったわけではありません。",
-            "en": "▲５三角打 reaches the gold on ７五. The bishop influences the squares along its diagonal, but it has not captured the gold."
-          }
-        },
-        {
-          "moves": ["7e6f"],
-          "text": {
-            "ja": "△６六金と金が斜めに前へ出て、角の斜線から外れました。角打ちは相手に応手を求めても、必ず駒得につながるとは限りません。狙いが外れた後は、別の対象へ角の働きを向け直します。",
-            "en": "△６六金 steps the gold diagonally forward, off the bishop’s diagonal. A bishop drop may demand a response without winning material. When the target moves, redirect the bishop toward a new useful square."
+            "ja": "歩が見張っているので、もう角は打てません。打たれる升には、先に歩の利きを用意する。",
+            "en": "The pawn stands guard, so the bishop cannot come. Cover the drop square before it is used."
           }
         }
-      ]
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "1g1f",
+            "B*5f",
+            "6h5g",
+            "5f3h+"
+          ],
+          "text": {
+            "ja": "放っておくと、角を打たれて金を一枚取られます。",
+            "en": "Ignore it and the bishop comes in. You lose a gold."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "もう一度、すきを消す",
+        "en": "Close the hole again"
+      },
+      "start": "lnsgk2nl/1r4gs1/p1pppp1pp/1p4p2/9/2P3PP1/PP1PPP2P/2G4R1/LNS1KGSNL b Bb 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "歩を二つ突いたので、ななめの道が二本開いています。",
+            "en": "You pushed two pawns, and two diagonal roads are open."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が角を打つと、飛車と隅の香の両方に当たる升をタップしてください。",
+              "en": "Tap the square where an enemy bishop would attack your rook and a corner lance together."
+            },
+            "squares": [
+              "5e"
+            ],
+            "done": {
+              "ja": "盤のど真ん中です。遠くからでも角は届きます。",
+              "en": "The very centre of the board. A bishop reaches far."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7i8h"
+          ],
+          "ask": {
+            "ja": "二本の道のうち、香へ続く道をふさいでください。守り駒も働きます。",
+            "en": "Close the road that leads to the lance, and give one of your guards a job."
+          },
+          "text": {
+            "ja": "ねらいが飛車一枚だけになれば、逃げれば済みます。二枚同時にねらわれないこと。それが角交換のあとの守りです。",
+            "en": "If only the rook is attacked, it can move away. Never let one bishop hit two pieces: that is how you defend after a bishop trade."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "1g1f",
+            "B*5e"
+          ],
+          "text": {
+            "ja": "気づかずに別の手を指すと、飛車と香が同時にねらわれます。両方は守れません。",
+            "en": "Play elsewhere and both the rook and the lance are attacked at once. You cannot save both easily."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "はじめから通して指す",
+        "en": "From the first move"
+      },
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "7g7f",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "角の道を開けてください。",
+            "en": "Open your bishop's road."
+          },
+          "text": {
+            "ja": "相手も開けました。",
+            "en": "Your opponent did the same."
+          }
+        },
+        {
+          "moves": [
+            "2g2f",
+            "8c8d"
+          ],
+          "ask": {
+            "ja": "飛車の前の歩も進めておきましょう。",
+            "en": "Push the pawn in front of your rook too."
+          },
+          "text": {
+            "ja": "おたがいに飛車と角の準備ができました。",
+            "en": "Both sides have their rook and bishop ready."
+          }
+        },
+        {
+          "moves": [
+            "8h2b+",
+            "3a2b"
+          ],
+          "ask": {
+            "ja": "角を交換してください。",
+            "en": "Trade the bishops."
+          },
+          "text": {
+            "ja": "二人とも角を持ちました。ここから、打たれる升に注意です。",
+            "en": "Both of you hold a bishop. From here, watch the drop squares."
+          }
+        },
+        {
+          "moves": [
+            "7i8h",
+            "7a7b"
+          ],
+          "ask": {
+            "ja": "まず、角のいた升をふさぎましょう。",
+            "en": "First, close your bishop's old square."
+          },
+          "text": {
+            "ja": "隅の香への道が消えました。",
+            "en": "The road to your lance is gone."
+          }
+        },
+        {
+          "moves": [
+            "6i7h",
+            "5a4b"
+          ],
+          "ask": {
+            "ja": "左の金を、上げたばかりの銀のとなりへ動かしてください。",
+            "en": "Move the left gold up beside the silver you moved last."
+          },
+          "text": {
+            "ja": "金が銀を支えます。相手の玉も一歩動きました。",
+            "en": "The gold supports the silver. The enemy king took a step too."
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "7c7d"
+          ],
+          "ask": {
+            "ja": "右の銀も、玉のほうへななめに一歩上げておきましょう。",
+            "en": "Bring your right silver one step up too, diagonally toward your king."
+          },
+          "text": {
+            "ja": "相手が飛車の近くの歩を突きました。ななめの道が二本とも開いています。",
+            "en": "Your opponent pushed a pawn near the rook. Now both diagonal roads are open."
+          }
+        },
+        {
+          "moves": [
+            "B*5e",
+            "7b7c"
+          ],
+          "ask": {
+            "ja": "チャンスです。飛車と銀に同時に当たる升へ、角を打ってください。",
+            "en": "Your chance. Drop your bishop where it attacks the rook and a silver at once."
+          },
+          "text": {
+            "ja": "相手は銀を上げて、飛車への道だけをふさぎました。",
+            "en": "Your opponent raised a silver, but it closes only the road to the rook."
+          }
+        },
+        {
+          "moves": [
+            "5e2b+"
+          ],
+          "ask": {
+            "ja": "開いているほうの道で、駒を取って成ってください。",
+            "en": "Use the road that is still open. Capture and promote."
+          },
+          "text": {
+            "ja": "銀を取って馬ができました。角を交換したら、毎手「角を打つ升はどこ？」と考える。それだけで勝ちが増えます。",
+            "en": "You won a silver and made a horse. After a bishop trade, ask before every move: where can a bishop land? That one question wins games."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 5,
+          "kind": "alt",
+          "moves": [
+            "B*5e",
+            "B*3c",
+            "5e8b+"
+          ],
+          "text": {
+            "ja": "相手が角を打って銀を守れば、今度は飛車が取れます。両取りなので、片方は必ず残ります。",
+            "en": "If your opponent drops a bishop to guard the silver, you take the rook instead. It is a fork, so one target is always left."
+          }
+        }
+      ],
+      "side": "sente"
     }
   ]
 }

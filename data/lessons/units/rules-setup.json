@@ -6,21 +6,21 @@
     "ルール"
   ],
   "title": {
-    "ja": "駒の並べ方・先手後手の決め方・持ち時間・マナー",
-    "en": "Setting up, choosing colours, clocks and etiquette"
+    "ja": "駒を並べて、対局を始める",
+    "en": "Set up the board and start a game"
   },
   "intro": {
-    "ja": "最初の一手を指す前に、時計の条件をそろえ、駒の完成形を確かめ、先手を決めます。対局中から感想戦まで、相手にも状況が伝わる振る舞いを身につけましょう。",
-    "en": "Before the first move, agree on the clock, check the finished setup and decide who moves first. From the game itself through the post-game review, make your actions clear to your opponent."
+    "ja": "空いている場所に駒を戻しながら、並べ方を覚えます。先に指す人の決め方と、対局のあいさつも確かめましょう。",
+    "en": "Learn the setup by putting the missing pieces back. Then find out who goes first and how a game begins politely."
   },
   "check": {
     "question": {
-      "ja": "振り駒で歩の面が４枚、と金の面が１枚出ました。どちらが先手ですか？",
-      "en": "A pawn toss shows four pawn sides and one tokin side. Who moves first?"
+      "ja": "自分から見て、飛車は右と左のどちらに置きますか？",
+      "en": "Seen from your side, does the rook go on the right or on the left?"
     },
     "answer": {
-      "ja": "上座側の歩を振った場合、上座の対局者が先手です。実際に振る記録係やゲストが対局者になるわけではありません。",
-      "en": "When the senior-side pawns are tossed, the player on that side moves first. The person physically tossing may be a record keeper or guest."
+      "ja": "右です。左には角を置きます。",
+      "en": "On the right. The bishop goes on the left."
     }
   },
   "references": [
@@ -58,162 +58,266 @@
   "chapters": [
     {
       "title": {
-        "ja": "時計の条件を先にそろえる",
-        "en": "Agree on the clock before play"
+        "ja": "玉のまわりから並べる",
+        "en": "Start with the king"
       },
       "side": "sente",
-      "kind": "opening",
-      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+      "kind": "position",
+      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNS3SNL b - 1",
       "steps": [
         {
           "text": {
-            "ja": "対局ごとに時間の規定を確認します。自分が考えている時間だけ自分の時計が進み、相手の番は相手の持ち時間です。何分から始め、残りが少なくなった後どう指すかを、初手より先にそろえます。",
-            "en": "Check the time rules for this game. Your clock runs while you think; the opponent's turn uses their time. Before the first move, agree on the starting allotment and what happens when it runs low."
+            "ja": "向こう側は並べ終わっています。あなたの側は、三枚足りません。",
+            "en": "The far side is ready. Three pieces are missing on your side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉を置くマスをタップしよう。",
+              "en": "Tap the square where your king belongs."
+            },
+            "squares": [
+              "5i"
+            ],
+            "done": {
+              "ja": "一番手前の段の、ちょうどまん中です。",
+              "en": "The exact middle of the rank nearest to you."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "残りの二枚は金です。",
+            "en": "The other two missing pieces are golds."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金を置くマスを二つタップしよう。",
+              "en": "Tap the two squares where the golds belong."
+            },
+            "squares": [
+              "4i",
+              "6i"
+            ],
+            "done": {
+              "ja": "玉の両隣です。相手側と見くらべてみましょう。",
+              "en": "One on each side of the king, just like on the far side."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：玉から外へ、金、銀、桂、香。",
+            "en": "Remember: from the king outward come gold, silver, knight and lance."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "飛車と角と歩",
+        "en": "Rook, bishop and pawns"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPP1PP/9/LNSGKGSNL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "歩は九枚、横一列に並べます。",
+            "en": "Nine pawns stand side by side in one row."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩が一枚足りないマスをタップしよう。",
+              "en": "Tap the square where a pawn is missing."
+            },
+            "squares": [
+              "3g"
+            ],
+            "done": {
+              "ja": "これで、手前から三段目がうまりました。",
+              "en": "Now the third row from your side is full."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "次は大きな駒です。歩と玉の間の段に置きます。",
+            "en": "Now the big pieces. They go in the row between the pawns and the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車は自分から見て右、端から二番目。どのマス？",
+              "en": "The rook goes on your right, second from the edge. Which square?"
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "右の桂のすぐ前です。",
+              "en": "Right in front of the knight on the right."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "最後は角です。",
+            "en": "Last comes the bishop."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車の反対側、角を置くマスをタップしよう。",
+              "en": "Tap the square for the bishop, on the opposite side from the rook."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "左の桂のすぐ前。これで二十枚がそろいました。",
+              "en": "Right in front of the left knight. All twenty pieces are in place."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：飛車は右、角は左。",
+            "en": "Remember: rook on the right, bishop on the left."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "先に指す人を決める",
+        "en": "Who goes first?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/9/9/9/1P+PP1+PP2/9/9/9/4K4 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "歩を五枚投げて決める方法を「振り駒（ふりごま）」といいます。",
+            "en": "Throwing five pawns to decide who starts is called furigoma."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "五枚を投げました。「歩」の面が出た駒を全部タップしよう。",
+              "en": "Five pawns were thrown. Tap each one that landed with 歩 facing up."
+            },
+            "squares": [
+              "8e",
+              "6e",
+              "3e"
+            ],
+            "done": {
+              "ja": "歩が三枚、「と」が二枚です。",
+              "en": "Three show 歩 and two show と."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "投げたのは、手前の人の歩です。歩の面が多ければその人、「と」が多ければ向こうの人が先に指します。",
+            "en": "The pawns came from the near player. More 歩 means that player starts, more と means the other one does."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "先に指す人の玉をタップしよう。",
+              "en": "Tap the king of the player who goes first."
+            },
+            "squares": [
+              "5i"
+            ],
+            "done": {
+              "ja": "歩が多いので、手前の人が先手です。",
+              "en": "More 歩 than と, so the near player is Sente."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：歩が多ければ、その歩の持ち主が先手。",
+            "en": "Remember: more 歩 means the owner of those pawns starts."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "あいさつして、指し始める",
+        "en": "Greet, then play"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "「お願いします」とあいさつして始めます。先手はあなたです。",
+            "en": "Begin by greeting each other. You are Sente and move first."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の斜めの道を大きく開けるには、どの歩を進める？",
+              "en": "Which pawn should move to open a long diagonal for your bishop?"
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "この歩が、角の前をふさいでいました。",
+              "en": "This pawn was standing in the bishop’s way."
+            }
           }
         },
         {
           "moves": [
+            "7g7f"
+          ],
+          "ask": {
+            "ja": "その歩を進めて、対局を始めよう。",
+            "en": "Move that pawn and start the game."
+          },
+          "text": {
+            "ja": "時計を使うなら、指したあとに自分の側のボタンを押します。すると相手の時計が動きます。",
+            "en": "If you use a clock, press the button on your side after your move. Then your opponent’s time runs."
+          },
+          "marks": {
+            "last": "7f"
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
             "2g2f"
           ],
+          "asks": {
+            "1": {
+              "ja": "相手も角の道を開けました。今度は、飛車の前を一マス広げよう。",
+              "en": "Your opponent opened a diagonal too. Now give your rook one more square in front."
+            }
+          },
           "text": {
-            "ja": "先手が２六歩と指しました。対局時計を使うときは着手を終えたら自分のボタンを押し、後手の時計へ切り替えます。",
-            "en": "Sente advances the pawn to 2f. With a physical game clock, press your button after completing the move to start Gote's clock."
+            "ja": "持ち時間がなくなると負けになる対局もあります。始める前に、時計の決まりを確かめましょう。",
+            "en": "In some games you lose when your time runs out. Agree on the clock before you start."
           },
           "marks": {
             "last": "2f"
           }
         },
         {
-          "moves": [
-            "3c3d"
-          ],
           "text": {
-            "ja": "後手も３四歩と指しました。持ち時間を使い切った時点で負ける方式、残りがなくなった後に一手ごとの秒読みへ移る方式、一手ごとに時間が加わる方式などがあります。",
-            "en": "Gote advances the pawn to 3d. Common formats include losing as soon as the main reserve runs out, switching to a fixed period for each later move, or adding a small amount after each move."
-          },
-          "marks": {
-            "last": "3d"
-          }
-        },
-        {
-          "text": {
-            "ja": "秒読みの長さや追加時間、考慮時間の有無は対局によって変わります。時計が自動で動く対局でも、設定を画面で確かめてから始めましょう。",
-            "en": "The byoyomi period, move increment and any extra thinking time vary by event. Even when a digital system switches clocks automatically, confirm its settings before you begin."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "完成形を見て駒を並べる",
-        "en": "Set the pieces to the correct final position"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手から見ると、玉は５九、その両隣は金です。さらに外へ銀、桂、香と並びます。飛車は右の２八、角は左の８八に置き、歩は７段目を一列に埋めます。後手側も自分から見て同じ並びになります。",
-            "en": "From Sente's side, the king is on 5i, with golds beside it, then silvers, knights and lances farther out. The rook is on the right at 2h, the bishop on the left at 8h, and the pawns fill rank 7. Gote uses the same arrangement from its own side."
-          },
-          "marks": {
-            "boxes": [
-              "2h",
-              "8h",
-              "5i"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "並べる順には大橋流と伊藤流があります。大橋流は玉の近くから左右一組ずつ置き、段を完成させて外へ進みます。伊藤流は歩を９筋から１筋へ置き、香・角・飛車を後に回します。どちらの作法でも完成形は同じです。",
-            "en": "Ohashi and Ito are two customary setup orders. Ohashi places pairs outward from the king and finishes one rank at a time. Ito lays the pawns from file 9 toward file 1 and saves the lances, bishop and rook for later. Both produce the same final board."
-          }
-        },
-        {
-          "text": {
-            "ja": "どちらの順番も対局規則ではありません。上手が先に駒を置いて王将を持ち、下手が玉将を持つのは慣習です。王将と玉将の動きは同じなので、まずは盤上の完成形を合わせましょう。",
-            "en": "Neither order is a game rule. It is customary for the stronger player to set up first and take the 王将, while the other takes the 玉将; the two kings move identically. Focus on getting the final arrangement right."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "五枚の歩で先手を決める",
-        "en": "Choose the first player with five pawns"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/9/9/9/1P+P1PPP2/9/9/9/4K4 b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "盤上の五枚は振り駒の結果を示す図で、対局中の配置ではありません。振り駒では、上座側の対局者の歩を五枚手に取り、混ぜてから盤や卓上へ振ります。歩の面が多ければ上座の対局者が先手、と金の面が多ければ下座の対局者が先手です。誰が手で振ったかとは分けて判定します。",
-            "en": "The five pieces on the board illustrate a toss, not a game position. For furigoma, take five pawns from the senior-side player, mix and toss them onto the board or table. More pawn sides makes that player Sente; more tokin sides makes the other player Sente. The record keeper or guest tossing the pieces does not become a player."
-          }
-        },
-        {
-          "text": {
-            "ja": "この結果は歩の面が四枚、と金の面が一枚です。歩の面が上を向いた駒を数え、どちらが多いかで先手が決まります。",
-            "en": "This toss shows four pawn sides and one tokin side. Count the pieces with the pawn side facing up; the majority determines who plays Sente."
-          },
-          "marks": {
-            "boxes": [
-              "8e",
-              "5e",
-              "4e",
-              "3e"
-            ],
-            "last": "7e"
-          }
-        },
-        {
-          "text": {
-            "ja": "縦に立った駒や重なった駒は判定から外します。その結果、歩とと金が同数になったら、もう一度振って決め直します。",
-            "en": "Ignore any piece that lands on edge or on top of another. If the remaining pawn and tokin sides are tied, toss again."
-          }
-        },
-        {
-          "text": {
-            "ja": "公式戦では記録係が上手側の歩を振ります。記録係のいない対局では、誰が振るかを合意しておけば十分です。オンライン対局なら、先後を割り当てる設定に従います。",
-            "en": "In formal games, the record keeper tosses pawns from the senior player's side. Without a record keeper, agree who will toss. Online games follow the system's assignment."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "相手にも伝わる対局作法",
-        "en": "Make the game clear and considerate"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "対面で始めるときは挨拶を交わし、終局したら結果が伝わるように投了や勝敗をはっきり示します。王手を告げる声など、ルールにない宣言を相手へ要求しないことも大切です。",
-            "en": "When playing face to face, greet your opponent and make the result clear when the game ends. Do not require spoken calls that the rules do not require, such as announcing check."
-          }
-        },
-        {
-          "text": {
-            "ja": "指し終えた手を戻す待ったは、正式な対局では認められません。気軽な対局で特別な取り決めを使うなら、始める前に両者で確認します。駒を扱うときは盤や駒を乱暴に扱わず、取った駒は相手から見える駒台へ置きます。",
-            "en": "Taking back a completed move is not allowed in formal play. If casual players want a special take-back agreement, settle it together before starting. Handle the board and pieces gently, and keep captured pieces visible on the stand."
-          }
-        },
-        {
-          "text": {
-            "ja": "対局中の人へ次の手を助言するのは控えます。観戦者が反則に気づいた場合は、助言と混同しないよう対局者や係員へ事実を伝え、勝負の読み筋は終局後に話します。",
-            "en": "Do not suggest a move to someone who is still playing. If a spectator notices a rule violation, report what happened to the players or official; save analysis of possible moves for after the game."
-          }
-        },
-        {
-          "text": {
-            "ja": "終局後は感想戦で手順を並べ直し、考えを交換できます。成れる場面で成らない選択はルール上認められています。流儀への受け止め方は相手や場によって異なるため、合法手を反則扱いせず、気になる作法は先に確認しましょう。",
-            "en": "After the result, replaying lines together lets both players compare their ideas. Declining promotion when allowed is legal. Expectations about that choice vary by person and setting, so do not treat a legal move as a foul; ask about local customs when needed."
+            "ja": "覚えておこう：始めは「お願いします」、終わりは「ありがとうございました」。",
+            "en": "Remember: greet your opponent at the start and thank them at the end."
           }
         }
       ]

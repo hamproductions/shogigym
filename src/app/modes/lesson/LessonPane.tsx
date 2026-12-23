@@ -1,13 +1,13 @@
 import { SquareText } from '@/app/modes/lesson/SquareText'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LABELS } from '@/utils/analysis'
 import i18n from '@/utils/i18n'
-import { SETUPS, catalogLoaded, useCourseVersion, type Course, type JosekiNode } from '@/utils/model'
+import { catalogLoaded, useCourseVersion, type Course, type JosekiNode } from '@/utils/model'
 import { moveText } from '@/utils/shogi'
 import { useSession } from '@/app/hooks/session'
 import { FlipMarks } from '@/app/ui/SideMark'
-import { coursesOf, lessonText, mainBranch, setupOf } from '@/utils/book'
+import { lessonText, mainBranch, setupOf } from '@/utils/book'
 import { mistakeHeadline, mistakeIsBad, type ShownMistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveGloss } from '@/app/pieces'
@@ -18,90 +18,19 @@ import { Kbd } from '@/components/ui'
 import { Box, styled, Wrap } from 'styled-system/jsx'
 import { BackLink, LabelBadge, Muted, NarrowColumn, Result, VerdictHead, VerdictTitle } from '@/app/panels/panels.styles'
 import { feedback, paneCard } from './lesson.styles'
-import { courseProgress } from '@/app/practice'
-import type { LessonMode } from '@/app/types'
-import { RANDOM_KEY, store, stored } from './reading'
 import { QuestionCard } from './QuestionCard'
-import { OpeningPicker } from './OpeningPicker'
+import { LearnPage, type LearnActions } from './LearnPage'
 import { PanelSkeleton } from '@/app/panels/PanelSkeleton'
 import { LessonGuide } from './LessonGuide'
 import { LineDone } from './LineDone'
+import { FinishContext } from './finish/finishContext'
+import type { PlayOut } from './finish/playOut'
+import { nextCourseAfter, seriesOf } from './finish/series'
 import type { Lesson } from './useLesson'
 import { Marks } from '@/app/ui/SideMark'
 import { logPractice } from '@/app/daily'
 import { trackOf } from '@/app/path'
-import { markChapterFinished, nextUnitAfter } from '@/data/curriculum'
-
-const TALLY_KEY = 'joseki-practice:random-quiz:v1'
-type Tally = { questions: number; right: number; wrong: number }
-
-function readTally(): Tally {
-  try {
-    return { questions: 0, right: 0, wrong: 0, ...JSON.parse(sessionStorage.getItem(TALLY_KEY) ?? '{}') }
-  } catch {
-    return { questions: 0, right: 0, wrong: 0 }
-  }
-}
-
-function writeTally(tally: Tally | null) {
-  try {
-    if (tally) sessionStorage.setItem(TALLY_KEY, JSON.stringify(tally))
-    else sessionStorage.removeItem(TALLY_KEY)
-  } catch {
-    void 0
-  }
-}
-
-export type LessonSeries = ReturnType<typeof seriesOf>
-
-function seriesOf(course: Course, lesson: Lesson) {
-  const setup = setupOf(course)
-  if (!setup) return null
-  const siblings = coursesOf(setup.courseIds)
-  const at = siblings.findIndex((c) => c.baseId === course.baseId)
-  const random = stored(RANDOM_KEY) === setup.id
-  const quizzable = siblings.filter((c) => courseProgress(c).total > 0)
-  const unit = setup.id.startsWith('lesson-') ? setup.id.slice('lesson-'.length) : null
-  const nextUnit = unit ? nextUnitAfter(unit) : undefined
-  const nextSetup = nextUnit ? SETUPS.find((s) => s.id === `lesson-${nextUnit}`) : undefined
-  const go = (next: Course | undefined, mode: LessonMode, shuffled = random) => {
-    if (!next) return
-    if (shuffled && random) {
-      const tally = readTally()
-      writeTally({ questions: tally.questions + 1, right: tally.right + lesson.score.right, wrong: tally.wrong + lesson.score.wrong })
-    } else writeTally(null)
-    store(RANDOM_KEY, shuffled ? setup.id : null)
-    lesson.open(next, mode)
-  }
-  const pick = () => {
-    const others = quizzable.filter((c) => c.baseId !== course.baseId)
-    return others[Math.floor(Math.random() * others.length)] ?? quizzable[0]
-  }
-  const leaveTo = (id: string) => {
-    store(RANDOM_KEY, null)
-    writeTally(null)
-    lesson.leave()
-    lesson.setPickerSetup(id)
-  }
-  return {
-    at,
-    total: siblings.length,
-    random,
-    tally: random ? readTally() : null,
-    prev: !random && at > 0 ? (mode: LessonMode) => go(siblings[at - 1], mode) : null,
-    next: random ? (mode: LessonMode) => go(pick(), mode) : at < siblings.length - 1 ? (mode: LessonMode) => go(siblings[at + 1], mode) : null,
-    shuffle: quizzable.length > 1 ? () => go(pick(), 'quiz', true) : null,
-    back: () => leaveTo(setup.id),
-    nextTopic: nextSetup && (() => leaveTo(nextSetup.id)),
-  }
-}
-
-function nextCourseAfter(course: Course) {
-  const setup = setupOf(course)
-  if (!setup) return null
-  const siblings = coursesOf(setup?.courseIds ?? [])
-  return siblings[siblings.findIndex((c) => c.id === course.id) + 1] ?? coursesOf(SETUPS.slice(SETUPS.indexOf(setup!) + 1).flatMap((s) => s.courseIds))[0]
-}
+import { markChapterFinished } from '@/data/curriculum'
 
 function positionsOf(course: Course) {
   const out: { id: string; ply: number; move: string }[] = []
@@ -121,11 +50,22 @@ type LessonPaneProps = {
   reply: { usi: string; note?: string } | null
   onPlayReply: (usi: string) => void
   lastNote?: string
-  endRate: number | null
   onBack: () => void
+  onPlayOut?: PlayOut
+  learn: LearnActions
 }
 
-export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, endRate, onBack }: LessonPaneProps) {
+export function LessonPane({ onPlayOut, ...pane }: LessonPaneProps) {
+  const { level } = pane
+  const finish = useMemo(() => ({ level, onPlayOut }), [level, onPlayOut])
+  return (
+    <FinishContext value={finish}>
+      <LessonBody {...pane} />
+    </FinishContext>
+  )
+}
+
+function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, onBack, learn }: Omit<LessonPaneProps, 'onPlayOut'>) {
   const { t } = useTranslation()
   const { course, cursor, liveSfen: sfen, userSide, lastMove, prevSfen, playing, preview, atEnd, flipped } = useSession()
   const { lessonMode, score, justRight, checking, progress, done, asking, offBook, good, showAnswer } = lesson
@@ -139,8 +79,7 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
     logPractice(trackOf(course), course.id)
   }, [done, course, lesson.readingComplete, lesson.node?.id])
   if (!course && !catalogLoaded()) return <PanelSkeleton />
-  if (!course)
-    return <OpeningPicker onOpen={lesson.open} level={level} setupId={lesson.pickerSetup} setSetupId={lesson.setPickerSetup} onPlan={lesson.showBoard} />
+  if (!course) return <LearnPage lesson={lesson} level={level} {...learn} />
   const side = sideMark(userSide)
   const series = seriesOf(course, lesson)
   const nextCourse = series ? null : nextCourseAfter(course)
@@ -309,7 +248,7 @@ export function LessonPane({ lesson, mistake, mistakePreview, level, reply, onPl
           <p>{t('lesson.theAiPlaysTheBest')}</p>
         </Card>
       ) : done ? (
-        <LineDone lesson={lesson} course={course} series={series} nextCourse={nextCourse} endRate={endRate} className={card} />
+        <LineDone lesson={lesson} course={course} series={series} nextCourse={nextCourse} className={card} />
       ) : lesson.questionOpen && !mistakePreview ? (
         <QuestionCard lesson={lesson} mistake={mistake} />
       ) : asking ? (

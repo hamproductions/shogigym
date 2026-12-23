@@ -1,23 +1,26 @@
 {
   "id": "basics-plan",
   "order": 130,
-  "path": ["はじめての将棋", "基本の考え方"],
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
   "title": {
-    "ja": "局面に合わせて方針を変える",
-    "en": "Adapt Your Plan to the Position"
+    "ja": "毎手の三つの質問",
+    "en": "Three questions before every move"
   },
   "intro": {
-    "ja": "指し手の方針は手数だけでは決まりません。駒の通り道を作る段階、駒が接触して交換を読む段階、玉の逃げ道を消して勝ち切る段階と、盤面の変化に合わせて目的を切り替えます。",
-    "en": "Move number alone does not determine your plan. Open routes while pieces are still behind one another, calculate exchanges when they meet, and look for a finish when the kings lose their escape squares."
+    "ja": "何を指せばいいか分からないときは、三つの質問を順番にします。自分の玉は危ない？ タダの駒はある？ 寝ている駒はどれ？",
+    "en": "When you do not know what to play, ask three questions in order. Is my king in danger? Is something free to take? Which piece is asleep?"
   },
   "check": {
     "question": {
-      "ja": "駒を取る手を選ぶ前に、どこまで読みますか？",
-      "en": "How far should you read before choosing a capture?"
+      "ja": "指す前の三つの質問は何ですか？",
+      "en": "What are the three questions before a move?"
     },
     "answer": {
-      "ja": "相手の取り返しとその次の応手まで進め、両方の持駒と玉の安全がどう変わるかを確かめます。",
-      "en": "Follow the opponent’s recapture and the next reply, then check how both hands and both kings’ safety change."
+      "ja": "自分の玉は危ないか、タダの駒はあるか、寝ている駒はどれか。ただし、相手の玉が詰むなら先に詰ませます。",
+      "en": "Is my king in danger, is something free, and which piece is asleep? But if you can mate, do that first."
     }
   },
   "references": [
@@ -31,8 +34,143 @@
   "chapters": [
     {
       "title": {
-        "ja": "閉じた利きを通して次の仕事を作る",
-        "en": "Open a route for a piece to work"
+        "ja": "質問１：自分の玉は危ない？",
+        "en": "Question 1: is my king in danger?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/9/9/9/8g/9/3Gp4/9/4K3L b g 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "端の金がタダで取れます。でも、相手も金を一枚持っています。",
+            "en": "The gold on the edge is free. But Gote also holds a gold."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が次に金を打つと、あなたの玉が詰むマスをタップしよう。",
+              "en": "Tap the square where a gold drop would mate your king."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "歩が支えるので、玉はその金を取れません。",
+              "en": "The pawn supports it, so your king could not take that gold."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6g5g"
+          ],
+          "ask": {
+            "ja": "詰みの支えになっている駒を取ってください。",
+            "en": "Take the piece that supports the mate."
+          },
+          "text": {
+            "ja": "歩が消えて、詰みも消えました。覚えよう：まず、自分の玉。",
+            "en": "The pawn is gone, and so is the mate. Remember: your own king first."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "1i1e"
+          ],
+          "text": {
+            "ja": "金をタダで取りました。",
+            "en": "You take the free gold."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*5h"
+              ],
+              "text": {
+                "ja": "頭金で詰まされました。金を得しても負けです。",
+                "en": "Gold on the head, and you are mated. You won a gold and lost the game."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "質問２：タダの駒はある？",
+        "en": "Question 2: is something free?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "1k7/2s3s2/5g3/9/4s4/2B6/9/4R1SK1/5G1NL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "玉のまわりは安全です。次は、守りのない駒を探します。",
+            "en": "Your king is safe. Next, look for pieces without a protector."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "守る味方がいない相手の駒を、全部タップしよう（玉は別）。",
+              "en": "Tap every enemy piece that has no protector. Leave the king out."
+            },
+            "squares": [
+              "3b",
+              "5e"
+            ],
+            "done": {
+              "ja": "銀が二枚、守られていません。",
+              "en": "Two silvers have no protector."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5h5e"
+          ],
+          "ask": {
+            "ja": "そのうち、今すぐ取れる方を取ってください。",
+            "en": "Take the one you can reach right now."
+          },
+          "text": {
+            "ja": "銀をタダで取りました。覚えよう：玉の次は、タダの駒。",
+            "en": "A free silver. Remember: after the king, look for free pieces."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7f4c+"
+          ],
+          "text": {
+            "ja": "金を取ってみます。点数は銀より高い駒です。",
+            "en": "Try taking the gold. It scores more than a silver."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3b4c"
+              ],
+              "text": {
+                "ja": "後ろの銀に取り返されました。金６点と角８点の交換は損です。",
+                "en": "The silver behind it takes back. A bishop for a gold is a loss."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "質問３：寝ている駒は？",
+        "en": "Question 3: which piece is asleep?"
       },
       "side": "sente",
       "kind": "position",
@@ -40,114 +178,59 @@
       "steps": [
         {
           "text": {
-            "ja": "先手の角７八から後手の金３四へ斜めの道がありますが、途中の６七には先手の歩がいて角の利きを止めています。今は金を取る手より、角を使える形にすることが先です。",
-            "en": "A diagonal runs from the attacker’s bishop on ７八 toward the defender’s gold on ３四, but the attacker’s pawn on ６七 blocks it. The first task is to make the bishop useful, not to take the gold immediately."
+            "ja": "玉は安全で、今すぐ取れる駒もありません。そんなときは、寝ている駒を起こします。",
+            "en": "Your king is safe and there is nothing to take. So wake a sleeping piece."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "味方の歩に道をふさがれている駒をタップしよう。",
+              "en": "Tap the piece whose way is blocked by your own pawn."
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "角は、道が開くと急に強くなります。",
+              "en": "A bishop becomes strong as soon as its line opens."
+            }
           }
         },
         {
-          "text": {
-            "ja": "６七の升を空け、角の道を通す手を選んでください。",
-            "en": "Choose a move that clears ６七 and opens the bishop’s route."
-          }
-        },
-        {
-          "moves": ["6g6f"],
+          "moves": [
+            "6g6f"
+          ],
           "ask": {
-            "ja": "先手の角と後手の金を結ぶ斜線は、味方の駒で止まっています。どう動かせば利きが通りますか？",
-            "en": "Your own piece sits on the diagonal between your bishop and the enemy gold. How do you clear the way?"
+            "ja": "その駒の道を開けてください。",
+            "en": "Open its line."
           },
           "text": {
-            "ja": "▲６六歩で歩が６七を離れました。角の利きは５六と４五を通り、３四の金まで届きます。駒を進める一手が、別の駒の働く範囲も変えました。",
-            "en": "▲６六歩 clears ６七. The bishop now reaches the gold on ３四 through ５六 and ４五. One pawn move has changed the area another piece can influence."
+            "ja": "角の利きが、遠くの金まで届きました。",
+            "en": "Your bishop now reaches the distant gold."
           }
         },
         {
+          "moves": [
+            "1a2a",
+            "7h3d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は気づきませんでした。起きた駒で得をしてください。",
+              "en": "Gote did not notice. Win something with the piece you woke."
+            }
+          },
           "text": {
-            "ja": "盤面に相手の駒とまだ接触していない間は、使えていない利きを減らす手が候補になります。道が開いた後は、相手の受けと自玉の安全も見ながら次の働き先を選びます。",
-            "en": "Before the pieces meet, consider moves that release blocked lines. Once a route opens, choose the next target while checking the opponent’s defence and your own king’s safety."
+            "ja": "歩を一つ突いただけで、金が取れました。覚えよう：困ったら、寝ている駒を起こす。",
+            "en": "One pawn push won a gold. Remember: when in doubt, wake a sleeping piece."
           }
         }
       ]
     },
     {
       "title": {
-        "ja": "駒の仕事と玉の近くを整える",
-        "en": "Give pieces useful jobs and guard the king"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "8k/9/9/9/3B1R3/4S4/9/1G7/K8 b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手の飛車４五と角６五は遠くの升まで利きを伸ばせます。銀５六は中央にいて、攻める側にも自玉へ戻る側にも動けます。金８八は玉９九のそばで、近い升を支えています。",
-            "en": "The attacker’s rook on ４五 and bishop on ６五 can reach distant squares. The silver on ５六 can turn toward the attack or return toward its king. The gold on ８八 stays near the king on ９九 and controls nearby squares."
-          }
-        },
-        {
-          "text": {
-            "ja": "駒の役目は固定されていません。飛車や角も道が塞がれば働けず、金も危険が遠のけば前へ動けます。銀を前線へ送る前に、玉の逃げ道と金の利きが残るかを確認してください。",
-            "en": "A piece’s job is not permanent. A rook or bishop loses influence when its route is blocked, and a gold can advance when danger moves away. Before sending the silver forward, check that the king still has room and the gold still covers nearby squares."
-          }
-        },
-        {
-          "text": {
-            "ja": "攻め役を増やすことだけを目標にせず、玉の周りに必要な守りが残っているかを数えます。相手の攻めが遠いなら一枚を前へ回し、玉への筋が近づいたら守りへ戻す判断もあります。",
-            "en": "Do not measure progress only by how many pieces have advanced. Keep enough protection around the king; a piece can move forward while danger is distant and return when an attack approaches."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "交換は取り返しまで数える",
-        "en": "Count an exchange through the recapture"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "k8/4r4/9/9/4s4/5G3/9/9/4R3K b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手は後手の銀５五を取れます。ただし、その升には後手の飛車５二が利いています。先に取った一枚だけで得かどうかを決めないでください。",
-            "en": "The attacker can capture the defender’s silver on ５五, but the defender’s rook on ５二 controls that square. Do not judge the exchange from the first capture alone."
-          }
-        },
-        {
-          "moves": ["4f5e"],
-          "ask": {
-            "ja": "銀を取れる駒は二枚あります。飛車を後ろに残し、最後の取り返しに使える取り方はどれですか？",
-            "en": "Two pieces can take the silver. Which capture keeps your rook back so it can make the final recapture?"
-          },
-          "text": {
-            "ja": "▲５五金と銀を取りました。銀は先手の持駒に入りましたが、金は飛車の利きに進んでいます。",
-            "en": "▲５五金 captures the silver. It enters the attacker’s hand, while the gold has moved onto the rook’s line."
-          }
-        },
-        {
-          "moves": ["5b5e"],
-          "text": {
-            "ja": "△５五飛で金を取り返されました。ここで先手に、同じ筋からもう一度取り返す手があるかを見ます。",
-            "en": "△５五飛 recaptures the gold. Now check whether the attacker can take back along the same file."
-          }
-        },
-        {
-          "moves": ["5i5e"],
-          "ask": {
-            "ja": "交換はまだ終わっていません。前に出てきた大駒を取り返せますか？",
-            "en": "The exchange is not over. Can you take the major piece that has just come forward?"
-          },
-          "text": {
-            "ja": "▲５五飛で後手の飛車も取れます。交換後、先手の持駒には銀と飛車、後手の持駒には金が加わります。駒がぶつかった局面では、最後の取り返しまで進めてから損得を比べます。",
-            "en": "▲５五飛 captures the defender’s rook. After the sequence, the attacker holds a silver and a rook, while the defender holds a gold. When pieces collide, compare the result only after tracing the final recapture."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "金を取る間に守りが間に合う",
-        "en": "A material grab gives the defender time"
+        "ja": "詰みがあれば質問より先",
+        "en": "Mate comes before every question"
       },
       "side": "sente",
       "kind": "position",
@@ -155,77 +238,347 @@
       "steps": [
         {
           "text": {
-            "ja": "後手の金４四を先手の飛車４九で取ることもできます。一方、先手の金８三は後手玉９一の近くにあり、持駒の金を使えば詰みを狙える形です。ただし後手の金７二が、その８三の金に利いています。",
-            "en": "The attacker’s rook on ４九 can take the defender’s gold on ４四. At the same time, the attacker’s gold on ８三 is near the defender’s king on ９一, and a gold in hand can create a mating attack. However, the defender’s gold on ７二 attacks that gold on ８三."
+            "ja": "飛車で金が取れます。でもその前に、相手の玉を見ます。",
+            "en": "Your rook can take a gold. But look at the enemy king first."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスをタップしよう。",
+              "en": "Tap the square the enemy king can move to now."
+            },
+            "squares": [
+              "8a"
+            ],
+            "done": {
+              "ja": "逃げ道は一つだけです。",
+              "en": "It has only one way out."
+            }
           }
         },
         {
+          "moves": [
+            "G*9b"
+          ],
+          "ask": {
+            "ja": "駒得と勝ち、よい方を選んでください。",
+            "en": "Win a piece or win the game? Choose."
+          },
           "text": {
-            "ja": "飛車で金を取った後、後手がその一手で何をするか、手順をたどってください。",
-            "en": "Trace what the defender does with its move if the rook takes the gold first."
+            "ja": "詰みです。覚えよう：詰みがあれば、ほかの得はいらない。",
+            "en": "Checkmate. Remember: if you have mate, you need nothing else."
           }
-        },
+        }
+      ],
+      "variations": [
         {
-          "moves": ["4i4d"],
+          "from": 0,
+          "moves": [
+            "4i4d"
+          ],
           "text": {
-            "ja": "▲４四飛で金を取りました。駒得にはなりますが、後手に一手を渡します。",
-            "en": "▲４四飛 captures the gold and gains material, but it hands the defender a move."
-          }
-        },
-        {
-          "moves": ["7b8c"],
-          "text": {
-            "ja": "△８三金で、９二への金打ちを支える先手の金を取られました。この受けで、示した９二金打の詰み筋が消えます。後手には８一玉などほかの受けもあるため、８三金だけが唯一の受けではありません。",
-            "en": "△８三金 captures the gold that supported a drop on ９二, removing the shown mating pattern. Gote also has other defenses, including K8a; this gold capture is not the only defense."
-          }
-        },
-        {
-          "moves": ["G*9b"],
-          "text": {
-            "ja": "ここで▲９二金打と王手しても、打った金を支える駒がありません。",
-            "en": "If the attacker now plays ▲９二金打 with check, nothing supports the dropped gold."
-          }
-        },
-        {
-          "moves": ["9a9b"],
-          "text": {
-            "ja": "△同玉と取られ、持駒の金を一枚失いました。駒を取れたことと勝ちが決まったことは別です。玉が危険な局面では、相手に一手を渡す前に詰みの有無を確かめます。",
-            "en": "△同玉 takes it, and the attacker has lost a gold from hand. Winning material and securing the game are different results. When the king is exposed, check for mate before giving the opponent another turn."
-          }
+            "ja": "金を取りました。６点の得です。",
+            "en": "You take the gold and gain 6 points."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7b8c"
+              ],
+              "text": {
+                "ja": "支えの金を取られました。さっきまであった詰みは、もうありません。",
+                "en": "Gote takes your supporting gold. The mate you had is gone."
+              }
+            }
+          ]
         }
       ]
     },
     {
       "title": {
-        "ja": "詰みが見えたら目的を切り替える",
-        "en": "Switch goals when mate is available"
+        "ja": "練習１",
+        "en": "Practice 1"
       },
       "side": "sente",
       "kind": "position",
-      "start": "k8/2g6/1G7/5g3/9/9/9/9/5R2K b G 1",
+      "start": "1k7/9/9/2b6/9/6Gs1/9/2R4K1/6SNL b g 1",
       "steps": [
         {
           "text": {
-            "ja": "ひとつ前と同じ局面です。飛車で４四の金を取る手より、９一の玉へ持駒の金を打つ手が先に決着するかを比べてください。",
-            "en": "This is the same position as before. Compare taking the gold on ４四 with using the gold in hand to settle the game against the king on ９一."
+            "ja": "三つの質問を、順番にしてみましょう。",
+            "en": "Ask the three questions in order."
           }
         },
         {
-          "moves": ["G*9b"],
+          "moves": [
+            "3f2f"
+          ],
           "ask": {
-            "ja": "駒得と詰みのどちらを選びますか？相手の応手が残らない方を指してください。",
-            "en": "You could win material or end the game. Choose the move that leaves Gote no reply."
+            "ja": "一手で玉を助けて、駒も一枚取ってください。",
+            "en": "Save your king and win a piece with one move."
           },
           "text": {
-            "ja": "▲９二金打で詰みです。金は８三の金に守られ、後手の金７二は９二に利きません。後手玉は盤端で逃げられる升も打った金を取る手もありません。",
-            "en": "▲９二金打 is checkmate. The gold on ８三 protects the drop, and the defender’s gold on ７二 does not reach ９二. The king at the edge has neither an escape square nor a safe capture of the gold."
+            "ja": "相手は玉の頭に金を打つつもりでした。支えの銀を取って、もう安全です。",
+            "en": "Gote was about to drop a gold on your king’s head. You took its support, so you are safe."
           }
         },
         {
+          "moves": [
+            "8a8b",
+            "7h7d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉は安全になりました。二つ目の質問の答えは？",
+              "en": "Your king is safe. What is the answer to question two?"
+            }
+          },
           "text": {
-            "ja": "この局面では金を一枚得る計画より、玉を詰ませる手が優先です。局面の段階は手数で区切られません。駒がまだ働けないなら道を作り、交換が始まれば最後まで数え、玉の逃げ道が消えたら勝ちを決める手を探します。",
-            "en": "Here, checkmate takes priority over winning one more piece. The phase of a game is not set by move count: open routes when pieces are inactive, calculate full exchanges when they meet, and look for a finish when the king runs out of exits."
+            "ja": "角もタダでした。覚えよう：玉を守ってから、駒を取る。",
+            "en": "The bishop was free too. Remember: save the king, then take the piece."
           }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7h7d"
+          ],
+          "text": {
+            "ja": "角がタダなので、先に取ってみます。",
+            "en": "The bishop is free, so try taking it first."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2g"
+              ],
+              "text": {
+                "ja": "頭金で詰まされました。質問の順番には意味があります。",
+                "en": "Gold on the head, and you are mated. The order of the questions matters."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "練習２",
+        "en": "Practice 2"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k2/9/3g5/9/2p6/9/3S5/3R2SK1/5G1NL b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "玉は安全です。取れる駒もありません。",
+            "en": "Your king is safe. There is nothing to take."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "前へ進めずに寝ている大駒をタップしよう。",
+              "en": "Tap your big piece that is asleep and cannot go forward."
+            },
+            "squares": [
+              "6h"
+            ],
+            "done": {
+              "ja": "目の前に自分の銀がいます。",
+              "en": "Your own silver stands in front of it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6g5f"
+          ],
+          "ask": {
+            "ja": "道を開けながら、取られないマスへ前進してください。",
+            "en": "Clear the way by stepping forward to a square where nothing can take you."
+          },
+          "text": {
+            "ja": "飛車の利きが、敵陣の金まで通りました。",
+            "en": "Your rook now reaches the gold in the enemy camp."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "6h6c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "起きた駒で得をしてください。成れます。",
+              "en": "Win something with the piece you woke. It can promote."
+            }
+          },
+          "text": {
+            "ja": "金を取って龍ができました。覚えよう：駒一枚の動きで、二枚が働く。",
+            "en": "You won a gold and made a dragon. Remember: one move can put two pieces to work."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6g7f"
+          ],
+          "text": {
+            "ja": "反対側へ進んでみます。",
+            "en": "Try stepping to the other side."
+          },
+          "steps": [
+            {
+              "moves": [
+                "7e7f"
+              ],
+              "text": {
+                "ja": "歩の目の前でした。銀を取られました。",
+                "en": "That is right in front of a pawn, and it takes your silver."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "練習３",
+        "en": "Practice 3"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "2k6/9/9/1p7/1n3s3/2S6/6N2/7K1/8L b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "玉は安全です。取れる駒は二枚あります。",
+            "en": "Your king is safe. You can take two pieces."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今すぐ取れる相手の駒を、二枚タップしよう。",
+              "en": "Tap the two enemy pieces you can take right now."
+            },
+            "squares": [
+              "4e",
+              "8e"
+            ],
+            "done": {
+              "ja": "片方だけがタダです。",
+              "en": "Only one of them is free."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3g4e"
+          ],
+          "ask": {
+            "ja": "守りを確かめて、得な方を取ってください。",
+            "en": "Check for protectors, then take the better one."
+          },
+          "text": {
+            "ja": "銀がタダで取れました。覚えよう：取れる駒が二枚なら、守りを比べる。",
+            "en": "A free silver. Remember: with two captures, compare the protectors."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "7f8e"
+          ],
+          "text": {
+            "ja": "桂を取ってみます。",
+            "en": "Try taking the knight."
+          },
+          "steps": [
+            {
+              "moves": [
+                "8d8e"
+              ],
+              "text": {
+                "ja": "後ろの歩が守っていました。銀５点と桂４点の交換です。",
+                "en": "The pawn behind it takes back. You gave a silver, 5 points, for a knight, 4."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "練習４",
+        "en": "Practice 4"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6kn1/9/1r3+B3/9/9/7s1/9/1R5K1/6SNL b Gg 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の飛車がタダです。あなたの玉には詰めろもかかっています。",
+            "en": "Gote’s rook is free. Gote also threatens to mate you."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしよう。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "2b",
+              "4a"
+            ],
+            "done": {
+              "ja": "逃げ道は二つだけです。",
+              "en": "It has only two ways out."
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*3b"
+          ],
+          "ask": {
+            "ja": "いちばんよい手を指してください。",
+            "en": "Play the best move."
+          },
+          "text": {
+            "ja": "詰みです。受ける必要も、飛車を取る必要もありませんでした。覚えよう：最初に、詰みを探す。",
+            "en": "Checkmate. You needed neither the defence nor the rook. Remember: look for mate first."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8h8c+"
+          ],
+          "text": {
+            "ja": "飛車をタダで取ってみます。",
+            "en": "Try taking the free rook."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*2g"
+              ],
+              "text": {
+                "ja": "先に詰まされました。勝ちの局面を負けにしています。",
+                "en": "Gote mates you first. A won game became a lost one."
+              }
+            }
+          ]
         }
       ]
     }

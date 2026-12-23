@@ -1,8 +1,9 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { setSettings, useSettings } from '@/appearance/settings'
 import { Button } from '@/app/ui/Button'
+import { Tabs } from '@/app/ui/Tabs'
 import { Muted, SubHeading } from '@/app/panels/panels.styles'
 import { TUTORIALS, type StrategyPage, type Tutorial } from '@/data/curriculum'
 import { mainStrategies } from '@/data/strategies'
@@ -41,6 +42,7 @@ export function StrategyPageView({ page, entries, unitEntry, tutorialEntry, setu
   const { lang, mainStrategy } = useSettings()
   const ja = lang === 'ja'
   const plan = usePlan(page.id)
+  const [tab, setTab] = useState<'plan' | 'lessons'>('plan')
   useEffect(() => {
     if (plan) onPlan()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,8 +57,34 @@ export function StrategyPageView({ page, entries, unitEntry, tutorialEntry, setu
   const drills = played.filter((g) => g.setup.main && page.mains.includes(g.setup.main) && !tutorials.some(({ entry }) => entry.setup.id === g.setup.id))
   const against = played.filter((g) => g.setup.vs && page.mains.includes(g.setup.vs) && !drills.includes(g))
   const choosable = page.mains.find((id) => mainStrategies().some((strategy) => strategy.id === id))
-  const lessonCards = lessons.map((entry, index) => setupCard(entry, index))
-  const drillCards = drills.map((entry) => setupCard(entry, undefined, page.mains.length > 1 ? fullName(entry.setup) : undefined))
+  const count = tutorials.length + lessons.length + drills.length + against.length
+  const rest = (
+    <>
+      {tutorials.length > 0 && (
+        <>
+          <SubHeading data-spaced>{ja ? '戦法ごとの入門' : 'Tutorial for each strategy'}</SubHeading>
+          {tutorials.map(({ tut, entry }) => tutorialCard(tut.name, entry))}
+        </>
+      )}
+      {lessons.length > 0 && (
+        <>
+          <SubHeading data-spaced>{ja ? 'さらに深く' : 'Going further'}</SubHeading>
+          {lessons.map((entry, index) => setupCard(entry, index))}
+        </>
+      )}
+      {drills.length > 0 && (
+        <>
+          <SubHeading data-spaced>{ja ? '定跡を手で覚える（相手の戦法別）' : 'Drill the lines, by opponent'}</SubHeading>
+          {drills.map((entry) => setupCard(entry, undefined, page.mains.length > 1 ? fullName(entry.setup) : undefined))}
+        </>
+      )}
+      {against.length > 0 && (
+        <Folded label={ja ? `${page.name.ja}と戦う側の定跡（${against.length}）` : `Lines for the side facing ${page.name.en} (${against.length})`}>
+          {against.map((entry) => setupCard(entry, undefined, fullName(entry.setup)))}
+        </Folded>
+      )}
+    </>
+  )
   return (
     <>
       <PickerTitle>{ja ? page.name.ja : page.name.en}</PickerTitle>
@@ -70,35 +98,24 @@ export function StrategyPageView({ page, entries, unitEntry, tutorialEntry, setu
           </Button>
         )
       )}
-      {plan && <GamePlan plan={plan} onPractise={onPractise} />}
-      {tutorials.length > 0 && (
+      {plan && count > 0 ? (
         <>
-          <SubHeading data-spaced>{ja ? '戦法ごとの入門' : 'Tutorial for each strategy'}</SubHeading>
-          {tutorials.map(({ tut, entry }) => tutorialCard(tut.name, entry))}
+          <Tabs
+            mt="4"
+            items={[
+              { id: 'plan', label: t('flow.plan') },
+              { id: 'lessons', label: `${t('flow.lessons')} ${count}` },
+            ]}
+            value={tab}
+            onChange={setTab}
+          />
+          {tab === 'plan' ? <GamePlan plan={plan} onPractise={onPractise} /> : rest}
         </>
-      )}
-      {lessons.length > 0 &&
-        (plan ? (
-          <Folded label={ja ? `さらに深く（${lessons.length}）` : `Going further (${lessons.length})`}>{lessonCards}</Folded>
-        ) : (
-          <>
-            <SubHeading data-spaced>{ja ? 'さらに深く' : 'Going further'}</SubHeading>
-            {lessonCards}
-          </>
-        ))}
-      {drills.length > 0 &&
-        (plan ? (
-          <Folded label={ja ? `相手の戦法別の定跡（${drills.length}）` : `Lines by opponent (${drills.length})`}>{drillCards}</Folded>
-        ) : (
-          <>
-            <SubHeading data-spaced>{ja ? '定跡を手で覚える（相手の戦法別）' : 'Drill the lines, by opponent'}</SubHeading>
-            {drillCards}
-          </>
-        ))}
-      {against.length > 0 && (
-        <Folded label={ja ? `${page.name.ja}と戦う側の定跡（${against.length}）` : `Lines for the side facing ${page.name.en} (${against.length})`}>
-          {against.map((entry) => setupCard(entry, undefined, fullName(entry.setup)))}
-        </Folded>
+      ) : (
+        <>
+          {plan && <GamePlan plan={plan} onPractise={onPractise} />}
+          {rest}
+        </>
       )}
     </>
   )

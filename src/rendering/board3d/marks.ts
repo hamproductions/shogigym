@@ -299,7 +299,13 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
   if (props.peekFrom) tile(props.peekFrom, 0xc8442f, 0.22)
   for (const heat of props.heat ?? []) {
     tile(heat.square, heat.color, heat.opacity)
-    if (heat.label) {
+    if (heat.label && heat.badge) {
+      const held = position.board.at(heat.square)
+      const size = held ? 0.5 : 0.62
+      const badge = boardMarker(badgeSprite(heat.label, heat.badge), size, size, !!flipped)
+      badge.position.set(squareX(heat.square.file) + (held ? 0.3 * flip : 0), 0.012, squareZ(heat.square.rank) - (held ? 0.3 * SQ_D * flip : 0))
+      s.marks.add(badge)
+    } else if (heat.label) {
       const onGround = settings.environment === 'battlefield'
       const tag = onGround ? boardMarker(coordSprite(heat.label), 0.28, 0.28, !!flipped) : coordSprite(heat.label)
       if (!onGround) tag.scale.setScalar(0.34)

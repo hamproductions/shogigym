@@ -33,7 +33,7 @@ export type Board3DProps = {
   arrows: BoardArrow[]
   castles?: { squares: Square[]; color: string; label: string }[]
   peek?: Square[]
-  heat?: { square: Square; color: number; opacity: number; label?: string }[]
+  heat?: { square: Square; color: number; opacity: number; label?: string; badge?: string }[]
   checkSquare?: Square | null
   snapKey?: string
   peekFrom?: Square | null

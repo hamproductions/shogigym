@@ -15,9 +15,11 @@ type Selection = { from: Square | PieceType; color: Color } | null
 export type SourceMarks = {
   at: string
   arrows: BoardArrow[]
-  heat: { square: Square; color: number; opacity: number; label?: string }[]
+  heat: { square: Square; color: number; opacity: number; label?: string; badge?: string }[]
   illustration?: Pick<SourceDiagram, 'crop' | 'pieces'>
 }
+
+export type Trial = { base: string; sfens: string[]; moves: string[]; onSquare: (square: Square, from?: Square | PieceType) => void }
 
 export function useBoardSession() {
   const settings = useSettings()
@@ -36,6 +38,7 @@ export function useBoardSession() {
   const [plyBase, setPlyBase] = useState(0)
   const [sourceMarks, setSourceMarks] = useState<SourceMarks | null>(null)
   const [landing, setLanding] = useState<string | null>(null)
+  const [trialSet, setTrial] = useState<Trial | null>(null)
 
   const sfens = useMemo(() => {
     const out = [game.start]
@@ -65,20 +68,25 @@ export function useBoardSession() {
   const userSideRef = useLatest(userSide)
 
   const liveSfen = sfens[cursor]
-  const sfen = preview && previewSfens ? previewSfens[Math.min(preview.step, previewSfens.length - 1)] : liveSfen
+  const trial = mode === 'lesson' && !preview && trialSet?.base === liveSfen ? trialSet : null
+  const tried = trial?.moves.length ? trial : null
+  const sfen = trial ? trial.sfens.at(-1)! : preview && previewSfens ? previewSfens[Math.min(preview.step, previewSfens.length - 1)] : liveSfen
   const position = useMemo(() => positionOf(sfen), [sfen])
   const toMove = colorSide(position.color)
-  const lastMove = preview
-    ? preview.step > 0
-      ? preview.moves[preview.step - 1]
-      : preview.base > 0
-        ? game.moves[preview.base - 1]
+  const lastMove = tried
+    ? tried.moves.at(-1)
+    : preview
+      ? preview.step > 0
+        ? preview.moves[preview.step - 1]
+        : preview.base > 0
+          ? game.moves[preview.base - 1]
+          : undefined
+      : cursor > 0
+        ? game.moves[cursor - 1]
         : undefined
-    : cursor > 0
-      ? game.moves[cursor - 1]
-      : undefined
-  const prevSfen =
-    preview && previewSfens
+  const prevSfen = tried
+    ? tried.sfens.at(-2)!
+    : preview && previewSfens
       ? preview.step > 0
         ? previewSfens[preview.step - 1]
         : preview.base > 0
@@ -177,6 +185,7 @@ export function useBoardSession() {
     setPromotion(null)
     setSourceMarks(null)
     setLanding(null)
+    setTrial(null)
   }, [])
 
   const startPreview = (moves: string[], title: string, step = 0) => {
@@ -251,6 +260,8 @@ export function useBoardSession() {
     setPlyBase,
     sourceMarks,
     setSourceMarks,
+    trial,
+    setTrial,
     sfens,
     previewSfens,
     liveSfen,

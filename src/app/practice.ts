@@ -23,6 +23,7 @@ import { getSettings } from '@/appearance/settings'
 import { cardKey, cardStore, getCard, isDifficult, isDue, isLearned, positionKey, record } from '@/utils/srs'
 import { loadMistakes, type Mistake } from '@/utils/mistakes'
 import { applyUsi, colorSide, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
+import { isRight, loadSheetReview, sheetReviews, type SheetReviewItem } from '@/features/sheets/recallReview'
 
 export type Problem = { id: string; mate: number; sfen: string; pv: string[] }
 
@@ -158,7 +159,9 @@ export async function defenderMove(problem: Problem, line: string[], sfen: strin
 export const mistakeKey = (id: string) => `mistake#${id}`
 
 export type ReviewItem =
-  { kind: 'position'; key: string; course: Course; node: JosekiNode; moves: string[]; accept: string[] } | { kind: 'mistake'; key: string; mistake: Mistake }
+  | { kind: 'position'; key: string; course: Course; node: JosekiNode; moves: string[]; accept: string[] }
+  | { kind: 'mistake'; key: string; mistake: Mistake }
+  | SheetReviewItem
 
 export type ReviewQueue = 'today' | 'due' | 'new' | 'difficult' | 'mistakes'
 
@@ -185,14 +188,18 @@ export async function loadReview() {
   await Promise.all([loadCatalog(), loadTrainable()])
   const carded = cardHashes()
   const needed = reviewCourses().filter((course) => !isLesson(course) || trainableHashes(course)?.some((hash) => carded.has(hash)))
-  await Promise.all(needed.map(loadCourse))
+  await Promise.all([...needed.map(loadCourse), loadSheetReview()])
 }
 
+const dueBy = (now: number) => (card: { due: number }) => card.due <= now
+
+const SHEETS_TODAY = 3
+
 export async function countDue(now = Date.now()) {
-  await Promise.all([loadCatalog(), loadTrainable()])
+  await Promise.all([loadCatalog(), loadTrainable(), loadSheetReview(dueBy(now))])
   const due = cardHashes((key) => isDue(key, now))
   const reachable = new Set(due.size ? reviewCourses().flatMap((course) => trainableHashes(course) ?? []) : [])
-  return [...due].filter((hash) => reachable.has(hash)).length + dueMistakes(now).length
+  return [...due].filter((hash) => reachable.has(hash)).length + dueMistakes(now).length + sheetReviews(dueBy(now)).length
 }
 
 const dueMistakes = (now: number) => loadMistakes().filter((m) => (getCard(mistakeKey(m.id))?.due ?? 0) <= now)
@@ -252,16 +259,21 @@ export function courseProgress(course: Course) {
 
 export function reviewCounts(now = Date.now()) {
   const all = trainablePositions()
+  const sheets = sheetReviews()
   return {
-    due: all.filter((i) => (getCard(i.key)?.due ?? Infinity) <= now).length,
+    due: all.filter((i) => (getCard(i.key)?.due ?? Infinity) <= now).length + sheetReviews(dueBy(now)).length,
     new: all.filter((i) => !getCard(i.key) && !i.alts.every((alt) => isLesson(alt.course))).length,
-    difficult: all.filter((i) => {
-      const c = getCard(i.key)
-      return c && isDifficult(c)
-    }).length,
+    difficult:
+      all.filter((i) => {
+        const c = getCard(i.key)
+        return c && isDifficult(c)
+      }).length + sheetReviews(isDifficult).length,
     mistakes: dueMistakes(now).length,
-    started: all.filter((i) => getCard(i.key)).length + loadMistakes().filter((m) => getCard(mistakeKey(m.id))).length,
-    nextDue: Math.min(...all.map((i) => getCard(i.key)?.due ?? Infinity), ...loadMistakes().map((m) => getCard(mistakeKey(m.id))?.due ?? Infinity)),
+    started: all.filter((i) => getCard(i.key)).length + loadMistakes().filter((m) => getCard(mistakeKey(m.id))).length + sheets.length,
+    nextDue: Math.min(
+      ...[...all, ...sheets].map((i) => getCard(i.key)?.due ?? Infinity),
+      ...loadMistakes().map((m) => getCard(mistakeKey(m.id))?.due ?? Infinity),
+    ),
   }
 }
 
@@ -270,7 +282,10 @@ const rightMoves = (node: JosekiNode) => node.branches.filter((b) => b.kind !== 
 export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
   if (queue === 'today') {
     const mistakes = buildQueue('mistakes', now)
-    return [...mistakes.slice(0, 3), ...buildQueue('due', now), ...mistakes.slice(3)].slice(0, REVIEW_LIMIT)
+    const due = buildQueue('due', now)
+    const sheets = due.filter((item) => item.kind === 'sheet')
+    const positions = due.filter((item) => item.kind !== 'sheet')
+    return [...mistakes.slice(0, 3), ...sheets.slice(0, SHEETS_TODAY), ...positions, ...sheets.slice(SHEETS_TODAY), ...mistakes.slice(3)].slice(0, REVIEW_LIMIT)
   }
   if (queue === 'mistakes') return dueMistakes(now).map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
   const all = trainablePositions()
@@ -291,7 +306,7 @@ export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
             const c = getCard(i.key)
             return c && isDifficult(c)
           })
-  return pick.map((i) => {
+  const positions = pick.map((i): ReviewItem => {
     const taught = i.alts.find((alt) => alt.course.id === getCard(i.key)?.course)
     const { course, node } = taught ?? i
     return {
@@ -303,9 +318,13 @@ export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
       accept: [...new Set([node, ...(taught ? [] : i.alts.map((alt) => alt.node))].flatMap(rightMoves))],
     }
   })
+  return queue === 'new' ? positions : [...positions, ...sheetReviews(queue === 'due' ? dueBy(now) : isDifficult)]
 }
 
-export const expectedMoves = (item: ReviewItem): string[] => (item.kind === 'mistake' ? [item.mistake.best] : item.accept)
+export const expectedMoves = (item: ReviewItem): string[] =>
+  item.kind === 'mistake' ? [item.mistake.best] : item.kind === 'sheet' ? [item.card.board.answer] : item.accept
+
+export const isExpected = (item: ReviewItem, usi: string) => (item.kind === 'sheet' ? isRight(item.card.board, usi) : expectedMoves(item).includes(usi))
 
 const OPENED_KEY = 'joseki-practice:opened:v1'
 

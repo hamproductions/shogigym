@@ -9,6 +9,7 @@ import { setupOf } from '@/utils/book'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
+import { LearnTabs } from '@/app/modes/lesson/LearnTabs'
 import { Icon } from '@/app/icons'
 import { NavFooter } from './NavFooter'
 import { PanelBody, type PanelModel } from './PanelBody'
@@ -149,21 +150,25 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
             {head}
             {dock}
             <PanelHeader>
-              <Tabs
-                className={panelTabs}
-                flex="1"
-                minW="0"
-                items={TABS.filter((id) =>
-                  coachOnly(mode, picking, model.spoilerFree)
-                    ? id === 'coach'
-                    : !(id === 'engine' && course?.noEngine) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
-                ).map((id) => ({
-                  id,
-                  label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
-                }))}
-                value={rightTab}
-                onChange={setTab}
-              />
+              {mode === 'lesson' && picking ? (
+                <LearnTabs labelClass={labelClass} />
+              ) : (
+                <Tabs
+                  className={panelTabs}
+                  flex="1"
+                  minW="0"
+                  items={TABS.filter((id) =>
+                    coachOnly(mode, picking, model.spoilerFree)
+                      ? id === 'coach'
+                      : !(id === 'engine' && course?.noEngine) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
+                  ).map((id) => ({
+                    id,
+                    label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
+                  }))}
+                  value={rightTab}
+                  onChange={setTab}
+                />
+              )}
               {!compact && (!layout.panelSide || layout.floatingAvailable) && (
                 <HeaderButton
                   variant="icon"

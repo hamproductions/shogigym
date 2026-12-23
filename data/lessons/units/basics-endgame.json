@@ -1,23 +1,26 @@
 {
   "id": "basics-endgame",
   "order": 160,
-  "path": ["はじめての将棋", "基本の考え方"],
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
   "title": {
-    "ja": "玉の逃げ道を読んで勝ちを決める",
-    "en": "Read the King’s Escapes to Finish the Game"
+    "ja": "終盤：玉の逃げ道をふさぐ",
+    "en": "The endgame: close the king's exits"
   },
   "intro": {
-    "ja": "終盤では、取った駒の数だけで勝ちに近づいたかは決まりません。相手玉が逃げられる升、自分の玉へ通る筋、攻め駒が次の応手にも働くかを確かめます。詰みがあれば選び、自玉に危険が迫るなら先に安全を作ります。",
-    "en": "In the endgame, the number of pieces you take does not decide how close you are to winning. Check the opponent king’s escape squares, the lines that reach your own king, and whether your attackers remain useful after the reply. Take a forced mate when it exists, and secure your king when danger is near."
+    "ja": "終盤は、駒の数より玉の逃げ道です。逃げ道を数える、駒より詰みを選ぶ、王手をせずに近づく、自分の玉を先に逃がす。この四つを盤の上で試しましょう。",
+    "en": "In the endgame, the king's exits matter more than the number of pieces. Try four ideas on the board: count the exits, choose mate over material, close in without a check, and move your own king in time."
   },
   "check": {
     "question": {
-      "ja": "王手を見つけたとき、詰みかどうかを決める前に何を確認しますか？",
-      "en": "After finding a check, what should you verify before calling it mate?"
+      "ja": "王手ができる局面です。指す前に何を数えますか？",
+      "en": "You can give check. What do you count before you play it?"
     },
     "answer": {
-      "ja": "玉の移動先と、王手をかけた駒を取る手や合駒を調べます。同時に、自玉へ通る筋が残っていないかも確認します。",
-      "en": "Check every king escape, whether the checking piece can be captured, and whether a block is possible. Also check for any line that still reaches your own king."
+      "ja": "相手の玉の逃げ道です。王手のあとも逃げ道が残るなら、先にそこをふさぐ手を探します。",
+      "en": "The exits of the enemy king. If an exit remains after the check, look for a move that closes it first."
     }
   },
   "references": [
@@ -37,138 +40,436 @@
   "chapters": [
     {
       "title": {
-        "ja": "玉の逃げ先をふさいで詰みを見つける",
-        "en": "Cover the king’s escapes to find mate"
+        "ja": "逃げ道を数えて、ふさぐ",
+        "en": "Count the exits, then close them"
       },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/2G2R3/5G3/9/9/9/9/9/8K b S 1",
+      "start": "ln1g3k1/2s6/ppp1p2Sp/3p2p2/9/2PPP2P1/PPS2PP1P/1KGB3R1/LN3+r2L b Gbgs2nl2p 1",
       "steps": [
         {
           "text": {
-            "ja": "後手玉５一の隣には４一、６一、４二、５二、６二の五つの升があります。先手の飛車４二は４一を押さえ、金７二は６一と６二、金４三は４二を守っています。持駒の銀を打つ升と、玉の逃げ先への利きを合わせて見ます。",
-            "en": "The defender’s king on ５一 has five adjacent squares: ４一, ６一, ４二, ５二, and ６二. The attacker’s rook on ４二 controls ４一, the gold on ７二 covers ６一 and ６二, and the gold on ４三 protects ４二. Check both the drop square and the routes around the king."
+            "ja": "相手の玉は、一番下の段まで追われています。",
+            "en": "The enemy king has been pushed to its back row."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉がいま逃げられる升を、二つともタップしてください。",
+              "en": "Tap both squares the enemy king can still escape to."
+            },
+            "squares": [
+              "1a",
+              "3a"
+            ],
+            "done": {
+              "ja": "左右に一つずつ。前の三升は、あなたの銀が見張っています。",
+              "en": "One on each side. Your silver watches the three squares in front."
+            }
           }
         },
         {
-          "text": {
-            "ja": "持駒の銀を王手になる升へ打ち、玉が逃げる手も打った銀を取る手もないか確かめてください。",
-            "en": "Drop the silver on a checking square, then check whether the king can escape or capture it."
-          }
-        },
-        {
-          "moves": ["S*5b"],
+          "moves": [
+            "G*2b"
+          ],
           "ask": {
-            "ja": "持駒で詰ませる場所は二つあります。玉の正面に打ち、４三の金に守ってもらう手を選んでください。",
-            "en": "Two drops of the piece in hand are mate. Choose the one directly in front of the king, protected by the gold on ４三."
+            "ja": "金を一枚打つだけで、左右の逃げ道が両方なくなる升があります。どこですか？",
+            "en": "One gold drop closes both exits at once. Where?"
           },
           "text": {
-            "ja": "▲５二銀打で詰みです。金４三が打った銀を守り、飛車４二と金７二が残る逃げ先を押さえています。駒を取る手を探す前に、詰みがあるかを先に読みます。",
-            "en": "▲５二銀打 is checkmate. The gold on ４三 protects the dropped silver, while the rook on ４二 and gold on ７二 cover the remaining escapes. Look for a forced finish before spending a move on material."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "成って玉の逃げ道を消す",
-        "en": "Promote to take away the king’s escapes"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "5k3/3R5/4G4/9/9/9/9/9/8K b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "飛車で王手をかけるなら、飛車６二を４二へ動かせます。▲４二金でも詰みますが、ここでは飛車が成るかどうかで逃げ道がどう変わるかを比べます。金５三が４二を守るので玉は飛車を取れません。ただし成らない飛車は斜めに動けず、５一と３一が空いたままです。竜になれば斜め一升にも利きます。",
-            "en": "If you check with the rook, it can move from ６二 to ４二. ▲４二金 also mates, but here we compare how promoting the rook or not changes the escape squares. The gold on ５三 protects ４二, so the king cannot capture the rook. An unpromoted rook does not move diagonally, though, so ５一 and ３一 stay open. A dragon also controls the diagonally adjacent squares."
-          }
-        },
-        {
-          "text": {
-            "ja": "飛車を４二へ進め、玉の逃げ先が一つも残らない形を選んでください。",
-            "en": "Move the rook to ４二 and choose the form that leaves the king no escape square."
-          }
-        },
-        {
-          "moves": ["6b4b+"],
-          "ask": {
-            "ja": "飛車で王手をかけたとき、５一と３一へも逃がさないためには、成りと不成のどちらを選びますか？",
-            "en": "When the rook gives check, ５一 and ３一 must be covered too. Do you promote or not?"
+            "ja": "詰みです。玉の頭に打つ金は、左右のななめ前までふさぎます。「頭金」と呼ぶ、いちばん大切な詰みの形です。",
+            "en": "Checkmate. A gold in front of the king also covers both corners beside it. This is \"atama-kin\", the gold on the head, the most useful mate of all."
           },
-          "text": {
-            "ja": "▲４二飛成で詰みです。竜が４一への王手に加えて５一と３一も押さえ、金５三が竜を支えています。王手を見つけたら、成るか成らないかで逃げ先が変わらないかも確かめます。",
-            "en": "▲４二飛成 is checkmate. Besides checking the king on ４一, the dragon covers ５一 and ３一, and the gold on ５三 supports it. When you find a check, also see whether promoting changes the escape squares."
+          "marks": {
+            "arrows": [
+              "2b1a",
+              "2b3a"
+            ]
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
-          "moves": ["6b4b"],
+          "from": 0,
+          "moves": [
+            "G*3b",
+            "2a1a"
+          ],
           "text": {
-            "ja": "▲４二飛不成で王手した場合です。金５三が飛車を守るので取られませんが、５一と３一は飛車にも金にも利かされていません。",
-            "en": "Here ▲４二飛不成 checks without promoting. The gold on ５三 keeps it from being captured, but neither the rook nor the gold controls ５一 or ３一."
-          },
-          "steps": [
-            {
-              "moves": ["4a5a"],
-              "text": {
-                "ja": "△５一玉と逃げられました。王手をかけても、逃げ先が残れば勝負は続きます。逃げた後の局面を読み直します。",
-                "en": "△５一玉 escapes. A check does not end the game while an escape square remains. Read the position again after the king moves."
-              }
-            },
-            {
-              "moves": ["4b5b+"],
-              "text": {
-                "ja": "読み直すと▲５二飛成で詰みがありました。ただし△３一玉と逃げられていれば一手では詰みません。初めに▲４二飛成を選べば、逃げる升そのものが残りませんでした。",
-                "en": "Reading again finds ▲５二飛成, which is mate. Had the king gone to ３一 instead, there would be no mate in one. Choosing ▲４二飛成 at the start would have left no square to escape to at all."
-              }
-            }
-          ]
+            "ja": "同じ金の王手でも、横にずれると反対側があきます。玉は隅へ逃げました。",
+            "en": "It is also a check with the gold, but one step to the side leaves the other corner open. The king escaped."
+          }
         }
-      ]
+      ],
+      "side": "sente",
+      "kind": "position"
     },
     {
       "title": {
-        "ja": "自玉を飛車の筋から外しておく",
-        "en": "Move your king off the rook’s file"
+        "ja": "もう一度、逃げ道をふさぐ",
+        "en": "Close the exits again"
       },
+      "start": "5k1nl/3R1p1p1/p1ppG1p1p/9/1p7/2P2P3/PP1PP1P1P/1BKG1G3/LNS1+b2NL b 2Prg3snl 1",
+      "steps": [
+        {
+          "moves": [
+            "6b4b+"
+          ],
+          "ask": {
+            "ja": "今度は飛車で決めます。玉の前に進みますが、成りますか、成りませんか？ななめの逃げ道も見てください。",
+            "en": "This time, finish with the rook in front of the king. Promote or not? Look at the diagonal exits too."
+          },
+          "text": {
+            "ja": "詰みです。竜はななめにも一升動けるので、左右の逃げ道がなくなりました。",
+            "en": "Checkmate. A dragon also covers one step diagonally, so both side exits are gone."
+          },
+          "marks": {
+            "arrows": [
+              "4b3a",
+              "4b5a"
+            ]
+          }
+        },
+        {
+          "text": {
+            "ja": "玉が竜を取れば助かりそうです。でも、取れません。",
+            "en": "The king would be safe if it could take the dragon. But it cannot."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "竜を後ろで支えている駒をタップしてください。",
+              "en": "Tap the piece that supports the dragon from behind."
+            },
+            "squares": [
+              "5c"
+            ],
+            "done": {
+              "ja": "詰みは二つでできています。逃げ道がないこと、王手の駒が取れないこと。",
+              "en": "Mate needs two things: no exits, and a checking piece that cannot be taken."
+            }
+          }
+        }
+      ],
+      "variations": [],
       "side": "sente",
-      "kind": "position",
-      "start": "k8/8r/9/9/9/8P/9/9/8K b - 1",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "駒を取るより、詰みが先",
+        "en": "Mate comes before material"
+      },
+      "start": "ln1g3nk/2s2s+B2/ppppp1ppp/9/4r4/2P1P2P1/PP1P1PP1P/2+p1GSBR1/KN3S1NL b Gg2l 1",
       "steps": [
         {
           "text": {
-            "ja": "後手の飛車１二は先手玉１九と同じ筋にいますが、先手歩１六が間をふさいでいます。後手飛車が歩を取れば、その筋が玉まで通ります。相手玉を追う手を探す前に、自玉が次の王手にさらされないか調べます。",
-            "en": "The defender’s rook on １二 shares a file with the attacker’s king on １九, but the pawn on １六 blocks the route. If the rook captures that pawn, the file opens toward the king. Before looking for another attack, check whether your king will face a forcing move next."
+            "ja": "真ん中の歩で飛車を取れます。でも、相手も金を持っています。",
+            "en": "Your central pawn can take a rook. But your opponent holds a gold."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が次に金を打つと、あなたの玉が詰む升があります。タップしてください。",
+              "en": "On one square, your opponent's gold drop would mate you next move. Tap it."
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "と金に支えられて、玉の頭に金が来ます。次の一手で決めないと負けです。",
+              "en": "The gold would land on your king's head, supported by the tokin. You must finish now."
+            }
           }
         },
         {
-          "text": {
-            "ja": "歩を守り続けるのではなく、玉を飛車の筋から外して危険を減らしてください。",
-            "en": "Reduce the danger by moving the king off the rook’s file instead of trying to hold the pawn in place."
-          }
-        },
-        {
-          "moves": ["1i2i"],
+          "moves": [
+            "G*2b"
+          ],
           "ask": {
-            "ja": "歩を取られても王手にならないように備えます。一番下の段から離れずに玉を移してください。",
-            "en": "Prepare for the pawn to fall without exposing yourself to check. Move the king off the file while staying on the bottom rank."
+            "ja": "飛車は忘れてください。馬に支えられた升に金を打って、先に詰ませましょう。",
+            "en": "Forget the rook. Drop your gold on a square your horse supports, and mate first."
           },
           "text": {
-            "ja": "▲２九玉と移りました。飛車の筋はまだ歩に止められていますが、歩が取られても玉はその筋から外れています。",
-            "en": "▲２九玉 moves the king. The pawn still blocks the rook’s file, but the king is no longer on that file if the pawn is captured."
+            "ja": "先に詰ませました。どんなに大きな駒を取っても、玉が詰んだら負けです。詰みがあれば、それがいちばん。",
+            "en": "You mated first. No piece is big enough to make up for a mated king. If there is a mate, play it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5f5e",
+            "G*8h"
+          ],
+          "text": {
+            "ja": "飛車を取った瞬間に、あなたの玉が詰みました。取った飛車を使う番は来ません。",
+            "en": "You took the rook, and your king was mated at once. You never get to use it."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "もう一度、詰みが先",
+        "en": "Mate first, again"
+      },
+      "start": "ln3g2l/k1+P1gs3/p1pp1pp1p/1p7/2N1b4/2P1P2p1/PP1P1PP1P/1SG4K1/LN1+r3NL b Srbgsp 1",
+      "steps": [
+        {
+          "moves": [
+            "S*8c"
+          ],
+          "ask": {
+            "ja": "真ん中の歩で角が取れます。それより良い手はありませんか？桂の力を借りましょう。",
+            "en": "Your central pawn can take a bishop. Is there something better? Your knight can help."
+          },
+          "text": {
+            "ja": "詰みです。玉のまわりは自分の駒とあなたの駒でいっぱいで、動ける升がありません。",
+            "en": "Checkmate. Its own pieces and yours fill every square around the king."
           }
         },
         {
-          "moves": ["1b1f"],
           "text": {
-            "ja": "△１六飛で歩を取りました。先手玉は２九にいるため、飛車は王手になりません。攻めを続ける前に自玉の安全を作れば、相手の取りを強制手にさせずに済みます。",
-            "en": "△１六飛 captures the pawn. The attacker’s king is on ２九, so the rook does not give check. Securing your king before continuing the attack prevents the opponent’s capture from becoming a forcing move."
+            "ja": "相手は、打った銀を取ることもできません。",
+            "en": "Your opponent cannot take the silver either."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打った銀を支えている、あなたの駒をタップしてください。",
+              "en": "Tap your piece that supports the silver you dropped."
+            },
+            "squares": [
+              "7e"
+            ],
+            "done": {
+              "ja": "取れる駒を見つけても、まず詰みを探す。これを癖にしましょう。",
+              "en": "Even when you can take something, look for mate first. Make it a habit."
+            }
           }
         }
-      ]
+      ],
+      "variations": [],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "追いかけず、先回りする",
+        "en": "Do not chase, get there first"
+      },
+      "start": "ln4k1l/1b1g5/psppp2pp/1rs3G2/1p7/2PP1PPP1/PPS1PSN1P/1KGB3R1/LN5NL b G2P 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度の玉は、まだ広いところにいます。",
+            "en": "This king still has plenty of room."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が逃げられる升を、全部タップしてください。",
+              "en": "Tap every square the enemy king can escape to."
+            },
+            "squares": [
+              "2a",
+              "2b",
+              "3b",
+              "4a",
+              "4b"
+            ],
+            "done": {
+              "ja": "五つもあります。いま王手をしても、すきまから逃げられます。",
+              "en": "Five of them. If you give check now, it slips away."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3d3c",
+            "3a2a"
+          ],
+          "ask": {
+            "ja": "王手をせずに、盤の上の金で近づきます。前の三升をまとめてふさいでください。",
+            "en": "Move closer with the gold on the board, without a check. Close the three squares in front of the king."
+          },
+          "text": {
+            "ja": "玉は横へ動きましたが、前はもうふさがっています。",
+            "en": "The king stepped aside, but the way forward is already closed."
+          }
+        },
+        {
+          "moves": [
+            "G*2b"
+          ],
+          "ask": {
+            "ja": "持っている金で詰ませてください。",
+            "en": "Mate with the gold in your hand."
+          },
+          "text": {
+            "ja": "詰みです。玉の二つ前に駒を置くと、どこへ動いても頭に金が打てます。昔からの教えは「玉は包むように寄せよ」。追いかけるより、囲むほうが早いのです。",
+            "en": "Checkmate. With a piece two squares in front of the king, a gold on the head works wherever it goes. A shogi proverb says: wrap the king up, do not chase it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*4b",
+            "3a2a"
+          ],
+          "text": {
+            "ja": "急いで王手をすると、玉は反対側へ逃げます。持っていた金も使ってしまい、詰みがなくなりました。",
+            "en": "A hasty check drives the king to the other side. Your spare gold is gone, and so is the mate."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "もう一度、先回り",
+        "en": "Get there first, again"
+      },
+      "start": "ln1g3kl/1b7/pspp1p2p/1rs1p1P2/1p7/2P1P2P1/PPSPSPN1P/1KGBG2R1/LN5NL b G2P 1",
+      "steps": [
+        {
+          "moves": [
+            "3d3c+",
+            "2a3a"
+          ],
+          "ask": {
+            "ja": "金を打つのは最後です。その前に、玉の前の升をふさぐ駒を作ってください。",
+            "en": "The gold drop comes last. First, make a piece that closes the squares in front of the king."
+          },
+          "text": {
+            "ja": "歩が「と金」になって、玉の前をふさぎました。玉は横へ逃げるしかありません。",
+            "en": "Your pawn became a tokin and closed the squares in front. The king could only step aside."
+          }
+        },
+        {
+          "moves": [
+            "G*3b"
+          ],
+          "ask": {
+            "ja": "玉の頭に金を打って、決めてください。",
+            "en": "Drop the gold on the king's head and finish."
+          },
+          "text": {
+            "ja": "詰みです。王手をがまんした一手が、玉を捕まえました。逃げ道をふさいでから、王手。この順番です。",
+            "en": "Checkmate. The move without a check caught the king. Close the exits first, then give check."
+          }
+        }
+      ],
+      "variations": [],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "自分の玉を先に逃がす",
+        "en": "Move your own king in time"
+      },
+      "start": "ln1g3nl/1ks6/ppppp1ppp/9/1n3p3/P1P1P2P1/1P1P1PP1P/2K1G2R1/+b1SG3NL b RBSgsl 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の桂が、あなたの玉の近くをねらっています。相手の持ち駒は金、銀、香です。",
+            "en": "An enemy knight is aiming near your king. Your opponent holds a gold, a silver and a lance."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が次に駒を打って、あなたの玉を詰ませる升をタップしてください。",
+              "en": "Tap the square where your opponent's next drop would mate your king."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "玉の頭です。桂が支えているので、打たれた駒は取れません。",
+              "en": "Right on the king's head. The knight supports it, so you could not take the piece."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7h6h"
+          ],
+          "ask": {
+            "ja": "まだ王手ではありません。今のうちに、二枚の金のほうへ玉を一歩動かしてください。",
+            "en": "It is not check yet. While there is time, move your king one step toward your two golds."
+          },
+          "text": {
+            "ja": "頭をねらわれる前に、玉が金のそばへ逃げました。「玉の早逃げ八手の得」と言います。早く逃げれば、受けの手をたくさん省けます。",
+            "en": "Your king left before the attack landed. A proverb says an early king move is worth eight moves: it saves you many defending moves later."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2f2e",
+            "G*7g"
+          ],
+          "text": {
+            "ja": "気づかずに攻めを続けると、一手で詰まされます。",
+            "en": "Carry on attacking without noticing, and you are mated in one move."
+          }
+        }
+      ],
+      "side": "sente",
+      "kind": "position"
+    },
+    {
+      "title": {
+        "ja": "もう一度、早めに逃げる",
+        "en": "Leave early, again"
+      },
+      "start": "ln1g3nl/1ks1r1sb1/pppp1pppp/9/9/2P1S2P1/PP1PpPP1P/1BG3GR1/LNS1K2NL b Pg 1",
+      "steps": [
+        {
+          "moves": [
+            "5i6h"
+          ],
+          "ask": {
+            "ja": "相手は金を持ち、歩が玉のすぐ近くまで来ています。左の金のとなりへ、玉を上げて逃げてください。",
+            "en": "Your opponent holds a gold, and a pawn has come close to your king. Step up and stand beside your left gold."
+          },
+          "text": {
+            "ja": "歩の正面から外れて、金のそばに入りました。",
+            "en": "You left the pawn's file and joined your gold."
+          }
+        },
+        {
+          "text": {
+            "ja": "動かなければ、どこに金を打たれていたでしょうか。",
+            "en": "If you had not moved, where would the gold have landed?"
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "さっきの玉に、金を打たれたら詰んでいた升をタップしてください。",
+              "en": "Tap the square where the gold would have mated your king on its old square."
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "自分の番が来たら、まず自分の玉の頭を見る。それから攻めましょう。",
+              "en": "On your turn, look at your own king's head first. Then attack."
+            }
+          }
+        }
+      ],
+      "variations": [],
+      "side": "sente",
+      "kind": "position"
     }
   ]
 }

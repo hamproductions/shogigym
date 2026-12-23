@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from 'react'
 import type { Level } from '@/app/types'
 import type { TsumeAttempt } from '@/app/practice'
+import type { Text } from '@/data/strategies'
+import type { Side } from '@/utils/shogi'
 
 export type StepKind = 'tsume' | 'review' | 'opening' | 'lesson' | 'tesuji'
 export type Counts = Partial<Record<StepKind, number>>
-export type DayLog = { done: Counts; goals?: Counts; games?: number }
+export type DayIdea = { course: string; title: Text; text?: Text; sfen: string; side: Side; squares: string[] }
+export type DayLog = { done: Counts; goals?: Counts; games?: number; idea?: DayIdea & { kept?: boolean } }
 type Daily = { days: Record<string, DayLog>; seen: { day: string; keys: string[] } }
 
 export const STEP_ORDER: StepKind[] = ['tsume', 'review', 'opening', 'lesson', 'tesuji']
@@ -78,6 +81,12 @@ export function logGame(id: string) {
   if (!firstToday(`game#${id}`)) return
   const log = dayLog()
   update({ ...log, games: (log.games ?? 0) + 1 })
+}
+
+export function noteIdea(idea: DayIdea, kept: boolean) {
+  const log = dayLog()
+  if (!kept && log.idea?.kept) return
+  update({ ...log, idea: kept ? { ...idea, kept } : idea })
 }
 
 export const stepsOf = (goals: Counts = {}) => STEP_ORDER.filter((kind) => (goals[kind] ?? 0) > 0)

@@ -6,21 +6,21 @@
     "ルール"
   ],
   "title": {
-    "ja": "千日手と持将棋（入玉）",
-    "en": "Repetition and the impasse (entering king)"
+    "ja": "勝負がつかないとき",
+    "en": "When nobody wins"
   },
   "intro": {
-    "ja": "詰み以外で対局の行方が決まる場面には、玉の位置から始まるものと、指し手の履歴から始まるものがあります。入玉した局面で使う得点・宣言方式を先に見てから、局面の繰り返しと連続王手の判定を学びます。",
-    "en": "Some game outcomes depend on where the kings stand; others depend on the move history. Start with the scoring and declaration methods used after a king enters the far camp, then compare them with repetition and continuous-check rulings."
+    "ja": "同じ形をくり返すと、勝負は引き分けになります。玉が相手の陣地へ入ったときの決まりと合わせて、見分け方だけ覚えましょう。",
+    "en": "Repeating the same position leads to a draw. Learn to recognise that, and what happens when a king walks into the enemy camp."
   },
   "check": {
     "question": {
-      "ja": "両方の玉が敵陣に入ったら、自動的に持将棋の引き分けになりますか？",
-      "en": "Does the game automatically become a jishogi draw once both kings enter the far camps?"
+      "ja": "同じ局面が何度目に現れたら、千日手になりますか？",
+      "en": "How many times must the same position appear for a draw by repetition?"
     },
     "answer": {
-      "ja": "なりません。採用されている規定に応じて対局を続けたり、点数による宣言をしたり、双方が合意して持将棋にしたりします。",
-      "en": "No. The game may continue, end through a score-based declaration, or become a jishogi draw if both players agree under the rules in use."
+      "ja": "四度目です。盤の駒、持ち駒、次に指す人が全部同じとき、同じ局面と数えます。",
+      "en": "Four times. The pieces on the board, the pieces in hand and the player to move must all be the same."
     }
   },
   "references": [
@@ -52,325 +52,240 @@
   "chapters": [
     {
       "title": {
-        "ja": "入玉は終局ではなく玉の位置",
-        "en": "Entering the camp changes the king's location, not the result"
+        "ja": "千日手：同じ形が四度",
+        "en": "Repetition: the same position four times"
       },
       "side": "sente",
       "kind": "position",
-      "start": "9/9/9/5K3/9/3k5/9/9/9 b - 1",
+      "start": "4k4/1r7/9/9/9/9/9/7R1/4K4 b - 1",
       "steps": [
         {
           "text": {
-            "ja": "先手玉は４段目、後手玉は６段目にいます。先手側から見た敵陣は１〜３段目、後手側から見た敵陣は７〜９段目です。玉が相手側の陣地へ進み入ることを入玉と呼びます。",
-            "en": "Sente's king is on rank 4 and Gote's is on rank 6. The far camp for Sente is ranks 1–3; for Gote it is ranks 7–9. A king that advances into the opponent's camp has entered (nyugyoku)."
+            "ja": "どちらも手を変えたくないと、同じ形が何度も現れます。",
+            "en": "When neither player wants to change plans, the same position keeps coming back."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車を左へ動かしたあと、今と同じ形に戻すには、飛車をどのマスへ動かす？",
+              "en": "Suppose your rook moves left. To which square must it go to restore this position?"
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "今いるマスです。戻れば、同じ形がまた現れます。",
+              "en": "The square it is on now. Go back, and the position repeats."
+            }
           }
         },
         {
           "moves": [
-            "4d4c"
+            "2h3h",
+            "8b7b",
+            "3h2h",
+            "7b8b"
+          ],
+          "asks": {
+            "0": {
+              "ja": "まず、飛車を左隣へ動かそう。",
+              "en": "First move your rook one square to the left."
+            },
+            "2": {
+              "ja": "相手の飛車も隣へ動きました。あなたの飛車を元のマスへ戻そう。",
+              "en": "The enemy rook stepped aside too. Bring your rook back to where it was."
+            }
+          },
+          "text": {
+            "ja": "相手も戻り、最初と同じ局面が二度目になりました。盤も、持ち駒も、次に指す人も同じです。",
+            "en": "Your opponent went back as well. The first position is here for the second time: same board, same hands, same player to move."
+          }
+        },
+        {
+          "moves": [
+            "2h3h",
+            "8b7b",
+            "3h2h",
+            "7b8b",
+            "2h3h",
+            "8b7b",
+            "3h2h",
+            "7b8b"
+          ],
+          "asks": {
+            "6": {
+              "ja": "同じことをくり返し、三度目も過ぎました。もう一度、元のマスへ戻そう。",
+              "en": "You both repeated it, and the third time has passed. Go back once more."
+            }
+          },
+          "text": {
+            "ja": "同じ局面が四度目です。これが「千日手（せんにちて）」で、引き分けになります。",
+            "en": "The position has appeared four times. This is called sennichite, and the game is a draw."
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：同じ局面が四度で引き分け。公式戦では指し直す。",
+            "en": "Remember: the same position four times is a draw, and official games are then replayed."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "入玉：玉が敵陣に入る",
+        "en": "The king walks into the enemy camp"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/9/9/3K5/9/6k2/9/9/9 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "対局が長くなると、玉が相手の陣地へ逃げこむことがあります。",
+            "en": "In a long game a king sometimes escapes into the enemy camp."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉が、次の一手で敵陣に入れるマスを全部タップしよう。",
+              "en": "Tap every square where your king enters the enemy camp on its next move."
+            },
+            "squares": [
+              "5c",
+              "6c",
+              "7c"
+            ],
+            "done": {
+              "ja": "奥の三段が敵陣です。あと一歩でした。",
+              "en": "The far three ranks are the enemy camp, one step away."
+            }
+          }
+        },
+        {
+          "moves": [
+            "6d6c"
           ],
           "ask": {
-            "ja": "先手玉はあと一歩で敵陣に入れます。まっすぐ進んで入玉してください。",
-            "en": "Sente's king is one step from the far camp. Enter it by going straight ahead."
+            "ja": "まっすぐ進んで、敵陣に入ろう。",
+            "en": "Step straight ahead into the enemy camp."
           },
           "text": {
-            "ja": "先手玉は４三へ進み、敵陣に入りました。これだけで勝ちや引き分けが決まるわけではありません。",
-            "en": "Sente's king steps to 4c and enters its far camp. That move alone does not decide the game."
+            "ja": "玉が敵陣に入ることを「入玉（にゅうぎょく）」といいます。これだけでは勝ちになりません。",
+            "en": "A king in the enemy camp is called an entered king. That alone does not win the game."
           },
           "marks": {
-            "last": "4c",
-            "dashed": [
-              "9c",
-              "8c",
-              "7c",
-              "6c",
-              "5c",
-              "4c",
-              "3c",
-              "2c",
-              "1c"
-            ]
+            "last": "6c"
           }
         },
         {
           "moves": [
-            "6f6g"
-          ],
-          "text": {
-            "ja": "後手玉も６七へ進みました。両方の玉が相手側へ入った状態は相入玉です。ここからどの決着方式を使うかは、対局の規定で決まります。",
-            "en": "Gote's king also advances, to 6g. When both kings are in the opponent's camp, the position is mutual entry. The event rules determine how play can finish from here."
-          },
-          "marks": {
-            "last": "6g",
-            "dashed": [
-              "9g",
-              "8g",
-              "7g",
-              "6g",
-              "5g",
-              "4g",
-              "3g",
-              "2g",
-              "1g"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "点数と合意で決まる持将棋",
-        "en": "Jishogi depends on points and agreement"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "RBGGSS+N+L1/PP7/5K3/9/9/9/3k5/9/9 b RBP2g2s3n3l15p 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "入玉の点数計算では、王将・玉将は０点、飛車と角は各５点、それ以外は各１点です。成っても駒の種類に応じた点数は変わりません。",
-            "en": "For entering-king scoring, a king is worth 0, a rook or bishop 5, and every other piece 1. Promotion does not change a piece's value."
-          }
-        },
-        {
-          "text": {
-            "ja": "この独立した採点図では、先手の敵陣に玉以外の駒が10枚あります。飛車・角が各５点で10点、金二・銀二・成桂一・成香一・歩二で８点、計18点です。持駒の飛・角・歩は11点なので、宣言に使う点は29点です。成桂と成香も各１点で数えます。",
-            "en": "In this independently composed scoring position, Sente has ten non-king pieces in the far camp. The rook and bishop contribute 10 points; two golds, two silvers, a promoted knight, a promoted lance and two pawns contribute 8, totaling 18 on the board. The rook, bishop and pawn in hand add 11, making 29 eligible points. The promoted knight and lance still count as 1 each."
-          },
-          "marks": {
-            "boxes": [
-              "9a",
-              "8a",
-              "7a",
-              "6a",
-              "5a",
-              "4a",
-              "3a",
-              "2a",
-              "9b",
-              "8b"
-            ],
-            "dashed": [
-              "4c"
-            ]
-          }
-        },
-        {
-          "text": {
-            "ja": "持将棋は双方が引き分けに同意して成立します。24点法では、両方の玉が入玉していて、盤上と持ち駒を合わせた双方の点数がそれぞれ24点以上であることも条件です。どちらかが続行を望めば、合意による持将棋にはなりません。",
-            "en": "Jishogi is a draw by mutual agreement. Under the 24-point method, both kings must have entered and each player's pieces on the board and in hand must total at least 24 points. If either player wants to continue, the agreement is not made."
-          }
-        },
-        {
-          "text": {
-            "ja": "24点法には一方から申し出る宣言方式もあります。自分の手番で、玉が敵陣にいて王手ではなく、玉以外の自分の駒が敵陣に10枚以上あり、敵陣の駒と持ち駒だけで24点以上なら宣言できます。この点数は24〜30点なら引き分け、31点以上なら宣言者の勝ちです。",
-            "en": "The 24-point rules also have a unilateral declaration. On your turn, your king must be in the far camp and not in check; at least ten of your other pieces must be there, and your pieces in that camp plus your hand must score 24 or more. A declaration at 24–30 points is a draw; 31 or more wins."
-          }
-        },
-        {
-          "text": {
-            "ja": "別の宣言方式では先手28点、後手27点が勝ちの基準です。また一部の対局規定には、５筋の最奥へ玉が到達すると勝ちになるトライ方式があります。採用条件は同一ではないため、点数やトライを使うかは対局前に規定を確認します。",
-            "en": "Another declaration method sets a winning threshold of 28 points for Sente and 27 for Gote. Some rulesets also award a try win when a king reaches the farthest square on the 5-file. The methods differ, so check whether points or a try rule apply before play."
-          }
-        },
-        {
-          "text": {
-            "ja": "先手番で玉４三は敵陣にあり、王手でもなく、敵陣の駒10枚と29点を満たします。先手28点・後手27点の宣言方式なら先手の勝ちの条件です。24点の宣言方式なら29点は引き分けの範囲です。双方合意の24点法では、後手の持駒25点も含めて数え、方式の違いを混同しません。",
-            "en": "It is Sente's turn, its king on 4c is in the far camp and not checked, and it meets the ten-piece and 29-point conditions. Under the 28/27-point winning declaration method, Sente qualifies. Under the 24-point declaration method, 29 lies in the draw range. For mutually agreed 24-point jishogi, Gote's hand totals 25; keep the different scoring methods separate."
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 0,
-          "moves": [
-            "4c4d",
-            "6g6h"
-          ],
-          "text": {
-            "ja": "▲４四玉△６八玉の後も先手は29点を持ち、敵陣の駒も10枚ですが、先手玉が敵陣の外へ出ました。先手番に戻っても入玉宣言の玉の条件を満たしません。点数だけでは宣言できません。",
-            "en": "After K4d K6h, Sente still has 29 points and ten non-king camp pieces, but its king has left the far camp. Even with Sente to move again, the king condition fails. Points alone do not permit a declaration."
-          }
-        },
-        {
-          "from": 0,
-          "moves": [
-            "7a7b",
-            "6g6h",
-            "7b7c",
-            "6h6i",
-            "7c7d",
-            "6i6h"
-          ],
-          "text": {
-            "ja": "先手金が７一から７四へ出て、後手が玉を動かした比較順です。先手玉は敵陣に残り王手ではなく、敵陣と持駒の点は28点ありますが、敵陣の玉以外の駒は９枚へ減りました。先手28点の方式でも10枚の条件を満たさず、宣言できません。盤上全体では先手29点のままでも、宣言には敵陣と持駒だけを数えます。",
-            "en": "In this comparison Sente's gold travels from 7a to 7d while Gote moves its king. Sente's king remains in the camp and is not checked. Its camp plus hand score is 28, but only nine non-king pieces remain in the camp. The ten-piece condition fails even under the 28-point method. Sente still owns 29 points overall, but declaration scoring counts only camp pieces and the hand."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "局面が戻っても回数を数える",
-        "en": "A position can return without ending the game"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/9/9/9/4K4/9/9/9/9 b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "先手玉は５五、後手玉は５一です。駒台は空で、玉同士も離れているので、どちらも王手ではありません。現在の配置・持ち駒・次の手番を一つの局面として記録します。",
-            "en": "Sente's king is on 5e and Gote's on 5a. Both hands are empty and the kings are apart, so neither is checked. Record the board, pieces in hand and whose turn comes next as one position."
-          }
-        },
-        {
-          "moves": [
-            "5e4e",
-            "5a4a",
-            "4e5e",
-            "4a5a"
-          ],
-          "text": {
-            "ja": "玉がそれぞれ一歩ずつ動いて元の場所へ戻りました。盤面と持ち駒に加えて手番も先手に戻り、最初と同じ局面がもう一度現れています。",
-            "en": "Each king steps away once and returns. The board and hands match the start, and Sente is to move again, so the original position has appeared a second time."
-          },
-          "marks": {
-            "last": "5a"
-          }
-        },
-        {
-          "text": {
-            "ja": "一度戻っただけでは千日手になりません。四度目の出現で成立するため、同じ局面に戻った回数を指し手の記録で追います。駒の位置が同じでも、持ち駒や手番が違えば別の局面です。",
-            "en": "One return is not enough to settle the game. Sennichite is reached on the fourth occurrence, so count the matching states in the move record. An identical board with different hands or a different player to move is a different position."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "王手の履歴で結果が変わる",
-        "en": "The checking history can change the result"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "2k6/9/9/5B3/9/9/9/9/K8 w - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手玉７一は、４四の先手角から王手されています。この局面は王手を示す一場面にすぎず、これだけを見ても千日手かどうかは分かりません。",
-            "en": "Gote's king on 7a is checked by Sente's bishop on 4d. This is only one moment of check; the diagram alone cannot tell you whether a repetition has occurred."
-          },
-          "marks": {
-            "arrows": [
-              "4d7a"
-            ]
-          }
-        },
-        {
-          "moves": [
-            "7a8b",
-            "4d5e",
-            "8b7a",
-            "5e4d"
+            "3f3g",
+            "6c6b"
           ],
           "asks": {
             "1": {
-              "ja": "後手玉は８二へ逃げました。取られない離れた位置から、もう一度王手をかけるにはどう指しますか？",
-              "en": "Gote's king has escaped to 8b. How do you give check again from a safe distance?"
-            },
-            "3": {
-              "ja": "玉が７一へ戻りました。王手を続けると、最初に見た局面とどうなるでしょうか。確かめる手を指してください。",
-              "en": "The king is back on 7a. If you keep checking, how does the position compare with the first one? Play the move that shows it."
+              "ja": "相手の玉も、あなたの陣地に入りました。まっすぐ、もう一歩奥へ進もう。",
+              "en": "The enemy king has entered your camp too. Go one more step straight ahead."
             }
           },
           "text": {
-            "ja": "後手玉が８二へ逃げると、先手は角を５五へ動かして再び王手をかけます。玉が７一へ戻ると、角も４四へ戻って王手です。先手の手はすべて王手で、最初と同じ局面が二度目に現れました。",
-            "en": "Gote's king escapes to 8b, and Sente moves the bishop to 5e to check again. When the king returns to 7a, the bishop returns to 4d with check. Every Sente move was a check, and the starting position has appeared for the second time."
+            "ja": "多くの駒は前へ進むのが得意です。後ろへ回った玉は、とてもつかまえにくくなります。",
+            "en": "Most pieces are strongest going forward. A king that has slipped behind them is very hard to catch."
           },
           "marks": {
-            "last": "4d",
-            "arrows": [
-              "4d7a"
-            ]
+            "last": "6b"
           }
         },
         {
-          "moves": [
-            "7a8b",
-            "4d5e",
-            "8b7a",
-            "5e4d",
-            "7a8b",
-            "4d5e",
-            "8b7a"
-          ],
           "text": {
-            "ja": "同じ一巡を繰り返し、後手玉が７一へ戻りました。次に角を４四へ戻すと、連続王手のまま同一局面が四度目になります。",
-            "en": "The cycle repeats and Gote returns to 7a. Returning the bishop to 4d now would produce the fourth occurrence with uninterrupted Sente checks."
+            "ja": "覚えておこう：両方の玉が入ると、引き分けになることがある。",
+            "en": "Remember: when both kings get in, the game may end in a draw."
           }
-        },
-        {
-          "moves": [
-            "5e4d"
-          ],
-          "text": {
-            "ja": "同じ一巡をさらに二回たどると、最初の局面が四度目に現れます。その間ずっと先手は自分の手番のたびに王手をしていたので、通常の千日手の扱いにはならず、王手を続けた先手の反則負けです。",
-            "en": "Follow the same cycle twice more and the starting position appears for the fourth time. Sente gave check on every one of its turns throughout, so the ordinary repetition result does not apply: Sente, the side that kept checking, loses by foul."
-          },
-          "marks": {
-            "last": "4d",
-            "arrows": [
-              "4d7a"
-            ]
-          },
-          "kind": "deviation"
         }
-      ],
-      "variations": [
+      ]
+    },
+    {
+      "title": {
+        "ja": "もう少し詳しく",
+        "en": "The finer points"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "2k6/9/9/5B3/9/9/9/9/K7R w - 1",
+      "steps": [
         {
-          "from": 0,
-          "moves": [
-            "7a8a",
-            "4d3c",
-            "8a7a",
-            "3c4d"
-          ],
           "text": {
-            "ja": "比較として、最初の局面で後手玉が８一へ逃げる順です。▲３三角不成は王手ではなく、続く▲４四角不成で再び王手になって最初の局面へ戻ります。どちらも成らないので角のままです。この一巡には王手でない先手の手が一つ入っています。",
-            "en": "For comparison, Gote's king escapes to 8a from the starting position. Sente's B3c without promoting is not a check; the following B4d, again without promoting, checks and brings back the starting position. Neither move promotes, so the piece stays a bishop. This cycle includes one Sente move without check."
+            "ja": "ずっと王手をかけながら同じ局面を四度くり返すと、王手をかけた側の負けです。",
+            "en": "If one side repeats a position four times by checking on every move, the checking side loses."
           },
-          "steps": [
-            {
-              "moves": [
-                "7a8a",
-                "4d3c",
-                "8a7a",
-                "3c4d",
-                "7a8a",
-                "4d3c",
-                "8a7a",
-                "3c4d"
-              ],
-              "text": {
-                "ja": "この一巡をさらに二回たどると、最初の局面が四度目に現れます。王手でない手が混ざっているので連続王手の条件は成立せず、反則負けではなく通常の千日手です。",
-                "en": "Follow this cycle twice more and the starting position appears for the fourth time. Because a move without check is mixed in, the continuous-check condition is not met: this is an ordinary repetition, not a foul loss."
-              },
-              "marks": {
-                "last": "4d",
-                "arrows": [
-                  "4d7a"
-                ]
-              }
+          "marks": {
+            "arrows": [
+              "4d7a"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今、王手をかけている駒はどれ？",
+              "en": "Which piece is giving check now?"
             },
-            {
-              "text": {
-                "ja": "連続王手でない千日手は、規定に応じて引き分けや指し直しになります。公式戦では先後を入れ替えて再開し、残り時間を引き継ぐ方式があります。大会や対局サービスごとに扱いが違う場合は、その規定を優先します。",
-                "en": "A repetition without continuous check is handled as a draw or replay according to the rules in use. Some official matches restart with the players' sides swapped and their remaining time carried over. Follow the event or service rules when they specify a different procedure."
-              }
+            "squares": [
+              "4d"
+            ],
+            "done": {
+              "ja": "あなたの角です。くり返しすぎに注意しましょう。",
+              "en": "Your bishop. Be careful not to repeat this too often."
             }
+          }
+        },
+        {
+          "moves": [
+            "7a8b",
+            "4d5e"
           ],
-          "kind": "alt"
+          "asks": {
+            "1": {
+              "ja": "王が逃げました。同じ駒で、離れた所からもう一度王手をかけよう。",
+              "en": "The king moved away. Check again from a distance with the same piece."
+            }
+          },
+          "text": {
+            "ja": "王が戻り、角も戻れば、また同じ形です。四度目になる前に、別の手へ変えましょう。",
+            "en": "If the king goes back and the bishop follows, the position repeats. Change your move before the fourth time."
+          },
+          "marks": {
+            "arrows": [
+              "5e8b"
+            ]
+          }
+        },
+        {
+          "text": {
+            "ja": "両方の玉が敵陣に入ると、駒の点数で決めることがあります。よく使う基準は先手28点、後手27点です。",
+            "en": "With both kings in the enemy camps, points may decide. A common target is 28 for Sente and 27 for Gote."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "一枚で五点になる、あなたの大きな駒を二枚タップしよう。",
+              "en": "Tap the two big pieces of yours that count five points each."
+            },
+            "squares": [
+              "5e",
+              "1i"
+            ],
+            "done": {
+              "ja": "飛車と角は五点、ほかは一点。玉は数えません。",
+              "en": "Rook and bishop count five, other pieces one, and the king nothing."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：点数の決まりは大会やアプリで違うので、先に確かめる。",
+            "en": "Remember: point rules differ between events and apps, so check them first."
+          }
         }
       ]
     }

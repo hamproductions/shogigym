@@ -36,6 +36,7 @@ const sameParts = (text: string) =>
 
 const occurrences = (text: string, part: string) => {
   const indexes: number[] = []
+  if (!part) return indexes
   for (let index = text.indexOf(part); index >= 0; index = text.indexOf(part, index + 1)) indexes.push(index)
   return indexes
 }

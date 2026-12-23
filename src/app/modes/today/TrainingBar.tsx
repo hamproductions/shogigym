@@ -1,9 +1,12 @@
+import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { stepDone, streak } from '@/app/daily'
 import { Icon } from '@/app/icons'
 import { BarButton } from '@/app/stage/mode-bar.styles'
 import type { Training } from './useTraining'
+
+const DaySummary = lazy(() => import('./DaySummary').then((m) => ({ default: m.DaySummary })))
 
 const Step = styled('span', {
   base: {
@@ -43,6 +46,7 @@ export function TrainingSteps({ training }: { training: Training }) {
 
 export function TrainingControls({ training, onPlay }: { training: Training; onPlay: () => void }) {
   const { t } = useTranslation()
+  const [summary, setSummary] = useState(false)
   const { active, log, done, upcoming, finished } = training
   if (!active) return null
   const goal = log.goals?.[active] ?? 0
@@ -55,9 +59,19 @@ export function TrainingControls({ training, onPlay }: { training: Training; onP
       >
         {Math.min(goal, log.done[active] ?? 0)}/{goal}
       </styled.span>
-      <TextButton size="sm" variant={done ? 'primary' : 'ghost'} onClick={finished ? onPlay : training.advance}>
-        {finished ? t('today.play') : done ? t('today.nextStep', { step: t(`today.${upcoming!}`) }) : t('today.skip')}
+      <TextButton size="sm" variant={done ? 'primary' : 'ghost'} onClick={finished ? () => setSummary(true) : training.advance}>
+        {finished ? t('finish.day.open') : done ? t('today.nextStep', { step: t(`today.${upcoming!}`) }) : t('today.skip')}
       </TextButton>
+      {finished && (
+        <TextButton size="sm" variant="ghost" onClick={onPlay}>
+          {t('today.play')}
+        </TextButton>
+      )}
+      {summary && (
+        <Suspense fallback={null}>
+          <DaySummary training={training} onPlay={onPlay} onClose={() => setSummary(false)} />
+        </Suspense>
+      )}
     </>
   )
 }

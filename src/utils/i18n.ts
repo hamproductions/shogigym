@@ -4,7 +4,12 @@ import type { Lang } from '@/appearance/settings'
 import jaText from '@/locales/ja.json'
 import jaIdeas from '@/locales/ideas.ja.json'
 
-const ja = { ...jaText, ...jaIdeas }
+type Part = Record<'ja' | 'en', Record<string, unknown>>
+
+const parts = Object.values(import.meta.glob<Part>('../locales/parts/*.json', { eager: true, import: 'default' }))
+const partsIn = (lang: keyof Part): Record<string, unknown> => Object.assign({}, ...parts.map((part) => part[lang]))
+
+const ja = { ...jaText, ...jaIdeas, ...partsIn('ja') }
 
 export const SETTINGS_KEY = 'joseki-practice:settings:v1'
 
@@ -30,7 +35,11 @@ export const clientLang = (): Lang => savedLang() ?? navigatorLang()
 let english: Promise<ResourceKey> | null = null
 const loadEnglish = () => {
   if (!english) {
-    english = Promise.all([import('@/locales/en.json'), import('@/locales/ideas.en.json')]).then(([text, ideas]) => ({ ...text.default, ...ideas.default }))
+    english = Promise.all([import('@/locales/en.json'), import('@/locales/ideas.en.json')]).then(([text, ideas]) => ({
+      ...text.default,
+      ...ideas.default,
+      ...partsIn('en'),
+    }))
     english.catch(() => (english = null))
   }
   return english

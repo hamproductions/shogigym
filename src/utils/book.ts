@@ -2,10 +2,12 @@ import i18n from '@/utils/i18n'
 import { bookLookup } from './kifu'
 import { strategiesAt } from './catalog'
 import { COURSE_SIDES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
-import { COURSES, SETUPS, type Course, type JosekiMove, type JosekiNode, courseLoaded, loadedBookNodes, loadBookFor } from './model'
+import { COURSES, SETUPS, type Course, type JosekiMove, type JosekiNode, courseLoaded, loadedBookNodes, loadBookFor, sideToMove, walkNodes } from './model'
 import type { Side } from './shogi'
 import { openingMoves } from './openingBook'
 import { localizeSquares } from './notation'
+import { positionHash } from './positionHash'
+import { getCard, positionKey } from './srs'
 import lessonNotesEn from '@/data/lesson-notes-en.json'
 
 export type CourseNodes = Map<string, JosekiNode>
@@ -18,6 +20,69 @@ export const mainBranch = (node: JosekiNode | null | undefined) =>
   node?.branches.find((b) => b.kind === 'main' && b.child) ?? node?.branches.find((b) => b.kind !== 'deviation' && b.child)
 
 export const goodBranches = (node: JosekiNode | null | undefined) => node?.branches.filter((b) => b.kind !== 'deviation' && b.child) ?? []
+
+const REPLIES_KEY = 'joseki-practice:quiz-replies:v1'
+const UNSEEN_WEIGHT = 4
+const FAILED_WEIGHT = 2
+
+const replyKey = (node: JosekiNode, usi: string) => `${positionHash(node.sfen)}:${usi}`
+
+function seenReplies(): Record<string, Record<string, number>> {
+  try {
+    return JSON.parse(localStorage.getItem(REPLIES_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+function failedAfter(course: Course, reply: JosekiMove) {
+  let failed = false
+  if (reply.child)
+    walkNodes(reply.child, (node) => {
+      failed ||= sideToMove(node) === course.userSide && getCard(positionKey(node.sfen))?.lastCorrect === false
+    })
+  return failed
+}
+
+export function quizReply(course: Course, node: JosekiNode | undefined, random = Math.random): JosekiMove | undefined {
+  const replies = goodBranches(node)
+  if (!node || replies.length < 2) return mainBranch(node)
+  const seen = seenReplies()[course.id] ?? {}
+  const weights = replies.map((reply) => {
+    const times = seen[replyKey(node, reply.usi)] ?? 0
+    return (times ? 1 / times : UNSEEN_WEIGHT) + (failedAfter(course, reply) ? FAILED_WEIGHT : 0)
+  })
+  let at = random() * weights.reduce((sum, weight) => sum + weight, 0)
+  return replies.find((_, i) => (at -= weights[i]) <= 0) ?? replies[0]
+}
+
+export function rememberReply(course: Course, node: JosekiNode | undefined, usi: string) {
+  if (!node || goodBranches(node).length < 2) return
+  const all = seenReplies()
+  const key = replyKey(node, usi)
+  const seen = all[course.id] ?? {}
+  try {
+    localStorage.setItem(REPLIES_KEY, JSON.stringify({ ...all, [course.id]: { ...seen, [key]: (seen[key] ?? 0) + 1 } }))
+  } catch (error) {
+    console.warn('seen replies not persisted', error)
+  }
+}
+
+export function lineOf(course: Course, moves: readonly string[]) {
+  const steps: { node: JosekiNode; usi: string }[] = []
+  let node = course.root
+  let followed = true
+  for (;;) {
+    const at = steps.length
+    const answered: JosekiMove | undefined =
+      followed && sideToMove(node) !== course.userSide ? goodBranches(node).find((branch) => branch.usi === moves[at]) : undefined
+    const next: JosekiMove | undefined = answered ?? mainBranch(node)
+    if (!next?.child) return { steps, end: node }
+    followed &&= next.usi === moves[at]
+    steps.push({ node, usi: next.usi })
+    node = next.child
+  }
+}
 
 const nodesCache = new Map<string, CourseNodes>()
 

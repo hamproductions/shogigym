@@ -48,6 +48,7 @@ export type RawCourse = {
   source?: string
   goalFormation?: string
   goalLabel?: string
+  goalSfen?: string
   ideas?: Text[]
   root: JosekiNode
   mainLine?: string[]
@@ -150,7 +151,7 @@ function fill(raw: RawCourse, lesson = false) {
     if (course.baseId !== raw.id) return
     COURSES[at] = lesson
       ? { ...course, ...raw, mainLine: course.mainLine, file: course.file }
-      : { ...course, root: raw.root, source: raw.source, goalFormation: raw.goalFormation, goalLabel: raw.goalLabel, ideas: raw.ideas }
+      : { ...course, root: raw.root, source: raw.source, goalFormation: raw.goalFormation, goalLabel: raw.goalLabel, goalSfen: raw.goalSfen, ideas: raw.ideas }
   })
 }
 

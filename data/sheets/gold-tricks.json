@@ -1,0 +1,146 @@
+{
+  "id": "gold-tricks",
+  "order": 330,
+  "group": "tactics",
+  "title": {
+    "ja": "金でできること",
+    "en": "What a gold can do"
+  },
+  "remember": {
+    "ja": "金は最後の一手に残す",
+    "en": "Keep a gold in hand for the last move."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "ここを見る",
+        "en": "What to look for"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "頭金",
+            "en": "Gold on the head"
+          },
+          "text": {
+            "ja": "玉のすぐ前が空いていて、そこに自分の桂が利いている。金を打てば詰み。",
+            "en": "The square in front of the king is empty and your knight guards it. Drop the gold: mate."
+          },
+          "board": {
+            "sfen": "4k4/2s3g2/9/5N3/9/9/9/9/K8 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          }
+        },
+        {
+          "title": {
+            "ja": "尻金",
+            "en": "Gold from behind"
+          },
+          "text": {
+            "ja": "玉のうしろが空いていて、前は自分の駒が押さえている。うしろから打てば詰み。",
+            "en": "The square behind the king is empty and your pieces hold the front. Drop it behind: mate."
+          },
+          "board": {
+            "sfen": "9/kg7/1N7/PP7/9/9/9/9/K8 b G 1",
+            "crop": [
+              9,
+              1,
+              6,
+              4
+            ],
+            "arrows": [
+              "G*9a"
+            ],
+            "answer": "G*9a"
+          }
+        },
+        {
+          "title": {
+            "ja": "両取り",
+            "en": "Fork"
+          },
+          "text": {
+            "ja": "大事な駒が、金の横と斜め前にいる。金は前と横に強いので、両方に届く。",
+            "en": "Two big pieces, one beside the gold and one diagonally ahead. The gold reaches both."
+          },
+          "board": {
+            "sfen": "9/7k1/3r2pp1/5b3/3p5/9/1PP6/2G6/1K7 b G 1",
+            "crop": [
+              7,
+              2,
+              3,
+              6
+            ],
+            "arrows": [
+              "G*5d"
+            ],
+            "good": [
+              "6c",
+              "4d"
+            ],
+            "answer": "G*5d"
+          }
+        },
+        {
+          "title": {
+            "ja": "弱点は斜めうしろ",
+            "en": "Weak spot: back corners"
+          },
+          "text": {
+            "ja": "金は斜めうしろへ動けない。赤い二マスに来た駒は、金では取れない。",
+            "en": "A gold cannot move diagonally backwards. It cannot take a piece on the two red squares."
+          },
+          "board": {
+            "sfen": "9/7k1/6pp1/9/4G4/9/1PP6/2G6/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "dots": [
+              "5d",
+              "4d",
+              "6d",
+              "4e",
+              "6e",
+              "5f"
+            ],
+            "bad": [
+              "4f",
+              "6f"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "tesuji-gold",
+      "label": {
+        "ja": "金の手筋",
+        "en": "Gold techniques"
+      }
+    },
+    {
+      "kind": "tesuji",
+      "id": "頭金",
+      "label": {
+        "ja": "頭金を練習",
+        "en": "Practise: gold on the head"
+      }
+    }
+  ]
+}

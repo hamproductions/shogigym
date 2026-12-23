@@ -19,30 +19,13 @@ import { playSound } from '@/appearance/settings'
 import { freshScore, type LessonMode, type Score, type Tab } from '@/app/types'
 import { moveGloss } from '@/app/pieces'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
-import type { LessonFigure } from '@/utils/curriculum'
 import { figureMarks, type MentionMove } from './figureMarks'
+import { withoutAnswers } from './tasks/marks'
+import { useTask } from './tasks/useTask'
 
 const LESSON_GREEN = '#4f8a2a'
 
 type LessonDeps = { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; setSheetOpen: (open: boolean, height?: number) => void; compact: boolean }
-
-function withoutAnswer(figure: LessonFigure, usi: string): LessonFigure {
-  const marks = figure.marks
-  if (!marks) return figure
-  const target = usi.slice(2, 4)
-  const keep = (squares?: string[]) => squares?.filter((square) => square !== target)
-  return {
-    ...figure,
-    marks: {
-      ...marks,
-      last: marks.last === target ? undefined : marks.last,
-      arrows: marks.arrows?.filter((arrow) => arrow.slice(2, 4) !== target),
-      ghosts: keep(marks.ghosts),
-      boxes: keep(marks.boxes),
-      dashed: keep(marks.dashed),
-    },
-  }
-}
 
 export function useLesson(session: BoardSession, { mistakes, load, setTab, setSheetOpen, compact }: LessonDeps) {
   const { t, i18n } = useTranslation()
@@ -95,22 +78,34 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const { setSourceMarks } = session
   const readingPosition = `${course?.id}:${played.join(' ')}:${liveSfen}`
   const readingParts = (course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined)?.split('\n').filter(Boolean) ?? []
-  const readingIndex = reading.position === readingPosition ? Math.min(reading.index, Math.max(0, readingParts.length - 1)) : 0
   const guided = lessonMode === 'study' && !!course && !!setupOf(course)?.path
-  const readingComplete = !guided || readingIndex >= readingParts.length - 1
   const figures = node?.figures
-  const askedBranch = lessonMode === 'study' && readingComplete ? node?.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined
+  const aligned = guided && figures?.length === readingParts.length
+  const nextAsked = lessonMode === 'study' ? node?.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined
+  const readingCount = readingParts.length + (aligned && nextAsked && figures.at(-1)?.task ? 1 : 0)
+  const readingIndex = reading.position === readingPosition ? Math.min(reading.index, Math.max(0, readingCount - 1)) : 0
+  const figure = aligned ? figures[readingIndex] : undefined
+  const courseId = course?.id
+  const slot = useMemo(
+    () => (active && !preview && courseId && figure?.task ? { id: `${courseId}:${figure.id}`, courseId, task: figure.task } : null),
+    [active, preview, courseId, figure],
+  )
+  const task = useTask(session, slot)
+  const readingComplete = !task.blocking && (!guided || readingIndex >= readingCount - 1)
+  const askedBranch = readingComplete && !task.open ? nextAsked : undefined
   const asking = active && !preview && toMove === userSide && good.length > 0
   const offBook = active && !preview && !node
   const done = active && atEnd && !preview && !!node && node.branches.filter((b) => b.kind !== 'deviation').length === 0
-  const waitingForReply = active && lessonMode === 'study' && !asking && !done && !preview && !mistakes.mistake
+  const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !done && !preview && !mistakes.mistake
   const question = asking && askedBranch && !asks[answerKey] ? (i18n.language === 'ja' ? askedBranch.ask : (askedBranch.askEn ?? askedBranch.ask)) : undefined
   const questionOpen = !!question
+  const unread = guided && asking && !!nextAsked && !questionOpen && !asks[answerKey]
+  const secretUsi = questionOpen || unread ? nextAsked?.usi : undefined
   const titleNamesAnswer = (title: string) => {
-    const target = askedBranch && Square.newByUSI(askedBranch.usi.slice(2, 4))
+    const target = secretUsi && Square.newByUSI(secretUsi.slice(2, 4))
     return !!target && title.normalize('NFKC').includes(squareName(target))
   }
-  const visibleTitle = (title: string, fallback: string) => (questionOpen && titleNamesAnswer(title) ? fallback : title)
+  const visibleTitle = (title: string, fallback: string) => (titleNamesAnswer(title) ? fallback : title)
   const hidesAnswer = asking && lessonMode === 'quiz' && !showAnswer
   const lastBranch = useMemo(
     () =>
@@ -119,13 +114,15 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
         : undefined,
     [course, cursor, played, session.sfens, i18n.language],
   )
+  const untold = !!task.task && readingParts[readingIndex] === task.done
   const annotationText = [
-    guided ? readingParts[readingIndex] : course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined,
-    ...(!hidesAnswer && !questionOpen ? good.map((branch) => branch.note) : []),
+    guided ? (untold ? undefined : readingParts[readingIndex]) : course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined,
+    ...(!hidesAnswer && !secretUsi && !task.visible ? good.map((branch) => branch.note) : []),
     lastBranch?.note,
   ]
     .filter(Boolean)
     .join('\n')
+  const { visible: taskShown, decorate } = task
   useEffect(() => {
     if (!active) return
     if (hidesAnswer) return setSourceMarks(null)
@@ -133,16 +130,17 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     if (lastBranch && session.sfens[cursor - 1]) moves.push({ sfen: session.sfens[cursor - 1], usi: lastBranch.usi })
     const walk = (at: JosekiNode) => {
       for (const branch of at.branches) {
-        if (questionOpen && at === node && branch.usi === askedBranch?.usi) continue
+        if (at === node && branch.usi === secretUsi) continue
         moves.push({ sfen: at.sfen, usi: branch.usi })
         if (branch.child) walk(branch.child)
       }
     }
     if (node) walk(node)
     if (course && node !== course.root) walk(course.root)
-    const visible = questionOpen && askedBranch ? figures?.map((figure) => withoutAnswer(figure, askedBranch.usi)) : figures
-    const selected = guided && visible?.length === readingParts.length ? visible.slice(readingIndex, readingIndex + 1) : visible
-    setSourceMarks(selected || annotationText ? figureMarks(selected ?? [], liveSfen, cursor === 0, annotationText, moves) : null)
+    const visible = secretUsi ? figures?.map((figure) => withoutAnswers(figure, [secretUsi.slice(2, 4)])) : figures
+    const selected = guided && visible && visible.length === readingParts.length ? visible.slice(readingIndex, readingIndex + 1) : visible
+    const marks = selected || annotationText ? figureMarks(selected ?? [], liveSfen, cursor === 0, annotationText, moves) : null
+    setSourceMarks(marks && taskShown ? decorate(marks) : marks)
   }, [
     active,
     figures,
@@ -158,8 +156,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     readingParts.length,
     readingIndex,
     hidesAnswer,
-    questionOpen,
-    askedBranch,
+    secretUsi,
+    taskShown,
+    decorate,
   ])
   const quizTask = (() => {
     if (course?.quizPrompt) return i18n.language === 'ja' ? course.quizPrompt.ja : course.quizPrompt.en
@@ -173,7 +172,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     return moveGloss(liveSfen, usi) + (decline ? (i18n.language === 'ja' ? ' 成らずに指してください。' : ' Do not promote.') : '')
   })()
   const arrows: BoardArrow[] =
-    asking && !questionOpen && (lessonMode === 'study' || showAnswer) ? good.map((b) => ({ usi: b.usi, color: LESSON_GREEN, dashed: b.kind !== 'main' })) : []
+    asking && !secretUsi && !task.visible && (lessonMode === 'study' || showAnswer)
+      ? good.map((b) => ({ usi: b.usi, color: LESSON_GREEN, dashed: b.kind !== 'main' }))
+      : []
 
   const setupTitle = (target: Course) => {
     const setup = setupOf(target)
@@ -299,6 +300,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   const commit = (usi: string) => {
     if (!active || preview) return false
+    if (task.visible) {
+      task.commit(usi)
+      return true
+    }
     if (toMove !== userSide) {
       if (node?.branches.some((b) => b.usi === usi && b.kind !== 'deviation')) play(usi)
       else void previewTheirMove(usi)
@@ -311,8 +316,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     const answered = answeredHere.current.has(key)
     const shown = showAnswer || shownHere.current.has(key)
     const assisted = shown || missedHere.current.has(key)
-    if ((lessonMode === 'quiz' || question) && !answered && !(ok && assisted)) record(positionKey(liveSfen), ok, course?.id)
-    if (question && ok) {
+    if ((lessonMode === 'quiz' || secretUsi) && !answered && !(ok && assisted)) record(positionKey(liveSfen), ok, course?.id)
+    if (unread && !ok) setReading({ position: readingPosition, index: readingCount - 1 })
+    if (secretUsi && ok) {
       setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
       setFoundAt(cursor + 1)
     }
@@ -347,8 +353,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const instruction = () => {
     if (!course) return t('app.pickATechniqueOrAn')
     if (offBook) return t('app.offTheLessonLineGo')
-    if (done) return t('app.lineComplete')
+    if (done && !task.task) return t('app.lineComplete')
+    if (task.open) return task.miss ?? `${task.prompt} ${t('tasks.found', { found: task.found, total: task.task!.squares.length })}`
     if (questionOpen) return question!
+    if (task.task) return task.done
+    if (unread) return readingParts[readingIndex] ?? t('app.studyYourMove', { side: sideMark(userSide) })
     if (asking)
       return lessonMode === 'study'
         ? good[0]?.note
@@ -371,7 +380,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     },
     visibleTitle,
     question,
-    questionOpen,
+    questionOpen: !!secretUsi || task.open,
+    unread,
+    task,
+    untold,
     asks: Object.values(asks),
     justFound: foundAt !== null && (cursor === foundAt || cursor === foundAt + 1),
     hintQuestion: () => {
@@ -397,6 +409,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     mapOpen,
     setMapOpen,
     readingIndex,
+    readingCount,
     readingComplete,
     setReadingIndex: (index: number) => setReading({ position: readingPosition, index }),
     progress,

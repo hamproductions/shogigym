@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { InitialPositionSFEN } from 'tsshogi'
 import { scoreWinRate, usiPosition } from '@/utils/analysis'
 import { analyze, engineSupported, useEngineStatus } from '@/utils/engine'
-import { mainBranch, resolveAiStrategy, strategyReply, strip } from '@/utils/book'
+import { courseNodeAt, goodBranches, mainBranch, quizReply, rememberReply, resolveAiStrategy, strategyReply, strip } from '@/utils/book'
+import i18n from '@/utils/i18n'
+import { chooseOpponentMove, playsLikeHuman, usesSearch } from '@/utils/opponentMove'
 import { colorSide, otherSide, positionOf } from '@/utils/shogi'
 import { STRENGTH, type SparGame } from '@/appearance/settings'
+import { recordWin } from '@/data/opponents'
 import type { LessonMode } from '@/app/types'
 import type { AiEnd } from '@/app/modes/spar/useSpar'
 import type { BoardSession } from './useBoardSession'
@@ -29,8 +33,9 @@ export function useOpponent(
   }: { lessonMode: LessonMode; halted: boolean; sparGame: SparGame; pace: Pace; onAiEnd: (end: AiEnd) => void; hold?: boolean },
 ) {
   const { epoch } = useEngineStatus()
-  const { mode, course, nodes, atEnd, toMove, userSide, liveSfen, preview, play, gameOver, game, sfens } = session
+  const { mode, course, nodes, atEnd, cursor, toMove, userSide, liveSfen, preview, play, gameOver, game, sfens } = session
   const spar = mode === 'spar'
+  const quiz = mode === 'lesson' && lessonMode === 'quiz'
   const end = sfens.length - 1
   const endTurn = useMemo(() => colorSide(positionOf(sfens[end]).color), [sfens, end])
   const base = spar ? sfens[end] : liveSfen
@@ -52,24 +57,41 @@ export function useOpponent(
     const started = performance.now()
     const sharp = positionOf(base).checked || (!!prev && pieces(base) < pieces(prev))
     const landAt = (book: boolean) => started + paceRef.current({ book, sharp })
-    const book = mode === 'lesson' ? mainBranch(nodes?.get(strip(base))) : undefined
+    const book = (() => {
+      if (mode !== 'lesson') return undefined
+      if (!quiz || !course) return mainBranch(nodes?.get(strip(base)))
+      const node = courseNodeAt(course, game.moves.slice(0, cursor), base, i18n.language)
+      return goodBranches(node).find((branch) => branch.usi === game.moves[cursor]) ?? quizReply(course, node)
+    })()
     const run = async () => {
       if (book) return setPending({ key: base, usi: book.usi, note: book.note, source: 'book' })
-      const planned = spar && strategy ? await strategyReply(strategy, otherSide(userSide), base, game.moves.length) : undefined
+      const level = STRENGTH[sparGame.opponent]
+      const planned =
+        spar && strategy && game.moves.length < level.bookPlies ? await strategyReply(strategy, otherSide(userSide), base, game.moves.length) : undefined
       if (cancelled) return
       if (planned) return setPending({ key: base, usi: planned.usi, note: planned.note, source: 'book', until: landAt(true) })
-      if (mode === 'lesson' || !engineSupported()) return
-      const level = STRENGTH[sparGame.opponent]
-      const result = await analyze(usiPosition(base), { multipv: level.pickFrom, movetime: level.movetime, book: !!strategy, purpose: 'playing' })
+      const search = usesSearch(sparGame.opponent)
+      if (mode === 'lesson' || (search && !engineSupported())) return
+      const result = search
+        ? await analyze(usiPosition(base), {
+            multipv: level.pickFrom,
+            movetime: level.movetime,
+            book: !!strategy && !playsLikeHuman(sparGame.opponent),
+            purpose: 'playing',
+          })
+        : undefined
       if (cancelled) return
-      const top = result.candidates[0] ? scoreWinRate(result.candidates[0].score) : 0
-      const pool = result.candidates.filter((c) => top - scoreWinRate(c.score) <= level.maxLoss)
-      const pick = pool[Math.floor(Math.random() * pool.length)]?.move ?? result.bestmove
+      const best = result?.candidates[0]
+      const top = best ? scoreWinRate(best.score) : 0
+      const pick = chooseOpponentMove({ sfen: base, strength: sparGame.opponent, maxLoss: level.maxLoss, analysis: result, history: game.moves })
       const ply = game.moves.length
-      const lost = (sparGame.opponent === 'strong' || sparGame.opponent === 'max') && !!result.candidates[0] && top < HOPELESS
+      const lost = (sparGame.opponent === 'strong' || sparGame.opponent === 'max') && !!best && top < HOPELESS
       const { ply: seen, count } = hopeless.current
       hopeless.current = !lost ? { ply: -1, count: 0 } : seen === ply ? hopeless.current : { ply, count: seen === ply - 2 ? count + 1 : 1 }
-      if (pick === 'resign' || hopeless.current.count >= 3) return endAiRef.current('resign')
+      if (pick === 'resign' || hopeless.current.count >= 3) {
+        if (game.start === InitialPositionSFEN.STANDARD) recordWin(sparGame.opponent, ply)
+        return endAiRef.current('resign')
+      }
       if (pick === 'win') return endAiRef.current('declare')
       if (pick) setPending({ key: base, usi: pick, source: 'ai', until: landAt(false) })
     }
@@ -79,7 +101,41 @@ export function useOpponent(
     return () => {
       cancelled = true
     }
-  }, [mode, spar, atEnd, turn, userSide, base, nodes, course, sparGame.opponent, strategy, halted, gameOver, epoch, game.moves.length, prev, paceRef, endAiRef])
+  }, [
+    mode,
+    spar,
+    quiz,
+    atEnd,
+    cursor,
+    turn,
+    userSide,
+    base,
+    nodes,
+    course,
+    sparGame.opponent,
+    strategy,
+    halted,
+    gameOver,
+    epoch,
+    game.start,
+    game.moves,
+    prev,
+    paceRef,
+    endAiRef,
+  ])
+
+  const counted = useRef<unknown>(null)
+  useEffect(() => {
+    if (!quiz || !course || !atEnd || !cursor || counted.current === game) return
+    if (pending?.key !== sfens[cursor - 1] || pending.usi !== game.moves[cursor - 1]) return
+    counted.current = game
+    rememberReply(course, courseNodeAt(course, game.moves.slice(0, -1), sfens[cursor - 1]), pending.usi)
+  }, [quiz, course, atEnd, cursor, game, sfens, pending])
+
+  const won = spar && game.start === InitialPositionSFEN.STANDARD && atEnd && !preview && gameOver && turn !== userSide
+  useEffect(() => {
+    if (won) recordWin(sparGame.opponent, game.moves.length)
+  }, [won, sparGame.opponent, game.moves.length])
 
   const due = !halted && !gameOver && !preview && pending && pending.key === base && (mode === 'lesson' || spar) && turn !== userSide ? pending : null
   const reply = due && (atEnd || mode === 'lesson') ? due : null

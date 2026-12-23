@@ -1,4 +1,6 @@
 import { Position } from 'tsshogi'
+import { solveCollect } from '../../src/app/modes/lesson/tasks/collect'
+import type { LessonTask } from '../../src/utils/curriculum'
 
 export type Text = { ja: string; en: string }
 export type Marks = { last?: string; arrows?: string[]; ghosts?: string[]; boxes?: string[]; dashed?: string[] }
@@ -8,7 +10,8 @@ export type Step = {
   kind?: MoveKind
   ask?: Text
   asks?: Record<string, Text>
-  text: Text
+  text?: Text
+  task?: LessonTask
   marks?: Marks
   illustration?: { crop?: unknown; pieces?: unknown }
 }
@@ -27,7 +30,8 @@ export type Unit = {
   chapters: Chapter[]
 }
 export type Branch = { usi: string; kind: MoveKind; ask?: string; askEn?: string; child: Node }
-export type Node = { id: string; sfen: string; comment?: string; commentEn?: string; figures?: object[]; branches: Branch[] }
+export type Figure = { id: string; marks?: Marks; task?: LessonTask }
+export type Node = { id: string; sfen: string; comment?: string; commentEn?: string; figures?: Figure[]; branches: Branch[] }
 
 export const STARTPOS = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
 export const HANDICAPS = [
@@ -40,6 +44,14 @@ export const FREE_LICENSES = ['CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 4.0', 'CC0 
 
 export const questionsOf = (step: Step) => Object.entries({ ...(step.ask ? { 0: step.ask } : {}), ...step.asks })
 
+export const textOf = (step: Step): Text | undefined => step.text ?? step.task?.done
+
+const builtTask = (task: LessonTask, sfen: string): LessonTask => {
+  if (task.kind !== 'collect' || !Array.isArray(task.squares) || !task.squares.length || typeof task.piece !== 'string') return task
+  const line = solveCollect(sfen, task.piece, task.squares)
+  return typeof line === 'string' ? task : { ...task, line }
+}
+
 export const provenance = (unit: Unit) =>
   [
     'この講座のために書き下ろした解説と局面です。',
@@ -50,9 +62,17 @@ export function buildUnit(unit: Unit) {
   let ids = 0
   const node = (sfen: string): Node => ({ id: `n${ids++}`, sfen, branches: [] })
   const annotate = (target: Node, step: Step, figureId: string) => {
-    target.comment = target.comment ? `${target.comment}\n${step.text.ja}` : step.text.ja
-    target.commentEn = target.commentEn ? `${target.commentEn}\n${step.text.en}` : step.text.en
-    target.figures = [...(target.figures ?? []), { id: figureId, ...(step.marks ? { marks: step.marks } : {}), ...(step.illustration ?? {}) }]
+    const text = textOf(step)
+    if (!text) throw new Error(`Step without text ${figureId}`)
+    target.comment = target.comment ? `${target.comment}\n${text.ja}` : text.ja
+    target.commentEn = target.commentEn ? `${target.commentEn}\n${text.en}` : text.en
+    const figure: Figure = {
+      id: figureId,
+      ...(step.marks ? { marks: step.marks } : {}),
+      ...(step.illustration ?? {}),
+      ...(step.task ? { task: builtTask(step.task, target.sfen) } : {}),
+    }
+    target.figures = [...(target.figures ?? []), figure]
   }
   const play = (from: Node, moves: string[], kind: MoveKind, where: string) => {
     if (!['main', 'alt', 'deviation'].includes(kind)) throw new Error(`Invalid move kind ${where}: ${kind}`)

@@ -8,10 +8,12 @@ const YOURS = '#4f8a2a'
 const NONE: string[] = []
 
 export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours = NONE) {
-  const { game, cursor, flipped, setGame, setCursor, setFlipped, setSourceMarks } = useSession()
+  const { mode, course, game, cursor, flipped, setGame, setCursor, setFlipped, setSourceMarks } = useSession()
   const [opened] = useState({ game, cursor, flipped })
   const board = useRef<Game | null>(null)
+  const free = mode === 'lesson' && !course
   useEffect(() => {
+    if (!free) return
     const shown = { start: sfen, moves: [] }
     const marks = {
       at: sfen.split(' ')[0],
@@ -24,7 +26,7 @@ export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours 
     setFlipped(side === 'gote')
     setSourceMarks(marks)
     return () => setSourceMarks((current) => (current === marks ? null : current))
-  }, [sfen, side, theirs, yours, setGame, setCursor, setFlipped, setSourceMarks])
+  }, [free, sfen, side, theirs, yours, setGame, setCursor, setFlipped, setSourceMarks])
   useEffect(
     () => () => {
       let shown = false

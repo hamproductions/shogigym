@@ -1,23 +1,26 @@
 {
   "id": "rules-checkmate",
   "order": 50,
-  "path": ["はじめての将棋", "ルール"],
+  "path": [
+    "はじめての将棋",
+    "ルール"
+  ],
   "title": {
-    "ja": "王手と詰み、勝ち負け",
-    "en": "Check, checkmate and how games end"
+    "ja": "王手と詰み",
+    "en": "Check and checkmate"
   },
   "intro": {
-    "ja": "王手がかかったら、次の一手で玉の安全を取り戻します。まず攻めの線を盤上で追い、次に詰みを返し手の有無で判定します。最後に、玉を取らずに勝敗が決まる仕組みを確かめます。",
-    "en": "When your king is checked, your next move must restore its safety. Trace the attack across the board, decide whether any legal reply remains, then see how a game can be decided without capturing the king."
+    "ja": "王をねらう、王手から逃れる、逃げ道をなくす。勝ち負けを決める三つのことを、両方の立場で試します。",
+    "en": "Threaten the king, escape a threat, close every way out. Try the three things that decide a game, from both sides of the board."
   },
   "check": {
     "question": {
-      "ja": "王手を受けた側の次の一手に必要なことは何ですか？",
-      "en": "What must the defender's next move accomplish after a check?"
+      "ja": "王手をかけられました。助かる方法を三つ言えますか？",
+      "en": "You are in check. Can you name the three ways to save your king?"
     },
     "answer": {
-      "ja": "手を終えたときに自分の玉が攻められていない状態にします。王手や詰みを声に出して宣言する決まりはないので、盤面を見て自分で判断します。",
-      "en": "The move must leave your king safe when it is complete. Players do not have to announce check or checkmate aloud, so each player must read the position for themselves."
+      "ja": "逃げる、ねらっている駒を取る、間に駒を入れる。どれもできなければ詰みです。",
+      "en": "Move away, take the attacker, or put a piece in between. If none of them works, it is checkmate."
     }
   },
   "references": [
@@ -43,125 +46,377 @@
   "chapters": [
     {
       "title": {
-        "ja": "攻めの線を引いて、玉を逃がす",
-        "en": "Trace the attack, then find safety"
+        "ja": "王手をかける",
+        "en": "Give check"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/9/9/9/9/9/9/1R7/K8 b - 1",
+      "start": "4k4/9/1P7/9/9/9/9/1R7/8K b - 1",
       "steps": [
         {
           "text": {
-            "ja": "後手玉は５一、先手の飛車は８八です。二つは別の筋にあるため、まだ玉への攻めは届いていません。飛車の通り道を変えると何が起きるかを見ます。",
-            "en": "Gote's king is on 5a and Sente's rook is on 8h. They are on different files, so the king is not under attack yet. Watch what changes when the rook changes files."
-          }
-        },
-        {
-          "moves": ["8h5h"],
-          "ask": {
-            "ja": "玉と同じ縦の筋に入り、間に何もない形で玉をねらう手はどれですか？",
-            "en": "Which move brings your attacker onto the same file as the king, with nothing in between?"
+            "ja": "次に王を取れる形にする手を「王手」といいます。",
+            "en": "A move that threatens to take the king next is called check."
           },
-          "text": {
-            "ja": "飛車を５八へ移しました。５筋が玉までまっすぐ通り、次の手で玉を取れる配置になりました。これが王手です。",
-            "en": "The rook moves to 5h. Its file now runs clear to the king, creating a threat to capture it next turn: check."
-          },
-          "marks": {
-            "arrows": ["5h5a"]
-          }
-        },
-        {
-          "moves": ["5a4a"],
-          "text": {
-            "ja": "後手玉は４一へ移って、飛車の筋から外れました。王手への応手は、指し終わった局面で玉への攻めがなくなっている必要があります。",
-            "en": "The king steps to 4a, outside the rook's file. A reply to check is valid only if the resulting position leaves the king unattacked."
-          },
-          "marks": {
-            "last": "4a"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ja": "返し手を数えて詰みを見分ける",
-        "en": "Count the replies before calling mate"
-      },
-      "side": "sente",
-      "kind": "position",
-      "start": "4k4/8R/5G3/9/9/9/9/9/8K b - 1",
-      "steps": [
-        {
-          "text": {
-            "ja": "後手玉は５一、先手の金は４三、飛車は１二にいます。金を一手動かして王手を作り、そのあと後手に残る合法手を調べます。",
-            "en": "Gote's king is on 5a; Sente has a gold on 4c and a rook on 1b. Move the gold to give check, then examine every legal reply available to Gote."
-          }
-        },
-        {
-          "moves": ["4c5b"],
-          "ask": {
-            "ja": "飛車の横の利きに守られながら、玉の左右の逃げ道をどちらも押さえる王手はどれですか？",
-            "en": "Which check is protected along the rank by your rook and also covers the escape squares on both sides of the king?"
-          },
-          "text": {
-            "ja": "金を５二へ進めると王手です。玉の４一・６一・４二・６二は金の利きに入り、５二の金を玉で取ろうとしても、１二の飛車が横から守っています。ほかに後手の駒はありません。安全な応手が一つもないので、この王手は詰みです。",
-            "en": "The gold advances to 5b and checks the king. Its reach covers 4a, 6a, 4b and 6b. The king cannot capture the gold on 5b because the rook on 1b protects it, and Gote has no other pieces. With no safe legal reply, the check is mate."
-          },
-          "marks": {
-            "arrows": ["1b5b"],
-            "boxes": ["4a", "6a", "4b", "6b"],
-            "last": "5b"
-          }
-        }
-      ],
-      "variations": [
-        {
-          "from": 0,
-          "moves": ["4c4b"],
-          "text": {
-            "ja": "金を４二へ進めても王手になりますが、これは詰みではありません。王の逃げ道が残っているか、次の手で確かめましょう。",
-            "en": "Moving the gold to 4b also gives check, but that alone does not make it mate. Check whether the king still has a safe square."
-          },
-          "steps": [
-            {
-              "moves": ["5a6a"],
-              "text": {
-                "ja": "玉は６一へ逃げられます。王手がかかっていても、合法な応手が一つあれば詰みではありません。",
-                "en": "The king escapes to 6a. A position with check is not mate when even one legal reply remains."
-              },
-              "marks": {
-                "last": "6a"
-              }
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車がどこへ動けば、まっすぐ王をねらえる？",
+              "en": "Where can the rook go to aim straight at the king?"
+            },
+            "squares": [
+              "5h"
+            ],
+            "done": {
+              "ja": "王と同じ縦の列です。間に駒がないので届きます。",
+              "en": "The king’s own file, or column. Nothing stands in between."
             }
-          ]
+          }
+        },
+        {
+          "moves": [
+            "8h5h"
+          ],
+          "ask": {
+            "ja": "王手をかけよう。",
+            "en": "Give check."
+          },
+          "text": {
+            "ja": "王手です。声に出して言う決まりはありません。",
+            "en": "That is check. You do not have to say it out loud."
+          },
+          "marks": {
+            "arrows": [
+              "5h5a"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "5a4a",
+            "5h4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "王が隣へ逃げました。安全な場所から、もう一度王手をかけよう。",
+              "en": "The king stepped aside. Give check again from a safe distance."
+            }
+          },
+          "text": {
+            "ja": "まだ逃げ道があるので、王は何度でも逃げられます。",
+            "en": "The king still has room, so it can keep running."
+          },
+          "marks": {
+            "arrows": [
+              "4h4a"
+            ]
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：王手だけでは勝ちにならない。",
+            "en": "Remember: a check alone does not win."
+          }
         }
       ]
     },
     {
       "title": {
-        "ja": "玉を取る前に勝敗が決まる",
-        "en": "The result comes before a capture"
+        "ja": "王手から逃れる三つの方法",
+        "en": "Three ways out of check"
       },
       "side": "sente",
       "kind": "position",
-      "start": "4k4/4G3R/9/9/9/9/9/9/8K w - 2",
+      "start": "4k4/9/9/4r4/9/9/1B7/4K4/9 b P 1",
       "steps": [
         {
           "text": {
-            "ja": "金の王手を受けた後手番ですが、玉に安全な応手はありません。詰みが成立した局面で先手の勝ちとなり、実際に玉を盤から取る手は指しません。",
-            "en": "It is Gote's turn under the gold's check, and no safe reply exists. Sente wins when this checkmate position is reached; the king is not captured afterward."
+            "ja": "今度は、あなたの玉が王手をかけられています。",
+            "en": "This time your own king is in check."
+          },
+          "marks": {
+            "arrows": [
+              "5d5h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "一つ目は「逃げる」。玉が逃げられるマスを全部タップしよう。",
+              "en": "First way: move away. Tap every square your king can escape to."
+            },
+            "squares": [
+              "4g",
+              "6g",
+              "4h",
+              "6h",
+              "4i",
+              "6i"
+            ],
+            "done": {
+              "ja": "飛車がねらう縦の列から外れれば安全です。",
+              "en": "Any square off the rook’s file is safe."
+            }
           }
         },
         {
           "text": {
-            "ja": "対局は詰みより前に、負けを認めた側の投了で終わることもあります。王手を告げる声も必要ありません。勝敗は宣言の声ではなく、成立した手と局面で決まります。",
-            "en": "A game may end earlier when a player resigns after deciding to concede. No spoken call is required for check either; the moves and resulting position determine the outcome."
+            "ja": "二つ目は「間に入れる」。持ち駒の歩を使います。",
+            "en": "Second way: put something in between. Use the pawn in your hand."
+          },
+          "marks": {
+            "arrows": [
+              "5d5h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩を打って王手を止められるマスを全部タップしよう。",
+              "en": "Tap every square where dropping the pawn stops the check."
+            },
+            "squares": [
+              "5e",
+              "5f",
+              "5g"
+            ],
+            "done": {
+              "ja": "飛車は駒を飛び越えられないので、ここで止まります。",
+              "en": "A rook cannot jump, so the pawn stops it."
+            }
           }
         },
         {
           "text": {
-            "ja": "反則をした場合や、持ち時間を使い切った場合も負けになります。同じ局面の繰り返しや入玉には詰みとは別の判定があるため、それぞれのルールで扱います。",
-            "en": "A foul or running out of time can also lose a game. Repeated positions and entering the opponent's camp have their own procedures, separate from checkmate."
+            "ja": "三つ目は「取る」。王手をかけている駒がいなくなれば安全です。",
+            "en": "Third way: take the attacker. With it gone, the king is safe."
+          },
+          "marks": {
+            "arrows": [
+              "5d5h"
+            ]
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あの飛車を取れる、あなたの駒はどれ？",
+              "en": "Which of your pieces can take that rook?"
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "角の斜めの道が、飛車まで通っています。",
+              "en": "The bishop’s diagonal runs all the way to the rook."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8g5d"
+          ],
+          "ask": {
+            "ja": "三つのうち、一番得をする方法を選ぼう。",
+            "en": "Of the three ways, play the one that gains the most."
+          },
+          "text": {
+            "ja": "王手が消え、飛車も手に入りました。",
+            "en": "The check is gone, and you won a rook."
+          },
+          "marks": {
+            "last": "5d"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：王手には、逃げる、取る、間に入れる。",
+            "en": "Remember: move away, take it, or block it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "逃げ道があるか、ないか",
+        "en": "Is there a way out?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7k1/6G2/6S2/9/9/9/9/9/6K2 w - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたの金が王手をかけています。今は相手の番です。",
+            "en": "Your gold is giving check, and it is your opponent’s turn."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "王が逃げられるマスを全部タップしよう。",
+              "en": "Tap every square the king can escape to."
+            },
+            "squares": [
+              "1a",
+              "1b"
+            ],
+            "done": {
+              "ja": "二か所あります。だから、まだ詰みではありません。",
+              "en": "There are two, so this is not checkmate yet."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2a1a",
+            "3b2b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "王がすみへ逃げました。さっき王手をかけていた駒で、逃げ道をなくそう。",
+              "en": "The king ran into the corner. Use the piece that gave check before and leave it no way out."
+            }
+          },
+          "text": {
+            "ja": "詰みです。王は動けず、金を取ることもできません。",
+            "en": "Checkmate. The king cannot move and cannot take the gold."
+          },
+          "marks": {
+            "last": "2b"
+          }
+        },
+        {
+          "text": {
+            "ja": "王が金を取れないのには理由があります。",
+            "en": "There is a reason why the king cannot take the gold."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金を後ろから支えている駒はどれ？",
+              "en": "Which piece backs up the gold?"
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "この銀です。王が金を取ると、銀に取られてしまいます。",
+              "en": "This silver. If the king took the gold, the silver would take the king."
+            }
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：逃げる、取る、間に入れる。全部だめなら詰み。",
+            "en": "Remember: no escape, no capture, no block means checkmate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "空いている逃げ道をふさぐ",
+        "en": "Close the last exits"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k2/9/1+R4G2/9/9/9/9/9/6K2 b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "まだ王手はかかっていません。まず、王の周りを調べます。",
+            "en": "There is no check yet. First, study the squares around the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の番なら、王はどこへ動ける？全部タップしよう。",
+              "en": "If it were their turn, where could the king go? Tap every square."
+            },
+            "squares": [
+              "2a",
+              "4a"
+            ],
+            "done": {
+              "ja": "前の三マスは金が見張っています。残るのは左右だけです。",
+              "en": "Your gold watches the three squares in front. Only the two sides are open."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8c8a"
+          ],
+          "ask": {
+            "ja": "左右の逃げ道を、一度にふさぐ王手は？",
+            "en": "Which check closes both side exits at once?"
+          },
+          "text": {
+            "ja": "一番奥の段を龍が見張り、詰みになりました。",
+            "en": "The dragon guards the whole back rank. Checkmate."
+          },
+          "marks": {
+            "arrows": [
+              "8a3a"
+            ]
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：王手の前に、逃げ道を数える。",
+            "en": "Remember: count the exits before you give check."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "対局の終わり方",
+        "en": "How a game ends"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "2k6/9/9/3N5/9/9/9/9/6K2 b G 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あと一手で勝ちです。桂が、王の前のマスを見張っています。",
+            "en": "You are one move from winning. Your knight watches the square in front of the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "金をどこに打てば詰みになる？",
+              "en": "Where do you drop the gold for checkmate?"
+            },
+            "squares": [
+              "7b"
+            ],
+            "done": {
+              "ja": "王の真ん前。桂に守られ、左右の逃げ道もふさぎます。",
+              "en": "Right in front of the king: the knight protects it, and both sides are covered."
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*7b"
+          ],
+          "ask": {
+            "ja": "勝ちを決めよう。",
+            "en": "Finish the game."
+          },
+          "text": {
+            "ja": "詰んだところで対局は終わりです。王を取る手は指しません。",
+            "en": "The game ends at checkmate. The king itself is never taken."
+          },
+          "marks": {
+            "last": "7b"
+          }
+        },
+        {
+          "text": {
+            "ja": "覚えておこう：「負けました」と言う投了、時間切れ、反則でも対局は終わる。",
+            "en": "Remember: a game also ends when a player resigns, runs out of time or makes an illegal move."
           }
         }
       ]

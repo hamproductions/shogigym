@@ -53,12 +53,12 @@ function dropGroundPath(s: SceneState, mesh: THREE.Object3D, from: THREE.Vector3
 const scenePiece = (s: SceneState, type: PieceType, color: Color, seed?: number) =>
   pieceMesh(type, color, seed, pieceSegments(), undefined, preparePieceEnvironment(s.renderer, false))
 
-const board3 = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
+const placement = (sfen: string) => sfen.replace(/ [bw] (\S+).*/, ' $1')
 
 function playedMove(prev: ImmutablePosition, position: ImmutablePosition, usi: string) {
   const next = prev.clone()
   const move = next.createMoveByUSI(usi)
-  return move && next.doMove(move) && board3(next.sfen) === board3(position.sfen) ? move : null
+  return move && next.doMove(move) && placement(next.sfen) === placement(position.sfen) ? move : null
 }
 
 function avatarMove(

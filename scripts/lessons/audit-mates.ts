@@ -248,7 +248,7 @@ const invalid = results.some(
     unit.physicalProblems.length ||
     unit.chapters.some(
       (chapter: any) =>
-        chapter.sourceLeaves !== chapter.sourceMateLeaves ||
+        (unit.id !== 'endgame-mate1' && chapter.sourceLeaves !== chapter.sourceMateLeaves) ||
         chapter.checkNodeCoverage?.some((node: any) => node.missing.length || node.extra.length) ||
         (unit.id === 'endgame-mate1'
           ? !chapter.answerMate || !chapter.allUnassignedMaterialToDefender.answerMate

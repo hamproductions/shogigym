@@ -1,0 +1,277 @@
+{
+  "id": "mate-with-gold",
+  "order": 390,
+  "group": "mates",
+  "title": {
+    "ja": "金で詰ます形",
+    "en": "Mates with a gold"
+  },
+  "remember": {
+    "ja": "金を打つマスに、もう一枚の支え",
+    "en": "Drop the gold where another piece guards it."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "金を打つ場所",
+        "en": "Where the gold goes"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "前から",
+            "en": "From the front"
+          },
+          "text": {
+            "ja": "玉のすぐ前に打つ。歩が支えているので玉は取れず、横も斜めも金が押さえて詰み。",
+            "en": "Right in front of the king. The pawn guards it, and the gold covers every exit: mate."
+          },
+          "board": {
+            "sfen": "4k4/9/4P4/9/9/9/9/9/K8 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          }
+        },
+        {
+          "title": {
+            "ja": "横から",
+            "en": "From the side"
+          },
+          "text": {
+            "ja": "玉が端にいる。真横の支えのあるマスに打つと、うしろも前も通れず詰み。",
+            "en": "The king is on the edge. Drop it right beside the king on a guarded square: mate."
+          },
+          "board": {
+            "sfen": "9/8k/7P1/8P/9/9/9/9/1K7 b G 1",
+            "crop": [
+              4,
+              1,
+              1,
+              4
+            ],
+            "arrows": [
+              "G*2b"
+            ],
+            "answer": "G*2b"
+          }
+        },
+        {
+          "title": {
+            "ja": "うしろから",
+            "en": "From behind"
+          },
+          "text": {
+            "ja": "玉の前は歩が、うしろは竜の横の利きが押さえている。うしろに打って詰み。",
+            "en": "A pawn holds the front and the dragon guards the back rank. Drop it behind: mate."
+          },
+          "board": {
+            "sfen": "5+R3/7gk/7p1/8P/9/9/9/9/K8 b G 1",
+            "crop": [
+              4,
+              1,
+              1,
+              4
+            ],
+            "arrows": [
+              "G*1a"
+            ],
+            "answer": "G*1a"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "支える駒はどれでもよい",
+        "en": "Any piece can be the support"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "金が支える",
+            "en": "A gold supports"
+          },
+          "text": {
+            "ja": "金が二枚あれば、下の金が上の金を守る。玉の横も斜めもふさがって詰み。",
+            "en": "With two golds, the lower one guards the upper one, and every exit is covered: mate."
+          },
+          "board": {
+            "sfen": "4k4/9/4G4/9/9/9/9/9/K8 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          }
+        },
+        {
+          "title": {
+            "ja": "銀が支える",
+            "en": "A silver supports"
+          },
+          "text": {
+            "ja": "銀の斜め前も支えになる。玉の頭に銀が利いていれば詰み。",
+            "en": "A silver guards diagonally ahead as well. If it reaches the king’s head, it is mate."
+          },
+          "board": {
+            "sfen": "3nk4/9/5S3/9/9/9/9/9/1K7 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          }
+        },
+        {
+          "title": {
+            "ja": "桂が支える",
+            "en": "A knight supports"
+          },
+          "text": {
+            "ja": "離れた桂も支えになる。桂の跳び先が玉の頭なら、金を打って詰み。",
+            "en": "A knight supports from a distance. If it could jump to the king’s head, the gold is mate."
+          },
+          "board": {
+            "sfen": "2n1k1s2/9/9/3N5/9/9/9/9/1K7 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              4
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          }
+        },
+        {
+          "title": {
+            "ja": "角が支える",
+            "en": "A bishop supports"
+          },
+          "text": {
+            "ja": "遠くの角の線が玉の頭に届いている。金を打てば詰み。",
+            "en": "A far bishop’s diagonal reaches the king’s head. Drop the gold there: mate."
+          },
+          "board": {
+            "sfen": "4g1k2/9/9/9/3B5/9/9/9/1K7 b G 1",
+            "crop": [
+              6,
+              1,
+              2,
+              5
+            ],
+            "arrows": [
+              "G*3b"
+            ],
+            "answer": "G*3b"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": {
+        "ja": "惜しい形",
+        "en": "Close, but not mate"
+      },
+      "pairs": [
+        {
+          "good": {
+            "title": {
+              "ja": "支えがある",
+              "en": "With support"
+            },
+            "text": {
+              "ja": "歩が金を守っている。玉は金を取れないので詰み。",
+              "en": "The pawn guards the gold, so the king cannot take it: mate."
+            },
+            "tone": "good",
+            "board": {
+              "sfen": "4k4/4G4/4P4/9/9/9/9/9/K8 w - 1",
+              "crop": [
+                7,
+                1,
+                3,
+                4
+              ]
+            }
+          },
+          "bad": {
+            "title": {
+              "ja": "支えがない",
+              "en": "No support"
+            },
+            "text": {
+              "ja": "金を守る駒がない。玉に金を取られてしまう。",
+              "en": "Nothing guards the gold. The king takes it."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "4k4/4G4/9/4P4/9/9/9/9/K8 w - 1",
+              "crop": [
+                7,
+                1,
+                3,
+                4
+              ],
+              "theirs": [
+                "5a5b"
+              ],
+              "bad": [
+                "5b"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "lesson",
+      "id": "tesuji-gold",
+      "label": {
+        "ja": "金の手筋",
+        "en": "Gold techniques"
+      }
+    },
+    {
+      "kind": "tesuji",
+      "id": "頭金",
+      "label": {
+        "ja": "頭金を練習",
+        "en": "Practise: gold on the head"
+      }
+    },
+    {
+      "kind": "tsume",
+      "id": "1",
+      "label": {
+        "ja": "1手詰を解く",
+        "en": "Solve mate in 1"
+      }
+    }
+  ]
+}

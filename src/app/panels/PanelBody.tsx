@@ -37,7 +37,11 @@ import { PasteGame } from '@/app/modes/analyze/PasteGame'
 import type { GameReviewFlow } from '@/app/modes/analyze/useReview'
 import { KifuNotes } from '@/app/modes/analyze/KifuNotes'
 import { ReviewPane } from '@/app/modes/drill/ReviewPane'
+import { PlayOutCard } from '@/app/modes/lesson/finish/PlayOutCard'
 import { LessonPane } from '@/app/modes/lesson/LessonPane'
+import type { LearnActions } from '@/app/modes/lesson/LearnPage'
+import { SheetRecall } from '@/features/sheets/SheetRecall'
+import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
 import { TesujiPane } from '@/app/modes/tesuji/TesujiPane'
 import { TsumePane } from '@/app/modes/tsume/TsumePane'
 import { ComingUp } from './ComingUp'
@@ -45,6 +49,7 @@ import { CoachPane } from './CoachPane'
 import { EnginePane } from './EnginePane'
 import { EvalGraph } from './EvalGraph'
 import { FlowPane } from './FlowPane'
+import { LookUp } from './LookUp'
 import { Marks } from '@/app/ui/SideMark'
 
 const LessonMap = lazy(() => import('@/components/Flowchart').then((m) => ({ default: m.LessonMap })))
@@ -60,6 +65,9 @@ export type PanelModel = {
   drill: Drill
   tsume: Tsume
   tesuji: TesujiTrainer
+  recall: SheetRecaller
+  learn: LearnActions
+  onSheet: (id: string) => void
   spar: Spar
   watch: Watch
   analyze: AnalyzeGames
@@ -137,10 +145,11 @@ function EngineSection({ model }: { model: PanelModel }) {
 function CoachSection({ model }: { model: PanelModel }) {
   const { t } = useTranslation()
   const { mode, game, cursor, sfens, assist, preview } = useSession()
-  const { tesuji, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack, analyzeMoves } = model
+  const { tesuji, recall, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack, analyzeMoves } = model
   return (
     <>
-      {mode === 'tesuji' && tesuji.drill && (
+      {mode === 'tesuji' && recall.active && <SheetRecall recall={recall} onBack={model.onSheet} />}
+      {mode === 'tesuji' && !recall.active && tesuji.drill && (
         <TesujiPane trainer={tesuji} drill={tesuji.drill} replaying={!!mistakes.mistake && mistakes.previewing} onBack={onBack} />
       )}
       {mode === 'tsume' && tsume.tsume && <TsumePane trainer={tsume} tsume={tsume.tsume} banner={!!mistakes.mistake && !!preview} onBack={onBack} />}
@@ -152,8 +161,11 @@ function CoachSection({ model }: { model: PanelModel }) {
           mistakeOk={!!mistakes.mistake && !mistakeIsBad(mistakes.mistake)}
           onOpenGame={(g) => analyze.reviewSlot(g, analyzeMoves)}
           onReturn={drill.origin ? () => model.onReturnTo(drill.origin!) : undefined}
+          onSheet={model.onSheet}
         />
       )}
+      {mode === 'spar' && <PlayOutCard spar={spar} />}
+      {isGameMode(mode) && <LookUp />}
       {mode === 'view' && <Note>{t('watch.description')}</Note>}
       {mode === 'analyze' && !game.moves.length && <PasteGame onImport={analyze.importGame} />}
       {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
@@ -245,7 +257,6 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
   const { lesson, tsume, drill, mistakes, evaluation, level, reply, bookLast, onBack } = model
   const [choice, choose] = useGameChoice(model.analyze)
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
-  const endRate = lesson.done && evaluation.evalSente ? (userSide === 'sente' ? evaluation.senteRate : 1 - evaluation.senteRate) : null
   const report = (
     <GameReport
       key={game.start}
@@ -313,7 +324,8 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
             reply={reply}
             onPlayReply={play}
             lastNote={bookLast?.branch.note}
-            endRate={endRate}
+            onPlayOut={model.spar.playOut}
+            learn={model.learn}
             onBack={onBack}
           />
         )}

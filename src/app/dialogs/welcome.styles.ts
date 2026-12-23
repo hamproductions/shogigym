@@ -39,3 +39,7 @@ export const WelcomeHint = styled('span', {
   base: { fontSize: 'xs', opacity: '0.85' },
   variants: { primary: { true: { opacity: '1' } } },
 })
+
+export const WelcomeLabel = styled('span', {
+  base: { display: 'block', mb: '1.5', fontSize: 'sm', fontWeight: 'bold' },
+})
