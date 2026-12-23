@@ -225,13 +225,13 @@ export default {
                 moves: '1c1d 6f5e 5d5e 7g5e',
                 notes: {
                   0: '△１四歩と端に応じました。攻められた所を、つい守りたくなります。',
-                  1: '▲同銀と、先に取られました。',
+                  1: '▲５五銀と、先に取られました。',
                   2: '△同歩と取り返します。',
                   3: '▲同角。先手の角が中央に出て、こちらの得はなくなりました。',
                 },
                 notesEn: {
                   0: '△1四歩 answers on the edge. It is tempting to respond where you are attacked.',
-                  1: '▲同銀 takes first.',
+                  1: '▲5五銀 takes first.',
                   2: '△同歩 recaptures.',
                   3: '▲同角. Sente’s bishop reaches the center and Gote’s advantage is gone.',
                 },

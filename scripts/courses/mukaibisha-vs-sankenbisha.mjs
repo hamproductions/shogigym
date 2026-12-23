@@ -118,10 +118,10 @@ export default {
                       0: '▲1六歩 makes an escape square for the king and waits. A clash on 8e now would lose, because only the rook could take back.',
                     },
                     asks: {
-                      0: '今８筋でぶつけると、取り返せるのは飛車だけです。攻めを待ち、玉を安全にする一手を選んでください。',
+                      0: '今８筋でぶつけると、取り返せるのは飛車だけです。攻めを待ち、端に玉の逃げ道を作ってください。',
                     },
                     asksEn: {
-                      0: 'If you clash on the eighth file now, only your rook can take back. Wait with a move that makes your king safer.',
+                      0: 'If you clash on the eighth file now, only your rook can take back. Wait, and give your king a way out at the edge.',
                     },
                     branches: [
                       {
@@ -176,7 +176,7 @@ export default {
                                   5: '△同飛。後手は飛車を取りました。',
                                   6: '▲同桂。最後に取ったのは先手です。飛車どうしの交換になり、桂も前線へ跳ねました。',
                                   7: '△８二飛。後手は持った飛車をすぐ打って、８筋を守りました。',
-                                  8: '▲８四歩。８五の桂と６六の角が後ろにいる歩です。次に▲８三歩成と飛車に当てる狙いがあります。',
+                                  8: '▲８四歩。６六の角が後ろで支えています。打ったばかりの飛車の前をふさぎ、敵陣のすぐ前に攻めの足場ができました。',
                                 },
                                 notesEn: {
                                   0: '▲5八金左 brings the stray gold to the king. After a rook trade, a rook dropped behind Sente’s lines will find no gold to take.',
@@ -187,7 +187,7 @@ export default {
                                   5: '△同飛 takes the rook.',
                                   6: '▲同桂. Sente captured last. The rooks are traded, and the knight has jumped to the front.',
                                   7: '△8二飛 drops Gote’s new rook at once to guard the eighth file.',
-                                  8: '▲8四歩 has the knight on 8e and the bishop on 6f behind it. The threat is ▲8三歩成, hitting the rook.',
+                                  8: '▲8四歩 is supported by the bishop on 6f. It shuts in the rook Gote dropped and gives Sente a foothold right in front of the camp.',
                                 },
                                 asks: {
                                   0: '飛車を交換すると、後手も飛車を打てるようになります。その前に、離れている守りの駒を玉へ寄せてください。',
@@ -204,9 +204,9 @@ export default {
                                   8: 'Gote dropped the rook to defend. Trouble it with your cheapest piece.',
                                 },
                                 comment:
-                                  '数えてから仕掛けたので、最後に取ったのは先手でした。次は▲８三歩成と飛車を追います。もし後手の桂が７三にいたら、８五に届く駒が同じ数になるので、もう一度数え直します。',
+                                  '数えてから仕掛けたので、最後に取ったのは先手でした。次は持ち駒の飛車を後手陣へ打ちます。もし後手の桂が７三にいたら、８五に届く駒が同じ数になるので、もう一度数え直します。',
                                 commentEn:
-                                  'Sente counted first, so Sente captured last. Next, chase the dropped rook with ▲8三歩成. If Gote’s knight had been on 7c, both sides would have two pieces reaching 8e, and the count would start again.',
+                                  'Sente counted first, so Sente captured last. Next, drop the captured rook into Gote’s camp. If Gote’s knight had been on 7c, both sides would have two pieces reaching 8e, and the count would start again.',
                               },
                               {
                                 kind: 'deviation',
@@ -423,12 +423,12 @@ export default {
         },
         asks: {
           1: '角を取られました。あとで攻めに使いたい駒を、取り返しながら前へ進めてください。',
-          3: '後手の角は二か所で成ろうとしています。片方はもう守られています。守りのないほうを探して受けてください。',
+          3: '後手の角は二か所で成ろうとしています。守りのないほうを、金は動かさず、８七も一緒に守れる形で受けてください。',
           5: '角が飛び込んできました。その升を守っていた駒を思い出してください。',
         },
         asksEn: {
           1: 'Your bishop was taken. Take back with the piece you want in the attack later, so that it moves forward for free.',
-          3: 'The bishop wants to promote in two places. One of them is already protected. Find the other one and guard it.',
+          3: 'The bishop wants to promote in two places. One of them is already protected. Guard the other without moving a gold, and cover 8g with the same piece.',
           5: 'The bishop has jumped in. Remember which of your pieces was guarding that square.',
         },
         comment: '角を丸ごと得しました。次は予定どおり飛車を８八へ回します。二か所を狙われたら、守りのないほうだけを受ければ間に合います。',

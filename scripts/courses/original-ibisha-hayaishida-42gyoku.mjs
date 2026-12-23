@@ -9,8 +9,8 @@ export default {
   source:
     '早い７五歩に対する４二玉と、通常の石田流に対する中央の配置を独立して構成。新ペタショック定跡（MIT）で序盤候補を照合し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '後手は玉を３二に囲い、６筋の接触から飛車を交換した。先に打った飛車で桂を取り、７五の竜が攻めと守りの両方に働く。先手も飛車を持っているので、自陣の穴に気を配る。',
-  goalLabel: '飛車を交換し、先に両取りを打って竜を中央に戻す',
+    '後手は玉を３二に囲い、６筋の接触から飛車を交換した。先に打った飛車で桂を取り、７五の龍が攻めと守りの両方に働く。先手も飛車を持っているので、自陣の穴に気を配る。',
+  goalLabel: '飛車を交換し、先に両取りを打って龍を中央に戻す',
   ideas: [
     {
       ja: '角道が開いたまま相手が攻めの歩を急いだら、角を打って王手する筋を狙っています。飛車の前の歩を伸ばす前に、玉を一つずらして王手の斜線から外します。',
@@ -173,9 +173,9 @@ export default {
                               1: '▲同歩。飛車は取り返されましたが、歩が前へ出たので８七に穴が空きました。',
                               2: '△８七飛。穴に打って、角と桂を同時に狙います。角には守りがなく、桂を守るのはその角だけです。',
                               3: '▲７九角。角は逃げましたが、桂を守る駒がいなくなりました。',
-                              4: '△７七飛成。残った桂を取り、竜を作ります。竜は飛車に、斜め一升ずつの動きを足した駒です。',
-                              5: '▲６八角。竜を追い払いにきました。',
-                              6: '△７五竜。逃げながら歩も取ります。中央の竜は、攻めにも自陣の守りにも使えます。',
+                              4: '△７七飛成。残った桂を取り、龍を作ります。龍は飛車に、斜め一升ずつの動きを足した駒です。',
+                              5: '▲６八角。龍を追い払いにきました。',
+                              6: '△７五龍。逃げながら歩も取ります。中央の龍は、攻めにも自陣の守りにも使えます。',
                             },
                             notesEn: {
                               0: '△同飛. Gote’s castle is ready, so a fight with rooks in hand is welcome. Running away would lose the knight on 8a.',
@@ -184,7 +184,7 @@ export default {
                               3: '▲7九角 saves the bishop, and now nothing protects the knight.',
                               4: '△7七飛成 takes the knight and makes a dragon, a promoted rook that can also step one square diagonally.',
                               5: '▲6八角 tries to chase the dragon away.',
-                              6: '△7五竜 escapes and takes a pawn. In the center, the dragon helps in both attack and defense.',
+                              6: '△7五龍 escapes and takes a pawn. In the center, the dragon helps in both attack and defense.',
                             },
                             asks: {
                               0: '飛車どうしがぶつかりました。玉の安全さを比べ、逃げたら後ろの駒がどうなるかも考えてください。',
@@ -199,19 +199,19 @@ export default {
                               6: 'Your promoted piece is being chased. Gain something while you move it to a place with a wide view.',
                             },
                             comment:
-                              '桂と歩を得して、竜が中央にいます。先手も飛車を持っているので、次に▲８二飛などと打たれます。△６六歩で攻めを続けながら、８一の桂と玉の周りにも目を配ってください。',
+                              '桂と歩を得して、龍が中央にいます。先手も飛車を持っているので、次に▲８二飛などと打たれます。△６六歩で攻めを続けながら、８一の桂と玉の周りにも目を配ってください。',
                             commentEn:
                               'Gote has won a knight and a pawn, and the dragon stands in the center. Sente holds a rook too, so expect a drop such as ▲8二飛. Continue the attack with △6六歩 while keeping an eye on the knight on 8a and the king.',
                           },
                           {
                             kind: 'deviation',
                             moves: '8b9b 8f8a+',
-                            punishNote: '△９二飛と逃げると、▲８一飛成と桂を取られて竜を作られます。８一の桂を守っていたのは、逃げた飛車でした。',
+                            punishNote: '△９二飛と逃げると、▲８一飛成と桂を取られて龍を作られます。８一の桂を守っていたのは、逃げた飛車でした。',
                             punishNoteEn:
                               'After △9二飛, ▲8一飛成 takes the knight and makes a dragon. The rook that ran away was the piece protecting that knight.',
                             notes: {
                               0: '△９二飛。飛車は助かりますが、後ろにいた桂が置き去りです。',
-                              1: '▲８一飛成。桂を取った竜が、９二の飛車にも当たっています。',
+                              1: '▲８一飛成。桂を取った龍が、９二の飛車にも当たっています。',
                             },
                             notesEn: {
                               0: '△9二飛 saves the rook but leaves the knight behind.',
@@ -391,7 +391,7 @@ export default {
               2: '▲同歩。歩で取るしかありません。',
               3: '△同飛。飛車が前へ出ました。次に△８七飛成と入る狙いです。',
               4: '▲３八玉。先手は玉を急ぎましたが、８七は守られていません。',
-              5: '△８七飛成。竜を作り、７八の飛車と８八の角に当てます。',
+              5: '△８七飛成。龍を作り、７八の飛車と８八の角に当てます。',
             },
             notesEn: {
               0: '▲4八玉 is a natural castling move, but the eighth file is left open. The rook needed to go to 7f first.',
@@ -412,9 +412,9 @@ export default {
               5: 'Sente did not defend. Enter the camp and turn into something stronger.',
             },
             comment:
-              '序盤で竜ができました。先手の飛車と角は、竜から逃げるので手いっぱいです。次に△８三竜と自陣へ引いておけば、竜を取られる心配がなく、ゆっくり得を広げられます。',
+              '序盤で龍ができました。先手の飛車と角は、龍から逃げるので手いっぱいです。次に△８三龍と自陣へ引いておけば、龍を取られる心配がなく、ゆっくり得を広げられます。',
             commentEn:
-              'Gote already has a dragon, and Sente’s rook and bishop are busy running from it. Pulling it back with △8三竜 next keeps it safe, and Gote can build on the lead slowly.',
+              'Gote already has a dragon, and Sente’s rook and bishop are busy running from it. Pulling it back with △8三龍 next keeps it safe, and Gote can build on the lead slowly.',
           },
         ],
       },

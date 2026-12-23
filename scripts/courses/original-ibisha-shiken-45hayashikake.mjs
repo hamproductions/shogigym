@@ -9,7 +9,7 @@ export default {
   source:
     '４五歩早仕掛けの標準的な角道を開く構想と、歩打ちで銀を動かす交換の考え方から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '先手が４五歩で接触し、後手が取った場合に角を交換する。比較枝では歩４五の打ち直しと銀・桂の交換を切り分ける。角交換後に銀が引いた枝では、竜２二と角７七で３三の桂を狙う形を確かめる。',
+    '先手が４五歩で接触し、後手が取った場合に角を交換する。比較枝では歩４五の打ち直しと銀・桂の交換を切り分ける。角交換後に銀が引いた枝では、龍２二と角７七で３三の桂を狙う形を確かめる。',
   goalLabel: '４筋の歩を動かしたあとの角道を読む',
   ideas: [
     {
@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'ln1g4l/1ks1gr3/ppp2sn1p/3pp1pR1/5p3/2P1P1P2/PP1PS3P/2KGGS3/LN5NL w BPb2p 1',
   rootComment:
-    '四間飛車に対して、４筋の歩を４五へ突き、角道を開いて攻める急戦です。歩を取られれば角交換から飛車先を突破する狙い、取られなければ４四で取り合う狙いがあります。角、銀、桂が続けて交換されるので、取り返しが終わるまで数えてから次の攻めを選んでください。',
+    '四間飛車に対して、４筋の歩を４五へ突き、角道を開いて早く攻める「急戦」です。歩を取られれば角交換から飛車先を突破する狙い、取られなければ４四で取り合う狙いがあります。角、銀、桂が続けて交換されるので、取り返しが終わるまで数えてから次の攻めを選んでください。',
   rootCommentEn:
     'Against Fourth File Rook, push a pawn to 4e and open the bishop’s diagonal. If Gote takes, Sente trades bishops and breaks through on the rook’s file; if not, Sente exchanges on 4d. Bishops, silvers and knights may come off in a row, so count until the recaptures end before choosing the next attack.',
   line: {
@@ -67,7 +67,7 @@ export default {
               8: '▲５八金で中央を守り、４七にも利かせます。４筋で戦うための準備です。',
               10: '▲６八銀で左銀を攻めの中心へ運び始めます。',
               12: '▲５七銀で中央に銀を加えます。４六にも進めるので、４五の歩を突いたあとの応援ができます。',
-              14: '▲６八金寄で玉の横を固めます。開戦の前に、囲いへ使う最後の一手です。',
+              14: '▲６八金上で玉の横を固めます。開戦の前に、囲いへ使う最後の一手です。',
               16: '▲３六歩で３七を空け、桂が跳ねて４五を支える道を作ります。',
               18: '▲４六歩で、次の４五歩を用意します。５七の銀と５八の金がいるので、４筋を開いても受けがききます。',
               19: '△４三銀で４四の歩を支えました。',
@@ -82,7 +82,7 @@ export default {
               8: '▲5八金 guards the center and 4g, preparing for a fight on the fourth file.',
               10: '▲6八銀 starts the left silver toward the center.',
               12: '▲5七銀 brings a silver to the center. It can go to 4f to support the pawn once it reaches 4e.',
-              14: '▲6八金寄 closes up beside the king, the last castling move before the fight.',
+              14: '▲6八金上 closes up beside the king, the last castling move before the fight.',
               16: '▲3六歩 vacates 3g so the knight can jump there and support 4e.',
               18: '▲4六歩 prepares the push to 4e. The silver on 5g and gold on 5h make opening this file safe enough.',
               19: '△4三銀 supports the pawn on 4d.',
@@ -176,6 +176,23 @@ export default {
                         branches: [
                           {
                             kind: 'main',
+                            moves: 'B*3c 2d2e 3c9i+',
+                            notes: {
+                              0: '△３三角打。隣の飛車と、斜線の先にある９九の香に同時に当たります。',
+                              1: '▲２五飛と桂を取りながら逃げますが、香までは守れません。',
+                              2: '△９九角成で香を取られ、馬も作られました。',
+                            },
+                            notesEn: {
+                              0: '△3三角打 attacks the rook beside it and the lance on 9i at the far end of the diagonal.',
+                              1: '▲2五飛 saves the rook and takes the knight, but the lance cannot be saved too.',
+                              2: '△9九角成 takes the lance and makes a horse.',
+                            },
+                            comment: '桂は取れましたが、香を渡して馬まで作られました。先に桂を取っておけば、飛車は当たりを避けた場所にいました。',
+                            commentEn:
+                              'Sente got the knight but lost a lance and allowed a horse. Taking the knight at once would have moved the rook out of danger first.',
+                          },
+                          {
+                            kind: 'alt',
                             moves: '4c4d',
                             notes: {
                               0: '△４四銀で３三を守る準備をします。銀４四は後ろ斜めの３三にも利きます。',
@@ -200,51 +217,7 @@ export default {
                                   0: '▲2五飛. The knight can still be taken. Even a move late, do not miss an unprotected piece.',
                                 },
                               },
-                              {
-                                kind: 'deviation',
-                                moves: '9g9f B*3c 2d2c+ 4b2b 2c2b 3c2b R*2a',
-                                punishNote: 'もう一手待つと△３三角打で飛車に当てられます。帰り道は桂がふさいでいるので、飛車交換を避けられません。',
-                                punishNoteEn:
-                                  'After one more waiting move, △3三角打 attacks the rook. The knight blocks its way home, so Sente cannot avoid a rook trade.',
-                                notes: {
-                                  0: '▲９六歩でまた桂を取り逃しました。後手は一手ごとに守りを固めています。',
-                                  1: '△３三角打は銀４四に守られ、２二を角が守ります。',
-                                  2: '▲２三飛成で角３三の当たりから外れます。桂２五がいるため、２八へは引けません。',
-                                  3: '△２二飛で飛車をぶつけます。角３三が取り返しを用意し、その角も銀４四が守ります。',
-                                  4: '▲同竜に△同角で飛車交換です。双方に飛車の持ち駒が入りました。',
-                                  6: '▲２一飛打で、交換した飛車を盤上へ戻します。後手の角２二に当たりますが、後手にも飛車の持ち駒があります。',
-                                },
-                                notesEn: {
-                                  0: '▲9六歩 misses the knight once more, while Gote strengthens the defense with every move.',
-                                  1: '△3三角打 is protected by silver 4d and guards 2b.',
-                                  2: '▲2三飛成 escapes the bishop attack. Knight 2e prevents a retreat through that square to 2h.',
-                                  3: '△2二飛 offers a rook exchange, with bishop 3c ready to recapture and silver 4d protecting that bishop.',
-                                  4: '▲同竜 and △同角 exchange rooks, giving each side a rook in hand.',
-                                  6: '▲2一飛打 returns the exchanged rook to the board and attacks the bishop on 2b. Gote still has a rook in hand too.',
-                                },
-                                comment:
-                                  '飛車を交換して後手の角に当てましたが、桂は取れないままです。後手も飛車を持っています。守りのない駒は、見つけたときにすぐ取ります。',
-                                commentEn:
-                                  'The rooks were traded and Sente attacks the bishop, but the knight was never won, and Gote holds a rook too. Take an unprotected piece as soon as you see it.',
-                              },
                             ],
-                          },
-                          {
-                            kind: 'alt',
-                            moves: 'B*3c 2d2e 3c9i+',
-                            notes: {
-                              0: '△３三角打。隣の飛車と、斜線の先にある９九の香に同時に当たります。',
-                              1: '▲２五飛と桂を取りながら逃げますが、香までは守れません。',
-                              2: '△９九角成で香を取られ、馬も作られました。',
-                            },
-                            notesEn: {
-                              0: '△3三角打 attacks the rook beside it and the lance on 9i at the far end of the diagonal.',
-                              1: '▲2五飛 saves the rook and takes the knight, but the lance cannot be saved too.',
-                              2: '△9九角成 takes the lance and makes a horse.',
-                            },
-                            comment: '桂は取れましたが、香を渡して馬まで作られました。先に桂を取っておけば、飛車は当たりを避けた場所にいました。',
-                            commentEn:
-                              'Sente got the knight but lost a lance and allowed a horse. Taking the knight at once would have moved the rook out of danger first.',
                           },
                         ],
                       },
@@ -296,7 +269,7 @@ export default {
                       1: 'No pawn or defender stands in front of your rook. Enter the camp on a square that also attacks the knight and lance.',
                     },
                     comment:
-                      '飛車が龍になり、桂と香に同時に当たりました。香は４一の飛車が守っていますが、桂には守りがありません。次は▲３三竜と桂を取る狙いです。',
+                      '飛車が龍になり、桂と香に同時に当たりました。香は４一の飛車が守っていますが、桂には守りがありません。次は▲３三龍と桂を取る狙いです。',
                     commentEn:
                       'The rook has become a dragon that attacks the knight and the lance. The rook on 4a guards the lance, but nothing guards the knight. Next, Sente threatens to take it on 3c.',
                   },

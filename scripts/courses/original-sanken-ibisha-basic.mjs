@@ -429,7 +429,7 @@ export default {
           2: '△同歩。取っても、２四へ出てくる飛車を取り返す駒がいません。',
           3: '▲同飛。取り返されない場所へ、飛車が出ました。',
           4: '△６二玉。ここで玉を動かしても、２筋の受けにはなりません。',
-          5: '▲２三飛成。飛車が竜になり、２二の角と３二の飛車に同時に当たりました。',
+          5: '▲２三飛成。飛車が龍になり、２二の角と３二の飛車に同時に当たりました。',
         },
         notesEn: {
           0: '△3二飛 swings the rook first. The bishop is still on 2b, so nothing guards 2d.',
@@ -439,9 +439,9 @@ export default {
           4: '△6二玉 moves the king, which does nothing for the second file.',
           5: '▲2三飛成. The rook promotes to a dragon and attacks the bishop on 2b and the rook on 3b together.',
         },
-        punishNote: '飛車を先に振ると、２四を守る駒がいません。▲２四歩から飛車が出て、二手後には竜を作られます。',
+        punishNote: '飛車を先に振ると、２四を守る駒がいません。▲２四歩から飛車が出て、二手後には龍を作られます。',
         punishNoteEn: 'If the rook swings first, nothing guards 2d. ▲2四歩 brings Sente’s rook out, and it soon becomes a dragon.',
-        comment: '玉も囲えないうちに竜を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは△３三角が先です。',
+        comment: '玉も囲えないうちに龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは△３三角が先です。',
         commentEn:
           'Sente has a dragon before Gote could castle, and both the bishop and rook are under attack. Guard the square their rook wants before swinging your own. Next time, play △3三角 first.',
       },

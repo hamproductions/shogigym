@@ -370,7 +370,7 @@ export default {
               3: '▲２二角成。狙われた角を、逃げずに交換します。',
               4: '△同銀。この銀にも守りがありません。',
               5: '▲７七角。８六の飛車と２二の銀を一度に狙います。守りのない駒が二つあれば、両取りを探します。',
-              6: '△８九飛成。飛車は桂を取って竜になりましたが、銀は助かりません。',
+              6: '△８九飛成。飛車は桂を取って龍になりましたが、銀は助かりません。',
               7: '▲２二角成。銀を取り、馬ができました。１一の香と２一の桂にも当たっています。',
             },
             notesEn: {
@@ -392,7 +392,7 @@ export default {
               5: 'The advanced rook and the silver that recaptured are both unprotected. Use your new piece to hit both.',
             },
             comment:
-              '先手は銀、後手は桂を取りました。先手の馬は次に香か桂も取れ、７四の歩も▲７三歩成を狙っています。後手の竜が８九にいるので、７九の銀が取られないかも毎回確かめます。',
+              '先手は銀、後手は桂を取りました。先手の馬は次に香か桂も取れ、７四の歩も▲７三歩成を狙っています。後手の龍が８九にいるので、７九の銀が取られないかも毎回確かめます。',
             commentEn:
               'Sente won a silver, Gote a knight. The horse can take a lance or knight next, and the pawn on 7d is ready to promote. Gote’s dragon is on 8i, so check each move that the silver on 7i stays safe.',
           },
@@ -462,13 +462,13 @@ export default {
           {
             kind: 'deviation',
             moves: '7h7d 2b8h+ 7i8h 8f8h+',
-            punishNote: '▲７四飛と歩を取り返すと、△８八角成と角を取られます。▲同銀と取り返しても、△８八飛成と銀まで取られて竜を作られます。',
+            punishNote: '▲７四飛と歩を取り返すと、△８八角成と角を取られます。▲同銀と取り返しても、△８八飛成と銀まで取られて龍を作られます。',
             punishNoteEn: 'After ▲7四飛, △8八角成 takes the bishop. ▲同銀 recaptures, but △8八飛成 takes the silver as well and makes a dragon.',
             notes: {
               0: '▲７四飛。歩は取れましたが、８八の角が飛車と角の両方に狙われています。',
               1: '△８八角成。角の取り合いで、後手が先に手を出しました。',
               2: '▲同銀。角を取り返しましたが、この銀にも飛車が当たっています。',
-              3: '△８八飛成。銀も取られ、玉の近くに竜ができました。',
+              3: '△８八飛成。銀も取られ、玉の近くに龍ができました。',
             },
             notesEn: {
               0: '▲7四飛 takes the pawn, but the bishop on 8h is attacked by both the rook and the bishop.',

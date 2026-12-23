@@ -391,7 +391,7 @@ export default {
               3: 'Gote’s rook has jumped in. Look around the board: which of your pieces reaches that square?',
               5: 'You have just won something big. Stay alert and take back what was taken.',
             },
-            comment: '飛車を丸ごと得しました。次は▲８一飛成と桂を取り、竜を作れます。▲８二飛成だと７一の銀に取られるので注意してください。',
+            comment: '飛車を丸ごと得しました。次は▲８一飛成と桂を取り、龍を作れます。▲８二飛成だと７一の銀に取られるので注意してください。',
             commentEn:
               'Sente is a whole rook ahead. Next, ▲8一飛成 takes the knight and makes a dragon. Do not stop at 8b, because the silver on 7a could capture there.',
           },
@@ -446,7 +446,7 @@ export default {
           2: '▲同歩。取らないと、歩に成り込まれます。',
           3: '△同飛。飛車が前へ出て、次に８七で成ろうとしています。',
           4: '▲４八玉。玉を動かしても、８七は守れません。',
-          5: '△８七飛成。竜ができ、飛車と角の両方が狙われました。',
+          5: '△８七飛成。龍ができ、飛車と角の両方が狙われました。',
         },
         notesEn: {
           0: '▲6六歩 prevents a bishop trade, but the urgent job was the eighth file.',

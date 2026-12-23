@@ -366,7 +366,7 @@ export default {
           2: '▲同歩。取っても、８六へ出てくる飛車を取り返す駒がいません。',
           3: '△同飛。取り返されない場所へ、飛車が出ました。',
           4: '▲６八銀。ここで銀を上がっても、８筋の受けにはなりません。',
-          5: '△８七飛成。飛車が竜になり、８八の角と７八の飛車に同時に当たりました。',
+          5: '△８七飛成。飛車が龍になり、８八の角と７八の飛車に同時に当たりました。',
         },
         notesEn: {
           0: '▲7八飛 swings the rook first. The bishop is still on 8h, so nothing guards 8f.',
@@ -376,9 +376,9 @@ export default {
           4: '▲6八銀 develops a silver, which does nothing for the eighth file.',
           5: '△8七飛成. The rook promotes to a dragon and attacks the bishop on 8h and the rook on 7h together.',
         },
-        punishNote: '飛車を先に振ると、８六を守る駒がいません。△８六歩から飛車が出て、すぐに竜を作られます。',
+        punishNote: '飛車を先に振ると、８六を守る駒がいません。△８六歩から飛車が出て、すぐに龍を作られます。',
         punishNoteEn: 'If the rook swings first, nothing guards 8f. △8六歩 brings Gote’s rook out, and it soon becomes a dragon.',
-        comment: '玉を囲う前に竜を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは▲７七角が先です。',
+        comment: '玉を囲う前に龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来る升を守っておきます。次からは▲７七角が先です。',
         commentEn:
           'Gote has a dragon before Sente could castle, and both the bishop and rook are under attack. Guard the square their rook wants before swinging your own. Next time, play ▲7七角 first.',
       },

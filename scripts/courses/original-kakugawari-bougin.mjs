@@ -456,7 +456,7 @@ export default {
               0: '△１五歩と銀を取りました。先手の歩が成れることを見落としています。',
               1: '▲２三歩成。と金が金と銀の両方に当たり、後ろには飛車がいます。',
               2: '△同金と取るしかないように見えますが、飛車が待っています。',
-              3: '▲同飛成で金を取り、竜（成った飛車）ができました。３三の銀にも当たっています。',
+              3: '▲同飛成で金を取り、龍（成った飛車）ができました。３三の銀にも当たっています。',
             },
             notesEn: {
               0: '△1五歩 grabs the silver and overlooks that Sente’s pawn can promote.',
@@ -473,7 +473,7 @@ export default {
               3: 'The defending gold has stepped forward. It is time for the piece waiting behind.',
             },
             comment:
-              '銀を渡して金をもらい、竜まで作りました。後手の右側には守りがほとんど残っていません。△２二飛とぶつけられたら、飛車を交換して敵陣に打ち込みます。',
+              '銀を渡して金をもらい、龍まで作りました。後手の右側には守りがほとんど残っていません。△２二飛とぶつけられたら、飛車を交換して敵陣に打ち込みます。',
             commentEn:
               'Sente gave a silver, won a gold and made a dragon. Little is left to defend Gote’s right side. If Gote offers a rook trade with △2二飛, accept and drop the new rook into the enemy camp.',
           },

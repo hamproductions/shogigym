@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'lnsg3nk/6gsl/p2pppbpp/1rp3p2/9/1PPPPPPP1/PSB2S2P/3RG4/LN1GK2NL b P 1',
   rootComment:
-    '居玉のまま穴熊に対抗する藤井システムで、後手が攻められる前に８筋から動いてきた場合の受け方です。後手の飛車が８四へ浮いて８六の歩を狙うので、銀と角の二枚で守ってから自分の攻めに戻ります。守った歩を不用意に進めないことと、７筋から角の頭を攻められる手に注意してください。',
+    '玉を囲わない「居玉」のまま、玉を隅に囲う「穴熊」に対抗する藤井システムで、後手が攻められる前に８筋から動いてきた場合の受け方です。後手の飛車が８四へ浮いて８六の歩を狙うので、銀と角の二枚で守ってから自分の攻めに戻ります。守った歩を不用意に進めないことと、７筋から角の頭を攻められる手に注意してください。',
   rootCommentEn:
     'Here the Fujii System keeps the king at home against an Anaguma, and Gote moves first on the eighth file. The rook floats to 8d and aims at Sente’s pawn on 8f, so protect it with both silver and bishop before resuming Sente’s own attack. Do not push the protected pawn carelessly, and watch for an attack on the bishop’s head along the seventh file.',
   line: {
@@ -216,7 +216,7 @@ export default {
         notes: {
           0: '△同飛と、飛車で歩を取り返してきました。８六には角が利いています。',
           1: '▲同角で飛車を取ります。７七から８六は、角の利きのすぐ隣です。',
-          2: '△８八歩打で、８九の桂を取りながらと金を作ろうとしています。',
+          2: '△８八歩打で、８九の桂を取りながら成り、「と金」を作ろうとしています。',
           3: '▲７七桂と、狙われた桂を逃がします。角がいた升へ跳べました。',
         },
         notesEn: {

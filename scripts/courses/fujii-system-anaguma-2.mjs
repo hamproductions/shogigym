@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'lns4nk/1r2g1gsl/p2p1p1pp/2p1pbp2/1p5NP/2PPPPP2/PPB2S1P1/2SRG4/LN1GK3L b - 1',
   rootComment:
-    '居玉のまま銀と桂を繰り出し、穴熊の完成と速さを競う藤井システムです。右の桂を２五まで跳ねると、３三の角と１三の歩を同時に狙えます。ただし片方をかわされた後に桂を突っ込むと銀で取られるので、狙いが残るうちは急がず、中央の歩で支えを作ることを覚えてください。',
+    '玉を囲わない「居玉」のまま銀と桂を繰り出し、玉を隅に囲う「穴熊」の完成と速さを競う藤井システムです。右の桂を２五まで跳ねると、３三の角と１三の歩を同時に狙えます。ただし片方をかわされた後に桂を突っ込むと銀で取られるので、狙いが残るうちは急がず、中央の歩で支えを作ることを覚えてください。',
   rootCommentEn:
     'In this Fujii System line, Sente keeps the king at home and races the Anaguma with silver and knight. A knight on 2e attacks both the bishop on 3c and the pawn on 1c. If Gote sidesteps one threat, rushing the knight in loses it to the silver, so learn to keep the tension and support the attack with central pawns.',
   line: {
@@ -130,16 +130,16 @@ export default {
                     kind: 'alt',
                     moves: '2e1c+ 2b1c',
                     notes: {
-                      0: '▲１三桂成は歩を取る手ですが、１三には銀、桂、香が利いています。',
-                      1: '△同銀で成桂を取られ、桂と歩の交換になりました。角に逃げられた後の突進は損になります。',
+                      0: '▲１三桂成は、桂を捨てて端を攻め続ける手です。１三には銀、桂、香が利いているので、桂は取られます。',
+                      1: '△同銀で桂と歩の交換になりました。駒は損ですが、▲１四歩と端の攻めは続けられます。',
                     },
                     notesEn: {
-                      0: '▲1三桂成 takes a pawn, but the silver, knight and lance all cover 1c.',
-                      1: '△同銀 captures the promoted knight, so Sente has traded a knight for a pawn. Charging in after the bishop has escaped loses material.',
+                      0: '▲1三桂成 gives up the knight to keep attacking on the edge. Silver, knight and lance all cover 1c, so it will be taken.',
+                      1: '△同銀 leaves Sente a knight down for a pawn. The edge attack can go on with ▲1四歩.',
                     },
-                    comment: '桂と歩一枚の交換では損です。端を攻め続ける道はありますが、桂は２五に残し、先に歩で角を追うほうが得になります。',
+                    comment: '攻めは続きますが、桂を歩一枚と交換した分だけ苦しくなります。桂を２五に残し、▲４五歩と角を追うほうが得です。',
                     commentEn:
-                      'A knight for one pawn is a loss. Sente can go on attacking the edge, but it is better to leave the knight on 2e and chase the bishop with a pawn first.',
+                      'The attack goes on, but a knight for one pawn makes it harder. It is better to leave the knight on 2e and chase the bishop with ▲4五歩.',
                   },
                   {
                     kind: 'alt',

@@ -218,13 +218,13 @@ export default {
                                 kind: 'main',
                                 moves: '4e5f 5g5f 5e5f 1g1f',
                                 notes: {
-                                  0: '△５六銀と歩を取り、銀の交換を迫ります。わかりやすい手ですが、銀を残して△５六歩と取る方がさらに有力です。',
+                                  0: '△５六銀と歩を取り、銀の交換を迫ります。わかりやすい手ですが、銀を残す△５六歩や、飛車を浮く△３四飛の方が有力です。',
                                   1: '▲同銀と取り返しました。',
                                   2: '△同歩で銀を取り返しました。５六に残った歩が、先手の金の近くで攻めの足場になります。',
                                   3: '▲１六歩。先手は一度、様子を見ました。',
                                 },
                                 notesEn: {
-                                  0: '△5六銀 takes the pawn and offers a silver trade. It is easy to understand, but △5六歩, keeping the silver, is even stronger.',
+                                  0: '△5六銀 takes the pawn and offers a silver trade. It is easy to understand, but △5六歩, keeping the silver, and △3四飛, lifting the rook, are both stronger.',
                                   1: '▲同銀 recaptures.',
                                   2: '△同歩 wins the silver back. The pawn left on 5f is a foothold close to Sente’s golds.',
                                   3: '▲1六歩 waits to see what Gote does.',
@@ -347,6 +347,26 @@ export default {
                                       'Gote traded the horse for a rook, and the silver on 3g was pulled back to 2h. Next, △5七歩成 promotes the pawn on 5f and attacks through the center.',
                                   },
                                 ],
+                              },
+                              {
+                                kind: 'alt',
+                                moves: '3b3d 2d2c+ 5e5f 5g4h P*3f',
+                                notes: {
+                                  0: '△３四飛。先に飛車を一つ浮きます。▲２三歩成とされても、飛車はもう３二にいないので当たりません。',
+                                  1: '▲２三歩成。と金（成った歩）はできましたが、狙える大きな駒がありません。',
+                                  2: '△５六歩。中央の歩を取り、５七の銀に当てます。',
+                                  3: '▲４八銀と逃げました。この銀が、３七の銀の下がる場所をふさいでいます。',
+                                  4: '△３六歩。３七の銀の頭に打ちます。飛車と４五の銀が支えているので、取られても取り返せます。',
+                                },
+                                notesEn: {
+                                  0: '△3四飛 lifts the rook first. If ▲2三歩成 comes, the rook is no longer on 3b to be attacked.',
+                                  1: '▲2三歩成 makes a tokin, a promoted pawn, but it has no big piece to attack.',
+                                  2: '△5六歩 takes the center pawn and attacks the silver on 5g.',
+                                  3: '▲4八銀 runs away, but it blocks the square where the silver on 3g could retreat.',
+                                  4: '△3六歩 is dropped in front of the silver on 3g. The rook and the silver on 4e support the pawn, so Gote can take back.',
+                                },
+                                comment: '３七の銀には安全な逃げ場がありません。次に△３七歩成と、歩で銀を取れます。',
+                                commentEn: 'The silver on 3g has no safe square to go to. Next, △3七歩成 takes a silver with a pawn.',
                               },
                               {
                                 kind: 'alt',

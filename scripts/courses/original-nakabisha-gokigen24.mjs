@@ -152,7 +152,7 @@ export default {
                               0: '▲６八玉。先手は玉を先に動かし、２七の守りを忘れました。',
                               1: '△２七歩成。歩が成って「と金」になり、飛車に当たります。後ろに飛車がいるので、取られても取り返せます。',
                               2: '▲同飛。と金を取りましたが、後手の飛車の正面に出てしまいました。',
-                              3: '△同飛成。飛車を取りながら竜（成った飛車）になりました。',
+                              3: '△同飛成。飛車を取りながら龍（成った飛車）になりました。',
                             },
                             notesEn: {
                               0: '▲6八玉 moves the king first and forgets to guard 2g.',
@@ -169,7 +169,7 @@ export default {
                               3: 'Sente’s rook has stepped right in front of yours. Do not hold back.',
                             },
                             comment:
-                              '歩一枚で飛車を取り、竜も作りました。先手が取らずに飛車を逃がしても、２七のと金が残ります。次は手に入れた飛車を敵陣へ打ち、竜と二枚で攻めます。',
+                              '歩一枚で飛車を取り、龍も作りました。先手が取らずに飛車を逃がしても、２七のと金が残ります。次は手に入れた飛車を敵陣へ打ち、龍と二枚で攻めます。',
                             commentEn:
                               'Gote won a rook for a pawn and made a dragon. Even if the rook had run instead, the tokin on 2g would remain. Next, drop the captured rook in Sente’s camp and attack with both.',
                           },
@@ -225,8 +225,8 @@ export default {
                         notes: {
                           0: '▲２六飛。目の前の歩を取りましたが、飛車が八段目を離れ、８八の銀の守りが外れました。',
                           1: '△８八角成。歩一枚の代わりに銀を取り、馬（成った角）も作りました。',
-                          2: '▲２一飛成。先手も桂を取り、竜（成った飛車）を作って反撃します。',
-                          3: '△６二玉。竜が一段目に入ったので、玉を一つ離します。金が横に残り、すぐには王手が続きません。',
+                          2: '▲２一飛成。先手も桂を取り、龍（成った飛車）を作って反撃します。',
+                          3: '△６二玉。龍が一段目に入ったので、玉を一つ離します。金が横に残り、すぐには王手が続きません。',
                           4: '▲６六角打。後手の馬に当てながら、１一の香も狙います。',
                           5: '△８九馬。馬の当たりを外しながら桂を取ります。逃げる手で得をしました。',
                           6: '▲１一角成。先手も香を取って馬を作りました。この馬は、９九まで続く長い斜めに利いています。',
@@ -242,7 +242,7 @@ export default {
                         },
                         asks: {
                           1: '飛車が歩を取って前に出ました。どの駒の守りから離れたかを見つけて、とがめてください。',
-                          3: '先手の竜が一段目に入ってきました。攻める前に、自分の玉がどこにいるかを確かめてください。',
+                          3: '先手の龍が一段目に入ってきました。攻める前に、自分の玉がどこにいるかを確かめてください。',
                           5: '敵陣に入った強い駒が狙われています。ただ逃げるのではなく、得をしながら動ける場所を探してください。',
                         },
                         asksEn: {
@@ -408,27 +408,27 @@ export default {
             kind: 'alt',
             moves: '2d2a+ 8h9i 2a1a 9i1a',
             notes: {
-              0: '▲２一飛成。角を取り返さずに桂を取り、竜（成った飛車）を作りました。',
+              0: '▲２一飛成。角を取り返さずに桂を取り、龍（成った飛車）を作りました。',
               1: '△９九馬。成った角（馬）を取られないように動かしながら、香も取ります。馬は隅から隅へ続く斜めに立っています。',
-              2: '▲１一竜。先手も同じように、隅の香を取りました。',
-              3: '△同馬。９九から１一まで、間に駒が一枚もありません。竜をただで取りました。',
+              2: '▲１一龍。先手も同じように、隅の香を取りました。',
+              3: '△同馬。９九から１一まで、間に駒が一枚もありません。龍をただで取りました。',
             },
             notesEn: {
               0: '▲2一飛成 takes a knight and makes a dragon (a promoted rook) instead of taking the bishop back.',
               1: '△9九馬 moves the horse (the promoted bishop) out of danger and takes a lance. It now stands on the corner-to-corner diagonal.',
-              2: '▲1一竜. Sente does the same and takes the lance in the other corner.',
+              2: '▲1一龍. Sente does the same and takes the lance in the other corner.',
               3: '△同馬. Not one piece stands between 9i and 1a, so the horse takes the dragon for free.',
             },
             asks: {
               1: '先手は角を取り返しませんでした。狙われている駒を安全にしながら、もう一つ得をしてください。',
-              3: '竜が隅の駒を取りました。あなたの強い駒が立っている斜めの道を、端までたどってください。',
+              3: '龍が隅の駒を取りました。あなたの強い駒が立っている斜めの道を、端までたどってください。',
             },
             asksEn: {
               1: 'Sente did not recapture. Make your attacked piece safe and win something more on the way.',
               3: 'The dragon took the piece in the corner. Follow the diagonal your strong piece stands on, all the way to the end.',
             },
             comment:
-              '角に続いて飛車も取りました。香は取り合いで、渡したのは桂一枚だけです。先手が竜を逃がしても、後手は角を丸ごと得しています。次は玉を△６二玉と動かし、手に入れた大駒を先手陣へ打つ場所を探します。',
+              '角に続いて飛車も取りました。香は取り合いで、渡したのは桂一枚だけです。先手が龍を逃がしても、後手は角を丸ごと得しています。次は玉を△６二玉と動かし、手に入れた大駒を先手陣へ打つ場所を探します。',
             commentEn:
               'First the bishop, now the rook. The lances were traded, so all Gote gave up is one knight. Even if the dragon had run, Gote would still be a whole bishop ahead. Next, step the king to 6b and look for places to drop the big pieces in Sente’s camp.',
           },
@@ -437,12 +437,12 @@ export default {
       {
         kind: 'deviation',
         moves: 'P*2c 2d2c+ 2b8h+ 7i8h',
-        punishNote: '△２三歩打と受けても、２三の歩を守る駒がいません。▲同飛成と取られ、竜を作られます。歩を打つ前に、その歩を誰が支えるかを見ます。',
+        punishNote: '△２三歩打と受けても、２三の歩を守る駒がいません。▲同飛成と取られ、龍を作られます。歩を打つ前に、その歩を誰が支えるかを見ます。',
         punishNoteEn: 'The pawn dropped on 2c has no support, so ▲同飛成 takes it and makes a dragon. Before dropping a pawn to defend, check who protects it.',
         notes: {
-          1: '▲同飛成。歩を取りながら敵陣で竜（成った飛車）になり、２二の角にも迫ります。',
+          1: '▲同飛成。歩を取りながら敵陣で龍（成った飛車）になり、２二の角にも迫ります。',
           2: '△８八角成。当たりになった角を交換して、角だけは助けました。',
-          3: '▲同銀。角は交換できましたが、２三の竜はそのまま残りました。',
+          3: '▲同銀。角は交換できましたが、２三の龍はそのまま残りました。',
         },
         notesEn: {
           1: '▲同飛成 takes the pawn, becomes a dragon (a promoted rook) and presses the bishop on 2b.',

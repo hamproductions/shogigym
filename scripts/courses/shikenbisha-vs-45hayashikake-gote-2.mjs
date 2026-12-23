@@ -172,20 +172,20 @@ export default {
               },
               {
                 kind: 'deviation',
-                moves: '4f4g+ 5h4g 4b4g+ 4h4g',
+                moves: '4f4g+ 4h4g 4b4g+ 5h4g',
                 punishNote: '４七には金と銀の二枚が利いています。攻める駒は歩と飛車だけなので、最後に飛車を取られます。',
                 punishNoteEn: 'A gold and a silver both guard 4g. Gote attacks with only a pawn and the rook, so the rook is lost at the end.',
                 notes: {
                   0: '△４七歩成は攻めたくなる手ですが、玉はまだ囲いの途中です。',
-                  1: '▲同金と、と金を取られました。',
-                  2: '△同飛成と金を取りますが、もう一枚の守りが残っています。',
-                  3: '▲同銀で竜を取られました。金と歩では、飛車の代わりになりません。',
+                  1: '▲同銀と、成った歩（と金）を取られました。',
+                  2: '△同飛成と銀を取りますが、もう一枚の守りが残っています。',
+                  3: '▲同金で龍を取られました。銀一枚では、飛車の代わりになりません。',
                 },
                 notesEn: {
                   0: '△4七歩成 is tempting, but Gote’s king is still on its way to safety.',
-                  1: '▲同金 takes the tokin.',
-                  2: '△同飛成 takes the gold, but a second defender is still there.',
-                  3: '▲同銀 takes the dragon. A gold does not make up for a rook.',
+                  1: '▲同銀 takes the tokin, the promoted pawn.',
+                  2: '△同飛成 takes the silver, but a second defender is still there.',
+                  3: '▲同金 takes the dragon. A silver does not make up for a rook.',
                 },
                 comment: '突っ込む前に、攻める駒と守る駒の数を比べます。守りのほうが同じか多いなら、歩はそこに置いて相手を縛るほうが得です。',
                 commentEn:
@@ -200,7 +200,7 @@ export default {
               0: '▲４七銀と上がってきました。４六の歩の目の前なので、取られる場所です。',
               1: '△８八角成と先に角を交換します。銀は逃げる手番がなく、取る狙いは残ります。',
               2: '▲同銀と取り返しました。',
-              3: '△４七歩成で銀を取り、と金を作ります。',
+              3: '△４七歩成で銀を取り、歩が金と同じ動きの「と金」になりました。',
             },
             notesEn: {
               0: '▲4七銀 steps up right in front of the pawn on 4f, where it can be taken.',

@@ -195,7 +195,7 @@ export default {
                       4: '△同飛。次に８七で成る狙いです。',
                       5: '▲７七角と打ちます。玉への王手で、同時に８六の飛車にも当たっています。',
                       6: '△３二玉と逃げます。王手なので、飛車を助ける時間がありません。',
-                      7: '▲同角で飛車を取りました。角を先に交換して、玉を引き出しておいた効果です。',
+                      7: '▲８六角で飛車を取りました。角を先に交換して、玉を引き出しておいた効果です。',
                     },
                     notesEn: {
                       0: '△5六銀 tries to slip into the center, but it lands right in front of a pawn.',
@@ -205,7 +205,7 @@ export default {
                       4: '△同飛 plans to promote on 8g.',
                       5: '▲7七角 is dropped with check, and it attacks the rook on 8f at the same time.',
                       6: '△3二玉 has to answer the check, so there is no time to save the rook.',
-                      7: '▲同角 takes the rook. This worked because the early bishop trade pulled the king out.',
+                      7: '▲8六角 takes the rook. This worked because the early bishop trade pulled the king out.',
                     },
                     asks: {
                       1: '銀でも歩でも取れます。守りの形が崩れないのはどちらですか？',
@@ -231,14 +231,14 @@ export default {
                   1: '△５五歩。角の通り道が、この一手で閉じました。',
                   2: '▲１六歩と玉の逃げ道を作りますが、角はもう働いていません。',
                   3: '△７六歩。角の頭に歩を打たれました。',
-                  4: '▲８八角と引くしかなく、角が隅に押し込まれました。',
+                  4: '▲８八角と引き、角が隅に押し込まれました。',
                 },
                 notesEn: {
                   0: '▲7五歩 takes the pawn first and puts off the bishop trade.',
                   1: '△5五歩. This one move closes the bishop’s road.',
                   2: '▲1六歩 makes an escape square for the king, but the bishop has no work left.',
                   3: '△7六歩 drops a pawn right in front of the bishop.',
-                  4: '▲8八角 has to go back, and the bishop is pushed into the corner.',
+                  4: '▲8八角 goes back, and the bishop is pushed into the corner.',
                 },
                 punishNote: '先に歩を取ると、△５五歩で角の道をふさがれます。王手で交換する機会が消え、△７六歩と打たれて角が隅へ追われます。',
                 punishNoteEn:
@@ -257,7 +257,7 @@ export default {
               2: '△同銀と取り返します。王手なので、６四の銀を助ける時間はありません。',
               3: '▲６四歩で銀を取りました。王手を先にしたので、二つの狙いが両方かないました。',
               4: '△同歩と取り返しましたが、銀はもう戻りません。',
-              5: '▲同銀。残っていた歩も取って、相手の攻めが全部消えました。',
+              5: '▲７六銀。残っていた歩も取って、相手の攻めが全部消えました。',
             },
             notesEn: {
               0: '△7六歩 attacks the bishop, although Gote’s own silver is under attack.',
@@ -265,7 +265,7 @@ export default {
               2: '△同銀 recaptures. It was check, so there is no time to save the silver on 6d.',
               3: '▲6四歩 takes the silver. Giving check first made both threats work.',
               4: '△同歩 recaptures, but the silver is gone.',
-              5: '▲同銀 takes the last pawn, and nothing is left of Gote’s attack.',
+              5: '▲7六銀 takes the last pawn, and nothing is left of Gote’s attack.',
             },
             asks: {
               1: '自分の角が狙われました。逃げる代わりに、その角でできることを探してください。',

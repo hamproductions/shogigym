@@ -462,9 +462,9 @@ export default {
           {
             kind: 'deviation',
             moves: 'P*2c 2d2c+',
-            punishNote: '△２三歩打は、守る駒のいない歩です。▲同飛成と取られ、敵陣の中に竜（成った飛車）を作られます。',
+            punishNote: '△２三歩打は、守る駒のいない歩です。▲同飛成と取られ、敵陣の中に龍（成った飛車）を作られます。',
             punishNoteEn: 'Nothing protects the pawn dropped on 2c. ▲同飛成 takes it, and Sente has a dragon (a promoted rook) inside Gote’s camp.',
-            notes: { 1: '▲同飛成。歩を取りながら竜になり、２二の角にも迫ります。' },
+            notes: { 1: '▲同飛成。歩を取りながら龍になり、２二の角にも迫ります。' },
             notesEn: { 1: '▲同飛成 takes the pawn, becomes a dragon and presses the bishop on 2b.' },
             comment: '同じ△２三歩打でも、３二に金がいれば飛車は取れません。歩を打って受けるときは、先に支える駒を用意します。',
             commentEn: 'With a gold on 3b, the rook could not take the same pawn. A pawn dropped for defense needs its support ready first.',

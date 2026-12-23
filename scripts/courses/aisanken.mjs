@@ -79,13 +79,13 @@ export default {
       4: 'これから７筋で攻めます。その歩を後ろから押す強い駒を用意してください。',
       14: '後手の飛車は３筋を向いています。その筋と玉の横を、一枚で守ってください。',
       16: '玉の守りが一段落しました。いつでも攻め始められるように、あと一手でぶつかるところまで準備を進めてください。',
-      22: 'あとで角を後ろへ引くために、その場所を空けておきます。じゃまをしている駒を、真ん中の守りに使ってください。',
+      22: 'あとで角を後ろへ引くために、その場所を空けておきます。じゃまをしている駒を、真ん中の筋へ上げてください。',
     },
     asksEn: {
       4: 'You will attack on the seventh file. Bring a strong piece to push that pawn from behind.',
       14: 'Gote’s rook points down the third file. Guard that file and the side of your king with one piece.',
       16: 'Your king is fairly safe. Prepare the attack so that one more step will make contact.',
-      22: 'The bishop will need to step back later, so empty its square now. Use the piece standing there to guard the center.',
+      22: 'The bishop will need to step back later, so empty its square now. Move the piece standing there up to the center file.',
     },
     branches: [
       {
@@ -108,10 +108,10 @@ export default {
               0: '▲6八角 clears the way for the rook. With the file open first, the rook can take back as soon as the pawns meet.',
             },
             asks: {
-              0: '７四で歩を交換したいのに、飛車の力がそこまで届きません。先に直しておくことは何ですか？',
+              0: '７四で歩を交換したいのに、飛車の力がそこまで届きません。前に空けておいた升を使って、先に道を通してください。',
             },
             asksEn: {
-              0: 'You want to trade pawns on 7d, but your rook’s power does not reach that far. What needs fixing first?',
+              0: 'You want to trade pawns on 7d, but your rook’s power does not reach that far. Use the square you emptied earlier and clear the road first.',
             },
             branches: [
               {
@@ -289,11 +289,11 @@ export default {
               4: '▲同飛 wins the pawn back, but the rook stops one square short of the main line. In return it attacks the pawn on 3e sideways.',
             },
             asks: {
-              2: '歩を取られましたが、飛車ではまだ取り返せません。じゃまな駒をどけて、その歩に当ててください。',
+              2: '歩を取られましたが、飛車ではまだ取り返せません。じゃまな駒を、空けておいた後ろの升へ引いて、その歩に当ててください。',
               4: '歩が自分から近づいてきました。じゃまな駒をどけた効果を、ここで生かしてください。',
             },
             asksEn: {
-              2: 'Your pawn was taken, but the rook cannot take back yet. Move the obstacle away so that the rook attacks that pawn.',
+              2: 'Your pawn was taken, but the rook cannot take back yet. Pull the obstacle back to the square you emptied earlier, so that the rook attacks that pawn.',
               4: 'The pawn has come closer by itself. Use what you gained by clearing the way.',
             },
             comment: '大きな失敗ではありませんが、後手に歩を逃がす一手を与えました。角を先に引けば、飛車は７四まで一気に進めます。',
@@ -326,13 +326,13 @@ export default {
         },
         asks: {
           1: '後手は歩をぶつけてきましたが、飛車の前に何がいますか？取り返されるかどうかを確かめて応じてください。',
-          3: '角が動き、斜めの先にあなたの駒がいます。狙われた駒を守りながら、玉のまわりも固めてください。',
+          3: '角が動き、斜めの先にあなたの駒がいます。玉から遠いほうの守りの駒を玉へ近づけて、狙われた駒を守ってください。',
           5: '飛車が玉の近くまで来ました。先に手に入れた駒で、玉の前を閉じながら追い返してください。',
           7: '後手の飛車が、横から７筋の歩を狙っています。その歩を守り、自分の攻めの準備にもなる手を探してください。',
         },
         asksEn: {
           1: 'Gote clashed pawns, but what stands in front of its rook? See whether your capture can be taken back, then answer.',
-          3: 'The bishop moved, and one of your pieces is on its new diagonal. Protect that piece while adding cover near your king.',
+          3: 'The bishop moved, and one of your pieces is on its new diagonal. Protect that piece by bringing the defender farther from your king closer to it.',
           5: 'The rook has come close to your king. Use what you gained earlier to close the front and chase it away.',
           7: 'Gote’s rook eyes your seventh-file pawn from the side. Find a move that guards it and prepares your own attack.',
         },

@@ -9,8 +9,8 @@ export default {
   source:
     '通常の角換わり早繰り銀の銀３七・４六と、３筋・２筋の連続した歩交換の標準的な構想から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、後手の別の応手と失敗例はエンジンで検証。説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '攻めの銀を３三の守りの銀と交換し、飛車を３四へ回した。角で王手をかけて後手玉を金から離し、３三の一点を攻めて金と桂を取る。最後は竜が後手玉のすぐそばに立つ。',
-  goalLabel: '守りの銀を消し、金をはがして竜を作る',
+    '攻めの銀を３三の守りの銀と交換し、飛車を３四へ回した。角で王手をかけて後手玉を金から離し、３三の一点を攻めて金と桂を取る。最後は龍が後手玉のすぐそばに立つ。',
+  goalLabel: '守りの銀を消し、金をはがして龍を作る',
   ideas: [
     {
       ja: '前へ出た銀は、頭に歩を打たれて追われます。引く前に、守りの銀とぶつけて交換できないか探します。相手の守りが一枚消え、攻めが止まりません。',
@@ -199,14 +199,14 @@ export default {
                                             kind: 'main',
                                             moves: 'S*3c 3b3c 1e3c+ 2a3c 3d3c+',
                                             notes: {
-                                              0: '▲３三銀。角と飛車が両方利いている場所へ打ち、金に当てます。▲３二飛成とすぐ金を取る手はもっと強く、別の変化で確かめられます。',
+                                              0: '▲３三銀。角と飛車が両方利いている場所へ打ち、金に当てます。▲３二飛成と金を取る手はもっと強く、どう受けられても詰みまで攻め切れます。別の変化で確かめられます。',
                                               1: '△同金。銀は取られましたが、守りの金が角と飛車の利きに入りました。',
                                               2: '▲同角成で金を取り、馬（成った角）を作ります。馬を取られても、３四の飛車で取り返せます。',
                                               3: '△同桂。後手は桂で馬を取りました。',
-                                              4: '▲同飛成で桂を取り返します。竜（成った飛車）が、後手玉のすぐそばに来ました。',
+                                              4: '▲同飛成で桂を取り返します。龍（成った飛車）が、後手玉のすぐそばに来ました。',
                                             },
                                             notesEn: {
-                                              0: '▲3三銀 lands where bishop and rook both reach, and attacks the gold. Taking the gold at once with ▲3二飛成 is even stronger; another branch shows it.',
+                                              0: '▲3三銀 lands where bishop and rook both reach, and attacks the gold. Taking the gold with ▲3二飛成 is stronger still: it forces mate against any defense. Another branch shows it.',
                                               1: '△同金 takes the silver, but now the defending gold stands where Sente’s bishop and rook both reach.',
                                               2: '▲同角成 takes the gold and makes a horse, a promoted bishop. If the horse is taken, the rook on 3d takes back.',
                                               3: '△同桂 takes the horse with the knight.',
@@ -223,29 +223,60 @@ export default {
                                               4: 'Your horse was taken. Now the piece that stood behind it takes over: recapture and move closer to the king.',
                                             },
                                             comment:
-                                              '守りの金と桂が消え、竜が後手玉のそばにいます。先手の玉は７八の金と７七の銀に守られたままです。次は▲３四歩と打って竜を支え、▲３三歩成と歩も攻めに加えます。',
+                                              '守りの金と桂が消え、龍が後手玉のそばにいます。先手の玉は７八の金と７七の銀に守られたままです。次は▲３四歩と打って龍を支え、▲３三歩成と歩も攻めに加えます。',
                                             commentEn:
                                               'Gote’s gold and knight are gone, and Sente’s dragon stands near the king. Sente’s own king is still guarded by the gold on 7h and the silver on 7g. Next, drop a pawn on 3d to support the dragon, and bring that pawn into the attack with ▲3三歩成.',
                                           },
                                           {
                                             kind: 'alt',
-                                            moves: '3d3b+ 5b6c 1e5a+',
+                                            moves: '3d3b+ 5b6c',
                                             notes: {
-                                              0: '▲３二飛成。じつは、こちらはもっと分かりやすい攻めです。玉が離れて守りのなくなった金を、そのまま取ります。',
+                                              0: '▲３二飛成。玉が離れて守りのなくなった金を、そのまま取ります。ここからは、後手がどう受けても詰みがあります。',
                                               1: '△６三玉と、上へ逃げました。',
-                                              2: '▲５一角成で馬も作ります。竜と馬の二枚が、後手玉を下から追い上げます。',
                                             },
                                             notesEn: {
-                                              0: '▲3二飛成 is an even clearer attack. The king has left, so nothing protects the gold, and the rook takes it.',
+                                              0: '▲3二飛成 takes the gold, which nothing protects now that the king has left. From here there is a forced mate, whatever Gote plays.',
                                               1: '△6三玉 runs upward.',
-                                              2: '▲5一角成 makes a horse as well. Dragon and horse together chase the king from below.',
                                             },
-                                            asks: { 2: '竜だけでは玉をつかまえられません。もう一枚の攻め駒も敵陣に入れてください。' },
-                                            asksEn: { 2: 'The dragon cannot catch the king alone. Bring your other attacker into the enemy camp too.' },
-                                            comment:
-                                              '金をただで取り、竜と馬ができました。王手で玉を動かすと、玉が守っていた駒がただになります。次は６一の金も狙えます。',
-                                            commentEn:
-                                              'Sente won a gold for nothing and has a dragon and a horse. A check that moves the king leaves the pieces it guarded free to take. The gold on 6a is the next target.',
+                                            branches: [
+                                              {
+                                                kind: 'main',
+                                                moves: '1e5a+',
+                                                notes: {
+                                                  0: '▲５一角成で馬も作ります。龍と馬の二枚が、後手玉を下から追い上げます。ただ、先に▲７二銀と打てば詰みます。',
+                                                },
+                                                notesEn: {
+                                                  0: '▲5一角成 makes a horse as well. Dragon and horse together chase the king from below. Dropping a silver first with ▲7二銀, though, forces mate.',
+                                                },
+                                                asks: { 0: '龍だけでは玉をつかまえられません。もう一枚の攻め駒も敵陣に入れてください。' },
+                                                asksEn: { 0: 'The dragon cannot catch the king alone. Bring your other attacker into the enemy camp too.' },
+                                                comment:
+                                                  '金をただで取り、龍と馬ができました。王手で玉を動かすと、玉が守っていた駒がただになります。次は６一の金も狙えます。',
+                                                commentEn:
+                                                  'Sente won a gold for nothing and has a dragon and a horse. A check that moves the king leaves the pieces it guarded free to take. The gold on 6a is the next target.',
+                                              },
+                                              {
+                                                kind: 'alt',
+                                                moves: 'S*7b 6a7b 1e5a+ 8d8b 5a5b',
+                                                notes: {
+                                                  0: '▲７二銀と打って王手です。銀を捨てて、６一の金を動かします。△７四玉と逃げれば、▲７五金と打って詰みです。',
+                                                  1: '△同金と取りました。金が６一を離れ、角が成りたい５一を守る駒がいなくなりました。',
+                                                  2: '▲５一角成で馬（成った角）を作ります。次は▲５二馬の詰みがねらいです。後手がどう受けても、もう詰みは防げません。',
+                                                  3: '△８二飛と引きましたが、自分の金がじゃまで５二まで届きません。',
+                                                  4: '▲５二馬で詰みです。３二の龍が馬を守り、玉が逃げる升も残っていません。',
+                                                },
+                                                notesEn: {
+                                                  0: '▲7二銀 is check. Sente gives up a silver to move the gold on 6a. If the king runs with △7四玉, dropping a gold with ▲7五金 is mate.',
+                                                  1: '△同金 takes. The gold has left 6a, so nothing guards 5a, where the bishop wants to promote.',
+                                                  2: '▲5一角成 makes a horse, a promoted bishop, and threatens mate with ▲5二馬. Whatever Gote plays, mate can no longer be stopped.',
+                                                  3: '△8二飛 comes back, but Gote’s own gold keeps it from reaching 5b.',
+                                                  4: '▲5二馬 is mate. The dragon on 3b protects the horse, and the king has no square left.',
+                                                },
+                                                comment: '後手玉が詰みました。玉のそばの守り駒を先に動かしてから馬を作ったので、逃げ道がなくなりました。',
+                                                commentEn:
+                                                  'Checkmate. Sente first pulled away the gold beside the king and only then made the horse, so there was no way out.',
+                                              },
+                                            ],
                                           },
                                         ],
                                       },
@@ -339,7 +370,7 @@ export default {
                           0: '△２三歩。銀を取らずに、歩で追い返そうとしてきました。でも、銀の後ろには飛車がいます。',
                           1: '▲同銀成。歩を取りながら銀が成ります。取られても、飛車が続いて入れます。',
                           2: '△同金と取りました。守りの金が、飛車の正面に出てきました。',
-                          3: '▲同飛成で金を取り、竜（成った飛車）を作ります。３三の銀にも当たっています。',
+                          3: '▲同飛成で金を取り、龍（成った飛車）を作ります。３三の銀にも当たっています。',
                         },
                         notesEn: {
                           0: '△2三歩 does not take the silver but tries to chase it with a pawn. Sente’s rook stands behind that silver, though.',
@@ -355,9 +386,9 @@ export default {
                           1: 'A pawn chases you, but your rook stands right behind. Instead of going back, look one step further in.',
                           3: 'The defending gold has stepped forward. It is time for the piece waiting behind.',
                         },
-                        comment: '銀を渡して金と歩をもらい、竜まで作りました。△２二銀と打って追われたら、▲２八竜と自陣へ戻れば得がそのまま残ります。',
+                        comment: '銀を渡して金と歩をもらい、龍まで作りました。△２二銀と打って追われたら、▲２八龍と自陣へ戻れば得がそのまま残ります。',
                         commentEn:
-                          'Sente gave a silver, won a gold and a pawn and made a dragon. If Gote chases the dragon with △2二銀, go home with ▲2八竜 and the gain stays.',
+                          'Sente gave a silver, won a gold and a pawn and made a dragon. If Gote chases the dragon with △2二銀, go home with ▲2八龍 and the gain stays.',
                       },
                     ],
                   },
@@ -368,9 +399,9 @@ export default {
                       0: '△３五歩と、銀をただで取ってきました。２四まで進んだ歩が成れることを見落としています。',
                       1: '▲２三歩成。歩が成って「と金」になりました。金と同じ動きをし、金と銀の両方に当たっています。',
                       2: '△同金と取りました。守りの金が、飛車の通る筋に出てきました。',
-                      3: '▲同飛成で金を取り、竜（成った飛車）を作ります。',
-                      4: '△２二歩。後手は歩で竜を追い払いに来ました。',
-                      5: '▲２八竜。金を持ったまま、いったん自陣へ戻ります。竜は守りにもよく働きます。',
+                      3: '▲同飛成で金を取り、龍（成った飛車）を作ります。',
+                      4: '△２二歩。後手は歩で龍を追い払いに来ました。',
+                      5: '▲２八龍。金を持ったまま、いったん自陣へ戻ります。龍は守りにもよく働きます。',
                     },
                     notesEn: {
                       0: '△3五歩 takes the silver for nothing, but overlooks that the pawn on 2d can promote.',
@@ -378,19 +409,19 @@ export default {
                       2: '△同金 takes, so the defending gold steps onto the rook’s file.',
                       3: '▲同飛成 takes the gold and makes a dragon, a promoted rook.',
                       4: '△2二歩 drops a pawn to drive the dragon away.',
-                      5: '▲2八竜 goes home for now with a gold in hand. A dragon is a good defender too.',
+                      5: '▲2八龍 goes home for now with a gold in hand. A dragon is a good defender too.',
                     },
                     asks: {
                       1: '銀は取られましたが、歩の前が空いています。玉の近くの守りを、二枚同時に狙ってください。',
                       3: '守りの金が前へ出てきました。後ろで待っていた駒で取ってください。',
-                      5: '竜が歩に追われました。急いで攻めず、取られない場所で次の機会を待ってください。',
+                      5: '龍が歩に追われました。急いで攻めず、取られない場所で次の機会を待ってください。',
                     },
                     asksEn: {
                       1: 'You lost the silver, but the road in front of your pawn is open. Attack two defenders at once.',
                       3: 'The defending gold has stepped forward. Take it with the piece waiting behind.',
                       5: 'A pawn chases your dragon. Do not rush: go where it cannot be taken and wait for the next chance.',
                     },
-                    comment: '銀を渡して金をもらい、竜もできました。後手玉の右側には金がいません。次は、手に入れた金や角を打ち込む場所を探します。',
+                    comment: '銀を渡して金をもらい、龍もできました。後手玉の右側には金がいません。次は、手に入れた金や角を打ち込む場所を探します。',
                     commentEn:
                       'Sente gave a silver for a gold and has a dragon. There is no gold left beside Gote’s king. Next, look for a place to drop the gold or the bishop.',
                   },

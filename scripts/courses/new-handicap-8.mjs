@@ -9,8 +9,8 @@ export default {
   userSide: 'sente',
   source:
     '八枚落ちの初期配置から、３三に飛車・角・桂の三枚を集める攻めをこのアプリ用に組み立てた手順です。駒落ちの局面は定跡データに載っていないため、エンジン（YaneuraOu https://github.com/yaneurao/YaneuraOu ）だけで検討しました。上手の指し手は一例で、説明は新しく執筆。',
-  goalFormation: '下手が金を一枚取り、竜が４二まで入った形。角も３三へ成り込めます。',
-  goalLabel: '３三を破って竜を作る',
+  goalFormation: '下手が金を一枚取り、龍が４二まで入った形。角も３三へ成り込めます。',
+  goalLabel: '３三を破って龍を作る',
   ideas: [
     {
       ja: '攻める升を一つ決め、そこに届く自分の駒と相手の駒を数えます。自分のほうが多ければ突破できます。',
@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: '9/2kg1+R3/pp2pp2p/2pp3p1/9/2P6/PP1PPP1PP/1B7/LNSGKGS1L w G2Pn 1',
   rootComment:
-    '八枚落ちでは、強いほうの「上手」に玉と金二枚と歩しかありません。上手から先に指します。あなたは「下手」（先手）です。飛車・角・桂の三枚で３三の一点を狙い、金一枚の守りを数で破って竜を作るところまで進めます。',
+    '八枚落ちでは、強いほうの「上手」に玉と金二枚と歩しかありません。上手から先に指します。あなたは「下手」（先手）です。飛車・角・桂の三枚で３三の一点を狙い、金一枚の守りを数で破って龍を作るところまで進めます。',
   rootCommentEn:
     'In an eight-piece handicap the stronger player (Gote) has only a king, two golds and pawns, and moves first. You are Sente with everything. Aim rook, bishop and knight at the single square 3c, outnumber the one gold that guards it, and make a promoted rook.',
   line: {
@@ -120,9 +120,9 @@ export default {
                           2: '△７二玉と、玉はさらに遠くへ逃げます。',
                           3: '▲３三桂成と飛び込みます。取られても、後ろに飛車と角が控えています。',
                           4: '△同金と取るしかありません。',
-                          5: '▲同飛成で金を取り、飛車が一番強い駒の「竜」になりました。桂一枚を渡して金を取っています。',
+                          5: '▲同飛成で金を取り、飛車が一番強い駒の「龍」になりました。桂一枚を渡して金を取っています。',
                           6: '△２四歩。上手には受ける駒が残っていません。',
-                          7: '▲４二竜と敵陣の奥へ入ります。横の利きが６二の金まで届き、角の道も通りました。',
+                          7: '▲４二龍と敵陣の奥へ入ります。横の利きが６二の金まで届き、角の道も通りました。',
                         },
                         notesEn: {
                           0: '△6二金 stays close to the king.',
@@ -132,7 +132,7 @@ export default {
                           4: '△同金 has to take.',
                           5: '▲同飛成 takes the gold and makes a promoted rook. A knight was the price for a gold.',
                           6: '△2四歩. Gote has nothing left to defend with here.',
-                          7: '▲4二竜 goes deeper. It reaches the gold on 6b along the rank, and the bishop’s diagonal is open as well.',
+                          7: '▲4二龍 goes deeper. It reaches the gold on 6b along the rank, and the bishop’s diagonal is open as well.',
                         },
                         asks: {
                           3: '３三に届く駒を数えてください。あなたは三枚、相手は一枚です。一番安い駒から使います。',
@@ -142,7 +142,7 @@ export default {
                           3: 'Count the pieces that reach 3c: three of yours, one of theirs. Use the cheapest one first.',
                           5: 'Take the gold back and make your strongest piece at the same time.',
                         },
-                        comment: '金を一枚取り、竜が敵陣で働いています。次は角を成り、持ち駒の金と合わせて玉を追います。',
+                        comment: '金を一枚取り、龍が敵陣で働いています。次は角を成り、持ち駒の金と合わせて玉を追います。',
                         commentEn:
                           'You have won a gold and your promoted rook is loose in their camp. Next, promote the bishop and hunt the king with the gold in hand.',
                       },
@@ -224,7 +224,7 @@ export default {
                 },
                 asks: { 1: '取られなかった駒は、もう一つ進めます。' },
                 asksEn: { 1: 'They did not take what you offered, so it can go one step further.' },
-                comment: '歩一枚で金を取り、馬もできました。次は▲３二飛成で竜も作れます。',
+                comment: '歩一枚で金を取り、馬もできました。次は▲３二飛成で龍も作れます。',
                 commentEn: 'One pawn won a gold and promoted your bishop. Next, bring the rook in and promote it too.',
               },
             ],

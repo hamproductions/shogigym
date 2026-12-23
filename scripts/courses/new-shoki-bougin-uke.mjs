@@ -92,7 +92,7 @@ export default {
             branches: [
               {
                 kind: 'main',
-                moves: '8e8f 8g8f P*8g 3e3d 8g8h+ 3d3c+ 2b3c 2h8h B*6e 4i3h S*8g',
+                moves: '8e8f 8g8f P*8g 3e3d 8g8h+ 3d3c+',
                 notes: {
                   0: '△８六歩と反対側でぶつけます。放っておかれたら、次に８七へ成り込めます。',
                   1: '▲同歩と取りました。角の頭にいた歩が、前へ動いています。',
@@ -100,11 +100,6 @@ export default {
                   3: '▲３四銀と、角を取り合いに来ます。',
                   4: '△８八歩成。歩一枚で角を取り、と金もできました。',
                   5: '▲３三銀成と、先手も角を取りました。',
-                  6: '△同銀と取り返します。角どうしの交換に加えて、銀を一枚多く取りました。',
-                  7: '▲８八飛で、と金を取ります。',
-                  8: '△６五角は８七と４七を同時に見ています。',
-                  9: '▲３八金で４七を守ります。',
-                  10: '△８七銀で飛車に当てます。▲同飛なら△同角成で飛車が取れるので、先手は逃げるしかありません。',
                 },
                 notesEn: {
                   0: '△8六歩 strikes on the other wing. If Sente ignores it, the pawn promotes on 8g.',
@@ -113,27 +108,67 @@ export default {
                   3: '▲3四銀 goes for a trade of bishops.',
                   4: '△8八歩成 takes the bishop with a mere pawn and promotes as well.',
                   5: '▲3三銀成 takes Gote’s bishop in return.',
-                  6: '△同銀 recaptures. The bishops cancel out and Gote has won a silver on top.',
-                  7: '▲8八飛 removes the promoted pawn.',
-                  8: '△6五角 looks at 8g and 4g at the same time.',
-                  9: '▲3八金 guards 4g.',
-                  10: '△8七銀 attacks the rook. If the rook takes it, the bishop takes the rook, so Sente has to run.',
                 },
                 asks: {
                   0: '銀は遠くへ出ました。相手が一手もかけていない側に目を向けてください。',
                   2: '８八の角が逃げられる升を数えてください。持ち駒の一枚で、その角を取りにいけます。',
-                  8: '角と銀が持ち駒にあります。まず、二つの方向へ攻められる中央の升に大きい駒を打ってください。',
-                  10: '打った大駒の利きが届く升なら、もう一枚打っても取り返せます。飛車に当ててください。',
                 },
                 asksEn: {
                   0: 'The silver has gone far from home. Turn to the side where they have not spent a single move.',
                   2: 'Count the squares the bishop on 8h can escape to. One piece from your hand is enough to win it.',
-                  8: 'You hold a bishop and a silver. Start with the big piece, on a central square that works in two directions.',
-                  10: 'Your big piece protects whatever you drop inside its reach. Use that to hit the rook.',
                 },
-                comment: '銀得のまま、相手の飛車を攻めています。２筋は３三の銀と３二の金が守っているので安心です。次は飛車を追いながら角を成ります。',
-                commentEn:
-                  'Gote is a silver ahead and already attacking the rook. Silver 3c and gold 3b keep the second file safe. Next, promote the bishop while the rook runs.',
+                branches: [
+                  {
+                    kind: 'main',
+                    moves: '2b3c 2h8h B*6e 4i3h S*8g',
+                    notes: {
+                      0: '△同銀と取り返します。角どうしの交換に加えて、銀を一枚多く取りました。先に△７九とで銀を取るほうが、さらに得です。',
+                      1: '▲８八飛で、と金を取ります。',
+                      2: '△６五角は８七と４七を同時に見ています。',
+                      3: '▲３八金で４七を守ります。',
+                      4: '△８七銀で飛車に当てます。▲同飛なら△同角成で飛車が取れるので、先手は逃げるしかありません。',
+                    },
+                    notesEn: {
+                      0: '△同銀 recaptures. The bishops cancel out and Gote has won a silver on top. Taking the silver on 7i first with △7九と gains even more.',
+                      1: '▲8八飛 removes the promoted pawn.',
+                      2: '△6五角 looks at 8g and 4g at the same time.',
+                      3: '▲3八金 guards 4g.',
+                      4: '△8七銀 attacks the rook. If the rook takes it, the bishop takes the rook, so Sente has to run.',
+                    },
+                    asks: {
+                      2: '角と銀が持ち駒にあります。まず、二つの方向へ攻められる中央の升に大きい駒を打ってください。',
+                      4: '打った大駒の利きが届く升なら、もう一枚打っても取り返せます。飛車に当ててください。',
+                    },
+                    asksEn: {
+                      2: 'You hold a bishop and a silver. Start with the big piece, on a central square that works in two directions.',
+                      4: 'Your big piece protects whatever you drop inside its reach. Use that to hit the rook.',
+                    },
+                    comment: '銀得のまま、相手の飛車を攻めています。２筋は３三の銀と３二の金が守っているので安心です。次は飛車を追いながら角を成ります。',
+                    commentEn:
+                      'Gote is a silver ahead and already attacking the rook. Silver 3c and gold 3b keep the second file safe. Next, promote the bishop while the rook runs.',
+                  },
+                  {
+                    kind: 'alt',
+                    moves: '8h7i 3c3b 7i6i 5i6i 8b3b',
+                    notes: {
+                      0: '△７九と。すぐに取り返さず、と金でとなりの銀を取ります。取り合いで得をする手です。',
+                      1: '▲３二成銀と、成った銀で金を取られました。',
+                      2: '△６九と。と金で金も取り、王手です。',
+                      3: '▲同玉と、と金を取りました。',
+                      4: '△３二飛。８二の飛車が横にまっすぐ動き、攻めてきた成銀を取りました。',
+                    },
+                    notesEn: {
+                      0: '△7九と does not take back yet. The promoted pawn takes the silver next to it, which gains more.',
+                      1: '▲3二成銀 takes the gold with the promoted silver.',
+                      2: '△6九と takes a gold too, with check.',
+                      3: '▲同玉 takes the promoted pawn.',
+                      4: '△3二飛 slides sideways from 8b and takes the promoted silver that led the attack.',
+                    },
+                    comment: '角と金は一枚ずつの交換で、銀は二枚の得です。攻めてきた駒も盤から消えました。次は玉を囲い、多くなった持ち駒で攻めます。',
+                    commentEn:
+                      'Bishops and golds were traded one for one, and Gote is two silvers ahead. The attacker is off the board too. Next, castle, then attack with the extra pieces in hand.',
+                  },
+                ],
               },
               {
                 kind: 'deviation',

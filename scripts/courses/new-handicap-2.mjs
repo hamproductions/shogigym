@@ -9,7 +9,7 @@ export default {
   userSide: 'sente',
   source:
     '４筋と３筋の歩を五段目まで伸ばす二枚落ちの代表的な構えから、突破までをこのアプリ用に組み立てた手順です。駒落ちの局面は定跡データに載っていないため、エンジン（YaneuraOu https://github.com/yaneurao/YaneuraOu ）だけで検討しました。上手の指し手は一例で、説明は新しく執筆。',
-  goalFormation: '香・桂・金を手に入れ、３三に竜を作った形。上手の右側の守りは崩れています。',
+  goalFormation: '香・桂・金を手に入れ、３三に龍を作った形。上手の右側の守りは崩れています。',
   goalLabel: '角で隅を破り、飛車を成り込む',
   ideas: [
     {
@@ -21,7 +21,7 @@ export default {
       en: 'With no rook or bishop against you, taking space is safe. Pawns on the fifth rank leave their pieces cramped.',
     },
     {
-      ja: '馬や竜を作ったら、守りの金と交換できないか考えます。金がいなくなれば、残った大駒がすぐに入れます。',
+      ja: '馬や龍を作ったら、守りの金と交換できないか考えます。金がいなくなれば、残った大駒がすぐに入れます。',
       en: 'Once you have a promoted piece, look for a trade against their gold. With the gold gone, your other big piece walks in.',
     },
   ],
@@ -114,7 +114,7 @@ export default {
                           6: '△７三桂。',
                           7: '▲３三馬と、馬で桂を取ります。',
                           8: '△同金に、',
-                          9: '▲同飛成で金を取り、飛車が一番強い駒の「竜」になりました。角一枚で、香・桂・金を取っています。',
+                          9: '▲同飛成で金を取り、飛車が一番強い駒の「龍」になりました。角一枚で、香・桂・金を取っています。',
                         },
                         notesEn: {
                           0: '△同歩 captures.',
@@ -138,7 +138,7 @@ export default {
                           3: 'Your promoted bishop waits in the corner. Bring the other big piece closer and attack the same target twice.',
                           7: 'Two of your pieces aim at the same knight, and one gold guards it. Count through the recapture, then act.',
                         },
-                        comment: '竜ができ、上手の右側に金がいなくなりました。次は竜で３一の銀や２筋の歩を取りながら、持ち駒の金と桂で玉を攻めます。',
+                        comment: '龍ができ、上手の右側に金がいなくなりました。次は龍で３一の銀や２筋の歩を取りながら、持ち駒の金と桂で玉を攻めます。',
                         commentEn:
                           'You have a promoted rook, and no gold is left on that side. Next, pick up what remains there and attack the king with the gold and knight in hand.',
                       },

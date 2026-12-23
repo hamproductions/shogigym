@@ -246,7 +246,7 @@ export default {
                       0: '△5二金. Strengthening the castle is tempting, but it steps away from the knight under attack.',
                       1: '▲2一馬 takes the knight, and nothing can recapture.',
                     },
-                    comment: '桂をただで損しました。守りの金は、相手の馬や竜が入ってから、狙われた駒の側へ動かします。',
+                    comment: '桂をただで損しました。守りの金は、相手の馬や龍が入ってから、狙われた駒の側へ動かします。',
                     commentEn:
                       'Gote lost a knight for nothing. Move the reserve gold only after a horse or dragon comes in, and move it toward the piece under attack.',
                   },
@@ -269,7 +269,7 @@ export default {
                   2: '▲同飛と銀を取り返しました。',
                   3: '△同飛。最後に取ったのは後手の飛車です。後ろから支えていた駒が、いちばん高い駒を取りました。',
                   4: '▲１一角成と馬を作り、２一の桂を狙います。',
-                  5: '△４九飛成と、がら空きの４筋を通って竜になりました。竜は飛車が成った、いちばん強い駒です。',
+                  5: '△４九飛成と、がら空きの４筋を通って龍になりました。龍は飛車が成った、いちばん強い駒です。',
                 },
                 notesEn: {
                   0: '▲4五銀 takes the pawn with the silver before the bishop promotes.',
@@ -279,9 +279,9 @@ export default {
                   4: '▲1一角成 makes a horse and goes after the knight on 2a.',
                   5: '△4九飛成 runs down the empty fourth file and becomes a dragon, a promoted rook and the strongest piece on the board.',
                 },
-                comment: '銀と銀を交換し、飛車を一枚得しました。竜もできています。次は△１九竜と香を取ったり、持った飛車も打って玉に迫ります。',
+                comment: '銀と銀を交換し、飛車を一枚得しました。龍もできています。次は△１九龍と香を取ったり、持った飛車も打って玉に迫ります。',
                 commentEn:
-                  'The silvers were traded, and Gote is a whole rook ahead with a dragon on the board. Next, take the lance with △1九竜 or drop the second rook and close in on the king.',
+                  'The silvers were traded, and Gote is a whole rook ahead with a dragon on the board. Next, take the lance with △1九龍 or drop the second rook and close in on the king.',
               },
             ],
           },

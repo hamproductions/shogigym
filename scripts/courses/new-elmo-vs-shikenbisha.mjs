@@ -8,7 +8,7 @@ export default {
   userSide: 'sente',
   source:
     '新ペタショック定跡（やねうら王、MIT、https://github.com/yaneurao/YaneuraOu）で出だしの候補手を確かめ、その先の仕掛けと応手はこのアプリ用に組み立ててエンジンで検証。最善で受けられると互角の攻めで、本線は自然に見える受けを破る手順。説明はすべて書き下ろし。',
-  goalFormation: '玉７八、銀６八、金７九のエルモ囲い。銀を捨てて角を取り、飛車が２三で竜になった形。',
+  goalFormation: '玉７八、銀６八、金７九のエルモ囲い。銀を捨てて角を取り、飛車が２三で龍になった形。',
   goalLabel: '銀と角を交換して飛車先を破る',
   ideas: [
     {
@@ -123,7 +123,7 @@ export default {
                           2: '△同角と銀を取りました。',
                           3: '▲同飛と角を取り返します。銀一枚で角を手に入れました。',
                           4: '△２三歩と打って飛車を止めようとしました。でも、この歩を守る駒がいません。',
-                          5: '▲同飛成と歩を取り、竜（成った飛車）を作ります。もう２筋に守りの駒はいません。',
+                          5: '▲同飛成と歩を取り、龍（成った飛車）を作ります。もう２筋に守りの駒はいません。',
                         },
                         notesEn: {
                           0: '△同歩 answers on the second file first.',
@@ -135,7 +135,7 @@ export default {
                         },
                         asks: { 3: '銀を取られました。その銀を後ろで支えていた駒の出番です。' },
                         asksEn: { 3: 'Your silver was taken. Now use the piece that was supporting it from behind.' },
-                        comment: '銀一枚で角を取り、竜もできました。囲いは崩れていません。竜と持ち駒の角で、横から攻めます。',
+                        comment: '銀一枚で角を取り、龍もできました。囲いは崩れていません。龍と持ち駒の角で、横から攻めます。',
                         commentEn:
                           'Sente won a bishop for a silver and has a dragon, and the castle is untouched. Attack from the side with the dragon and the bishop in hand.',
                       },

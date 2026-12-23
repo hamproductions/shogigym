@@ -68,7 +68,7 @@ export default {
         },
         notes: {
           0: '▲４八銀は、仕掛けの後に銀を前へ使うための準備です。',
-          1: '△６二玉。先手は居玉のまま攻めてくるので、こちらは一手でも玉を戦場から離しておきます。',
+          1: '△６二玉。先手は玉を囲わないまま攻めてくるので、こちらは一手でも玉を戦場から離しておきます。',
           2: '▲４五歩が早仕掛けです。歩を取らせて角道を開かせるのが狙いです。',
           3: '△同歩で歩を得ます。角どうしが向かい合いますが、３三は桂に守られています。',
           4: '▲５六歩は、角交換の後に中央を使うための手です。',
@@ -139,10 +139,10 @@ export default {
                       0: '△7二玉 guards both 8c and 6c. The king moves toward safety and defends at the same time.',
                     },
                     asks: {
-                      0: '角は８三と６三の両方を狙っています。一手で二か所を守る手はどれですか？',
+                      0: '角は８三と６三の両方を狙っています。一手で二か所を守り、玉も戦いの場所から遠ざける手はどれですか？',
                     },
                     asksEn: {
-                      0: 'The bishop now aims at both 8c and 6c. Which single move guards both?',
+                      0: 'The bishop now aims at both 8c and 6c. Which single move guards both and also takes your king away from the fight?',
                     },
                     comment:
                       '玉が寄るだけで、８三と６三の両方を守れました。歩は一枚取られましたが、先手の角は前に出たままです。次は飛車を使って、その角を追います。',
@@ -155,7 +155,7 @@ export default {
                         notes: {
                           0: '▲７八玉と、先手も玉を右側の戦場から遠ざけました。',
                           1: '△４四飛と浮きます。横の利きが７四まで届き、角に当たりました。',
-                          2: '▲５六角と逃げ、４六と４五の方向を見ています。',
+                          2: '▲５六角と逃げました。今度は４五のほうを見ています。',
                           3: '△５四歩と５五の歩にぶつけます。中央が開けば、浮いた飛車が横にも縦にも動けます。',
                           5: '△同飛と取り返し、今度は縦に角をにらみます。間の５五は空いています。',
                           6: '▲６五角と、また逃げる一手になりました。',
@@ -181,9 +181,9 @@ export default {
                           7: 'The bishop ran again. Attack it once more and give it no rest.',
                         },
                         comment:
-                          '先手は角を早く打ったので、逃げる手に何手も使いました。後手は歩を一枚渡した代わりに、飛車がよく動ける形です。次は△８二玉と囲いへ近づき、その後に４筋の歩を使います。',
+                          '先手は角を早く打ったので、逃げる手に何手も使いました。歩の数は同じで、後手の飛車はよく動ける形です。次は△８二玉と囲いへ近づき、その後に４筋の歩を使います。',
                         commentEn:
-                          'Sente dropped the bishop early and then spent several moves saving it. Gote gave up a pawn and got a freely moving rook in return. Next, bring the king to 8b, then use the pawn on the fourth file.',
+                          'Sente dropped the bishop early and then spent several moves saving it. The pawns are even, and Gote’s rook moves freely. Next, bring the king to 8b, then use the pawn on the fourth file.',
                       },
                       {
                         kind: 'alt',
@@ -206,7 +206,7 @@ export default {
                           1: 'A horse has landed next to your king. Check whether anything could recapture, then respond.',
                           3: 'You have won a bishop. Your king has moved up a rank, so bring a defender next to it.',
                         },
-                        comment: '先手は歩二枚のために角を失いました。二枚持った角はいつでも打てるので、先に玉を△７一玉の方向へ戻して安全にします。',
+                        comment: '先手は歩二枚のために角を失いました。二枚持った角はいつでも打てるので、先に玉を下の段へ戻して安全にします。',
                         commentEn: 'Sente lost a bishop for two pawns. Gote now holds two bishops and can drop them at any time, so make the king safe first.',
                       },
                     ],
@@ -239,7 +239,7 @@ export default {
                 moves: '4h4g 4f4g+ 6h7h 4b4e',
                 notes: {
                   0: '▲４七銀と、歩の前へ銀を出してきました。そこには４六の歩が利いています。',
-                  1: '△同歩成で銀を取り、と金を作ります。',
+                  1: '△同歩成で銀を取り、歩が金と同じ動きの「と金」になりました。',
                   2: '▲７八玉と逃げましたが、銀は戻りません。',
                   3: '△４五飛と進み、横に並んだ６五の角に当てます。',
                 },

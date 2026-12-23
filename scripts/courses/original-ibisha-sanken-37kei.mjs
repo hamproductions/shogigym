@@ -200,10 +200,10 @@ export default {
                       2: '△6二角 goes back. It still watches 3e, but the pawn on 5e has lost its defender.',
                     },
                     asks: {
-                      1: '前へ出た桂は後ろに戻れません。桂を支えながら、中央の歩にも当ててください。',
+                      1: '前へ出た桂は後ろに戻れません。桂を真後ろから支えながら、中央の歩にも当ててください。',
                     },
                     asksEn: {
-                      1: 'Your knight cannot go back. Support it and attack the central pawn with the same move.',
+                      1: 'Your knight cannot go back. Support it from directly behind and attack the central pawn with the same move.',
                     },
                     branches: [
                       {
@@ -270,7 +270,7 @@ export default {
               1: '△同歩で桂を取られました。',
               2: '▲３三角成。角の道が開いたので交換しますが、桂の損は消えません。',
               3: '△同桂。相手の桂が、４五の歩を守る場所に来ました。',
-              4: '▲同歩と歩を取り返します。',
+              4: '▲４五歩と歩を取り返します。',
               5: '△同桂。先手が跳びたかった升に、相手の桂が立ちました。',
             },
             notesEn: {
@@ -278,7 +278,7 @@ export default {
               1: '△同歩 takes the knight.',
               2: '▲3三角成 uses the open diagonal to trade, but the knight is still lost.',
               3: '△同桂. Gote’s knight now protects the pawn on 4e.',
-              4: '▲同歩 takes the pawn back.',
+              4: '▲4五歩 takes the pawn back.',
               5: '△同桂. Gote’s knight now stands where Sente’s wanted to be.',
             },
             punishNote: '４五はまだ相手の歩が利いている升です。△同歩で桂を取られます。先に４筋の歩を交換して、跳ぶ場所を作る必要がありました。',

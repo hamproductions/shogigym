@@ -160,14 +160,14 @@ export default {
                         },
                         asks: {
                           0: '５五は、飛車と角に守られています。攻める前に、守りを一枚減らす方法はありませんか？',
-                          2: '後手の角が持ち場を離れました。取り返しの枚数が減った場所で、戦いを起こしてください。',
+                          2: '後手の角が持ち場を離れました。取り返しの枚数が減った場所へ、動くと自分の角の道も開く駒を進めてください。',
                           4: '取り返せる駒は銀と角の二枚です。隅の香まで利きを伸ばし、銀を支えに残せるのはどちらですか？',
                           6: '最後まで残しておいた駒の出番です。角を取った駒に届くのはどれですか？',
                           8: '銀が角に狙われました。その角の線を、同時に止められる場所へ引いてください。',
                         },
                         asksEn: {
                           0: 'Rook and bishop both guard 5e. Is there a way to remove one of them before you attack?',
-                          2: 'Gote’s bishop has left its post. Start the fight at the point where Gote now has one fewer recapture.',
+                          2: 'Gote’s bishop has left its post. Start the fight where Gote now has one fewer recapture, with the piece whose move also opens your own bishop’s line.',
                           4: 'Silver and bishop can both recapture. Which one gains a line to the corner lance and keeps the other as support?',
                           6: 'Now for the piece you kept in reserve. Which one reaches the piece that took your bishop?',
                           8: 'The bishop attacks your silver. Step back to a square that also shuts the bishop’s line.',
@@ -290,9 +290,9 @@ export default {
                   3: 'You have a fresh silver in hand. Use the square Gote’s pawn left to attack the bishop.',
                   5: 'The bishop has gone back. Move in, promote and attack the next big piece.',
                 },
-                comment: '一歩得のうえに、成った銀が飛車を追い回します。５五の歩を守る銀もいなくなったので、次は▲５五銀と中央も破れます。',
+                comment: '銀を一枚得したうえに、成った銀が飛車を追い回します。５五の歩を守る銀もいなくなったので、次は▲５五銀と中央も破れます。',
                 commentEn:
-                  'Sente is a pawn up and the promoted silver chases the rook. The silver that guarded 5e is gone, so ▲5五銀 can break the center next.',
+                  'Sente is a silver ahead, and the promoted silver chases the rook. The silver that guarded 5e is gone, so ▲5五銀 can break the center next.',
               },
             ],
           },
@@ -341,12 +341,12 @@ export default {
         asks: {
           1: '角を取られました。飛車の持ち場を変えずに取り返してください。',
           3: '相手は中央の歩を突いています。その後ろに、持っている角を打てる穴はありませんか？',
-          5: '角が狙われました。相手の陣地から出る時も成れます。安全な道を選んでください。',
+          5: '角が狙われました。相手の陣地から出る時も成れます。飛車のいない側へ、できるだけ遠くまで引いてください。',
         },
         asksEn: {
           1: 'Your bishop was taken. Recapture without giving up your rook’s post.',
           3: 'Gote pushed the central pawn. Is there a hole behind it for the bishop in your hand?',
-          5: 'Your bishop is attacked. A piece can also promote when it leaves the enemy camp. Choose the safe way out.',
+          5: 'Your bishop is attacked. A piece can also promote when it leaves the enemy camp. Go back as far as you can on the side away from your rook.',
         },
         comment: '馬は守りにも攻めにも強い駒です。相手の角はまだ持ち駒なので、次は打ち込まれる隙を作らないように玉を囲います。',
         commentEn: 'A horse is strong in defense and attack. Gote still has a bishop in hand, so next castle carefully and leave no holes for it.',

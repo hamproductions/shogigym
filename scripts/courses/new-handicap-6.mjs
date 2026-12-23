@@ -9,8 +9,8 @@ export default {
   userSide: 'sente',
   source:
     '六枚落ちの初期配置から、飛車の側の端に飛車・桂・香を集める攻めをこのアプリ用に組み立てた手順です。駒落ちの局面は定跡データに載っていないため、エンジン（YaneuraOu https://github.com/yaneurao/YaneuraOu ）だけで検討しました。上手の指し手は一例で、説明は新しく執筆。',
-  goalFormation: '１筋を破った竜が３二の金を取り、上手の玉に横から迫っている形。',
-  goalLabel: '端を破って竜で金を取る',
+  goalFormation: '１筋を破った龍が３二の金を取り、上手の玉に横から迫っている形。',
+  goalLabel: '端を破って龍で金を取る',
   ideas: [
     {
       ja: '相手に無い駒を見て、弱い場所を決めます。桂と香がなければ、端を守れるのは近くの金銀だけです。',
@@ -21,7 +21,7 @@ export default {
       en: 'A lance can never go back. Put the rook in front of it and you get the same attack without losing the lance.',
     },
     {
-      ja: '端を破ったら、竜を横に使います。金や銀は横から来る竜に弱いので、玉のそばの駒を一枚ずつ取れます。',
+      ja: '端を破ったら、龍を横に使います。金や銀は横から来る龍に弱いので、玉のそばの駒を一枚ずつ取れます。',
       en: 'After breaking the edge, use the promoted rook sideways. Golds and silvers are easy to pick off along the rank.',
     },
   ],
@@ -102,11 +102,11 @@ export default {
                       2: '△１三歩と打って飛車を止めました。',
                       3: '▲同桂成と、桂で歩を取って成ります。',
                       4: '△同銀と取り返します。',
-                      5: '▲同飛成で銀を取り、飛車が一番強い駒の「竜」になりました。桂と銀の交換で得をしています。',
+                      5: '▲同飛成で銀を取り、飛車が一番強い駒の「龍」になりました。桂と銀の交換で得をしています。',
                       6: '△２五桂と打って反撃を見せますが、',
-                      7: '▲１二竜と入ります。横の利きが３二の金まで届きました。',
+                      7: '▲１二龍と入ります。横の利きが３二の金まで届きました。',
                       8: '△６二玉と逃げると、',
-                      9: '▲３二竜で金も取れました。',
+                      9: '▲３二龍で金も取れました。',
                     },
                     notesEn: {
                       0: '△同歩 captures.',
@@ -116,9 +116,9 @@ export default {
                       4: '△同銀 recaptures.',
                       5: '▲同飛成 takes the silver and promotes. A knight for a silver is a good trade.',
                       6: '△2五桂 hints at a counterattack, but',
-                      7: '▲1二竜 slides in. Along the rank it now sees the gold on 3b.',
+                      7: '▲1二龍 slides in. Along the rank it now sees the gold on 3b.',
                       8: '△6二玉 runs, and',
-                      9: '▲3二竜 takes the gold as well.',
+                      9: '▲3二龍 takes the gold as well.',
                     },
                     asks: {
                       3: '飛車を止めた歩に、あなたの駒が二枚当たっています。安い駒から飛び込んでください。',
@@ -130,7 +130,7 @@ export default {
                       5: 'Recapture and you gain material and a promoted rook at the same time.',
                       7: 'Use your promoted piece sideways. Move it to the rank where an unprotected gold is waiting.',
                     },
-                    comment: '銀と金を取り、竜が玉と同じ段に迫っています。次は持ち駒の金銀を玉の近くへ打って攻めます。',
+                    comment: '銀と金を取り、龍が玉と同じ段に迫っています。次は持ち駒の金銀を玉の近くへ打って攻めます。',
                     commentEn: 'You have won a silver and a gold, and the promoted rook shares a rank with the king. Next, drop your new pieces near it.',
                   },
                   {

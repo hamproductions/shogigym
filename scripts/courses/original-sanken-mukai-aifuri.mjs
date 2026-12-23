@@ -297,12 +297,12 @@ export default {
                       5: '△3四銀 adds a silver behind the pawn. With the rook, three pieces now attack together.',
                     },
                     asks: {
-                      1: '銀が前へ出て王手を止め、あなたの強い駒にも当たっています。その銀に追い回されない場所まで帰ってください。',
+                      1: '銀が前へ出て王手を止め、あなたの強い駒にも当たっています。その銀に追い回されず、あなたの銀にも守られている場所まで帰ってください。',
                       3: '先手の銀が囲いから離れました。飛車の後押しがある筋で、手に入れた駒を使って困らせてください。',
                       5: '銀を追い払い、攻めの足場が残りました。もう一枚、攻めに加えてください。',
                     },
                     asksEn: {
-                      1: 'A silver blocked the check and attacks your strongest piece. Go home to where that silver cannot chase you.',
+                      1: 'A silver blocked the check and attacks your strongest piece. Go home to a square your own silver guards and where that silver cannot chase you.',
                       3: 'Sente’s silver has left its castle. Trouble it with what you gained, on the file where your rook helps.',
                       5: 'You chased the silver away and kept a foothold. Bring one more piece into the attack.',
                     },
@@ -345,9 +345,9 @@ export default {
                   5: 'The rook gives check. Stop the check and chase that rook away at the same time.',
                   7: 'Sente’s silver is still pulled out of its castle. Trouble it on the file where your rook backs you up.',
                 },
-                comment: '玉の上は受け止め、３六の歩が先手玉のすぐ近くに残りました。次は△３四銀と銀も加え、３筋の攻めを厚くします。',
+                comment: '玉の上は受け止め、３六の歩が先手玉のすぐ近くに残りました。▲２八銀と引かれたら、△３四銀と銀も加えて３筋の攻めを厚くします。',
                 commentEn:
-                  'The attack above Gote’s king has been stopped, and a pawn on 3f stands right beside Sente’s. Next, bring the silver to 3d to strengthen that attack.',
+                  'The attack above Gote’s king has been stopped, and a pawn on 3f stands right beside Sente’s. If the silver goes home with ▲2八銀, bring yours to 3d to strengthen that attack.',
               },
             ],
           },
@@ -362,7 +362,7 @@ export default {
           2: '▲４八銀。先手は、と金（成った歩）を作られないように３七を守りました。',
           3: '△５五角。３七の歩が動いたので、角から２八の飛車まで斜めの道が通りました。',
           4: '▲１八飛。飛車は隅へ逃げました。ここではほとんど働けません。',
-          5: '△４二銀。急いで飛び込まず、攻めに加わる銀を一枚送ります。３六の歩は、いつでも成れる場所で待っています。',
+          5: '△４二銀。攻めに加わる銀を一枚送ります。３六の歩は、いつでも成れます。すぐに△３七歩成と攻めるのも有力です。',
         },
         notesEn: {
           0: '▲3六歩 clashes pawns on the very file where Gote’s rook stands.',
@@ -370,17 +370,17 @@ export default {
           2: '▲4八銀 guards 3g so that Gote cannot make a tokin, a promoted pawn.',
           3: '△5五角. Because the pawn has left 3g, a diagonal is open all the way to the rook on 2h.',
           4: '▲1八飛. The rook hides in the corner, where it does almost nothing.',
-          5: '△4二銀 does not rush in. It sends one more attacker, while the pawn on 3f waits one step from promotion.',
+          5: '△4二銀 sends one more attacker, while the pawn on 3f waits one step from promotion. Attacking at once with △3七歩成 is a strong choice too.',
         },
         asks: {
           1: 'あなたの飛車がいる筋で、歩がぶつかりました。後ろの支えを確かめて応じてください。',
           3: '先手が歩を動かしたので、斜めの道が一本開きました。その先にある大きな駒を狙ってください。',
-          5: '一歩得して、相手の飛車も隅に追いました。今すぐ成ると駒が足りません。攻めの応援を送り始めてください。',
+          5: '一歩得して、相手の飛車も隅に追いました。ここでは急がず、まだ動いていない攻め駒を一枚、飛車の隣へ送ってください。',
         },
         asksEn: {
           1: 'Pawns have met on your rook’s file. Check your support behind and answer.',
           3: 'By moving that pawn, Sente opened a diagonal. Aim down it at the big piece on the other end.',
-          5: 'You are a pawn up and their rook is in the corner. Promoting at once lacks support, so start bringing help.',
+          5: 'You are a pawn up and their rook is in the corner. Take your time here and send one unmoved attacker to the square beside your rook.',
         },
         comment: '歩を一枚得し、先手の飛車は隅で働けなくなりました。次は銀を３三、３四と進めて攻めを厚くします。▲５六歩と角を追われたら、４四へ引きます。',
         commentEn:

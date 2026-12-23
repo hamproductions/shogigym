@@ -239,101 +239,125 @@ export default {
                         branches: [
                           {
                             kind: 'main',
-                            moves: '6a6b 2d2c+ 3b2c 2e2d 2c2d 2h2d',
+                            moves: '6a6b 2d2c+ 3b2c',
                             notes: {
                               0: '△６二金で玉を固めましたが、２筋の歩はそのままです。',
                               1: '▲２三歩成で歩がと金になりました。と金は金と同じ動きで、３二の金と２二の角に当たります。',
                               2: '△同金と取りました。守りの金が前へ引っぱり出されています。',
-                              3: '▲２四銀と金にぶつけます。銀で２三の金を取る手もねらっています。',
-                              4: '△同金と銀を取りました。',
-                              5: '▲同飛で金を取り返します。銀より守りに強い金を手に入れ、飛車も敵陣のすぐ前に出ました。',
                             },
                             notesEn: {
                               0: '△6二金 strengthens the king but leaves the pawn on 2d alone.',
                               1: '▲2三歩成 promotes the pawn to a tokin, which moves like a gold. It attacks the gold on 3b and the bishop on 2b.',
                               2: '△同金 takes it, but the defending gold has been pulled forward.',
-                              3: '▲2四銀 bumps into that gold and also threatens to take it on 2c.',
-                              4: '△同金 takes the silver.',
-                              5: '▲同飛 takes back the gold. Sente traded a silver for a gold, and the rook now stands right in front of Gote’s camp.',
                             },
-                            asks: {
-                              1: '打った歩が取られずに残っています。この小さな駒を、大きな駒に変えてください。',
-                              3: '守りの金が前へ出てきました。飛車に支えられた駒をぶつけて、交換を迫ってください。',
-                            },
-                            asksEn: {
-                              1: 'Your dropped pawn is still there. Turn this small piece into a big one.',
-                              3: 'The defending gold has been pulled forward. Offer a trade with a piece your rook supports.',
-                            },
-                            comment: '銀と金の交換で得をして、２筋の守りも消えました。次は飛車を敵陣に成り込みます。',
-                            commentEn:
-                              'Sente won a gold for a silver, and the second file has lost its guards. Next, the rook wants to promote inside Gote’s camp.',
+                            asks: { 1: '打った歩が取られずに残っています。この小さな駒を、大きな駒に変えてください。' },
+                            asksEn: { 1: 'Your dropped pawn is still there. Turn this small piece into a big one.' },
                             branches: [
                               {
-                                kind: 'alt',
-                                moves: '2a1c 7g7f 2b8h+ 7i8h 1d1e',
+                                kind: 'main',
+                                moves: '2e2d 2c2d 2h2d',
                                 notes: {
-                                  0: '△１三桂は、飛車の前から桂を逃がして２五に利かせた手です。',
-                                  1: '▲７六歩で角道を開け、２二の角を飛車と角の二枚でねらいます。',
-                                  2: '△８八角成と、ねらわれた角を交換しました。',
-                                  3: '▲同銀と取り返します。角も手に入り、飛車の前には一段目まで何もありません。',
-                                  4: '△１五歩は、飛車の成り込みを見落とした手です。持っている銀を３二に打てば守れました。',
+                                  0: '▲２四銀と金にぶつけます。銀で２三の金を取る手もねらっています。▲２四歩と打って金を攻めるほうが、さらに得です。',
+                                  1: '△同金と銀を取りました。',
+                                  2: '▲同飛で金を取り返します。銀より守りに強い金を手に入れ、飛車も敵陣のすぐ前に出ました。',
                                 },
                                 notesEn: {
-                                  0: '△1三桂 moves the knight off the rook’s file and covers 2e.',
-                                  1: '▲7六歩 opens the bishop’s line. Now both rook and bishop aim at the bishop on 2b.',
-                                  2: '△8八角成 trades off the bishop that was under attack.',
-                                  3: '▲同銀 takes back. Sente gains a bishop, and nothing stands between the rook and the back rank.',
-                                  4: '△1五歩 overlooks the rook’s promotion. Dropping the silver in hand on 3b would have defended.',
+                                  0: '▲2四銀 bumps into that gold and also threatens to take it on 2c. Attacking the gold with a dropped pawn, ▲2四歩, gains even more.',
+                                  1: '△同金 takes the silver.',
+                                  2: '▲同飛 takes back the gold. Sente traded a silver for a gold, and the rook now stands right in front of Gote’s camp.',
                                 },
-                                asks: {
-                                  1: '飛車が後手の角をにらんでいます。もう一枚、同じ角をねらえる駒を働かせてください。',
-                                },
-                                asksEn: {
-                                  1: 'Your rook is staring at Gote’s bishop. Bring in a second piece that aims at the same target.',
-                                },
+                                asks: { 0: '守りの金が前へ出てきました。飛車に支えられた駒をぶつけて、交換を迫ってください。' },
+                                asksEn: { 0: 'The defending gold has been pulled forward. Offer a trade with a piece your rook supports.' },
+                                comment: '銀と金の交換で得をして、２筋の守りも消えました。次は飛車を敵陣に成り込みます。',
+                                commentEn:
+                                  'Sente won a gold for a silver, and the second file has lost its guards. Next, the rook wants to promote inside Gote’s camp.',
                                 branches: [
                                   {
-                                    kind: 'main',
-                                    moves: '2d2a+ 6b6a 2a3a',
+                                    kind: 'alt',
+                                    moves: '2a1c 7g7f 2b8h+ 7i8h 1d1e',
                                     notes: {
-                                      0: '▲２一飛成で龍を作り、３一の銀に当てます。守りの駒に次々と当たるのが龍の強さです。',
-                                      1: '△６一金は玉のそばへ戻った手ですが、銀は守れていません。',
-                                      2: '▲３一龍で銀を取り、王手です。得をしながら玉に迫りました。',
+                                      0: '△１三桂は、飛車の前から桂を逃がして２五に利かせた手です。',
+                                      1: '▲７六歩で角道を開け、２二の角を飛車と角の二枚でねらいます。',
+                                      2: '△８八角成と、ねらわれた角を交換しました。',
+                                      3: '▲同銀と取り返します。角も手に入り、飛車の前には一段目まで何もありません。',
+                                      4: '△１五歩は、飛車の成り込みを見落とした手です。持っている銀を３二に打てば守れました。',
                                     },
                                     notesEn: {
-                                      0: '▲2一飛成 makes a dragon and attacks the silver on 3a. A dragon in the camp hits one defender after another.',
-                                      1: '△6一金 returns to the king’s side but does not guard the silver.',
-                                      2: '▲3一龍 takes the silver with check. Sente gains a piece and closes in on the king.',
+                                      0: '△1三桂 moves the knight off the rook’s file and covers 2e.',
+                                      1: '▲7六歩 opens the bishop’s line. Now both rook and bishop aim at the bishop on 2b.',
+                                      2: '△8八角成 trades off the bishop that was under attack.',
+                                      3: '▲同銀 takes back. Sente gains a bishop, and nothing stands between the rook and the back rank.',
+                                      4: '△1五歩 overlooks the rook’s promotion. Dropping the silver in hand on 3b would have defended.',
                                     },
                                     asks: {
-                                      0: '３四には取れる歩があります。でも、もっと大きな得があります。飛車が一番強くなる手を選んでください。',
+                                      1: '飛車が後手の角をにらんでいます。もう一枚、同じ角をねらえる駒を働かせてください。',
                                     },
                                     asksEn: {
-                                      0: 'There is a loose pawn on 3d, but something bigger is available. Pick the move that makes your rook strongest.',
+                                      1: 'Your rook is staring at Gote’s bishop. Bring in a second piece that aims at the same target.',
                                     },
-                                    comment:
-                                      '金、角に続いて銀も手に入り、龍が玉の近くにいます。王手がかかっているので、受け方を見てから持ち駒を打って追います。',
-                                    commentEn:
-                                      'Sente has collected a gold, a bishop and a silver, and the dragon stands near the king. Gote must answer the check. Then keep chasing with the pieces in hand.',
-                                  },
-                                  {
-                                    kind: 'deviation',
-                                    moves: '2d3d S*4b',
-                                    punishNote: '歩一枚のために、成り込む機会を逃しました。△４二銀打と守られ、飛車で３一の銀を取る手も止まりました。',
-                                    punishNoteEn:
-                                      'One pawn cost Sente the chance to promote. After △4二銀打 the silver on 3a is guarded, and the rook has to look for another way in.',
-                                    notes: {
-                                      0: '▲３四飛で歩を取れますが、開いていた２筋から飛車が離れてしまいます。',
-                                      1: '△４二銀打で３一の銀が守られ、飛車の入口がふさがりました。',
-                                    },
-                                    notesEn: {
-                                      0: '▲3四飛 takes a pawn but leaves the open second file.',
-                                      1: '△4二銀打 guards the silver on 3a and closes the way in.',
-                                    },
-                                    comment: '小さな得と成り込みが両方あるときは、先に成り込みを調べます。',
-                                    commentEn: 'When a small gain and a promotion are both possible, look at the promotion first.',
+                                    branches: [
+                                      {
+                                        kind: 'main',
+                                        moves: '2d2a+ 6b6a 2a3a',
+                                        notes: {
+                                          0: '▲２一飛成で龍を作り、３一の銀に当てます。守りの駒に次々と当たるのが龍の強さです。',
+                                          1: '△６一金は玉のそばへ戻った手ですが、銀は守れていません。',
+                                          2: '▲３一龍で銀を取り、王手です。得をしながら玉に迫りました。',
+                                        },
+                                        notesEn: {
+                                          0: '▲2一飛成 makes a dragon and attacks the silver on 3a. A dragon in the camp hits one defender after another.',
+                                          1: '△6一金 returns to the king’s side but does not guard the silver.',
+                                          2: '▲3一龍 takes the silver with check. Sente gains a piece and closes in on the king.',
+                                        },
+                                        asks: {
+                                          0: '３四には取れる歩があります。でも、もっと大きな得があります。飛車が一番強くなる手を選んでください。',
+                                        },
+                                        asksEn: {
+                                          0: 'There is a loose pawn on 3d, but something bigger is available. Pick the move that makes your rook strongest.',
+                                        },
+                                        comment:
+                                          '金、角に続いて銀も手に入り、龍が玉の近くにいます。王手がかかっているので、受け方を見てから持ち駒を打って追います。',
+                                        commentEn:
+                                          'Sente has collected a gold, a bishop and a silver, and the dragon stands near the king. Gote must answer the check. Then keep chasing with the pieces in hand.',
+                                      },
+                                      {
+                                        kind: 'deviation',
+                                        moves: '2d3d S*4b',
+                                        punishNote: '歩一枚のために、成り込む機会を逃しました。△４二銀打と守られ、飛車で３一の銀を取る手も止まりました。',
+                                        punishNoteEn:
+                                          'One pawn cost Sente the chance to promote. After △4二銀打 the silver on 3a is guarded, and the rook has to look for another way in.',
+                                        notes: {
+                                          0: '▲３四飛で歩を取れますが、開いていた２筋から飛車が離れてしまいます。',
+                                          1: '△４二銀打で３一の銀が守られ、飛車の入口がふさがりました。',
+                                        },
+                                        notesEn: {
+                                          0: '▲3四飛 takes a pawn but leaves the open second file.',
+                                          1: '△4二銀打 guards the silver on 3a and closes the way in.',
+                                        },
+                                        comment: '小さな得と成り込みが両方あるときは、先に成り込みを調べます。',
+                                        commentEn: 'When a small gain and a promotion are both possible, look at the promotion first.',
+                                      },
+                                    ],
                                   },
                                 ],
+                              },
+                              {
+                                kind: 'alt',
+                                moves: 'P*2d 2c2d 2e2d',
+                                notes: {
+                                  0: '▲２四歩。前へ出た金の頭に、もう一度歩を打ちます。２五の銀が後ろから支えています。',
+                                  1: '△同金と取りましたが、金は銀のすぐ前に出てしまいました。',
+                                  2: '▲同銀で金を取ります。使ったのは歩一枚だけで、銀も盤に残りました。',
+                                },
+                                notesEn: {
+                                  0: '▲2四歩 drops another pawn right in front of the gold. The silver on 2e supports it from behind.',
+                                  1: '△同金 takes, but now the gold stands right in front of the silver.',
+                                  2: '▲同銀 takes the gold. It cost only a pawn, and the silver is still on the board.',
+                                },
+                                comment:
+                                  '金を得して、２筋の守りがなくなりました。金が△３三金と逃げたときは、▲１四銀と出て飛車の道を開け、次の▲２三歩成をねらいます。',
+                                commentEn:
+                                  'Sente has won a gold, and the second file has no guards left. If the gold runs to 3c instead, play ▲1四銀 to open the rook’s path and threaten ▲2三歩成.',
                               },
                             ],
                           },

@@ -146,7 +146,7 @@ export default {
                       0: '△４四歩と桂を取りにいき、目の前の２筋を放っておきました。',
                       1: '▲２三歩成と、歩がと金（成った歩）になりました。守りの金に当たっています。',
                       2: '△同金と取るしかありませんが、金を守る駒がいません。',
-                      3: '▲同飛成で金を取られ、竜（成った飛車）まで作られました。',
+                      3: '▲同飛成で金を取られ、龍（成った飛車）まで作られました。',
                     },
                     notesEn: {
                       0: '△4四歩 goes for the knight and leaves the second file alone.',
@@ -154,10 +154,10 @@ export default {
                       2: '△同金 takes the promoted pawn, but nothing protects the gold there.',
                       3: '▲同飛成 takes the gold and becomes a dragon, a promoted rook.',
                     },
-                    punishNote: '桂は逃げないので、急ぐ必要はありません。先に２四の歩を取らないと、金を取られて竜を作られます。',
+                    punishNote: '桂は逃げないので、急ぐ必要はありません。先に２四の歩を取らないと、金を取られて龍を作られます。',
                     punishNoteEn:
                       'The knight cannot run away, so there is no hurry. Unless you take the pawn on 2d first, you lose a gold and Sente gets a dragon.',
-                    comment: '金を取られ、竜も作られて先手が優勢です。歩がぶつかったら、まずそこを見ます。',
+                    comment: '金を取られ、龍も作られて先手が優勢です。歩がぶつかったら、まずそこを見ます。',
                     commentEn: 'Gote has lost a gold and faces a dragon, so Sente is winning. When a pawn makes contact, deal with that first.',
                   },
                 ],

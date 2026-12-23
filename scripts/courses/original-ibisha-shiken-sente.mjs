@@ -155,11 +155,11 @@ export default {
                               4: '△同桂 takes the dragon. Each side has captured a rook and a bishop, so the trade is even.',
                             },
                             asks: {
-                              1: '角道が開き、後手の角には飛車と角の両方が利いています。取り返しの続きを読んで、先に取る駒を決めてください。',
+                              1: '角道が開き、後手の角には飛車と角の両方が利いています。取り返しの続きを読み、いちばん強い駒は後ろに残したまま取ってください。',
                               3: '後手は飛車で取り返しました。その升には、まだ味方の利きが残っていませんか？',
                             },
                             asksEn: {
-                              1: 'The diagonal is open, and both your rook and bishop bear on Gote’s bishop. Read the recaptures and decide which one takes first.',
+                              1: 'The diagonal is open, and both your rook and bishop bear on Gote’s bishop. Read the recaptures, and take so that your strongest piece stays behind.',
                               3: 'Gote recaptured with the rook. Does one of your pieces still reach that square?',
                             },
                             comment:
@@ -334,7 +334,7 @@ export default {
                       0: '△２二角と逃げました。２四を守っていた角の利きがなくなりました。',
                       1: '▲２四歩で飛車先を開きます。角が３三にいた間はできなかった攻めです。',
                       3: '▲同飛で飛車が前へ出ました。次に２三へ成り込めます。',
-                      4: '△同銀と、３四の歩を取られました。',
+                      4: '△３四銀と、取り込んでいた歩を取られました。',
                       5: '▲３五歩と打って銀に当てます。後手に銀を逃がす一手を使わせます。',
                       6: '△４三銀と引きました。飛車の前を守る手は、間に合っていません。',
                       7: '▲２三飛成。龍（成った飛車）ができ、２二の角に当たりました。',
@@ -343,7 +343,7 @@ export default {
                       0: '△2二角 runs back, and the bishop no longer guards 2d.',
                       1: '▲2四歩 opens the rook’s file, which was impossible while the bishop stood on 3c.',
                       3: '▲同飛 brings the rook forward. Next it can promote on 2c.',
-                      4: '△同銀 takes the pawn on 3d.',
+                      4: '△3四銀 takes the pawn on 3d.',
                       5: '▲3五歩 is dropped to attack the silver, so Gote has to spend a move saving it.',
                       6: '△4三銀 goes back. There was no time to guard the squares in front of Sente’s rook.',
                       7: '▲2三飛成 makes a dragon, a promoted rook, and attacks the bishop on 2b.',

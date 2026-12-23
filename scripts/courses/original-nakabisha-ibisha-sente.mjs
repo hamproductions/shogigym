@@ -9,8 +9,8 @@ export default {
   source:
     '角道を止めた先手中飛車と、居飛車穴熊に対する角交換と５筋・６筋の歩の使い方から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '先手は玉２八・銀３八の美濃囲い、後手は玉１一の穴熊。飛車を５九へ引いてから角を交換し、６四歩で後手の銀をつり出す。角は７一から２六へ戻って馬になり、飛車は空いた５筋を通って５一で竜になる。',
-  goalLabel: '馬と竜を作って、穴熊を攻め始める',
+    '先手は玉２八・銀３八の美濃囲い、後手は玉１一の穴熊。飛車を５九へ引いてから角を交換し、６四歩で後手の銀をつり出す。角は７一から２六へ戻って馬になり、飛車は空いた５筋を通って５一で龍になる。',
+  goalLabel: '馬と龍を作って、穴熊を攻め始める',
   ideas: [
     {
       ja: '角道を開ける前に、角を交換したあと自陣のどこへ打たれると困るかを探します。飛車を一番下の段へ引いておけば、奥へ打たれた角を取れるので、戦いを始めやすくなります。',
@@ -231,7 +231,7 @@ export default {
                                           4: '△７四歩。次に△７五歩と伸ばし、７七の桂を攻めるつもりです。',
                                           5: '▲５四飛。銀がいなくなった５筋の歩を取ります。先に渡した一歩も取り戻しました。',
                                           6: '△７五歩。後手は飛車の前の歩で反撃してきました。',
-                                          7: '▲５一飛成。５筋には守る駒がもういません。飛車が成って竜になり、８一の桂にも当たっています。',
+                                          7: '▲５一飛成。５筋には守る駒がもういません。飛車が成って龍になり、８一の桂にも当たっています。',
                                         },
                                         notesEn: {
                                           0: '△同銀. The silver has left 5c, and the long diagonal from 7a to 2f is open.',
@@ -256,7 +256,7 @@ export default {
                                           7: 'Nothing guards the file in front of you any more. Play the move that is faster than Gote’s counterattack.',
                                         },
                                         comment:
-                                          '一歩を捨てて守りの銀を動かし、馬と竜の両方を作りました。次は△７六歩で７七の桂を攻められますが、先手も竜で８一の桂を取れます。竜と馬の力を合わせて、穴熊の金をはがしに行きます。',
+                                          '一歩を捨てて守りの銀を動かし、馬と龍の両方を作りました。次は△７六歩で７七の桂を攻められますが、先手も龍で８一の桂を取れます。龍と馬の力を合わせて、穴熊の金をはがしに行きます。',
                                         commentEn:
                                           'One pawn moved the guarding silver, and Sente got both a horse and a dragon (a promoted bishop and rook). Gote will hit the knight on 7g with △7六歩, but the dragon can take the knight on 8a in return. Next, use both pieces to strip the golds from the Anaguma.',
                                       },
@@ -343,7 +343,7 @@ export default {
                               0: '△９四歩。後手はぶつかった歩を放っておきました。先手はもう一歩進めます。',
                               1: '▲５四歩と取り込みます。歩を一枚得したうえに、この歩が５三の銀に当たっています。',
                               2: '△４四銀。銀は逃げましたが、歩の目の前の５三が空きました。',
-                              3: '▲５三歩成。歩が「と金」に変わり、金と同じ動きになりました。銀に取られても、後ろの飛車が取り返して竜になれます。',
+                              3: '▲５三歩成。歩が「と金」に変わり、金と同じ動きになりました。銀に取られても、後ろの飛車が取り返して龍になれます。',
                             },
                             notesEn: {
                               0: '△9四歩 ignores the pawns touching in the center, so Sente gets to move on.',
@@ -562,9 +562,9 @@ export default {
           {
             kind: 'deviation',
             moves: '5f5e 8f8g+',
-            punishNote: '▲５五歩と攻めを急ぐと、△８七飛成で竜を作られます。角と香に近いところへ入られ、中央の攻めより後手のほうが速くなります。',
+            punishNote: '▲５五歩と攻めを急ぐと、△８七飛成で龍を作られます。角と香に近いところへ入られ、中央の攻めより後手のほうが速くなります。',
             punishNoteEn: 'Rushing with ▲5五歩 lets Gote play △8七飛成. A dragon right next to Sente’s bishop is faster than anything in the center.',
-            notes: { 1: '△８七飛成。飛車が成って竜になり、８八の角に当たっています。' },
+            notes: { 1: '△８七飛成。飛車が成って龍になり、８八の角に当たっています。' },
             notesEn: { 1: '△8七飛成 promotes the rook to a dragon, which attacks the bishop on 8h.' },
             comment: '自分の攻めを始める前に、相手の次の一手が何かを見ます。飛車が成り込めるときは、先に受けます。',
             commentEn: 'Before starting an attack, see what the other side’s next move does. If a rook can promote, defend first.',

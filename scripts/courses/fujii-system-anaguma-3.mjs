@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'lnsg3nk/1r4gsl/p1ppp1bpp/6S2/1p7/2PP5/PPB1P1PPP/2SRG4/LN1GK2NL b 2Pp 1',
   rootComment:
-    '居玉の藤井システムで、右の銀を５六まで出して４筋で歩を交換する攻め方です。後手が穴熊を固める間に、銀が歩を取り返しながら前線へ進み、３四の歩まで狙います。前へ出た銀が取られない場所と、欲張って進むと取り返される場所の境目を見極めてください。',
+    '玉を囲わない「居玉」で戦う藤井システムです。右の銀を５六まで出して４筋で歩を交換する攻め方です。後手が玉を隅に囲う「穴熊」を固める間に、銀が歩を取り返しながら前線へ進み、３四の歩まで狙います。前へ出た銀が取られない場所と、欲張って進むと取り返される場所の境目を見極めてください。',
   rootCommentEn:
     'In this Fujii System attack, the right silver goes to 5f and supports a pawn exchange on the fourth file. While Gote strengthens the Anaguma, the silver recaptures its way to the front and also reaches the pawn on 3d. Learn to see the line between squares where the silver is safe and squares where one greedy step gets it captured.',
   line: {

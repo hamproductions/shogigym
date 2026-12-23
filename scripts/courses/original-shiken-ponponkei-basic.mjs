@@ -1,6 +1,6 @@
 export default {
   id: 'shikenbisha-vs-ponponkei--basic',
-  title: 'ポンポン桂への四間飛車：桂取りと竜への備え',
+  title: 'ポンポン桂への四間飛車：桂取りと龍への備え',
   titleEn: 'Fourth File Rook against Ponpon Knight: Capture the Knight and Defend the Pieces',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
@@ -9,8 +9,8 @@ export default {
   source:
     '四間飛車への早い桂跳ねと、角交換後の飛車４一・金４二という標準的な守備構想を新ペタショック定跡（MIT）の候補手と照合。歩の受けとの違いと玉の選択を独立した比較として構成し、説明を新しく執筆。',
   goalFormation:
-    '後手四間飛車は、銀を４三、金を５二に置いて早い桂跳ねを待つ。桂を歩で取り、角交換の後は飛車を４一、金を４二に寄せて、竜ができても取られる駒を残さない。',
-  goalLabel: '桂を取り、竜には駒のつながりで備える',
+    '後手四間飛車は、銀を４三、金を５二に置いて早い桂跳ねを待つ。桂を歩で取り、角交換の後は飛車を４一、金を４二に寄せて、龍ができても取られる駒を残さない。',
+  goalLabel: '桂を取り、龍には駒のつながりで備える',
   ideas: [
     {
       ja: '相手が歩を突いて右の桂の跳ねる升を空けたら、早い攻めの合図です。桂が来る前に銀を上げ、桂を取る歩の後ろを厚くしておきます。',
@@ -21,7 +21,7 @@ export default {
       en: 'When a knight offers itself, take it, but first see which line your capturing pawn opens. The material is worth having, but be ready for the attack on your bishop and rook that follows.',
     },
     {
-      ja: '飛車の成り込みを止められないときは、歩で壁を作るより、残る駒どうしをつなぎます。竜ができても取れる駒がなければ、駒得がそのまま残ります。',
+      ja: '飛車の成り込みを止められないときは、歩で壁を作るより、残る駒どうしをつなぎます。龍ができても取れる駒がなければ、駒得がそのまま残ります。',
       en: 'When you cannot stop their rook from promoting, connect your pieces instead of building a pawn wall. A dragon with nothing to capture leaves you with the material you won.',
     },
     {
@@ -56,7 +56,7 @@ export default {
       13: '△７二玉と、もう一歩戦いの場所から離れます。',
       15: '△８二玉で、先手の飛車と桂からいちばん遠い場所に着きました。',
       17: '△７二銀で玉の横を守ります。早い攻めが来る前に、玉の形を整えておきます。',
-      19: '△５二金。玉の側へ寄りながら、４二と４三にも利かせます。あとで竜が入ってきたときに働く金です。',
+      19: '△５二金。玉の側へ寄りながら、４二と４三にも利かせます。あとで龍が入ってきたときに働く金です。',
       21: '△５四歩。先手の歩や銀が５筋から出てくるのを抑えます。',
       22: '▲３六歩で３七を空け、桂の攻めを準備します。',
       23: '△４三銀で４四の歩と３四の歩を守ります。この歩が４五へ進んでも、４筋には銀と飛車が残ります。',
@@ -108,7 +108,7 @@ export default {
                   1: '△同桂で馬を取り、桂が２五の歩に当たりました。ただし角がいなくなり、２四を守る駒は減っています。',
                   2: '▲２四歩。角の守りが消えた２筋を突破する狙いです。',
                   3: '△同歩と取ります。放っておくと、▲２三歩成と金と同じ強さの駒を作られます。',
-                  4: '▲同飛で飛車が前に出ました。次は▲２三飛成や▲２一飛成で竜を作る狙いです。',
+                  4: '▲同飛で飛車が前に出ました。次は▲２三飛成や▲２一飛成で龍を作る狙いです。',
                 },
                 notesEn: {
                   0: '▲3三角成 trades bishops, hoping to make up for the lost knight by breaking in with the rook.',
@@ -129,20 +129,20 @@ export default {
                       {
                         kind: 'main',
                         moves: '2d2c+ 5b4b',
-                        asks: { 1: '竜が桂に当たっています。桂、銀、飛車の三枚をまとめて支えてください。' },
+                        asks: { 1: '龍が桂に当たっています。桂、銀、飛車の三枚をまとめて支えてください。' },
                         asksEn: { 1: 'The dragon attacks your knight. Support the knight, silver and rook together.' },
                         notes: {
-                          0: '▲２三飛成で竜ができました。竜は飛車が成った駒で、斜めにも一マス動けます。３三の桂に当たっています。',
-                          1: '△４二金で３三の桂、４三の銀、４一の飛車が全部つながりました。竜を作られても、すぐに取られる駒を残さないのが大切です。',
+                          0: '▲２三飛成で龍ができました。龍は飛車が成った駒で、斜めにも一マス動けます。３三の桂に当たっています。',
+                          1: '△４二金で３三の桂、４三の銀、４一の飛車が全部つながりました。龍を作られても、すぐに取られる駒を残さないのが大切です。',
                         },
                         notesEn: {
                           0: '▲2三飛成 makes a dragon, a promoted rook that can also step one square diagonally. It attacks the knight on 3c.',
                           1: '△4二金 connects the knight on 3c, silver on 4c and rook on 4a. Even against a dragon, the point is to leave nothing hanging.',
                         },
                         comment:
-                          '竜は作られましたが、取られる駒はありません。桂一枚の得がそのまま残っています。▲３三竜には△同金と取れます。次は△３二金と寄って、竜を追い返します。',
+                          '龍は作られましたが、取られる駒はありません。桂一枚の得がそのまま残っています。▲３三龍には△同金と取れます。次は△３二金と寄って、龍を追い返します。',
                         commentEn:
-                          'Sente has a dragon but nothing to capture, so Gote keeps the extra knight. If ▲3三竜, the gold takes it. Next, △3二金 attacks the dragon and drives it back.',
+                          'Sente has a dragon but nothing to capture, so Gote keeps the extra knight. If ▲3三龍, the gold takes it. Next, △3二金 attacks the dragon and drives it back.',
                       },
                       {
                         kind: 'alt',
@@ -157,7 +157,7 @@ export default {
                         },
                         notes: {
                           0: '▲２一飛成。奥まで進みましたが、４一の飛車が横に利いている場所です。',
-                          1: '△同飛で竜を取りました。飛車を４一へ引いておいた効果です。',
+                          1: '△同飛で龍を取りました。飛車を４一へ引いておいた効果です。',
                           2: '▲３二角と打ち、２一の飛車と４三の銀を同時に狙います。けれども、角を守る駒がいません。',
                           3: '△３二銀と角をただで取ります。銀は斜め後ろにも動ける駒です。',
                         },
@@ -167,7 +167,7 @@ export default {
                           2: '▲3二角 is dropped to attack the rook on 2a and the silver on 4c at the same time, but nothing protects it.',
                           3: '△3二銀 takes the bishop for free. A silver can also move diagonally backward.',
                         },
-                        comment: '桂に続いて、飛車と角も得しました。先手の飛車がいなくなった２筋は空いているので、次は△２九飛成と進んで竜を作ります。',
+                        comment: '桂に続いて、飛車と角も得しました。先手の飛車がいなくなった２筋は空いているので、次は△２九飛成と進んで龍を作ります。',
                         commentEn:
                           'After the knight, Gote has won a rook and a bishop too. The second file is empty without Sente’s rook, so next △2九飛成 makes a dragon.',
                       },
@@ -176,7 +176,7 @@ export default {
                   {
                     kind: 'deviation',
                     moves: 'P*2c 2d2c+',
-                    punishNote: '２三には守りの駒がいません。打った歩をただで取られ、そのうえ竜を作られます。',
+                    punishNote: '２三には守りの駒がいません。打った歩をただで取られ、そのうえ龍を作られます。',
                     punishNoteEn: 'Nothing protects 2c. The dropped pawn is taken for free, and the rook becomes a dragon as well.',
                     notes: {
                       0: '△２三歩。いつもの受け方ですが、支える角がもういません。',
@@ -186,7 +186,7 @@ export default {
                       0: '△2三歩 is the usual way to stop a rook, but the bishop that would support it is gone.',
                       1: '▲2三同飛成 takes the pawn and promotes. The knight on 3c is the next target.',
                     },
-                    comment: '歩を一枚損して、竜の攻めも止まりません。飛車の前に歩を打つのは、その歩を支える駒があるときだけです。',
+                    comment: '歩を一枚損して、龍の攻めも止まりません。飛車の前に歩を打つのは、その歩を支える駒があるときだけです。',
                     commentEn: 'Gote lost a pawn and did not stop the dragon. Drop a pawn in front of a rook only when another piece supports it.',
                   },
                   {

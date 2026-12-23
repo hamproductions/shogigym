@@ -261,13 +261,13 @@ export default {
             notes: {
               0: '▲４四角と銀を取りました。道が通ったので、すぐ取りたくなる場面です。',
               1: '△同角。取り返した角は、先手の陣地の隅まで見通しています。',
-              2: '▲同銀と歩は取り返しましたが、７七に角がいないので、長い道が開いたままです。',
+              2: '▲５六銀と歩は取り返しましたが、７七に角がいないので、長い道が開いたままです。',
               3: '△９九角成。香も取られ、馬（成った角）を作られました。',
             },
             notesEn: {
               0: '▲4四角 takes the silver. The line has just opened, so it is tempting.',
               1: '△同角. The bishop that recaptured now sees all the way into Sente’s corner.',
-              2: '▲同銀 takes the pawn back, but without a bishop on 7g the long road stays open.',
+              2: '▲5六銀 takes the pawn back, but without a bishop on 7g the long road stays open.',
               3: '△9九角成 takes the lance too and makes a horse, a promoted bishop.',
             },
             punishNote:
