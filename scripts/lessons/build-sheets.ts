@@ -179,6 +179,11 @@ const place = (file: string, value: unknown) => {
   renameSync(part, `${OUT}/${file}`)
 }
 
+const recallCount = ({ blocks }: Sheet) =>
+  blocks
+    .flatMap((block) => (block.kind === 'cards' ? block.cards : block.kind === 'pairs' ? block.pairs.flatMap(({ good, bad }) => [good, bad]) : []))
+    .filter(({ board }) => board?.answer).length
+
 const coverOf = ({ blocks }: Sheet) =>
   blocks
     .flatMap((block) =>
@@ -216,7 +221,7 @@ else {
     .map((name): SheetEntry => {
       const sheet = read(`${OUT}/${name}`) as Sheet
       const { id, order, group, title, remember } = sheet
-      return { id, order, group, title, remember, cover: coverOf(sheet) }
+      return { id, order, group, title, remember, cover: coverOf(sheet), recall: recallCount(sheet) }
     })
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
   place('index.json', index)
