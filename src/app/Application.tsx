@@ -142,7 +142,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const mistakes = useMistake(session, setTab)
   const coach = useMoveReview(session)
   const watch = useWatch(session, load, !!coach.review, pendingFurigoma)
-  const evaluation = useEvaluation(session)
+  const evaluation = useEvaluation(session, tab)
   const drill = useDrill(session, { mistakes, setTab })
   const layout = useLayout({
     mode,

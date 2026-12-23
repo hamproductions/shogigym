@@ -5,31 +5,13 @@ import { engineLabel, modelFor, readEngineModel } from './engineModels'
 import { readBookFile } from './openingBook'
 import { flipBookMove, flipBookPosition } from './bookPosition'
 import { InitialPositionSFEN, Position, Color } from 'tsshogi'
+import { download, loadScript, modelUrl, validatePosition } from './engineFiles'
+import { ENGINES, type UsiModule } from './engineKinds'
+import { enough, forgetResults, judgedAtStart, knownDepth, parseInfo, recall, remember, type Analysis, type Candidate } from './engineResults'
 import { getSettings, subscribeSettings, type EngineKind } from '@/appearance/settings'
 
-type UsiModule = {
-  addMessageListener: (listener: (line: string) => void) => void
-  postMessage: (command: string) => void
-  terminate: () => void
-  FS?: { writeFile: (path: string, data: Uint8Array, options?: { canOwn: boolean }) => void }
-}
+export { formatScore, parseInfo, scoreToCp, type Analysis, type Candidate, type Score } from './engineResults'
 
-type EngineFactory = () => Promise<UsiModule>
-
-declare global {
-  interface Window {
-    YaneuraOu_K_P?: EngineFactory
-    YaneuraOu_HalfKP_noeval?: EngineFactory
-    YaneuraOu_TsuyouraMini?: EngineFactory
-    YaneuraOu_TsuyouraMicro?: EngineFactory
-    YaneuraOu_HalfKP?: EngineFactory
-    YaneuraOu_TanukiLi?: EngineFactory
-    YaneuraOu_AobaNNUE?: EngineFactory
-    Stockfish?: EngineFactory
-  }
-}
-
-export type Score = { cp: number } | { mate: number }
 export type EnginePurpose = 'analysis' | 'playing'
 
 export function engineForPurpose(purpose: EnginePurpose = 'analysis'): EngineKind {
@@ -37,70 +19,12 @@ export function engineForPurpose(purpose: EnginePurpose = 'analysis'): EngineKin
   return (purpose === 'playing' ? settings.enginePlaying : settings.engineAnalysis) ?? settings.engine
 }
 
-export type Candidate = {
-  multipv: number
-  move: string
-  score: Score
-  pv: string[]
-  depth: number
-}
-
-export type Analysis = {
-  bestmove: string
-  candidates: Candidate[]
-}
-
 export type EngineStatus = { kind: EngineKind; name: string; error: string; loading: boolean; epoch: number }
-
-const ENGINES: Record<EngineKind, { script: string; factory: () => EngineFactory | undefined; options: () => string[]; files?: string[] }> = {
-  yaneuraou: {
-    script: `${import.meta.env.BASE_URL}engine/yaneuraou.k-p.js`,
-    factory: () => window.YaneuraOu_K_P,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0'],
-  },
-  nnue: {
-    script: `${import.meta.env.BASE_URL}engine/yaneuraou.halfkp.noeval.js`,
-    factory: () => window.YaneuraOu_HalfKP_noeval,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value .', 'EvalFile value nn.bin', `FV_SCALE value ${getSettings().fvScale}`],
-  },
-  fairy: { script: `${import.meta.env.BASE_URL}engine/fairy/stockfish.js`, factory: () => window.Stockfish, options: () => ['USI_Variant value shogi'] },
-  'tsuyoura-mini': {
-    script: `${import.meta.env.BASE_URL}engines/tsuyoura-mini/yaneuraou.js`,
-    factory: () => window.YaneuraOu_TsuyouraMini,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'EvalFile value nn.bin', 'FV_SCALE value 24'],
-    files: ['nn.bin', 'progress.bin'],
-  },
-  'tsuyoura-micro': {
-    script: `${import.meta.env.BASE_URL}engines/tsuyoura-micro/yaneuraou.js`,
-    factory: () => window.YaneuraOu_TsuyouraMicro,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'EvalFile value nn.bin', 'FV_SCALE value 24'],
-    files: ['nn.bin', 'progress.bin'],
-  },
-  suisho5: {
-    script: `${import.meta.env.BASE_URL}engines/halfkp/yaneuraou.js`,
-    factory: () => window.YaneuraOu_HalfKP,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'FV_SCALE value 24'],
-  },
-  'tanuki-hao': {
-    script: `${import.meta.env.BASE_URL}engines/halfkp/yaneuraou.js`,
-    factory: () => window.YaneuraOu_HalfKP,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'FV_SCALE value 20'],
-  },
-  'tanuki-li': {
-    script: `${import.meta.env.BASE_URL}engines/tanuki-li/yaneuraou.js`,
-    factory: () => window.YaneuraOu_TanukiLi,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'FV_SCALE value 20'],
-  },
-  aobannue: {
-    script: `${import.meta.env.BASE_URL}engines/aobannue/yaneuraou.js`,
-    factory: () => window.YaneuraOu_AobaNNUE,
-    options: () => ['USI_OwnBook value false', 'PvInterval value 0', 'EvalDir value /', 'FV_SCALE value 40'],
-  },
-}
 
 const FALLBACK_ENGINE: EngineKind = 'yaneuraou'
 const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 const HASH_MB = TOUCH ? 32 : 64
+const MOST_THREADS = TOUCH ? 2 : 4
 
 let active: { key: string; engine: Promise<UsiModule> } | null = null
 let current: UsiModule | null = null
@@ -131,38 +55,6 @@ export const useEngineStatus = () => useSyncExternalStore(subscribeStatus, curre
 
 function engineKey(kind = getSettings().engine) {
   return kind === 'nnue' ? `${kind}:${getSettings().fvScale}` : kind
-}
-
-function validatePosition(command: string) {
-  const [start, moves = ''] = command.replace(/^position /, '').split(' moves ')
-  const position = Position.newBySFEN(start === 'startpos' ? InitialPositionSFEN.STANDARD : start.replace(/^sfen /, ''))
-  if (!position) throw new Error('Invalid engine position')
-  for (const usi of moves.split(' ').filter(Boolean)) {
-    const move = position.createMoveByUSI(usi)
-    if (!move || !position.doMove(move)) throw new Error('Invalid engine move history')
-  }
-}
-
-function loadScript(src: string, factory: () => EngineFactory | undefined): Promise<void> {
-  if (factory()) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script')
-    const timer = setTimeout(() => {
-      script.remove()
-      reject(new Error(`engine timed out loading ${src}`))
-    }, 30000)
-    script.src = src
-    script.onload = () => {
-      clearTimeout(timer)
-      resolve()
-    }
-    script.onerror = () => {
-      clearTimeout(timer)
-      script.remove()
-      reject(new Error(`failed to load ${src}`))
-    }
-    document.head.appendChild(script)
-  })
 }
 
 function waitFor(engine: UsiModule, command: string, terminator: string, onLine?: (line: string) => void, timeout = 30000): Promise<void> {
@@ -203,14 +95,6 @@ export function engineSupported(): boolean {
   if (typeof window === 'undefined') return true
   return typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated
 }
-
-async function download(url: string) {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`${url.slice(url.lastIndexOf('/') + 1)}: HTTP ${response.status}`)
-  return new Uint8Array(await response.arrayBuffer())
-}
-
-const modelUrl = (kind: EngineKind, file: string) => `${import.meta.env.BASE_URL}engines/${kind}/${file}`
 
 export async function prepareEngine(kind = engineForPurpose()) {
   const { script, factory, files = [] } = ENGINES[kind]
@@ -270,8 +154,10 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
   for (const file of files) engine.FS!.writeFile(`/${file.name}`, file.bytes, { canOwn: true })
   if (network) engine.FS!.writeFile('/nn.bin', network, { canOwn: true })
   let name = ''
+  let defaultThreads = 0
   await waitFor(engine, 'usi', 'usiok', (line) => {
     if (line.startsWith('id name ')) name = line.slice(8)
+    if (line.startsWith('option name Threads ')) defaultThreads = Number(/ default (\d+)/.exec(line)?.[1] ?? 0)
   }).catch((error) => {
     engine.terminate()
     throw error
@@ -281,7 +167,8 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
     throw new Error('engine switched')
   }
   engine.postMessage(`setoption name USI_Hash value ${HASH_MB}`)
-  engine.postMessage(`setoption name Threads value ${Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1))}`)
+  const threads = Math.max(1, Math.min(MOST_THREADS, (navigator.hardwareConcurrency || 2) - 1))
+  if (threads !== defaultThreads) engine.postMessage(`setoption name Threads value ${threads}`)
   spec.options().forEach((option) => engine.postMessage(`setoption name ${option}`))
   let failure = ''
   await waitFor(engine, 'isready', 'readyok', (line) => {
@@ -311,7 +198,7 @@ function shutdown(preserveResults = false) {
   if (!preserveResults) backgroundGeneration++
   pending?.()
   searching = false
-  if (!preserveResults) cache.clear()
+  if (!preserveResults) forgetResults()
   previous?.engine.then((engine) => engine.terminate()).catch(() => undefined)
 }
 
@@ -359,22 +246,6 @@ if (typeof window !== 'undefined') {
   })
 }
 
-export function parseInfo(line: string): Candidate | null {
-  const tokens = line.split(' ')
-  if (tokens[0] !== 'info' || !tokens.includes('pv')) return null
-  const at = (key: string) => tokens[tokens.indexOf(key) + 1]
-  const kind = at('score')
-  const value = Number(tokens[tokens.indexOf('score') + 2])
-  const pv = tokens.slice(tokens.indexOf('pv') + 1)
-  return {
-    multipv: tokens.includes('multipv') ? Number(at('multipv')) : 1,
-    move: pv[0],
-    score: kind === 'mate' ? { mate: value } : { cp: value },
-    pv,
-    depth: Number(at('depth')),
-  }
-}
-
 type Shared = {
   multipv: number
   movetime: number
@@ -385,25 +256,7 @@ type Shared = {
   result: Promise<Analysis>
 }
 
-type Known = { multipv: number; movetime: number; analysis: Analysis }
-
-const cache = new Map<string, Known[]>()
 const inflight = new Map<string, Shared>()
-
-const enough = (entry: { multipv: number; movetime: number }, multipv: number, movetime: number) => entry.multipv >= multipv && entry.movetime >= movetime
-
-const recall = (key: string, multipv: number, movetime: number) => cache.get(key)?.find((entry) => enough(entry, multipv, movetime))?.analysis
-
-function remember(key: string, multipv: number, movetime: number, analysis: Analysis) {
-  if (!analysis.candidates.length || recall(key, multipv, movetime)) return
-  const others = (cache.get(key) ?? []).filter((entry) => !enough({ multipv, movetime }, entry.multipv, entry.movetime))
-  cache.delete(key)
-  cache.set(
-    key,
-    [...others, { multipv, movetime, analysis }].sort((a, b) => b.movetime - a.movetime),
-  )
-  if (cache.size > 400) cache.delete(cache.keys().next().value!)
-}
 
 function join(shared: Shared, onUpdate?: (analysis: Analysis) => void, signal?: AbortSignal): Promise<Analysis> {
   shared.users++
@@ -463,11 +316,11 @@ export function analyze(
   validatePosition(usiPosition)
   const kind = engineForPurpose(purpose)
   const key = `${engineKey(kind)}|${usiPosition}|book:${book}`
-  const known = recall(key, multipv, movetime)
+  const known = (purpose === 'analysis' && judgedAtStart(kind, usiPosition, multipv, movetime)) || recall(key, multipv, movetime)
   if (known) return Promise.resolve(known)
   const ask = { key, kind, usiPosition, multipv, movetime, book }
   if (background) return search({ ...ask, priority: PRIORITY.background, onUpdate, signal }).result
-  const short = movetime < QUICK_LOOK && active?.key === engineKey(kind)
+  const short = movetime < QUICK_LOOK && (!active || active.key === engineKey(kind))
   const priority = idle ? PRIORITY.idle : purpose === 'playing' && short ? PRIORITY.reply : PRIORITY.foreground
   const existing = inflight.get(key)
   if (existing && !existing.controller.signal.aborted && enough(existing, multipv, movetime)) {
@@ -594,7 +447,7 @@ function search({ key, kind, usiPosition, multipv, movetime, priority, book, onU
     searching = true
     engine.postMessage(`setoption name MultiPV value ${multipv}`)
     engine.postMessage(command)
-    const shown = cache.get(key)?.find((entry) => entry.multipv >= multipv)?.analysis.candidates[0].depth ?? 0
+    const shown = knownDepth(key, multipv)
     const lines = new Map<number, Candidate>()
     let bestmove = ''
     let frame = 0
@@ -662,13 +515,4 @@ function search({ key, kind, usiPosition, multipv, movetime, priority, book, onU
         return attempt()
       })
   return { job, result: attempt() }
-}
-
-export function scoreToCp(score: Score): number {
-  return 'cp' in score ? score.cp : score.mate > 0 ? 30000 : -30000
-}
-
-export function formatScore(score: Score): string {
-  if ('mate' in score) return score.mate > 0 ? `Mate in ${score.mate}` : `Mated in ${-score.mate}`
-  return `${score.cp > 0 ? '+' : ''}${score.cp}`
 }

@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useRouteParams } from './useRouteParams'
+import { MODE_SLUG } from './useRouteMode'
 import { scoreWinRate, usiPosition } from '@/utils/analysis'
-import { analyze, engineSupported, scoreToCp, useEngineStatus, type Analysis, type Score } from '@/utils/engine'
+import { analyze, engineSupported, getEngine, scoreToCp, useEngineStatus, type Analysis, type Score } from '@/utils/engine'
 import { strip } from '@/utils/book'
 import { toSente } from '@/utils/notation'
 import { allEvals, rememberEval } from '@/app/memory'
 import { useSettings } from '@/appearance/settings'
+import type { Tab } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
 
 type Evals = Record<string, number>
@@ -55,7 +58,25 @@ function useAnalysis(sfen: string, enabled: boolean, multipv: number, movetime: 
   return found.sfen === sfen ? found : { sfen, error: null }
 }
 
-export function useEvaluation({ sfen, ai, toMove }: BoardSession) {
+function useVisible({ mode, course }: BoardSession, tab?: Tab) {
+  const page = useRouteParams()
+  const onPage = page.main ? mode === 'lesson' : page.mode === MODE_SLUG[mode]
+  if (!onPage || mode === 'tsume') return false
+  if (mode === 'lesson') return !!course
+  return (mode !== 'tesuji' && mode !== 'drill') || !tab || tab === 'engine'
+}
+
+function useWarmEngine(needed: boolean) {
+  useEffect(() => {
+    if (needed && engineSupported()) getEngine().catch((error) => console.warn('engine not started', error))
+  }, [needed])
+}
+
+export function useEvaluation(session: BoardSession, tab?: Tab) {
+  const { sfen, toMove } = session
+  const visible = useVisible(session, tab)
+  const ai = session.ai && visible
+  useWarmEngine(session.ai && session.userTurn && !!session.selection)
   const settings = useSettings()
   const [evals, setEvalsState] = useState<Evals>(allEvals)
   const [showBest, setShowBest] = useState(true)
