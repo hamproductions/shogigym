@@ -19,7 +19,7 @@
       "en": "Why do you stop the pawn in front of the rook after one step?"
     },
     "answer": {
-      "ja": "その前の升を、桂のために空けておくからです。攻めは、そこへ桂が跳ねて始まります。",
+      "ja": "その前のマスを、桂のために空けておくからです。攻めは、そこへ桂が跳ねて始まります。",
       "en": "It keeps the next square free for the knight. The attack begins when the knight jumps there."
     }
   },
@@ -136,7 +136,7 @@
             }
           },
           "text": {
-            "ja": "扉の前の升を、銀がにらんでいます。",
+            "ja": "扉の前のマスを、銀がにらんでいます。",
             "en": "The silver now eyes the square in front of the door."
           }
         },
@@ -165,11 +165,11 @@
           ],
           "asks": {
             "1": {
-              "ja": "三枚目は桂です。真ん中のほうへ跳ねる升に、歩がいます。その歩を一つ進めてください。",
+              "ja": "三枚目は桂です。真ん中のほうへ跳ねるマスに、歩がいます。その歩を一つ進めてください。",
               "en": "Piece three is the knight. A pawn stands where it wants to land, on the side of the centre. Push that pawn."
             },
             "3": {
-              "ja": "桂を、空いた升へ跳ねてください。",
+              "ja": "桂を、空いたマスへ跳ねてください。",
               "en": "Jump the knight to the free square."
             }
           },
@@ -182,7 +182,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "歩、銀、桂、飛車の力が集まっている升を一つタップしよう。",
+              "ja": "歩、銀、桂、飛車の力が集まっているマスを一つタップしよう。",
               "en": "Pawn, silver, knight and rook all point at one square. Tap it."
             },
             "squares": [
@@ -429,7 +429,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "相手の角が、いちばん遠くまで飛び出せる升をタップしよう。",
+              "ja": "相手の角が、いちばん遠くまで飛び出せるマスをタップしよう。",
               "en": "Their bishop could jump out to the edge of the board. Tap the farthest square it can reach."
             },
             "squares": [
@@ -446,7 +446,7 @@
             "1g1f"
           ],
           "ask": {
-            "ja": "攻める前に、端の歩を使って、その升を見張ってください。",
+            "ja": "攻める前に、端の歩を使って、そのマスを見張ってください。",
             "en": "Before you attack, use your edge pawn to guard that square."
           },
           "text": {
@@ -509,7 +509,7 @@
           ],
           "asks": {
             "1": {
-              "ja": "飛車で取り返されました。取った角を元いた升へ打ち直して、その飛車を狙ってください。",
+              "ja": "飛車で取り返されました。取った角を元いたマスへ打ち直して、その飛車を狙ってください。",
               "en": "The rook took back. Drop your new bishop on its old square and aim at that rook."
             }
           },
@@ -540,12 +540,13 @@
           "from": 1,
           "moves": [
             "3g2e",
-            "3c1e"
+            "3c1e",
+            "4h4g"
           ],
-          "kind": "deviation",
+          "kind": "alt",
           "text": {
-            "ja": "急いで桂を跳ねたので、角が端へ飛び出しました。次に歩を取りながら飛車を狙われ、攻めが止まります。",
-            "en": "You jumped too soon, and the bishop slipped out to the edge. Next it takes a pawn and hits your rook, so your attack has to wait."
+            "ja": "先に桂を跳ねても指せます。角が端へ出てきたら、飛車を一つ上げて、狙いから外しましょう。",
+            "en": "Jumping first works too. When the bishop slips out to the edge, move your rook up one square, out of its line."
           }
         },
         {
@@ -752,8 +753,8 @@
             }
           },
           "text": {
-            "ja": "金一枚と銀二枚を取って、角が王手です。覚えよう：正面が厚ければ、隣の歩を捨てて入口を作る。",
-            "en": "You won a gold and two silvers, and your bishop gives check. Remember: if the front is thick, give up a pawn next door and enter there."
+            "ja": "飛車、銀、桂を渡して、金一枚と銀二枚を取り、角が王手です。覚えよう：正面が厚ければ、隣の歩を捨てて入口を作る。",
+            "en": "You gave a rook, a silver and a knight for a gold and two silvers, and your bishop gives check. Remember: if the front is thick, give up a pawn next door and enter there."
           }
         }
       ]
@@ -775,7 +776,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉の家は、いま角がいる升です。タップしよう。",
+              "ja": "玉の家は、いま角がいるマスです。タップしよう。",
               "en": "Your king will live where your bishop stands now. Tap that square."
             },
             "squares": [
@@ -804,7 +805,7 @@
             }
           },
           "text": {
-            "ja": "ここで止めます。先の升は、桂の着地場所です。",
+            "ja": "ここで止めます。先のマスは、桂の着地場所です。",
             "en": "Stop here. The square ahead is where the knight will land."
           }
         },
