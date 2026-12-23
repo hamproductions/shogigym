@@ -11,6 +11,7 @@ import { courseTitle } from '@/utils/model'
 import { moveText } from '@/utils/shogi'
 import { LineIdeas } from '../LineIdeas'
 import { otherReplies } from './achievement'
+import { lineToRemember } from './beginner'
 import { CheckQuestion } from './CheckQuestion'
 import { canPlayOn, isWholeGame } from './endPosition'
 import type { FinishAction, FinishCardProps } from './FinishCard'
@@ -19,6 +20,7 @@ import { FinishHeader } from './FinishHeader'
 import { gainOf } from './gain'
 import { GainPicture } from './GainPicture'
 import { opponentFor } from './playOut'
+import { RememberLine } from './RememberLine'
 import { useFinishNote } from './useFinishNote'
 import { useJudgement } from './useJudgement'
 
@@ -33,7 +35,8 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
   const moves = useMemo(() => game.moves.slice(0, cursor), [game.moves, cursor])
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const gain = useMemo(() => gainOf(game.start, moves, userSide), [game.start, moves, userSide, rules])
-  const { kept, keep } = useFinishNote(course, lesson, course.ideas?.[0], gain.squares)
+  const line = course.ideas?.length ? undefined : lineToRemember(course, moves)
+  const { kept, keep } = useFinishNote(course, lesson, course.ideas?.[0] ?? line, gain.squares)
   const supported = useEngineSupported()
   const playable = canPlayOn(liveSfen)
   const whole = isWholeGame(liveSfen)
@@ -55,6 +58,7 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
     <Card tone="good" className={className}>
       <FinishHeader course={course} lesson={lesson} moves={moves} />
       <GainPicture sfen={liveSfen} side={userSide} gain={gain} />
+      {line && lesson.lessonMode === 'quiz' && <RememberLine line={line} />}
       {course.ideas?.length ? (
         <LineIdeas key={course.id} ideas={course.ideas} kept={kept} onKeep={keep} />
       ) : (

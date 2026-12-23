@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
-import { Box, styled, Wrap } from 'styled-system/jsx'
+import { Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
-import { Marks } from '@/app/ui/SideMark'
 import { useEngineSupported } from '@/utils/engine'
 import { courseTitle } from '@/utils/model'
 import { lineToRemember } from './beginner'
@@ -14,6 +13,7 @@ import type { FinishCardProps } from './FinishCard'
 import { useFinish } from './finishContext'
 import { FinishHeader } from './FinishHeader'
 import { EASIEST } from './playOut'
+import { RememberLine } from './RememberLine'
 import { SmallGameCard } from './SmallGameCard'
 import { smallGameAfter, smallGameRecord } from './smallGames'
 import { useFinishNote } from './useFinishNote'
@@ -21,7 +21,7 @@ import { useFinishNote } from './useFinishNote'
 const NO_SQUARES: string[] = []
 
 export function BeginnerFinish({ course, lesson, actions, unitEnd, check, className, children }: FinishCardProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { game, cursor } = useSession()
   const { onPlayOut } = useFinish()
   const supported = useEngineSupported()
@@ -52,16 +52,7 @@ export function BeginnerFinish({ course, lesson, actions, unitEnd, check, classN
   return (
     <Card tone="good" className={className}>
       <FinishHeader course={course} lesson={lesson} moves={moves} />
-      {line && (
-        <Box my="3" p="3" borderRadius="lg" bg="warning.soft">
-          <styled.span display="block" color="highlight" fontSize="xs" fontWeight="bold">
-            {t('finish.line')}
-          </styled.span>
-          <styled.strong display="block" mt="1.5" fontFamily="mincho" fontWeight="heavy" fontSize="xl" lineHeight="snug">
-            <Marks>{i18n.language === 'ja' ? line.ja : line.en}</Marks>
-          </styled.strong>
-        </Box>
-      )}
+      {line && <RememberLine line={line} />}
       {fresh && gameCard}
       {main && (
         <Button variant="primary" size="lg" w="100%" minH="12" mt="2" onClick={main.run}>

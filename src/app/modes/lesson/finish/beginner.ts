@@ -20,10 +20,14 @@ export function lineToRemember(course: Course, moves: string[]): Text | undefine
     if (!next) break
     nodes.push(next)
   }
-  for (const { comment, commentEn } of nodes.reverse()) {
-    const ja = lineIn(comment, 'ja')
-    const en = lineIn(lessonText(comment, commentEn, 'en', course), 'en')
-    if (ja) return { ja, en: en ? en[0].toUpperCase() + en.slice(1) : ja }
+  for (const { comment, commentEn, figures = [] } of nodes.reverse()) {
+    const done = figures.map(({ task }) => task?.done).reverse()
+    const texts = [...done, { ja: comment, en: lessonText(comment, commentEn, 'en', course) }]
+    for (const text of texts) {
+      const ja = lineIn(text?.ja, 'ja')
+      const en = lineIn(text?.en, 'en')
+      if (ja) return { ja, en: en ? en[0].toUpperCase() + en.slice(1) : ja }
+    }
   }
   return undefined
 }
