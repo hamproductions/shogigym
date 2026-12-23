@@ -87,7 +87,10 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     if (!at || (from !== undefined && !(from instanceof Square && from.equals(at)))) return
     if (square.equals(at)) return current.miss ? setAttempt({ ...current, miss: null }) : undefined
     const position = positionOf(current.sfens.at(-1)!)
-    if (!collectTargets(position, at).some((target) => target.equals(square))) return missed(square)
+    if (!collectTargets(position, at).some((target) => target.equals(square)))
+      return task.squares.includes(square.usi) && !found.includes(square.usi)
+        ? setAttempt({ ...current, miss: { square: null, text: t('tasks.stepFirst') } })
+        : missed(square)
     const options = promotionOptions(position, at, square)
     if (options.length > 1) return setPromotion(options)
     step(current, options[0].usi)
@@ -128,10 +131,10 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   }, [phase, shown, task, showNext])
 
   useEffect(() => {
-    if (phase !== 'solved') return
+    if (phase !== 'solved' || task?.kind !== 'tap') return
     const timer = setTimeout(() => setAttempt((last) => last && { ...last, phase: 'closed' }), SETTLE_MS)
     return () => clearTimeout(timer)
-  }, [phase, id])
+  }, [phase, id, task])
 
   const sfen = sfens?.at(-1) ?? liveSfen
   const missSquare = current?.miss?.square ?? null
@@ -157,6 +160,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     prompt: localText('prompt'),
     done: localText('done'),
     miss: current?.miss?.text ?? null,
+    wrong: !!missSquare,
     taken: found,
     found: found.length,
     moves: moves?.length ?? 0,

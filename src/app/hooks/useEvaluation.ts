@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { scoreWinRate } from '@/utils/analysis'
-import { scoreToCp } from '@/utils/engine'
-import { useAnalysis } from '@/utils/hooks'
+import { useCallback, useEffect, useState } from 'react'
+import { scoreWinRate, usiPosition } from '@/utils/analysis'
+import { analyze, engineSupported, scoreToCp, useEngineStatus, type Analysis, type Score } from '@/utils/engine'
 import { strip } from '@/utils/book'
 import { toSente } from '@/utils/notation'
 import { allEvals, rememberEval } from '@/app/memory'
@@ -9,34 +8,73 @@ import { useSettings } from '@/appearance/settings'
 import type { BoardSession } from './useBoardSession'
 
 type Evals = Record<string, number>
+type Found = { sfen: string; analysis?: Analysis; score?: Score; error: string | null; final?: boolean }
+
+const QUICK_MS = 300
+const VISIBLE_CHANGE = 0.01
+
+const settled = new Map<string, Analysis>()
+
+function useAnalysis(sfen: string, enabled: boolean, multipv: number, movetime: number, onScore: (score: Score) => void) {
+  const { epoch } = useEngineStatus()
+  const [found, setFound] = useState<Found>({ sfen: '', error: null })
+  useEffect(() => {
+    if (!enabled || !engineSupported()) return
+    const controller = new AbortController()
+    const { signal } = controller
+    const key = `${epoch}|${sfen}|${multipv}|${movetime}`
+    let shown: number | null = null
+    const show = (analysis: Analysis, { keepLines = false, final = false } = {}) => {
+      const score = analysis.candidates[0]?.score
+      shown = score ? scoreWinRate(score) : null
+      if (score) onScore(score)
+      setFound((previous) => {
+        const lines = previous.sfen === sfen ? previous.analysis : undefined
+        return { sfen, analysis: (keepLines || !score) && lines ? lines : analysis, score, error: null, final }
+      })
+    }
+    const onUpdate = (analysis: Analysis) => {
+      if (signal.aborted || (shown !== null && Math.abs(shown - scoreWinRate(analysis.candidates[0].score)) < VISIBLE_CHANGE)) return
+      show(analysis, { keepLines: true })
+    }
+    const think = async () => {
+      const quick = await analyze(usiPosition(sfen), { multipv, movetime: QUICK_MS, onUpdate, signal })
+      if (signal.aborted) return
+      show(quick)
+      const deep = await analyze(usiPosition(sfen), { multipv, movetime, background: true, onUpdate, signal })
+      if (!deep.candidates.length) return
+      settled.set(key, deep)
+      if (settled.size > 500) settled.delete(settled.keys().next().value!)
+      if (!signal.aborted) show(deep, { final: true })
+    }
+    const known = settled.get(key)
+    if (known) queueMicrotask(() => signal.aborted || show(known, { final: true }))
+    else think().catch((error: Error) => signal.aborted || setFound({ sfen, error: error.message }))
+    return () => controller.abort()
+  }, [sfen, enabled, multipv, movetime, epoch, onScore])
+  return found.sfen === sfen ? found : { sfen, error: null }
+}
 
 export function useEvaluation({ sfen, ai, toMove }: BoardSession) {
   const settings = useSettings()
-  const { analysis, displayed, final, error } = useAnalysis(
+  const [evals, setEvalsState] = useState<Evals>(allEvals)
+  const [showBest, setShowBest] = useState(true)
+  const recordEval = useCallback((key: string, cp: number) => {
+    rememberEval(key, cp)
+    setEvalsState((e) => (e[key] === cp ? e : { ...e, [key]: cp }))
+  }, [])
+  const { analysis, score, final, error }: Omit<Found, 'sfen'> = useAnalysis(
     sfen,
     ai,
     settings.threeChoices ? Math.max(3, settings.candidates) : settings.candidates,
     settings.thinkMs,
+    useCallback((score: Score) => recordEval(strip(sfen), scoreToCp(toSente(score, toMove))), [recordEval, sfen, toMove]),
   )
-  const [evals, setEvalsState] = useState<Evals>(allEvals)
-  const [showBest, setShowBest] = useState(true)
-  const best = analysis?.candidates[0]
-  const evalSente = ai && best ? toSente(best.score, toMove) : null
-  const evalKey = strip(sfen)
-  const evalCp = evalSente ? scoreToCp(evalSente) : null
-  const recordEval = (key: string, cp: number) => {
-    rememberEval(key, cp)
-    setEvalsState((e) => (e[key] === cp ? e : { ...e, [key]: cp }))
-  }
-  const [seen, setSeen] = useState({ evalKey, evalCp })
-  if (seen.evalKey !== evalKey || seen.evalCp !== evalCp) {
-    setSeen({ evalKey, evalCp })
-    if (evalCp !== null) recordEval(evalKey, evalCp)
-  }
+  const evalSente = ai && score ? toSente(score, toMove) : null
   return {
-    analysis: displayed ?? null,
+    analysis: analysis ?? null,
     error,
-    best: displayed?.candidates[0],
+    best: analysis?.candidates[0],
     evalSente,
     evalFinal: !!final && !!evalSente,
     senteRate: evalSente ? scoreWinRate(evalSente) : 0.5,

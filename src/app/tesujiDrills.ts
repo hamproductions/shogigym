@@ -8,6 +8,7 @@ export type TesujiDrill = {
   answer: string
   from: Text
   note?: Text
+  level: number
 }
 
 let drills: TesujiDrill[] = []
@@ -43,6 +44,8 @@ export function tesujiStats(): { solved: string[]; failed: string[] } {
 
 const tesujiKey = (id: string) => cardKey('tesuji', id)
 
+export const tesujiDue = (id: string) => isDue(tesujiKey(id))
+
 export function markTesuji(id: string, firstTry: boolean) {
   if (!firstTry || getCard(tesujiKey(id))) record(tesujiKey(id), firstTry)
   const s = tesujiStats()
@@ -56,14 +59,23 @@ export function markTesuji(id: string, firstTry: boolean) {
 
 const GROUPS: Record<string, string[]> = { 両取り: ['両取り', 'ふんどしの桂', '王手飛車取り'] }
 
-export const inTesujiFilter = (drill: TesujiDrill, filter: string) => filter === 'all' || (GROUPS[filter] ?? [filter]).includes(drill.tesuji)
+export const inTesujiFilter = (drill: Pick<TesujiDrill, 'tesuji'>, filter: string) => filter === 'all' || (GROUPS[filter] ?? [filter]).includes(drill.tesuji)
 
-export async function pickTesuji(filter: string, exclude?: string): Promise<TesujiDrill | undefined> {
-  const pool = (await loadTesujiDrills()).filter((d) => inTesujiFilter(d, filter) && d.id !== exclude)
-  const again = pool.find((d) => isDue(tesujiKey(d.id)))
+type Pickable = { id: string; level?: number }
+
+/** A position that is due comes first, then a new one as close to the learner's level as possible, then any. */
+export function pickFrom<T extends Pickable>(items: T[], level: number, exclude?: string): T | undefined {
+  const pool = items.filter((item) => item.id !== exclude)
+  const again = pool.find((item) => tesujiDue(item.id))
   if (again) return again
   const solved = new Set(tesujiStats().solved)
-  const fresh = pool.filter((d) => !solved.has(d.id) && !getCard(tesujiKey(d.id)))
+  const fresh = pool.filter((item) => !solved.has(item.id) && !getCard(tesujiKey(item.id)))
   const from = fresh.length ? fresh : pool
-  return from[Math.floor(Math.random() * from.length)]
+  const away = (item: T) => {
+    const above = (item.level ?? 1) - level
+    return above > 0 ? above * 2 : -above
+  }
+  const nearest = Math.min(...from.map(away))
+  const fitting = from.filter((item) => away(item) === nearest)
+  return fitting[Math.floor(Math.random() * fitting.length)]
 }

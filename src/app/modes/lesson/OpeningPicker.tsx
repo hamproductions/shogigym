@@ -248,8 +248,8 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
                     ? `第${resumeIndex + 1}章から続ける`
                     : `Continue with chapter ${resumeIndex + 1}`
                   : ja
-                    ? '第1章を読む'
-                    : 'Read chapter 1'}
+                    ? '第1章を始める'
+                    : 'Start chapter 1'}
               </Button>
             )}
             {open.courses.length > 1 && (
@@ -274,7 +274,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
                 })}
               </styled.ol>
             )}
-            {open.setup.check && (
+            {open.setup.check && open.courses.every((course) => finished.has(course.id)) && (
               <styled.details data-spaced m="{spacing.3} 0" p="{spacing.2} {spacing.3}" borderRadius="md" bg="card" boxShadow="inset 0 0 0 1px {colors.border}">
                 <styled.summary cursor="pointer" fontWeight="bold">
                   <Marks>{ja ? open.setup.check.question.ja : open.setup.check.question.en}</Marks>

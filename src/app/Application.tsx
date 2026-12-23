@@ -70,6 +70,7 @@ import { FurigomaNotice } from '@/app/stage/FurigomaNotice'
 import { WatchDialog } from '@/app/dialogs/WatchDialog'
 import { FsExit, Stage, StageTools } from '@/app/stage/stage.styles'
 import { isGameMode, type Confirm, type Mode, type Tab } from './types'
+import { Box } from 'styled-system/jsx'
 
 const ConfirmDialog = lazy(() => import('@/app/dialogs/ConfirmDialog').then((m) => ({ default: m.ConfirmDialog })))
 const NewGameDialog = lazy(() => import('@/app/dialogs/NewGameDialog').then((m) => ({ default: m.NewGameDialog })))
@@ -585,6 +586,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const choosing = picking || (mode === 'drill' && !drill.item)
   const barInPanel = !layout.compact && !layout.panelHidden
   const banners = !reviewFlow.moment && <BoardBanners mistake={mistake} onBack={goBack} />
+  const hints = levels.level === 'new' && !levels.welcome && <BoardHints spar={spar} lessonDone={lesson.done} />
+  const hintsInPanel = barInPanel || mode === 'lesson'
   const bar = (
     <ModeBar
       inPanel={!layout.compact}
@@ -655,7 +658,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         <Rail
-          mode={mode}
+          mode={recall.active ? 'lesson' : mode}
           training={{ on: !!training.active && !choosing, start: training.request, ...training.total }}
           onMode={(next) => {
             training.end()
@@ -684,8 +687,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             </StageTools>
           )}
           <BoardStage
-            hints={levels.level === 'new' && !levels.welcome && <BoardHints spar={spar} lessonDone={lesson.done} />}
-            hideCoordinates={(mode === 'spar' && atEnd && !spar.over) || (spoilerFree && mode !== 'tsume')}
+            hints={!hintsInPanel && hints}
+            hideCoordinates={(mode === 'spar' && atEnd && !spar.over && levels.level !== 'new') || (spoilerFree && mode !== 'tsume')}
             furigoma={pendingFurigoma && three}
             onFurigoma={(faces) => {
               if (!pendingFurigoma || furigomaCompleted.current) return
@@ -714,7 +717,17 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         </Stage>
         <SidePanels
           head={barInPanel && !picking ? bar : undefined}
-          notice={barInPanel && banners}
+          notice={
+            <>
+              {barInPanel && banners}
+              {hintsInPanel && !lesson.done && (
+                <Box px="3" pb="3" _empty={{ display: 'none' }}>
+                  {hints}
+                </Box>
+              )}
+            </>
+          }
+          quiet={!!welcomeCard && !layout.compact}
           dock={welcomeCard && !layout.compact ? welcomeCard : cameraOpen && cameraDocked ? <Suspense fallback={null}>{camera}</Suspense> : undefined}
           layout={layout}
           tab={tab}

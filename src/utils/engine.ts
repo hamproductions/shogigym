@@ -99,6 +99,8 @@ const ENGINES: Record<EngineKind, { script: string; factory: () => EngineFactory
 }
 
 const FALLBACK_ENGINE: EngineKind = 'yaneuraou'
+const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+const HASH_MB = TOUCH ? 32 : 64
 
 let active: { key: string; engine: Promise<UsiModule> } | null = null
 let current: UsiModule | null = null
@@ -106,7 +108,6 @@ let nativeBook: Promise<boolean> | null = null
 let session = 0
 let listener: ((line: string) => void) | null = null
 let pending: (() => void) | null = null
-let interruptible = false
 let searching = false
 let backgroundGeneration = 0
 let status: EngineStatus = { kind: engineForPurpose(), name: '', error: '', loading: false, epoch: 0 }
@@ -117,18 +118,16 @@ function setStatus(patch: Partial<EngineStatus>) {
   statusListeners.forEach((l) => l())
 }
 
-export function useEngineStatus() {
-  return useSyncExternalStore(
-    (l) => {
-      statusListeners.add(l)
-      return () => {
-        statusListeners.delete(l)
-      }
-    },
-    () => status,
-    () => status,
-  )
+function subscribeStatus(listener: () => void) {
+  statusListeners.add(listener)
+  return () => {
+    statusListeners.delete(listener)
+  }
 }
+
+const currentStatus = () => status
+
+export const useEngineStatus = () => useSyncExternalStore(subscribeStatus, currentStatus, currentStatus)
 
 function engineKey(kind = getSettings().engine) {
   return kind === 'nnue' ? `${kind}:${getSettings().fvScale}` : kind
@@ -205,6 +204,19 @@ export function engineSupported(): boolean {
   return typeof SharedArrayBuffer !== 'undefined' && window.crossOriginIsolated
 }
 
+async function download(url: string) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url.slice(url.lastIndexOf('/') + 1)}: HTTP ${response.status}`)
+  return new Uint8Array(await response.arrayBuffer())
+}
+
+const modelUrl = (kind: EngineKind, file: string) => `${import.meta.env.BASE_URL}engines/${kind}/${file}`
+
+export async function prepareEngine(kind = engineForPurpose()) {
+  const { script, factory, files = [] } = ENGINES[kind]
+  await Promise.all([loadScript(script, factory), download(script.replace(/\.js$/, '.wasm')), ...files.map((file) => download(modelUrl(kind, file)))])
+}
+
 let held: Promise<void> | null = null
 
 export function holdEngine(limit = 3000) {
@@ -229,13 +241,7 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
   const model = modelFor(kind)
   const [, files, network] = await Promise.all([
     loadScript(spec.script, spec.factory),
-    Promise.all(
-      (spec.files ?? []).map(async (file) => {
-        const response = await fetch(`${import.meta.env.BASE_URL}engines/${kind}/${file}`)
-        if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`)
-        return { name: file, bytes: new Uint8Array(await response.arrayBuffer()) }
-      }),
-    ),
+    Promise.all((spec.files ?? []).map(async (name) => ({ name, bytes: await download(modelUrl(kind, name)) }))),
     model ? readEngineModel(model) : null,
   ])
   await held
@@ -274,7 +280,7 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
     engine.terminate()
     throw new Error('engine switched')
   }
-  engine.postMessage('setoption name USI_Hash value 128')
+  engine.postMessage(`setoption name USI_Hash value ${HASH_MB}`)
   engine.postMessage(`setoption name Threads value ${Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1))}`)
   spec.options().forEach((option) => engine.postMessage(`setoption name ${option}`))
   let failure = ''
@@ -305,7 +311,6 @@ function shutdown(preserveResults = false) {
   if (!preserveResults) backgroundGeneration++
   pending?.()
   searching = false
-  interruptible = false
   if (!preserveResults) cache.clear()
   previous?.engine.then((engine) => engine.terminate()).catch(() => undefined)
 }
@@ -380,16 +385,23 @@ type Shared = {
   result: Promise<Analysis>
 }
 
-const cache = new Map<string, { multipv: number; movetime: number; analysis: Analysis }>()
+type Known = { multipv: number; movetime: number; analysis: Analysis }
+
+const cache = new Map<string, Known[]>()
 const inflight = new Map<string, Shared>()
 
-const enough = (entry: { multipv: number; movetime: number } | undefined, multipv: number, movetime: number) =>
-  !!entry && entry.multipv >= multipv && entry.movetime >= movetime
+const enough = (entry: { multipv: number; movetime: number }, multipv: number, movetime: number) => entry.multipv >= multipv && entry.movetime >= movetime
+
+const recall = (key: string, multipv: number, movetime: number) => cache.get(key)?.find((entry) => enough(entry, multipv, movetime))?.analysis
 
 function remember(key: string, multipv: number, movetime: number, analysis: Analysis) {
-  if (!analysis.candidates.length || enough(cache.get(key), multipv, movetime)) return
+  if (!analysis.candidates.length || recall(key, multipv, movetime)) return
+  const others = (cache.get(key) ?? []).filter((entry) => !enough({ multipv, movetime }, entry.multipv, entry.movetime))
   cache.delete(key)
-  cache.set(key, { multipv, movetime, analysis })
+  cache.set(
+    key,
+    [...others, { multipv, movetime, analysis }].sort((a, b) => b.movetime - a.movetime),
+  )
   if (cache.size > 400) cache.delete(cache.keys().next().value!)
 }
 
@@ -451,30 +463,25 @@ export function analyze(
   validatePosition(usiPosition)
   const kind = engineForPurpose(purpose)
   const key = `${engineKey(kind)}|${usiPosition}|book:${book}`
-  const known = cache.get(key)
-  if (known && enough(known, multipv, movetime)) return Promise.resolve(known.analysis)
-  if (background) {
-    const { job, result } = search(kind, usiPosition, multipv, movetime, PRIORITY.background, onUpdate, book, signal)
-    return result.then((analysis) => {
-      if (!signal?.aborted && !job.stopped) remember(key, multipv, movetime, analysis)
-      return analysis
-    })
-  }
-  const priority = idle ? PRIORITY.idle : PRIORITY.foreground
+  const known = recall(key, multipv, movetime)
+  if (known) return Promise.resolve(known)
+  const ask = { key, kind, usiPosition, multipv, movetime, book }
+  if (background) return search({ ...ask, priority: PRIORITY.background, onUpdate, signal }).result
+  const short = movetime < QUICK_LOOK && active?.key === engineKey(kind)
+  const priority = idle ? PRIORITY.idle : purpose === 'playing' && short ? PRIORITY.reply : PRIORITY.foreground
   const existing = inflight.get(key)
   if (existing && !existing.controller.signal.aborted && enough(existing, multipv, movetime)) {
-    existing.job.priority = Math.max(existing.job.priority, priority)
+    if (existing.job.priority < priority) {
+      existing.job.priority = priority
+      if (existing.job !== running) makeRoom(priority)
+    }
     return join(existing, onUpdate, signal)
   }
   const controller = new AbortController()
   const listeners = new Set<(analysis: Analysis) => void>()
-  const { job, result } = search(kind, usiPosition, multipv, movetime, priority, (analysis) => listeners.forEach((l) => l(analysis)), book, controller.signal)
+  const { job, result } = search({ ...ask, priority, onUpdate: (analysis) => listeners.forEach((l) => l(analysis)), signal: controller.signal })
   const shared: Shared = { multipv, movetime, users: 0, listeners, controller, job, result }
   inflight.set(key, shared)
-  result.then(
-    (analysis) => remember(key, multipv, movetime, analysis),
-    () => undefined,
-  )
   void result
     .catch(() => undefined)
     .finally(() => {
@@ -503,7 +510,9 @@ async function prepareBook(engine: UsiModule) {
   return true
 }
 
-const PRIORITY = { idle: 0, background: 1, foreground: 2 } as const
+const PRIORITY = { idle: 0, background: 1, foreground: 2, reply: 3 } as const
+const QUICK_LOOK = 300
+const NOTHING: Analysis = { bestmove: '', candidates: [] }
 
 type Job = { priority: number; order: number; stopped: boolean; start: () => void }
 
@@ -519,27 +528,37 @@ function pump() {
   next.start()
 }
 
-function search(
-  kind: EngineKind,
-  usiPosition: string,
-  multipv: number,
-  movetime: number,
-  priority: number,
-  onUpdate?: (analysis: Analysis) => void,
-  book = false,
-  signal?: AbortSignal,
-): { job: Job; result: Promise<Analysis> } {
+function makeRoom(priority: number) {
+  if (!running || priority < running.priority || (priority === running.priority && priority !== PRIORITY.background)) return
+  running.stopped = true
+  if (searching) current?.postMessage('stop')
+}
+
+type Ask = {
+  key: string
+  kind: EngineKind
+  usiPosition: string
+  multipv: number
+  movetime: number
+  priority: number
+  book: boolean
+  onUpdate?: (analysis: Analysis) => void
+  signal?: AbortSignal
+}
+
+function search({ key, kind, usiPosition, multipv, movetime, priority, book, onUpdate, signal }: Ask): { job: Job; result: Promise<Analysis> } {
   const background = priority === PRIORITY.background
-  if (searching && interruptible && running && (priority > running.priority || priority === PRIORITY.background)) {
-    running.stopped = true
-    current?.postMessage('stop')
-  }
+  makeRoom(priority)
   const generation = background ? ++backgroundGeneration : backgroundGeneration
+  const outdated = () => background && generation !== backgroundGeneration
   const run = async () => {
     signal?.throwIfAborted()
+    if (job.stopped) return NOTHING
+    const known = recall(key, multipv, movetime)
+    if (known) return known
     const engine = await getEngine(kind)
     signal?.throwIfAborted()
-    if (engine !== current || (background && generation !== backgroundGeneration)) return { bestmove: '', candidates: [] }
+    if (engine !== current || outdated()) return NOTHING
     let command = usiPosition
     let flipped = false
     if (kind !== 'fairy') {
@@ -549,12 +568,12 @@ function search(
         try {
           enabled = await nativeBook
         } catch (error) {
-          if (engine !== current) return { bestmove: '', candidates: [] }
+          if (engine !== current) return NOTHING
           nativeBook = Promise.resolve(false)
           setStatus({ error: error instanceof Error ? error.message : String(error) })
         }
       }
-      if (engine !== current || (background && generation !== backgroundGeneration)) return { bestmove: '', candidates: [] }
+      if (engine !== current || outdated()) return NOTHING
       engine.postMessage(`setoption name USI_OwnBook value ${enabled}`)
       if (enabled) {
         const [start, moves = ''] = usiPosition.replace(/^position /, '').split(' moves ')
@@ -571,16 +590,20 @@ function search(
       }
     }
     signal?.throwIfAborted()
+    if (job.stopped) return NOTHING
     searching = true
-    interruptible = job.priority !== PRIORITY.foreground
     engine.postMessage(`setoption name MultiPV value ${multipv}`)
     engine.postMessage(command)
+    const shown = cache.get(key)?.find((entry) => entry.multipv >= multipv)?.analysis.candidates[0].depth ?? 0
     const lines = new Map<number, Candidate>()
     let bestmove = ''
     let frame = 0
+    let spent = 0
+    const candidates = () => [...lines.values()].sort((a, b) => a.multipv - b.multipv)
     const report = () => {
       frame = 0
-      onUpdate?.({ bestmove: lines.get(1)?.move ?? '', candidates: [...lines.values()].sort((a, b) => a.multipv - b.multipv) })
+      const best = lines.get(1)
+      if (best && best.depth >= shown) onUpdate?.({ bestmove: best.move, candidates: candidates() })
     }
     const stop = () => engine.postMessage('stop')
     signal?.addEventListener('abort', stop, { once: true })
@@ -597,6 +620,7 @@ function search(
               info.pv = info.pv.map(flipBookMove)
             }
             lines.set(info.multipv, info)
+            spent = Number(/ time (\d+)/.exec(line)?.[1] ?? 0)
             if (onUpdate && !frame) frame = requestAnimationFrame(report)
           }
           if (line.startsWith('bestmove')) bestmove = flipped ? flipBookMove(line.split(' ')[1]) : line.split(' ')[1]
@@ -613,10 +637,12 @@ function search(
       signal?.removeEventListener('abort', stop)
       cancelAnimationFrame(frame)
       searching = false
-      interruptible = false
     }
+    const analysis = { bestmove, candidates: candidates() }
+    const cut = job.stopped || signal?.aborted
+    if (engine === current) remember(key, cut ? lines.size : multipv, cut ? spent : movetime, analysis)
     signal?.throwIfAborted()
-    return { bestmove, candidates: [...lines.values()].sort((a, b) => a.multipv - b.multipv) }
+    return analysis
   }
   const job: Job = { priority, order: jobOrder++, stopped: false, start: () => undefined }
   const attempt = (): Promise<Analysis> =>
@@ -631,7 +657,7 @@ function search(
         pump()
       })
       .then((analysis) => {
-        if (!job.stopped || job.priority !== PRIORITY.idle || signal?.aborted) return analysis
+        if (!job.stopped || outdated() || signal?.aborted) return analysis
         job.stopped = false
         return attempt()
       })

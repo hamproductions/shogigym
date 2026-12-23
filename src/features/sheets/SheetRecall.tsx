@@ -4,49 +4,11 @@ import { BackLink, Muted, NarrowColumn, Note, Result, TaskText } from '@/app/pan
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { Marks } from '@/app/ui/SideMark'
-import { sideMark } from '@/utils/notation'
-import { moveText, positionOf } from '@/utils/shogi'
-import { MiniBoard } from './MiniBoard'
+import { moveText } from '@/utils/shogi'
+import { RecallResult } from './RecallResult'
 import { CardWords } from './SheetBlocks'
-import { BlockTitle, PictureCard, PictureGrid } from './sheets.styles'
 import { useText } from './useSheets'
 import type { RecallState, SheetRecaller } from './useSheetRecall'
-
-function RecallResult({ state, onRestart, onBack }: { state: RecallState; onRestart: () => void; onBack: () => void }) {
-  const { t } = useTranslation()
-  const words = useText()
-  const { total, missed } = state
-  return (
-    <>
-      <TaskText role="status">{t('sheets.result', { total, right: total - missed.length })}</TaskText>
-      {missed.length ? (
-        <>
-          <BlockTitle>{t('sheets.lookAgain')}</BlockTitle>
-          <PictureGrid>
-            {missed.map(({ n, card }) => (
-              <li key={n}>
-                <PictureCard>
-                  <MiniBoard board={card.board} label={words(card.title)} />
-                  <CardWords title={card.title} text={card.text} />
-                </PictureCard>
-              </li>
-            ))}
-          </PictureGrid>
-        </>
-      ) : (
-        <Muted>{t('sheets.allRight')}</Muted>
-      )}
-      <Wrap gap="2" mt="4">
-        <Button variant="primary" minH="11" onClick={onBack}>
-          {t('sheets.backToSheet')}
-        </Button>
-        <Button minH="11" onClick={onRestart}>
-          {t('sheets.restart')}
-        </Button>
-      </Wrap>
-    </>
-  )
-}
 
 function Verdict({ state }: { state: RecallState }) {
   const { t } = useTranslation()
@@ -95,9 +57,7 @@ export function SheetRecall({ recall, onBack }: { recall: SheetRecaller; onBack:
           {state.at < state.total ? t('sheets.progress', { at: state.at + 1, total: state.total }) : t('sheets.again')}
         </styled.span>
       </Flex>
-      <TaskText>
-        <Marks>{t('sheets.prompt', { side: sideMark(positionOf(current.card.board.sfen).color) })}</Marks>
-      </TaskText>
+      <TaskText>{t('sheets.prompt')}</TaskText>
       <div aria-live="polite">
         {asking && state.hint && (
           <Note mt="3" mb="0">

@@ -6,7 +6,6 @@ const UNITS = /^lesson-(rules-|basics-|castles-first$)/
 const LINE = { ja: /覚え(?:ておこう|よう|ること)[：:]\s*(.+)$/, en: /\b[Rr]emember:\s*(.+)$/ }
 
 export const isBeginnerUnit = (course: Pick<Course, 'setupId'>) => UNITS.test(course.setupId)
-export const teachesFirstGame = (course: Pick<Course, 'setupId'>) => course.setupId === 'lesson-rules-game'
 
 const lineIn = (text: string | undefined, lang: keyof typeof LINE) =>
   text

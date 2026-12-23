@@ -26,6 +26,7 @@ type SidePanelsProps = {
   model: PanelModel
   canAutoplay: boolean
   picking: boolean
+  quiet?: boolean
 }
 
 const PanelAside = styled('aside', {
@@ -119,7 +120,7 @@ function LeftPanel({
 const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
   mode === 'tsume' || picking || ((mode === 'drill' || mode === 'tesuji') && spoilerFree)
 
-export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking }: SidePanelsProps) {
+export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
   const { t } = useTranslation()
   const { mode, game, course, preview } = useSession()
   const reportable = isGameMode(mode) && game.moves.length > 0
@@ -139,6 +140,12 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
     !preview &&
     !model.lesson.offBook &&
     !model.mistakes.previewing
+  if (quiet)
+    return (
+      <SidePanel layout={layout} sheetOpen={sheetOpen} header={dock}>
+        {null}
+      </SidePanel>
+    )
   return (
     <>
       {twoPanels && zones && !picking && <LeftPanel zone={zones.under} tab={tab} setTab={setTab} model={model} labelClass={labelClass} />}

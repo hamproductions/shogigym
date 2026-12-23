@@ -25,7 +25,7 @@ export type Plan = {
   insight: Text
   build: PlanPosition & { steps: Text[] }
   branches: PlanBranch[]
-  mistakes: { do: Text; because: Text }[]
+  mistakes: { do: Text; instead: Text; because: Text }[]
 }
 
 const files = import.meta.glob<Plan>('../data/plans/*.json', { import: 'default' })

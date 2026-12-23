@@ -14,6 +14,7 @@ import type { Spar } from '@/app/modes/spar/useSpar'
 import type { Watch } from '@/app/modes/view/useWatch'
 import type { TsumeState } from '@/app/modes/tsume/useTsume'
 import { Plate } from '@/app/panels/Plate'
+import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import { coordinatesVisible, getSettings, loadBoardFont, loadPieceFont, STRENGTH, useSettings, type Settings } from '@/appearance/settings'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
@@ -28,7 +29,7 @@ import { SourceIllustration } from '@/app/modes/lesson/SourceIllustration'
 import { Button } from '@/app/ui/Button'
 import { preloadBakedPieces, usePromotionFaces } from '@/app/hooks/useBakedPieces'
 import { markSettled } from '@/utils/settled'
-import { engineSupported, getEngine, holdEngine } from '@/utils/engine'
+import { engineSupported, holdEngine, prepareEngine } from '@/utils/engine'
 import { styled } from 'styled-system/jsx'
 import { BoardBox, BoardScene, BoardWrap, peek } from './stage.styles'
 
@@ -70,7 +71,7 @@ function useEnginePreload(boardShown: boolean, boardReady: boolean) {
   useEffect(() => {
     if (!boardShown) return
     const start = () => {
-      const engine = engineSupported() ? getEngine().catch((error) => console.warn('engine preload failed', error)) : Promise.resolve()
+      const engine = engineSupported() ? prepareEngine().catch((error) => console.warn('engine preload failed', error)) : Promise.resolve()
       void engine.then(markSettled)
     }
     if (typeof window.requestIdleCallback !== 'function') {
@@ -264,6 +265,7 @@ export function BoardStage({
         side={side === 'sente' ? Color.BLACK : Color.WHITE}
         who={who(side)}
         thinking={mode === 'spar' ? side !== userSide && spar.aiThinking : undefined}
+        plain={mode === 'lesson' && !!course && isBeginnerUnit(course)}
       />
     )
   }

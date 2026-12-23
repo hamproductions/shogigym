@@ -22,8 +22,8 @@ import { positionHash } from '@/utils/positionHash'
 import { getSettings } from '@/appearance/settings'
 import { cardKey, cardStore, getCard, isDifficult, isDue, isLearned, positionKey, record } from '@/utils/srs'
 import { loadMistakes, type Mistake } from '@/utils/mistakes'
-import { applyUsi, colorSide, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
-import { isRight, loadSheetReview, sheetReviews, type SheetReviewItem } from '@/features/sheets/recallReview'
+import { alsoMates, applyUsi, colorSide, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
+import { loadSheetReview, sheetReviews, type SheetReviewItem } from '@/features/sheets/recallReview'
 
 export type Problem = { id: string; mate: number; sfen: string; pv: string[] }
 
@@ -196,8 +196,8 @@ const dueBy = (now: number) => (card: { due: number }) => card.due <= now
 const SHEETS_TODAY = 3
 
 export async function countDue(now = Date.now()) {
-  await Promise.all([loadCatalog(), loadTrainable(), loadSheetReview(dueBy(now))])
   const due = cardHashes((key) => isDue(key, now))
+  await Promise.all([loadCatalog(), due.size && loadTrainable(), loadSheetReview(dueBy(now))])
   const reachable = new Set(due.size ? reviewCourses().flatMap((course) => trainableHashes(course) ?? []) : [])
   return [...due].filter((hash) => reachable.has(hash)).length + dueMistakes(now).length + sheetReviews(dueBy(now)).length
 }
@@ -324,7 +324,9 @@ export function buildQueue(queue: ReviewQueue, now = Date.now()): ReviewItem[] {
 export const expectedMoves = (item: ReviewItem): string[] =>
   item.kind === 'mistake' ? [item.mistake.best] : item.kind === 'sheet' ? [item.card.board.answer] : item.accept
 
-export const isExpected = (item: ReviewItem, usi: string) => (item.kind === 'sheet' ? isRight(item.card.board, usi) : expectedMoves(item).includes(usi))
+const reviewedSfen = (item: ReviewItem) => (item.kind === 'mistake' ? item.mistake.sfen : item.kind === 'sheet' ? item.card.board.sfen : item.node.sfen)
+
+export const isExpected = (item: ReviewItem, usi: string) => expectedMoves(item).includes(usi) || alsoMates(reviewedSfen(item), expectedMoves(item), usi)
 
 const OPENED_KEY = 'joseki-practice:opened:v1'
 

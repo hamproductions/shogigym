@@ -10,6 +10,7 @@ import type { Tsume } from '@/app/modes/tsume/useTsume'
 import { LessonControls, ReviewControls, TesujiControls, TsumeControls } from './PracticeControls'
 import type { Drill } from '@/app/modes/drill/useDrill'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
+import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import { STRENGTH, TIME_CONTROLS, setSettings, useSettings } from '@/appearance/settings'
 import { MODES, isGameMode, type LessonMode, type Mode } from '@/app/types'
 import {
@@ -97,7 +98,9 @@ export function ModeBar({
   const { mode, course, lastMove, prevSfen, plyBase, preview, cursor, toMove, nav, gameOver, game, flipped } = useSession()
   const selectedEngine = (mode === 'spar' || mode === 'view' ? settings.enginePlaying : settings.engineAnalysis) ?? settings.engine
   const matchingEngine = engine.kind === selectedEngine
+  const loading = matchingEngine && engine.loading && mode !== 'lesson'
   const helpOn = mode === 'spar' ? spar.assist : settings.assist
+  const firstSteps = mode === 'lesson' && !!course && isBeginnerUnit(course)
   const seal = !ja ? (
     <Icon name={MODES.find((m) => m.id === mode)!.icon} size={22} />
   ) : mode === 'lesson' && course ? (
@@ -112,7 +115,7 @@ export function ModeBar({
       data-sheet-up={sheetUp || undefined}
       data-in-panel={inPanel || undefined}
     >
-      {!training && <SectionTabs onMode={onMode} />}
+      {!training && !recalling && <SectionTabs onMode={onMode} />}
       <ModeBarHeading
         seal={seal}
         title={title}
@@ -121,14 +124,14 @@ export function ModeBar({
             ? t('engine.theAiNeedsACross')
             : matchingEngine && engine.error
               ? engine.error
-              : matchingEngine && engine.loading
+              : loading
                 ? t('engine.loadingEngine')
-                : inPanel && mode === 'lesson'
+                : inPanel && (mode === 'lesson' || recalling)
                   ? ''
                   : instruction
         }
-        note={unavailable || (matchingEngine && (engine.error || engine.loading)) ? undefined : training?.steps}
-        busy={matchingEngine && engine.loading}
+        note={unavailable || loading || (matchingEngine && engine.error) ? undefined : training?.steps}
+        busy={loading}
         ply={
           lastMove && prevSfen
             ? t('app.move', { value: plyBase + (preview ? preview.base + preview.step : cursor) })
@@ -136,7 +139,7 @@ export function ModeBar({
               ? t('app.afterMove', { plyBase })
               : t('app.startPosition')
         }
-        lastMove={lastMove && prevSfen ? moveText(prevSfen, lastMove) : undefined}
+        lastMove={lastMove && prevSfen && !firstSteps ? moveText(prevSfen, lastMove) : undefined}
         turn={toMove}
         flipped={flipped}
         taskBelow={mode === 'tsume' || mode === 'tesuji' || (mode === 'drill' && !!drill.item)}
@@ -224,7 +227,7 @@ export function ModeBar({
               </BarButton>
             </>
           )}
-          {mode === 'lesson' && course && <LessonControls lesson={lesson} />}
+          {mode === 'lesson' && course && (lessonMode === 'quiz' || !firstSteps) && <LessonControls lesson={lesson} />}
           {mode === 'drill' && (!training || training.finished) && <ReviewControls drill={drill} />}
           {mode === 'tsume' && <TsumeControls trainer={tsume} training={training} />}
           {mode === 'tesuji' && !recalling && <TesujiControls trainer={tesuji} training={training} />}

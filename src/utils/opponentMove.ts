@@ -29,7 +29,7 @@ type Habits = {
 
 export const HABITS: Partial<Record<AiStrength, Habits>> = {
   first: { careful: 0, mate: 0.6, take: 0.8, near: 0.75, far: 0.3, spread: 1.1 },
-  novice: { careful: 0.24, mate: 0.74, take: 0.86, near: 0.82, far: 0.47, spread: 0.96 },
+  novice: { careful: 0.28, mate: 0.77, take: 0.87, near: 0.83, far: 0.5, spread: 0.93 },
   learner: { careful: 0.62, mate: 0.97, take: 0.96, near: 0.94, far: 0.73, spread: 0.73 },
 }
 

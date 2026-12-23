@@ -2,11 +2,11 @@ import { PieceType, Square } from 'tsshogi'
 import type { Text } from '@/data/strategies'
 import type { Plan, PlanBranch } from '@/utils/plans'
 import { positionOf, sideColor, type Side } from '@/utils/shogi'
+import { pairUp, walkThrough, type Step } from './planWalk'
 import type { FlowNode, SheetBoard } from './types'
 
 type Crop = [number, number, number, number]
 type Span = [number, number]
-type Step = { from: Square; to: Square; type: PieceType }
 
 export type ShapeStage = 'pawns' | 'rook' | 'bishop' | 'majors' | 'king' | 'gold' | 'silver' | 'generals' | 'others'
 export type ShapePicture = { stage: ShapeStage; board: SheetBoard; squares: string[]; /** The plan's steps this picture shows, as indexes. */ steps: number[] }
@@ -130,31 +130,25 @@ export function planShape({ build }: Plan): PlanShape {
   }
   const before = own(START)
   const after = own(sfen)
-  const ahead = (from: Square, to: Square) => (side === 'sente' ? from.rank - to.rank : to.rank - from.rank)
-  const possible = ({ from, to, type }: Step) => {
-    const across = Math.abs(from.file - to.file)
-    if (type === PieceType.PAWN || type === PieceType.LANCE) return across === 0 && ahead(from, to) > 0
-    if (type === PieceType.KNIGHT)
-      return ahead(from, to) > 0 && ahead(from, to) % 2 === 0 && across <= ahead(from, to) / 2 && (across - ahead(from, to) / 2) % 2 === 0
-    return type !== PieceType.BISHOP || (across + ahead(from, to)) % 2 === 0
-  }
   let rebuilt = [...after.values()].every((type) => LETTER[type])
-  const steps = TYPES.flatMap((type) => {
+  const steps = TYPES.flatMap((type): Step[] => {
     const left = [...before].filter(([usi, kind]) => kind === type && after.get(usi) !== type).map(([usi]) => Square.newByUSI(usi)!)
     const reached = [...after].filter(([usi, kind]) => kind === type && before.get(usi) !== type).map(([usi]) => Square.newByUSI(usi)!)
     if (left.length !== reached.length) rebuilt = false
-    return reached.map((to): Step => {
-      const near = (square: Square) => Math.abs(square.file - to.file) * 10 + Math.abs(square.rank - to.rank)
-      const from = left.toSorted((a, b) => near(a) - near(b))[0] ?? to
-      left.splice(left.indexOf(from), 1)
-      return { from, to, type }
-    })
+    const pairs =
+      type === PieceType.PAWN
+        ? reached.map((to) => ({ from: left.find(({ file }) => file === to.file) ?? to, to }))
+        : left.length === reached.length
+          ? pairUp(left, reached)
+          : reached.map((to) => ({ from: to, to }))
+    return pairs.map((pair) => ({ ...pair, type }))
   })
-  if (!steps.every(possible)) rebuilt = false
   const grouped = (groups: PieceType[][]) => groups.map((types) => steps.filter(({ type }) => types.includes(type))).filter((group) => group.length)
   const coarse = grouped(GROUPS)
-  const moved = coarse.length < 3 ? grouped(TYPES.map((type) => [type])) : coarse
-  const touched = moved.flat().flatMap(({ from, to }) => [from, to])
+  const planned = coarse.length < 3 ? grouped(TYPES.map((type) => [type])) : coarse
+  const walked = rebuilt ? walkThrough(planned, before, color) : undefined
+  const moved = walked ?? planned.map((group) => group.map((step) => ({ ...step, arrows: [] })))
+  const touched = moved.flat().flatMap(({ from, to, arrows }) => [from, to, ...ends(arrows)])
   const all = touched.length ? touched : [...after.keys()].map((usi) => Square.newByUSI(usi)!)
   const files = extent(all.map((square) => square.file))
   const ranks = extent(all.map((square) => square.rank))
@@ -162,7 +156,7 @@ export function planShape({ build }: Plan): PlanShape {
   const rows: Span = side === 'sente' ? [Math.min(ranks[0], 6), 9] : [1, Math.max(ranks[1], 4)]
   const crop = cropOf(span, rows, side)
   const numbered = moved.map((group) => ({ stage: stageOf(group.map(({ type }) => type)), squares: group.map(({ to }) => to.usi) }))
-  const shown = rebuilt && moved.length > 1
+  const shown = !!walked && moved.length > 1
   const home = told.map((step) => {
     const type = NAMED[SUBJECT.exec(step.ja)?.[1] ?? '']
     return shown && type !== undefined ? moved.findIndex((group) => group.some((piece) => piece.type === type)) : -1
@@ -173,7 +167,7 @@ export function planShape({ build }: Plan): PlanShape {
     for (const { to, type } of group) now.set(to.usi, type)
     return {
       stage: stageOf(group.map(({ type }) => type)),
-      board: { sfen: sfenOf(now, side), flip, crop, arrows: group.map(({ from, to }) => `${from.usi}${to.usi}`) },
+      board: { sfen: sfenOf(now, side), flip, crop, arrows: group.flatMap(({ arrows }) => arrows) },
       squares: group.map(({ to }) => to.usi),
       steps: home.flatMap((picture, step) => (picture === at ? [step] : [])),
     }

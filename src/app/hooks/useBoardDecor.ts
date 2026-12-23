@@ -2,12 +2,13 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, Square } from 'tsshogi'
 import { mentionedSquares, mentionColor, MENTION_OPACITY } from '@/app/modes/lesson/figureMarks'
+import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import type { Insight } from '@/utils/coach/insight'
 import { LABELS, type MoveReview } from '@/utils/analysis'
 import type { Analysis } from '@/utils/engine'
 import { formationName, formationOf } from '@/utils/formation'
 import { useFormationRules } from '@/utils/formationTags'
-import { kingSquare, reachable } from '@/utils/shogi'
+import { kingSquare, reachable, sideColor } from '@/utils/shogi'
 import type { BoardArrow } from '@/rendering/Board3D'
 import { EMPTY_CELL, controlHeat, controlMap, focusHeat, type ControlCell } from '@/utils/control'
 import type { BookHit } from '@/utils/book'
@@ -151,7 +152,9 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
           ? t('app.tesuji2', { ja: tesujiNote.ja, en: tesujiNote.en, explain: tesujiNote.explain[i18n.language === 'ja' ? 'ja' : 'en'] })
           : checkHelp)))
 
-  const castles = [Color.BLACK, Color.WHITE].flatMap((color) => {
+  const beginner = mode === 'lesson' && !!course && isBeginnerUnit(course)
+  const named = !beginner ? [Color.BLACK, Color.WHITE] : course?.setupId === 'lesson-castles-first' ? [sideColor(userSide)] : []
+  const castles = named.flatMap((color) => {
     const f = formationOf(position, color, { sfens, moves: game.moves, cursor, detectionPreset: game.detectionPreset })
     return f.castle && f.castle !== '居玉' && f.squares.length
       ? [{ squares: f.squares, color: color === Color.BLACK ? '#b8432f' : '#2f5d9b', label: formationName(f.castle, i18n.language) }]
@@ -162,7 +165,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
     ? null
     : review && reviewedMove
       ? { square: reviewedMove.slice(2, 4), text: LABELS[review.label].symbol, color: LABELS[review.label].color }
-      : lastMove && bookLast
+      : lastMove && bookLast && mode !== 'lesson'
         ? { square: lastMove.slice(2, 4), text: '本', color: '#a88865' }
         : null
 

@@ -64,18 +64,16 @@ function Point({ tone, label, children }: { tone: 'danger' | 'success' | 'highli
   )
 }
 
-export function BranchPoints({ branch, text, answered = false }: { branch: PlanBranch; text: Say; answered?: boolean }) {
+export function BranchPoints({ branch, text }: { branch: PlanBranch; text: Say }) {
   const { t } = useTranslation()
   return (
     <>
       <Point tone="danger" label={t('plan.coming')}>
         {text(branch.coming)}
       </Point>
-      {!answered && (
-        <Point tone="success" label={t('plan.answer')}>
-          {text(branch.answer)}
-        </Point>
-      )}
+      <Point tone="success" label={t('plan.answer')}>
+        {text(branch.answer)}
+      </Point>
       <Point tone="highlight" label={t('plan.why')}>
         {text(branch.why)}
       </Point>
@@ -92,13 +90,20 @@ function Opened({ branch, text, onPractise }: { branch: PlanBranch; text: Say; o
   }, [branch.id])
   return (
     <Box ref={ref} p="{spacing.1} {spacing.3} {spacing.3}" borderRadius="lg" bg="surface.2" scrollMarginBlock="3">
-      <BranchPoints branch={branch} text={text} answered />
-      <Flex align="center" justify="space-between" gap="3" mt="3" flexWrap="wrap">
-        <Note>{t(branch.theirs.length ? 'plan.arrows' : 'plan.yourArrows')}</Note>
-        <Button size="sm" variant="primary" onClick={onPractise}>
-          {t('plan.practise')}
-        </Button>
-      </Flex>
+      <Point tone="highlight" label={t('plan.why')}>
+        {text(branch.why)}
+      </Point>
+      <styled.details mt="2" fontSize="sm">
+        <styled.summary minH="11" alignContent="center" color="fg.muted" cursor="pointer">
+          {t('plan.coming')}
+        </styled.summary>
+        <styled.p m="0" lineHeight="normal">
+          {text(branch.coming)}
+        </styled.p>
+      </styled.details>
+      <Button variant="primary" minH="11" mt="3" onClick={onPractise}>
+        {t('plan.practise')}
+      </Button>
     </Box>
   )
 }
@@ -111,7 +116,7 @@ function Shape({ shape, steps, label }: { shape: PlanShape; steps: string[]; lab
         {shape.pictures.map((picture, i) => {
           const lines = picture.steps.length ? picture.steps.map((step) => steps[step]) : [t(`flow.stage.${picture.stage}`)]
           return (
-            <Picture key={picture.stage}>
+            <Picture key={picture.board.sfen}>
               <MiniBoard board={picture.board} label={lines.join(' ')} />
               <Line>
                 <Count aria-hidden="true">{i + 1}</Count>

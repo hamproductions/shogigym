@@ -28,9 +28,12 @@ import type { PlayOut } from './finish/playOut'
 import { nextCourseAfter, seriesOf } from './finish/series'
 import type { Lesson } from './useLesson'
 import { Marks } from '@/app/ui/SideMark'
+import { triedLine } from './tasks/feedback'
 import { logPractice } from '@/app/daily'
 import { trackOf } from '@/app/path'
 import { markChapterFinished } from '@/data/curriculum'
+
+const Told = styled('p', { base: { '&[data-ahead]': { visibility: 'hidden' } } })
 
 function positionsOf(course: Course) {
   const out: { id: string; ply: number; move: string }[] = []
@@ -87,6 +90,12 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
   const theirs = reply ?? mainBranch(lesson.node)
   const card = paneCard({ study: lessonMode === 'study' })
   const setup = setupOf(course)
+  const tried = mistake && !mistake.note ? triedLine(lesson.node, mistake.usi, i18n.language, course) : []
+  const asked = !!lesson.node?.branches.some((branch) => branch.kind === 'main' && branch.ask)
+  const answer = mistake ? moveText(sfen, mistake.expected) : ''
+  const named = lessonMode === 'study' && !asked
+  const follows = preview && preview.moves.length > 1 ? t(playing ? 'lesson.theBoardIsPlayingOut' : 'lesson.thatIsHowItContinues') : ''
+  const reasons = tried.length ? [] : (mistake?.verdict?.reasons.filter((reason) => !asked || !reason.includes(answer)) ?? [])
   const courseTitle = i18n.language === 'ja' ? course.title : (course.titleEn ?? course.title)
   const chapterTitle = courseTitle.replace(`${i18n.language === 'ja' ? setup?.ja : setup?.name}: `, '')
   if (setupOf(course)?.path && lessonMode === 'study' && !(mistakePreview && mistake) && !offBook && !whatIf)
@@ -195,36 +204,52 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
               <LabelBadge style={{ ['--label' as string]: LABELS[mistake.verdict.label].color }}>{LABELS[mistake.verdict.label].symbol}</LabelBadge>
             )}
             <VerdictTitle>
-              <Marks>{mistakeHeadline(moveText(sfen, mistake.usi), mistake)}</Marks>
+              <Marks>
+                {tried.length ? t('lesson.notThatOne', { move: moveText(sfen, mistake.usi) }) : mistakeHeadline(moveText(sfen, mistake.usi), mistake)}
+              </Marks>
             </VerdictTitle>
           </VerdictHead>
+          {tried.length > 0 && (
+            <div role="status">
+              {tried.map(
+                (text, i) =>
+                  text && (
+                    <Told key={i} data-ahead={(playing && !!preview && preview.step <= i) || undefined}>
+                      <Marks>{text}</Marks>
+                    </Told>
+                  ),
+              )}
+            </div>
+          )}
           {mistake.note && (
             <p>
               <Marks>{mistake.note}</Marks>
             </p>
           )}
-          {mistake.verdict && mistake.verdict.reasons.length > 0 && (
+          {reasons.length > 0 && (
             <styled.ul m="{spacing.1.5} 0" pl="4" fontSize="sm" lineHeight="normal">
-              {mistake.verdict.reasons.map((r) => (
+              {reasons.map((r) => (
                 <styled.li key={r} css={{ '&:not(:first-child)': { mt: '1' } }}>
                   <Marks>{r}</Marks>
                 </styled.li>
               ))}
             </styled.ul>
           )}
-          {mistake.verdict && !mistake.note && mistake.verdict.reasons.length === 0 && (
+          {mistake.verdict && !mistake.note && !tried.length && reasons.length === 0 && (
             <p>{mistakeIsBad(mistake) ? t('lesson.theOpponentGetsTheBetter') : t('lesson.nothingGoesWrongRightAway')}</p>
           )}
-          <Muted>
-            <Marks>
-              {lessonMode === 'study'
-                ? mistake.verdict && mistake.verdict.best.move !== mistake.expected && mistake.verdict.best.move !== mistake.usi
-                  ? t('lesson.theLessonMoveIsThe', { move: moveText(sfen, mistake.expected), move2: moveText(sfen, mistake.verdict.best.move) })
-                  : t('lesson.theLessonMoveIs', { move: moveText(sfen, mistake.expected) })
-                : ''}
-            </Marks>
-            {playing ? t('lesson.theBoardIsPlayingOut') : t('lesson.thatIsHowItContinues')}
-          </Muted>
+          {(named || follows) && (
+            <Muted>
+              <Marks>
+                {named
+                  ? mistake.verdict && mistake.verdict.best.move !== mistake.expected && mistake.verdict.best.move !== mistake.usi
+                    ? t('lesson.theLessonMoveIsThe', { move: answer, move2: moveText(sfen, mistake.verdict.best.move) })
+                    : t('lesson.theLessonMoveIs', { move: answer })
+                  : ''}
+              </Marks>
+              {follows}
+            </Muted>
+          )}
           <Button variant="primary" onClick={onBack}>
             {t('lesson.goBackAndTryAgain')}
           </Button>
@@ -328,9 +353,9 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
           )}
         </Card>
       )}
-      {lesson.justFound && !lesson.questionOpen && !mistakePreview && (
+      {lesson.foundLine && !lesson.questionOpen && !mistakePreview && (
         <styled.p m="{spacing.3} 0 0" color="success" fontSize="sm" fontWeight="bold" role="status">
-          {t(lesson.asks.at(-1) === 'found' ? 'lesson.foundIt' : 'lesson.gotThere')}
+          {lesson.foundLine}
         </styled.p>
       )}
       {lastMove && prevSfen && lastNote && !mistakePreview && (

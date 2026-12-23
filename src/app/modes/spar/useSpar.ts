@@ -102,7 +102,7 @@ export function useSpar(
     const usi = game.moves[n - 1]
     if (!before || colorSide(positionOf(before).color) === userSide || cachedReview(before, usi)) return
     const timer = setTimeout(() => {
-      reviewMove(before, usi, { movetime: 400 })
+      reviewMove(before, usi, { movetime: 400, idle: true })
         .then((r) => rememberReview(before, usi, r))
         .catch(() => undefined)
     }, 1500)

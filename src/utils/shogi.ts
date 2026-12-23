@@ -101,6 +101,14 @@ export function hasLegalMove(position: ImmutablePosition): boolean {
   return sources.some((from) => legalTargets(position, from).length > 0)
 }
 
+export function isMate(sfen: string, usi: string): boolean {
+  const next = applyUsi(sfen, usi)
+  const position = next && positionOf(next)
+  return !!position && position.checked && !hasLegalMove(position)
+}
+
+export const alsoMates = (sfen: string, asked: string[], usi: string) => !asked.includes(usi) && asked.some((move) => isMate(sfen, move)) && isMate(sfen, usi)
+
 export function reachable(sfen: string, square: Square): Square[] {
   const position = positionOf(sfen)
   const piece = position.board.at(square)

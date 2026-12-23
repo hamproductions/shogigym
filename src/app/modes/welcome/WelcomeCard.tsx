@@ -7,6 +7,7 @@ import { Segmented } from '@/app/ui/Segmented'
 import { setSettings, useSettings, type Lang } from '@/appearance/settings'
 import { Text } from '@/components/ui'
 import { CardLine, CardRoot, CardRow, TextLink, Ways, touchSize } from './card.styles'
+import { FirstMove } from './FirstMove'
 
 const OpeningChoice = lazy(() => import('./OpeningChoice').then((m) => ({ default: m.OpeningChoice })))
 
@@ -54,6 +55,12 @@ export function WelcomeCard({ place, onNew, onKnow, onMore, onClose }: WelcomePr
       <Icon name="close" />
     </Button>
   )
+  const question = (
+    <CardRow>
+      <CardLine>{t('welcome.line')}</CardLine>
+      {close}
+    </CardRow>
+  )
   return (
     <CardRoot
       ref={root}
@@ -65,10 +72,8 @@ export function WelcomeCard({ place, onNew, onKnow, onMore, onClose }: WelcomePr
     >
       {step === 'hello' ? (
         <>
-          <CardRow>
-            <CardLine>{t('welcome.line')}</CardLine>
-            {close}
-          </CardRow>
+          {place === 'panel' && question}
+          <FirstMove onMoved={onNew}>{place === 'sheet' && question}</FirstMove>
           <Ways>
             <Button variant="primary" minH="11" px="2" whiteSpace="normal" lineHeight="tight" onClick={onNew}>
               {t('welcome.new')}

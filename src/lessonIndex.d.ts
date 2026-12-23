@@ -10,12 +10,6 @@ declare module 'virtual:course-trainable' {
   export default trainable
 }
 
-declare module 'virtual:book-positions' {
-  import type { JosekiNode } from '@/utils/model'
-  const book: Record<number, () => Promise<[string, JosekiNode, boolean][]>>
-  export default book
-}
-
 declare module 'virtual:english-move-facts' {
   const moveFacts: (typeof import('@/locales/en.json'))['moveFacts']
   export default moveFacts

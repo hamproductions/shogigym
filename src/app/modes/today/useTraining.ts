@@ -86,7 +86,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     setStarted(true)
     if (kind === 'tsume') enter('tsume', () => tsume.start(suggestedMate(tsume.history, level), undefined, true))
     if (kind === 'review') enter('drill', () => void drill.start('today'))
-    if (kind === 'tesuji') enter('tesuji', () => tesuji.start('all'))
+    if (kind === 'tesuji') enter('tesuji', () => tesuji.startToday())
     const next = kind === 'lesson' ? nextChapter(level) : kind === 'opening' ? nextOpening(level, mainStrategy) : undefined
     if (next && !openChapter(next.course.id)) enter('lesson', () => void lesson.open(next.course, 'study'))
   }

@@ -20,7 +20,7 @@ export const CardRoot = styled(
           right: '0',
           bottom: '0',
           zIndex: 'sheet',
-          maxH: 'var(--welcome-room, 179px)',
+          maxH: 'max(var(--welcome-room, 179px), 236px)',
           gap: '2',
           p: '{spacing.2} {spacing.3} calc({spacing.2} + env(safe-area-inset-bottom))',
           borderRadius: '{radii.xl} {radii.xl} 0 0',

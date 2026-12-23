@@ -165,7 +165,6 @@ function CoachSection({ model }: { model: PanelModel }) {
         />
       )}
       {mode === 'spar' && <PlayOutCard spar={spar} />}
-      {isGameMode(mode) && <LookUp />}
       {mode === 'view' && <Note>{t('watch.description')}</Note>}
       {mode === 'analyze' && !game.moves.length && <PasteGame onImport={analyze.importGame} />}
       {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
@@ -181,7 +180,8 @@ function CoachSection({ model }: { model: PanelModel }) {
           bookHere={bookHere}
         />
       )}
-      {mode === 'spar' && assist && <ComingUp />}
+      {mode === 'spar' && assist && model.level !== 'new' && <ComingUp />}
+      {isGameMode(mode) && <LookUp />}
       {isGameMode(mode) && assist && <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />}
       {isGameMode(mode) && assist && <MoveCounts />}
     </>

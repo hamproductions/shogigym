@@ -4,7 +4,7 @@ import { positionOf, colorSide, type Side } from './shogi'
 import type { Text } from '@/data/strategies'
 import type { LessonFigure } from './curriculum'
 import { localizeEnglish } from './notation'
-import { positionHash } from './positionHash'
+import { bookSlot, holdsMark } from './bookShards'
 import { DERIVED, derive } from './derivedCourses'
 
 export type { Setup } from './catalog'
@@ -36,6 +36,10 @@ export type JosekiNode = {
   figures?: LessonFigure[]
   branches: JosekiMove[]
 }
+
+export type BookLine = { branches: { usi: string; child: BookLine | null }[] }
+
+export type BookNode = Pick<JosekiNode, 'sfen'> & { branches: (Omit<JosekiMove, 'child'> & { child: BookLine | null })[] }
 
 export type RawCourse = {
   id: string
@@ -81,7 +85,9 @@ export const COURSES: Course[] = []
 
 export const SETUPS: Setup[] = []
 
-export const courseById = (id: string) => COURSES.find((c) => c.id === id)
+const placeOf = new Map<string, number>()
+
+export const courseById = (id: string): Course | undefined => COURSES[placeOf.get(id) ?? -1]
 
 const fileOfBase = new Map<string, string>()
 const pendingFiles = new Set<string>()
@@ -95,14 +101,19 @@ const indexFetch = typeof window === 'undefined' ? null : import('virtual:course
 indexFetch?.catch(() => undefined)
 let catalogLoad: Promise<void> | null = null
 
+const lessonSetup = (id: string) => SETUPS.find((setup) => setup.id === `lesson-${id}`)
+
 export function loadCatalog() {
   if (!catalogLoad) {
     catalogLoad = (indexFetch ?? import('virtual:course-index')).then(({ default: index }) => {
       JOSEKI = index.joseki.map((raw) => localizeEnglish(raw))
-      const lessons = index.lessons.map((lesson) => localizeEnglish(lesson)).sort((a, b) => a.order - b.order)
+      const lessons = index.lessons
+        .map((lesson) => ({ ...localizeEnglish(lesson), intro: { ja: '', en: '' }, references: [] }))
+        .sort((a, b) => a.order - b.order)
       const catalog = buildCatalog(JOSEKI, lessons)
       COURSES.push(...catalog.courses)
-      SETUPS.push(...localizeEnglish(catalog.setups))
+      COURSES.forEach((course, place) => placeOf.set(course.id, place))
+      SETUPS.push(...catalog.setups.map((setup) => (setup.path ? setup : localizeEnglish(setup))))
       for (const raw of JOSEKI) fileOfBase.set(raw.id, raw.file!)
       for (const lesson of lessons) for (const course of lesson.courses) fileOfBase.set(course.id, course.file!)
       fileOfBase.forEach((file) => pendingFiles.add(file))
@@ -114,6 +125,22 @@ export function loadCatalog() {
 }
 
 export const catalogLoaded = () => SETUPS.length > 0
+
+let introsLoad: Promise<void> | null = null
+
+function loadIntros() {
+  introsLoad ??= Promise.all([import('virtual:lesson-intros'), loadCatalog()]).then(
+    ([{ default: intros }]) => {
+      for (const [id, texts] of Object.entries(localizeEnglish(intros))) Object.assign(lessonSetup(id) ?? {}, texts)
+      changed()
+    },
+    (error) => {
+      introsLoad = null
+      console.warn('lesson introductions not loaded', error)
+    },
+  )
+  return introsLoad
+}
 
 const changed = () => {
   courseVersion++
@@ -163,8 +190,8 @@ function loadFile(file: string): Promise<void> {
       if (file.startsWith('../data/lessons/')) {
         const lesson = localizeEnglish(JSON.parse(text) as LessonEntry)
         lesson.courses.forEach((raw) => fill(raw, true))
-        const setup = SETUPS.find((entry) => entry.id === `lesson-${lesson.id}`)
-        if (setup) setup.check = lesson.check
+        const { check, intro, references = [] } = lesson
+        Object.assign(lessonSetup(lesson.id) ?? {}, { check, intro, references })
       } else {
         const raw = localizeEnglish(JSON.parse(text) as RawCourse)
         fill(raw)
@@ -192,27 +219,31 @@ export const loadAllJoseki = () =>
     .then(() => undefined)
 
 const bookNodes = new Map<string, { baseId: string; node: JosekiNode; book: boolean }[]>()
-let bookShards: Promise<(typeof import('virtual:book-positions'))['default']> | null = null
+let bookLoad: Promise<typeof import('virtual:opening-book')> | null = null
 const shardLoads = new Map<number, Promise<void>>()
 
-export const loadedBookNodes = (sfen: string) => bookNodes.get(sfen.split(' ').slice(0, 3).join(' ')) ?? []
+const boardOf = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
+
+export const loadedBookNodes = (sfen: string) => bookNodes.get(boardOf(sfen)) ?? []
 
 export async function loadBookFor(sfens: readonly string[]) {
-  if (!bookShards) {
-    bookShards = import('virtual:book-positions').then((module) => module.default)
-    bookShards.catch(() => (bookShards = null))
+  if (!bookLoad) {
+    bookLoad = import('virtual:opening-book')
+    bookLoad.catch(() => (bookLoad = null))
   }
-  const [shards] = await Promise.all([bookShards, loadCatalog()])
+  const [{ marks, shards }] = await Promise.all([bookLoad, loadCatalog()])
+  const held = sfens.map(bookSlot).filter(({ shard, mark }) => holdsMark(marks[shard], mark))
   await Promise.all(
-    [...new Set(sfens.map((sfen) => parseInt(positionHash(sfen), 36) % 256))].map((shard) => {
+    [...new Set(held.map(({ shard }) => shard))].map((shard) => {
       let loading = shardLoads.get(shard)
       if (!loading) {
         loading = shards[shard]().then((entries) => {
           for (const [baseId, node, book] of localizeEnglish(entries)) {
-            const key = node.sfen.split(' ').slice(0, 3).join(' ')
+            const key = boardOf(node.sfen)
+            const hit = { baseId, node: node as JosekiNode, book }
             const hits = bookNodes.get(key)
-            if (hits) hits.push({ baseId, node, book })
-            else bookNodes.set(key, [{ baseId, node, book }])
+            if (hits) hits.push(hit)
+            else bookNodes.set(key, [hit])
           }
           changed()
         })
@@ -243,6 +274,7 @@ export const useCourseVersion = () =>
 
 export function useLoadedCourses(courses: Course[]): Course[] | null {
   useCourseVersion()
+  useEffect(() => void loadIntros(), [])
   const pending = [...new Set(courses.flatMap((course) => fileOf(course) ?? []))].filter((file) => pendingFiles.has(file))
   useEffect(() => {
     pending.forEach((file) => void loadFile(file).catch((error) => console.warn('course not loaded', error)))

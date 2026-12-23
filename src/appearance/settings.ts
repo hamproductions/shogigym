@@ -219,16 +219,16 @@ export const STRENGTH: Record<AiStrength, { label: string; movetime: number; pic
     },
     movetime: 200,
     pickFrom: 4,
-    maxLoss: 0.13,
+    maxLoss: 0.17,
     bookPlies: 48,
   },
   strong: {
     get label() {
       return i18n.t('options.strong')
     },
-    movetime: 600,
-    pickFrom: 3,
-    maxLoss: 0.05,
+    movetime: 1200,
+    pickFrom: 1,
+    maxLoss: 0,
     bookPlies: 48,
   },
   max: {

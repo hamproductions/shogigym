@@ -4,7 +4,7 @@ import type { Score } from '@/utils/engine'
 import { colorSide, positionOf, sideColor, type Side } from '@/utils/shogi'
 
 export type Verdict = 'mate' | 'winning' | 'better' | 'little' | 'even' | 'harder' | 'behind'
-export type GoalKind = 'mate' | 'win' | 'press' | 'rook' | 'drop' | 'even' | 'hold' | 'open' | 'first'
+export type GoalKind = 'mate' | 'win' | 'press' | 'rook' | 'drop' | 'even' | 'hold' | 'open' | 'first' | 'small'
 export type Judgement = { verdict: Verdict; rate: number; goal: GoalKind }
 
 const SHORT_MATE = 9

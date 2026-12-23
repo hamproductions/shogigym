@@ -6,10 +6,10 @@ import { useLatest } from '@/app/hooks/useLatest'
 import type { Load } from '@/app/hooks/useModeSwitch'
 import type { Tab } from '@/app/types'
 import type { BoardArrow } from '@/rendering/Board3D'
-import { sideMark } from '@/utils/notation'
 import { colorSide, positionOf } from '@/utils/shogi'
 import { record } from '@/utils/srs'
 import { adoptOldKeys, isRight, sheetKey } from './recallReview'
+import { markKnown, sheetMarks } from './sheetMarks'
 import { loadSheet, recallCards, type RecallCard } from './useSheets'
 import type { Sheet } from './types'
 
@@ -21,6 +21,8 @@ export type RecallState = {
   at: number
   status: RecallStatus
   missed: RecallCard[]
+  /** The sheet had its star before this round. */
+  starred: boolean
   hint: boolean
   wrong?: string
 }
@@ -44,7 +46,7 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     if (!queue.length) return
     adoptOldKeys(sheet)
     put(queue[0])
-    setState({ sheet, queue, total: queue.length, at: 0, status: 'asking', missed: [], hint: false })
+    setState({ sheet, queue, total: queue.length, at: 0, status: 'asking', missed: [], starred: sheet.id in sheetMarks().known, hint: false })
     setTab('coach')
   }
 
@@ -92,6 +94,7 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     const following = state.queue[state.at + 1]
     if (!following) {
       playSound('complete')
+      if (!state.missed.length) markKnown(state.sheet.id)
       return setState({ ...state, status: 'finished' })
     }
     put(following)
@@ -108,7 +111,7 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     hidesAnswer: active && state?.status === 'asking',
     arrows,
     title,
-    instruction: () => (state?.status === 'asking' ? t('sheets.prompt', { side: sideMark(session.position.color) }) : t('sheets.promptNext')),
+    instruction: () => (state?.status === 'asking' ? t('sheets.prompt') : t('sheets.promptNext')),
     start,
     restart: () => state && begin(state.sheet),
     stop: () => {

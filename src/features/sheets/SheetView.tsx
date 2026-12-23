@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Square } from 'tsshogi'
 import { Box, Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { Icon } from '@/app/icons'
@@ -15,12 +16,22 @@ import { markSeen, togglePin, useSheetMarks } from './sheetMarks'
 import { boardsOf, recallCards, useSheet, useText } from './useSheets'
 import type { Sheet, SheetBoard, SheetLink } from './types'
 
+const GOOD = { color: 0x4f8a2a, opacity: 0.45 }
+const BAD = { color: 0xc4442a, opacity: 0.45, label: '✕', badge: '#c4442a' }
+
+const tint = <Look extends object>(squares: string[] | undefined, look: Look) =>
+  (squares ?? []).flatMap((usi) => {
+    const square = Square.newByUSI(usi)
+    return square ? [{ square, ...look }] : []
+  })
+
 type Actions = { onLink?: (link: SheetLink) => void; onRecall?: (id: string) => void }
 
 function useBigBoard(board: SheetBoard) {
   const place = useMemo(() => ({ sfen: board.sfen, side: board.flip ? ('gote' as const) : ('sente' as const) }), [board])
   const yours = useMemo(() => board.arrows ?? (board.answer ? [board.answer] : undefined), [board])
-  usePlanBoard(place, board.theirs, yours)
+  const heat = useMemo(() => [...tint(board.dots, GOOD), ...tint(board.good, { ...GOOD, label: '○', badge: '#4f8a2a' }), ...tint(board.bad, BAD)], [board])
+  usePlanBoard(place, board.theirs, yours, heat)
 }
 
 function OpenSheet({ sheet, onLink, onRecall }: { sheet: Sheet } & Actions) {
@@ -41,7 +52,18 @@ function OpenSheet({ sheet, onLink, onRecall }: { sheet: Sheet } & Actions) {
         <HiddenText>{`${t('sheets.remember')}: `}</HiddenText>
         {words(sheet.remember)}
       </Remember>
-      <Wrap gap="2" align="center">
+      <Muted mt="3" mb="0">
+        {t(onBoard ? 'sheets.tapHint' : 'learn.tapHere')}
+      </Muted>
+      {!onBoard && tapped && (
+        <Box position="sticky" top="0" zIndex="1" py="2" bg="panel">
+          <Box maxW="340px" mx="auto">
+            <MiniBoard board={tapped} label={t('learn.bigger')} />
+          </Box>
+        </Box>
+      )}
+      <SheetBlocks blocks={sheet.blocks} shown={onBoard ? shown : (tapped ?? undefined)} onShow={setShown} />
+      <Wrap gap="2" align="center" mt="4">
         {onRecall && recallCards(sheet).length > 0 && (
           <Button variant="primary" minH="11" onClick={() => onRecall(sheet.id)}>
             {t('sheets.recall')}
@@ -55,17 +77,6 @@ function OpenSheet({ sheet, onLink, onRecall }: { sheet: Sheet } & Actions) {
           {t('sheets.print')}
         </Button>
       </Wrap>
-      <Muted mt="3" mb="0">
-        {t(onBoard ? 'sheets.tapHint' : 'learn.tapHere')}
-      </Muted>
-      {!onBoard && tapped && (
-        <Box position="sticky" top="0" zIndex="1" py="2" bg="panel">
-          <Box maxW="340px" mx="auto">
-            <MiniBoard board={tapped} label={t('learn.bigger')} />
-          </Box>
-        </Box>
-      )}
-      <SheetBlocks blocks={sheet.blocks} shown={onBoard ? shown : (tapped ?? undefined)} onShow={setShown} />
       {onLink && !!sheet.links?.length && (
         <>
           <BlockTitle>{t('sheets.links')}</BlockTitle>

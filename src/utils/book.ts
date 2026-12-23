@@ -2,7 +2,19 @@ import i18n from '@/utils/i18n'
 import { bookLookup } from './kifu'
 import { strategiesAt } from './catalog'
 import { COURSE_SIDES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
-import { COURSES, SETUPS, type Course, type JosekiMove, type JosekiNode, courseLoaded, loadedBookNodes, loadBookFor, sideToMove, walkNodes } from './model'
+import {
+  COURSES,
+  SETUPS,
+  courseById,
+  type Course,
+  type JosekiMove,
+  type JosekiNode,
+  courseLoaded,
+  loadedBookNodes,
+  loadBookFor,
+  sideToMove,
+  walkNodes,
+} from './model'
 import type { Side } from './shogi'
 import { openingMoves } from './openingBook'
 import { localizeSquares } from './notation'
@@ -256,4 +268,4 @@ export const setupOf = (course: Course, main?: string) =>
 
 export const setupsFor = (main: string) => SETUPS.filter((s) => s.main === main)
 
-export const coursesOf = (courseIds: string[]) => courseIds.map((id) => COURSES.find((c) => c.id === id)).filter((c): c is Course => !!c)
+export const coursesOf = (courseIds: string[]) => courseIds.flatMap((id) => courseById(id) ?? [])

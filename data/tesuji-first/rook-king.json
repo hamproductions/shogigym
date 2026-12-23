@@ -1,0 +1,139 @@
+{
+  "id": "rook-king",
+  "order": 40,
+  "tesuji": "王手飛車取り",
+  "name": {
+    "ja": "王手飛車取り",
+    "en": "Check and rook fork"
+  },
+  "ask": {
+    "ja": "相手の玉と飛車を、同時に狙えるマスが一つあります。どこですか。",
+    "en": "One square attacks their king and their rook at the same time. Where is it?"
+  },
+  "short": {
+    "ja": "王手飛車取りをかけましょう。",
+    "en": "Check the king and hit the rook."
+  },
+  "idea": {
+    "ja": "玉は必ず逃げなければなりません。その間に飛車が取れます。角なら、二枚から斜めの線を引いて、交わるマスを探します。",
+    "en": "The king must answer the check, so the rook falls. For a bishop, draw the diagonals from both pieces and look where they cross."
+  },
+  "picture": {
+    "sfen": "9/2r3k2/7pp/9/9/9/PPP6/1KG6/9 b B 1",
+    "answer": "B*5d",
+    "crop": [
+      8,
+      1,
+      2,
+      5
+    ],
+    "marks": [
+      "3b",
+      "7b"
+    ],
+    "gain": {
+      "ja": "王手です。玉が動いたら、飛車を取ります。",
+      "en": "It is check. When the king moves, you take the rook."
+    }
+  },
+  "tiny": [
+    {
+      "sfen": "9/1r4gk1/7pp/9/9/9/PPP6/1KG6/9 b B 1",
+      "answer": "B*5e",
+      "marks": [
+        "2b",
+        "8b"
+      ],
+      "gain": {
+        "ja": "王手飛車取りです。玉が逃げれば、飛車が取れます。",
+        "en": "Check, and the rook falls next."
+      }
+    },
+    {
+      "sfen": "9/1r2gk3/1p4pp1/9/9/9/PPP6/1KG6/9 b B 1",
+      "answer": "B*6d",
+      "marks": [
+        "4b",
+        "8b"
+      ],
+      "gain": {
+        "ja": "二枚の斜めの線が、ここで交わっていました。",
+        "en": "The two diagonals cross right here."
+      }
+    },
+    {
+      "sfen": "3k5/2g6/2p1p2r1/9/9/9/PPP6/1KG6/9 b B 1",
+      "answer": "B*3d",
+      "marks": [
+        "6a",
+        "2c"
+      ],
+      "gain": {
+        "ja": "飛車のすぐ斜めからでも狙えます。飛車は斜めに動けません。",
+        "en": "Right next to the rook is fine. A rook cannot move diagonally."
+      }
+    },
+    {
+      "sfen": "3r1k3/6g2/3p2p1p/5p3/9/9/PPP6/1KG6/9 b N 1",
+      "answer": "N*5c",
+      "marks": [
+        "4a",
+        "6a"
+      ],
+      "gain": {
+        "ja": "桂でもかけられます。玉が逃げれば、飛車が取れます。",
+        "en": "A knight can do it too. The king moves and you take the rook."
+      }
+    },
+    {
+      "sfen": "9/5gk2/6pp1/9/9/9/PPP6/1KG1r4/9 b B 1",
+      "answer": "B*7f",
+      "marks": [
+        "3b",
+        "5h"
+      ],
+      "gain": {
+        "ja": "自陣に入ってきた飛車も、玉と一緒に狙えます。",
+        "en": "A rook that entered your camp can be hit together with the king."
+      }
+    }
+  ],
+  "full": [
+    {
+      "sfen": "lnsgk1snl/1p4g2/p1pppp2p/1R2b4/9/7r1/P2PPPP1P/1SGK2GS1/LN5NL b B3P2p 1",
+      "answer": "B*1e",
+      "marks": [
+        "5a",
+        "2f"
+      ],
+      "gain": {
+        "ja": "王手飛車取りです。盤の端からも、二枚に届きました。",
+        "en": "Check and rook. The bishop reaches both from the edge of the board."
+      }
+    },
+    {
+      "sfen": "lnsgkgs+Rl/9/p2ppp2p/2p6/9/2P6/P2GPPP1P/1+r7/LN2KGSNL b 2BN3Ps3p 1",
+      "answer": "B*3c",
+      "marks": [
+        "5a",
+        "8h"
+      ],
+      "gain": {
+        "ja": "王手をしながら、自陣の龍も狙っています。",
+        "en": "Check, and the dragon in your camp falls next."
+      }
+    },
+    {
+      "sfen": "ln1g3nl/1r1s1kgs1/p1p1p3p/3p1ppR1/1p3N3/2P3P2/PPSPPP2P/2G6/LN2KGS1L w BPbp 1",
+      "answer": "B*1e",
+      "marks": [
+        "5i",
+        "2d"
+      ],
+      "gain": {
+        "ja": "王手飛車取りです。玉が逃げれば、飛車が取れます。",
+        "en": "Check and rook. The king moves and you take the rook."
+      }
+    }
+  ]
+}

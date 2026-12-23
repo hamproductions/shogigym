@@ -192,7 +192,7 @@ export const STAGES: Stage[] = [
     id: 'rules',
     name: { ja: 'ルールを覚える', en: 'Learn the rules' },
     goal: { ja: '駒の動き、成り、持ち駒、反則を覚えて、一局を最後まで指せるようになる。', en: 'Learn how the pieces move, promotion, drops and fouls, and play a game to the end.' },
-    units: ['rules-game', 'rules-setup', 'rules-moves', 'rules-promotion', 'rules-drops', 'rules-checkmate', 'rules-fouls', 'rules-draws', 'rules-tsume'],
+    units: ['rules-game', 'rules-moves', 'rules-setup', 'rules-promotion', 'rules-drops', 'rules-checkmate', 'rules-fouls', 'rules-draws', 'rules-tsume'],
   },
   {
     id: 'basics',

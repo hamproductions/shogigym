@@ -1,0 +1,128 @@
+{
+  "id": "loose-fork",
+  "order": 60,
+  "tesuji": "両取り",
+  "name": {
+    "ja": "両取り",
+    "en": "Fork"
+  },
+  "ask": {
+    "ja": "守りのない駒が二枚あります。一手で両方を狙えるマスはどこですか。",
+    "en": "Two of their pieces have no guard. Which square attacks both in one move?"
+  },
+  "short": {
+    "ja": "二枚をいっぺんに狙いましょう。",
+    "en": "Attack two pieces with one move."
+  },
+  "idea": {
+    "ja": "守りのない駒が二枚あれば、両方に届くマスを探します。相手は一手で一枚しか助けられません。",
+    "en": "When two pieces have no guard, look for a square that reaches both. They can save only one per turn."
+  },
+  "picture": {
+    "sfen": "6k2/1sg6/6pp1/5s3/9/9/PPP6/1KG6/9 b R 1",
+    "answer": "R*7d",
+    "crop": [
+      8,
+      1,
+      3,
+      5
+    ],
+    "marks": [
+      "7b",
+      "4d"
+    ],
+    "gain": {
+      "ja": "縦に金、横に銀。どちらにも守りがありません。",
+      "en": "The gold is straight up, the silver is straight across. Neither has a guard."
+    }
+  },
+  "tiny": [
+    {
+      "sfen": "6gk1/1b7/p1p2pppp/9/9/9/PPP6/1KG6/9 b R 1",
+      "answer": "R*8a",
+      "marks": [
+        "3a",
+        "8b"
+      ],
+      "gain": {
+        "ja": "金と角の両取りです。横に金、すぐ下に角がいます。",
+        "en": "Gold and bishop at once, one across and one straight down."
+      }
+    },
+    {
+      "sfen": "5k3/9/2g2pspp/9/9/9/PPP6/1KG6/9 b B 1",
+      "answer": "B*5e",
+      "marks": [
+        "7c",
+        "3c"
+      ],
+      "gain": {
+        "ja": "金と銀の両取りです。左右の斜めに一枚ずつ届きます。",
+        "en": "Gold and silver at once, one on each diagonal."
+      }
+    },
+    {
+      "sfen": "kn7/7g1/pppsp1p1p/9/9/9/PPP6/1KG6/9 b R 1",
+      "answer": "R*6b",
+      "marks": [
+        "2b",
+        "6c"
+      ],
+      "gain": {
+        "ja": "金と銀の両取りです。横と縦に一枚ずつ届きます。",
+        "en": "Gold and silver at once, one across and one down."
+      }
+    },
+    {
+      "sfen": "5k3/4g4/p2p2p1p/1g5s1/9/9/PPP6/1KG1R4/9 b - 1",
+      "answer": "5h5d",
+      "marks": [
+        "2d",
+        "8d"
+      ],
+      "gain": {
+        "ja": "盤の上の飛車も使えます。左右に一枚ずつ届きました。",
+        "en": "Your rook on the board can do it too. It hits one piece on each side."
+      }
+    },
+    {
+      "sfen": "9/5gsk1/ppg1p1ppp/9/9/9/PPP6/1KG6/9 b B 1",
+      "answer": "B*5a",
+      "marks": [
+        "7c",
+        "4b"
+      ],
+      "gain": {
+        "ja": "奥から斜めに、金を二枚とも狙いました。",
+        "en": "From behind, the bishop attacks both golds."
+      }
+    }
+  ],
+  "full": [
+    {
+      "sfen": "lng3snl/1ks1r4/pp1gp1bp1/2pp1Pp1p/5p3/2PP5/PPSGP1P2/1KGB3R1/LN4SNL b 2p 1",
+      "answer": "4d4c+",
+      "marks": [
+        "5b",
+        "3c"
+      ],
+      "gain": {
+        "ja": "と金で飛車と角の両取りです。",
+        "en": "Your new tokin attacks the rook and the bishop."
+      }
+    },
+    {
+      "sfen": "ln5nl/1r4gk1/p1sp1gs1p/4p1pp1/1pbP1p3/4P1P2/PPBS1SN1P/2G6/LNK1G2RL w P3p 1",
+      "answer": "7e5g+",
+      "marks": [
+        "7i",
+        "4g",
+        "6g"
+      ],
+      "gain": {
+        "ja": "王手をしながら、銀も二枚狙っています。",
+        "en": "Check, and both silvers are attacked too."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { applyUsi, hasLegalMove, positionOf } from '@/utils/shogi'
+import { alsoMates } from '@/utils/shogi'
 import { cardKey, cardStore, importProgress, type Card } from '@/utils/srs'
 import { hasSheet, loadSheet, recallCards, type RecallCard } from './useSheets'
 import type { Sheet } from './types'
@@ -10,13 +10,7 @@ const PREFIX = cardKey('sheet', '')
 const OLD_KEY = /^sheet#([^:]+):(\d+)$/
 const ready = new Map<string, Map<string, SheetReviewItem>>()
 
-const mates = (sfen: string, usi: string) => {
-  const next = applyUsi(sfen, usi)
-  const position = next && positionOf(next)
-  return !!position && position.checked && !hasLegalMove(position)
-}
-
-export const isRight = ({ sfen, answer }: AnswerBoard, usi: string) => usi === answer || (mates(sfen, answer) && mates(sfen, usi))
+export const isRight = ({ sfen, answer }: AnswerBoard, usi: string) => usi === answer || alsoMates(sfen, [answer], usi)
 
 export const sheetKey = (id: string, { sfen, answer }: AnswerBoard) => cardKey('sheet', `${id}:${sfen.split(' ').slice(0, 3).join(' ')}|${answer}`)
 

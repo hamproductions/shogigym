@@ -20,6 +20,7 @@ export function Plate({
   placement,
   clock,
   thinking,
+  plain,
 }: {
   board: ImmutablePosition
   side: Color
@@ -28,6 +29,7 @@ export function Plate({
   placement: 'scene' | 'caption'
   clock?: ClockFace
   thinking?: boolean
+  plain?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const { sfens, game, cursor, flipped } = useSession()
@@ -60,8 +62,8 @@ export function Plate({
           {t('plate.thinking')}
         </Muted>
       )}
-      {strategy && <PlatePill title={`${t('plate.strategyFromWhereTheRook')} (${strategy})`}>{formationName(strategy, i18n.language)}</PlatePill>}
-      {castle && <PlatePill title={`${t('plate.castleFromWhereTheKing')} (${castle})`}>{formationName(castle, i18n.language)}</PlatePill>}
+      {!plain && strategy && <PlatePill title={`${t('plate.strategyFromWhereTheRook')} (${strategy})`}>{formationName(strategy, i18n.language)}</PlatePill>}
+      {!plain && castle && <PlatePill title={`${t('plate.castleFromWhereTheKing')} (${castle})`}>{formationName(castle, i18n.language)}</PlatePill>}
     </PlateBox>
   )
 }

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSession } from '@/app/hooks/session'
+import type { SourceMarks } from '@/app/hooks/useBoardSession'
 import type { Game } from '@/app/types'
 import type { PlanPosition } from '@/utils/plans'
 
 const THEIRS = '#c4442a'
 const YOURS = '#4f8a2a'
 const NONE: string[] = []
+const PLAIN: SourceMarks['heat'] = []
 
-export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours = NONE) {
+export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours = NONE, heat = PLAIN) {
   const { mode, course, game, cursor, flipped, setGame, setCursor, setFlipped, setSourceMarks } = useSession()
   const [opened] = useState({ game, cursor, flipped })
   const board = useRef<Game | null>(null)
@@ -17,8 +19,8 @@ export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours 
     const shown = { start: sfen, moves: [] }
     const marks = {
       at: sfen.split(' ')[0],
-      heat: [],
-      arrows: [...theirs.map((usi) => ({ usi, color: THEIRS })), ...yours.map((usi) => ({ usi, color: YOURS }))],
+      heat,
+      arrows: [...theirs.map((usi) => ({ usi, color: THEIRS, dashed: true })), ...yours.map((usi) => ({ usi, color: YOURS }))],
     }
     board.current = shown
     setGame(shown)
@@ -26,7 +28,7 @@ export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours 
     setFlipped(side === 'gote')
     setSourceMarks(marks)
     return () => setSourceMarks((current) => (current === marks ? null : current))
-  }, [free, sfen, side, theirs, yours, setGame, setCursor, setFlipped, setSourceMarks])
+  }, [free, sfen, side, theirs, yours, heat, setGame, setCursor, setFlipped, setSourceMarks])
   useEffect(
     () => () => {
       let shown = false

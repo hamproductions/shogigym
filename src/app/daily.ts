@@ -121,7 +121,7 @@ export function planGoals({
     review: Math.min(REVIEW_LIMIT, due),
     opening: hasOpening ? 1 : 0,
     lesson: hasLesson ? (beginner ? 2 : 1) : 0,
-    tesuji: level === 'new' ? 0 : 3,
+    tesuji: beginner ? 0 : 3,
   }
 }
 

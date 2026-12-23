@@ -1,0 +1,130 @@
+{
+  "id": "strike",
+  "order": 90,
+  "tesuji": "叩きの歩",
+  "name": {
+    "ja": "叩きの歩",
+    "en": "Striking pawn"
+  },
+  "ask": {
+    "ja": "歩を、相手の駒のすぐ前に打ちます。取られても逃げられても得になるのは、どの駒の前ですか。",
+    "en": "Drop a pawn right in front of one of their pieces. Which piece is in trouble whether it takes or runs?"
+  },
+  "short": {
+    "ja": "叩きの歩を打ちましょう。",
+    "en": "Strike with a pawn."
+  },
+  "idea": {
+    "ja": "歩一枚で、相手の駒に「取るか、逃げるか」を選ばせます。取ったら取り返し、逃げたら歩が成ります。",
+    "en": "One pawn makes their piece choose. If it takes, you take back. If it runs, your pawn promotes."
+  },
+  "picture": {
+    "sfen": "6k1l/5g1b1/6p1p/9/7R1/9/PPP6/1KG6/9 b P 1",
+    "answer": "P*2c",
+    "crop": [
+      5,
+      1,
+      1,
+      5
+    ],
+    "marks": [
+      "2b"
+    ],
+    "gain": {
+      "ja": "角は前に進めないので、歩を取れません。逃げれば歩が成ります。",
+      "en": "A bishop cannot move forward, so it cannot take the pawn. If it runs, the pawn promotes."
+    }
+  },
+  "tiny": [
+    {
+      "sfen": "9/4kg3/p3ppnpp/9/9/5P1P1/PPP6/1KG6/9 b P 1",
+      "answer": "P*3d",
+      "marks": [
+        "3c"
+      ],
+      "gain": {
+        "ja": "桂は前の歩を取れません。跳ぶ先にも、あなたの歩が利いています。",
+        "en": "A knight cannot take the pawn in front of it, and your pawns guard both squares it can jump to."
+      }
+    },
+    {
+      "sfen": "6knl/5g1s1/p2p1pp1p/9/9/9/PPPP5/1KG4R1/9 b P 1",
+      "answer": "P*2c",
+      "marks": [
+        "2b"
+      ],
+      "gain": {
+        "ja": "銀が取れば、飛車が取り返して成れます。",
+        "en": "If the silver takes, your rook takes back and promotes."
+      }
+    },
+    {
+      "sfen": "9/6gk1/p3ppppp/5s3/9/4P1P2/PPP6/1KG2R3/9 b P 1",
+      "answer": "P*4e",
+      "marks": [
+        "4d"
+      ],
+      "gain": {
+        "ja": "銀が取れば、後ろの飛車が取り返します。逃げ道には歩が利いています。",
+        "en": "If the silver takes, your rook takes back. Your pawns guard the squares it could run to."
+      }
+    },
+    {
+      "sfen": "9/1kg2s3/ppp1prppp/9/4B4/9/PPP6/1KG6/9 b P 1",
+      "answer": "P*4d",
+      "marks": [
+        "4c"
+      ],
+      "gain": {
+        "ja": "飛車は横にも後ろにも動けません。歩を取れば、角が取り返します。",
+        "en": "The rook has no way to run. If it takes the pawn, your bishop takes back."
+      }
+    },
+    {
+      "sfen": "l1k6/1b1g5/p1pp4p/9/9/9/6PPP/1R4GK1/9 b P 1",
+      "answer": "P*8c",
+      "marks": [
+        "8b"
+      ],
+      "gain": {
+        "ja": "角は前に進めず、逃げ道もふさがっています。",
+        "en": "The bishop cannot move forward, and every way out is blocked."
+      }
+    }
+  ],
+  "full": [
+    {
+      "sfen": "lnsg1gsnl/2k4b1/ppppppr1p/6pR1/9/2P6/PP1PPPP1P/1BK6/LNSG1GSNL b Pp 1",
+      "answer": "P*2c",
+      "marks": [
+        "2b"
+      ],
+      "gain": {
+        "ja": "角は前に進めません。逃げれば歩が成れます。",
+        "en": "The bishop cannot move forward. If it runs, your pawn promotes."
+      }
+    },
+    {
+      "sfen": "lnsgkgsnl/7b1/p1ppppppp/9/7P1/1r7/P1PPPPP1P/1BG2S1R1/LNS1KG1NL w Pp 1",
+      "answer": "P*8g",
+      "marks": [
+        "8h"
+      ],
+      "gain": {
+        "ja": "角の頭は守りの弱い場所です。歩一枚で攻められます。",
+        "en": "The square in front of a bishop is weak. One pawn attacks it."
+      }
+    },
+    {
+      "sfen": "ln3g1nl/1r1s1skb1/3ppp1pp/p1g3p2/1p7/P1RP5/1PN1PPPPP/1B4SK1/L1SG1G1NL w Pp 1",
+      "answer": "P*7e",
+      "marks": [
+        "7f"
+      ],
+      "gain": {
+        "ja": "飛車の頭に打ちました。飛車は逃げるしかありません。",
+        "en": "You strike the rook, and it has to give way."
+      }
+    }
+  ]
+}

@@ -4,9 +4,6 @@ import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { TesujiTrainer as Tesuji } from '@/app/modes/tesuji/useTesuji'
 import type { Tsume, TsumeLength } from '@/app/modes/tsume/useTsume'
 import { reviewCounts, type ReviewQueue } from '@/app/practice'
-import { useSettings } from '@/appearance/settings'
-import { tesujiLabel } from '@/app/tesuji'
-import { tesujiKinds } from '@/app/tesujiDrills'
 import type { LessonMode } from '@/app/types'
 import { Segmented } from '@/app/ui/Segmented'
 import { Select } from '@/app/ui/Select'
@@ -86,7 +83,6 @@ export function TsumeControls({ trainer, training }: { trainer: Tsume; training?
 
 export function TesujiControls({ trainer, training }: { trainer: Tesuji; training?: BarTraining }) {
   const { t } = useTranslation()
-  const { lang } = useSettings()
   const drill = trainer.drill
   if (!drill) return null
   if (training && !training.finished)
@@ -99,9 +95,9 @@ export function TesujiControls({ trainer, training }: { trainer: Tesuji; trainin
     <>
       <Select
         className={barSelect}
-        value={drill.filter}
+        value={trainer.filterValue}
         label={t('tesuji.tesujiType')}
-        options={['all', ...tesujiKinds()].map((k) => ({ value: k, label: k === 'all' ? t('tesuji.mixed') : tesujiLabel(k, lang) }))}
+        options={trainer.filters()}
         onChange={(value) => trainer.start(value)}
       />
       <BarButton size="sm" variant={drill.status === 'asking' ? 'secondary' : 'primary'} onClick={trainer.next}>
