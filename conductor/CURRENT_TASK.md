@@ -38,16 +38,16 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 02:50)
+## State (2026-12-24 03:30)
 
-Five releases are live or deploying; the sixth carries the corrections of the strategy and tactics reader and what the joseki readers have finished.
+Six releases are live (`main` at 9aff7d0). The sixth carries the corrections of the strategy and tactics reader and most of the first joseki reader.
 
 | Track | State |
 | --- | --- |
 | Beginner lessons (21 units), castles (8), castle breaking (4), endgame (6) | rebuilt as lessons you play, read and corrected by someone who did not write them |
 | First strategies (10 units), tactics (9 units) | rebuilt, read twice and corrected by someone who did not write them |
-| Existing joseki (86 courses) | all reworked and through the course gate; two readers at work |
-| New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); the last 9 are being read |
+| Existing joseki (86 courses) | all reworked and through the course gate; read and corrected by someone who did not write them |
+| New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); all read and corrected |
 | Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
 | First minute, small first games, ten opponents, tactics one trick at a time | live |
 | Speed | board draws only on change, engine starts at first use, first visit about 290 MB (was 890 at the peak) |
@@ -60,12 +60,15 @@ How the work is organised:
 
 ## Next action
 
-1. Release six: freeze, check, look at it in the browser, push, open the live site once (`.cache/swarm/RELEASE.md`).
-2. When the two joseki readers report (29 and 40 courses): check their findings against the files, then release seven the same way.
-3. After that, the list under "Before shipping" that is still open: the engine check of every learner move on a quiet machine.
+1. Release seven (`.cache/swarm/RELEASE.md`), after freeing disk space: all corrections of both joseki readers, 龍 instead of 竜 (only the term 一間竜 stays), and the best move accepted at 12 more places.
+2. Click through the rebuilt lessons at phone size.
+
+Done on 2026-12-24:
+
+- Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it. Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
+- All 471 chapters of the 58 rebuilt units played in a browser at desktop size, no page error.
 
 ## Before shipping
 
-- Engine check of every learner move again when the machine is quiet: searches are timed, and other work slowed them to about a third during the night.
 - Wire: notebook (Learn page, beside a running game), sheets, first minute, opponents, play-out. Looking something up may never change a running game or puzzle (`usePlanBoard` only acts in Learn without an open course).
 - Click through on desktop and phone size, independent review, then lint, types, format, build, push.
