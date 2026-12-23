@@ -38,9 +38,9 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 06:45)
+## State (2026-12-24 07:05)
 
-Eight releases are live (`main` at 510482c). The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
+Nine releases are live (`main` at c5d04f5; the ninth carries wave two, 104 lessons). The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
 
 | Track | State |
 | --- | --- |
@@ -48,7 +48,7 @@ Eight releases are live (`main` at 510482c). The seventh carries all corrections
 | First strategies (10 units), tactics (9 units) | rebuilt, read twice and corrected by someone who did not write them |
 | Other strategy lessons (104 units) | rebuilt, read twice and corrected by someone who did not write them |
 | Existing joseki (86 courses) | all reworked and through the course gate; read and corrected by someone who did not write them |
-| New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); all read and corrected |
+| New joseki | 21 courses (11 strategies, 6 answers to traps, 4 handicap games); all read and corrected |
 | Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
 | First minute, small first games, ten opponents, tactics one trick at a time | live |
 | Speed | board draws only on change, engine starts at first use, first visit about 290 MB (was 890 at the peak) |
@@ -61,7 +61,8 @@ How the work is organised:
 
 ## Next action
 
-1. Release nine (`.cache/swarm/RELEASE.md`): the 104 strategy lessons of wave two, the corrected Side Pawn chart, and the line to remember after a strategy quiz. The usual push account is at its stop line until 14:00, so a child on codex (`gpt-6.1-sol`, high) pushes. Then open the live site once.
+1. Release ten (`.cache/swarm/RELEASE.md`): four new joseki courses (Yuuki, Double Side Pawn, Sparrow Attack, meeting the Duck), read by someone who did not write them and played as quizzes; answers to surprise openings filed under surprise openings; マス instead of 升 everywhere (only the name 升田 stays). Push account: codex until 14:00.
+2. After that the list at the top of this file is complete. Remove the scratch folders of the release scripts and `.cache/swarm/tmp`.
 
 Done on 2026-12-24:
 
