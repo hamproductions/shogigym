@@ -38,14 +38,15 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 04:05)
+## State (2026-12-24 06:45)
 
-Seven releases are live (`main` at 1683d75). The seventh carries all corrections of the readers and accepts the best move at 12 more places.
+Eight releases are live (`main` at 510482c). The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
 
 | Track | State |
 | --- | --- |
 | Beginner lessons (21 units), castles (8), castle breaking (4), endgame (6) | rebuilt as lessons you play, read and corrected by someone who did not write them |
 | First strategies (10 units), tactics (9 units) | rebuilt, read twice and corrected by someone who did not write them |
+| Other strategy lessons (104 units) | rebuilt, read twice and corrected by someone who did not write them |
 | Existing joseki (86 courses) | all reworked and through the course gate; read and corrected by someone who did not write them |
 | New joseki | 17 courses (8 strategies, 5 answers to traps, 4 handicap games); all read and corrected |
 | Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
@@ -55,17 +56,21 @@ Seven releases are live (`main` at 1683d75). The seventh carries all corrections
 How the work is organised:
 
 - Workers write only their own files; briefs, reports, the course gate and `RELEASE.md` are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
-- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs are ended, TypeScript jobs run under node).
+- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs and jobs above 3 GB are ended, TypeScript jobs run under node).
 - A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
 
 ## Next action
 
-1. Release eight (`.cache/swarm/RELEASE.md`): the phone fix below. Then open the live site once at phone size.
+1. Release nine (`.cache/swarm/RELEASE.md`): the 104 strategy lessons of wave two, the corrected Side Pawn chart, and the line to remember after a strategy quiz. The usual push account is at its stop line until 14:00, so a child on codex (`gpt-6.1-sol`, high) pushes. Then open the live site once.
 
 Done on 2026-12-24:
 
-- Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it. Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
+- Wave two: the 104 strategy lessons outside the beginner path went from 1,049 of 2,445 steps with something to do (43%) to 2,638 of 3,089 (85%), in 458 chapters. Nine writers, five readers who did not write them (every unit read twice, notes in `.cache/swarm/reports/wave2-*.md`), all chapters played at phone size. A few asked moves stay 200 to 530 below the best move because the opening or a flow chart rests on them; a better move is accepted there with an honest note.
+- After a strategy quiz the result card shows the line to remember, and the notebook saves it.
+- Memory: a helper script opened a new engine per position, took 22 GB and nearly filled the disk. `.cache/swarm/slot` ends a job above 3 GB, `.cache/swarm/watch6.sh` reports memory too, and the briefs demand one engine per process.
+- Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it (each one played in the quiz to the end of its line). Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
 - All 471 chapters of the 58 rebuilt units played in a browser at desktop size, no page error.
+- All 103 joseki courses solved as quizzes from start to end at phone size, against 96 varied replies: no failure, no right answer turned down.
 - Phone size (390 x 844): the button bar covered the explanation after a solved task and under longer texts. Fixed in `LessonGuide.tsx` and `TaskCard.tsx`. All 471 chapters played on the fixed version: 3,982 steps, no error, no covered text except at chapter ends, where only the result card below the text needs a scroll.
 
 ## Before shipping
