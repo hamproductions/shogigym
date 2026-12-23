@@ -39,6 +39,7 @@ function Progress({ run }: { run: TaskRun }) {
 export function TaskCard({ run, onBack }: { run: TaskRun; onBack?: () => void }) {
   const { t } = useTranslation()
   const card = useRef<HTMLDivElement>(null)
+  const done = useRef<HTMLElement>(null)
   const { task, open, miss, wrong, moves, showing, stars, fresh } = run
   useEffect(() => {
     if (!open) return
@@ -46,7 +47,10 @@ export function TaskCard({ run, onBack }: { run: TaskRun; onBack?: () => void })
     return () => cancelAnimationFrame(frame)
   }, [open, task])
   useEffect(() => {
-    if (!open && fresh && document.activeElement === document.body) card.current?.focus()
+    if (open || !fresh) return
+    if (document.activeElement === document.body) card.current?.focus({ preventScroll: true })
+    const frame = requestAnimationFrame(() => done.current?.scrollIntoView({ block: 'nearest' }))
+    return () => cancelAnimationFrame(frame)
   }, [open, fresh])
   if (!task) return null
   const collect = task.kind === 'collect'
@@ -77,7 +81,7 @@ export function TaskCard({ run, onBack }: { run: TaskRun; onBack?: () => void })
       >
         {status}
       </styled.span>
-      <styled.strong fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal">
+      <styled.strong ref={done} fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal" scrollMarginTop="16" scrollMarginBottom="28">
         <Marks>{open ? run.prompt : run.done}</Marks>
       </styled.strong>
       {open ? <Progress run={run} /> : collect && !!stars && <Stars count={stars} />}

@@ -66,7 +66,12 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
   const next = script[nextIndex]
   const advanceCount = next?.course === course.id && same(next.path.slice(0, played.length), played) ? next.path.length - played.length : 0
 
-  useEffect(() => scrollPanelTop(), [course.id, liveSfen, lesson.readingIndex])
+  const words = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    scrollPanelTop()
+    const frame = requestAnimationFrame(() => words.current?.scrollIntoView({ block: 'nearest' }))
+    return () => cancelAnimationFrame(frame)
+  }, [course.id, liveSfen, lesson.readingIndex])
 
   useEffect(() => {
     if (synced || pending) return
@@ -267,7 +272,9 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
         )}
         <Grid gap="3">
           {told && !(showTask && lesson.untold) && !(chapterEnd && /^(覚え|Remember)/.test(told)) && (
-            <GuideText key={told} text={told} context={lesson.annotationText} brief={brief} />
+            <Grid ref={showTask || lesson.question || chapterEnd ? undefined : words} gap="3" scrollMarginTop="4" scrollMarginBottom="28">
+              <GuideText key={told} text={told} context={lesson.annotationText} brief={brief} />
+            </Grid>
           )}
           {showTask && <TaskCard key={task.id} run={task} onBack={task.blocking && !atStart ? back : undefined} />}
         </Grid>
@@ -289,6 +296,7 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
           py="2"
           bg="panel"
           borderTop="1px solid {colors.border}"
+          _compact={{ bottom: '-6' }}
         >
           {hint && (
             <styled.p minHeight="1.5em" m="0" overflow="hidden" color="fg.muted" fontSize="xs" role="status">
