@@ -123,7 +123,7 @@ export default {
                             },
                             notes: {
                               0: '▲５九飛は、飛車を逃がしながら銀に当てる手です。金までは助けられません。',
-                              1: '△３八銀成で金を取り、玉に王手です。王手なので、先手は銀を取り返すことしかできません。',
+                              1: '△３八銀成で金を取り、玉に王手です。▲１八玉と逃げれば△２八金で詰むので、先手は銀を取り返すしかありません。',
                               2: '▲同玉で、銀と金の交換になりました。玉を囲む金銀がなくなっています。',
                               3: '△８九金と打ち、８八の角と７九の銀を同時に狙います。角は味方の駒に囲まれて動けません。',
                               4: '▲７六歩は、角の通り道を開ける手です。でも、先手が一手使ったところで後手の番です。',
@@ -132,7 +132,7 @@ export default {
                             },
                             notesEn: {
                               0: '▲5九飛 saves the rook and attacks the silver, but it cannot save the gold as well.',
-                              1: '△3八銀成 takes the gold with check, so Sente has no time for anything but the king.',
+                              1: '△3八銀成 takes the gold with check. If the king runs to 1h, a gold dropped on 2h is mate, so Sente has to take the silver.',
                               2: '▲同玉 completes a trade of silver for gold. No gold or silver is left around the king.',
                               3: '△8九金 attacks the bishop on 8h and the silver on 7i. The bishop cannot move because its own side blocks every diagonal.',
                               4: '▲7六歩 opens the bishop’s diagonal, but that used up Sente’s turn.',
@@ -167,9 +167,9 @@ export default {
                               2: '▲同飛 recaptures, but the rook leaves the fourth file and the bishop is safe.',
                               3: '△5七角成 makes a horse, a promoted bishop. Nothing can take it, and it covers 6h and 4h.',
                             },
-                            comment: '金を得て、馬もできました。次は先手の角が狙う１一の香を守り、それから馬と金で攻めます。',
+                            comment: '金を得て、馬もできました。次は▲７六歩で角道が開き、１一の香を狙われます。香を守ってから、馬と金で攻めます。',
                             commentEn:
-                              'Gote has won a gold and made a horse. Next, guard the lance on 1a against Sente’s bishop, then attack with the horse and the gold.',
+                              'Gote has won a gold and made a horse. Next, ▲7六歩 will open Sente’s bishop onto the lance on 1a. Guard the lance first, then attack with the horse and the gold.',
                           },
                         ],
                       },

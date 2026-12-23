@@ -9,8 +9,8 @@ export default {
   source:
     '棒銀に対する６五歩と３筋への飛車転換を新ペタショック定跡（MIT）の候補と照合。角交換後の打ち直し、馬と飛車の攻め、相手の別の応手と失敗例はエンジンで検証して独自に構成し、説明を新しく執筆。',
   goalFormation:
-    '後手は美濃囲いに組み、３二飛と６五歩で先手棒銀を待つ。４五歩で角道を開いて角を交換し、２七に打ち直した角を４九で馬にする。飛車は中央から７六へ回り、７九銀の王手から金を取って７九に竜を作る。',
-  goalLabel: '馬と竜で先手玉を端へ追う',
+    '後手は美濃囲いに組み、３二飛と６五歩で先手棒銀を待つ。４五歩で角道を開いて角を交換し、２七に打ち直した角を４九で馬にする。飛車は中央から７六へ回り、７九銀の王手から金を取って７九に龍を作る。',
+  goalLabel: '馬と龍で先手玉を端へ追う',
   ideas: [
     {
       ja: '相手の銀が飛車の前に出て、隣の歩も一つ上がっていたら、次はその隣の筋で仕掛けてきます。ぶつかる前に飛車をその筋へ回しておけば、交換で開いた筋を自分の飛車も使えます。',
@@ -41,13 +41,13 @@ export default {
       5: '先手は次に歩をぶつけて、飛車を前へ出したいようです。ぶつかる場所を、先に守ってください。',
       23: '先手は３筋と４筋の歩を狙ってきそうです。一つの駒で、二つの歩を同時に守ってください。',
       29: '先手の歩と銀が３筋に集まってきました。戦いが始まる前に、強い駒をその筋へ回してください。',
-      31: 'あとで角の道を開くつもりです。先手がその斜めの線をふさぎそうな場所に、先に歩を利かせてください。',
+      31: 'あとで角の道を開くつもりです。先手がその斜めの線をふさぎそうな場所を、今のうちに見張っておいてください。',
     },
     asksEn: {
       5: 'Sente wants to trade pawns next and bring the rook forward. Guard the point of contact before it happens.',
       23: 'Sente is going to aim at your pawns on the third and fourth files. Protect both of them with a single piece.',
       29: 'Sente’s pawn and silver are gathering on the third file. Bring a strong piece to that file before the fight begins.',
-      31: 'You plan to open your bishop’s line later. First let a pawn cover the square where Sente would block that diagonal.',
+      31: 'You plan to open your bishop’s line later. Get ready now: guard the square where Sente would block that diagonal.',
     },
     notes: {
       1: '△３四歩で角の道を開けます。３三も空くので、あとで角が一つ上がれます。',
@@ -154,13 +154,13 @@ export default {
                       3: 'There is a gap behind Sente’s advanced silver. Drop a piece there that attacks the rook and can promote next.',
                     },
                     notes: {
-                      0: '▲４五歩。角の交換を見送って歩を取り、３四の銀にも当ててきました。',
+                      0: '▲同歩。角の交換を見送って、歩を取りました。３四の銀は、まだ飛車に狙われています。',
                       1: '△８八角成は、角を取りながらの王手です。角がどいたので、３二の飛車が３四の銀を守るようになりました。',
                       2: '▲同玉。角は一枚ずつの交換ですが、先手の玉は囲いから引き出されました。',
                       3: '△２七角。銀が前へ出たので、その後ろが空いています。３八の飛車に当てながら、次に馬を作る狙いです。',
                     },
                     notesEn: {
-                      0: '▲4五歩 takes a pawn instead of trading bishops, and also attacks the silver on 3d.',
+                      0: '▲同歩 takes the pawn instead of trading bishops. The rook still attacks the silver on 3d.',
                       1: '△8八角成 takes the bishop with check. With the bishop gone from 3c, the rook on 3b now protects the silver on 3d.',
                       2: '▲同玉 evens the bishop trade, but Sente’s king has been pulled out of its castle.',
                       3: '△2七角 uses the gap behind the advanced silver. It attacks the rook on 3h and wants to promote next.',
@@ -278,19 +278,19 @@ export default {
                                         asks: {
                                           0: '馬の近くの歩より、急ぐ所があります。飛車が後ろで守ってくれる場所から、王手をかけてください。',
                                           2: '玉を端へ追い出しました。次は、玉のそばで守っている駒をはがしてください。',
-                                          4: '玉の守りが薄くなりました。飛車を敵陣の奥へ進めて、強くしてください。',
+                                          4: '玉の守りが薄くなりました。敵陣の奥まで入って、いちばん強い駒を作ってください。',
                                         },
                                         asksEn: {
                                           0: 'Something is more urgent than the pawn next to your horse. Give a check from a square that your rook protects.',
                                           2: 'The king has been driven to the edge. Now strip away a piece that guards it.',
-                                          4: 'The king has few defenders left. Take your rook deep into the camp and make it stronger.',
+                                          4: 'The king has few defenders left. Go deep into the camp and make your strongest piece.',
                                         },
                                         notes: {
                                           0: '△７九銀で王手です。７六の飛車が縦に守っているので、玉は銀を取れません。',
                                           1: '▲９七玉。玉は端へ逃げました。',
                                           2: '△６八銀成で金を取ります。成った銀は取り返されますが、玉の守りが一枚減ります。',
                                           3: '▲同金と取り返しました。７九を守る駒がいなくなっています。',
-                                          4: '△７九飛成で竜ができました。８九の桂と６八の金に、同時に当たっています。',
+                                          4: '△７九飛成で龍ができました。８九の桂と６八の金に、同時に当たっています。',
                                         },
                                         notesEn: {
                                           0: '△7九銀 is check. The rook on 7f protects the silver along the file, so the king cannot take it.',
@@ -300,9 +300,9 @@ export default {
                                           4: '△7九飛成 makes a dragon that attacks the knight on 8i and the gold on 6h at the same time.',
                                         },
                                         comment:
-                                          '後手は竜と馬を先手陣に作り、先手玉を端へ追い出しました。自分の玉は美濃囲いの中で無傷です。次は△８九竜と桂を取り、攻めの駒を増やして玉に迫ります。',
+                                          '後手は龍と馬を先手陣に作り、先手玉を端へ追い出しました。自分の玉は美濃囲いの中で無傷です。次は△８九龍と桂を取り、攻めの駒を増やして玉に迫ります。',
                                         commentEn:
-                                          'Gote has a dragon and a horse inside Sente’s camp, and Sente’s king has been driven to the edge. Gote’s own king is untouched in its Mino castle. Next, take the knight with △8九竜 and use it to close in on the king.',
+                                          'Gote has a dragon and a horse inside Sente’s camp, and Sente’s king has been driven to the edge. Gote’s own king is untouched in its Mino castle. Next, take the knight with △8九龍 and use it to close in on the king.',
                                       },
                                       {
                                         kind: 'deviation',
@@ -318,7 +318,7 @@ export default {
                                           'The horse wins only a pawn on 3i. Sente gets time for ▲7七歩, the rook is blocked, and the chance to give check is gone.',
                                         comment: '後手はまだ優勢ですが、いちばん良い場面を逃しました。取れる駒を見つけても、先に王手と玉の守りを見ます。',
                                         commentEn:
-                                          'Gote is still better, but the best moment has passed. Even when you can take something, look at checks and at the king’s defenders first.',
+                                          'Gote is still better, but the best moment has passed. Even when a piece can be taken, look at checks and at the king’s defenders first.',
                                       },
                                     ],
                                   },
@@ -487,7 +487,7 @@ export default {
                         punishNoteEn: 'With the knight on 3c, the rook on 3b is blocked and nothing protects the silver on 3d.',
                         comment: '取り返す駒を選ぶときは、取ったあとに味方の道が通るか、ふさがるかも見ます。ここは飛車で取る場面でした。',
                         commentEn:
-                          'When you choose which piece recaptures, also check whether it opens or blocks the path of your other pieces. Here the rook was the right choice.',
+                          'When choosing which piece recaptures, also check whether it opens or blocks the path of the other pieces. Here the rook was the right choice.',
                       },
                     ],
                   },
@@ -505,7 +505,7 @@ export default {
                 punishNote: '△２五銀と歩を取ると、そこは２六の銀のすぐ前です。歩一枚のために銀を失います。',
                 punishNoteEn: 'Taking the pawn on 2e puts the silver right in front of the silver on 2f. Gote loses a silver for one pawn.',
                 comment: '逃げながら歩が取れるときも、着いた場所に相手の利きがないかを先に見ます。',
-                commentEn: 'Even when you can grab a pawn while escaping, first check whether the enemy covers the square where you land.',
+                commentEn: 'Even when an escape also wins a pawn, first check whether an enemy piece covers the new square.',
               },
             ],
           },
@@ -550,8 +550,7 @@ export default {
         punishNote: '△２二角と逃げると、３四の歩が後手陣の目の前に残ります。角も狭い場所に閉じ込められました。',
         punishNoteEn: 'If the bishop runs to 2b, the pawn on 3d stays right in front of Gote’s camp, and the bishop is shut in a corner.',
         comment: '当たってきた歩を取れるなら、逃げる前に取ります。△同銀なら歩を取り返し、銀も前へ出られました。',
-        commentEn:
-          'If you can take the pawn that attacks you, take it before you think of running. △同銀 would have won the pawn back and brought the silver forward.',
+        commentEn: 'If the attacking pawn can be taken, take it before thinking of running. △同銀 would have won the pawn back and brought the silver forward.',
       },
     ],
   },

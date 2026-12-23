@@ -70,11 +70,11 @@ export default {
             moves: '3c3d 2h6h 7a6b 3i3h 5a4b 5i4h 4b3b 4h3i 5c5d 3i2h 6a5b 7i7h 3a4b 6i5h 4b5c 5g5f 4c4d 4g4f',
             asks: {
               7: '銀が先に上がったので、玉の正面がふさがっています。玉はどこを通って奥へ進みますか？',
-              13: 'まだ囲いに加わっていない金を使って、玉の横を固めてください。',
+              13: 'まだ囲いに加わっていない守りの駒を使って、玉の横を固めてください。',
             },
             asksEn: {
               7: 'The silver went up first and blocks the king’s way. Which path takes the king toward the corner?',
-              13: 'One of your golds has not joined the castle yet. Use it to strengthen the king’s side.',
+              13: 'One of your defenders has not joined the castle yet. Use it to strengthen the king’s side.',
             },
             notes: {
               1: '▲６八飛で四間飛車です。６六の歩を後ろから支え、右側に玉を囲う場所を空けます。',
@@ -106,12 +106,12 @@ export default {
                 moves: '5b4c 7h6g 1c1d 6h8h 4a3a 8g8f',
                 asks: {
                   1: '飛車を８筋へ回したいのに、途中に自分の駒がいます。どいた先でも役に立つように動かしてください。',
-                  3: '後手の角は閉じ込められ、飛車の横の道は空きました。伸びてきた後手の歩を狙ってください。',
+                  3: '後手の角は閉じ込められ、横の道も空きました。伸びてきた後手の歩を、正面から狙ってください。',
                   5: '後手は囲いに一手使いました。８筋の歩を、逆に目標にしてください。',
                 },
                 asksEn: {
                   1: 'You want your rook on the eighth file, but your own piece is in the way. Move it to a square where it still has a job.',
-                  3: 'Gote’s bishop is shut in and your rook has a clear path sideways. Take aim at the pawn that ran forward.',
+                  3: 'Gote’s bishop is shut in and a sideways path has opened. Take aim, from straight ahead, at the pawn that ran forward.',
                   5: 'Gote has just spent a move on the castle. Turn the advanced eighth-file pawn into your target.',
                 },
                 notes: {
@@ -187,11 +187,11 @@ export default {
                                 kind: 'main',
                                 moves: 'P*8e 8f6h 8a7c 7f7e',
                                 asks: {
-                                  1: '角に歩を当てられました。後ろの飛車も安全なことを確かめて、角を引いてください。',
+                                  1: '強い駒に歩を当てられました。後ろの飛車も安全なことを確かめて、落ち着ける場所を選んでください。',
                                   3: '後手の桂が上がってきました。桂は後ろへ戻れません。その前にいる歩に働きかけてください。',
                                 },
                                 asksEn: {
-                                  1: 'A pawn attacks your bishop. Check that the rook behind it stays safe, then retreat.',
+                                  1: 'A pawn attacks one of your strong pieces. Check that the rook behind it stays safe, and choose a calm square for the retreat.',
                                   3: 'Gote’s knight has come up, and knights cannot go back. Challenge the pawn in front of it.',
                                 },
                                 notes: {
@@ -211,11 +211,11 @@ export default {
                                     kind: 'main',
                                     moves: '7d7e P*7d 7c6e 6f6e',
                                     asks: {
-                                      1: '桂の前が空きました。手に入れた歩を使って、逃げ道の少ない駒を攻めてください。',
+                                      1: '桂のすぐ前が空きました。持ち駒を使って、逃げ道の少ないその駒を攻めてください。',
                                       3: '桂が跳んで逃げてきました。取れる駒を探してください。',
                                     },
                                     asksEn: {
-                                      1: 'The square in front of the knight is empty. Use a pawn in hand to attack a piece that has few ways out.',
+                                      1: 'The square in front of the knight is empty. Use what you hold in hand to attack this piece, which has few ways out.',
                                       3: 'The knight has jumped away. Find a piece that can take it.',
                                     },
                                     notes: {
@@ -278,7 +278,7 @@ export default {
                               1: '△８八飛成。後手の飛車が一直線に進み、先手の飛車を取りました。',
                               2: '▲同角で飛車は取り返せますが、次は後手の番です。',
                               3: '△８七飛と打ち、角に当てながら敵陣で成る準備をします。',
-                              4: '▲７七角と逃げるしかなく、桂の守りがなくなりました。',
+                              4: '▲７七角と逃げると、後ろの桂まで飛車の道が通ってしまいます。',
                               5: '△８九飛成で桂を取られ、龍も作られました。',
                             },
                             notesEn: {
@@ -286,7 +286,7 @@ export default {
                               1: '△8八飛成. Gote’s rook runs straight down the file and takes Sente’s rook.',
                               2: '▲同角 regains the rook, but now it is Gote’s turn.',
                               3: '△8七飛 drops a rook that attacks the bishop and is ready to promote.',
-                              4: '▲7七角 has to run, and the knight on 8i is left alone.',
+                              4: '▲7七角 saves the bishop but opens the rook’s path to the knight on 8i.',
                               5: '△8九飛成 wins the knight and makes a dragon.',
                             },
                             comment: '飛車が向かい合う筋では、間の駒が盾になっています。盾を動かすのは、筋がふさがってからにします。',
@@ -299,7 +299,7 @@ export default {
                         moves: '8b8f 8h8f 7c7d 8f8a+',
                         asks: {
                           1: '角を取られてしまいました。その後ろに何を残しておいたかを見てください。',
-                          3: '８筋に後手の駒がいません。取った駒の分だけ、さらに攻め込んでください。',
+                          3: '８筋に後手の駒がいません。途中で止まらず、いちばん奥まで攻め込んでください。',
                         },
                         asksEn: {
                           1: 'Your bishop has been taken. Look at what you left standing behind it.',
@@ -461,8 +461,7 @@ export default {
               2: '△同飛 regains the pawn on a square the bishop controls.',
               3: '▲同角 wins the rook. One bishop move served as both a defense and a trap.',
             },
-            comment:
-              '飛車を丸ごと得しました。攻めを急がず、角を７七へ戻して玉を囲います。後手陣に飛車を打つのは、自分の玉が安全になってからで間に合います。',
+            comment: '飛車を丸ごと得しました。攻めを急がず、角を７七へ戻して玉を囲います。後手陣に飛車を打つのは、自分の玉が安全になってからで間に合います。',
             commentEn:
               'Sente has won a whole rook. There is no need to rush. Bring the bishop back to 7g and castle first. There will be time to drop the rook in Gote’s camp once the king is safe.',
           },
@@ -472,8 +471,7 @@ export default {
         kind: 'deviation',
         moves: '2h6h 8e8f 8g8f 8b8f',
         punishNote: '先に飛車を振ると、８六を守る駒がいません。後手の飛車が前へ出て、次に８七で成る狙いができます。先に▲７七角です。',
-        punishNoteEn:
-          'If the rook swings first, nothing guards 8f. Gote’s rook comes forward and threatens to promote on 8g. Play ▲7七角 first.',
+        punishNoteEn: 'If the rook swings first, nothing guards 8f. Gote’s rook comes forward and threatens to promote on 8g. Play ▲7七角 first.',
         notes: {
           0: '▲６八飛と、囲いを急いで飛車を振りました。８筋の受けがまだありません。',
           1: '△８六歩。後手はすぐに飛車の前を開きます。',
@@ -487,7 +485,8 @@ export default {
           3: '△同飛. The rook threatens to promote on 8g and attack the bishop on 8h.',
         },
         comment: '順番を入れ替えるだけで、受かる形が崩れました。相手の歩が五段目まで来たら、まずその前を守ります。',
-        commentEn: 'Changing the order was enough to ruin the defense. When the enemy rook pawn reaches the middle of the board, guard the square in front of it first.',
+        commentEn:
+          'Changing the order was enough to ruin the defense. When the enemy rook pawn reaches the middle of the board, guard the square in front of it first.',
         branches: [
           {
             kind: 'deviation',

@@ -181,9 +181,9 @@ export default {
                               2: 'Take the pawn back. Which piece can come forward and still keep the bishops apart?',
                             },
                             comment:
-                              '歩を一枚ずつ交換し、６筋に銀と飛車が並びました。玉は高美濃囲いの中です。形勢は互角ですが、先手の駒は全部働いています。△６五歩と打たれたら、銀を５七へ引いて立て直します。',
+                              '歩を一枚ずつ交換し、６筋に銀と飛車が並びました。玉は高美濃囲いの中です。形勢は互角で、先手は飛車・銀・角の三枚が中央の戦いに使えます。次に△６五歩と打たれたら、引く前に▲同銀と取れないかを読みます。',
                             commentEn:
-                              'Each side has traded a pawn, and Sente’s silver and rook are lined up on the sixth file. The king is inside a High Mino. The game is even, but every Sente piece is working. If Gote drops a pawn on 6e, pull the silver back to 5g and regroup.',
+                              'Each side has traded a pawn, and Sente’s silver and rook are lined up on the sixth file. The king is inside a High Mino. The game is even, and Sente’s rook, silver and bishop can all join a fight in the center. If Gote drops a pawn on 6e next, read whether the silver can take it before you think of a retreat.',
                           },
                           {
                             kind: 'deviation',
@@ -351,7 +351,7 @@ export default {
               5: 'Gote’s bishop has woken up. See which pawn it attacks and defend first.',
             },
             comment:
-              '先手は飛車をただで手に入れました。攻める駒が守る駒より少ないとき、早い攻めは失敗します。次は、守りのいなくなった８筋へ取った飛車を打ち込みます。',
+              '先手は飛車をただで手に入れました。早い攻めは、攻める駒の数が守る駒の数を上回らないと失敗します。次は、守りのいなくなった８筋へ取った飛車を打ち込みます。',
             commentEn:
               'Sente won a rook for nothing. An early attack fails when the attackers do not outnumber the defenders. Next, drop the captured rook on the eighth file, which has lost its defender.',
           },

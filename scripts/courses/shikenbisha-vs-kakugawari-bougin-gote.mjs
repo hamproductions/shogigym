@@ -147,14 +147,14 @@ export default {
                         asks: {
                           0: '飛車は十分に働きました。次は棒銀が攻めてきます。突破されそうな筋に、守りを一枚足してください。',
                           2: '銀が端へ出てきました。いちばん安い駒で、早く行き先を決めさせてください。',
-                          6: '前に出た銀は、後ろの飛車に支えられています。持ち駒の歩を使って、その飛車を呼び出してください。',
+                          6: '前に出た銀は、後ろの飛車に支えられています。いちばん安い駒を使って、その飛車を近くへ呼び出してください。',
                           8: 'もう一度、安い駒で飛車に当てます。横から自分の大駒が守ってくれる場所を選んでください。',
                           10: '銀を支える駒がなくなりました。攻めの主役を片づけてください。',
                         },
                         asksEn: {
                           0: 'Your rook has done its work. Next comes Climbing Silver. Add a guard to the file where Sente wants to break through.',
                           2: 'The silver has gone to the edge. Use your cheapest piece to make it decide where to go.',
-                          6: 'The advanced silver leans on the rook behind it. Use a pawn from your hand to call that rook forward.',
+                          6: 'The advanced silver leans on the rook behind it. Use your cheapest piece to call that rook forward.',
                           8: 'Hit the rook with a cheap piece once more. Choose a square that your own big piece protects from the side.',
                           10: 'Nothing supports the silver any more. Remove Sente’s main attacker.',
                         },
@@ -202,7 +202,7 @@ export default {
                         punishNoteEn: 'The rook can take the pawn on 9f, but the lance on 9i stands behind it. Unlike the pawn on 7f, this one was protected.',
                         comment: '取れる歩を見つけたら、取り返してくる駒がいないかを先に見ます。香は遠くからまっすぐ利くので、見落としやすい駒です。',
                         commentEn:
-                          'When you see a pawn you can take, first look for the piece that would take back. A lance works from far away in a straight line, so it is easy to miss.',
+                          'Before taking a pawn, first look for the piece that would take back. A lance works from far away in a straight line, so it is easy to miss.',
                       },
                     ],
                   },
@@ -270,7 +270,7 @@ export default {
               2: '▲２四歩。先手も自分の攻めを続けます。',
               3: '△５八と。と金を金と交換します。取り返されても渡すのは歩一枚なので、大きな得です。',
               4: '▲同金と取り返しましたが、先手は金を一枚失いました。',
-              5: '△同歩と受けに戻ります。４筋は先手の歩がいないので、飛車の道は奥まで通ったままです。',
+              5: '△２四歩と歩を取り、守りに戻ります。４筋には先手の歩がいないので、飛車の道は奥まで通ったままです。',
             },
             notesEn: {
               0: '▲1五銀 leaves the fourth file alone and rushes at the second file. That is a mistake.',
@@ -278,7 +278,7 @@ export default {
               2: '▲2四歩 goes on with Sente’s own attack.',
               3: '△5八と trades the tokin for a gold. When Sente recaptures, all they get is a pawn, so this is a big gain.',
               4: '▲同金 recaptures, but Sente is a gold down.',
-              5: '△同歩 goes back to defend. Sente has no pawn on the fourth file, so the rook’s path stays open all the way.',
+              5: '△2四歩 takes the pawn and goes back to defend. Sente has no pawn on the fourth file, so the rook’s path stays open all the way.',
             },
             comment: '後手は歩と引きかえに金を取りました。先手の攻めは止まり、こちらの飛車の道は開いています。次は△４七歩と打って、４筋の攻めを重ねます。',
             commentEn:
@@ -310,7 +310,7 @@ export default {
           3: '△同飛 takes the horse. All Sente got was one pawn.',
         },
         comment: '後手は歩一枚で角を取りました。次は△３三銀と上がって形を整え、二枚の持ち角を打つ場所をゆっくり探します。',
-        commentEn: 'Gote won a bishop for one pawn. Next, tidy up with △3三銀 and take your time finding squares for the two bishops in hand.',
+        commentEn: 'Gote won a bishop for one pawn. Next, tidy up with △3三銀 and look without hurry for squares where the two bishops in hand can be dropped.',
       },
     ],
   },

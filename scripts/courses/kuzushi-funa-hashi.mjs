@@ -96,13 +96,13 @@ export default {
                     notes: {
                       0: '△４五角と打ちます。角は５六、６七を通って、玉の隣の７八の銀まで届きます。',
                       1: '▲７七銀で角の狙いから外れました。その代わり、７八と６七を守る駒が減っています。',
-                      2: '△６二飛で、角と飛車の両方が６七の升を狙います。次に６筋の歩を突く準備です。',
+                      2: '△６二飛で飛車を６筋へ回します。６筋の歩を交換して道が開けば、角と飛車の両方が６七の升に届きます。',
                       3: '▲４六歩は、次に▲４五歩と角を取る狙いです。攻めを続ける前に、この角を見ておきます。',
                     },
                     notesEn: {
                       0: '△4五角 looks through 5f and 6g at the silver on 7h, right beside the king.',
                       1: '▲7七銀 steps out of the bishop’s line, but it leaves 7h and 6g with fewer guards.',
-                      2: '△6二飛 makes the rook and the bishop both aim at 6g. Gote is getting ready to push the sixth-file pawn.',
+                      2: '△6二飛 brings the rook to the sixth file. Once the pawns there are traded and the way is open, rook and bishop will both reach 6g.',
                       3: '▲4六歩 threatens to take the bishop with ▲4五歩. Gote has to look after the bishop before attacking.',
                     },
                     branches: [

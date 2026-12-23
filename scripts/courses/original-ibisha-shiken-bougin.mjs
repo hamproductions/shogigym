@@ -86,11 +86,11 @@ export default {
             },
             asks: {
               12: '玉の守りは足りています。攻めの主役を、飛車と一緒に戦える場所へ運び始めてください。',
-              14: 'もう一歩進めると、３筋で歩をぶつける準備が整います。相手の角の通り道は避けてください。',
+              14: 'もう一歩進めると、３筋で歩をぶつける準備が整います。相手の飛車がいる筋は避けてください。',
             },
             asksEn: {
               12: 'Your king is safe enough. Start bringing the star of your attack to where it can fight beside the rook.',
-              14: 'One more step and you are ready to open the third file. Stay out of the path of the enemy bishop.',
+              14: 'One more step and you are ready to open the third file. Stay off the file where the enemy rook stands.',
             },
             branches: [
               {

@@ -100,7 +100,7 @@ export default {
                 kind: 'main',
                 moves: 'B*5e',
                 notes: {
-                  0: '▲５五角。左上に８二の飛車、右上に２二の銀があります。守りのない二枚を同時に狙いました。',
+                  0: '▲５五角。左上に８二の飛車、右上に２二の銀があります。守りのない二枚を同時に狙う「両取り」です。',
                 },
                 notesEn: {
                   0: '▲5五角 looks at the rook on 8b in one direction and the silver on 2b in the other. Both are unprotected.',
@@ -166,9 +166,9 @@ export default {
                               5: 'A pawn blocks your bishop. Use the cheapest piece in your hand to pry it loose.',
                             },
                             comment:
-                              '飛車を渡して銀を取りました。損得はほぼ互角ですが、後手の玉は５一のままで、先手は７三に攻め駒を集めています。△６二飛と出られたら▲５三角成と馬を作り、玉のすぐそばに置きます。',
+                              '飛車を渡して銀を取りました。損得はほぼ互角ですが、先手は７三に攻め駒を集めています。△６二飛と角に当てられたら、▲５三角成と馬を作って玉に近づきます。後手も△６七飛成と入ってくるので、ここからは速さの勝負です。',
                             commentEn:
-                              'Sente gave a rook for a silver. The game is about even, but Gote’s king is still on 5a while Sente’s pieces gather at 7c. If Gote plays △6二飛, answer ▲5三角成 and put a promoted bishop right next to the king.',
+                              'Sente gave a rook for a silver. The game is about even, but Sente’s pieces gather at 7c. If △6二飛 attacks the bishop, answer ▲5三角成 and bring a promoted bishop close to the king. Gote’s rook will break in with △6七飛成, so it becomes a race.',
                           },
                           {
                             kind: 'alt',
@@ -264,15 +264,15 @@ export default {
                     kind: 'alt',
                     moves: '8e8f 5e8b+ 8f8g+ 7h7d',
                     notes: {
-                      0: '△８六歩。両取りを受けずに攻め合ってきました。と金は作れますが、飛車を取られます。',
+                      0: '△８六歩。両取りを受けずに攻め合ってきました。歩は成れますが、飛車を取られます。',
                       1: '▲８二角成。飛車をただで取り、馬を作りました。歩が一つ進んだだけなら、飛車のほうがずっと大きい収穫です。',
-                      2: '△８七歩成。と金ができ、７八の飛車に当たっています。',
+                      2: '△８七歩成。歩が成って「と金」になり、７八の飛車に当たっています。と金は金と同じ動きをします。',
                       3: '▲７四飛。と金から逃げながら歩を取り、飛車が前線に出ます。逃げる手にも得を付けました。',
                     },
                     notesEn: {
-                      0: '△8六歩 ignores the double attack and races. Gote will get a tokin, but loses the rook.',
+                      0: '△8六歩 ignores the double attack and races. The pawn will promote, but Gote loses the rook.',
                       1: '▲8二角成 takes the rook for free and makes a horse. A rook is worth far more than one pawn step.',
-                      2: '△8七歩成 makes a tokin that attacks the rook on 7h.',
+                      2: '△8七歩成 promotes the pawn. This tokin moves like a gold and attacks the rook on 7h.',
                       3: '▲7四飛 runs from the tokin, takes a pawn and reaches the front. Even the escape wins something.',
                     },
                     asks: {
@@ -294,9 +294,9 @@ export default {
                 kind: 'deviation',
                 moves: '7h7d 2b3c B*5e P*7c 7d7e 8e8f 8g8f 8b8f',
                 punishNote:
-                  '▲７四飛と先に歩を取ると、△３三銀で狙いの銀が逃げます。後から▲５五角と打っても当たるのは飛車だけで、△７三歩と受けられます。その間に８筋を破られます。',
+                  '▲７四飛と先に歩を取ると、△３三銀で狙いの銀が逃げます。後から▲５五角と打っても当たるのは飛車だけで、△７三歩と受けられます。その間に、後手の飛車が８筋から出てきます。',
                 punishNoteEn:
-                  'After ▲7四飛 first, △3三銀 moves the target silver away. A later ▲5五角 hits only the rook, and △7三歩 stops it. Meanwhile Gote breaks through on the eighth file.',
+                  'After ▲7四飛 first, △3三銀 moves the target silver away. A later ▲5五角 hits only the rook, and △7三歩 stops it. Meanwhile Gote’s rook comes out on the eighth file.',
                 notes: {
                   0: '▲７四飛。歩を取り返しましたが、角を打つ前に後手へ一手渡しました。',
                   1: '△３三銀。守りのなかった銀が安全な場所へ動き、５五からの角の道も止まりました。',
@@ -304,7 +304,7 @@ export default {
                   3: '△７三歩。一枚の歩で飛車を守り、７四の飛車にも当てました。',
                   4: '▲７五飛。先手の飛車は引かされ、攻めが止まりました。',
                   5: '△８六歩。今度は後手の番です。',
-                  6: '▲同歩。取らなければと金を作られるので、受けるしかありません。',
+                  6: '▲同歩。取らなければ歩に成り込まれるので、受けるしかありません。',
                   7: '△８六同飛。後手の飛車が前へ出て、次に８筋で成る手を狙っています。',
                 },
                 notesEn: {
@@ -314,7 +314,7 @@ export default {
                   3: '△7三歩 protects the rook with one pawn and attacks the rook on 7d.',
                   4: '▲7五飛. Sente’s rook is pushed back and the attack stops.',
                   5: '△8六歩. Now it is Gote’s turn to attack.',
-                  6: '▲同歩 has to take, or Gote gets a tokin.',
+                  6: '▲同歩 has to take, or the pawn promotes.',
                   7: '△8六同飛 brings Gote’s rook forward, ready to promote on the eighth file.',
                 },
                 comment: 'いつでも取れる歩を急いだので、両取りの機会を失いました。先に角を打てば、相手は二つの駒を同時に心配しなければなりません。',
@@ -365,7 +365,7 @@ export default {
             moves: '8e8f 8g8f 8b8f 8h2b+ 3a2b B*7g 8f8i+ 7g2b+',
             notes: {
               0: '△８六歩。７筋を受けず、８筋で攻め合ってきました。',
-              1: '▲同歩。と金を作られないように、まず歩を取ります。',
+              1: '▲同歩。歩に成り込まれないように、まず取ります。',
               2: '△同飛。飛車が前に出ました。８八の角に当たっていますが、この飛車を守る駒はありません。',
               3: '▲２二角成。狙われた角を、逃げずに交換します。',
               4: '△同銀。この銀にも守りがありません。',
@@ -375,7 +375,7 @@ export default {
             },
             notesEn: {
               0: '△8六歩 leaves the seventh file alone and attacks on the eighth.',
-              1: '▲同歩 takes first, so that no tokin appears.',
+              1: '▲同歩 takes first, so that the pawn cannot promote.',
               2: '△同飛 brings the rook forward against the bishop on 8h, but nothing protects this rook.',
               3: '▲2二角成 trades the attacked bishop instead of moving it away.',
               4: '△同銀. This silver has no protector either.',
@@ -405,7 +405,7 @@ export default {
           0: '△８五歩。銀を動かさずに飛車先を急ぎました。６二は空いたままです。',
           1: '▲４八玉。すぐには受けません。先に玉を動かし、後手が飛車を出てくるのを待ちます。',
           2: '△８六歩。歩を交換して飛車を前に出すつもりです。',
-          3: '▲同歩。取らないと△８七歩成とと金を作られます。',
+          3: '▲同歩。取らないと、次に△８七歩成と成り込まれます。',
           4: '△同飛。８八の角に当たっています。でも、この飛車には守りがありません。',
           5: '▲７四歩。角を狙われていても攻めます。７三の歩がどけば、９五から５一の玉まで斜めの道が通るからです。',
           6: '△同歩。この歩を取ると、自分の玉への道を開けてしまいます。先に△８八角成と交換するほうが安全でした。',
@@ -414,7 +414,7 @@ export default {
           0: '△8五歩 rushes the rook’s pawn without moving a silver, so 6b stays empty.',
           1: '▲4八玉 does not defend yet. It moves the king first and waits for the rook to come out.',
           2: '△8六歩 wants to trade pawns and bring the rook forward.',
-          3: '▲同歩 has to take, or △8七歩成 makes a tokin.',
+          3: '▲同歩 has to take, or the pawn promotes on 8g.',
           4: '△同飛 attacks the bishop on 8h, but nothing protects this rook.',
           5: '▲7四歩 attacks even with the bishop under fire. If the pawn on 7c moves, a diagonal opens from 9e to the king on 5a.',
           6: '△同歩 opens the line to Gote’s own king. Trading first with △8八角成 was safer.',

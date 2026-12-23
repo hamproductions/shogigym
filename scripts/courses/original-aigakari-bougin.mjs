@@ -57,7 +57,7 @@ export default {
           1: '▲7八金 steps beside the bishop and guards 8g. If Gote’s rook comes, a dropped pawn can now stop it.',
         },
         asks: {
-          1: '後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭を守ってください。',
+          1: '後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭（角のすぐ前の升）を守ってください。',
         },
         asksEn: {
           1: 'Gote’s pawn has reached the middle too. Before you attack, guard the square in front of your bishop.',
@@ -83,10 +83,10 @@ export default {
               6: '△2三歩 is dropped to chase the rook. The gold on 3b guards this pawn.',
             },
             asks: {
-              1: '自分の角の頭は守れました。今度は、飛車の前をふさいでいる自分の歩を働かせてください。',
+              1: '角の頭は守れました。今度は攻める番です。あなたの飛車が前へ出られる道を作ってください。',
             },
             asksEn: {
-              1: 'Your bishop is covered. Now put the pawn that blocks your own rook to work.',
+              1: 'Your bishop is covered. Now it is your turn to attack: make a road for your rook to come forward.',
             },
             branches: [
               {
@@ -118,7 +118,7 @@ export default {
                       0: '▲８七歩と打ち、角を守りながら飛車を追います。この歩は７八の金が支えています。',
                       1: '△８二飛と元の場所へ帰りました。これで先手は安心して攻めに戻れます。',
                       2: '▲２七銀と出ます。２筋の歩は交換ずみなので、銀の前に味方の歩がいません。',
-                      3: '△３四歩で角道を開きました。３四の歩を守る駒は、まだいません。',
+                      3: '△３四歩で角道（角の通り道）を開きました。３四の歩を守る駒は、まだいません。',
                       4: '▲３六銀で飛車の前からどき、飛車の利きを通します。次は２五へ飛び出せます。',
                       5: '△７二銀で８筋を固めました。先手の銀には何もしていません。',
                       6: '▲２五銀で、銀が前、飛車がうしろの形ができました。次は歩を打って２筋を破る手と、３四の歩を取る手があります。',
@@ -134,13 +134,13 @@ export default {
                     },
                     asks: {
                       0: '後手の飛車が角をねらっています。交換で手に入れた駒を使い、守りながら飛車を追ってください。',
-                      4: '銀が飛車の前に立ち、縦の道をふさいでいます。銀を進めながら、飛車の道を開けてください。',
-                      6: '次に２筋へ歩を打ったとき、すぐうしろから支えられる場所へ銀を進めてください。',
+                      4: '味方の駒が飛車の前に立ち、縦の道をふさいでいます。攻めを進めながら、飛車の道を開けてください。',
+                      6: '次は２筋に歩を打って攻めたいところです。その歩をすぐうしろから支えられるように、攻め駒を進めてください。',
                     },
                     asksEn: {
                       0: 'Gote’s rook is aiming at your bishop. Use the piece you gained in the trade to defend and chase the rook at once.',
-                      4: 'Your silver is standing in front of your rook. Move it forward so that the rook’s path opens again.',
-                      6: 'Bring your silver to a place where it can support a pawn dropped on the second file next move.',
+                      4: 'One of your own pieces stands in front of your rook and blocks its path. Go on with the attack in a way that opens the path again.',
+                      6: 'You would like to drop a pawn on the second file next. Bring an attacker to a square from which it can support that pawn.',
                     },
                     comment:
                       '攻めの形が完成しました。ここからは後手の一手を見て決めます。角や飛車が守りに来たら、その守りを外すか引き返す。守りが増えなければ、すぐ攻めます。',
@@ -154,7 +154,7 @@ export default {
                           0: '△３三角で２四を守りました。いま２四に歩を打っても、簡単には破れません。',
                         },
                         notesEn: {
-                          0: '△3三角 guards 2d. A pawn dropped there now would not break through easily.',
+                          0: '△3三角 guards 2d. A pawn dropped there now would not break through.',
                         },
                         branches: [
                           {
@@ -373,15 +373,15 @@ export default {
                         moves: '6c6d 2e3d 7b6c 3d2c+ 3b2c 2h2c+',
                         notes: {
                           0: '△６四歩は次の銀の道を作る手ですが、３四の歩が守られていません。',
-                          1: '▲３四銀で歩を取ります。ここなら次に２三へも進めるので、ただの歩得では終わりません。',
+                          1: '▲３四銀で歩を取ります。次は２三へ飛び込む手もねらっています。',
                           2: '△６三銀と自分の計画を続けました。先手のねらいを見ていません。',
                           3: '▲２三銀成と飛び込みます。３二の金と２二の角に同時に当たります。',
                           4: '△同金と取りました。',
-                          5: '▲同飛成で金を取り返し、龍を作りました。守りを一手さぼると、二手で破れます。',
+                          5: '▲同飛成で金を取り返し、龍を作りました。後手が二手続けて受けなかったので、２筋が破れました。',
                         },
                         notesEn: {
                           0: '△6四歩 makes room for Gote’s silver, but the pawn on 3d has no guard.',
-                          1: '▲3四銀 takes it. From here the silver can also go to 2c, so there is more to come.',
+                          1: '▲3四銀 takes it. The next threat is to jump in on 2c.',
                           2: '△6三銀 carries on with Gote’s own plan and ignores the threat.',
                           3: '▲2三銀成 jumps in and attacks the gold on 3b and the bishop on 2b at once.',
                           4: '△同金 takes the silver.',
@@ -417,7 +417,7 @@ export default {
                               1: '△３五歩と銀を追ってきましたが、この歩を守る駒がいません。',
                               2: '▲同銀で歩をただで取りました。引いた銀が、追ってきた歩をつかまえた形です。',
                               3: '△９四歩と端を突きました。',
-                              4: '▲９六歩と受け、９五まで歩を伸ばされるのを防ぎます。歩得なので急ぎません。',
+                              4: '▲９六歩と受け、９五まで歩を伸ばされるのを防ぎます。歩を一枚得しているので急ぎません。',
                             },
                             notesEn: {
                               0: '▲3六銀 takes one step back. It avoids the squares the rook watches and can look for another route.',
@@ -452,8 +452,8 @@ export default {
                               0: '▲3四銀 would have won a pawn a move ago. Now the rook’s sideways reach covers that square.',
                               1: '△同飛 slides along the rank from 8d and takes the silver.',
                             },
-                            comment: '飛車が四段目に浮いたら、その段にある駒はすべて守られていると考えて数え直します。',
-                            commentEn: 'When a rook stands on the fourth rank, treat every piece on that rank as guarded until you have checked.',
+                            comment: '飛車が四段目に出てきたら、その段にある駒は全部守られているかもしれないと考えて、数え直します。',
+                            commentEn: 'When a rook comes out to the fourth rank, every piece on that rank may be guarded. Count the guards again.',
                           },
                         ],
                       },

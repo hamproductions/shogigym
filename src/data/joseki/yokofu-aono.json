@@ -11,8 +11,8 @@
  "goalLabel": "飛車と角を交換して角で両取り",
  "ideas": [
   {
-   "ja": "飛車が追われたら、逃げるだけでなく、角と交換できないかを見ます。取り返した相手の駒の近くに隙ができます。",
-   "en": "When your rook is chased, do not only think of running. See if you can trade it for a bishop, because taking back leaves gaps in their camp."
+   "ja": "飛車が追われたら、逃げるだけでなく、角と交換する手も見ます。飛車のほうが価値が高いので、あとに両取りなどのねらいがあるときだけ選びます。",
+   "en": "When your rook is chased, also look at trading it for a bishop. The rook is worth more, so do it only when a follow-up such as a fork is waiting."
   },
   {
    "ja": "角は、離れた二つの駒に同時に当てると強い駒です。打つ前に、歩で相手の駒を斜めの線の上へ呼びます。",
@@ -27,8 +27,8 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたときの反撃が見どころです。",
-  "commentEn": "In Side Pawn Capture, your rook takes the pawn on 3d. In the Aono style it does not retreat at once: the king steps to 5h and the knight gets ready. The key moment is your counter-attack when the rook is chased.",
+  "comment": "横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたら角と交換し、二つの駒に同時に当てる両取りをねらいます。",
+  "commentEn": "In Side Pawn Capture, your rook takes the pawn on 3d. In the Aono style it does not retreat at once: the king steps to 5h and the knight gets ready. When the rook is chased, trade it for the bishop and aim for a fork, one move that attacks two pieces.",
   "branches": [
    {
     "usi": "7g7f",
@@ -158,8 +158,8 @@
                                                 {
                                                  "usi": "2b3c",
                                                  "kind": "main",
-                                                 "note": "△３三角と上がりました。角が飛車の下に入り、２二も空きました。",
-                                                 "noteEn": "△3三角 stands under the rook and clears 2b.",
+                                                 "note": "△３三角と上がりました。角が飛車のすぐ前に立ち、２二も空きました。",
+                                                 "noteEn": "△3三角 stands right in front of the rook and clears 2b.",
                                                  "child": {
                                                   "id": "nb0_3",
                                                   "sfen": "lnsgk1snl/6g2/p1ppppb1p/6R2/9/1rP6/P2PPPP1P/1BG6/LNS1KGSNL b 3P2p 1",
@@ -169,8 +169,8 @@
                                                     "kind": "main",
                                                     "note": "▲５八玉と中央に寄ります。左右どちらへも逃げられ、桂や銀のじゃまになりません。",
                                                     "noteEn": "▲5八玉 goes to the center. It can run either way and does not block the knight or silver.",
-                                                    "ask": "飛車は前に出たままです。戦いが始まる前に、玉を動きやすい場所へ移してください。",
-                                                    "askEn": "Your rook stays forward. Before the fight, move your king to a flexible place.",
+                                                    "ask": "飛車は前に出たままです。戦いが始まる前に、左右どちらへも逃げられるようにしておきたい駒はどれですか。",
+                                                    "askEn": "Your rook stays forward. Before the fight starts, which piece should be able to run either way?",
                                                     "child": {
                                                      "id": "nb0_4",
                                                      "sfen": "lnsgk1snl/6g2/p1ppppb1p/6R2/9/1rP6/P2PPPP1P/1BG1K4/LNS2GSNL w 3P2p 1",
@@ -240,7 +240,7 @@
                                                                             "usi": "3d3e",
                                                                             "kind": "main",
                                                                             "note": "▲３五飛と一つだけ引きます。３三の角を正面からにらみ続けます。",
-                                                                            "noteEn": "▲3五飛 goes back just one square and keeps staring at the bishop on 3c.",
+                                                                            "noteEn": "▲3五飛 goes back only one square and keeps staring at the bishop on 3c.",
                                                                             "ask": "飛車が銀に当てられました。ねらいを残したまま逃げられる場所はどこですか。",
                                                                             "askEn": "The silver attacks your rook. Where can it go and still keep its target?",
                                                                             "child": {
@@ -279,7 +279,7 @@
                                                                                        {
                                                                                         "usi": "P*2d",
                                                                                         "kind": "main",
-                                                                                        "note": "▲２四歩と打って銀をたたきます。銀を角の斜めの線の上へ呼ぶ歩です。",
+                                                                                        "note": "▲２四歩と、銀のすぐ前に打ちます。取らせて、銀を角の斜めの線の上へ呼ぶ歩です。",
                                                                                         "noteEn": "▲2四歩 hits the silver, to pull it onto the bishop’s diagonal.",
                                                                                         "ask": "角を打って二つの駒に当てたいところです。まず、相手の銀を都合のよい場所へ呼んでください。",
                                                                                         "askEn": "You would like a bishop drop that hits two pieces. First pull the silver to a square that suits you.",
@@ -319,8 +319,8 @@
                                                                                                    {
                                                                                                     "usi": "4f9a+",
                                                                                                     "kind": "main",
-                                                                                                    "note": "▲９一角成と香を取って馬を作ります。二つのうち一つは必ず取れます。",
-                                                                                                    "noteEn": "▲9一角成 takes the lance and makes a horse. One of the two targets had to fall.",
+                                                                                                    "note": "▲９一角成と香を取って馬（成った角）を作ります。二つのうち一つは必ず取れます。",
+                                                                                                    "noteEn": "▲9一角成 takes the lance and makes a horse, a promoted bishop. One of the two targets had to fall.",
                                                                                                     "child": {
                                                                                                      "id": "nb0b0b0b0b0_5",
                                                                                                      "sfen": "+Bn1g4l/3s1kg2/p2pppn1p/2p6/8s/1rP3P2/P2PPPN1P/1BG1K1S2/LNS2G2L w L2Pr3p 1",
@@ -394,7 +394,7 @@
                                                                                                    {
                                                                                                     "usi": "2b2a+",
                                                                                                     "kind": "main",
-                                                                                                    "note": "▲２一歩成と桂を取って、と金を作ります。",
+                                                                                                    "note": "▲２一歩成と桂を取って、と金（成った歩）を作ります。",
                                                                                                     "noteEn": "▲2一歩成 takes the knight and makes a promoted pawn.",
                                                                                                     "child": {
                                                                                                      "id": "nb0b0b0b0b1_5",
@@ -577,8 +577,8 @@
                                                                {
                                                                 "usi": "3d3b+",
                                                                 "kind": "main",
-                                                                "note": "▲３二飛成と金を取って竜を作ります。角を取り返すのは、あとで間に合います。",
-                                                                "noteEn": "▲3二飛成 takes the gold and makes a dragon. Taking the bishop back can wait.",
+                                                                "note": "▲３二飛成と金を取り、竜（成った飛車）を作ります。△７八馬と金を取れば▲４一金で詰むので、角はあとで取り返せます。",
+                                                                "noteEn": "▲3二飛成 takes the gold and makes a dragon, a promoted rook. If △7八馬 grabs a gold, ▲4一金 is mate, so taking the bishop back can wait.",
                                                                 "ask": "角を取り返す前に、飛車の前を見てください。角がどいて、道が通りました。",
                                                                 "askEn": "Before you take the bishop back, look up your rook’s file. The bishop has moved out of the way.",
                                                                 "child": {
@@ -675,7 +675,7 @@
                                           {
                                            "usi": "8f8g+",
                                            "kind": "main",
-                                           "note": "△８七歩成と、と金を作られ、角と金に当たりました。",
+                                           "note": "△８七歩成と、と金（成った歩）を作られ、角と金に当たりました。",
                                            "noteEn": "△8七歩成 promotes and attacks both the bishop and the gold.",
                                            "child": {
                                             "id": "nb1_1",
@@ -693,8 +693,8 @@
                                                 {
                                                  "usi": "8b8g+",
                                                  "kind": "main",
-                                                 "note": "△同飛成と金を取られ、竜まで作られました。",
-                                                 "noteEn": "△同飛成 takes the gold and becomes a dragon.",
+                                                 "note": "△同飛成と金を取られ、竜（成った飛車）まで作られました。",
+                                                 "noteEn": "△同飛成 takes the gold and becomes a dragon, a promoted rook.",
                                                  "child": {
                                                   "id": "nb1_3",
                                                   "sfen": "lnsgk1snl/6gb1/p1pppp2p/6R2/9/2P6/P+r1PPPP1P/1B7/LNS1KGSNL b 3Pg2p 1",

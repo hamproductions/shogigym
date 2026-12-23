@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: 'ln2k2nl/1r3ggb1/p1pps2p1/4pp2p/1p7/2P4R1/PPSPPPP1P/1BG3G2/LN2K2NL w S2Ps 1',
   rootComment:
-    '矢倉の守りの形を左に作りながら、右の銀をまっすぐ前へ出します。相手の囲いが終わる前に２筋で銀を交換し、持ち駒の銀と、よく動ける飛車を手に入れる作戦です。',
+    '矢倉囲いは、玉の前に金と銀を並べる、上からの攻めに強い囲いです。その形を左に作りながら、右の銀をまっすぐ前へ出します。相手の囲いが終わる前に２筋で銀を交換するのがねらいです。',
   rootCommentEn:
-    'Build a Yagura-style defense on the left while the right silver climbs straight up. Trade silvers on the second file before Gote’s castle is finished, and you get a silver in hand and an active rook.',
+    'Yagura is a castle with golds and silvers lined up in front of the king, strong against attacks from above. Build that shape on the left while the right silver climbs straight up. The aim is to trade silvers on the second file before Gote’s castle is finished.',
   line: {
     moves: '7g7f 8c8d 7i6h 3c3d 6h7g 7a6b 2g2f 3a4b 3i3h 4a3b 2f2e 4b3c 3h2g 6a5b 2g2f',
     notes: {
@@ -51,15 +51,15 @@ export default {
       10: '▲2五歩 threatens to push on to 2d, so Gote has to guard the second file.',
       11: '△3三銀 guards 2d. This is the silver Sente wants to trade off.',
       12: '▲2七銀 steps in front of the rook.',
-      14: '▲2六銀 climbs again. Rook, silver and pawn stand in one column: this is Climbing Silver.',
+      14: '▲2六銀 climbs again. Rook, silver and pawn stand in one column: this is Climbing Silver (Bogin).',
     },
     asks: {
-      4: '角の交換を防ぎたい場面です。左の銀を、守りの中心になる場所へ置いてください。',
-      12: '２筋の歩だけでは破れません。後ろから応援する駒を、飛車の前へ出してください。',
+      4: '角どうしが向かい合いました。交換を防ぎながら、守りの中心を作ってください。',
+      12: '２筋の歩だけでは破れません。歩のあとを追って前へ出る、応援の駒を動かしてください。',
     },
     asksEn: {
-      4: 'You want to stop a bishop trade. Put the left silver where it anchors your defense.',
-      12: 'A pawn alone will not break the second file. Bring a helper in front of your rook.',
+      4: 'The bishops face each other. Block the trade with the piece that will anchor your defense.',
+      12: 'A pawn alone will not break the second file. Send a helper up behind it.',
     },
     branches: [
       {
@@ -75,8 +75,8 @@ export default {
           2: '△4四歩 works on the Yagura castle.',
           3: '▲1五銀 goes around by the edge and prepares to push to 2d.',
         },
-        asks: { 3: '銀の正面には自分の歩がいます。２四に利かせるには、どこを通ればよいですか。' },
-        asksEn: { 3: 'Your own pawn is in front of the silver. Which way around lets it reach 2d?' },
+        asks: { 3: '２四に利く駒を増やしたいのに、正面は自分の歩でふさがっています。回り道を探してください。' },
+        asksEn: { 3: 'You want one more piece aiming at 2d, but your own pawn blocks the front. Look for a way around.' },
         branches: [
           {
             kind: 'main',
@@ -121,7 +121,7 @@ export default {
                           0: '△２三歩と、飛車を追いました。',
                           1: '▲３四飛と横へ動いて歩を取ります。３三の銀がいなくなり、守る駒がありません。',
                           2: '△４二金と玉の近くを守りました。',
-                          3: '▲３八金と上がり、２八や２七に角や銀を打たれる隙を消します。',
+                          3: '▲３八金と上がり、２八や２七に銀を打たれる隙を消します。',
                           5: '▲３六飛と引きます。前に出すぎた飛車を、追われる前に戻します。',
                           7: '▲２六飛と２筋へ戻し、好きなときに攻め直せる形にします。',
                         },
@@ -135,7 +135,7 @@ export default {
                         },
                         asks: { 1: '飛車が歩に当てられました。ただ戻る前に、横を見てください。' },
                         asksEn: { 1: 'A pawn attacks your rook. Before going home, look sideways.' },
-                        comment: '銀と歩を手に持ち、左の守りもそのままです。形勢は先手が少しよい程度です。玉を６九から７九へ動かし、次の攻めを準備します。',
+                        comment: '銀と歩を手に持ち、左の守りもそのままです。形勢は先手が少しよい程度です。玉を７九のほうへ動かし、次の攻めを準備します。',
                         commentEn:
                           'Sente has a silver and pawns in hand, and the left side is intact. It is a small edge. Walk the king toward 7i and prepare the next attack.',
                       },
@@ -204,10 +204,12 @@ export default {
                   5: '△2三歩 chases the rook.',
                   6: '▲2八飛 goes home. The pushed edge pawn leaves Gote a little weaker there.',
                 },
-                asks: { 0: '銀が歩で取られそうです。戻る場所もありません。いま一番急ぐことは何ですか。' },
-                asksEn: { 0: 'A pawn is about to take your silver, and it has no way back. What is most urgent?' },
+                asks: { 0: '銀が歩で取られそうです。２六へ引けば助かりますが、ここまで進めた手が無駄になります。いま一番急ぐことは何ですか。' },
+                asksEn: {
+                  0: 'A pawn is about to take your silver. Going back to 2f would save it, but the whole march would be for nothing. What is most urgent?',
+                },
                 comment: '銀の交換ができました。形勢はほぼ互角で、玉を囲いながら銀を打つ場所を探します。',
-                commentEn: 'The silvers are traded and the game is about even. Castle your king while you look for a place to drop the silver.',
+                commentEn: 'The silvers are traded and the game is about even. Next, castle the king and look for a place to drop the silver.',
               },
               {
                 kind: 'deviation',
@@ -220,8 +222,8 @@ export default {
                   0: '▲7九角 continues with the castle while a pawn attacks the silver.',
                   1: '△1五歩 takes the silver for nothing.',
                 },
-                punishNote: '１五の銀は後ろへ戻る場所がありません。当てられたら、すぐに▲２四歩で交換します。',
-                punishNoteEn: 'The silver on 1e has no retreat. Once it is attacked, trade it off right away with ▲2四歩.',
+                punishNote: '歩が１五の銀に当たっています。囲いの続きはあとにして、すぐに▲２四歩で銀を交換します。',
+                punishNoteEn: 'A pawn attacks the silver on 1e. Leave the castle for later, and trade the silver off right away with ▲2四歩.',
               },
             ],
           },
@@ -237,7 +239,7 @@ export default {
           3: '▲１五歩とぶつけます。銀・香・歩の三枚が端に向いています。',
           5: '▲同銀と前へ出ます。',
           6: '△同香と、香で銀を取りました。',
-          7: '▲同香と取り返します。銀を渡しましたが、香と歩を取り、香が１筋を走っています。',
+          7: '▲同香と取り返します。銀と香の交換で駒は少し損ですが、１筋を守る香がいなくなりました。',
           8: '△１三歩と、香の成り込みを防ぎました。',
           9: '▲７九角と、角も右側へ向けます。急がず、攻めの駒を増やします。',
         },
@@ -248,14 +250,15 @@ export default {
           3: '▲1五歩 makes contact. Silver, lance and pawn all aim at the edge.',
           5: '▲同銀 steps in.',
           6: '△同香 takes the silver with the lance.',
-          7: '▲同香 takes back. Sente gave a silver, but won a lance and pawns, and the edge is open.',
+          7: '▲同香 takes back. A silver for a lance is a small loss, but the lance that guarded the edge is gone.',
           8: '△1三歩 keeps the lance out.',
           9: '▲7九角 turns the bishop toward the right. There is no hurry; add one more attacker.',
         },
         asks: { 1: '端から出る道が閉じられました。閉じた歩そのものを、攻める目標にできませんか。' },
         asksEn: { 1: 'The way around by the edge is closed. Could the pawn that closed it become your target?' },
-        comment: '銀と、香・歩の交換で、形勢はほぼ互角です。持ち駒の香を１筋に重ねて打つ攻めが残っています。',
-        commentEn: 'Sente gave a silver for a lance and pawns, and the game is about even. The lance in hand can be doubled up on the first file.',
+        comment: '銀と香の交換で駒は少し損ですが、後手の端が弱くなり、形勢はほぼ互角です。持ち駒の香を１筋に重ねて打つ攻めが残っています。',
+        commentEn:
+          'Sente gave a silver for a lance, but Gote’s edge is weak, so the game is about even. The lance in hand can be doubled up on the first file.',
       },
     ],
   },

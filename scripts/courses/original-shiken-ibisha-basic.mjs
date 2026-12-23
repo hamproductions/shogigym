@@ -8,8 +8,7 @@ export default {
   userSide: 'gote',
   source:
     '四間飛車の美濃・４五歩と銀４四・銀冠への組み替えという標準的な構想を、新ペタショック定跡（MIT）の候補手と照合して独立に選択。先手の早い攻めへの応手と失敗例はエンジンで検証して構成し、説明を新しく執筆。',
-  goalFormation:
-    '後手は美濃囲いを作ってから４筋の歩を伸ばし、銀４四で支える。先手が待つ間に銀冠へ組み替え、最後は４五に歩を打って先手の銀を追い返す。',
+  goalFormation: '後手は美濃囲いを作ってから４筋の歩を伸ばし、銀４四で支える。先手が待つ間に銀冠へ組み替え、最後は４五に歩を打って先手の銀を追い返す。',
   goalLabel: '４五の地点を取り、先手の銀を追い返す',
   ideas: [
     {
@@ -188,15 +187,15 @@ export default {
                             moves: '2i3g 3d3e 2h2f P*4e 4f5g 5c5d',
                             asks: {
                               1: '桂が跳ねて、４五を狙う駒が増えました。その桂を守る歩に働きかけてください。',
-                              3: '先手は４五へ歩を打ちたがっています。相手が欲しい場所を、先に使えませんか？',
+                              3: '先手は次に、あなたの銀へ歩を打って追い払うつもりです。相手が欲しがっている場所を、先に使えませんか？',
                             },
                             asksEn: {
                               1: 'A knight has joined the fight for 4e. Put pressure on the pawn that shields it.',
-                              3: 'Sente would love to drop a pawn on 4e. Can you use that square first?',
+                              3: 'Sente’s next idea is a pawn drop that chases your silver away. Can you use the square Sente wants first?',
                             },
                             notes: {
                               0: '▲３七桂。桂が４五に利き、今度は▲４五歩と打つ手が本当の狙いになります。',
-                              1: '△３五歩。桂は前にしか跳べないので、頭を攻められると困ります。次に△３六歩と進み、桂を狙います。',
+                              1: '△３五歩。桂は前にしか跳べないので、すぐ前から攻められると困ります。次に△３六歩と進み、桂を狙います。',
                               2: '▲２六飛。飛車が３六を守りに回りました。守りに使った分だけ、先手の攻めは遅れます。',
                               3: '△４五歩と打ち、４六の銀に当てます。先手が歩を打ちたかった升を先に取りました。４四の銀が後ろで守っています。',
                               4: '▲５七銀。攻めに出た銀が、元の場所まで帰りました。',
@@ -362,7 +361,7 @@ export default {
                       'The bishop on 8h protects the pawn on 6f, so Gote loses a bishop for one pawn. Before capturing, follow the enemy’s long diagonals.',
                     notes: {
                       0: '△６六角は、ただに見える歩を取る手です。',
-                      1: '▲同角。歩が消えて角道が開いたので、８八から届きました。',
+                      1: '▲同角。７七が空いているので、８八の角は６六まで届いていました。',
                     },
                     notesEn: {
                       0: '△6六角 grabs a pawn that looks free.',
@@ -467,8 +466,7 @@ export default {
           2: '▲同飛 regains the pawn but lands on a square the bishop covers.',
           3: '△同角 takes the rook. The quiet move △3三角 has turned into a trap.',
         },
-        comment:
-          '早くも飛車を一枚得しました。慌てて攻める必要はありません。角を３三へ戻し、玉を囲ってから、持ち駒の飛車を打つ場所を探します。',
+        comment: '早くも飛車を一枚得しました。慌てて攻める必要はありません。角を３三へ戻し、玉を囲ってから、持ち駒の飛車を打つ場所を探します。',
         commentEn:
           'Gote is a whole rook ahead already, so there is no hurry. Bring the bishop back to 3c, castle the king, and then look for a square to drop the rook.',
       },

@@ -75,7 +75,7 @@
                 "kind": "main",
                 "note": "▲７八金と角の横へ上がり、８七を守ります。後手の飛車が来ても、歩を打って止められます。",
                 "noteEn": "▲7八金 steps beside the bishop and guards 8g. If Gote’s rook comes, a dropped pawn can now stop it.",
-                "ask": "後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭を守ってください。",
+                "ask": "後手の歩も真ん中まで来ました。自分の攻めの前に、角の頭（角のすぐ前の升）を守ってください。",
                 "askEn": "Gote’s pawn has reached the middle too. Before you attack, guard the square in front of your bishop.",
                 "child": {
                  "id": "nb0_1",
@@ -95,8 +95,8 @@
                       "kind": "main",
                       "note": "▲２四歩とぶつけて歩を交換します。飛車の前が開き、好きな場所に打てる歩も手に入ります。",
                       "noteEn": "▲2四歩 offers a pawn trade. It opens the rook’s file and gives Sente a pawn to drop anywhere useful.",
-                      "ask": "自分の角の頭は守れました。今度は、飛車の前をふさいでいる自分の歩を働かせてください。",
-                      "askEn": "Your bishop is covered. Now put the pawn that blocks your own rook to work.",
+                      "ask": "角の頭は守れました。今度は攻める番です。あなたの飛車が前へ出られる道を作ってください。",
+                      "askEn": "Your bishop is covered. Now it is your turn to attack: make a road for your rook to come forward.",
                       "child": {
                        "id": "nb0b0_1",
                        "sfen": "lnsgk1snl/1r4gb1/p1ppppppp/7P1/1p7/9/PPPPPPP1P/1BG4R1/LNS1KGSNL w - 1",
@@ -214,7 +214,7 @@
                                                             {
                                                              "usi": "3c3d",
                                                              "kind": "main",
-                                                             "note": "△３四歩で角道を開きました。３四の歩を守る駒は、まだいません。",
+                                                             "note": "△３四歩で角道（角の通り道）を開きました。３四の歩を守る駒は、まだいません。",
                                                              "noteEn": "△3四歩 opens the bishop’s line. Nothing guards this pawn on 3d yet.",
                                                              "child": {
                                                               "id": "nb0b0b0b0_3",
@@ -225,8 +225,8 @@
                                                                 "kind": "main",
                                                                 "note": "▲３六銀で飛車の前からどき、飛車の利きを通します。次は２五へ飛び出せます。",
                                                                 "noteEn": "▲3六銀 steps out of the rook’s way so the rook sees up the file again. The silver can jump to 2e next.",
-                                                                "ask": "銀が飛車の前に立ち、縦の道をふさいでいます。銀を進めながら、飛車の道を開けてください。",
-                                                                "askEn": "Your silver is standing in front of your rook. Move it forward so that the rook’s path opens again.",
+                                                                "ask": "味方の駒が飛車の前に立ち、縦の道をふさいでいます。攻めを進めながら、飛車の道を開けてください。",
+                                                                "askEn": "One of your own pieces stands in front of your rook and blocks its path. Go on with the attack in a way that opens the path again.",
                                                                 "child": {
                                                                  "id": "nb0b0b0b0_4",
                                                                  "sfen": "lnsgk1snl/1r4gb1/p1pppp1p1/6p1p/9/6S2/PPPPPPP1P/1BG4R1/LNS1KG1NL w Pp 1",
@@ -245,8 +245,8 @@
                                                                       "kind": "main",
                                                                       "note": "▲２五銀で、銀が前、飛車がうしろの形ができました。次は歩を打って２筋を破る手と、３四の歩を取る手があります。",
                                                                       "noteEn": "▲2五銀 completes the shape: silver in front, rook behind. Sente can next drop a pawn to break the second file, or take the pawn on 3d.",
-                                                                      "ask": "次に２筋へ歩を打ったとき、すぐうしろから支えられる場所へ銀を進めてください。",
-                                                                      "askEn": "Bring your silver to a place where it can support a pawn dropped on the second file next move.",
+                                                                      "ask": "次は２筋に歩を打って攻めたいところです。その歩をすぐうしろから支えられるように、攻め駒を進めてください。",
+                                                                      "askEn": "You would like to drop a pawn on the second file next. Bring an attacker to a square from which it can support that pawn.",
                                                                       "child": {
                                                                        "id": "nb0b0b0b0_6",
                                                                        "sfen": "ln1gk1snl/1rs3gb1/p1pppp1p1/6p1p/7S1/9/PPPPPPP1P/1BG4R1/LNS1KG1NL w Pp 1",
@@ -255,7 +255,7 @@
                                                                          "usi": "2b3c",
                                                                          "kind": "alt",
                                                                          "note": "△３三角で２四を守りました。いま２四に歩を打っても、簡単には破れません。",
-                                                                         "noteEn": "△3三角 guards 2d. A pawn dropped there now would not break through easily.",
+                                                                         "noteEn": "△3三角 guards 2d. A pawn dropped there now would not break through.",
                                                                          "child": {
                                                                           "id": "nb0b0b0b0b0_0",
                                                                           "sfen": "ln1gk1snl/1rs3g2/p1ppppbp1/6p1p/7S1/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b Pp 1",
@@ -734,7 +734,7 @@
                                                                            {
                                                                             "usi": "2e3d",
                                                                             "kind": "main",
-                                                                            "note": "▲３四銀で歩を取ります。ここなら次に２三へも進めるので、ただの歩得では終わりません。",
+                                                                            "note": "▲３四銀で歩を取ります。ここなら次に２三へも進めるので、歩一枚の得では終わりません。",
                                                                             "noteEn": "▲3四銀 takes it. From here the silver can also go to 2c, so there is more to come.",
                                                                             "ask": "後手は中央の歩を突きました。銀のすぐそばに、守りのない駒がないか探してください。",
                                                                             "askEn": "Gote pushed a pawn near the center. Look for an unguarded piece right next to your silver.",
@@ -774,7 +774,7 @@
                                                                                        {
                                                                                         "usi": "2h2c+",
                                                                                         "kind": "main",
-                                                                                        "note": "▲同飛成で金を取り返し、龍を作りました。守りを一手さぼると、二手で破れます。",
+                                                                                        "note": "▲同飛成で金を取り返し、龍を作りました。後手が二手続けて受けなかったので、２筋が破れました。",
                                                                                         "noteEn": "▲同飛成 takes the gold back and makes a dragon. Two quiet moves by Gote were enough to lose the file.",
                                                                                         "child": {
                                                                                          "id": "nb0b0b0b0b2_5",
@@ -851,7 +851,7 @@
                                                                                        {
                                                                                         "usi": "9g9f",
                                                                                         "kind": "main",
-                                                                                        "note": "▲９六歩と受け、９五まで歩を伸ばされるのを防ぎます。歩得なので急ぎません。",
+                                                                                        "note": "▲９六歩と受け、９五まで歩を伸ばされるのを防ぎます。歩を一枚得しているので急ぎません。",
                                                                                         "noteEn": "▲9六歩 answers so that Gote cannot push on to 9e. Sente is a pawn ahead and does not need to hurry.",
                                                                                         "child": {
                                                                                          "id": "nb0b0b0b0b3b0_4",
@@ -893,8 +893,8 @@
                                                                                 "id": "nb0b0b0b0b3b1_1",
                                                                                 "sfen": "ln1gk1snl/2s3gb1/p1pppp1p1/6r1p/9/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b 2Psp 1",
                                                                                 "branches": [],
-                                                                                "comment": "飛車が四段目に浮いたら、その段にある駒はすべて守られていると考えて数え直します。",
-                                                                                "commentEn": "When a rook stands on the fourth rank, treat every piece on that rank as guarded until you have checked."
+                                                                                "comment": "飛車が四段目に出てきたら、その段にある駒は全部守られているかもしれないと考えて、数え直します。",
+                                                                                "commentEn": "When a rook comes out to the fourth rank, every piece on that rank may be guarded. Count the guards again."
                                                                                }
                                                                               }
                                                                              ]

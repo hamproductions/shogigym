@@ -7,10 +7,10 @@ export default {
   mySide: 'gote',
   userSide: 'gote',
   source:
-    '四間飛車と棒銀の一般的な駒組みを起点に、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。角交換後の３筋の歩打ち、４筋の応手、竜を作った後の攻めと各変化はエンジンで検証して独自に構成し、解説は書き下ろし。',
+    '四間飛車と棒銀の一般的な駒組みを起点に、序盤の候補手はやねうら王の新ペタショック定跡（MIT）を参照。角交換後の３筋の歩打ち、４筋の応手、龍を作った後の攻めと各変化はエンジンで検証して独自に構成し、解説は書き下ろし。',
   goalFormation:
-    '先手棒銀が３五へ出た瞬間に、後手は４五歩で角道を開いて角を交換する。６四角で飛車を動かし、３四歩で銀を追い返す。４筋の歩交換から飛車を４七へ成り込み、角と引きかえに銀と桂を取って竜を３七に残す。',
-  goalLabel: '銀を追い返し、竜で銀と桂を取る',
+    '先手棒銀が３五へ出た瞬間に、後手は４五歩で角道を開いて角を交換する。６四角で飛車を動かし、３四歩で銀を追い返す。４筋の歩交換から飛車を４七へ成り込み、角と引きかえに銀と桂を取って龍を３七に残す。',
+  goalLabel: '銀を追い返し、龍で銀と桂を取る',
   ideas: [
     {
       ja: '相手の銀が飛車の前を上がってきたら、次は隣の筋の歩を突いて、銀の道を作りに来ます。先に自分の銀を近くへ上げておくと、角や銀を取られてもすぐ取り返せます。',
@@ -207,15 +207,15 @@ export default {
                                       6: 'The knight in front of you will still be there. First gain something with a move Sente has to answer.',
                                     },
                                     notes: {
-                                      0: '△４七飛成。飛車が成ると竜になり、斜めにも一升動けます。逃げながら、今度は３七の銀に当てています。',
+                                      0: '△４七飛成。飛車が成ると龍になり、斜めにも一升動けます。逃げながら、今度は３七の銀に当てています。',
                                       1: '▲２四歩。先手は守らずに、攻め合いを選びました。',
                                       2: '△同歩。放っておくと▲２三歩成とされ、歩が金と同じ強さになるので、落ち着いて取ります。',
                                       3: '▲２二歩。次に▲２一歩成で桂を取る狙いです。',
-                                      4: '△３七角成で銀を取ります。取り返されても、竜の横の利きが３七に残っています。',
+                                      4: '△３七角成で銀を取ります。取り返されても、龍の横の利きが３七に残っています。',
                                       5: '▲同桂。先手も角を取りました。銀と角の交換です。',
-                                      6: '△５七竜は、歩を取りながらの王手です。次に３七の桂を取る順番も残っています。',
-                                      7: '▲５八金で王手を防ぎ、竜にも当ててきました。',
-                                      8: '△３七竜。竜が逃げながら桂を取りました。角一枚で、銀と桂を手に入れたことになります。',
+                                      6: '△５七龍は、歩を取りながらの王手です。次に３七の桂を取る順番も残っています。',
+                                      7: '▲５八金で王手を防ぎ、龍にも当ててきました。',
+                                      8: '△３七龍。龍が逃げながら桂を取りました。角一枚で、銀と桂を手に入れたことになります。',
                                     },
                                     notesEn: {
                                       0: '△4七飛成 promotes the rook to a dragon, which can also step one square diagonally. It escapes and now attacks the silver on 3g.',
@@ -224,12 +224,12 @@ export default {
                                       3: '▲2二歩 threatens ▲2一歩成, winning the knight.',
                                       4: '△3七角成 takes the silver. Even if Sente recaptures, the dragon still covers 3g from the side.',
                                       5: '▲同桂 takes the bishop, so a silver has been traded for a bishop.',
-                                      6: '△5七竜 takes a pawn with check, and the knight on 3g can still be captured next.',
+                                      6: '△5七龍 takes a pawn with check, and the knight on 3g can still be captured next.',
                                       7: '▲5八金 blocks the check and attacks the dragon.',
-                                      8: '△3七竜 escapes and takes the knight. For one bishop, Gote has won a silver and a knight.',
+                                      8: '△3七龍 escapes and takes the knight. For one bishop, Gote has won a silver and a knight.',
                                     },
                                     comment:
-                                      '後手は角一枚を渡して銀と桂を取り、竜を先手陣に残しました。玉も戦場から遠い８二にいます。▲２一歩成で桂は取られますが、次は△４六歩と打って竜の攻めに味方を足します。',
+                                      '後手は角一枚を渡して銀と桂を取り、龍を先手陣に残しました。玉も戦場から遠い８二にいます。▲２一歩成で桂は取られますが、次は△４六歩と打って龍の攻めに味方を足します。',
                                     commentEn:
                                       'Gote gave one bishop for a silver and a knight, and the dragon stays inside Sente’s camp. The king on 8b is far from the fight. Sente will take a knight with ▲2一歩成, but next △4六歩 brings help to the dragon.',
                                   },
@@ -256,25 +256,25 @@ export default {
                                 moves: '2f3e 3d3e P*3d 3c4d',
                                 asks: {
                                   1: '大駒が銀に狙われました。動かす前に、狙ってきた銀をこちらが取れないか見てください。',
-                                  3: '今度は銀が歩に狙われました。大駒が後ろから守ってくれる場所へ動かしてください。',
+                                  3: '今度は歩が、あなたの駒を狙ってきました。大駒の力が縦に届く場所へ動かしてください。',
                                 },
                                 asksEn: {
                                   1: 'The silver attacks your big piece. Before moving it, check whether you can take the silver.',
-                                  3: 'Now a pawn attacks your silver. Move it to a square that a big piece guards from behind.',
+                                  3: 'Now a pawn attacks one of your pieces. Move it to a square that a big piece protects along the file.',
                                 },
                                 notes: {
                                   0: '▲３五銀は飛車に当てる手ですが、そこは３四の歩のすぐ前です。先手の失敗です。',
                                   1: '△同歩で銀をただで取りました。飛車への当たりも消えています。',
                                   2: '▲３四歩。歩で３三の銀を狙ってきました。',
-                                  3: '△４四銀とかわします。４六の飛車が後ろから守っているので、▲同角なら△同飛と角を取れます。',
+                                  3: '△４四銀とかわします。４六の飛車が縦に守っているので、▲同角なら△同飛と角を取れます。',
                                 },
                                 notesEn: {
                                   0: '▲3五銀 attacks the rook, but it steps right in front of the pawn on 3d. That is a mistake.',
                                   1: '△同歩 takes the silver for nothing, and the rook is no longer attacked.',
                                   2: '▲3四歩 attacks the silver on 3c with a pawn.',
-                                  3: '△4四銀 steps aside. The rook on 4f guards it from behind, so ▲同角 △同飛 would win the bishop.',
+                                  3: '△4四銀 steps aside. The rook on 4f protects it along the file, so ▲同角 △同飛 would win the bishop.',
                                 },
-                                comment: '後手は銀をまるまる一枚得しました。次は△４七飛成と竜を作る手が狙いです。',
+                                comment: '後手は銀をまるまる一枚得しました。次は△４七飛成と龍を作る手が狙いです。',
                                 commentEn: 'Gote is a whole silver ahead. The next aim is △4七飛成, making a dragon.',
                               },
                             ],

@@ -12,8 +12,8 @@ export default {
   goalLabel: '飛車と角を交換して角で両取り',
   ideas: [
     {
-      ja: '飛車が追われたら、逃げるだけでなく、角と交換できないかを見ます。取り返した相手の駒の近くに隙ができます。',
-      en: 'When your rook is chased, do not only think of running. See if you can trade it for a bishop, because taking back leaves gaps in their camp.',
+      ja: '飛車が追われたら、逃げるだけでなく、角と交換する手も見ます。飛車のほうが価値が高いので、あとに両取りなどのねらいがあるときだけ選びます。',
+      en: 'When your rook is chased, also look at trading it for a bishop. The rook is worth more, so do it only when a follow-up such as a fork is waiting.',
     },
     {
       ja: '角は、離れた二つの駒に同時に当てると強い駒です。打つ前に、歩で相手の駒を斜めの線の上へ呼びます。',
@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: '+Bn1g4l/3s1kg2/p2pppn1p/2p6/8s/1rP3P2/P2PPPN1P/1BG1K1S2/LNS2G2L w L2Pr3p 1',
   rootComment:
-    '横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたときの反撃が見どころです。',
+    '横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたら角と交換し、二つの駒に同時に当てる両取りをねらいます。',
   rootCommentEn:
-    'In Side Pawn Capture, your rook takes the pawn on 3d. In the Aono style it does not retreat at once: the king steps to 5h and the knight gets ready. The key moment is your counter-attack when the rook is chased.',
+    'In Side Pawn Capture, your rook takes the pawn on 3d. In the Aono style it does not retreat at once: the king steps to 5h and the knight gets ready. When the rook is chased, trade it for the bishop and aim for a fork, one move that attacks two pieces.',
   line: {
     moves: '7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f',
     notes: {
@@ -56,7 +56,7 @@ export default {
         notes: {
           0: '▲同歩と先に受けます。放っておくと８七に歩を成り込まれます。',
           2: '▲３四飛と横へ動き、歩を取ります。これが横歩取りです。',
-          3: '△３三角と上がりました。角が飛車の下に入り、２二も空きました。',
+          3: '△３三角と上がりました。角が飛車のすぐ前に立ち、２二も空きました。',
           4: '▲５八玉と中央に寄ります。左右どちらへも逃げられ、桂や銀のじゃまになりません。',
           5: '△２二銀と、飛車を追う銀を動かしました。',
           6: '▲３六歩で桂の通る３七を空けます。飛車は３四に置いたままです。',
@@ -64,18 +64,18 @@ export default {
         notesEn: {
           0: '▲同歩 answers first. Otherwise the pawn would promote on 8g.',
           2: '▲3四飛 slides over and takes the side pawn that gives the opening its name.',
-          3: '△3三角 stands under the rook and clears 2b.',
+          3: '△3三角 stands right in front of the rook and clears 2b.',
           4: '▲5八玉 goes to the center. It can run either way and does not block the knight or silver.',
           5: '△2二銀 brings out the silver that will chase the rook.',
           6: '▲3六歩 clears 3g for the knight. The rook stays on 3d.',
         },
         asks: {
           0: '後手も歩をぶつけてきました。横の歩を取る前に、自分の陣地で起きることを見てください。',
-          4: '飛車は前に出たままです。戦いが始まる前に、玉を動きやすい場所へ移してください。',
+          4: '飛車は前に出たままです。戦いが始まる前に、左右どちらへも逃げられるようにしておきたい駒はどれですか。',
         },
         asksEn: {
           0: 'Gote has made contact too. Before you grab the side pawn, look at what could happen in your own camp.',
-          4: 'Your rook stays forward. Before the fight, move your king to a flexible place.',
+          4: 'Your rook stays forward. Before the fight starts, which piece should be able to run either way?',
         },
         branches: [
           {
@@ -98,7 +98,7 @@ export default {
                 kind: 'main',
                 moves: '3d3e',
                 notes: { 0: '▲３五飛と一つだけ引きます。３三の角を正面からにらみ続けます。' },
-                notesEn: { 0: '▲3五飛 goes back just one square and keeps staring at the bishop on 3c.' },
+                notesEn: { 0: '▲3五飛 goes back only one square and keeps staring at the bishop on 3c.' },
                 asks: { 0: '飛車が銀に当てられました。ねらいを残したまま逃げられる場所はどこですか。' },
                 asksEn: { 0: 'The silver attacks your rook. Where can it go and still keep its target?' },
                 branches: [
@@ -121,11 +121,11 @@ export default {
                         moves: '2a3c P*2d 2c2d B*4f 2d1e 4f9a+',
                         notes: {
                           0: '△同桂と取り返しました。',
-                          1: '▲２四歩と打って銀をたたきます。銀を角の斜めの線の上へ呼ぶ歩です。',
+                          1: '▲２四歩と、銀のすぐ前に打ちます。取らせて、銀を角の斜めの線の上へ呼ぶ歩です。',
                           2: '△同銀と取りました。',
                           3: '▲４六角と打ちます。２四の銀と９一の香に、同時に当たっています。',
                           4: '△１五銀と、銀を逃がしました。',
-                          5: '▲９一角成と香を取って馬を作ります。二つのうち一つは必ず取れます。',
+                          5: '▲９一角成と香を取って馬（成った角）を作ります。二つのうち一つは必ず取れます。',
                         },
                         notesEn: {
                           0: '△同桂 takes back.',
@@ -133,7 +133,7 @@ export default {
                           2: '△同銀 takes the pawn.',
                           3: '▲4六角 attacks the silver on 2d and the lance on 9a at the same time.',
                           4: '△1五銀 saves the silver.',
-                          5: '▲9一角成 takes the lance and makes a horse. One of the two targets had to fall.',
+                          5: '▲9一角成 takes the lance and makes a horse, a promoted bishop. One of the two targets had to fall.',
                         },
                         asks: {
                           1: '角を打って二つの駒に当てたいところです。まず、相手の銀を都合のよい場所へ呼んでください。',
@@ -155,7 +155,7 @@ export default {
                           2: '△７六飛と歩を取りました。',
                           3: '▲２二歩と桂の頭に打ちます。３三に金がいるので、桂は逃げられません。',
                           4: '△２七歩と反撃してきました。',
-                          5: '▲２一歩成と桂を取って、と金を作ります。',
+                          5: '▲２一歩成と桂を取って、と金（成った歩）を作ります。',
                         },
                         notesEn: {
                           0: '△同金 takes with the gold. It leaves the defense and blocks its own knight.',
@@ -223,7 +223,7 @@ export default {
             moves: '3c8h+ 3d3b+ 6a5b G*4a 5a6b 7i8h',
             notes: {
               0: '△８八角成と、角を交換してきました。角が動いて、飛車の前が空きました。',
-              1: '▲３二飛成と金を取って竜を作ります。角を取り返すのは、あとで間に合います。',
+              1: '▲３二飛成と金を取り、竜（成った飛車）を作ります。△７八馬と金を取れば▲４一金で詰むので、角はあとで取り返せます。',
               2: '△５二金と、玉の横を守りました。',
               3: '▲４一金と、取ったばかりの金を打って王手をかけます。竜が金を支えています。',
               4: '△６二玉と逃げました。',
@@ -231,7 +231,7 @@ export default {
             },
             notesEn: {
               0: '△8八角成 trades bishops, but the bishop has left the space in front of Sente’s rook.',
-              1: '▲3二飛成 takes the gold and makes a dragon. Taking the bishop back can wait.',
+              1: '▲3二飛成 takes the gold and makes a dragon, a promoted rook. If △7八馬 grabs a gold, ▲4一金 is mate, so taking the bishop back can wait.',
               2: '△5二金 guards the king’s side.',
               3: '▲4一金 drops the captured gold with check, protected by the dragon.',
               4: '△6二玉 runs.',
@@ -249,15 +249,15 @@ export default {
         moves: '2d3d 8f8g+ 7h8g 8b8g+',
         notes: {
           0: '▲３四飛と、８筋を放っておいて歩を取りました。',
-          1: '△８七歩成と、と金を作られ、角と金に当たりました。',
+          1: '△８七歩成と、と金（成った歩）を作られ、角と金に当たりました。',
           2: '金で取り返しました。',
-          3: '△同飛成と金を取られ、竜まで作られました。',
+          3: '△同飛成と金を取られ、竜（成った飛車）まで作られました。',
         },
         notesEn: {
           0: '▲3四飛 takes the side pawn and ignores the eighth file.',
           1: '△8七歩成 promotes and attacks both the bishop and the gold.',
           2: 'The gold takes it.',
-          3: '△同飛成 takes the gold and becomes a dragon.',
+          3: '△同飛成 takes the gold and becomes a dragon, a promoted rook.',
         },
         punishNote: '歩を取るのは一手早すぎます。先に８六の歩を取らないと、金を取られて竜を作られます。',
         punishNoteEn: 'The side pawn can wait one move. Unless you take on 8f first, you lose a gold and Gote gets a dragon.',

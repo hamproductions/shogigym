@@ -8,7 +8,7 @@ export default {
   userSide: 'gote',
   source:
     '新ペタショック定跡（やねうら王、MIT、https://github.com/yaneurao/YaneuraOu）で出だしの候補手を確かめ、その先の金の進出と９筋の攻めはこのアプリ用に組み立ててエンジンで検証。説明はすべて書き下ろし。',
-  goalFormation: '玉３二、銀６二・４二。９五から８六へ進んだ金で先手の飛車を取り、飛車が８六へ出た形。',
+  goalFormation: '玉３二、銀６二・４二。９五から８六へ進んだ金と引き換えに先手の飛車を取り、飛車が８六へ出た形。',
   goalLabel: '金で飛車の逃げ道をなくす',
   ideas: [
     {
@@ -28,7 +28,7 @@ export default {
   rootComment:
     '石田流は、飛車を７六に浮かせて攻める形です。棒金は、右の金を８四まで進めて、その飛車の動く場所をなくします。先に攻めるのではなく、桂と角が動くのを待ってから端を突きます。',
   rootCommentEn:
-    'In the Ishida set-up the rook floats on 7f. Climbing Gold marches the right gold to 8d and takes away the squares that rook needs. Do not rush: wait until the knight and bishop have moved, then push the edge.',
+    'In the Ishida set-up the rook floats on 7f. Climbing Gold (Bou-Kin) marches the right gold to 8d and takes away the squares that rook needs. Do not rush: wait until the knight and bishop have moved, then push the edge.',
   line: {
     moves: '7g7f 3c3d 7f7e 5a4b 6g6f 8c8d 2h7h 8d8e 7h7f 7a6b 5i4h 4b3b 4h3h 6a7b 3h2h 7b8c',
     notes: {
@@ -56,11 +56,11 @@ export default {
       15: '△8三金 climbs on toward 8d, next to the rook’s path.',
     },
     asks: {
-      7: '相手はまだ飛車の置き場を決めていません。前の歩で、落ち着く時間を与えないでください。',
+      7: '相手の飛車は、まだ落ち着いていません。自分の飛車がいる筋で、先に圧力をかけてください。',
       13: '浮いた飛車を押さえる駒が必要です。横にも動ける駒を使い始めてください。',
     },
     asksEn: {
-      7: 'Their rook has not settled yet. Use the pawn in front of your own rook to rush it.',
+      7: 'Their rook has not settled yet. Put pressure on it from the file where your own rook stands.',
       13: 'You need a piece to smother the floating rook. Start with one that can also move sideways.',
     },
     branches: [
@@ -101,8 +101,8 @@ export default {
                     moves: '9d9e',
                     notes: { 0: '△９五歩とぶつけます。角の頭を、歩・香・金の三枚で攻めます。' },
                     notesEn: { 0: '△9五歩 makes contact. Pawn, lance and gold all aim at the bishop’s head.' },
-                    asks: { 0: '相手の角が端に来ました。８四の金と１段目の香が、そろって向けられる場所はどこですか。' },
-                    asksEn: { 0: 'Their bishop has gone to the edge. Where can your gold on 8d and your lance both take aim?' },
+                    asks: { 0: '相手の角が端に来ました。８四の金と端の香が、そろって向けられる場所はどこですか。' },
+                    asksEn: { 0: 'Their bishop has gone to the edge. Where can your gold on 8d and your edge lance both take aim?' },
                     branches: [
                       {
                         kind: 'main',
@@ -173,8 +173,9 @@ export default {
                             },
                             asks: { 3: '飛車には逃げられました。まだ端に残っている大きな駒を見てください。' },
                             asksEn: { 3: 'The rook got away. Look at the big piece still stuck near the edge.' },
-                            comment: '金と、角・香の交換で後手が得をしました。３四の歩を取られないように守り、取った角を打ちます。',
-                            commentEn: 'Gote gained a bishop and a lance for a gold. Watch the pawn on 3d, then put the captured bishop to use.',
+                            comment: '金と、角・香の交換で後手が得をしました。▲３四飛と王手されたら、取った香か角を玉の前に打って守ります。',
+                            commentEn:
+                              'Gote gained a bishop and a lance for a gold. If ▲3四飛 gives check, drop the captured lance or bishop in front of the king.',
                           },
                         ],
                       },
@@ -182,15 +183,15 @@ export default {
                         kind: 'alt',
                         moves: '6f6e 9e9f 9g8h 8e8f 7f8f 9f9g+',
                         notes: {
-                          0: '▲６五歩と、端を放っておいて角の道を開けました。',
+                          0: '▲６五歩と、端を放っておいて飛車が横へ動ける道を開けました。',
                           1: '△９六歩と取り込み、角に当てます。',
                           2: '▲８八角と逃げました。',
                           3: '△８六歩と、８筋でもぶつけます。',
                           4: '▲同飛と飛車で受けました。',
-                          5: '△９七歩成と、と金を作ります。８八の角に当たっています。',
+                          5: '△９七歩成と、と金（成った歩）を作ります。８八の角に当たっています。',
                         },
                         notesEn: {
-                          0: '▲6五歩 ignores the edge and opens the bishop’s line.',
+                          0: '▲6五歩 ignores the edge and opens a way for the rook to move sideways.',
                           1: '△9六歩 takes the pawn and attacks the bishop.',
                           2: '▲8八角 runs.',
                           3: '△8六歩 makes contact on the eighth file as well.',
@@ -222,8 +223,9 @@ export default {
                         moves: '8b7b',
                         notes: { 0: '△７二飛と回り、７四を飛車で支えます。次に金で取れば、飛車に取られても取り返せます。' },
                         notesEn: { 0: '△7二飛 swings behind the pawn. Now the gold can take on 7d with the rook’s support.' },
-                        comment: '金と飛車の力が７四に集まりました。次に△７四金と取って、飛車を押さえにいきます。',
-                        commentEn: 'Gold and rook now work together on 7d. Take there next and smother the rook.',
+                        comment: '金と飛車の力が７四に集まり、形勢は互角です。▲６五桂と跳ねる反撃もあるので、△９五歩から攻めるほうが分かりやすい進め方です。',
+                        commentEn:
+                          'Gold and rook now work together on 7d, and the game is even. Sente can hit back with ▲6五桂, so starting with △9五歩 is the simpler plan.',
                       },
                       {
                         kind: 'deviation',
@@ -253,7 +255,7 @@ export default {
                   4: '▲９六歩と金を追ってきました。',
                   5: '△８六歩と、金を逃がさずに攻めます。',
                   6: '▲７四歩と攻め合いにきました。',
-                  7: '△８七歩成と、と金を作ります。８八の角に当たっています。',
+                  7: '△８七歩成と、と金（成った歩）を作ります。８八の角に当たっています。',
                 },
                 notesEn: {
                   0: '▲5八金 builds the castle and leaves the bishop at home.',
@@ -273,21 +275,31 @@ export default {
           },
           {
             kind: 'deviation',
-            moves: '7c7d 7e7d 8b7b 7g6e',
+            moves: '7c7d 7e7d 8b7b 7g6e 8d7d P*7c 6b7c 6e7c+ 7b7c',
             notes: {
               0: '△７四歩と、桂が跳ねた直後に攻めました。',
               1: '▲同歩と取ります。',
               2: '飛車で支えようとします。',
               3: '▲６五桂と跳ねられ、７三をねらわれました。飛車の逃げ道も空きました。',
+              4: '△７四金と歩を取りました。',
+              5: '▲７三歩と打たれました。何で取っても、桂に取り返されます。',
+              6: '△同銀と取りました。',
+              7: '▲同桂成と銀を取られ、成った桂が飛車にも当たっています。',
+              8: '△同飛と取り返しても、銀と桂の交換で後手の損です。',
             },
             notesEn: {
               0: '△7四歩 attacks right after the knight has jumped.',
               1: '▲同歩 takes.',
               2: 'Gote brings the rook behind the gold.',
               3: '▲6五桂 jumps in and aims at 7c. It also opens a way back for the rook.',
+              4: '△7四金 takes the pawn.',
+              5: '▲7三歩 drops a pawn. Whatever takes it, the knight takes back.',
+              6: '△同銀 takes the pawn.',
+              7: '▲同桂成 wins the silver, and the promoted knight attacks the rook too.',
+              8: '△同飛 takes back, but Gote has given a silver for a knight.',
             },
-            punishNote: '桂がまだ自由に跳べるので、７三へ攻め込まれます。先に玉を固め、相手の角が端へ出るのを待ちます。',
-            punishNoteEn: 'The knight can still jump freely and attacks 7c. Strengthen your king first, and wait until the bishop has gone to the edge.',
+            punishNote: '桂にすぐ跳ねられ、７三から攻め込まれます。先に玉のそばを固め、相手の角が端へ出るのを待ちます。',
+            punishNoteEn: 'The knight jumps at once and breaks in on 7c. Strengthen your king first, and wait until the bishop has gone to the edge.',
           },
         ],
       },
@@ -306,8 +318,8 @@ export default {
           2: '▲同飛 takes with the rook and overlooks the gold.',
           3: '△同金 takes the rook. The gold on 8c covers 7d, diagonally in front of it.',
         },
-        asks: { 3: '先手の飛車が目の前に来ました。前へ出した金は、どの升に利いていますか。' },
-        asksEn: { 3: 'Sente’s rook has come right up to you. Which squares does your advanced gold cover?' },
+        asks: { 3: '先手の飛車が目の前に来ました。その升に利いている駒はありませんか。' },
+        asksEn: { 3: 'Sente’s rook has come right up to you. Does one of your pieces cover that square?' },
         comment: '飛車をまるごと得しました。取った飛車を敵陣へ打ち込めば、すぐに攻められます。',
         commentEn: 'Gote has won a whole rook. Drop it into Sente’s camp and attack.',
       },

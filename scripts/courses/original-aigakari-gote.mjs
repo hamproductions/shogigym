@@ -56,7 +56,7 @@ export default {
       9: '△2三歩 protects the bishop and chases the rook at once. The gold on 3b supports the pawn.',
     },
     asks: {
-      1: '先手は飛車の前の歩を伸ばしてきます。攻められる前に、角の頭を守る駒を用意してください。',
+      1: '先手は飛車の前の歩を伸ばしてきます。攻められる前に、角の頭（角のすぐ前の升）を守ってください。',
       9: '飛車が角に当たっています。取ったばかりの駒を使い、守りながら飛車を追ってください。',
     },
     asksEn: {
@@ -238,11 +238,11 @@ export default {
                         },
                         asks: {
                           0: 'これから先手の飛車の前を押さえていきます。その歩を後ろから支える駒を、先に前へ出してください。',
-                          2: '二人とも角を持っています。角を打ち込まれるすきを減らすために、玉を味方のそばへ寄せてください。',
+                          2: '二人とも角を持っています。角を打ち込まれるすきを減らすために、いちばん大事な駒を味方のそばへ寄せてください。',
                         },
                         asksEn: {
                           0: 'You are going to close down the space in front of Sente’s rook. First bring out the piece that will support that pawn.',
-                          2: 'Both sides hold a bishop. To leave fewer gaps for a drop, bring your king next to its helpers.',
+                          2: 'Both sides hold a bishop. To leave fewer gaps for a drop, bring your most precious piece closer to its helpers.',
                         },
                         comment: '後手は玉を安全にし、２筋で場所を広げました。次は△２五歩と進め、先手の飛車を自陣に閉じこめます。',
                         commentEn: 'Gote’s king is safe and the second file is gaining space. Next comes △2五歩, which keeps Sente’s rook shut in at home.',
@@ -250,9 +250,9 @@ export default {
                       {
                         kind: 'deviation',
                         moves: '8d2d 2h2d 2c2d R*8c 6a7a 8c8e+',
-                        punishNote: '飛車を交換すると、飛車がいなくなった８筋ががら空きです。▲８三飛と打ち込まれ、先手だけが先に龍を作ります。',
+                        punishNote: '飛車を交換すると、飛車がいなくなった８筋ががら空きです。▲８三飛と打ち込まれ、先手だけが先に龍（成った飛車）を作ります。',
                         punishNoteEn:
-                          'After the rook trade the eighth file is wide open, because Gote’s rook has left it. ▲8三飛 drops in, and Sente is first to make a dragon.',
+                          'After the rook trade the eighth file is wide open, because Gote’s rook has left it. ▲8三飛 drops in, and Sente is first to make a dragon, a promoted rook.',
                         notes: {
                           0: '△２四飛と、道が開いた勢いで飛車をぶつけました。',
                           1: '▲同飛と交換に応じました。',
@@ -271,7 +271,7 @@ export default {
                         },
                         comment: '飛車の交換は、自分の陣地に打たれる場所がないときだけ有利です。玉と金銀がまとまるまで待ちます。',
                         commentEn:
-                          'A rook trade is good only when your own camp has no place for a rook drop. Wait until king, golds and silvers stand together.',
+                          'Trading rooks is good only when Gote’s own camp has no place for a rook drop. Wait until the king, golds and silvers stand together.',
                       },
                     ],
                   },
@@ -350,8 +350,10 @@ export default {
           {
             kind: 'deviation',
             moves: '8e8f 8g8f 8b8f 2f8f',
-            punishNote: '先手の飛車が、２六から横に８六まで見張っていました。▲同飛と、飛車をただで取られます。',
-            punishNoteEn: 'Sente’s rook on 2f was watching the whole rank as far as 8f. ▲同飛 takes Gote’s rook for nothing.',
+            punishNote:
+              '先手の飛車が、２六から横に８六まで見張っています。△同飛と取り返すと、▲同飛で飛車をただで取られます。取り返さなければ、歩を一枚損します。',
+            punishNoteEn:
+              'Sente’s rook on 2f watches the whole rank as far as 8f. If Gote takes back with △同飛, ▲同飛 wins the rook for nothing. If Gote does not take back, a pawn is lost.',
             notes: {
               0: '△８六歩は、いつかは指したい手です。でも今は、先手の飛車が六段目にいます。',
               1: '▲同歩と取りました。',
@@ -365,7 +367,7 @@ export default {
               3: '▲同飛 slides along the rank and takes the rook.',
             },
             comment: '飛車は横にも利きます。歩を交換する前に、行き先の段に相手の飛車がいないかを見ます。',
-            commentEn: 'Rooks work sideways too. Before trading the pawn, check whether the opponent’s rook stands on the rank where yours will land.',
+            commentEn: 'Rooks work sideways too. Before trading the pawn, check whether Sente’s rook stands on the rank where Gote’s rook will land.',
           },
         ],
       },

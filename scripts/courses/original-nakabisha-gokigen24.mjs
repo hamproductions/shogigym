@@ -273,9 +273,9 @@ export default {
                               2: 'The long diagonal is closed. The gain that was dangerous before is safe now.',
                             },
                             comment:
-                              '桂と香は取り合いましたが、後手は銀を一枚多く持っています。５五の桂も攻めに働いています。次は桂を４七か６七へ跳ねて、玉のまわりの金を攻めます。',
+                              '桂と香は取り合いましたが、後手は銀を一枚多く持っています。次の狙いは△４七桂成の王手です。桂がどいて長い斜めの道が開くので、玉が応じたあと、９九の馬で１一の馬を取れます。',
                             commentEn:
-                              'Both sides took a knight and a lance, but Gote is a silver ahead. The knight on 5e is attacking too. Next, jump to 4g or 6g and go after the golds around Sente’s king.',
+                              'Both sides took a knight and a lance, but Gote is a silver ahead. The next threat is △4七桂成 with check. The knight steps off the long diagonal, and once the king has answered, Gote’s horse can take the one on 1a.',
                           },
                           {
                             kind: 'deviation',
@@ -302,14 +302,14 @@ export default {
                             notes: {
                               0: '△２二飛。角の交換は急がず、２六の歩を飛車で支えます。交換するかどうかは先手に決めさせます。',
                               1: '▲３三角成。先手から角を交換してきました。',
-                              2: '△同桂。桂が前へ出て、２二の飛車の前もすっきり通りました。',
+                              2: '△同桂。桂で角を取り返します。２二の飛車は、前の歩を支えたままです。',
                               3: '▲２六飛。歩をただで取ったつもりですが、同じ筋の奥に後手の飛車がいます。',
                               4: '△同飛。飛車を取りました。歩は、この飛車を誘うえさになりました。',
                             },
                             notesEn: {
                               0: '△2二飛. Do not hurry the trade; support the pawn on 2f with the rook and let Sente decide about the bishops.',
                               1: '▲3三角成. Sente trades bishops.',
-                              2: '△同桂 brings the knight forward, and the file in front of the rook on 2b is clear.',
+                              2: '△同桂 takes the bishop back with the knight. The rook on 2b keeps supporting the pawn in front of it.',
                               3: '▲2六飛 seems to win a pawn for free, but Gote’s rook stands at the other end of the same file.',
                               4: '△同飛 takes the rook. The pawn turned out to be bait.',
                             },
@@ -337,7 +337,7 @@ export default {
                               1: '▲同銀。狙われていた銀が、角を取り返しながら前へ出ました。',
                               2: '△２二飛。歩を支えましたが、先に交換した分、先手の次の一手が間に合います。',
                               3: '▲１五角打。５一の玉に王手をかけながら、反対側の斜めで２六の歩にも当てています。',
-                              4: '△５二玉。王手なので玉を動かすしかなく、歩を守る時間がありません。',
+                              4: '△５二玉。王手を防ぐのに一手かかるので、歩を守る時間がありません。',
                               5: '▲２六角。歩を取られ、先手の飛車は自由になりました。',
                             },
                             notesEn: {
@@ -398,9 +398,9 @@ export default {
                   5: 'The silver that guarded Sente’s left side is gone. Use a piece in hand to aim at two of the pieces left there.',
                 },
                 comment:
-                  '歩二枚を渡して、銀と香を取りました。▲２一飛成と桂を取って攻めてきた場合も、答えは同じ△８八角成です。次は△２二飛と回り、飛車も攻めに使います。',
+                  '差し引き歩一枚で、銀と香を取りました。▲２一飛成と桂を取って攻めてきた場合も、答えは同じ△８八角成です。次は△２二飛と回り、飛車も攻めに使います。',
                 commentEn:
-                  'Gote won a silver and a lance for two pawns. If Sente had attacked with ▲2一飛成 instead, taking the silver would still be the answer. Next, swing the rook to 2b so that it joins the attack.',
+                  'Gote won a silver and a lance for a single pawn. If Sente had attacked with ▲2一飛成 instead, taking the silver would still be the answer. Next, swing the rook to 2b so that it joins the attack.',
               },
             ],
           },
@@ -428,9 +428,9 @@ export default {
               3: 'The dragon took the piece in the corner. Follow the diagonal your strong piece stands on, all the way to the end.',
             },
             comment:
-              '最初に取った角に加えて、飛車と香も手に入りました。先手が竜を逃がしても、後手は角を丸ごと得しています。次は玉を△６二玉と動かし、手に入れた大駒を先手陣へ打つ場所を探します。',
+              '角に続いて飛車も取りました。香は取り合いで、渡したのは桂一枚だけです。先手が竜を逃がしても、後手は角を丸ごと得しています。次は玉を△６二玉と動かし、手に入れた大駒を先手陣へ打つ場所を探します。',
             commentEn:
-              'On top of the bishop taken first, Gote has won a rook and a lance. Even if the dragon had run, Gote would still be a whole bishop ahead. Next, step the king to 6b and look for places to drop the big pieces in Sente’s camp.',
+              'First the bishop, now the rook. The lances were traded, so all Gote gave up is one knight. Even if the dragon had run, Gote would still be a whole bishop ahead. Next, step the king to 6b and look for places to drop the big pieces in Sente’s camp.',
           },
         ],
       },

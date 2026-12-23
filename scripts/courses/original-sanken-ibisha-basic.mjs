@@ -79,7 +79,7 @@ export default {
               15: '△５四歩。先手の５筋の歩を止めます。４二の銀が５三へ出る場所もできました。',
               16: '▲４六歩。次に▲４五歩とぶつけ、角の利きと合わせて４四を攻める狙いです。',
               17: '△６四歩。後で△６三銀と上がる場所を作り、囲いを広げられるようにします。',
-              19: '△９四歩。玉の逃げ場所を９三に作りました。端から攻められても、すぐには詰まされません。',
+              19: '△９四歩。玉の逃げ場所を９三に作りました。横から王手をされても、すぐには詰まされません。',
             },
             notesEn: {
               1: '△3二飛 backs up the bishop on 3c and prepares play on the third file. The eighth-file side is now free for the king.',
@@ -93,7 +93,7 @@ export default {
               15: '△5四歩 stops Sente’s fifth-file pawn. It also clears 5c for the silver on 4b.',
               16: '▲4六歩 prepares ▲4五歩, combining the pawn with the bishop against 4d.',
               17: '△6四歩 clears 6c so that the silver can go there later and widen the castle.',
-              19: '△9四歩 gives the king an escape square on 9c, so an edge attack does not trap it at once.',
+              19: '△9四歩 gives the king an escape square on 9c, so a check from the side does not trap it at once.',
             },
             asks: {
               1: '玉を８筋の側に囲い、角の後ろから攻めの力を加える作戦です。その方針を決める手はどれですか？',
@@ -182,10 +182,10 @@ export default {
                                   3: '△同桂. Recapture first. The knight is now ready to jump forward too, and with the pawn still on 3f, △3七歩成 is a big threat.',
                                 },
                                 asks: {
-                                  1: '銀に当てられました。逃げる前に、あなたの歩があと少しで敵陣に届くことを見てください。どちらが大きいですか？',
+                                  1: '銀に当てられました。逃げる前に、相手の陣地でもっと大きな狙いを作れないか、探してください。',
                                 },
                                 asksEn: {
-                                  1: 'Your silver is attacked. Before you run, see how close your pawn is to their camp. Which matters more?',
+                                  1: 'Your silver is attacked. Before you run, look for a bigger threat you can make in their camp.',
                                 },
                                 comment:
                                   '銀と桂の交換なので、駒の値段だけなら後手が少し損です。その代わり、３六の歩が敵陣のすぐ前まで進み、桂も働き始めました。先手が守るか攻めるかを見て、次の手を選びます。',
@@ -267,7 +267,7 @@ export default {
                                   1: '△３六歩打。桂の頭に歩を打ちます。桂は後ろへ下がれないので、当てられると前へ跳ねるしかありません。',
                                   2: '▲４五桂。桂は歩を取りながら、銀に当てて跳びました。',
                                   3: '△４四銀。銀は当たりをかわし、逆に桂へ当て返します。先手の桂を守る駒はありません。',
-                                  4: '▲３四歩。先手は歩を進めましたが、桂はもう逃げられません。',
+                                  4: '▲３四歩。先手の誤りです。▲４六銀と上がって桂を守る必要がありました。桂は自分では逃げられません。',
                                   5: '△４五銀。桂を取りました。早く跳ねた桂は、逃げ道がないことが多い駒です。',
                                 },
                                 notesEn: {
@@ -275,7 +275,7 @@ export default {
                                   1: '△3六歩打. Gote drops a pawn right in front of the knight. Knights cannot go back, so it can only jump forward.',
                                   2: '▲4五桂. The knight takes a pawn and lands with an attack on the silver.',
                                   3: '△4四銀. The silver steps out of the attack and attacks the knight in return. Nothing protects that knight.',
-                                  4: '▲3四歩. Sente advances the pawn, but the knight has no way out.',
+                                  4: '▲3四歩 is a mistake. Sente needed ▲4六銀 to protect the knight, which has no way out by itself.',
                                   5: '△4五銀. Gote takes the knight. A knight that jumps early often has no road home.',
                                 },
                                 asks: {
@@ -413,7 +413,8 @@ export default {
               3: 'The rook has come forward. Which of your pieces was watching that square?',
               5: 'You have won a rook. Before going for more, check whether an old guarding job has been left undone.',
             },
-            comment: '後手は飛車をただで手に入れました。攻める駒が守る駒より少ないとき、早い攻めは失敗します。次は玉を囲ってから、取った飛車を敵陣へ打ちます。',
+            comment:
+              '後手は飛車をただで手に入れました。早い攻めは、攻める駒の数が守る駒の数を上回らないと失敗します。次は玉を囲ってから、取った飛車を敵陣へ打ちます。',
             commentEn:
               'Gote won a rook for nothing. An early attack fails when the attackers do not outnumber the defenders. Next, castle first, then drop the rook in Sente’s camp.',
           },

@@ -29,7 +29,7 @@ export default {
       en: 'When they have a rook in hand, look at the empty squares and at who covers them. A gold covers the square straight behind it but not the diagonal ones.',
     },
   ],
-  goalSfen: 'ln1g1gsnl/2r2k3/p2ppp1pp/1P4p2/3P5/2pG5/P1N1PPPPP/6SK1/L1SG3NL w 2BSrp 1',
+  goalSfen: 'ln1g1gsnl/2r2k3/p2ppp1pp/1P4p2/3P5/2pG5/P1N1PPPPP/6SK1/L1SG3NL w 2BSPrp 1',
   rootComment:
     '四間飛車は、飛車を左から四つ目の筋へ動かす戦法です。後手の棒銀は、銀を飛車の前へまっすぐ進めて、８筋や７筋を破りに来ます。先手は正面で受け止めず、先に玉を囲います。攻めが始まったら角の通り道を開き、駒の交換で反撃します。',
   rootCommentEn:
@@ -165,9 +165,9 @@ export default {
                           2: '▲同金. A rook has gone for a bishop, and Sente now holds both bishops in hand.',
                         },
                         comment:
-                          '先手は角二枚、後手は飛車を持ちました。先手の玉は美濃囲いの中で、後手の玉は囲いがほとんどありません。次は、前へ出たまま支えの少ない８四の銀を狙います。',
+                          '先手は角二枚、後手は飛車を持ちました。先手の玉は美濃囲いの中で、後手の玉は囲いがほとんどありません。次は、飛車だけが支えている８四の銀を狙います。',
                         commentEn:
-                          'Sente holds two bishops and Gote holds a rook. Sente’s king is castled, while Gote’s king has hardly any cover. The next target is the silver on 8d, which went forward and has little support.',
+                          'Sente holds two bishops and Gote holds a rook. Sente’s king is castled, while Gote’s king has hardly any cover. The next target is the silver on 8d, which only the rook protects.',
                         branches: [
                           {
                             kind: 'main',
@@ -193,9 +193,9 @@ export default {
                               3: '▲8四歩 takes the silver. Even if the knight is lost, a silver for a knight is a gain for Sente.',
                             },
                             comment:
-                              '棒銀の主役だった銀を、歩で取りました。次に△７七歩成と桂を取られますが、駒の交換は先手の得です。８四の歩も８三で成れるので、角二枚と銀を使う攻めの足場になります。',
+                              '棒銀の主役だった銀を、歩で取りました。次に桂は取られますが、銀と桂の交換は先手の得です。後手も飛車を持つので、勝負はこれからです。８三で歩を成る手と、▲６四歩の攻めを狙います。',
                             commentEn:
-                              'A pawn has captured the silver that led Gote’s attack. Gote will take the knight with △7七歩成, but the exchange still favors Sente. The pawn on 8d can promote on 8c and supports an attack with two bishops and a silver.',
+                              'A pawn has captured the silver that led Gote’s attack. Gote will take the knight, but a silver for a knight favors Sente. Gote holds a rook, so the fight is still open. Sente’s next ideas are promoting on 8c and attacking with ▲6四歩.',
                           },
                           {
                             kind: 'alt',
@@ -257,24 +257,21 @@ export default {
                       },
                       {
                         kind: 'deviation',
-                        moves: '6f5f 2b7g+ 7i6h 7g9i',
+                        moves: '6f5f 2b7g+',
                         punishNote: '飛車だけを逃がすと、同じ線の後ろにいた桂を取られ、馬も作られます。▲６七金と支えれば、桂も守れました。',
                         punishNoteEn:
                           'If only the rook escapes, the bishop takes the knight behind it and becomes a horse. Supporting the rook with ▲6七金 would have saved the knight too.',
                         notes: {
                           0: '▲５六飛は当たりを避ける手ですが、角の通り道から盾をどけてしまいました。',
                           1: '△７七角成。桂を取られ、自陣に馬を作られました。',
-                          2: '▲６八銀と馬を追いますが、香の逃げ道はありません。',
-                          3: '△９九馬で、香まで取られました。',
                         },
                         notesEn: {
                           0: '▲5六飛 avoids the attack but removes the shield from the bishop’s line.',
                           1: '△7七角成 takes the knight and makes a horse inside Sente’s camp.',
-                          2: '▲6八銀 chases the horse, but the lance cannot escape.',
-                          3: '△9九馬 takes the lance as well.',
                         },
-                        comment: '狙われた駒の後ろに何があるかを見てから、逃げるか支えるかを決めます。',
-                        commentEn: 'Look at what stands behind the attacked piece before deciding whether to run or to support it.',
+                        comment: '馬は９九の香も次に狙っています。狙われた駒の後ろに何があるかを見てから、逃げるか支えるかを決めます。',
+                        commentEn:
+                          'The horse also has its eye on the lance on 9i. Look at what stands behind an attacked piece before deciding whether to run or to support it.',
                       },
                     ],
                   },
@@ -282,12 +279,12 @@ export default {
                     kind: 'alt',
                     moves: '7e7f 7g2b+ 3a2b B*5e 8d7c 5e2b+',
                     asks: {
-                      1: '後手は角を放って、歩を進めてきました。どちらの駒の取り合いが得かを考えてください。',
+                      1: '後手は角をそのままにして、歩を進めてきました。どちらの駒の取り合いが得かを考えてください。',
                       3: '角が手に入りました。後手の飛車と銀がどこにいるかを見て、一手で両方に当ててください。',
                       5: '飛車への線は銀でふさがれました。もう一方の狙いはどうなっていますか？',
                     },
                     asksEn: {
-                      1: 'Gote left the bishop hanging and pushed a pawn. Decide which capture is worth more.',
+                      1: 'Gote left the bishop where you can take it and pushed a pawn. Decide which capture is worth more.',
                       3: 'You have a bishop in hand. Find Gote’s rook and silver, and attack both with one move.',
                       5: 'The silver blocks the line to the rook. What about your other target?',
                     },
@@ -330,7 +327,7 @@ export default {
                       1: '▲６四歩とぶつけます。飛車が後ろにいるので、歩の交換で６筋を開けます。',
                       2: '△同歩と取ると、飛車の通り道ができます。',
                       3: '▲同飛。飛車が前線に出て、６一の金に当たります。金には守りの駒がありません。',
-                      4: '△５二金左と金を逃がし、玉の横へ寄せました。',
+                      4: '△５二金と金を逃がし、玉の横へ寄せました。',
                       5: '▲６一飛成で龍を作ります。金がいた場所が空き、後手陣の一番奥から攻められます。',
                     },
                     notesEn: {
@@ -338,7 +335,7 @@ export default {
                       1: '▲6四歩 makes contact. The rook stands behind it, so trading this pawn opens the sixth file.',
                       2: '△同歩 takes and clears the way for the rook.',
                       3: '▲同飛. The rook comes to the front and attacks the gold on 6a, which nothing protects.',
-                      4: '△5二金左 moves the gold away and closer to the king.',
+                      4: '△5二金 moves the gold away and closer to the king.',
                       5: '▲6一飛成 makes a dragon, a promoted rook, on the square the gold left. It attacks from the very back of Gote’s camp.',
                     },
                     comment:
@@ -377,31 +374,71 @@ export default {
           },
           {
             kind: 'alt',
-            moves: '8d9e 6h8h 9e8d 6f6e',
+            moves: '8d9e 6h8h',
             asks: {
               1: '銀が端へ出て、８六の歩を狙っています。その歩をもう一枚の駒で支えてください。',
-              3: '銀は戻るしかありませんでした。得した手を使って、反撃を始めてください。',
             },
             asksEn: {
               1: 'The silver goes to the edge and aims at your pawn on 8f. Add one more piece behind that pawn.',
-              3: 'The silver had to go back. Use the time you gained to start your counterattack.',
             },
             notes: {
               0: '△９五銀。端から８六の歩を取り、８筋を破る狙いです。',
-              1: '▲８八飛。攻められる筋に飛車を戻し、角と二枚で８六を守ります。',
-              2: '△８四銀。攻めが続かず、銀が元の場所へ帰りました。後手は二手を使って、何も進んでいません。',
-              3: '▲６五歩で角の通り道を開きます。美濃囲いは完成しているので、ここから戦いを始められます。',
+              1: '▲８八飛。攻められる筋に飛車を回し、角と二枚で８六を守ります。',
             },
             notesEn: {
               0: '△9五銀. From the edge the silver wants to take the pawn on 8f and break the eighth file.',
               1: '▲8八飛 brings the rook to the file under attack. Rook and bishop now both guard 8f.',
-              2: '△8四銀. The attack has nowhere to go, so the silver returns. Gote has spent two moves for nothing.',
-              3: '▲6五歩 opens the bishop line. The Mino castle is finished, so Sente is ready to fight.',
             },
-            comment:
-              '攻められる場所に駒を足すだけで、銀を追い返しました。次は角を交換し、７九の銀や８九の桂も中央へ使います。後手の銀が前にいる間は、後手玉の周りが薄いままです。',
-            commentEn:
-              'Adding one piece where the attack was aimed was enough to send the silver back. Next, trade bishops and bring the silver on 7i and the knight on 8i toward the center. While Gote’s silver is out in front, the king is thinly guarded.',
+            branches: [
+              {
+                kind: 'main',
+                moves: '9e8d 6f6e',
+                asks: {
+                  1: '銀は戻るしかありませんでした。得した手を使って、反撃を始めてください。',
+                },
+                asksEn: {
+                  1: 'The silver had to go back. Use the time you gained to start your counterattack.',
+                },
+                notes: {
+                  0: '△８四銀。攻めが続かず、銀が元の場所へ帰りました。後手は二手を使って、何も進んでいません。',
+                  1: '▲６五歩で角の通り道を開きます。美濃囲いは完成しているので、ここから戦いを始められます。',
+                },
+                notesEn: {
+                  0: '△8四銀. The attack has nowhere to go, so the silver returns. Gote has spent two moves for nothing.',
+                  1: '▲6五歩 opens the bishop line. The Mino castle is finished, so Sente is ready to fight.',
+                },
+                comment: '攻められる場所に駒を足すだけで、銀を追い返しました。次は角を交換し、７九の銀や８九の桂も中央へ使います。',
+                commentEn:
+                  'Adding one piece where the attack was aimed was enough to send the silver back. Next, trade bishops and bring the silver on 7i and the knight on 8i toward the center.',
+              },
+              {
+                kind: 'alt',
+                moves: '9e8f 7g8f 8b8f 8h8f',
+                asks: {
+                  1: '守りを足したのに、銀が飛び込んできました。先に取り、後ろの駒は残してください。',
+                  3: '後手の飛車も取り返しに来ました。後ろに残した駒の出番です。',
+                },
+                asksEn: {
+                  1: 'The silver jumps in although you added a defender. Capture first with the front piece and keep the other one behind it.',
+                  3: 'Gote’s rook has taken back. Now use the piece you kept behind.',
+                },
+                notes: {
+                  0: '△同銀と無理に取ってきました。８六には、攻める駒も守る駒も二枚ずつです。',
+                  1: '▲同角で銀を取ります。飛車を後ろに残すと、次に取り返す駒が強く働きます。',
+                  2: '△同飛で角を取られましたが、後手の攻め駒はこれで終わりです。',
+                  3: '▲同飛。銀と飛車を取り、渡したのは角と歩です。８筋を飛車で支配しました。',
+                },
+                notesEn: {
+                  0: '△同銀 forces matters. Gote has two attackers on 8f, and Sente has two defenders.',
+                  1: '▲同角 takes the silver. With the rook kept behind, the last recapture will be a strong one.',
+                  2: '△同飛 takes the bishop, but Gote has no attackers left after this.',
+                  3: '▲同飛. Sente took a silver and a rook and gave up a bishop and a pawn. The eighth file now belongs to Sente.',
+                },
+                comment: '攻める駒と守る駒が同じ数なら、守る側が最後に取れます。次は８筋から飛車を成り込み、持ち駒の飛車も使って攻めます。',
+                commentEn:
+                  'When attackers and defenders are equal in number, the defender makes the last capture. Next, promote the rook down the eighth file and bring in the rook in hand as well.',
+              },
+            ],
           },
         ],
       },
@@ -418,8 +455,7 @@ export default {
           1: '△7三銀. After a bishop trade, ▲5五角 would hit the rook, so the silver goes back to block that line.',
           2: '▲8八飛 swings the rook to the eighth file, which the silver no longer supports. The next idea is ▲8五歩.',
         },
-        comment:
-          '棒銀の銀を一手で追い返し、今度は先手が８筋を攻める番です。玉は二八にいるので、金を上げて囲いを仕上げるのは後からでも間に合います。',
+        comment: '棒銀の銀を一手で追い返し、今度は先手が８筋を攻める番です。玉は二八にいるので、金を上げて囲いを仕上げるのは後からでも間に合います。',
         commentEn:
           'One pawn move sent the climbing silver back, and now it is Sente who attacks on the eighth file. The king is already on 2h, so the last gold can join the castle later.',
       },

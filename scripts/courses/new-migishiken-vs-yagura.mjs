@@ -8,7 +8,7 @@ export default {
   userSide: 'sente',
   source:
     '新ペタショック定跡（やねうら王、MIT、https://github.com/yaneurao/YaneuraOu）で出だしの候補手を確かめ、その先の駒組みと４筋の攻めはこのアプリ用に組み立ててエンジンで検証。説明はすべて書き下ろし。',
-  goalFormation: '飛４八、銀４五、馬１一。桂と銀を交換し、角が成り込んだ形。',
+  goalFormation: '玉７八、銀６八、飛４八、馬１一。桂と銀を交換し、角が成り込んだ形。',
   goalLabel: '４筋を開いて角を成る',
   ideas: [
     {
@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: 'ln3kb1+B/1r4g2/ppppsg1pp/4p1p2/5n3/2P3PP1/PP1PP3P/2KS1R3/LN1G1G2L w SLPsnp 1',
   rootComment:
-    '右四間飛車は、飛車を右から四番目の筋へ回し、４五の升に駒を集めて攻めます。相手が矢倉囲いを作っている途中に、歩・桂・銀・飛車の順で力を合わせます。',
+    '右四間飛車は、飛車を右から四番目の筋へ回し、４五の升に駒を集めて攻めます。相手が矢倉囲い（玉の前に金と銀を並べる囲い）を作っている途中に、歩・桂・銀・飛車で力を合わせます。',
   rootCommentEn:
-    'Right Fourth File Rook moves the rook to the fourth file from the right and gathers everything on 4e. While Gote is still building the Yagura castle, strike with pawn, knight, silver and rook together.',
+    'Right Fourth File Rook moves the rook to the fourth file from the right and gathers everything on 4e. While Gote is still building the Yagura castle, with golds and silvers lined up in front of the king, strike with pawn, knight, silver and rook together.',
   line: {
     moves: '7g7f 3c3d 2g2f 4c4d 3i4h 3a4b 4g4f 4b3c 4h4g 4a3b 4g5f 6a5b 2h4h 5b4c 5i6h 2b3a 6h7h',
     notes: {
@@ -118,7 +118,7 @@ export default {
                           3: '▲４五歩と打ち、もう一度同じ場所を攻めます。',
                           5: '▲同銀と前へ出ます。取られても、角と飛車が後ろにいます。',
                           6: '△同桂と銀を取りましたが、角の道をふさぐ駒がなくなりました。',
-                          7: '▲１一角成と香を取って馬を作ります。４五の桂も飛車で取れます。',
+                          7: '▲１一角成と香を取って馬（成った角）を作ります。４五の桂も飛車で取れます。',
                         },
                         notesEn: {
                           0: '△4四歩 drops a pawn to win the knight.',
@@ -127,7 +127,7 @@ export default {
                           3: '▲4五歩 hits the same spot again.',
                           5: '▲同銀 moves in. Even if it is taken, bishop and rook stand behind it.',
                           6: '△同桂 takes the silver, but nothing blocks the bishop’s diagonal any more.',
-                          7: '▲1一角成 takes the lance and makes a horse. The rook can also take the knight on 4e.',
+                          7: '▲1一角成 takes the lance and makes a horse, a promoted bishop. The rook can also take the knight on 4e.',
                         },
                         asks: {
                           1: '桂が歩に当てられました。どうせ取られるなら、その前にできることがあります。',
@@ -189,9 +189,9 @@ export default {
                   2: '△同銀と取り返しました。',
                   3: '▲４五銀とぶつけます。後ろに飛車と桂、斜めに角がいます。',
                   4: '△８五歩とさらに攻めを急ぎました。',
-                  5: '▲同角と切り込みます。４四で駒を全部交換すれば、攻める先手の数が勝ちます。',
+                  5: '▲４四角と切り込みます。４四で駒を全部交換すれば、攻める先手の数が勝ちます。',
                   7: '▲同銀と続けて取ります。',
-                  9: '▲同飛と最後に飛車で取りました。金と銀二枚を、角一枚と銀一枚で手に入れました。',
+                  9: '▲同飛と最後に飛車で取り、王手になりました。角と銀を渡して、金一枚と銀二枚を手に入れました。',
                 },
                 notesEn: {
                   0: '△8四歩 ignores the fourth file and prepares its own attack.',
@@ -199,14 +199,14 @@ export default {
                   2: '△同銀 takes back.',
                   3: '▲4五銀 challenges it, with rook and knight behind and the bishop on the diagonal.',
                   4: '△8五歩 keeps rushing on the other side.',
-                  5: '▲同角 cuts in. If everything is traded on 4d, Sente has more attackers.',
+                  5: '▲4四角 cuts in. If everything is traded on 4d, Sente has more attackers.',
                   7: '▲同銀 keeps taking.',
-                  9: '▲同飛 takes last. Sente gave a bishop and a silver for a gold and two silvers.',
+                  9: '▲同飛 takes last, with check. Sente gave a bishop and a silver for a gold and two silvers.',
                 },
                 asks: { 5: '４四に利いている駒を、両方とも数えてください。先手のほうが多ければ取れます。' },
                 asksEn: { 5: 'Count the pieces of both sides that reach 4d. If you have more, you can take.' },
-                comment: '飛車が敵陣の目の前に出て、持ち駒は金と銀二枚です。４三や７一に打ち込んで玉に迫ります。',
-                commentEn: 'The rook stands at Gote’s door, with a gold and two silvers in hand. Drop them near 4c or 7a and close in.',
+                comment: '飛車で王手をかけ、持ち駒は金と銀二枚です。相手が受けたら、▲７一銀と打って後手の飛車もねらえます。',
+                commentEn: 'The rook gives check, and Sente has a gold and two silvers in hand. After Gote blocks, ▲7一銀 can go after the rook on 8b.',
               },
             ],
           },
@@ -232,7 +232,7 @@ export default {
         kind: 'alt',
         moves: '8c8d 7i6h 8d8e 8h7g 7a6b 4f4e',
         notes: {
-          0: '△８四歩と、囲いより先に飛車先を伸ばしてきました。',
+          0: '△８四歩と、囲いより先に飛車の前の歩を伸ばしてきました。',
           1: '▲６八銀と玉の横を固めます。',
           2: '△８五歩で、次に△８六歩から攻めるつもりです。',
           3: '▲７七角と上がり、８六を守ります。角は４四への道からも外れません。',
@@ -247,8 +247,8 @@ export default {
           4: '△6二銀 brings out a supporting piece.',
           5: '▲4五歩 starts at once. Gote’s king has not moved, and the defense is short of moves.',
         },
-        asks: { 3: '相手が玉の頭をねらって歩を伸ばしました。角の道を保ったまま受けてください。' },
-        asksEn: { 3: 'Their pawn is coming at your king’s head. Defend without closing your bishop’s line.' },
+        asks: { 3: '相手が玉の頭をねらって歩を伸ばしました。４四へのねらいを残したまま、８六を守ってください。' },
+        asksEn: { 3: 'Their pawn is coming at your king’s head. Guard 8f while keeping your aim at 4d.' },
         comment: '８筋は角が受け、４筋は先手が先に攻めています。△同歩なら▲同銀と出ていきます。',
         commentEn: 'The bishop holds the eighth file, and Sente attacks first on the fourth. If △同歩, answer with ▲同銀.',
       },
