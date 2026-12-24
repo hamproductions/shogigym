@@ -2,46 +2,38 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, PieceType } from 'tsshogi'
 import { styled, Wrap } from 'styled-system/jsx'
-import type { Side } from '@/utils/shogi'
+import { useLatest } from '@/app/hooks/useLatest'
+import { firstOf, pawnsOf } from '@/app/shell/useToss'
 import { playSound, useSettings } from '@/appearance/settings'
 import { Button } from '@/app/ui/Button'
 import { Marks } from '@/app/ui/SideMark'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { spriteKey } from '@/rendering/sprites'
-import { say, sayFurigomaResult } from '@/utils/voice'
 
-export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) => void; spectator?: boolean }) {
+const LIES = 1000
+
+export function Furigoma({ faces, onLand, onDone, spectator = false }: { faces: boolean[]; onLand: () => void; onDone: () => void; spectator?: boolean }) {
   const { t } = useTranslation()
   const settings = useSettings()
   const host = useRef<HTMLDivElement>(null)
-  const done = useRef(onDone)
-  useEffect(() => {
-    done.current = onDone
-  }, [onDone])
-  const [faces] = useState(() => Array.from({ length: 5 }, () => Math.random() < 0.5))
+  const done = useLatest(onDone)
+  const landed = useLatest(onLand)
   const completed = useRef(false)
   const complete = useCallback(() => {
     if (completed.current) return
     completed.current = true
-    done.current(faces.filter(Boolean).length >= 3 ? 'sente' : 'gote')
-  }, [faces])
+    done.current()
+  }, [done])
   const [result, setResult] = useState<string | null>(null)
-  const [side, setSide] = useState<Side | null>(null)
   const [loading, setLoading] = useState(true)
   const ja = settings.lang === 'ja'
   const sprites = useBakedPieces(true, 'furigoma')
   useEffect(() => {
-    if (!spectator || !side) return
-    const timer = setTimeout(complete, 2500)
-    return () => clearTimeout(timer)
-  }, [spectator, side, complete])
-  useEffect(() => {
     const cancel = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.stopImmediatePropagation()
-        complete()
-      }
+      if (event.repeat) return
+      event.stopImmediatePropagation()
+      complete()
     }
     window.addEventListener('keydown', cancel, true)
     return () => window.removeEventListener('keydown', cancel, true)
@@ -49,22 +41,13 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
   useEffect(() => {
     if (sprites.loading || !sprites.baked) return
     let live = true
-    say(spectator ? '振り駒を行います' : 'あなたの振り歩先です', true)
     playSound('clatter')
     let frame = 0
-    const finish = (faces: boolean[]) => {
+    const finish = () => {
       if (completed.current) return
-      const pawns = faces.filter(Boolean).length
-      const side: Side = pawns >= 3 ? 'sente' : 'gote'
-      setResult(
-        spectator
-          ? t('watch.furigomaResult', { pawns, tokins: 5 - pawns, side: t(`common.${side}`) })
-          : ja
-            ? `歩${pawns}枚・と金${5 - pawns}枚：あなたは${side === 'sente' ? '先手' : '後手'}`
-            : `${pawns} pawns · ${5 - pawns} tokins: you play ${side === 'sente' ? 'Sente' : 'Gote'}`,
-      )
-      sayFurigomaResult(pawns, spectator)
-      setSide(side)
+      const pawns = pawnsOf(faces)
+      setResult(t(spectator ? 'watch.furigomaResult' : 'toss.yours', { pawns, tokins: 5 - pawns, side: t(`common.${firstOf(faces)}`) }))
+      landed.current()
     }
     if (host.current && sprites.baked) {
       const items = faces.map((face, i) => {
@@ -96,12 +79,14 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
         }
       })
       setLoading(false)
-      let previous = performance.now()
+      const began = performance.now()
+      let previous = began
       const render = (now: number) => {
         if (!live || completed.current || !host.current) return
         const dt = Math.min(0.03, (now - previous) / 1000)
         previous = now
         items.forEach((item) => {
+          if (now - began > LIES) Object.assign(item, { y: 0, angle: item.target, settled: true })
           if (!item.settled) {
             item.vy -= 3 * dt
             item.y += item.vy * dt
@@ -145,7 +130,7 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
             b.x += direction * separation
           }
         if (items.some((item) => !item.settled)) frame = requestAnimationFrame(render)
-        else finish(faces)
+        else finish()
       }
       frame = requestAnimationFrame(render)
       return () => {
@@ -159,7 +144,7 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
     <div
       onClick={(event) => {
         if ((event.target as HTMLElement).closest('button')) return
-        if (side) complete()
+        complete()
       }}
     >
       <Dialog label={ja ? '振り駒' : 'Furigoma'} className="app-furigoma" onBackdrop={complete}>
@@ -193,9 +178,8 @@ export function Furigoma({ onDone, spectator = false }: { onDone: (side: Side) =
               complete()
             }}
           >
-            {side ? (ja ? '対局開始' : 'Start game') : ja ? 'スキップして対局開始' : 'Skip and start game'}
+            {t('toss.skip')}
           </Button>
-          {side && <span>{spectator ? t('watch.starting') : ja ? 'どこかをクリックして対局開始' : 'Click anywhere to start'}</span>}
         </Wrap>
       </Dialog>
     </div>

@@ -14,16 +14,21 @@ import type { Spar } from '@/app/modes/spar/useSpar'
 import type { Watch } from '@/app/modes/view/useWatch'
 import type { TsumeState } from '@/app/modes/tsume/useTsume'
 import { Plate } from '@/app/panels/Plate'
+import { PlateRow } from '@/app/panels/panels.styles'
 import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import { TakenSlots } from '@/features/small-games/TakenTally'
 import { JobLine, JobStar } from '@/features/opponents/JobLine'
 import { openingName } from '@/features/opponents/openingName'
 import { useRivalGame, useRivalRecord } from '@/features/opponents/useRivalGame'
 import { opponentName } from '@/data/opponents'
-import { boardFailed, coordinatesVisible, useSettings } from '@/appearance/settings'
+import { isDefaultLook } from '@/appearance/defaultLook'
+import { isRoom } from '@/appearance/rooms'
+import { boardFailed, coordinatesVisible, showRoom, useSettings } from '@/appearance/settings'
 import { noBoardLeft } from '@/appearance/boardFallback'
 import { isGameMode } from '@/app/types'
-import { AnnounceBadge, PromotionPicker, TsumePlate } from './BoardOverlays'
+import { AnnounceBadge } from './AnnounceBadge'
+import { PromotionPicker, TsumePlate } from './BoardOverlays'
+import { warmInk } from './brushInk'
 import { CoachSpace, HintPlace, PhoneTask, type Task } from './PhoneTask'
 import { useBootLook } from '@/boot/useBootLook'
 import { BoardFlat } from '@/rendering/BoardFlat'
@@ -31,8 +36,12 @@ import { BoardLoading } from '@/rendering/BoardLoading'
 import { guideKey } from '@/appearance/pieceHelp'
 import { useHydrated } from '@/utils/hydrated'
 import { readingTime } from '@/utils/readingTime'
+import { whenSettled } from '@/utils/settled'
+import { TossNotice, TossResult } from './TossNotice'
+import { CameraButtons } from './CameraButtons'
+import { RoomStill } from './RoomStill'
+import type { Toss, useTossEnd } from '@/app/shell/useToss'
 import { SourceIllustration } from '@/app/modes/lesson/SourceIllustration'
-import { Button } from '@/app/ui/Button'
 import { Guard } from '@/app/ui/Guard'
 import { WindowProblem } from '@/app/ui/WindowGuard'
 import { usePromotionFaces } from '@/app/hooks/useBakedPieces'
@@ -54,8 +63,8 @@ const afterHint = css({ '[data-hint] ~ &': { display: 'none' } })
 
 type BoardStageProps = {
   hideCoordinates?: boolean
-  furigoma?: boolean
-  onFurigoma?: (faces: boolean[]) => void
+  toss: Toss | null
+  tossEnd: ReturnType<typeof useTossEnd>
   onMoveLanded: (sfen: string) => void
   evalRate: number | null
   evalSlot?: boolean
@@ -99,22 +108,32 @@ export function BoardStage({
   onZones,
   evalRate,
   evalSlot,
-  furigoma,
-  onFurigoma,
+  toss,
+  tossEnd,
   onMoveLanded,
 }: BoardStageProps) {
   const { t } = useTranslation()
   useState(preloadBoard)
+  useEffect(() => whenSettled(warmInk), [])
+  useEffect(showRoom, [])
   const settings = useSettings()
   const { key: assetsKey } = usePieceAssetsKey()
   const hydrated = useHydrated()
   const [boardReady, setBoardReady] = useState(false)
   const [flatReady, setFlatReady] = useState(false)
   const threeD = solid(settings.environment)
-  const tilted = (view.tilted || settings.environment === 'battlefield') && !view.flatView
-  const standIn = threeD && !boardReady && !tilted && !furigoma && showsStandIn(settings)
+  const tilted = view.angle === 'tilted'
+  const seated = view.angle === 'seat'
+  const wide = isRoom(settings.environment)
+  const sideRoom = settings.environment === 'battlefield' ? 4.2 : 0
+  const furigoma = toss?.faces ?? undefined
+  const [boardWhole, setBoardWhole] = useState(false)
+  const [stillShown, setStillShown] = useState(false)
+  const room = isRoom(settings.environment) ? settings.environment : null
+  const [stillMissing, setStillMissing] = useState(false)
+  const readyPieces = showsStandIn(settings)
   const [standInShown, setStandInShown] = useState(false)
-  useEnginePreload(boardReady || flatReady || standInShown, boardReady || flatReady)
+  useEnginePreload(boardReady || flatReady || standInShown || stillShown, boardReady || flatReady)
   const assetsReady = assetsKey === `${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.boardStyle}`
   const {
     mode,
@@ -133,10 +152,13 @@ export function BoardStage({
     userTurn,
     toMove,
     sourceMarks,
-    cursor,
     preview,
   } = useSession()
-  useBootLook(arrived && (boardReady || flatReady || standInShown), sfen === InitialPositionSFEN.STANDARD && !flipped)
+  const firstPosition = sfen === InitialPositionSFEN.STANDARD
+  useBootLook(arrived && (boardReady || flatReady || standInShown || stillShown), firstPosition && !flipped, flipped)
+  const still = !!room && arrived && !boardWhole && !tilted && !stillMissing && !(seated && (flipped || !settings.characters))
+  const standIn = still && !boardReady && !seated && !furigoma && readyPieces
+  const startPicture = seated && firstPosition && isDefaultLook(settings)
   const { faces: promotionFaces } = usePromotionFaces(boardReady || !!promotion, assetsReady)
   const picking = mode === 'lesson' && !course
   const playing = mode === 'spar' || mode === 'view' || (mode === 'lesson' && !!course)
@@ -149,21 +171,54 @@ export function BoardStage({
     const timer = window.setTimeout(() => setDismissedNote(decor.note), readingTime(decor.note))
     return () => window.clearTimeout(timer)
   }, [decor.note, sfen])
+  const mated = gameOver && !preview && game.moves.length > 0
+  const user = sideColor(userSide)
+  const other = user === Color.BLACK ? Color.WHITE : Color.BLACK
+  const winner =
+    mode === 'spar'
+      ? spar.outcome && { won: user, lost: other, drawn: 'drawn' as const }[spar.outcome]
+      : mode === 'view'
+        ? watch.winner
+          ? sideColor(watch.winner)
+          : mated
+            ? sideColor(toMove === 'sente' ? 'gote' : 'sente')
+            : watch.result
+              ? 'drawn'
+              : null
+        : null
   const cues = useMemo(
     () =>
       avatarCues({
         playing,
-        aiTurn: atEnd && !userTurn && !gameOver && !spar.resigned && !spar.aiEnded,
+        formal: mode === 'spar' || (mode === 'view' && watch.started),
+        live: atEnd && !gameOver,
+        winner,
         resigned: spar.resigned,
-        userColor: sideColor(userSide),
+        checked: position.checked,
+        userColor: user,
         toMove: sideColor(toMove),
-        fresh: game.moves.length === 0,
         gameKey: `${mode}|${game.start}|${course?.id ?? ''}`,
         lastMove,
         ply: game.moves.length,
         stamp,
       }),
-    [playing, atEnd, userTurn, gameOver, spar.resigned, spar.aiEnded, userSide, toMove, game.moves.length, game.start, mode, course?.id, lastMove, stamp],
+    [
+      playing,
+      mode,
+      atEnd,
+      gameOver,
+      winner,
+      watch.started,
+      spar.resigned,
+      position.checked,
+      user,
+      toMove,
+      game.moves.length,
+      game.start,
+      course?.id,
+      lastMove,
+      stamp,
+    ],
   )
   const movable = userTurn && !gameOver ? position.color : null
   const premove = mode === 'spar' && !userTurn && !gameOver && !spar.halted ? sideColor(userSide) : null
@@ -229,44 +284,30 @@ export function BoardStage({
       </Plate>
     )
   }
+  const named = (place: 'top' | 'bottom') =>
+    !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
   const sparEnded = mode === 'spar' && (spar.resigned || !!spar.aiEnded || !!spar.flagged || !!spar.repeated)
   const showGameOver = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview && spar.endHidden !== sfen
   return (
-    <BoardWrap className="app-board-wrap" data-eval={evalRate !== null || evalSlot || undefined}>
-      {mode === 'spar' && spar.furigomaBanner && (
-        <div
-          className="app-furigoma-banner"
-          style={{
-            position: 'absolute',
-            top: 12,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 100,
-            background: 'rgba(20,20,25,0.92)',
-            border: '1px solid var(--border-subtle, rgba(255,255,255,0.2))',
-            padding: '8px 18px',
-            borderRadius: 8,
-            color: '#fff',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            fontSize: '0.95rem',
-            fontWeight: 600,
-          }}
-        >
-          <span>
-            <Marks>{spar.furigomaBanner}</Marks>
-          </span>
-          <Button size="sm" onClick={() => spar.clearFurigomaBanner()}>
-            ✕
-          </Button>
-        </div>
-      )}
+    <BoardWrap className="app-board-wrap" data-eval={evalRate !== null || evalSlot || undefined} data-seated={seated || undefined}>
       <BoardScene className="app-board-scene">
         {evalRate !== null ? <EvalBar rate={evalRate} flipped={flipped} /> : evalSlot && <EvalSlot />}
-        {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady && !standIn)) && <BoardLoading />}
+        {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady && !standIn && !stillShown)) && <BoardLoading />}
         <BoardBox>
+          {hydrated && still && (
+            <RoomStill
+              key={`${room}|${seated}`}
+              room={room}
+              seated={seated}
+              position={position}
+              flipped={flipped}
+              start={startPicture}
+              pieces={seated && !startPicture && !boardReady && readyPieces}
+              onSquare={seated ? input.onSquare : undefined}
+              onShown={setStillShown}
+              onMissing={() => setStillMissing(true)}
+            />
+          )}
           <Guard key={settings.environment} onError={boardFailed} instead={() => noBoardLeft() && <WindowProblem />}>
             <Suspense fallback={threeD ? null : <BoardLoading />}>
               {!hydrated ? null : settings.environment !== 'diagram' &&
@@ -286,16 +327,21 @@ export function BoardStage({
                     appearanceKey={`${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${guideKey(settings)}|${assetsKey}`}
                     {...board}
                     furigoma={furigoma}
-                    onFurigoma={onFurigoma}
+                    onFurigoma={tossEnd.land}
                     onMoveLanded={onMoveLanded}
                     onReady={setBoardReady}
+                    onWhole={setBoardWhole}
+                    still={still && stillShown}
                     onFailed={boardFailed}
                     tilted={tilted}
+                    seated={seated}
+                    forgiving={mode !== 'lesson' && mode !== 'drill'}
+                    wide={wide}
                     snapKey={`${mode}|${game.start}|${course?.id ?? ''}|${tsume?.problem.id ?? ''}`}
                     behind={standIn}
                     onZones={standIn ? undefined : onZones}
-                    orbit={view.orbit && !view.flatView}
-                    sideRoom={settings.environment === 'battlefield' ? 4.2 : 0}
+                    onLook={view.setMoved}
+                    sideRoom={sideRoom}
                     cues={cues}
                   />
                 )
@@ -306,7 +352,15 @@ export function BoardStage({
           {!furigoma && <BoardKeys keys={keys} note={decor.note} />}
         </BoardBox>
         <KeyCaption keys={keys} />
-        {!picking && (mode === 'tsume' ? tsume && <TsumePlate place="top" flipped={flipped} userSide={userSide} /> : plate('top'))}
+        <CameraButtons view={view} />
+        {seated ? (
+          <PlateRow className="app-plate-row">
+            {named('top')}
+            {named('bottom')}
+          </PlateRow>
+        ) : (
+          named('top')
+        )}
         <styled.div
           className="app-board-caption"
           position="absolute"
@@ -320,7 +374,10 @@ export function BoardStage({
           gap="2"
           pointerEvents="none"
           _compact={{ '.app-board-wrap[data-eval] &': { left: '2' } }}
-          css={{ '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' } }}
+          css={{
+            '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' },
+            '.app-board-wrap[data-seated] &': { top: '20', bottom: 'auto', _compact: { top: '10' } },
+          }}
         >
           {hints}
           {decor.note && dismissedNote !== decor.note && (
@@ -328,7 +385,7 @@ export function BoardStage({
               <Marks>{decor.note}</Marks>
             </div>
           )}
-          {!picking && (mode === 'tsume' ? tsume && <TsumePlate place="bottom" flipped={flipped} userSide={userSide} /> : plate('bottom'))}
+          {!seated && named('bottom')}
         </styled.div>
         {corner}
       </BoardScene>
@@ -359,14 +416,18 @@ export function BoardStage({
           </styled.div>
         </styled.div>
       )}
+      {furigoma && toss && <TossNotice faces={furigoma} landed={toss.landed} watching={mode === 'view'} onEnd={tossEnd.finish} />}
+      {mode === 'spar' && spar.furigomaBanner && !furigoma && <TossResult text={spar.furigomaBanner} onClose={spar.clearFurigomaBanner} />}
       {banners}
       <HintPlace className="app-hint-place">{stripHint}</HintPlace>
       {mode === 'spar' && spar.assist && !task && <CoachSpace>{rivalGame && <JobLine game={rivalGame} />}</CoachSpace>}
       {task && <PhoneTask task={task} />}
       {showGameOver && <GameOverBanner spar={spar} flatView={view.flatView} />}
-      {announce && !(mode === 'spar' && announce.at !== cursor) && <AnnounceBadge key={announce.key} announce={announce} />}
+      {announce && <AnnounceBadge key={announce.key} announce={announce} />}
 
-      {promotion && <PromotionPicker options={promotion} faces={promotionFaces} onPick={commit} onCancel={input.cancelPromotion} />}
+      {promotion && (
+        <PromotionPicker position={position} flipped={flipped} options={promotion} faces={promotionFaces} onPick={commit} onCancel={input.cancelPromotion} />
+      )}
     </BoardWrap>
   )
 }

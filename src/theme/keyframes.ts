@@ -1,30 +1,26 @@
 import { defineKeyframes } from '@pandacss/dev'
 
 export const keyframes = defineKeyframes({
-  'app-announce-ink': {
-    from: { opacity: '0', transform: 'translateX(-14%) scaleX(0.25) rotate(8deg)' },
-    to: { opacity: '1', transform: 'translateX(0) scaleX(1) rotate(10deg)' },
+  'app-ink-pull': {
+    from: { maskPosition: '100% 0' },
+    to: { maskPosition: '0% 0' },
   },
-  'app-announce-impact': {
-    from: { opacity: '0.65', transform: 'translateX(-35%) scaleX(0.3)' },
-    to: { opacity: '0', transform: 'translateX(20%) scaleX(1.2)' },
+  'app-ink-soak': {
+    from: { maskSize: '300% 300%', opacity: '1' },
+    '60%': { opacity: '0.85' },
+    to: { maskSize: '90% 40%', opacity: '0' },
   },
-  'app-announce-glyph': {
-    from: { opacity: '0', transform: 'translate(12px, 5px) scale(1.2)' },
-    to: { opacity: '1', transform: 'translate(0, 0) scale(1)' },
+  'app-ink-end': {
+    to: { opacity: '0' },
   },
-  'app-announce-detail': {
-    from: { opacity: '0', transform: 'translateX(-8px)' },
-    to: { opacity: '1', transform: 'translateX(0)' },
+  'app-ink-seal': {
+    from: { opacity: '0', transform: 'rotate(11deg) scale(1.6)' },
+    '60%': { opacity: '1', transform: 'rotate(5deg) scale(0.93)' },
+    to: { opacity: '1', transform: 'rotate(5deg) scale(1)' },
   },
   'app-announce-seal': {
     from: { opacity: '0', transform: 'rotate(-14deg) scale(1.7)' },
     to: { opacity: '1', transform: 'rotate(-8deg) scale(1)' },
-  },
-  'app-announce': {
-    '0%': { opacity: '0', transform: 'translate(-46%, -50%) scale(1.04)' },
-    '12%, 78%': { opacity: '1', transform: 'translate(-50%, -50%) scale(1)' },
-    '100%': { opacity: '0', transform: 'translate(-54%, -50%) scale(0.99)' },
   },
   'app-end-card': {
     from: { opacity: '0', visibility: 'hidden' },

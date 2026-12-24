@@ -29,7 +29,23 @@ export const CoachSpace = styled('div', {
   base: {
     display: 'none',
     fontSize: 'sm',
-    _compact: { order: '4', flex: 'none', display: 'block', h: STRIP_HEIGHT, m: STRIP_MARGIN },
+    _compact: {
+      order: '4',
+      flex: 'none',
+      display: 'block',
+      h: STRIP_HEIGHT,
+      m: STRIP_MARGIN,
+      '.app-shell[data-room] &': {
+        display: 'flex',
+        alignItems: 'center',
+        alignSelf: 'flex-start',
+        px: '3',
+        borderRadius: 'lg',
+        bg: 'overlay',
+        boxShadow: 'inset 0 0 0 1px {colors.border}',
+        _empty: { bg: 'transparent', boxShadow: 'none' },
+      },
+    },
     '.app-shell[data-fs] &, .app-shell[data-drawer-open] &, .app-hint-place:not(:empty) ~ &': { display: 'none' },
   },
 })

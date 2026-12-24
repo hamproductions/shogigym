@@ -11,6 +11,7 @@ export const Stage = styled('main', {
     minW: '0',
     minH: '0',
     background: 'radial-gradient(ellipse 65% 75% at 50% 48%, {colors.stage.glow}, transparent 70%)',
+    '.app-shell[data-room] > &': { background: 'none' },
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
       gridRow: '1',
@@ -93,6 +94,7 @@ export const BoardScene = styled('div', {
     '[data-previewing] &': {
       _after: { content: '""', position: 'absolute', inset: '0', border: '2px solid {colors.accent}', borderRadius: 'xl', pointerEvents: 'none' },
     },
+    '.app-shell[data-room] &': { overflow: 'visible', boxShadow: 'none', _after: { position: 'fixed', zIndex: '-1', borderRadius: '0' } },
     _compact: {
       '--band': '36px',
       py: 'var(--band)',
@@ -279,114 +281,6 @@ export const promoteChoice = cva({
       yes: { boxShadow: 'inset 0 0 0 2px {colors.accent}' },
       no: {},
       cancel: { bg: 'transparent', boxShadow: 'inset 0 0 0 1px {colors.border.strong}', _hover: { bg: 'transparent' } },
-    },
-  },
-})
-
-export const announce = cva({
-  base: {
-    '--ink': '#84372c',
-    '--accent': '#f0bc97',
-    position: 'absolute',
-    left: '50%',
-    top: '50%',
-    zIndex: 'announce',
-    w: 'min(92%, 660px)',
-    aspectRatio: '3 / 1',
-    display: 'grid',
-    placeItems: 'center',
-    isolation: 'isolate',
-    pointerEvents: 'none',
-    transform: 'translate(-50%, -50%)',
-    animation: 'app-announce 1.8s ease both',
-    _before: {
-      content: '""',
-      position: 'absolute',
-      inset: '0',
-      zIndex: '-2',
-      bg: 'var(--ink)',
-      mask: 'var(--announce-mask) center / 100% 100% no-repeat',
-      transformOrigin: 'center',
-      animation: 'app-announce-ink 450ms cubic-bezier(0.16, 1, 0.3, 1) both',
-    },
-    _after: {
-      content: '""',
-      position: 'absolute',
-      inset: '20% -12%',
-      zIndex: '-1',
-      background: 'linear-gradient(90deg, transparent, #fff6de, transparent)',
-      clipPath: 'polygon(0 48%, 100% 34%, 100% 48%, 0 58%)',
-      animation: 'app-announce-impact 420ms ease-out both',
-    },
-    _narrow: { w: 'calc(100% - 24px)' },
-    _motionReduce: { animation: 'none', _before: { animation: 'none' }, _after: { display: 'none' } },
-  },
-  variants: {
-    tone: {
-      sente: {},
-      gote: { '--ink': '#2d4b7c', '--accent': '#b6cae7' },
-      tesuji: { '--ink': '#79591c', '--accent': '#e9cf87' },
-    },
-  },
-})
-
-export const announceName = cva({
-  base: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    fontFamily: "'Yuji Boku', 'Yuji Syuku', {fonts.mincho}",
-    fontWeight: '400',
-    fontSize: 'min(2.8rem, calc(350px / var(--glyph-count)))',
-    lineHeight: '1.2',
-    letterSpacing: '0.04em',
-    color: '#fff4df',
-    textShadow: '0 2px 1px #000',
-    _narrow: { fontSize: 'min(2.3rem, calc((58vw - 52px) / var(--glyph-count)))' },
-  },
-  variants: {
-    latin: {
-      false: {},
-      true: {
-        display: 'block',
-        overflowWrap: 'anywhere',
-        fontFamily: 'sans',
-        fontWeight: 'heavy',
-        fontSize: 'clamp(1.25rem, calc(62vw / var(--glyph-count)), 2.6rem)',
-        letterSpacing: '0',
-        _narrow: { fontSize: 'clamp(1.25rem, calc(62vw / var(--glyph-count)), 2.6rem)' },
-      },
-    },
-  },
-})
-
-export const announceSeal = cva({
-  base: {
-    flex: 'none',
-    display: 'grid',
-    placeItems: 'center',
-    w: '36px',
-    h: '48px',
-    p: '3px',
-    border: '2px solid #b93b2c',
-    outline: '1px solid #b93b2c',
-    outlineOffset: '-5px',
-    color: '#b93b2c',
-    bg: '#f1e7d2',
-    boxShadow: '0 2px 5px #0003',
-    fontFamily: "'Yuji Syuku', {fonts.mincho}",
-    fontSize: '18px',
-    lineHeight: '1',
-    writingMode: 'vertical-rl',
-    transform: 'rotate(-8deg)',
-    animation: 'app-announce-seal 350ms 240ms cubic-bezier(0.16, 1, 0.3, 1) both',
-    _narrow: { w: '30px', h: '48px', fontSize: '16px' },
-    _motionReduce: { animation: 'none' },
-  },
-  variants: {
-    latin: {
-      false: {},
-      true: { display: 'none' },
     },
   },
 })

@@ -56,13 +56,15 @@ export function ModeBarHeading({
         alignItems: 'center',
         gap: '2',
         m: 'var(--stage-gutter) var(--stage-gutter) 0',
-        p: '1.5',
-        borderRadius: 'lg',
+        minH: '56px',
+        py: '1',
+        px: '2',
+        borderRadius: 'xl',
         bg: 'overlay',
         boxShadow: 'inset 0 0 0 1px {colors.border}',
         '[data-sheet-up] &': { display: 'none' },
         '&[data-task-below]': { display: 'none' },
-        '&[data-tabs]': { pr: 'calc(min(52%, 240px) + {spacing.2})' },
+        '&[data-tabs]': { pr: 'calc(min(52%, 240px) + {spacing.4})' },
       }}
     >
       <styled.span
@@ -79,7 +81,7 @@ export function ModeBarHeading({
         fontWeight="heavy"
         fontSize="lg"
         letterSpacing="seal"
-        _compact={{ minW: '32px', h: '32px', fontSize: 'sm' }}
+        _compact={{ minW: '40px', h: '40px' }}
         _short={{ display: 'none' }}
         css={{ '[data-in-panel] &': { minW: '36px', h: '36px', fontSize: 'md' } }}
       >

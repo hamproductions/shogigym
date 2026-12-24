@@ -1,89 +1,16 @@
 import { useTranslation } from 'react-i18next'
-import { useRef, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
-import { Color, promotedPieceType, type Move } from 'tsshogi'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { promotedPieceType, type ImmutablePosition, type Move } from 'tsshogi'
+import { isRoom } from '@/appearance/rooms'
+import { useSettings } from '@/appearance/settings'
 import type { PromotionAtlas } from '@/rendering/sprites'
-import type { Announcement } from '@/app/hooks/useAnnouncements'
 import { cx } from '@/app/ui/cx'
-import { Muted, PlateBox, PlateSide } from '@/app/panels/panels.styles'
+import { PlateBox, PlateName, PlateSide } from '@/app/panels/panels.styles'
 import { styled } from 'styled-system/jsx'
-import inkMask from './announcement-ink.webp'
-import { announce as announceStyle, announceName, announceSeal, promoteChoice } from './stage.styles'
-import { Marks } from '@/app/ui/SideMark'
-
-export function AnnounceBadge({ announce }: { announce: Announcement }) {
-  const { t } = useTranslation()
-  const japanese = /[\u3040-\u9fff]/.test(announce.name)
-  return (
-    <div
-      className={announceStyle({ tone: announce.tesuji ? 'tesuji' : announce.side === Color.BLACK ? 'sente' : 'gote' })}
-      style={{ '--glyph-count': [...announce.name].length, '--announce-mask': `url(${inkMask})` } as CSSProperties}
-      role="status"
-    >
-      <styled.div
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        gap="4"
-        w="64%"
-        transform="translateY(16px)"
-        _narrow={{ gap: '3', transform: 'translateY(2px)' }}
-      >
-        <styled.div position="relative" display="grid" gap="0.5" minW="0">
-          <styled.div
-            order="2"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            gap="3"
-            w="100%"
-            p="0"
-            color="#fff4df"
-            textShadow="0 1px 2px #000"
-            fontSize="xs"
-            fontWeight="bold"
-            letterSpacing="0.24em"
-            animation="app-announce-detail 450ms 160ms ease both"
-            _before={{ content: '""', w: '24px', h: '1px', bg: 'accent' }}
-            _narrow={{ gap: '2', fontSize: '11px', letterSpacing: '0.12em', _before: { w: '16px' } }}
-            _motionReduce={{ animation: 'none' }}
-          >
-            <span>
-              <Marks>{announce.side === Color.BLACK ? t('app.sente') : t('app.gote')}</Marks>
-            </span>
-            <styled.span pl="3" borderLeft="1px solid color-mix(in srgb, {colors.accent} 45%, transparent)">
-              {announce.kind}
-            </styled.span>
-          </styled.div>
-          <strong className={announceName({ latin: !japanese })}>
-            {japanese ? (
-              <>
-                <styled.span position="absolute" w="1px" h="1px" overflow="hidden" clipPath="inset(50%)" whiteSpace="nowrap">
-                  {announce.name}
-                </styled.span>
-                {[...announce.name].map((glyph, i) => (
-                  <styled.span
-                    key={i}
-                    animation="app-announce-glyph 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(100ms + var(--glyph-index) * 28ms) both"
-                    _motionReduce={{ animation: 'none' }}
-                    style={{ '--glyph-index': i } as CSSProperties}
-                    aria-hidden="true"
-                  >
-                    {glyph}
-                  </styled.span>
-                ))}
-              </>
-            ) : (
-              announce.name
-            )}
-          </strong>
-        </styled.div>
-        <span className={announceSeal({ latin: !japanese })} aria-hidden="true">
-          {announce.seal}
-        </span>
-      </styled.div>
-    </div>
-  )
-}
+import { promotionSpot } from './promotionSpot'
+import { boardHost } from './quietSpot'
+import { promoteChoice } from './stage.styles'
+import { SideKoma } from '@/app/ui/SideKoma'
 
 const NEXT: Record<string, 'nextElementSibling' | 'previousElementSibling'> = { ArrowRight: 'nextElementSibling', ArrowLeft: 'previousElementSibling' }
 
@@ -96,11 +23,15 @@ function stepThrough(event: KeyboardEvent) {
 }
 
 export function PromotionPicker({
+  position,
+  flipped,
   options,
   faces,
   onPick,
   onCancel,
 }: {
+  position: ImmutablePosition
+  flipped: boolean
   options: Move[]
   faces: PromotionAtlas | null
   onPick: (usi: string) => void
@@ -108,6 +39,23 @@ export function PromotionPicker({
 }) {
   const { t } = useTranslation()
   const pressed = useRef(false)
+  const card = useRef<HTMLDivElement>(null)
+  const [spot, setSpot] = useState<{ left: number; top: number } | null>(null)
+  useLayoutEffect(() => {
+    const place = () => {
+      const wrap = card.current?.parentElement
+      const scene = wrap?.querySelector('.app-board-scene')
+      const host = wrap && boardHost(wrap)
+      if (!card.current || !wrap || !scene || !host) return
+      const outer = wrap.getBoundingClientRect()
+      const inner = scene.getBoundingClientRect()
+      const found = promotionSpot(host, inner, { w: card.current.offsetWidth, h: card.current.offsetHeight }, position, options[0], flipped)
+      setSpot(found && { left: found.left + inner.left - outer.left, top: found.top + inner.top - outer.top })
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [position, options, flipped])
   const choose = (event: MouseEvent, action: () => void) => {
     const fresh = event.detail === 0 || pressed.current
     pressed.current = false
@@ -115,6 +63,7 @@ export function PromotionPicker({
   }
   return (
     <styled.div
+      ref={card}
       position="absolute"
       top="50%"
       left="50%"
@@ -124,6 +73,7 @@ export function PromotionPicker({
         pressed.current = true
       }}
       transform="translate(-50%, -50%)"
+      style={spot ? { ...spot, transform: 'none' } : undefined}
       display="flex"
       gap="2.5"
       p="3"
@@ -174,13 +124,13 @@ export function PromotionPicker({
 
 export function TsumePlate({ place: position, flipped, userSide }: { place: 'top' | 'bottom'; flipped: boolean; userSide: 'sente' | 'gote' }) {
   const { t } = useTranslation()
+  const inRoom = isRoom(useSettings().environment)
   const side = (position === 'top') === flipped ? 'sente' : 'gote'
   return (
-    <PlateBox as="span" className={cx('app-plate', position)} placement={position === 'top' ? 'scene' : 'caption'}>
-      <PlateSide>
-        <Marks>{side === 'sente' ? t('app.sente') : t('app.gote')}</Marks>
-      </PlateSide>
-      <Muted as="span">{side === userSide ? t('app.youAttack') : t('app.defends')}</Muted>
+    <PlateBox as="span" className={cx('app-plate', inRoom && 'dark', position)} placement={position === 'top' ? 'scene' : 'caption'}>
+      <SideKoma side={side} flipped={flipped} />
+      <PlateName>{side === userSide ? t('app.youAttack') : t('app.defends')}</PlateName>
+      <PlateSide>{t(`plate.${side}`)}</PlateSide>
     </PlateBox>
   )
 }

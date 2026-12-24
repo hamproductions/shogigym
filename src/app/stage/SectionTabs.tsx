@@ -25,7 +25,7 @@ const Row = styled('div', {
         position: 'absolute',
         zIndex: 'hud',
         top: 'calc(var(--stage-gutter) + {spacing.2})',
-        right: '{spacing.2}',
+        right: 'calc(var(--stage-gutter) + {spacing.2})',
         w: '52%',
         maxW: '240px',
         m: '0',

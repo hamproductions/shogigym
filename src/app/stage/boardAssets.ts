@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadBoardStyle } from '@/appearance/boardStyles'
 import { loadPieceSet } from '@/appearance/pieceSets'
+import { isRoom } from '@/appearance/rooms'
 import { boardFailed, getSettings, loadBoardFont, loadPieceFont, useSettings, type Settings } from '@/appearance/settings'
 import { preloadBakedPieces } from '@/app/hooks/useBakedPieces'
 import { hasLook, loadLook } from '@/rendering/look'
@@ -11,7 +12,7 @@ export const loadBoard3D = () => import('@/rendering/Board3D')
 
 export const solid = (environment: Settings['environment']) => environment !== 'diagram' && environment !== 'broadcast' && environment !== 'flat'
 
-export const showsStandIn = (settings: Settings) => settings.environment === 'traditional' && hasLook(settings)
+export const showsStandIn = (settings: Settings) => isRoom(settings.environment) && hasLook(settings)
 
 export function preloadBoard() {
   const settings = getSettings()
