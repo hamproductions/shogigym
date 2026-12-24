@@ -1,38 +1,71 @@
 import type * as THREE from 'three'
 import type { RoomDims } from '@/rendering/roomFloor'
+import type { RoomHandle } from '@/rendering/rooms/build'
+import { isRoom, type Room } from '@/appearance/rooms'
 import { getSettings } from '@/appearance/settings'
-import { CASUAL } from './dimensions'
 
-type RoomModule = typeof import('@/rendering/room')
+type Build = (root: THREE.Group, dims: RoomDims) => RoomHandle | void
 
-let loading: Promise<RoomModule> | null = null
-let loaded: RoomModule | null = null
+const loaders: Record<Room, () => Promise<Build>> = {
+  traditional: () => import('@/rendering/rooms/traditional').then((m): Build => m.buildRoom),
+  casual: () => import('@/rendering/rooms/casual').then((m): Build => m.buildRoom),
+  sakura: () => import('@/rendering/rooms/sakura').then((m): Build => m.buildRoom),
+  momiji: () => import('@/rendering/rooms/momiji').then((m): Build => m.buildRoom),
+}
 
-const loadRoom = () =>
-  (loading ??= import('@/rendering/room').then((m) => {
-    loaded = m
-    return m
-  }))
+const loading = new Map<Room, Promise<Build>>()
+const loaded = new Map<Room, Build>()
+
+function loadRoom(room: Room) {
+  let promise = loading.get(room)
+  if (!promise) {
+    promise = loaders[room]().then(
+      (build) => {
+        loaded.set(room, build)
+        return build
+      },
+      (error: unknown) => {
+        loading.delete(room)
+        throw error
+      },
+    )
+    loading.set(room, promise)
+  }
+  return promise
+}
+
+const TRY_AGAIN_AFTER = 10000
+
+const notLoaded = (error: unknown) => console.warn('room not loaded', error)
 
 export type Surroundings = { need: () => void; prefetch: () => () => void; dispose: () => void }
 
 export function surroundings(root: THREE.Group, dims: RoomDims): Surroundings {
-  let built = getSettings().environment === 'battlefield'
+  const { environment } = getSettings()
+  const room = isRoom(environment) ? environment : 'traditional'
+  let built = environment === 'battlefield'
   let disposed = false
-  const build = (m: RoomModule) => {
+  let asked = false
+  let handle: RoomHandle | void
+  const build = (make: Build) => {
     if (built || disposed) return
     built = true
-    if (CASUAL) m.buildCasual(root, dims)
-    else m.buildRoom(root, dims)
+    handle = make(root, dims)
   }
   return {
     dispose: () => {
       disposed = true
+      handle?.dispose()
     },
     need: () => {
-      if (built) return
-      if (loaded) build(loaded)
-      else void loadRoom().then(build)
+      if (built || asked) return
+      const ready = loaded.get(room)
+      if (ready) return build(ready)
+      asked = true
+      loadRoom(room).then(build, (error) => {
+        notLoaded(error)
+        window.setTimeout(() => (asked = false), TRY_AGAIN_AFTER)
+      })
     },
     prefetch: () => {
       if (built)
@@ -40,7 +73,7 @@ export function surroundings(root: THREE.Group, dims: RoomDims): Surroundings {
           disposed = true
         }
       const idle = (run: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(run) : window.setTimeout(run, 0))
-      const timer = window.setTimeout(() => idle(() => void loadRoom()), 3000)
+      const timer = window.setTimeout(() => idle(() => void loadRoom(room).catch(notLoaded)), 3000)
       return () => window.clearTimeout(timer)
     },
   }

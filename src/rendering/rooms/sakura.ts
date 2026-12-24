@@ -1,0 +1,1 @@
+export { buildRoom } from './traditional'

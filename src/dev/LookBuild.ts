@@ -94,6 +94,9 @@ async function start(pieces: Map<string, string>) {
   return canvas.toDataURL('image/webp', 0.8)
 }
 
+const pictures = async (pieces: Map<string, string>) =>
+  JSON.stringify(Object.fromEntries(await Promise.all([...pieces].map(async ([key, url]) => [key, await webp(url, 0.86)] as const))))
+
 export async function buildLook() {
   const settings = getSettings()
   await Promise.all([loadPieceFont(settings.pieceFont), loadPieceSet(settings.pieceSet, settings.pieceGuide), loadPieceFont('mincho')])
@@ -102,12 +105,17 @@ export async function buildLook() {
   const baked = await bakeFlat(LOOK_PIECE, new AbortController().signal, settings)
   const board = await webp(baked.board, 0.85)
   if (compact) return { 'board-compact.webp': board }
-  const pieces = new Map(await Promise.all([...baked.pieces].map(async ([key, url]) => [key, await webp(url, 0.86)] as const)))
+  const lines = { ...settings, pieceGuide: 'lines', plainPieces: '' } as const
+  await loadPieceSet(lines.pieceSet, lines.pieceGuide)
+  const guided = await bakeFlat(LOOK_PIECE, new AbortController().signal, lines)
+  const single = await bakeFlat(LOOK_PIECE, new AbortController().signal, { ...settings, pieceStyle: 'one' })
   return {
     'board-wide.webp': board,
     'surface.webp': await webp(baked.surface, 0.85),
     'stand.webp': await webp(baked.stand, 0.8),
-    'pieces.json': JSON.stringify(Object.fromEntries(pieces)),
+    'pieces.json': await pictures(baked.pieces),
+    'pieces-lines.json': await pictures(guided.pieces),
+    'pieces-one.json': await pictures(single.pieces),
     'start.webp': await start(baked.pieces),
     'table-sides.webp': await table('sides', 1.15),
     'table-columns.webp': await table('columns', 1),

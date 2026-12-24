@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { CASUAL_ROOM, TABLE, TABLE_H, TATAMI_L, TATAMI_W, TRADITIONAL_ROOM, mm } from '@/utils/roomMetrics'
 
+const UNIT = mm(1000)
+
 export type RoomDims = { thick: number; leg: number; halfW: number; halfD: number; floor: THREE.Mesh }
 
 const cache = new Map<string, unknown>()
@@ -60,39 +62,91 @@ export const grain = (key: string, w: number, h: number, base: [number, number, 
   paint(key, w, h, (ctx) => ctx.drawImage(grainTexture(w, h, base, lines, seed), 0, 0), true)
 
 export function tableTexture() {
-  return once('table', () => {
-    const texture = new THREE.CanvasTexture(grainTexture(1024, 1024, [122, 82, 50], 180, 31))
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping
-    texture.repeat.set(1, 1)
-    texture.anisotropy = 8
-    return texture
+  return paint('table', 1024, 1024, (ctx, w, h) => {
+    ctx.fillStyle = 'rgb(112,76,47)'
+    ctx.fillRect(0, 0, w, h)
+    const r = rng(31)
+    for (let k = 0; k < 3; k++) {
+      ctx.fillStyle = k === 1 ? 'rgba(60,34,14,0.1)' : `rgba(255,214,160,${0.03 + k * 0.01})`
+      ctx.fillRect(0, (h * k) / 3, w, h / 3)
+    }
+    for (let i = 0; i < 260; i++) {
+      const y = r() * h
+      const sway = 1 + r() * 3
+      const phase = r() * 6
+      ctx.strokeStyle = r() < 0.6 ? `rgba(70,38,14,${0.04 + r() * 0.08})` : `rgba(255,220,170,${0.03 + r() * 0.05})`
+      ctx.lineWidth = 0.6 + r() * 1.6
+      ctx.beginPath()
+      for (let x = 0; x <= w; x += 64) ctx.lineTo(x, y + Math.sin(x * 0.0022 + phase) * sway)
+      ctx.stroke()
+    }
+    ctx.fillStyle = 'rgba(40,22,8,0.55)'
+    for (const k of [1, 2]) ctx.fillRect(0, (h * k) / 3 - 1, w, 2)
   })
 }
 
 export const tatamiMat = () =>
-  paint('tatami-mat', 512, 1024, (ctx, w, h) => {
-    ctx.fillStyle = '#cbc394'
+  paint('tatami-mat', 1024, 2048, (ctx, w, h) => {
+    ctx.fillStyle = '#c9c6a2'
     ctx.fillRect(0, 0, w, h)
     const r = rng(11)
-    for (let y = 0; y < h; y += 4) {
-      const k = 0.84 + r() * 0.22
-      ctx.fillStyle = `rgba(${Math.round(150 * k)},${Math.round(146 * k)},${Math.round(92 * k)},0.42)`
-      ctx.fillRect(0, y, w, 2)
+    for (let y = 0; y < h; y += 2) {
+      const k = r()
+      ctx.fillStyle = k < 0.5 ? `rgba(118,114,78,${0.08 + k * 0.28})` : `rgba(248,245,214,${(k - 0.5) * 0.34})`
+      ctx.fillRect(0, y, w, 1)
+      if (r() < 0.35) {
+        ctx.fillStyle = 'rgba(96,92,58,0.12)'
+        ctx.fillRect(r() * w, y, 40 + r() * 160, 1)
+      }
     }
-    ctx.fillStyle = 'rgba(255,250,215,0.10)'
-    for (let y = 2; y < h; y += 4) ctx.fillRect(0, y, w, 1)
-    ctx.fillStyle = 'rgba(96,86,44,0.16)'
-    for (let x = 30; x < w - 20; x += 36) ctx.fillRect(x, 0, 2, h)
-    const heri = 18
-    ctx.fillStyle = '#1f2132'
+    const heri = 35
+    ctx.fillStyle = '#20222f'
     ctx.fillRect(0, 0, heri, h)
     ctx.fillRect(w - heri, 0, heri, h)
-    ctx.fillStyle = 'rgba(170,160,130,0.28)'
-    for (const x of [4, 13, w - 14, w - 5]) ctx.fillRect(x, 0, 1.5, h)
-    ctx.fillStyle = 'rgba(30,24,10,0.6)'
-    ctx.fillRect(0, 0, w, 3)
-    ctx.fillRect(0, h - 3, w, 3)
+    ctx.fillStyle = 'rgba(160,164,196,0.34)'
+    for (let y = 0; y < h; y += 8)
+      for (let x = (y / 8) % 2 ? 5 : 1; x < heri - 2; x += 8) {
+        ctx.fillRect(x, y + 1, 3, 1)
+        ctx.fillRect(x + 1, y, 1, 3)
+        ctx.fillRect(w - heri + x, y + 1, 3, 1)
+        ctx.fillRect(w - heri + x + 1, y, 1, 3)
+      }
+    ctx.fillStyle = 'rgba(30,26,14,0.45)'
+    ctx.fillRect(0, 0, w, 2)
+    ctx.fillRect(0, h - 2, w, 2)
+  })
+
+const KEY = new THREE.Vector3(0.85, 0.5, 0.05).normalize()
+const SHADES = [
+  { at: [0, 0.14, 0], half: [0.176, 0.14, 0.193], strength: 1 },
+  { at: [-0.243, 0.259, -0.106], half: [0.06, 0.01, 0.06], strength: 1 },
+  { at: [0.243, 0.259, 0.106], half: [0.06, 0.01, 0.06], strength: 1 },
+]
+
+function drawnShade(x: number, z: number) {
+  let open = 1
+  for (const { at, half, strength } of SHADES) {
+    const reach = (px: number, py: number, pz: number) =>
+      Math.hypot(Math.max(Math.abs(px - at[0]) - half[0], 0), Math.max(Math.abs(py - at[1]) - half[1], 0), Math.max(Math.abs(pz - at[2]) - half[2], 0))
+    const lift = at[1] + half[1]
+    const edge = Math.exp(-reach(x, 0, z) / 0.018)
+    const soft = Math.exp(-reach(x + KEY.x * lift * 0.8, KEY.y * lift * 0.8, z + KEY.z * lift * 0.8) / (0.06 + lift * 0.3))
+    open *= 1 - strength * (0.24 * edge + 0.14 * Math.exp(-reach(x, 0, z) / 0.09) + 0.36 * soft)
+  }
+  return open
+}
+
+const floorShade = (width: number, depth: number) =>
+  paint('tatami-shade', 176, 264, (ctx, w, h) => {
+    const image = ctx.createImageData(w, h)
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        const x = ((i + 0.5) / w - 0.5) * width
+        const z = ((j + 0.5) / h - 0.5) * depth
+        const light = Math.round(255 * (0.56 + 0.44 * Math.min(1, Math.max(0, (x + width / 2) / width)) ** 0.8) * drawnShade(x, z) ** 0.4)
+        image.data.set([light, light, light * (0.84 + (0.14 * light) / 255), 255], (j * w + i) * 4)
+      }
+    ctx.putImageData(image, 0, 0)
   })
 
 export const planks = () =>
@@ -191,6 +245,7 @@ export function furnishFloor(root: THREE.Group, dims: RoomDims, casual: boolean)
       standard('table-wood', { map: tableTexture(), roughness: 0.6 }, 0.2),
     )
     table.castShadow = table.receiveShadow = true
+    table.name = 'casual-table'
     root.add(table)
     const glow = new THREE.PointLight(0xffb978, 220, 90, 2)
     glow.position.set(-A + 7, floorY + mm(1450), -mm(1800) / 2 - 7)
@@ -202,7 +257,25 @@ export function furnishFloor(root: THREE.Group, dims: RoomDims, casual: boolean)
   const { halfX: A, halfZ: B } = TRADITIONAL_ROOM
   floor.position.set(0, floorY, 0)
   floor.geometry = tatamiGeometry(A, B)
-  floor.material = standard('tatami', { map: tatamiMat(), roughness: 0.9 }, 0.16)
+  floor.material = once('mat:tatami-plain', () => new THREE.MeshBasicMaterial({ map: tatamiMat(), toneMapped: false }))
+  floor.receiveShadow = false
+  const shade = new THREE.Mesh(
+    new THREE.PlaneGeometry(2 * A, 2 * B).rotateX(-Math.PI / 2),
+    once(
+      'mat:tatami-shade',
+      () =>
+        new THREE.MeshBasicMaterial({
+          map: floorShade((2 * A) / UNIT, (2 * B) / UNIT),
+          blending: THREE.MultiplyBlending,
+          premultipliedAlpha: true,
+          transparent: true,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+    ),
+  )
+  shade.position.y = 0.02
+  floor.add(shade)
   warmLight(root, 0, floorY + mm(1480) - 1, 0, floorY, 150, 1.25)
   for (const [x, z] of [
     [A - 10, -B + 10],
