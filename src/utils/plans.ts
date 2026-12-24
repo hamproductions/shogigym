@@ -2,9 +2,13 @@ import { useEffect, useState } from 'react'
 import { STRATEGY_PAGES, pageForMain } from '@/data/curriculum'
 import type { Text } from '@/data/strategies'
 import { PieceType, Square, type ImmutableBoard } from 'tsshogi'
-import { colorSide, positionOf, type Side } from './shogi'
+import { localizeEnglish } from './notation'
+import { shows } from './planSigns'
+import { applyUsi, colorSide, positionOf, sideColor, type Side } from './shogi'
 
 export type PlanPosition = { sfen: string; side: Side }
+/** The last moves before the learner plays the answer of a branch in a real line. */
+export type PlanRun = { start: string; moves: string[]; answer: string }
 export type PlanBranch = PlanPosition & {
   id: string
   see: Text
@@ -16,8 +20,12 @@ export type PlanBranch = PlanPosition & {
   yours: string[]
   detect: string[]
   sign?: string[]
+  look?: string[] | 'camp'
   practise: string
   lead?: string[]
+  learn?: string
+  rival?: string
+  run?: PlanRun
 }
 export type Plan = {
   id: string
@@ -32,31 +40,56 @@ const files = import.meta.glob<Plan>('../data/plans/*.json', { import: 'default'
 const loaded = new Map<string, Plan>()
 const fileOf = (id: string) => files[`../data/plans/${id}.json`]
 
-export function usePlan(id: string | undefined) {
+const loading = new Map<string, Promise<unknown>>()
+const failed = new Set<string>()
+
+export const loadedPlan = (id: string) => loaded.get(id)
+
+export function loadPlan(id: string) {
+  const known = loading.get(id)
+  if (known) return known
+  const request = (fileOf(id)?.() ?? Promise.resolve(undefined)).then(
+    (plan) => {
+      failed.delete(id)
+      if (plan) loaded.set(id, localizeEnglish(plan))
+    },
+    (error) => {
+      loading.delete(id)
+      failed.add(id)
+      console.warn('game plan not loaded', error)
+    },
+  )
+  loading.set(id, request)
+  return request
+}
+
+export function usePlanState(id: string | undefined) {
   const [, refresh] = useState(0)
+  const [attempt, setAttempt] = useState(0)
+  const plan = id ? loaded.get(id) : undefined
   useEffect(() => {
-    if (!id || loaded.has(id)) return
+    if (!id || plan) return
     let live = true
-    fileOf(id)?.().then(
-      (plan) => {
-        loaded.set(id, plan)
-        if (live) refresh((version) => version + 1)
-      },
-      (error) => console.warn('game plan not loaded', error),
-    )
+    void loadPlan(id).then(() => live && refresh((version) => version + 1))
     return () => {
       live = false
     }
-  }, [id])
-  return id ? loaded.get(id) : undefined
+  }, [id, plan, attempt])
+  const retry = () => {
+    if (id) failed.delete(id)
+    setAttempt((count) => count + 1)
+  }
+  return { plan, failed: !!id && !plan && failed.has(id), retry }
 }
+
+export const usePlan = (id: string | undefined) => usePlanState(id).plan
 
 const OPENING = 20
 const RANGED: Record<number, string> = { 5: 'nakabisha', 6: 'shikenbisha', 7: 'sankenbisha', 8: 'mukaibisha' }
 const RANGED_NAME = /^(?!右四間).*(四間|三間|中|向かい|振り)飛車/
 const WITHOUT_RANGED_ANSWER = ['yokofudori', 'kakukoukan']
 const STATIC_SHAPES: [string, RegExp][] = [
-  ['migigyoku', /右玉/],
+  ['migigyoku', /.右玉/],
   ['kakugawari', /角換わり/],
   ['aigakari', /相掛かり|ひねり飛車|塚田スペシャル/],
   ['yokofudori', /横歩取り|空中戦法|青野流|勇気流/],
@@ -70,7 +103,7 @@ const AGAINST_RANGED: [string, RegExp][] = [
   ['kishu', /鬼殺し|筋違い角|アヒル/],
   ['ureshino', /嬉野流|鳥刺し/],
   ['migishiken', /^右四間飛車/],
-  ['migigyoku', /右玉/],
+  ['migigyoku', /.右玉/],
   ['bougin', /棒銀/],
   ['taifuri', /早仕掛け|急戦|定跡|ポンポン桂|超速|丸山ワクチン|居飛車穴熊|左美濃|天守閣|ミレニアム|エルモ/],
 ]
@@ -153,11 +186,21 @@ export function planFor(shapes: Shape[], sfens: string[], side: Side, main: stri
   return staticPlan(shapes, page?.id, board, main === 'ibisha')
 }
 
-function shows(sign: string, sfen: string, side: Side) {
-  const [type, usi] = sign.split('@')
-  const seen = Square.newByUSI(usi)!
-  const piece = positionOf(sfen).board.at(side === 'sente' ? seen : seen.opposite)
-  return piece?.type === type && colorSide(piece.color) !== side
+const turnedTo = (sfen: string, side: Side) => sfen.replace(/ [bw] /, side === 'sente' ? ' b ' : ' w ')
+
+function canPlayNow({ sfen: from, side: told, yours: [usi] }: PlanBranch, sfen: string, side: Side) {
+  const [start, end] = [usi.slice(0, 2), usi.slice(2, 4)].map((square) => Square.newByUSI(square))
+  if (!start || !end) return false
+  const [here, there] = told === side ? [start, end] : [start.opposite, end.opposite]
+  const piece = positionOf(sfen).board.at(here)
+  if (piece?.color !== sideColor(side) || piece.type !== positionOf(from).board.at(start)?.type) return false
+  return !!applyUsi(turnedTo(sfen, side), `${here.usi}${there.usi}${usi.slice(4)}`)
+}
+
+/** The advice for an opponent who shows no known shape. Only for plans that recognise all their other branches, and only while its first move fits the board. */
+export function quietFor({ branches }: Plan, sfen: string, side: Side) {
+  const unseen = branches.filter(({ detect, sign }) => !detect.length && !sign)
+  return unseen.length === 1 && canPlayNow(unseen[0], sfen, side) ? unseen[0] : undefined
 }
 
 export function branchFor(plan: Plan, shapes: Shape[], sfens: string[], side: Side) {

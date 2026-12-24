@@ -7,7 +7,7 @@
     "en": "What do I do on my turn?"
   },
   "remember": {
-    "ja": "王手、詰み、危ない駒、ただの駒、眠る駒",
+    "ja": "王⁠手、詰⁠み、危⁠な⁠い⁠駒、た⁠だ⁠取⁠り、寝⁠て⁠い⁠る⁠駒",
     "en": "Check, mate, danger, free piece, sleeping piece"
   },
   "blocks": [
@@ -23,7 +23,7 @@
           "id": "check",
           "kind": "question",
           "text": {
-            "ja": "王手：自分の玉がねらわれている？",
+            "ja": "王手：自分の玉が狙われている？",
             "en": "Check: is my king attacked?"
           },
           "board": {
@@ -133,13 +133,17 @@
             ],
             "answer": "4c5b"
           },
+          "link": {
+            "kind": "tsume",
+            "id": "1"
+          },
           "next": []
         },
         {
           "id": "danger",
           "kind": "question",
           "text": {
-            "ja": "危ない駒：自分の駒がねらわれている？",
+            "ja": "危ない駒：自分の駒が狙われている？",
             "en": "Danger: is one of my pieces attacked?"
           },
           "board": {
@@ -191,13 +195,17 @@
             ],
             "answer": "7g8h"
           },
+          "link": {
+            "kind": "sheet",
+            "id": "save-my-piece"
+          },
           "next": []
         },
         {
           "id": "free",
           "kind": "question",
           "text": {
-            "ja": "ただの駒：ただで取れる駒がある？",
+            "ja": "ただ取り：ただで取れる駒がある？",
             "en": "Free piece: can I take something for nothing?"
           },
           "board": {
@@ -255,7 +263,7 @@
           "id": "wake",
           "kind": "do",
           "text": {
-            "ja": "眠る駒：まだ動いていない駒を１枚、前へ。",
+            "ja": "寝ている駒：まだ動いていない駒を１枚、前へ。",
             "en": "Sleeping piece: move one that has not moved yet."
           },
           "board": {
@@ -346,14 +354,14 @@
       "id": "basics-attack-defense",
       "label": {
         "ja": "攻めと受けの読み方",
-        "en": "Reading attack and defence"
+        "en": "Reading attacks and defenses"
       }
     },
     {
       "kind": "tsume",
       "id": "1",
       "label": {
-        "ja": "一手詰を解く",
+        "ja": "1手詰を解く",
         "en": "Solve mates in one"
       }
     }

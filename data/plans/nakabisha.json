@@ -15,12 +15,12 @@
     },
     "steps": [
       {
-        "ja": "中央の歩を一つ突き、飛車をその後ろへ振る",
-        "en": "Push the center pawn once and swing the rook behind it"
+        "ja": "角道を開け、中央の歩を二つ進めて閉じる",
+        "en": "Open the bishop line, then close it: push the center pawn two squares"
       },
       {
-        "ja": "中央の歩をもう一つ進め、角道を閉じる",
-        "en": "Push that pawn again, which closes the bishop line"
+        "ja": "飛車を中央の歩の後ろへ振る",
+        "en": "Swing the rook behind the center pawn"
       },
       {
         "ja": "角を一つ上げて、相手の飛車先を受ける",
@@ -45,7 +45,7 @@
       },
       "name": {
         "ja": "超速",
-        "en": "Fast silver rush"
+        "en": "Super-fast Silver"
       },
       "coming": {
         "ja": "銀と角の二枚で、前へ出たあなたの中央の歩を取りに来ます。",
@@ -76,7 +76,53 @@
         "早繰り銀",
         "極限早繰り銀"
       ],
-      "practise": "lesson-gokigen-vs-chousoku-1"
+      "practise": "lesson-gokigen-vs-chousoku-1",
+      "rival": "chousoku"
+    },
+    {
+      "id": "bougin",
+      "see": {
+        "ja": "銀が飛車の前をまっすぐ上がってくる",
+        "en": "A silver climbs straight up in front of their rook"
+      },
+      "name": {
+        "ja": "棒銀",
+        "en": "Climbing Silver"
+      },
+      "coming": {
+        "ja": "銀と飛車を重ねて、あなたの角の頭を破ろうとしています。",
+        "en": "Silver and rook line up to break through in front of your bishop."
+      },
+      "answer": {
+        "ja": "銀が中央から離れたので、真ん中の歩をぶつけます。取られたら飛車で取り返し、前へ出ます。",
+        "en": "That silver has left the center, so push your center pawn into theirs. If they take, the rook takes back and comes forward."
+      },
+      "why": {
+        "ja": "端のほうへ出た銀は、真ん中を守れません。相手が攻める場所ではなく、相手がいなくなった場所で戦います。",
+        "en": "A silver that went to the side cannot guard the center. Do not fight where they attack; fight where they have left."
+      },
+      "at": {
+        "course": "lesson-gokigen-basics-4",
+        "ply": 15
+      },
+      "look": [
+        "2h",
+        "2f"
+      ],
+      "theirs": [
+        "2e2d"
+      ],
+      "yours": [
+        "5e5f",
+        "5b5f"
+      ],
+      "detect": [
+        "棒銀",
+        "原始棒銀",
+        "速攻棒銀"
+      ],
+      "practise": "lesson-gokigen-basics-4",
+      "rival": "bougin"
     },
     {
       "id": "anaguma",
@@ -119,7 +165,8 @@
         "一直線穴熊",
         "松尾流穴熊"
       ],
-      "practise": "lesson-gokigen-vs-anaguma-1"
+      "practise": "lesson-gokigen-vs-anaguma-1",
+      "rival": "ibisha-anaguma"
     },
     {
       "id": "aifuri",
@@ -163,7 +210,8 @@
         "中飛車",
         "振り飛車"
       ],
-      "practise": "lesson-aifuri-hidari-anaguma-1"
+      "practise": "lesson-aifuri-hidari-anaguma-1",
+      "rival": "sankenbisha"
     },
     {
       "id": "choukyusen",
@@ -234,12 +282,14 @@
       ],
       "yours": [
         "2c2d",
-        "2b8h"
+        "2b8h+",
+        "B*3c"
       ],
       "detect": [
         "飛車先交換"
       ],
-      "practise": "nakabisha-vs-ibisha--gokigen24"
+      "practise": "nakabisha-vs-ibisha--gokigen24",
+      "learn": "lesson-gokigen-basics-1"
     },
     {
       "id": "jikyusen",
@@ -318,12 +368,13 @@
         "角交換",
         "一手損角換わり"
       ],
-      "practise": "gokigen-vs-maruyama"
+      "practise": "gokigen-vs-maruyama",
+      "rival": "maruyama"
     },
     {
       "id": "quiet",
       "see": {
-        "ja": "どれでもない。お互いに囲い合っている",
+        "ja": "どれでもない。おたがいに囲い合っている",
         "en": "None of these. Both sides keep building"
       },
       "name": {
@@ -353,7 +404,8 @@
         "5c5d"
       ],
       "detect": [],
-      "practise": "nakabisha-vs-ibisha--center-break"
+      "practise": "nakabisha-vs-ibisha--center-break",
+      "learn": "lesson-gokigen-attack-1"
     }
   ],
   "mistakes": [
@@ -399,5 +451,51 @@
         "en": "A pawn without support is not a stronghold. Their silver and bishop will simply take it."
       }
     }
-  ]
+  ],
+  "pocket": {
+    "order": 540,
+    "title": {
+      "ja": "中飛車の早見表",
+      "en": "Central Rook at a glance"
+    },
+    "remember": {
+      "ja": "真ん中の歩は、角の道を開け閉めするスイッチ",
+      "en": "Your middle pawn is the switch for your bishop."
+    },
+    "signs": [
+      {
+        "branch": "bougin",
+        "title": {
+          "ja": "銀が飛車の前へ出た",
+          "en": "A silver marches up on one side"
+        },
+        "text": {
+          "ja": "銀がいなくなった真ん中で、歩をぶつける。",
+          "en": "It has left the middle. Push your middle pawn into theirs."
+        }
+      },
+      {
+        "branch": "hishasaki",
+        "title": {
+          "ja": "すぐ歩をぶつけてきた",
+          "en": "The rook pawn strikes at once"
+        },
+        "text": {
+          "ja": "歩を取る。飛車が来たら角を交換し、角を打って両取り。",
+          "en": "Take the pawn. When the rook comes, trade bishops and drop yours as a fork."
+        }
+      },
+      {
+        "branch": "chousoku",
+        "title": {
+          "ja": "銀が真ん中へ急ぐ",
+          "en": "A silver hurries to the middle"
+        },
+        "text": {
+          "ja": "囲いは後。自分の銀も出して、向き合わせる。",
+          "en": "Castle later. Bring your own silver out to face it."
+        }
+      }
+    ]
+  }
 }

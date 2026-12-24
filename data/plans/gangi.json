@@ -15,24 +15,28 @@
     },
     "steps": [
       {
-        "ja": "角道を歩で閉じ、角を一つ上げる",
-        "en": "Close the bishop line with a pawn and step the bishop up"
+        "ja": "角道を開け、隣の歩で閉じる",
+        "en": "Open the bishop line, then close it with the pawn next to it"
       },
       {
-        "ja": "左の銀を、閉じた歩の後ろまで進める",
-        "en": "Bring the left silver up behind the closing pawn"
+        "ja": "角を一つ上げる",
+        "en": "Step the bishop up one square"
       },
       {
-        "ja": "右の銀も同じ高さまで上げる",
-        "en": "Bring the right silver to the same height"
+        "ja": "左右の銀を、突いた歩のすぐ後ろまで進める",
+        "en": "Bring both silvers up right behind the pushed pawns"
       },
       {
         "ja": "金を二枚、銀の後ろに置く",
         "en": "Place the two golds behind the silvers"
       },
       {
-        "ja": "右の桂を跳ね、玉を左へ一つ寄せる",
-        "en": "Jump the right knight and move the king one step left"
+        "ja": "玉を左へ一つ寄せる",
+        "en": "Move the king one step left"
+      },
+      {
+        "ja": "右の桂を跳ねる",
+        "en": "Jump the right knight"
       }
     ]
   },
@@ -44,7 +48,7 @@
         "en": "A silver reaches the seventh file and eyes your bishop"
       },
       "name": {
-        "ja": "角頭ねらい",
+        "ja": "角の頭を狙う",
         "en": "Attack on the bishop's head"
       },
       "coming": {
@@ -56,7 +60,7 @@
         "en": "Pull the bishop back diagonally so the target is gone. It now points to the right side, so counter with the fourth-file pawn."
       },
       "why": {
-        "ja": "ねらわれた駒は、守りを足すより動かすほうが早いことがあります。引いた先で別の仕事ができれば、手損にはなりません。",
+        "ja": "狙われた駒は、守りを足すより動かすほうが早いことがあります。引いた先で別の仕事ができれば、手損にはなりません。",
         "en": "Moving a target can be quicker than guarding it. If the piece finds a new job where it lands, the retreat costs you nothing."
       },
       "at": {
@@ -77,7 +81,8 @@
         "速攻棒銀",
         "早繰り銀"
       ],
-      "practise": "lesson-gangi-2"
+      "practise": "lesson-gangi-2",
+      "rival": "bougin"
     },
     {
       "id": "furi",
@@ -90,7 +95,7 @@
         "en": "Ranging Rook"
       },
       "coming": {
-        "ja": "飛車を交換して、あなたの陣地の一番下へ打ち込むのがねらいです。",
+        "ja": "飛車を交換して、あなたの陣地の一番下へ打ち込むのが狙いです。",
         "en": "They would like to trade rooks and drop one on your back rank."
       },
       "answer": {
@@ -99,12 +104,15 @@
       },
       "why": {
         "ja": "金銀が前に出る形は、下の段が空きます。飛車を持ち合いそうな相手には、低い形のほうが打ち込まれません。",
-        "en": "When generals step forward, the back rank is left empty. If rooks may come off the board, a low shape gives them nowhere to land."
+        "en": "When golds and silvers step forward, the back rank is left empty. If rooks may come off the board, a low shape gives them nowhere to land."
       },
       "at": {
         "course": "lesson-taifuri-basics-1",
         "ply": 6
       },
+      "look": [
+        "4b"
+      ],
       "theirs": [
         "4d4e"
       ],
@@ -119,7 +127,8 @@
         "向かい飛車",
         "振り飛車"
       ],
-      "practise": "lesson-taifuri-basics-1"
+      "practise": "lesson-taifuri-basics-1",
+      "rival": "shikenbisha"
     },
     {
       "id": "inside",
@@ -140,13 +149,18 @@
         "en": "Push the sixth-file pawn to open your bishop line, then strike with the fourth-file pawn."
       },
       "why": {
-        "ja": "玉が入った場所は、あなたの角の斜線の先です。相手の玉の位置が決まった時が、その線を開く価値が一番高い時です。",
+        "ja": "玉が入った場所は、あなたの角の斜めの線の先です。相手の玉の位置が決まった時が、その線を開く価値が一番高い時です。",
         "en": "The king has moved onto your bishop's diagonal. A line is worth most when you know what stands at the end of it."
       },
       "at": {
         "course": "lesson-gangi-3",
         "ply": 36
       },
+      "look": [
+        "2b",
+        "3b",
+        "3c"
+      ],
       "theirs": [
         "7d7e",
         "4b7e"
@@ -177,7 +191,7 @@
         "en": "A few more moves and the king will be inside the wall."
       },
       "answer": {
-        "ja": "５筋を一つ突いて角を引き、４筋の歩をぶつけて桂を跳ねます。ねらいは玉の前の銀です。",
+        "ja": "５筋を一つ突いて角を引き、４筋の歩をぶつけて桂を跳ねます。狙いは玉の前の銀です。",
         "en": "Push the fifth-file pawn, pull the bishop back, then strike on the fourth file and jump the knight at the silver in front of the king."
       },
       "why": {
@@ -200,7 +214,8 @@
       "detect": [
         "矢倉"
       ],
-      "practise": "lesson-gangi-2"
+      "practise": "lesson-gangi-2",
+      "rival": "yagura"
     },
     {
       "id": "rookpawn",
@@ -228,6 +243,10 @@
         "course": "lesson-gangi-1",
         "ply": 6
       },
+      "look": [
+        "8b",
+        "8e"
+      ],
       "theirs": [
         "8e8f"
       ],
@@ -238,7 +257,8 @@
       "detect": [
         "相掛かり"
       ],
-      "practise": "lesson-gangi-1"
+      "practise": "lesson-gangi-1",
+      "rival": "aigakari"
     },
     {
       "id": "quiet",
@@ -301,7 +321,7 @@
       },
       "because": {
         "ja": "金銀が前に出ているので、飛車を下へ打ち込まれると玉のまわりが崩れます。",
-        "en": "Your generals stand forward, so a rook dropped behind them breaks up the king's defence."
+        "en": "Your golds and silvers stand forward, so a rook dropped behind them breaks up the king's defense."
       }
     },
     {

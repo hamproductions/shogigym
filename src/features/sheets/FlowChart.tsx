@@ -1,6 +1,7 @@
 import { Fragment, useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/app/icons'
+import { Button } from '@/app/ui/Button'
 import { FlipMarks } from '@/app/ui/SideMark'
 import type { Text } from '@/data/strategies'
 import { applyUsi, moveText } from '@/utils/shogi'
@@ -19,13 +20,17 @@ import {
   Drop,
   Flat,
   FlatHead,
+  Followed,
   ForkBar,
   ForkWrap,
   Joint,
   JointArrow,
 } from './flow.styles'
 import { KindMark, NodeBox, NodeButton, Onward, Rail, Slot, Words } from './flow.styles'
-import type { FlowNode, SheetBoard } from './types'
+import { HiddenText } from './sheets.styles'
+import type { FlowLink, FlowNode, SheetBoard } from './types'
+
+export type Follow = (link: FlowLink) => (() => void) | undefined
 
 type Props = {
   start: string
@@ -34,6 +39,9 @@ type Props = {
   onOpen?: (id: string) => void
   /** Shown under the open node, or under its whole row when the node sits in a row. */
   detail?: ReactNode
+  follow?: Follow
+  /** Nodes that have their colour: the learner recognised them. */
+  known?: string[]
 }
 
 type Limb = { label?: Text; tree?: Tree; again?: FlowNode }
@@ -41,6 +49,7 @@ type Tree = { node: FlowNode; limbs: Limb[] }
 
 const COLS = { 2: 'two', 3: 'three', 4: 'four' } as const
 const TRUNK = 8
+const NONE: string[] = []
 const SIDE_MARKS = /[☗☖▲△]/
 
 function told(sfen: string, usis: string[], turn: 'b' | 'w') {
@@ -91,7 +100,7 @@ const ends = (tree?: Tree): boolean => !tree || tree.limbs.length === 0 || (tree
  * end stand side by side when there is room. A fork inside an answer is listed without a second step in.
  * The order in the page is the order of the chart, so the keyboard follows it.
  */
-export function FlowChart({ start, nodes, openId = null, onOpen, detail }: Props) {
+export function FlowChart({ start, nodes, openId = null, onOpen, detail, follow, known = NONE }: Props) {
   const { t, i18n } = useTranslation()
   const say = (text: Text) => (i18n.language === 'ja' ? text.ja : text.en)
   const tree = useMemo(() => grow(start, nodes), [start, nodes])
@@ -102,7 +111,7 @@ export function FlowChart({ start, nodes, openId = null, onOpen, detail }: Props
     return parts.length ? parts.join(' ') : t('flow.picture')
   }
 
-  const box = (node: FlowNode, lay: 'solo' | 'pair' | 'exit', open: boolean) => {
+  const pictureBox = (node: FlowNode, lay: 'solo' | 'pair' | 'exit', open: boolean) => {
     const words = say(node.text)
     const inner = (
       <>
@@ -137,6 +146,19 @@ export function FlowChart({ start, nodes, openId = null, onOpen, detail }: Props
       <NodeBox kind={node.kind} lay={lay} data-open={open || undefined}>
         {inner}
       </NodeBox>
+    )
+  }
+
+  const box = (node: FlowNode, lay: 'solo' | 'pair' | 'exit', open: boolean) => {
+    const go = node.link && follow?.(node.link)
+    if (!go) return pictureBox(node, lay, open)
+    return (
+      <Followed>
+        {pictureBox(node, lay, open)}
+        <Button size="sm" minH="11" justifySelf="start" onClick={go}>
+          {t(node.link!.kind === 'sheet' ? 'flow.openSheet' : 'flow.practise')} ›
+        </Button>
+      </Followed>
     )
   }
 
@@ -182,7 +204,11 @@ export function FlowChart({ start, nodes, openId = null, onOpen, detail }: Props
                   </Rail>
                   {limb.label && (
                     <ArmHead>
-                      <Chip>{say(limb.label)}</Chip>
+                      <Chip data-known={(limb.tree && known.includes(limb.tree.node.id)) || undefined}>
+                        {limb.tree && known.includes(limb.tree.node.id) && <Icon name="check" size={12} />}
+                        {say(limb.label)}
+                        {limb.tree && known.includes(limb.tree.node.id) && <HiddenText>{t('which.known')}</HiddenText>}
+                      </Chip>
                     </ArmHead>
                   )}
                   <Drop viewBox="0 0 14 16" aria-hidden="true">
@@ -241,7 +267,7 @@ export function FlowChart({ start, nodes, openId = null, onOpen, detail }: Props
       const open = row.some((entry) => entry.node.id === openId)
       return (
         <>
-          <Chain steps={row.length === 2 ? 'two' : 'three'}>
+          <Chain data-known={known.includes(tree.node.id) || undefined} steps={row.length === 2 ? 'two' : 'three'}>
             {row.map((entry, i) => (
               <Fragment key={entry.node.id}>
                 {i > 0 && joint(row[i - 1].limbs[0].label)}

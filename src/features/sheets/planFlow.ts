@@ -65,36 +65,46 @@ const cropOf = (files: Span, ranks: Span, side: Side): Crop =>
 const within = (usi: string, files: Span, ranks: Span) =>
   ends([usi]).every((square) => square.file >= files[0] && square.file <= files[1] && square.rank >= ranks[0] && square.rank <= ranks[1])
 
-/** The part of the board where the arrows are: five or six files wide, as tall as the arrows need. */
-function frame(groups: string[][]) {
-  const spans = groups.map((usis) => {
-    const squares = ends(usis)
-    return { files: extent(squares.map((square) => square.file)), ranks: extent(squares.map((square) => square.rank)) }
-  })
+/** The part of the board where the squares are: five or six files wide, as tall as they need. */
+function frame(groups: Square[][]) {
+  const spans = groups.map((squares) => ({ files: extent(squares.map(({ file }) => file)), ranks: extent(squares.map(({ rank }) => rank)) }))
   const wide = Math.max(...spans.map(({ files }) => sized(files, 5, 6)))
   const tall = Math.max(...spans.map(({ ranks }) => sized(ranks, 5, 6)))
   return spans.map(({ files, ranks }) => ({ files: windowOf(files, wide), ranks: windowOf(ranks, tall) }))
 }
 
-function branchBoards({ sfen, side, theirs, yours }: PlanBranch): { sign?: SheetBoard; answer: SheetBoard } {
-  const flip = side === 'gote'
+const CAMP: Record<Side, { files: Span; ranks: Span }> = { sente: { files: [1, 9], ranks: [1, 4] }, gote: { files: [1, 9], ranks: [6, 9] } }
+
+function signFrame({ side, theirs, yours, look }: PlanBranch) {
+  if (look === 'camp') return { seen: CAMP[side], played: frame([ends(yours)])[0] }
+  if (look) {
+    const [seen, played] = frame([[...look.flatMap((usi) => Square.newByUSI(usi) ?? []), ...ends(theirs.slice(0, 1))], ends(yours)])
+    return { seen, played }
+  }
   const squares = ends([...theirs, ...yours])
   const files = extent(squares.map((square) => square.file))
   const ranks = extent(squares.map((square) => square.rank))
   const together = !theirs.length || (files[1] - files[0] < 6 && ranks[1] - ranks[0] < 6)
-  const frames = together ? frame([[...theirs, ...yours]]) : frame([theirs, yours])
-  const seen = frames[0]
-  const played = frames.at(-1)!
+  const frames = together ? frame([squares]) : frame([ends(theirs), ends(yours)])
+  return { seen: frames[0], played: frames.at(-1)! }
+}
+
+export function branchBoards(branch: PlanBranch): { sign?: SheetBoard; answer: SheetBoard } {
+  const { sfen, side, theirs, yours, look } = branch
+  const flip = side === 'gote'
+  const { seen, played } = signFrame(branch)
+  const shown = ({ files, ranks }: typeof seen) => theirs.filter((usi) => within(usi, files, ranks))
+  const rings = Array.isArray(look) ? look : undefined
   return {
-    sign: theirs.length ? { sfen, flip, crop: cropOf(seen.files, seen.ranks, side), theirs } : undefined,
-    answer: {
-      sfen,
-      flip,
-      crop: cropOf(played.files, played.ranks, side),
-      arrows: yours,
-      theirs: theirs.filter((usi) => within(usi, played.files, played.ranks)),
-    },
+    sign: theirs.length || look ? { sfen, flip, crop: cropOf(seen.files, seen.ranks, side), theirs: shown(seen), look: rings } : undefined,
+    answer: { sfen, flip, crop: cropOf(played.files, played.ranks, side), arrows: yours, theirs: shown(played) },
   }
+}
+
+export function pocketBoard({ sfen, side, theirs, yours, look }: PlanBranch): SheetBoard {
+  const rings = Array.isArray(look) ? look : []
+  const [{ files, ranks }] = frame([[...rings.flatMap((usi) => Square.newByUSI(usi) ?? []), ...ends([...theirs, ...yours])]])
+  return { sfen, flip: side === 'gote', crop: cropOf(files, ranks, side), arrows: yours, theirs, look: rings }
 }
 
 function stageOf(types: PieceType[]): ShapeStage {
@@ -120,7 +130,7 @@ function sfenOf(pieces: Map<string, PieceType>, side: Side) {
 }
 
 /** How the learner's pieces get from the start position to the plan's shape, grouped the way a beginner sets them up. */
-export function planShape({ build }: Plan): PlanShape {
+export function planShape({ build }: Pick<Plan, 'build'>): PlanShape {
   const { sfen, side, steps: told } = build
   const flip = side === 'gote'
   const color = sideColor(side)
@@ -185,21 +195,18 @@ export const branchOfNode = (id: string) => (id.includes(':') ? id.slice(id.inde
 
 export const nodeOfBranch = signId
 
-/** A plan as a chart: your shape, the question, then for each sign their move joined to your answer. */
-export function planFlow(plan: Plan, words: { shape: Text; see: Text }): { start: string; nodes: FlowNode[] } {
-  const branches = plan.branches.flatMap((branch): FlowNode[] => {
+type Words = { shape: Text; see: Text }
+
+/** A plan as a chart: your shape, the question, then for each sign their move joined to your answer. Without `shape` it starts with the question. */
+export function planFlow({ branches, ...plan }: Plan, words: Words, shape = true) {
+  const signs = branches.flatMap((branch): FlowNode[] => {
     const { sign, answer } = branchBoards(branch)
     return [
       { id: signId(branch.id), kind: 'question', text: branch.see, board: sign, next: [{ to: answerId(branch.id) }] },
       { id: answerId(branch.id), kind: 'do', text: branch.answer, board: answer, next: [] },
     ]
   })
-  return {
-    start: SHAPE,
-    nodes: [
-      { id: SHAPE, kind: 'start', text: words.shape, board: planShape(plan).whole, next: [{ to: SEE }] },
-      { id: SEE, kind: 'question', text: words.see, next: plan.branches.map((branch) => ({ label: branch.name, to: signId(branch.id) })) },
-      ...branches,
-    ],
-  }
+  const start: FlowNode[] = shape ? [{ id: SHAPE, kind: 'start', text: words.shape, board: planShape(plan).whole, next: [{ to: SEE }] }] : []
+  const see: FlowNode = { id: SEE, kind: 'question', text: words.see, next: branches.map(({ id, name }) => ({ label: name, to: signId(id) })) }
+  return { start: shape ? SHAPE : SEE, nodes: [...start, see, ...signs] }
 }

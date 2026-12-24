@@ -15,24 +15,28 @@
     },
     "steps": [
       {
-        "ja": "角道を開け、最後まで閉じない",
-        "en": "Open the bishop line and never close it"
+        "ja": "角道は開けたまま。飛車の前の歩は一つだけ突く",
+        "en": "Keep the bishop line open and push the rook pawn one square only"
       },
       {
-        "ja": "飛車の前の歩は一つだけ突く",
-        "en": "Push the rook pawn one square only"
+        "ja": "角を一つ上げる",
+        "en": "Step the bishop up one square"
       },
       {
-        "ja": "角を上げ、その跡へ玉を入れて左美濃",
-        "en": "Step the bishop up and tuck the king behind it: Left Mino"
+        "ja": "飛車を４筋へ回す",
+        "en": "Rook to the fourth file"
+      },
+      {
+        "ja": "玉を角のいた所へ入れて左美濃",
+        "en": "Tuck the king where the bishop stood: Left Mino"
       },
       {
         "ja": "右の銀を５筋の歩の前まで進める",
         "en": "Bring the right silver out in front of the fifth-file pawn"
       },
       {
-        "ja": "飛車を４筋へ回し、右の桂を跳ねる",
-        "en": "Swing the rook to the fourth file and jump the right knight"
+        "ja": "右の桂を跳ねる",
+        "en": "Jump the right knight"
       }
     ]
   },
@@ -63,6 +67,10 @@
         "course": "lesson-kishu-migishiken-hidarimino-3",
         "ply": 32
       },
+      "look": [
+        "4b",
+        "4h"
+      ],
       "theirs": [
         "3c1e"
       ],
@@ -74,7 +82,55 @@
       "detect": [
         "四間飛車"
       ],
-      "practise": "lesson-kishu-migishiken-hidarimino-3"
+      "practise": "lesson-kishu-migishiken-hidarimino-3",
+      "rival": "shikenbisha"
+    },
+    {
+      "id": "gokigen",
+      "see": {
+        "ja": "飛車が真ん中へ来て、中央の歩が伸びる",
+        "en": "Their rook goes to the center and the center pawn runs up"
+      },
+      "name": {
+        "ja": "中飛車",
+        "en": "Central Rook"
+      },
+      "coming": {
+        "ja": "中央の歩を交換して、飛車を前へ出そうとしています。角道も開くので、急に激しくなります。",
+        "en": "They want to trade the center pawn and bring the rook forward. The bishop line can open too, so the fight can get dangerous quickly."
+      },
+      "answer": {
+        "ja": "４筋より先に、伸びてきた中央の歩を狙います。右の銀を急いで前へ出します。",
+        "en": "Before the fourth file, aim at the advanced center pawn. Hurry the right silver forward."
+      },
+      "why": {
+        "ja": "前に出た歩は、味方から遠く、あなたの駒に近い場所にいます。伸びてきた歩は、怖がらずに狙いましょう。",
+        "en": "An advanced pawn is far from its friends and close to your pieces. Do not fear it. Treat it as a target."
+      },
+      "at": {
+        "course": "ibisha-vs-gokigen--chousoku",
+        "ply": 10
+      },
+      "look": [
+        "5b",
+        "5e"
+      ],
+      "theirs": [
+        "5e5f",
+        "5b5f"
+      ],
+      "yours": [
+        "4h3g",
+        "3g4f"
+      ],
+      "detect": [
+        "中飛車",
+        "ゴキゲン中飛車",
+        "5筋位取り中飛車"
+      ],
+      "practise": "ibisha-vs-gokigen--chousoku",
+      "learn": "lesson-taifuri-chousoku-1",
+      "rival": "gokigen"
     },
     {
       "id": "kakukoukan",
@@ -113,7 +169,9 @@
         "角換わり",
         "一手損角換わり"
       ],
-      "practise": "kakugawari--koshikakegin"
+      "practise": "kakugawari--koshikakegin",
+      "learn": "lesson-kakugawari-koshikake-3",
+      "rival": "kakugawari"
     },
     {
       "id": "yagura",
@@ -134,13 +192,17 @@
         "en": "Jump the knight at the silver in front of the king. When it moves away, push the fourth-file pawn."
       },
       "why": {
-        "ja": "玉と角が同じ斜線にあると、間の最後の一枚は動けません。動けない歩は、そこにいても取り返しに使えません。",
+        "ja": "玉と角が同じ斜めの線にあると、間の最後の一枚は動けません。動けない歩は、そこにいても取り返しに使えません。",
         "en": "When your bishop and their king share a diagonal, the last piece between them cannot move. A pawn that cannot move cannot recapture."
       },
       "at": {
         "course": "lesson-kishu-migishiken-hidarimino-2",
         "ply": 30
       },
+      "look": [
+        "2b",
+        "3c"
+      ],
       "theirs": [
         "3c2d"
       ],
@@ -152,7 +214,8 @@
         "矢倉",
         "金矢倉"
       ],
-      "practise": "lesson-kishu-migishiken-hidarimino-2"
+      "practise": "lesson-kishu-migishiken-hidarimino-2",
+      "rival": "yagura"
     },
     {
       "id": "stack",
@@ -162,15 +225,15 @@
       },
       "name": {
         "ja": "４筋の守り固め",
-        "en": "Stacked defence"
+        "en": "Stacked defense"
       },
       "coming": {
         "ja": "もう一枚の銀を寄せ、数で４筋を守り切ろうとしています。",
         "en": "The second silver joins in. They want to hold the fourth file by numbers."
       },
       "answer": {
-        "ja": "４筋に続けて３筋の歩も捨てます。空いた所へ歩を打ち、玉の前の駒を何度も攻めます。",
-        "en": "After the fourth-file pawn, give up the third-file pawn too. Drop a pawn into the gap and keep hitting the piece in front of the king."
+        "ja": "４筋に続けて３筋の歩もぶつけます。守りが薄い隣の筋が開き、玉の前の駒を攻められます。",
+        "en": "After the fourth-file pawn, push the third-file pawn too. It opens the thinner file next door, right in front of the king."
       },
       "why": {
         "ja": "守りを一か所に集めると、隣が薄くなります。厚い所を押し続けるより、歩一枚で隣に入口を作ります。",
@@ -216,6 +279,10 @@
         "course": "lesson-kishu-migishiken-hidarimino-2",
         "ply": 30
       },
+      "look": [
+        "8b",
+        "8d"
+      ],
       "theirs": [
         "8d8e",
         "8e8f"
@@ -228,7 +295,8 @@
         "原始棒銀",
         "速攻棒銀"
       ],
-      "practise": "lesson-kishu-migishiken-hidarimino-1"
+      "practise": "lesson-kishu-migishiken-hidarimino-1",
+      "rival": "bougin"
     },
     {
       "id": "quiet",
@@ -309,5 +377,51 @@
         "en": "Rook and silver alone are easy to hold, and nothing is left to follow the first trade."
       }
     }
-  ]
+  ],
+  "pocket": {
+    "order": 520,
+    "title": {
+      "ja": "右四間飛車の早見表",
+      "en": "Right Fourth File Rook at a glance"
+    },
+    "remember": {
+      "ja": "飛車、銀、桂、角を４筋に集めて破る",
+      "en": "Rook, silver, knight and bishop: aim them all at one file."
+    },
+    "signs": [
+      {
+        "branch": "gokigen",
+        "title": {
+          "ja": "飛車が真ん中に来た",
+          "en": "Their rook goes to the middle"
+        },
+        "text": {
+          "ja": "４筋より先に、真ん中の歩を右の銀で狙う。",
+          "en": "Before anything else, hurry your right silver toward their middle pawn."
+        }
+      },
+      {
+        "branch": "shiken",
+        "title": {
+          "ja": "飛車どうしが向き合う",
+          "en": "Their rook faces yours"
+        },
+        "text": {
+          "ja": "先に端の歩を突いて角の出口をふさぐ。次に桂。",
+          "en": "Edge pawn first: it shuts their bishop in. Then jump the knight."
+        }
+      },
+      {
+        "branch": "yagura",
+        "title": {
+          "ja": "玉の前に金銀の壁",
+          "en": "A wall stands in front of the king"
+        },
+        "text": {
+          "ja": "桂を銀に当てる。銀が動いたら４筋の歩をぶつける。",
+          "en": "Jump the knight at the silver. When it moves, push the fourth-file pawn."
+        }
+      }
+    ]
+  }
 }

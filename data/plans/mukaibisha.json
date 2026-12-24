@@ -15,8 +15,8 @@
     },
     "steps": [
       {
-        "ja": "角道を閉じ、左の銀を二つ上げる",
-        "en": "Close the bishop line and raise the left silver two steps"
+        "ja": "角道を開け、隣の歩で閉じる",
+        "en": "Open the bishop line, then close it with the pawn next to it"
       },
       {
         "ja": "角を一つ上げて、飛車の入る場所を空ける",
@@ -27,12 +27,16 @@
         "en": "Swing the rook to the same file as their rook"
       },
       {
-        "ja": "玉を右へ３歩運び、横に銀を上げる",
-        "en": "Walk the king three steps right and raise a silver beside it"
+        "ja": "玉を右へ３歩運ぶ",
+        "en": "Walk the king three steps right"
       },
       {
         "ja": "左の金を飛車の隣へ上げる",
         "en": "Raise the left gold to stand next to the rook"
+      },
+      {
+        "ja": "左の銀を二つ上げ、右の銀を玉の横へ上げる",
+        "en": "Left silver up two steps, right silver up beside the king"
       }
     ]
   },
@@ -45,7 +49,7 @@
       },
       "name": {
         "ja": "舟囲い",
-        "en": "Boat Castle"
+        "en": "Boat castle"
       },
       "coming": {
         "ja": "伸ばした歩であなたの飛車を押さえ、その間に囲いと銀を整えます。",
@@ -63,6 +67,10 @@
         "course": "lesson-mukai-attack-2",
         "ply": 24
       },
+      "look": [
+        "8b",
+        "3b"
+      ],
       "theirs": [
         "8e8f",
         "8b8f"
@@ -74,7 +82,8 @@
       "detect": [
         "舟囲い"
       ],
-      "practise": "lesson-mukai-attack-2"
+      "practise": "lesson-mukai-attack-2",
+      "rival": "ibisha"
     },
     {
       "id": "center-gap",
@@ -194,7 +203,8 @@
         "石田流",
         "振り飛車"
       ],
-      "practise": "lesson-aifuri-basics-1"
+      "practise": "lesson-aifuri-basics-1",
+      "rival": "sankenbisha"
     },
     {
       "id": "face-off",
@@ -222,6 +232,10 @@
         "course": "mukaibisha-vs-sankenbisha",
         "ply": 18
       },
+      "look": [
+        "8b",
+        "8h"
+      ],
       "theirs": [
         "8d8e"
       ],
@@ -263,7 +277,7 @@
         "6f8d"
       ],
       "yours": [
-        "2a3c"
+        "B*3c"
       ],
       "detect": [
         "角交換"

@@ -1,5 +1,6 @@
 import { alsoMates } from '@/utils/shogi'
 import { cardKey, cardStore, importProgress, type Card } from '@/utils/srs'
+import { MINE } from '@/features/my-sheet/mySheet'
 import { hasSheet, loadSheet, recallCards, type RecallCard } from './useSheets'
 import type { Sheet } from './types'
 
@@ -10,7 +11,7 @@ const PREFIX = cardKey('sheet', '')
 const OLD_KEY = /^sheet#([^:]+):(\d+)$/
 const ready = new Map<string, Map<string, SheetReviewItem>>()
 
-export const isRight = ({ sfen, answer }: AnswerBoard, usi: string) => usi === answer || alsoMates(sfen, [answer], usi)
+export const isRight = ({ sfen, answer, also }: AnswerBoard, usi: string) => usi === answer || !!also?.includes(usi) || alsoMates(sfen, [answer], usi)
 
 export const sheetKey = (id: string, { sfen, answer }: AnswerBoard) => cardKey('sheet', `${id}:${sfen.split(' ').slice(0, 3).join(' ')}|${answer}`)
 
@@ -42,7 +43,7 @@ export async function loadSheetReview(keep: (card: Card) => boolean = () => true
       loadSheet(id).then(
         (sheet) => {
           adoptOldKeys(sheet)
-          if (ready.has(id)) return
+          if (ready.has(id) && id !== MINE) return
           const items = recallCards(sheet).map(({ card }): SheetReviewItem => ({ kind: 'sheet', key: sheetKey(id, card.board), sheet, card }))
           ready.set(id, new Map(items.map((item) => [item.key, item])))
         },

@@ -8,8 +8,8 @@ export type Report = { error: (where: string, message: string) => void; note: (w
 
 const LAST_RANKS: Partial<Record<PieceType, number>> = { [PieceType.PAWN]: 1, [PieceType.LANCE]: 1, [PieceType.KNIGHT]: 2 }
 const CROP = { min: 4, max: 6 }
-const LISTS = ['arrows', 'theirs', 'dots', 'good', 'bad'] as const
-const FIELDS = new Set<string>(['sfen', 'crop', 'flip', 'answer', ...LISTS])
+const LISTS = ['arrows', 'theirs', 'dots', 'good', 'bad', 'look'] as const
+const FIELDS = new Set<string>(['sfen', 'crop', 'flip', 'answer', 'also', ...LISTS])
 
 const isMove = (usi: string) => /^([1-9][a-i][1-9][a-i]\+?|[RBGSNLP]\*[1-9][a-i])$/.test(usi)
 const isDrop = (usi: string) => usi[1] === '*'
@@ -115,6 +115,7 @@ export function checkBoard(board: SheetBoard, texts: Text[], where: string, repo
   arrows('arrows', learner, "the learner's")
   arrows('theirs', reverseColor(learner), "the opponent's")
   const claim = tone === 'bad' ? null : mateClaim(texts)
+  if (board.also && board.answer === undefined) fail('also', 'needs an answer')
   if (board.answer === undefined) {
     const verdict = claim ? judgePicture(position, [...(board.arrows ?? []), ...(board.theirs ?? [])]) : null
     if (verdict?.level === 'note') note('sfen', verdict.message)
@@ -125,6 +126,10 @@ export function checkBoard(board: SheetBoard, texts: Text[], where: string, repo
   if (position.color !== learner)
     fail('answer', `it is the opponent's turn in the SFEN; ${board.flip ? 'with' : 'without'} flip the learner is ${board.flip ? 'w' : 'b'}`)
   if (!move || move.usi !== usi || !position.isValidMove(move)) return fail('answer', `"${usi}" is not a legal move here`)
+  for (const other of board.also ?? []) {
+    const second = isMove(other) ? position.createMoveByUSI(other) : null
+    if (!second || other === usi || !position.isValidMove(second)) fail('also', `"${other}" is not another legal move here`)
+  }
   const cut = squaresOf(usi).find((square) => !inside(square))
   if (cut) fail('answer', `${usi} touches ${cut}, which the crop cuts off`)
   if (board.arrows?.length && !board.arrows.includes(usi)) note('arrows', `the answer ${usi} is not among the arrows`)

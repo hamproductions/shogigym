@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Color, PieceType, promotedPieceType } from 'tsshogi'
 import { Box, styled } from 'styled-system/jsx'
 import { useBakedPieces } from '@/app/hooks/useBakedPieces'
+import { hasMateStar } from '@/app/modes/tsume/mateStars'
 import { PIECE_INFO } from '@/app/pieces'
 import { Marks } from '@/app/ui/SideMark'
 import { Koma, U } from '@/rendering/flatBoard'
-import { FlowChart } from './FlowChart'
-import { MiniBoard } from './MiniBoard'
+import { FlowChart, type Follow } from './FlowChart'
+import { CoverPicture } from './CoverPicture'
 import {
   BlockTitle,
   CardText,
@@ -24,7 +25,7 @@ import {
 import { useText } from './useSheets'
 import type { SheetBlock, SheetBoard, SheetCard } from './types'
 
-type Showing = { shown?: SheetBoard; onShow?: (board: SheetBoard) => void }
+type Showing = { shown?: SheetBoard; onShow?: (board: SheetBoard) => void; follow?: Follow }
 
 const PIECES: Record<string, PieceType> = {
   P: PieceType.PAWN,
@@ -67,7 +68,7 @@ function Picture({ card, shown, onShow }: { card: SheetCard } & Showing) {
     <>
       {board && (
         <Box aria-hidden="true" w="100%">
-          <MiniBoard board={board} label="" />
+          <CoverPicture board={board} label="" star={hasMateStar(board) ? 'still' : undefined} />
         </Box>
       )}
       <CardWords {...card} />
@@ -110,7 +111,7 @@ function Ladder({ items }: Extract<SheetBlock, { kind: 'ladder' }>) {
   )
 }
 
-function Flow({ start, nodes, shown, onShow }: Extract<SheetBlock, { kind: 'flow' }> & Showing) {
+function Flow({ start, nodes, shown, onShow, follow }: Extract<SheetBlock, { kind: 'flow' }> & Showing) {
   const [open, setOpen] = useState<string | null>(null)
   if (!onShow) return <FlowChart start={start} nodes={nodes} />
   const board = nodes.find(({ id }) => id === open)?.board
@@ -118,6 +119,7 @@ function Flow({ start, nodes, shown, onShow }: Extract<SheetBlock, { kind: 'flow
     <FlowChart
       start={start}
       nodes={nodes}
+      follow={follow}
       openId={board && board !== shown ? null : open}
       onOpen={(id) => {
         const next = nodes.find((node) => node.id === id)?.board
@@ -128,9 +130,9 @@ function Flow({ start, nodes, shown, onShow }: Extract<SheetBlock, { kind: 'flow
   )
 }
 
-function Block({ block, shown, onShow }: { block: SheetBlock } & Showing) {
+function Block({ block, shown, onShow, follow }: { block: SheetBlock } & Showing) {
   if (block.kind === 'ladder') return <Ladder {...block} />
-  if (block.kind === 'flow') return <Flow {...block} shown={shown} onShow={onShow} />
+  if (block.kind === 'flow') return <Flow {...block} shown={shown} onShow={onShow} follow={follow} />
   if (block.kind === 'cards')
     return (
       <PictureGrid layout={onShow ? 'screen' : 'paper'}>
@@ -159,14 +161,14 @@ function Block({ block, shown, onShow }: { block: SheetBlock } & Showing) {
   )
 }
 
-export function SheetBlocks({ blocks, shown, onShow }: { blocks: SheetBlock[] } & Showing) {
+export function SheetBlocks({ blocks, ...showing }: { blocks: SheetBlock[] } & Showing) {
   const words = useText()
   return (
     <>
       {blocks.map((block, i) => (
         <Box key={i} mt="4">
           {block.title && <BlockTitle>{words(block.title)}</BlockTitle>}
-          <Block block={block} shown={shown} onShow={onShow} />
+          <Block block={block} {...showing} />
         </Box>
       ))}
     </>

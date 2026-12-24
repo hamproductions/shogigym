@@ -1,0 +1,181 @@
+{
+  "id": "guard-the-bishop-head",
+  "order": 165,
+  "group": "start",
+  "title": {
+    "ja": "飛車の前の歩が伸びてきた",
+    "en": "They push the pawn in front of their rook"
+  },
+  "remember": {
+    "ja": "歩が五段目に来たら、角を上げるか金を寄せる",
+    "en": "Their pawn on the fifth rank? Bishop up, or gold beside it."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "来たら、すぐ守る",
+        "en": "When it comes, guard at once"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "歩が来た",
+            "en": "Here it comes"
+          },
+          "text": {
+            "ja": "次は歩をぶつけて、飛車が走ってくる。",
+            "en": "Next they trade the pawn and the rook runs in."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              9,
+              2,
+              5,
+              8
+            ],
+            "theirs": [
+              "8e8f",
+              "8b8f"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "放っておくと",
+            "en": "If you ignore it"
+          },
+          "text": {
+            "ja": "飛車が角の頭に成りこむ。角も助からない。",
+            "en": "The rook promotes right on top of your bishop."
+          },
+          "tone": "bad",
+          "board": {
+            "sfen": "lnsgkgsnl/7b1/p1ppppppp/9/9/1r5P1/P1PPPPPSP/1B5R1/LNSGKG1NL b Pp 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "theirs": [
+              "8f8g+"
+            ],
+            "bad": [
+              "8g"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "角を一つ上げる",
+            "en": "Bishop up one step"
+          },
+          "text": {
+            "ja": "角が歩のぶつかるマスを守る。飛車は来られない。",
+            "en": "The bishop guards the square where the pawns meet. The rook stays home."
+          },
+          "tone": "good",
+          "ask": {
+            "ja": "歩が来た。角を使って守ろう。",
+            "en": "The pawn is here. Guard with your bishop."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "arrows": [
+              "8h7g"
+            ],
+            "good": [
+              "8f"
+            ],
+            "answer": "8h7g"
+          }
+        },
+        {
+          "title": {
+            "ja": "金を角の横へ",
+            "en": "Gold beside the bishop"
+          },
+          "text": {
+            "ja": "自分の歩が角の道をふさいでいるときはこちら。金が角の頭を守る。",
+            "en": "Use this while your own pawn blocks the bishop. The gold guards the square in front of the bishop."
+          },
+          "tone": "good",
+          "ask": {
+            "ja": "歩が来た。金を使って守ろう。",
+            "en": "The pawn is here. Guard with a gold."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "arrows": [
+              "6i7h"
+            ],
+            "good": [
+              "8g"
+            ],
+            "answer": "6i7h"
+          }
+        },
+        {
+          "title": {
+            "ja": "飛車が来たら歩で止める",
+            "en": "Stop the rook with a pawn"
+          },
+          "text": {
+            "ja": "金が守っているから、この歩は取られない。",
+            "en": "The gold guards this pawn, so the rook cannot take it."
+          },
+          "tone": "good",
+          "ask": {
+            "ja": "飛車が来た。歩で止めよう。",
+            "en": "The rook is here. Stop it with a pawn."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/7b1/p1ppppppp/9/7P1/1r7/P1PPPPP1P/1BG4R1/LNS1KGSNL b Pp 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "arrows": [
+              "P*8g"
+            ],
+            "answer": "P*8g"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "sheet",
+      "id": "save-my-piece",
+      "label": {
+        "ja": "駒を取られそうなとき",
+        "en": "When a piece is attacked"
+      }
+    },
+    {
+      "kind": "lesson",
+      "id": "basics-opening",
+      "label": {
+        "ja": "駒を働かせて玉を守る",
+        "en": "Bring pieces out, keep the king safe"
+      }
+    }
+  ]
+}

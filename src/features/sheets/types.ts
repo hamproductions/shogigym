@@ -8,13 +8,26 @@ export type SheetBoard = {
   dots?: string[]
   good?: string[]
   bad?: string[]
+  look?: string[]
   flip?: boolean
   answer?: string
+  also?: string[]
 }
 
-export type SheetCard = { title: Text; text?: Text; board?: SheetBoard; tone?: 'good' | 'bad' }
+export type SheetCard = { title: Text; text?: Text; board?: SheetBoard; tone?: 'good' | 'bad'; ask?: Text }
 
-export type FlowNode = { id: string; kind: 'start' | 'question' | 'do' | 'stop'; text: Text; board?: SheetBoard; next: { label?: Text; to: string }[] }
+export type SheetLinkKind = 'lesson' | 'course' | 'tesuji' | 'tsume' | 'sheet'
+
+export type FlowLink = { kind: SheetLinkKind; id: string }
+
+export type FlowNode = {
+  id: string
+  kind: 'start' | 'question' | 'do' | 'stop'
+  text: Text
+  board?: SheetBoard
+  link?: FlowLink
+  next: { label?: Text; to: string }[]
+}
 
 export type SheetBlock =
   | { kind: 'cards'; title?: Text; cards: SheetCard[] }
@@ -24,7 +37,7 @@ export type SheetBlock =
 
 export type SheetGroup = 'start' | 'tactics' | 'mates' | 'castles' | 'openings'
 
-export type SheetLink = { kind: 'lesson' | 'course' | 'tesuji' | 'tsume'; id: string; label: Text }
+export type SheetLink = FlowLink & { label: Text }
 
 export type Sheet = { id: string; order: number; group: SheetGroup; title: Text; remember: Text; blocks: SheetBlock[]; links?: SheetLink[] }
 

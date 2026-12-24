@@ -28,7 +28,7 @@
       },
       {
         "ja": "歩・銀・飛車が縦に並べば完成",
-        "en": "Done when pawn, silver and rook stand in one column"
+        "en": "Done when pawn, silver and rook stand on one file"
       }
     ]
   },
@@ -71,7 +71,9 @@
         "四間飛車",
         "向かい飛車"
       ],
-      "practise": "ibisha-vs-shikenbisha--bougin"
+      "practise": "ibisha-vs-shikenbisha--bougin",
+      "learn": "lesson-taifuri-bougin-1",
+      "rival": "shikenbisha"
     },
     {
       "id": "sanken",
@@ -109,7 +111,56 @@
       "detect": [
         "三間飛車"
       ],
-      "practise": "ibisha-vs-sankenbisha--bougin"
+      "practise": "ibisha-vs-sankenbisha--bougin",
+      "learn": "lesson-taifuri-bougin-3",
+      "rival": "sankenbisha"
+    },
+    {
+      "id": "gokigen",
+      "see": {
+        "ja": "飛車が真ん中へ来て、中央の歩が伸びる",
+        "en": "Their rook goes to the center and the center pawn runs up"
+      },
+      "name": {
+        "ja": "中飛車",
+        "en": "Central Rook"
+      },
+      "coming": {
+        "ja": "中央の歩を交換して、飛車を前へ出そうとしています。角道も開くので、急に激しくなります。",
+        "en": "They want to trade the center pawn and bring the rook forward. The bishop line can open too, so the fight can get dangerous quickly."
+      },
+      "answer": {
+        "ja": "玉は一歩だけでよいので、右の銀を急いで前へ出し、伸びてきた歩を狙います。",
+        "en": "The castle can wait. Hurry the right silver forward and aim it at the advanced pawn."
+      },
+      "why": {
+        "ja": "前に出た歩は、味方から遠く、あなたの駒に近い場所にいます。伸びてきた歩は、怖がらずに狙いましょう。",
+        "en": "An advanced pawn is far from its friends and close to your pieces. Do not fear it. Treat it as a target."
+      },
+      "at": {
+        "course": "ibisha-vs-gokigen--chousoku",
+        "ply": 10
+      },
+      "look": [
+        "5b",
+        "5e"
+      ],
+      "theirs": [
+        "5e5f",
+        "5b5f"
+      ],
+      "yours": [
+        "4h3g",
+        "3g4f"
+      ],
+      "detect": [
+        "中飛車",
+        "ゴキゲン中飛車",
+        "5筋位取り中飛車"
+      ],
+      "practise": "ibisha-vs-gokigen--chousoku",
+      "learn": "lesson-taifuri-chousoku-1",
+      "rival": "gokigen"
     },
     {
       "id": "kakugawari",
@@ -149,7 +200,8 @@
         "一手損角換わり",
         "角交換"
       ],
-      "practise": "lesson-bougin-middlegame-4"
+      "practise": "lesson-bougin-middlegame-4",
+      "rival": "kakugawari"
     },
     {
       "id": "wall",
@@ -170,7 +222,7 @@
         "en": "When the pawn attacks your silver, do not retreat. Push the second-file pawn. The aim is to trade silver for silver."
       },
       "why": {
-        "ja": "固い守りは一度に破るものではなく、一枚ずつはがすものです。交換は同じ銀どうしでも、守りが一枚減った側に傷が残ります。",
+        "ja": "堅い守りは一度に破るものではなく、一枚ずつはがすものです。交換は同じ銀どうしでも、守りが一枚減った側に傷が残ります。",
         "en": "You do not smash a solid wall, you take it apart. Silver for silver looks even, but only one side has lost a guard."
       },
       "at": {
@@ -189,7 +241,9 @@
         "金矢倉",
         "銀矢倉"
       ],
-      "practise": "yagura-vs-yagura--bougin"
+      "practise": "yagura-vs-yagura--bougin",
+      "learn": "lesson-bougin-middlegame-1",
+      "rival": "yagura"
     },
     {
       "id": "edge",
@@ -199,7 +253,7 @@
       },
       "name": {
         "ja": "端歩の受け",
-        "en": "Edge pawn defence"
+        "en": "Edge pawn defense"
       },
       "coming": {
         "ja": "端へ出た銀を、歩で取る準備です。いつもの道を一手で閉じました。",
@@ -254,6 +308,10 @@
         "course": "lesson-bougin-basics-1",
         "ply": 4
       },
+      "look": [
+        "8b",
+        "8d"
+      ],
       "theirs": [
         "8d8e",
         "8e8f"
@@ -266,7 +324,8 @@
         "棒銀",
         "原始棒銀"
       ],
-      "practise": "lesson-bougin-basics-1"
+      "practise": "lesson-bougin-basics-1",
+      "rival": "bougin"
     },
     {
       "id": "quiet",
@@ -276,18 +335,18 @@
       },
       "name": {
         "ja": "受けの準備がまだ",
-        "en": "No defence yet"
+        "en": "No defense yet"
       },
       "coming": {
         "ja": "すぐの攻めはありません。時間を与えると、端の歩や銀で受けの形を作られます。",
-        "en": "Nothing is coming at once. Given time, they will add an edge pawn or a silver to the defence."
+        "en": "Nothing is coming at once. Given time, they will add an edge pawn or a silver to the defense."
       },
       "answer": {
         "ja": "銀を端へ出し、２筋の歩をぶつけます。銀を取られても、歩を成り込みます。",
         "en": "Step the silver to the edge and push the second-file pawn. Even if they take the silver, promote the pawn."
       },
       "why": {
-        "ja": "隣り合う金と角は、間に飛び込んだ駒一枚に両方をねらわれます。二つ同時に当たれば、相手は片方しか逃がせません。",
+        "ja": "隣り合う金と角は、間に飛び込んだ駒一枚に両方を狙われます。二つ同時に当たれば、相手は片方しか逃がせません。",
         "en": "A gold and bishop side by side can both be hit by one piece landing next to them. Hit two things at once and they can save only one."
       },
       "at": {
@@ -324,7 +383,7 @@
         "en": "Always retreating when the silver is attacked"
       },
       "instead": {
-        "ja": "引く前に２筋の歩をぶつけ、銀と銀の交換をねらう",
+        "ja": "引く前に２筋の歩をぶつけ、銀と銀の交換を狙う",
         "en": "Push the second-file pawn first and aim to trade silver for silver"
       },
       "because": {
@@ -346,5 +405,51 @@
         "en": "Against Ranging Rook the bishop often covers the edge, and you lose a whole silver."
       }
     }
-  ]
+  ],
+  "pocket": {
+    "order": 510,
+    "title": {
+      "ja": "棒銀の早見表",
+      "en": "Climbing Silver at a glance"
+    },
+    "remember": {
+      "ja": "歩、銀、飛車を縦に並べて、２筋を破る",
+      "en": "Pawn, silver and rook on one file. Then break through."
+    },
+    "signs": [
+      {
+        "branch": "race",
+        "title": {
+          "ja": "相手も歩を伸ばす",
+          "en": "They push their rook pawn too"
+        },
+        "text": {
+          "ja": "銀を出す前に、左の金を角の横へ上げて守る。",
+          "en": "Before the silver moves, put the left gold beside your bishop."
+        }
+      },
+      {
+        "branch": "gokigen",
+        "title": {
+          "ja": "飛車が真ん中に来た",
+          "en": "Their rook goes to the middle"
+        },
+        "text": {
+          "ja": "伸びてきた真ん中の歩を、右の銀で狙う。",
+          "en": "Hurry your right silver toward their middle pawn."
+        }
+      },
+      {
+        "branch": "shiken",
+        "title": {
+          "ja": "飛車が横へ動いた",
+          "en": "Their rook slides sideways"
+        },
+        "text": {
+          "ja": "端は角ににらまれている。３筋の歩をぶつける。",
+          "en": "Their bishop watches the edge, so stay away. Push the third-file pawn."
+        }
+      }
+    ]
+  }
 }

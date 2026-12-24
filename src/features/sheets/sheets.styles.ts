@@ -16,6 +16,7 @@ export const Remember = styled('p', {
     fontSize: 'xl',
     lineHeight: 'snug',
     textWrap: 'balance',
+    wordBreak: 'auto-phrase',
   },
 })
 

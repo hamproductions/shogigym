@@ -23,7 +23,7 @@
           "id": "take",
           "kind": "question",
           "text": {
-            "ja": "ねらってきた駒を、損せずに取れる？",
+            "ja": "狙ってきた駒を、損せずに取れる？",
             "en": "Can I take the attacker without losing out?"
           },
           "board": {
@@ -63,7 +63,7 @@
           "id": "do-take",
           "kind": "do",
           "text": {
-            "ja": "取る。駒が増えて、ねらいも消える",
+            "ja": "取る。駒が増えて、狙いも消える",
             "en": "Take it. You gain a piece and the threat is gone."
           },
           "next": []
@@ -125,10 +125,10 @@
             "en": "Can I guard it, and is it worth no more than the attacker?"
           },
           "board": {
-            "sfen": "9/7k1/6pp1/4r4/9/4S4/1PP6/2G6/1K7 b - 1",
+            "sfen": "9/7k1/3p1p1p1/4r4/9/4N4/1PP6/2G6/1K7 b - 1",
             "crop": [
               8,
-              4,
+              3,
               4,
               8
             ],
@@ -176,21 +176,16 @@
             "en": "Is it a rook, bishop or lance I can block with a pawn?"
           },
           "board": {
-            "sfen": "9/7k1/6pp1/9/4r4/9/1PP6/2G1G4/1K7 b P 1",
-            "crop": [
-              7,
-              5,
-              3,
-              9
-            ],
+            "sfen": "4k4/9/6ppp/7l1/9/9/PPPPPPP1P/6SRK/7NL b P 1",
+            "crop": [5, 3, 1, 9],
             "arrows": [
-              "P*5g"
+              "P*2e"
             ],
             "good": [
-              "5h"
+              "2h"
             ],
             "theirs": [
-              "5e5h"
+              "2d2h+"
             ]
           },
           "next": [
@@ -223,7 +218,7 @@
           "id": "bigger",
           "kind": "question",
           "text": {
-            "ja": "もっと大きい駒をねらい返せる？",
+            "ja": "もっと大きい駒を狙い返せる？",
             "en": "Can I attack something bigger instead?"
           },
           "board": {
@@ -266,8 +261,12 @@
           "id": "do-bigger",
           "kind": "do",
           "text": {
-            "ja": "ねらい返す。桂と飛車の交換なら得",
+            "ja": "狙い返す。桂と飛車の交換なら得",
             "en": "Hit back. A knight for a rook is a good trade."
+          },
+          "link": {
+            "kind": "sheet",
+            "id": "forks"
           },
           "next": []
         },
@@ -289,7 +288,7 @@
       "id": "basics-attack-defense",
       "label": {
         "ja": "攻めと受けの読み方",
-        "en": "Reading attacks and defences"
+        "en": "Reading attacks and defenses"
       }
     },
     {

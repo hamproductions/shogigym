@@ -22,6 +22,7 @@ const box = cva({
     color: 'inherit',
     '&:is(button)': { cursor: 'pointer', transition: 'background {durations.fast}', _hover: { bg: 'card.hover' } },
     '&:focus-visible': { outline: '2px solid {colors.focus}', outlineOffset: '2px' },
+    '[data-known] > &': { bg: 'success.soft' },
     '&[data-open]': { boxShadow: 'inset 3px 0 0 var(--tone), inset 0 0 0 2px {colors.accent}, {shadows.sm}' },
   },
   variants: {
@@ -42,6 +43,8 @@ const box = cva({
 export const NodeBox = styled('div', box)
 
 export const NodeButton = styled('button', box)
+
+export const Followed = styled('div', { base: { display: 'grid', alignContent: 'start', gap: '1.5', minW: '0' } })
 
 export const BoardWrap = styled('span', {
   base: { display: 'block', flex: 'none', maxW: '100%' },
@@ -102,6 +105,7 @@ export const Chip = styled('span', {
     color: 'fg.default',
     lineHeight: 'snug',
     overflowWrap: 'break-word',
+    '&[data-known]': { bg: 'success.fill', color: 'onFill' },
   },
 })
 

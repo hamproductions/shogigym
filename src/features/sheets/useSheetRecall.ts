@@ -1,16 +1,19 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { playSound } from '@/appearance/settings'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
 import type { Load } from '@/app/hooks/useModeSwitch'
+import { store, stored } from '@/app/modes/lesson/reading'
 import type { Tab } from '@/app/types'
+import type { Text } from '@/data/strategies'
 import type { BoardArrow } from '@/rendering/Board3D'
 import { colorSide, positionOf } from '@/utils/shogi'
 import { record } from '@/utils/srs'
 import { adoptOldKeys, isRight, sheetKey } from './recallReview'
 import { markKnown, sheetMarks } from './sheetMarks'
-import { loadSheet, recallCards, type RecallCard } from './useSheets'
+import { hasSheet, loadSheet, recallCards, type RecallCard } from './useSheets'
+import { tellMissing } from '@/utils/missing'
 import type { Sheet } from './types'
 
 export type RecallStatus = 'asking' | 'right' | 'wrong' | 'fixed' | 'finished'
@@ -25,9 +28,13 @@ export type RecallState = {
   starred: boolean
   hint: boolean
   wrong?: string
+  /** The right move the learner played: a second mate can differ from the answer of the card. */
+  played?: string
 }
 
 const ANSWER_GREEN = '#4f8a2a'
+const ROUND_KEY = 'joseki-practice:recall:v1'
+const ROUND_PAGE = /\/tesuji\/?$/
 
 export function useSheetRecall(session: BoardSession, { load, setTab }: { load: Load; setTab: (tab: Tab) => void }) {
   const { t, i18n } = useTranslation()
@@ -37,12 +44,21 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
   const current = state?.queue[state.at]
   const board = current?.card.board
   const active = !!board && session.mode === 'tesuji' && session.game.start === board.sfen
+  const running = active && state?.status !== 'finished' ? state?.sheet.id : undefined
+  const left = useRef<string | null>(null)
+  useEffect(() => {
+    if (ROUND_PAGE.test(location.pathname)) left.current = stored(ROUND_KEY)
+  }, [])
+  useEffect(() => {
+    if (state) store(ROUND_KEY, running ?? null)
+  }, [state, running])
   const open = active && (state?.status === 'asking' || state?.status === 'wrong')
 
   const put = ({ card }: RecallCard) => load(card.board.sfen, colorSide(positionOf(card.board.sfen).color), 'tesuji', null)
 
   const begin = (sheet: Sheet) => {
     const queue = recallCards(sheet)
+    left.current = null
     if (!queue.length) return
     adoptOldKeys(sheet)
     put(queue[0])
@@ -55,18 +71,30 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     const requested = modeNow.current
     loadSheet(id).then(
       (sheet) => token === picking.current && modeNow.current === requested && begin(sheet),
-      (error) => console.warn('cheat sheet not loaded', error),
+      (error) => {
+        left.current = null
+        tellMissing('cheat sheet', error)
+      },
     )
   }
 
-  const answered = (ok: boolean, wrong?: string) => {
+  /** After a reload the round starts again instead of a tactic. */
+  const resume = () => {
+    const id = left.current
+    if (!id || !hasSheet(id)) return false
+    start(id)
+    return true
+  }
+
+  const answered = (ok: boolean, usi?: string) => {
     if (!state || !current) return
     if (state.at < state.total) record(sheetKey(state.sheet.id, current.card.board), ok)
     playSound(ok ? 'right' : 'wrong')
     setState({
       ...state,
       status: ok ? 'right' : 'wrong',
-      wrong,
+      wrong: ok ? undefined : usi,
+      played: ok ? usi : undefined,
       queue: ok ? state.queue : [...state.queue, current],
       missed: ok || state.missed.includes(current) ? state.missed : [...state.missed, current],
     })
@@ -81,10 +109,10 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     const ok = isRight(board, usi)
     if (ok) session.play(usi)
     else session.setSelection(null)
-    if (state.status === 'asking') answered(ok, ok ? undefined : usi)
+    if (state.status === 'asking') answered(ok, usi)
     else {
       playSound(ok ? 'right' : 'wrong')
-      if (ok) setState({ ...state, status: 'fixed' })
+      if (ok) setState({ ...state, status: 'fixed', played: usi })
     }
     return true
   }
@@ -98,11 +126,12 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
       return setState({ ...state, status: 'finished' })
     }
     put(following)
-    setState({ ...state, at: state.at + 1, status: 'asking', hint: false, wrong: undefined })
+    setState({ ...state, at: state.at + 1, status: 'asking', hint: false, wrong: undefined, played: undefined })
   }
 
   const arrows: BoardArrow[] = active && state?.status === 'wrong' && session.cursor === 0 ? [{ usi: board.answer, color: ANSWER_GREEN }] : []
-  const title = state ? t('sheets.recallTitle', { title: i18n.language === 'ja' ? state.sheet.title.ja : state.sheet.title.en }) : ''
+  const say = (text: Text) => (i18n.language === 'ja' ? text.ja : text.en)
+  const title = state ? t('sheets.recallTitle', { title: say(state.sheet.title) }) : ''
 
   return {
     state,
@@ -111,11 +140,18 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     hidesAnswer: active && state?.status === 'asking',
     arrows,
     title,
-    instruction: () => (state?.status === 'asking' ? t('sheets.prompt') : t('sheets.promptNext')),
+    instruction: () => {
+      if (state?.status === 'right' || state?.status === 'fixed') return t('sheets.promptNext')
+      const ask = current?.card.ask
+      return ask ? say(ask) : t('sheets.prompt')
+    },
     start,
+    resume,
     restart: () => state && begin(state.sheet),
     stop: () => {
       picking.current++
+      left.current = null
+      store(ROUND_KEY, null)
       setState(null)
     },
     hint: () => state && setState({ ...state, hint: true }),

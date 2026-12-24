@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Text } from '@/data/strategies'
 import { localizeEnglish } from '@/utils/notation'
+import { MINE, mySheet } from '@/features/my-sheet/mySheet'
 import type { Sheet, SheetBoard, SheetCard, SheetEntry } from './types'
 
 const INDEX = 'index'
@@ -54,11 +55,13 @@ export function useText() {
   return (value: Text) => (i18n.language === 'ja' ? value.ja : value.en)
 }
 
-export const hasSheet = (id: string) => `../../data/sheets/${id}.json` in files
+export const hasSheet = (id: string) => id === MINE || `../../data/sheets/${id}.json` in files
 
-export const loadSheet = (id: string) => load<Sheet>(id)
+export const loadSheet = (id: string) => (id === MINE ? Promise.resolve(mySheet()) : load<Sheet>(id))
 
 export const useSheet = (id: string) => useLoaded<Sheet>(id)
+
+export const loadSheetIndex = () => load<SheetEntry[]>(INDEX)
 
 export const useSheetIndex = () => useLoaded<SheetEntry[]>(INDEX)
 

@@ -1,7 +1,14 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { Color, InitialPositionSFEN, PieceType, Position, Square } from 'tsshogi'
 import { STRATEGY_PAGES } from '../../src/data/curriculum'
+import { COURSE_SIDES } from '../../src/data/strategies'
+import { strategiesAt } from '../../src/utils/catalog'
+import { looksLike } from '../../src/utils/planSigns'
+import type { Side } from '../../src/utils/shogi'
 import { formationTagsAt, loadFormations } from '../../src/utils/formationTags'
+import { checkArrows, checkSign } from './plan-pictures'
+import { runOf, type Course, type Node } from './plan-runs'
+import type { Pocket } from './pocket-sheets'
 import type { Text } from './unit'
 
 type At = { course: string; ply: number }
@@ -15,8 +22,15 @@ type Branch = {
   at: At
   theirs: string[]
   yours: string[]
+  look?: string[] | 'camp'
   detect: string[]
   practise: string
+  /** The lesson chapter that explains the branch, where `practise` is a drill. */
+  learn?: string
+  /** The strategy the opponent plays in a whole game against this branch. */
+  rival?: string
+  /** False where the answer of the chart is not good enough at the moment to ask for it. */
+  quiz?: false
 }
 type Plan = {
   id: string
@@ -25,9 +39,8 @@ type Plan = {
   build: { at: At; steps: Text[] }
   branches: Branch[]
   mistakes: { do: Text; instead: Text; because: Text }[]
+  pocket?: Pocket
 }
-type Node = { sfen: string; branches: { usi: string; kind: string; child?: Node }[] }
-type Course = { id: string; mySide: string; userSide?: string; myStrategy: string; root: Node }
 
 const IN = 'data/plans'
 const OUT = 'src/data/plans'
@@ -40,6 +53,7 @@ for (const dir of ['src/data/joseki', 'src/data/lessons'])
     const data = JSON.parse(readFileSync(`${dir}/${file}`, 'utf8'))
     for (const course of (data.courses ?? [data]) as Course[]) courses.set(course.id, course)
   }
+const playedBy = (strategy: string, side: Side) => Object.keys(COURSE_SIDES).some((course) => strategiesAt(course, side).includes(strategy))
 const formations = readFileSync('src/data/formations.json', 'utf8')
 
 const errors: string[] = []
@@ -68,19 +82,6 @@ function place({ course: id, ply }: At, where: string) {
     return undefined
   }
   return { position: { sfen: node.sfen, side: course.userSide ?? course.mySide }, moves }
-}
-
-function arrows(moves: string[], position: { sfen: string; side: string }, mine: boolean, where: string) {
-  const board = Position.newBySFEN(position.sfen)!.board
-  const owner = (position.side === 'sente') === mine ? Color.BLACK : Color.WHITE
-  const reached = new Set<string>()
-  for (const usi of moves) {
-    const from = usi.slice(0, 2)
-    if (!Square.newByUSI(from) || !Square.newByUSI(usi.slice(2, 4))) fail(where, `bad arrow ${usi}`)
-    else if (!reached.has(from) && board.at(Square.newByUSI(from)!)?.color !== owner)
-      fail(where, `arrow ${usi} does not start on ${mine ? 'your' : 'their'} piece`)
-    reached.add(usi.slice(2, 4))
-  }
 }
 
 const HOME = Position.newBySFEN(InitialPositionSFEN.STANDARD)!.board
@@ -165,6 +166,7 @@ await loadFormations()
 if (existsSync(OUT)) rmSync(OUT, { recursive: true })
 mkdirSync(OUT, { recursive: true })
 let branches = 0
+let asked = 0
 for (const file of readdirSync(IN).filter((name) => name.endsWith('.json'))) {
   const plan = JSON.parse(readFileSync(`${IN}/${file}`, 'utf8')) as Plan
   if (file !== `${plan.id}.json`) fail(file, 'id must match the file name')
@@ -175,28 +177,35 @@ for (const file of readdirSync(IN).filter((name) => name.endsWith('.json'))) {
   if (plan.branches.length < 4 || plan.branches.length > 9) fail(plan.id, `${plan.branches.length} branches; use 4 to 9`)
   if (plan.branches.at(-1)?.detect.length) fail(plan.id, 'the last branch is the "nothing special" case and detects nothing')
   if (plan.mistakes.length < 2 || plan.mistakes.length > 4) fail(plan.id, 'needs 2 to 4 mistakes')
+  for (const { branch } of plan.pocket?.signs ?? []) if (!plan.branches.some(({ id }) => id === branch)) fail(`${plan.id} pocket`, `no branch ${branch}`)
   plan.mistakes.forEach((mistake, i) => {
     const where = `${plan.id} mistake ${i + 1}`
     text(mistake.do, where, { ja: 40, en: 90 })
     text(mistake.instead, `${where} instead`, { ja: 40, en: 90 })
     text(mistake.because, where)
   })
+  const { pocket: _pocket, ...told } = plan
   const built = {
-    ...plan,
+    ...told,
     build: { steps: plan.build.steps, ...place(plan.build.at, `${plan.id} build`)?.position },
-    branches: plan.branches.map(({ at, ...branch }) => {
+    branches: plan.branches.map(({ at, quiz: _quiz, ...branch }) => {
       const where = `${plan.id} ${branch.id}`
       text(branch.see, `${where} see`, { ja: 40, en: 90 })
       text(branch.name, `${where} name`, { ja: 20, en: 50 })
       for (const key of ['coming', 'answer', 'why'] as const) text(branch[key], `${where} ${key}`)
       if (!courses.has(branch.practise)) fail(where, `unknown course ${branch.practise}`)
+      if (branch.learn && !branch.learn.startsWith('lesson-')) fail(where, `${branch.learn} is no lesson`)
+      if (branch.learn && !courses.has(branch.learn)) fail(where, `unknown lesson ${branch.learn}`)
       for (const name of branch.detect) if (!formations.includes(`"${name}"`)) fail(where, `unknown formation ${name}`)
       const { position, moves } = place(at, where) ?? {}
       if (position) {
-        arrows(branch.theirs, position, false, where)
-        arrows(branch.yours, position, true, where)
+        const report = (message: string) => fail(where, message)
+        checkArrows(branch, position, report)
+        checkSign({ ...branch, ...position }, report)
       }
       if (!branch.yours.length) fail(where, 'show your answer with at least one arrow')
+      if (branch.rival && position && !playedBy(branch.rival, position.side === 'sente' ? 'gote' : 'sente'))
+        fail(where, `the opponent cannot play ${branch.rival} on that side`)
       return { ...branch, ...position, lead: at.course === branch.practise ? moves : undefined }
     }),
   }
@@ -205,10 +214,20 @@ for (const file of readdirSync(IN).filter((name) => name.endsWith('.json'))) {
     const sign = sfen && side ? signOf(plan, branch, { sfen, side }) : undefined
     if (sign) Object.assign(built.branches[i], { sign })
   })
+  plan.branches.forEach(({ at, practise, quiz }, i) => {
+    const branch = built.branches[i]
+    const { sfen, side } = branch as { sfen?: string; side?: Side }
+    if (!sfen || !side || quiz === false) return
+    const showsSign = (now: string) => looksLike({ ...branch, sfen, side }, now, side)
+    const run = runOf([at, { course: practise, ply: 0 }], { side, yours: branch.yours, showsSign }, courses)
+    if (!run) return
+    Object.assign(branch, { run })
+    asked++
+  })
   branches += built.branches.length
   writeFileSync(`${OUT}/${plan.id}.json`, JSON.stringify(built))
 }
-console.log(`${readdirSync(OUT).length} plans, ${branches} branches, ${errors.length} errors`)
+console.log(`${readdirSync(OUT).length} plans, ${branches} branches, ${asked} to recognise, ${errors.length} errors`)
 if (errors.length) {
   console.log(errors.join('\n'))
   process.exit(1)

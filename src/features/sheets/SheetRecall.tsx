@@ -23,7 +23,7 @@ function Verdict({ state }: { state: RecallState }) {
             ? [state.wrong && t('sheets.wrong', { move: moveText(sfen, state.wrong) }), t('sheets.answerIs', { move: moveText(sfen, answer) })]
                 .filter(Boolean)
                 .join(' ')
-            : `✓ ${t(state.status === 'fixed' ? 'sheets.fixed' : 'sheets.right')}: ${moveText(sfen, answer)}`}
+            : `✓ ${t(state.status === 'fixed' ? 'sheets.fixed' : 'sheets.right')}: ${moveText(sfen, state.played ?? answer)}`}
         </Marks>
       </Result>
       <Card tone={wrong ? null : 'good'} mt="3">
@@ -57,7 +57,9 @@ export function SheetRecall({ recall, onBack }: { recall: SheetRecaller; onBack:
           {state.at < state.total ? t('sheets.progress', { at: state.at + 1, total: state.total }) : t('sheets.again')}
         </styled.span>
       </Flex>
-      <TaskText>{t('sheets.prompt')}</TaskText>
+      <TaskText>
+        <Marks>{recall.instruction()}</Marks>
+      </TaskText>
       <div aria-live="polite">
         {asking && state.hint && (
           <Note mt="3" mb="0">

@@ -3,11 +3,13 @@ import { Box } from 'styled-system/jsx'
 import { Muted } from '@/app/panels/panels.styles'
 import { Button } from '@/app/ui/Button'
 
-export function SheetStatus({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
+type SheetStatusProps = { failed: boolean; onRetry: () => void; failure?: string }
+
+export function SheetStatus({ failed, onRetry, failure }: SheetStatusProps) {
   const { t } = useTranslation()
   return (
     <Box role="status">
-      <Muted>{t(failed ? 'sheets.failed' : 'sheets.loading')}</Muted>
+      <Muted>{failed ? (failure ?? t('sheets.failed')) : t('sheets.loading')}</Muted>
       {failed && (
         <Button minH="11" onClick={onRetry}>
           {t('sheets.retry')}

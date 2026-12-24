@@ -1,0 +1,269 @@
+{
+  "id": "read-a-move",
+  "order": 155,
+  "group": "start",
+  "title": {
+    "ja": "指し手の読み方",
+    "en": "How to read a move"
+  },
+  "remember": {
+    "ja": "だれが、どこへ、何を。最後の字は動き方",
+    "en": "Who, where, what. The last sign says how."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "だれが、どこへ、何を",
+        "en": "Who, where, what"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "☗７六歩",
+            "en": "☗７六歩"
+          },
+          "text": {
+            "ja": "☗は先手。７筋の六段目へ、歩。",
+            "en": "☗ is the first player. To file 7, rank 六 (6), the pawn 歩."
+          },
+          "ask": {
+            "ja": "☗７六歩を盤で指そう。",
+            "en": "Play ☗７六歩 on the board."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "arrows": [
+              "7g7f"
+            ],
+            "answer": "7g7f"
+          }
+        },
+        {
+          "title": {
+            "ja": "☖３四歩",
+            "en": "☖３四歩"
+          },
+          "text": {
+            "ja": "☖は後手。上にいる相手の手。",
+            "en": "☖ is the second player, at the top of the board."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 1",
+            "crop": [
+              5,
+              1,
+              1,
+              5
+            ],
+            "theirs": [
+              "3c3d"
+            ]
+          }
+        },
+        {
+          "title": {
+            "ja": "☗同歩",
+            "en": "☗同歩"
+          },
+          "text": {
+            "ja": "「同（どう）」は、相手がいま駒を動かしたマス。そこの駒を取る。",
+            "en": "同 means “same”: take on the square they just moved to."
+          },
+          "ask": {
+            "ja": "相手はいま☖８六歩と指しました。☗同歩を指そう。",
+            "en": "They just played ☖８六歩. Play ☗同歩."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/9/1p5P1/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
+            "crop": [
+              9,
+              5,
+              5,
+              9
+            ],
+            "good": [
+              "8f"
+            ],
+            "arrows": [
+              "8g8f"
+            ],
+            "answer": "8g8f"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "最後の字",
+        "en": "The last sign"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "☗５五銀打",
+            "en": "☗５五銀打"
+          },
+          "text": {
+            "ja": "「打（うつ）」は、持ち駒を打つ手。盤の銀は動かさない。",
+            "en": "打: drop a piece from your hand. The silver on the board stays."
+          },
+          "ask": {
+            "ja": "☗５五銀打を盤で指そう。",
+            "en": "Play ☗５五銀打 on the board."
+          },
+          "board": {
+            "sfen": "7k1/9/9/3p5/9/3S5/9/9/1K7 b S 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "arrows": [
+              "S*5e"
+            ],
+            "answer": "S*5e"
+          }
+        },
+        {
+          "title": {
+            "ja": "☗２三飛成",
+            "en": "☗２三飛成"
+          },
+          "text": {
+            "ja": "「成（なる）」は、裏返して強くする手。",
+            "en": "成: turn the piece over. It becomes stronger."
+          },
+          "ask": {
+            "ja": "☗２三飛成を盤で指そう。",
+            "en": "Play ☗２三飛成 on the board."
+          },
+          "board": {
+            "sfen": "5k3/4g4/5pp2/9/9/7R1/9/9/1K7 b - 1",
+            "crop": [
+              5,
+              2,
+              1,
+              6
+            ],
+            "arrows": [
+              "2f2c+"
+            ],
+            "answer": "2f2c+"
+          }
+        },
+        {
+          "title": {
+            "ja": "☗４三桂不成",
+            "en": "☗４三桂不成"
+          },
+          "text": {
+            "ja": "「不成（ならず）」は、裏返さない手。桂のままなら王手で両取り。",
+            "en": "不成: do not turn it over. As a knight it gives check and hits the rook."
+          },
+          "ask": {
+            "ja": "☗４三桂不成を盤で指そう。",
+            "en": "Play ☗４三桂不成 on the board."
+          },
+          "board": {
+            "sfen": "4k1r2/9/3p5/9/4N4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "5e4c"
+            ],
+            "good": [
+              "5a",
+              "3a"
+            ],
+            "answer": "5e4c"
+          }
+        },
+        {
+          "title": {
+            "ja": "☗５八金右",
+            "en": "☗５八金右"
+          },
+          "text": {
+            "ja": "そこへ行ける金が二枚あるとき。「右」は、右にいる金。",
+            "en": "Two golds could go there. 右 is the one on the right."
+          },
+          "ask": {
+            "ja": "☗５八金右を盤で指そう。",
+            "en": "Play ☗５八金右 on the board."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              7,
+              5,
+              3,
+              9
+            ],
+            "arrows": [
+              "4i5h"
+            ],
+            "answer": "4i5h"
+          }
+        },
+        {
+          "title": {
+            "ja": "☗５八金左",
+            "en": "☗５八金左"
+          },
+          "text": {
+            "ja": "「左」は、左にいる金。",
+            "en": "左 is the one on the left."
+          },
+          "ask": {
+            "ja": "☗５八金左を盤で指そう。",
+            "en": "Play ☗５八金左 on the board."
+          },
+          "board": {
+            "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+            "crop": [
+              7,
+              5,
+              3,
+              9
+            ],
+            "arrows": [
+              "6i5h"
+            ],
+            "answer": "6i5h"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "sheet",
+      "id": "reading-the-board",
+      "label": {
+        "ja": "盤の読み方",
+        "en": "Reading the board"
+      }
+    },
+    {
+      "kind": "lesson",
+      "id": "rules-moves",
+      "label": {
+        "ja": "駒の動き",
+        "en": "How the pieces move"
+      }
+    }
+  ]
+}

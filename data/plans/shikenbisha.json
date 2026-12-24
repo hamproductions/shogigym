@@ -9,12 +9,12 @@
     "en": "Every piece they send at you has left a hole behind it. Aim your counterattack at the hole."
   },
   "build": {
-    "at": { "course": "shikenbisha-vs-anaguma--sabaki", "ply": 19 },
+    "at": { "course": "shikenbisha-vs-ibisha--sente", "ply": 19 },
     "steps": [
       { "ja": "角道を止めて、角の交換を防ぐ", "en": "Close the bishop line so bishops cannot be traded" },
       { "ja": "飛車を左から４つ目の筋へ振る", "en": "Swing the rook to the fourth file from the left" },
       { "ja": "玉を飛車がいた側へ３歩ほど運ぶ", "en": "Walk the king to the side the rook left" },
-      { "ja": "銀を玉の横へ上げて美濃囲い", "en": "Put a silver beside the king: the Mino castle" }
+      { "ja": "銀を玉の横へ、左の金を寄せて美濃囲い", "en": "Silver beside the king, left gold closer: the Mino castle" }
     ]
   },
   "branches": [
@@ -23,13 +23,15 @@
       "see": { "ja": "銀が飛車の前をまっすぐ上がってくる", "en": "A silver climbs straight up in front of their rook" },
       "name": { "ja": "棒銀", "en": "Climbing Silver" },
       "coming": { "ja": "銀と飛車を重ねて、あなたの角の頭を破ろうとしています。", "en": "Silver and rook line up to break through above your bishop." },
-      "answer": { "ja": "銀が端へ寄った瞬間に、飛車の前の歩を突いて角道を開きます。", "en": "The moment the silver steps aside, push the pawn in front of your rook and open the bishop line." },
+      "answer": { "ja": "銀が前へ出てきたら、飛車の前の歩を突いて角道を開きます。", "en": "When the silver comes forward, push the pawn in front of your rook and open the bishop line." },
       "why": { "ja": "銀が一枚端に行くと、中央と玉の守りは一枚減ります。攻められている側で頑張るより、薄くなった側で戦うほうが得です。", "en": "A silver at the edge is a silver missing from the center and the king. Do not fight where they are strong; open the side they left." },
       "at": { "course": "shikenbisha-vs-bougin--sente", "ply": 14 },
       "theirs": ["8c8d", "8d9e"],
       "yours": ["6f6e"],
       "detect": ["棒銀", "原始棒銀", "速攻棒銀"],
-      "practise": "shikenbisha-vs-bougin--sente"
+      "practise": "shikenbisha-vs-bougin--sente",
+      "learn": "lesson-shiken-basics-5",
+      "rival": "bougin"
     },
     {
       "id": "migishiken",
@@ -38,11 +40,14 @@
       "coming": { "ja": "飛車・銀・角・桂を一か所に集めて、あなたの飛車の前の歩を狙います。", "en": "Rook, silver, bishop and knight will all pile onto the pawn in front of your rook." },
       "answer": { "ja": "慌てて歩を突かず、銀と金を近づけて同じ場所を守ります。", "en": "Do not push that pawn. Bring a silver and a gold close and guard the same spot." },
       "why": { "ja": "攻めの成否は数で決まります。狙われたマスの攻め駒と守り駒を数え、同じ数なら守れます。後ろの飛車も一枚です。", "en": "An attack on one square is arithmetic. Count attackers and defenders: if the numbers are equal, you hold. Your rook behind the pawn counts too." },
-      "at": { "course": "shikenbisha-vs-migishiken--sente", "ply": 7 },
+      "at": { "course": "shikenbisha-vs-migishiken--sente", "ply": 8 },
+      "look": ["6b", "6h"],
       "theirs": ["6d6e"],
-      "yours": ["7i7h", "4i5h"],
+      "yours": ["7i7h", "6i5h"],
       "detect": ["右四間飛車", "右四間飛車急戦", "右四間飛車左美濃"],
-      "practise": "shikenbisha-vs-migishiken--sente"
+      "practise": "shikenbisha-vs-migishiken--sente",
+      "learn": "lesson-shiken-vs-migishiken-1",
+      "rival": "migishiken"
     },
     {
       "id": "kyusen",
@@ -52,23 +57,28 @@
       "answer": { "ja": "銀を飛車の上に置いて受け、相手の銀が前へ出たら飛車の前の歩を突きます。", "en": "Set your silver above the rook. When their silver steps forward, push the pawn in front of your rook." },
       "why": { "ja": "早い攻めは、受け止められると囲いの薄さが残ります。駒がぶつかるまで玉を固めておけば、同じ交換でも得をするのはあなたです。", "en": "A fast attack that stalls leaves a weak king behind. With your king already safe, even trades favor you." },
       "at": { "course": "shikenbisha-vs-funa-kyusen--1", "ply": 18 },
+      "look": ["3b", "5c"],
       "theirs": ["5c4d", "5d5e"],
       "yours": ["7h6g", "6f6e"],
       "detect": ["急戦", "▲4五歩早仕掛け", "▲4六銀左急戦", "▲4六銀右急戦", "鷺宮定跡", "山田定跡"],
-      "practise": "shikenbisha-vs-funa-kyusen--1"
+      "practise": "shikenbisha-vs-funa-kyusen--1",
+      "learn": "lesson-shiken-patterns-3",
+      "rival": "funa-kyusen"
     },
     {
       "id": "anaguma",
       "see": { "ja": "香を一つ上げて、玉が隅へ向かう", "en": "The lance steps up and the king walks into the corner" },
       "name": { "ja": "居飛車穴熊", "en": "Static Rook Anaguma" },
-      "coming": { "ja": "玉を隅に入れて銀で蓋をします。完成すると、簡単には詰まない固さになります。", "en": "King in the corner, silver as the lid. Once finished, it is very hard to mate." },
-      "answer": { "ja": "蓋が閉まる前後に、飛車の前の歩をぶつけて飛車と角を働かせます。", "en": "Around the time the lid closes, trade the pawn in front of your rook and get rook and bishop moving." },
-      "why": { "ja": "固さ比べでは勝てない相手には、速さで勝負します。囲いに手をかけている間、相手の攻め駒はほとんど動いていません。", "en": "If you cannot win on safety, win on speed. While they spend moves on the castle, their attackers are still at home." },
+      "coming": { "ja": "玉を隅に入れて銀でふたをします。完成すると、簡単には詰まない堅さになります。", "en": "King in the corner, silver as the lid. Once finished, it is very hard to mate." },
+      "answer": { "ja": "ふたが閉まる前後に、飛車の前の歩をぶつけて飛車と角を働かせます。", "en": "Around the time the lid closes, trade the pawn in front of your rook and get rook and bishop moving." },
+      "why": { "ja": "堅さ比べでは勝てない相手には、速さで勝負します。囲いに手をかけている間、相手の攻め駒はほとんど動いていません。", "en": "If you cannot win on safety, win on speed. While they spend moves on the castle, their attackers are still at home." },
       "at": { "course": "shikenbisha-vs-anaguma--sabaki", "ply": 16 },
       "theirs": ["2b1a", "3a2b"],
       "yours": ["6f6e", "6h6e"],
       "detect": ["居飛車穴熊", "穴熊", "松尾流穴熊", "対振り持久戦"],
-      "practise": "shikenbisha-vs-anaguma--sabaki"
+      "practise": "shikenbisha-vs-anaguma--sabaki",
+      "learn": "lesson-shiken-vs-anaguma-1",
+      "rival": "ibisha-anaguma"
     },
     {
       "id": "hidarimino",
@@ -76,12 +86,15 @@
       "name": { "ja": "左美濃", "en": "Left Mino" },
       "coming": { "ja": "横からの攻めに強い形を作り、じっくり攻める準備をします。", "en": "A castle that is strong against attacks from the side, then a slow build-up." },
       "answer": { "ja": "飛車を玉に近い筋へ振り直し、上から歩で圧力をかけます。", "en": "Shift your rook to a file near their king and press from above with pawns." },
-      "why": { "ja": "どの囲いにも弱い向きがあります。美濃は横に強く、上に弱い。固い側ではなく、弱い側から攻めます。", "en": "Every castle has a weak direction. Mino is strong from the side and weak from above, so attack from above." },
+      "why": { "ja": "どの囲いにも弱い向きがあります。美濃は横に強く、上に弱い。堅い側ではなく、弱い側から攻めます。", "en": "Every castle has a weak direction. Mino is strong from the side and weak from above, so attack from above." },
       "at": { "course": "shikenbisha-vs-hidarimino--1", "ply": 18 },
+      "look": ["2b", "3b"],
       "theirs": ["4c4d"],
       "yours": ["4g4f", "6h4h"],
       "detect": ["左美濃", "天守閣美濃"],
-      "practise": "shikenbisha-vs-hidarimino--1"
+      "practise": "shikenbisha-vs-hidarimino--1",
+      "learn": "lesson-shiken-vs-anaguma-4",
+      "rival": "hidarimino"
     },
     {
       "id": "aifuri",
@@ -89,12 +102,15 @@
       "name": { "ja": "相振り飛車", "en": "Double Ranging Rook" },
       "coming": { "ja": "相手の飛車が、いつもの囲い場所の正面に来ます。", "en": "Their rook now points at the place where your king usually hides." },
       "answer": { "ja": "玉を急いで動かさず、相手の玉が囲う側にある、角の前の歩を先に伸ばします。", "en": "Do not rush the king. First advance the pawn in front of your bishop, on the side where their king will castle." },
-      "why": { "ja": "どちらの飛車が先に敵玉の正面に立つかの勝負です。囲う前に、相手の飛車がどの筋を向いているかを見ます。", "en": "The race is about whose rook reaches the file in front of the enemy king first. Before castling, check which file their rook points at." },
+      "why": { "ja": "どちらの飛車が先に相手の玉の正面に立つかの勝負です。囲う前に、相手の飛車がどの筋を向いているかを見ます。", "en": "The race is about whose rook reaches the file in front of the enemy king first. Before castling, check which file their rook points at." },
       "at": { "course": "shikenbisha-vs-aifuri--nishikawa", "ply": 4 },
+      "look": ["3b"],
       "theirs": ["3d3e"],
       "yours": ["8f8e"],
       "detect": ["三間飛車", "四間飛車", "中飛車", "向かい飛車", "振り飛車"],
-      "practise": "shikenbisha-vs-aifuri--nishikawa"
+      "practise": "shikenbisha-vs-aifuri--nishikawa",
+      "learn": "lesson-aifuri-basics-1",
+      "rival": "sankenbisha"
     },
     {
       "id": "quiet",
@@ -105,7 +121,7 @@
       "why": { "ja": "やることが分からないときは、一番働いていない駒を動かします。強い人の「待つ手」は、たいてい駒の改善です。", "en": "When you do not know what to do, improve your laziest piece. Most strong waiting moves are exactly that." },
       "at": { "course": "shikenbisha-vs-anaguma--sabaki", "ply": 14 },
       "theirs": [],
-      "yours": ["4i5h", "7h6g"],
+      "yours": ["6i5h", "7h6g"],
       "detect": [],
       "practise": "lesson-shiken-basics-1"
     }
@@ -126,5 +142,15 @@
       "instead": { "ja": "相手の銀がいなくなった側で、歩を突いて反撃する", "en": "Counter with a pawn push on the side their silver has left" },
       "because": { "ja": "受けるだけでは、いつか足りなくなります。反対側の反撃とセットで考えます。", "en": "Pure defense runs out sooner or later. Always pair it with a counterattack on the other side." }
     }
-  ]
+  ],
+  "pocket": {
+    "order": 530,
+    "title": { "ja": "四間飛車の早見表", "en": "Fourth File Rook at a glance" },
+    "remember": { "ja": "まず美濃囲い。攻めて来たら飛車の前の歩", "en": "Mino castle first. They attack? Push the pawn in front of your rook." },
+    "signs": [
+      { "branch": "bougin", "title": { "ja": "銀がまっすぐ来る", "en": "A silver climbs straight up" }, "text": { "ja": "飛車の前の歩を突く。角の道も開く。", "en": "Push the pawn in front of your rook. It opens your bishop line too." } },
+      { "branch": "migishiken", "title": { "ja": "飛車が正面に来た", "en": "Their rook faces yours" }, "text": { "ja": "歩は突かない。銀と金を近づけて守る。", "en": "Do not push that pawn. Bring a silver and a gold close to it." } },
+      { "branch": "anaguma", "title": { "ja": "玉が隅へ向かう", "en": "The king walks to the corner" }, "text": { "ja": "ふたが閉まるころに、飛車の前の歩をぶつける。", "en": "Around the time the lid closes, push the pawn in front of your rook." } }
+    ]
+  }
 }

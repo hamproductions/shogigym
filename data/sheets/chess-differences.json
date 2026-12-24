@@ -1,0 +1,196 @@
+{
+  "id": "chess-differences",
+  "order": 105,
+  "group": "start",
+  "title": {
+    "ja": "チェスとの違い",
+    "en": "You know chess? Five things that differ"
+  },
+  "remember": {
+    "ja": "取った駒は使える。奥の三段で成る",
+    "en": "What you take, you can drop. Promotion starts three rows from the end."
+  },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": {
+        "ja": "ここが違う",
+        "en": "What is different"
+      },
+      "cards": [
+        {
+          "title": {
+            "ja": "歩はまっすぐ取る",
+            "en": "Pawns take straight ahead"
+          },
+          "text": {
+            "ja": "進むのも取るのも、すぐ前。斜めの駒は取れない。",
+            "en": "A pawn moves and takes straight ahead. It cannot take diagonally."
+          },
+          "board": {
+            "sfen": "7k1/9/9/3psp3/4P4/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "arrows": [
+              "5e5d"
+            ],
+            "bad": [
+              "4d",
+              "6d"
+            ],
+            "answer": "5e5d"
+          },
+          "ask": {
+            "ja": "あなたの歩で、銀を取ろう。",
+            "en": "Take the silver (銀) with your pawn."
+          }
+        },
+        {
+          "title": {
+            "ja": "歩はいつも一マス",
+            "en": "No double step"
+          },
+          "text": {
+            "ja": "最初の一手でも一マスだけ。ここでは、下がれない桂を狙う。",
+            "en": "Always one square, even on its first move. Here it attacks a knight that cannot step back."
+          },
+          "board": {
+            "sfen": "7k1/9/9/9/4n4/9/4P4/4G4/1K7 b - 1",
+            "crop": [
+              7,
+              4,
+              3,
+              8
+            ],
+            "arrows": [
+              "5g5f"
+            ],
+            "answer": "5g5f"
+          },
+          "ask": {
+            "ja": "歩を進めて、桂を狙おう。",
+            "en": "Move the pawn and attack the knight (桂)."
+          }
+        },
+        {
+          "title": {
+            "ja": "桂は前にだけ跳ぶ",
+            "en": "Knights jump only forward"
+          },
+          "text": {
+            "ja": "行けるのは二つ前の左右だけ。横や後ろへは跳べない。",
+            "en": "Two ahead and one to the side, nothing else. It never goes sideways or back."
+          },
+          "board": {
+            "sfen": "7k1/9/9/3r5/2g6/4N4/6g2/9/1K7 b - 1",
+            "crop": [
+              7,
+              3,
+              3,
+              7
+            ],
+            "arrows": [
+              "5f6d"
+            ],
+            "dots": [
+              "4d"
+            ],
+            "bad": [
+              "7e",
+              "3g"
+            ],
+            "answer": "5f6d"
+          },
+          "ask": {
+            "ja": "桂で取れる駒は一枚だけ。取ろう。",
+            "en": "Your knight can take just one piece. Take it."
+          }
+        },
+        {
+          "title": {
+            "ja": "取った駒を使える",
+            "en": "Captured pieces come back"
+          },
+          "text": {
+            "ja": "動かす代わりに、空いたマスへ打てる。これで詰み。",
+            "en": "Instead of moving, drop one on an empty square. Here that is checkmate."
+          },
+          "board": {
+            "sfen": "4k4/9/4P4/9/9/9/9/9/1K7 b G 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "G*5b"
+            ],
+            "answer": "G*5b"
+          },
+          "ask": {
+            "ja": "持ち駒の金を打って、詰ませよう。",
+            "en": "Drop your gold (金) for checkmate."
+          }
+        },
+        {
+          "title": {
+            "ja": "奥の三段で成れる",
+            "en": "Promote in the last three rows"
+          },
+          "text": {
+            "ja": "金と玉のほかは、どの駒も成れる。歩は金の動きになる。",
+            "en": "Every piece but gold and king can promote. A pawn then moves like a gold."
+          },
+          "board": {
+            "sfen": "7k1/9/4s4/4P4/9/9/9/9/1K7 b - 1",
+            "crop": [
+              7,
+              1,
+              3,
+              5
+            ],
+            "arrows": [
+              "5d5c+"
+            ],
+            "answer": "5d5c+"
+          },
+          "ask": {
+            "ja": "歩で取りながら成ろう。",
+            "en": "Take with your pawn and promote."
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "sheet",
+      "id": "piece-moves",
+      "label": {
+        "ja": "駒の動き",
+        "en": "How the pieces move"
+      }
+    },
+    {
+      "kind": "lesson",
+      "id": "rules-moves",
+      "label": {
+        "ja": "駒の動きのレッスン",
+        "en": "Lesson: learn each piece by moving it"
+      }
+    },
+    {
+      "kind": "sheet",
+      "id": "not-allowed",
+      "label": {
+        "ja": "やってはいけない手",
+        "en": "Moves that are not allowed"
+      }
+    }
+  ]
+}

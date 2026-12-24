@@ -1,11 +1,12 @@
 import { useId, useMemo } from 'react'
-import { Color, PieceType, Square } from 'tsshogi'
+import { Color, type PieceType, type Square } from 'tsshogi'
 import { styled } from 'styled-system/jsx'
 import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { HALF_D, HALF_W, MARGIN, setBoardDims } from '@/rendering/board3d/dimensions'
 import { CH, Koma, U } from '@/rendering/flatBoard'
 import { HAND_ORDER, positionOf } from '@/utils/shogi'
 import { THEIRS, YOURS } from './flow.styles'
+import { parse, squares, type Mark } from './miniBoardMarks'
 import type { SheetBoard } from './types'
 
 const INK = 'rgba(34,20,8,0.62)'
@@ -14,15 +15,7 @@ const STRIP = 0.94 * U
 const GAP = 0.1 * U
 const FADE = 0.22 * U
 const HAND_SCALE = 0.6
-const DROPS: Record<string, PieceType> = {
-  P: PieceType.PAWN,
-  L: PieceType.LANCE,
-  N: PieceType.KNIGHT,
-  S: PieceType.SILVER,
-  G: PieceType.GOLD,
-  B: PieceType.BISHOP,
-  R: PieceType.ROOK,
-}
+const RING = 0.45 * U
 
 type Props = {
   board: SheetBoard
@@ -32,18 +25,6 @@ type Props = {
   /** Groups of squares that get a small number: 1 on the first group, 2 on the second. */
   numbers?: string[][]
 }
-
-type Mark = { from: Square | null; to: Square; drop?: PieceType }
-
-function parse(usi: string): Mark | null {
-  const to = Square.newByUSI(usi.slice(2, 4))
-  if (!to) return null
-  if (usi[1] === '*') return DROPS[usi[0]] ? { from: null, to, drop: DROPS[usi[0]] } : null
-  const from = Square.newByUSI(usi.slice(0, 2))
-  return from ? { from, to } : null
-}
-
-const squares = (list: string[] | undefined) => (list ?? []).flatMap((usi) => Square.newByUSI(usi) ?? [])
 
 /**
  * A small static picture of a position, or of the part of it named by `crop`, drawn with the player's own baked
@@ -235,6 +216,16 @@ export function MiniBoard({ board, label, hideAnswer = false, numbers }: Props) 
                 <circle key={`dot${square.usi}`} cx={x} cy={y} r={0.15 * U} fill={YOURS} stroke={INK} strokeWidth={0.03 * U} opacity={0.9} />
               )
             })}
+          {squares(board.look).map((square) => {
+            const [x, y] = centre(square)
+            const ink = position.board.at(square)?.color === learner ? YOURS : THEIRS
+            return (
+              <g key={`look${square.usi}`} fill="none">
+                <circle cx={x} cy={y} r={RING} stroke={PAPER} strokeWidth={0.15 * U} />
+                <circle cx={x} cy={y} r={RING} stroke={ink} strokeWidth={0.08 * U} fill={ink} fillOpacity={0.2} />
+              </g>
+            )
+          })}
           {theirs.map((mark, i) => arrow(mark, THEIRS, true, `theirs${i}`))}
           {yours.map((mark, i) => arrow(mark, YOURS, false, `yours${i}`))}
         </g>

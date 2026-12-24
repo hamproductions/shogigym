@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import type { Sheet, SheetBlock, SheetBoard, SheetCard, SheetEntry, SheetLink } from '../../src/features/sheets/types'
+import type { FlowLink, Sheet, SheetBlock, SheetBoard, SheetCard, SheetEntry, SheetLinkKind } from '../../src/features/sheets/types'
 import { applyUsi, engineReady, positionOf } from '../../src/utils/shogi'
 import { evaluate } from './engine-scores'
+import { isPocket, pocketIds, pocketSheet, setupFaults, singleMoves } from './pocket-sheets'
 import { checkBoard, type Report } from './sheet-board'
 import { checkFlow } from './sheet-flow'
 import { isMate } from './sheet-mate'
@@ -36,6 +37,8 @@ type Counted = { boards: { board: SheetBoard; where: string }[] }
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'))
 const jsonIn = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((name) => name.endsWith('.json') && name !== 'index.json') : [])
 
+const sheetIds = () => [...jsonIn(IN).map((name) => name.slice(0, -5)), ...pocketIds()]
+
 let courses: Set<string> | undefined
 const courseIds = () =>
   (courses ??= new Set(
@@ -49,11 +52,18 @@ const courseIds = () =>
 let tesuji: Set<string> | undefined
 const tesujiNames = () => (tesuji ??= new Set((read('src/data/tesuji-drills.json') as { tesuji: string }[]).map((drill) => drill.tesuji)))
 
-const LINKS: Record<SheetLink['kind'], { known: (id: string) => boolean; what: string }> = {
+const LINKS: Record<SheetLinkKind, { known: (id: string) => boolean; what: string }> = {
   lesson: { known: (id) => existsSync(`data/lessons/units/${id}.json`), what: 'lesson unit in data/lessons/units' },
   course: { known: (id) => courseIds().has(id), what: 'course id in src/data/joseki or src/data/lessons' },
   tesuji: { known: (id) => tesujiNames().has(id), what: 'tesuji name with drills (Japanese, as in src/app/tesuji.ts)' },
+  sheet: { known: (id) => sheetIds().includes(id), what: 'cheat sheet' },
   tsume: { known: (id) => ['1', '3', '5', '7'].includes(id), what: 'mate length 1, 3, 5 or 7' },
+}
+
+function checkLink({ kind, id }: FlowLink, where: string, { error }: Report) {
+  const target = LINKS[kind]
+  if (!target) error(`${where}.kind`, `"${kind}" is not one of ${Object.keys(LINKS).join(', ')}`)
+  else if (!target.known(id)) error(`${where}.id`, `"${id}" is not a ${target.what}`)
 }
 
 function checkText(value: Text | undefined, where: string, { error, note }: Report, limit?: Limit) {
@@ -63,7 +73,7 @@ function checkText(value: Text | undefined, where: string, { error, note }: Repo
       error(`${where}.${lang}`, 'missing')
       continue
     }
-    const length = [...words].length
+    const length = [...words.replaceAll('\u2060', '')].length
     if (limit && length > limit[lang]) error(`${where}.${lang}`, `${length} characters, at most ${limit[lang]}`)
     if (/—|--/.test(words)) note(`${where}.${lang}`, 'has a long dash; use a comma or a full stop')
   }
@@ -73,6 +83,8 @@ function checkCard(card: SheetCard | undefined, where: string, report: Report, c
   if (!card) return report.error(where, 'missing')
   checkText(card.title, `${where}.title`, report, CARD_TITLE)
   if (card.text) checkText(card.text, `${where}.text`, report, CARD_TEXT)
+  if (card.ask) checkText(card.ask, `${where}.ask`, report, CARD_TEXT)
+  if (card.ask && !card.board?.answer && !card.board?.theirs) report.error(`${where}.ask`, 'needs a board with an answer')
   if (card.tone && !['good', 'bad'].includes(card.tone)) report.error(`${where}.tone`, `"${card.tone}" is not good or bad`)
   if (!card.board) return
   counted.boards.push({ board: card.board, where: `${where}.board` })
@@ -111,6 +123,8 @@ function checkBlock(block: SheetBlock, where: string, report: Report, counted: C
       const at = `${where}.nodes[${i}]`
       checkText(node.text, `${at}.text`, report, FLOW_TEXT)
       node.next?.forEach(({ label }, n) => label && checkText(label, `${at}.next[${n}].label`, report, FLOW_LABEL))
+      if (node.link) checkLink(node.link, `${at}.link`, report)
+      if (node.link && node.next.length) report.error(`${at}.link`, 'only an end of the chart has a link')
       if (!node.board) return
       counted.boards.push({ board: node.board, where: `${at}.board` })
       checkBoard(node.board, node.text?.ja && node.text.en ? [node.text] : [], `${at}.board`, report)
@@ -136,7 +150,7 @@ function compareWithEngine({ boards }: Counted, report: Report) {
 }
 
 function checkSheet(id: string) {
-  const file = `${IN}/${id}.json`
+  const file = isPocket(id) ? `${id} (from data/plans)` : `${IN}/${id}.json`
   const findings: Finding[] = []
   const report: Report = {
     error: (where, message) => void findings.push({ level: 'ERROR', where, message }),
@@ -145,7 +159,7 @@ function checkSheet(id: string) {
   const counted: Counted = { boards: [] }
   let sheet: Sheet | undefined
   try {
-    sheet = read(file) as Sheet
+    sheet = isPocket(id) ? pocketSheet(id) : (read(file) as Sheet)
     if (sheet.id !== id || !/^[a-z0-9-]+$/.test(id)) report.error('id', `"${sheet.id}" must be kebab-case and equal the file name`)
     if (id === 'index') report.error('id', '"index" is taken by the built list')
     if (!Number.isFinite(sheet.order)) report.error('order', 'must be a number')
@@ -154,13 +168,13 @@ function checkSheet(id: string) {
     checkText(sheet.remember, 'remember', report, REMEMBER)
     const count = sheet.blocks?.length ?? 0
     if (count < 1 || count > 4) report.error('blocks', `${count} blocks; use 1 to 4`)
-    sheet.blocks?.forEach((block, i) => checkBlock(block, `blocks[${i}]`, report, counted))
+    if (isPocket(id)) for (const fault of setupFaults(sheet)) report.error('blocks[0]', fault)
+    const checkable = isPocket(id) ? singleMoves(sheet) : sheet
+    checkable.blocks?.forEach((block, i) => checkBlock(block, `blocks[${i}]`, report, counted))
     if (counted.boards.length < 3) report.error('blocks', `${counted.boards.length} boards; every sheet needs at least 3`)
     sheet.links?.forEach((link, i) => {
       checkText(link.label, `links[${i}].label`, report)
-      const kind = LINKS[link.kind]
-      if (!kind) report.error(`links[${i}].kind`, `"${link.kind}" is not one of ${Object.keys(LINKS).join(', ')}`)
-      else if (!kind.known(link.id)) report.error(`links[${i}].id`, `"${link.id}" is not a ${kind.what}`)
+      checkLink(link, `links[${i}]`, report)
     })
     if (useEngine && !findings.some(({ level }) => level === 'ERROR')) compareWithEngine(counted, report)
   } catch (error) {
@@ -197,7 +211,7 @@ const coverOf = ({ blocks }: Sheet) =>
     )
     .find((board) => !!board)
 
-const ids = only.length ? only : jsonIn(IN).map((name) => name.slice(0, -5))
+const ids = only.length ? only : sheetIds()
 const checked = ids.map(checkSheet)
 const failures = checked.filter(({ failed }) => failed).length
 const orders = new Map<number, string>()
@@ -215,8 +229,8 @@ if (checkOnly) console.log(`${ids.length} sheets checked, 0 errors`)
 else {
   mkdirSync(OUT, { recursive: true })
   for (const { sheet } of checked) place(`${sheet!.id}.json`, sheet)
-  const sources = new Set(jsonIn(IN))
-  for (const name of jsonIn(OUT)) if (!sources.has(name)) rmSync(`${OUT}/${name}`)
+  const sources = new Set(sheetIds())
+  for (const name of jsonIn(OUT)) if (!sources.has(name.slice(0, -5))) rmSync(`${OUT}/${name}`)
   const index = jsonIn(OUT)
     .map((name): SheetEntry => {
       const sheet = read(`${OUT}/${name}`) as Sheet
