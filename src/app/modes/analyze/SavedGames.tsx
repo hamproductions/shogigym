@@ -27,7 +27,7 @@ const GameOpen = styled('button', {
   variants: {
     on: {
       false: {},
-      true: { boxShadow: 'inset 3px 0 0 {colors.accent}' },
+      true: { bg: 'accent.soft', boxShadow: 'inset 0 0 0 2px {colors.accent}' },
     },
   },
   defaultVariants: { on: false },
@@ -130,6 +130,7 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
             <GameRow key={g.id}>
               <GameOpen
                 on={g.id === games.slotId}
+                aria-current={g.id === games.slotId || undefined}
                 onClick={() => {
                   games.openSlot(g)
                   onOpen?.()

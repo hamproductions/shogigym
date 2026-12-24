@@ -8,6 +8,7 @@ import { noteMiss, noteSolved } from '@/features/piece-help/progress'
 import { playSound } from '@/appearance/settings'
 import { finishedChapters } from '@/data/curriculum'
 import type { LessonTask } from '@/utils/curriculum'
+import { afterLanding } from '@/utils/landings'
 import { localizeSquares } from '@/utils/notation'
 import { positionOf, promotionOptions, sideColor } from '@/utils/shogi'
 import { collectStep, collectTargets, starsFor, turnTo } from './collect'
@@ -17,6 +18,7 @@ import { recordTask, taskRecords } from './records'
 
 const SETTLE_MS = 900
 const SHOW_MOVE_MS = 750
+const REST_MS = 100
 const SHOW_TAP_MS = 260
 
 type Phase = 'open' | 'showing' | 'solved' | 'closed'
@@ -147,8 +149,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   })
   useEffect(() => {
     if (phase !== 'showing') return
-    const timer = setTimeout(() => showNext.current(), task?.kind === 'tap' ? SHOW_TAP_MS : SHOW_MOVE_MS)
-    return () => clearTimeout(timer)
+    return afterLanding(task?.kind === 'tap' ? SHOW_TAP_MS : SHOW_MOVE_MS, () => showNext.current(), task?.kind === 'tap' ? 0 : REST_MS)
   }, [phase, shown, task, showNext])
 
   useEffect(() => {

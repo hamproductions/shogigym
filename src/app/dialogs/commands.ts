@@ -104,7 +104,7 @@ export function useCommands({ sfen, setMode, flip, tilt, openCourse, play, newGa
         { id: 'flip', label: t('palette.flipTheBoard'), hint: 'F', run: flip },
         { id: 'viewer', label: t('palette.pieceViewerDebug'), run: openPieceViewer },
         { id: 'taikyoku', label: t('palette.taikyoku'), hint: '大局将棋', run: () => void navigate('/taikyoku') },
-        { id: 'tilt', label: t('palette.tiltTheBoard'), hint: 'T', run: tilt },
+        { id: 'tilt', label: t('shell.view.step'), hint: 'T', run: tilt },
         { id: 'new', label: t('palette.newGameFromTheStart'), run: newGame },
         ...mainStrategies().map((s) => ({
           id: `main-${s.id}`,

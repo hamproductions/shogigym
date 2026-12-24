@@ -41,10 +41,19 @@ const PanelAside = styled('aside', {
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"), {colors.panel}",
     color: 'fg.default',
     borderLeft: '1px solid {colors.border}',
+    '.app-shell[data-room] > &': {
+      m: '2',
+      ml: '0',
+      border: '0',
+      borderRadius: 'xl',
+      overflow: 'hidden',
+      boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.md}',
+    },
     '.app-shell[data-panel-hidden] > &': { display: 'none' },
     '.app-shell[data-zoned] > &': {
       position: 'fixed',
       zIndex: 'floatingPanel',
+      m: '0',
       border: '0',
       borderRadius: 'lg',
       overflow: 'hidden',
@@ -53,6 +62,7 @@ const PanelAside = styled('aside', {
     '.app-shell[data-fs] > &': { display: 'none' },
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
+      '.app-shell[data-room] > &': { m: '0' },
       gridRow: '2',
       borderLeft: '0',
       borderTop: '1px solid {colors.border}',

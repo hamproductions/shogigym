@@ -54,8 +54,8 @@ export const MoveButton = styled('button', {
     textAlign: 'left',
     overflowWrap: 'anywhere',
     '&:hover': { bg: 'surface.2' },
-    '&[aria-current]': { bg: 'surface.2', boxShadow: 'inset 2px 0 0 {colors.accent}' },
-    '[data-in-var] > &': { '&:first-child': { boxShadow: 'inset 2px 0 0 {colors.info}' } },
+    '&[aria-current]': { bg: 'accent.soft', color: 'accent.text', _hover: { bg: 'accent.soft' } },
+    '[data-in-var] > &': { '&:first-child': { color: 'info', textDecoration: 'underline dotted', textUnderlineOffset: '3px' } },
     _narrow: { px: '1', fontSize: 'sm' },
   },
 })
@@ -68,17 +68,23 @@ export const PlateBox = styled('div', {
     display: 'flex',
     alignItems: 'center',
     gap: '2',
-    p: '{spacing.0.5} {spacing.2.5} {spacing.0.5} {spacing.0.5}',
+    minH: '8',
+    py: '0.5',
+    px: '2.5',
     borderRadius: 'md',
     bg: 'overlay',
+    color: 'fg.default',
     boxShadow: 'sm',
-    fontSize: 'md',
+    fontSize: 'sm',
+    lineHeight: '1',
     pointerEvents: 'none',
+    '&[data-turn]': { boxShadow: 'inset 0 0 0 1.5px {colors.accent.text}, {shadows.sm}' },
     '&.top': { top: '2' },
     '&.bottom': { bottom: '2' },
     '&[data-brief]': { maxW: 'calc(100% - 144px)' },
     '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' },
     '.app-shell[data-fs] &': { display: 'none' },
+    '.app-plate-row &': { position: 'static', maxW: '100%', minW: '0' },
     _compact: {
       '.app-shell[data-drawer-open] &': { display: 'none' },
       '.app-board-wrap[data-eval] &': { left: '2' },
@@ -89,13 +95,44 @@ export const PlateBox = styled('div', {
   },
   variants: {
     placement: {
-      scene: { _compact: { maxW: 'calc(100% - {spacing.4})', fontSize: 'sm', gap: '1' } },
+      scene: { _compact: { maxW: 'calc(100% - {spacing.4})', gap: '1.5' } },
       caption: { position: 'static', transform: 'none', maxW: '100%' },
     },
   },
 })
 
-export const PlateSide = styled('span', { base: { flex: 'none', pl: '1.5', fontWeight: 'bold', whiteSpace: 'nowrap', _compact: { pl: '0' } } })
+/** From your seat both players are named together, clear of the face across the board. */
+export const PlateRow = styled('div', {
+  base: {
+    position: 'absolute',
+    top: '2',
+    left: '2',
+    zIndex: 'plate',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: '1.5',
+    maxW: '40%',
+    pointerEvents: 'none',
+    '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' },
+    _compact: { flexDirection: 'row', justifyContent: 'space-between', right: '2', maxW: 'none', gap: '27%', '.app-board-wrap[data-eval] &': { left: '2' } },
+  },
+})
+
+export const PlateName = styled('strong', {
+  base: {
+    minW: '0',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    lineHeight: 'tight',
+    '.app-plate-row [data-timed] &': { _compact: { display: 'none' } },
+  },
+})
+
+export const PlateSide = styled('span', {
+  base: { flex: 'none', color: 'fg.muted', fontSize: 'xs', whiteSpace: 'nowrap', '&[data-alone]': { color: 'fg.default', fontSize: 'sm', fontWeight: 'bold' } },
+})
 
 export const Clock = styled('span', {
   base: {
@@ -132,7 +169,7 @@ export const Note = styled('p', {
   variants: {
     tone: {
       plain: {},
-      warn: { boxShadow: 'inset 3px 0 0 {colors.accent}' },
+      warn: { bg: 'accent.soft' },
       end: { bg: 'color-mix(in srgb, {colors.fg.default} 6%, transparent)' },
       hint: { display: 'flex', alignItems: 'center' },
       idle: {

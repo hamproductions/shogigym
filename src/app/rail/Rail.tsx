@@ -35,6 +35,7 @@ type RailProps = {
   view: View
   settingsOpen: boolean
   onSettings: () => void
+  onRoom?: () => void
   onPalette: () => void
   onReport?: () => void
   onTrends?: () => void
@@ -55,6 +56,7 @@ export function Rail({
   view,
   settingsOpen,
   onSettings,
+  onRoom,
   onPalette,
   onReport,
   onTrends,
@@ -77,6 +79,7 @@ export function Rail({
     view,
     settingsOpen,
     onSettings,
+    onRoom,
     onPalette,
     snapshotName,
     onFlipTable: flipTable,
@@ -89,7 +92,7 @@ export function Rail({
   })
   const own = tools ?? []
   const inline = compact ? own.slice(0, PHONE_TOOLS) : own
-  const { settings, groups } = defaults
+  const { settings, room, groups } = defaults
   const extras: RailTool[] = navigation
     ? [
         { id: 'watch', icon: 'orbit', label: t('nav.watch'), title: t('modes.view.hint'), on: mode === 'view', run: () => onMode('view') },
@@ -153,6 +156,7 @@ export function Rail({
           <RailLabel>{t('rail.more')}</RailLabel>
         </RailButton>
       </RailSlot>
+      {!compact && room && <ToolButton tool={room} />}
       {!compact && <SoundButton compact={false} />}
       {!compact && <ToolButton tool={settings} />}
       {menuAt && (

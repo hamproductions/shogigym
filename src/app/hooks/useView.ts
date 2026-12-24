@@ -1,27 +1,49 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { isRoom } from '@/appearance/rooms'
 import { useSettings } from '@/appearance/settings'
 import type { Mode } from '@/app/types'
+import type { Angle } from '@/rendering/board3d/pose'
+import { savedRecord } from '@/utils/saved'
 import { useLatest } from './useLatest'
 
+type Place = 'games' | 'study'
+
+const KEY = 'joseki-practice:angle:v1'
+const ANGLES: Angle[] = ['seat', 'tilted', 'above']
+const OUTSIDE: Angle[] = ['tilted']
+const DEFAULTS: Record<Place, Angle> = { games: 'seat', study: 'seat' }
+
+function rememberedAngles(): Partial<Record<Place, Angle>> {
+  const saved = savedRecord<Partial<Record<Place, Angle>>>(KEY)
+  return Object.fromEntries(Object.entries(saved).filter(([, angle]) => ANGLES.includes(angle as Angle)))
+}
+
 export function useView(mode?: Mode) {
-  const settings = useSettings()
-  const [tilted, setTilted] = useState(false)
-  const [orbit, setOrbit] = useState(false)
+  const { environment } = useSettings()
+  const [angles, setAngles] = useState<Partial<Record<Place, Angle>>>({})
+  useLayoutEffect(() => setAngles(rememberedAngles()), [])
+  const [moved, setMoved] = useState(false)
   const [hideUi, setHideUi] = useState(false)
   const [showControl, setShowControl] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
-  const flatView = settings.environment === 'flat' || settings.environment === 'diagram' || settings.environment === 'broadcast'
-  const camera = useLatest({ orbit, tilted })
-  useEffect(() => {
-    if (mode !== 'view') return
-    const previous = camera.current
-    setOrbit(true)
-    setTilted(false)
-    return () => {
-      setOrbit(previous.orbit)
-      setTilted(previous.tilted)
+  const flatView = environment === 'flat' || environment === 'diagram' || environment === 'broadcast'
+  const place: Place = mode === 'spar' || mode === 'view' ? 'games' : 'study'
+  const offered = isRoom(environment) ? ANGLES : OUTSIDE
+  const wanted = angles[place] ?? (isRoom(environment) ? DEFAULTS[place] : 'tilted')
+  const angle: Angle = flatView ? 'above' : offered.includes(wanted) ? wanted : 'tilted'
+  const turnable = !flatView && !!mode && offered.length > 1
+  const now = useLatest({ angle, offered, place, angles })
+  const nextAngle = () => {
+    const { angle, offered, place, angles } = now.current
+    if (offered.length < 2) return
+    const next = { ...angles, [place]: offered[(offered.indexOf(angle) + 1) % offered.length] }
+    setAngles(next)
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next))
+    } catch (error) {
+      console.warn('view not remembered', error)
     }
-  }, [mode])
+  }
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== 'h' || e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof Element && e.target.closest('input, textarea, select')))
@@ -37,7 +59,7 @@ export function useView(mode?: Mode) {
     return () => document.removeEventListener('fullscreenchange', on)
   }, [])
   const toggleFullscreen = () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())
-  return { tilted, setTilted, orbit, setOrbit, hideUi, setHideUi, showControl, setShowControl, fullscreen, toggleFullscreen, flatView }
+  return { angle, turnable, nextAngle, moved, setMoved, hideUi, setHideUi, showControl, setShowControl, fullscreen, toggleFullscreen, flatView }
 }
 
 export type View = ReturnType<typeof useView>

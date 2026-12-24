@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, type ImmutablePosition } from 'tsshogi'
+import { isRoom } from '@/appearance/rooms'
+import { useSettings } from '@/appearance/settings'
 import { formationName, formationOf } from '@/utils/formation'
 import { useFormationRules } from '@/utils/formationTags'
 import type { ClockFace } from '@/app/modes/spar/useGameClock'
@@ -8,9 +10,9 @@ import { Pill } from '@/app/ui/Pill'
 import { useSession } from '@/app/hooks/session'
 import { cx } from '@/app/ui/cx'
 import { KomaFace } from '@/app/ui/KomaFace'
-import { SideMark } from '@/app/ui/SideMark'
+import { SideKoma } from '@/app/ui/SideKoma'
 import { styled } from 'styled-system/jsx'
-import { Clock, Muted, PlateBox, PlateSide } from './panels.styles'
+import { Clock, Muted, PlateBox, PlateName, PlateSide } from './panels.styles'
 
 const PlatePill = styled(Pill, {
   base: {
@@ -19,7 +21,7 @@ const PlatePill = styled(Pill, {
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
     fontSize: 'sm',
-    _compact: { display: 'block', fontSize: 'xs', '&[data-second]': { display: 'none' } },
+    _compact: { display: 'block', fontSize: 'xs', '&[data-second]': { display: 'none' }, '.app-board-wrap[data-seated] &': { display: 'none' } },
     _short: { display: 'none' },
   },
 })
@@ -52,36 +54,33 @@ export function Plate({
   children?: ReactNode
 }) {
   const { t, i18n } = useTranslation()
-  const { sfens, game, cursor, flipped } = useSession()
+  const { sfens, game, cursor, flipped, gameOver } = useSession()
+  const inRoom = isRoom(useSettings().environment)
   useFormationRules()
   const { strategy, castle } = formationOf(position, color, { sfens, moves: game.moves, cursor })
   const strategyName = opening ?? (strategy && formationName(strategy, i18n.language))
   const castleName = castle && formationName(castle, i18n.language)
-  const spar = thinking !== undefined
   const crowded = brief && !!clock
   const labelled = !plain && !crowded
+  const side = color === Color.BLACK ? 'sente' : 'gote'
+  const onTurn = position.color === color && !gameOver
   return (
-    <PlateBox className={cx('app-plate', className)} placement={placement} data-brief={brief || undefined}>
+    <PlateBox
+      className={cx('app-plate', inRoom && 'dark', className)}
+      placement={placement}
+      data-brief={brief || undefined}
+      data-timed={!!clock || undefined}
+      data-turn={onTurn || undefined}
+    >
       {clock && (
         <Clock state={clock.out ? 'out' : clock.low ? 'low' : clock.active || thinking ? 'on' : 'idle'} role="timer">
           {clock.out ? t('plate.outOfTime') : clock.text}
         </Clock>
       )}
-      <PlateSide>
-        <SideMark side={color === Color.BLACK ? 'sente' : 'gote'} flipped={flipped} /> {color === Color.BLACK ? t('plate.sente') : t('plate.gote')}
-      </PlateSide>
-      {token && <KomaFace mark={token} size={20} />}
-      {who && (
-        <Muted
-          as="span"
-          minW={spar ? '0' : undefined}
-          overflow={spar ? 'hidden' : undefined}
-          textOverflow={spar ? 'ellipsis' : undefined}
-          whiteSpace={spar ? 'nowrap' : undefined}
-        >
-          {who}
-        </Muted>
-      )}
+      <SideKoma side={side} flipped={flipped} />
+      {token && <KomaFace mark={token} size={18} />}
+      {who && <PlateName>{who}</PlateName>}
+      <PlateSide data-alone={!who || undefined}>{t(`plate.${side}`)}</PlateSide>
       {!crowded && children}
       {thinking && (
         <Muted as="span" flex="none" whiteSpace="nowrap">

@@ -13,12 +13,12 @@ import { cardText, type MessageKind } from '@/utils/coach/message'
 import { LabelBadge } from './panels.styles'
 
 const Edge = styled('article', {
-  base: { layerStyle: 'card', mb: '3', p: '{spacing.3} {spacing.4}', borderLeft: '4px solid', lineHeight: 'normal', _short: { py: '1.5', px: '3' } },
+  base: { layerStyle: 'card', mb: '3', p: '{spacing.3} {spacing.4}', lineHeight: 'normal', _short: { py: '1.5', px: '3' } },
   variants: {
     tone: {
-      quiet: { borderLeftColor: 'border.strong' },
-      good: { borderLeftColor: 'success' },
-      danger: { borderLeftColor: 'danger' },
+      quiet: {},
+      good: { '--tone': '{colors.success}' },
+      danger: { '--tone': '{colors.danger}' },
     },
   },
 })
@@ -97,7 +97,7 @@ export function HintRow({ coach: { hint, hintStep, nextHint } }: { coach: Coach 
   return (
     <>
       {hint && (
-        <styled.p m="{spacing.3} 0 0" pl="3" borderLeft="3px solid" borderLeftColor="highlight" role="status">
+        <styled.p m="{spacing.3} 0 0" p="{spacing.2} {spacing.3}" borderRadius="md" bg="warning.soft" role="status">
           <Marks>{hint.text}</Marks>
         </styled.p>
       )}

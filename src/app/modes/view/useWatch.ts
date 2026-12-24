@@ -9,6 +9,7 @@ import type { Load } from '@/app/hooks/useModeSwitch'
 import type { Game } from '@/app/types'
 import { openingMove } from '@/features/opponents/openingMove'
 import { aiStrategyId, resolveAiStrategy } from '@/utils/book'
+import { afterLanding } from '@/utils/landings'
 import { chooseOpponentMove } from '@/utils/opponentMove'
 import { repetitionOf } from '@/utils/repetition'
 
@@ -59,7 +60,7 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
   useEffect(() => {
     if (!running || !atEnd || preview || session.visualMoving || (game.moves.length > 0 && !reviewReady)) return
     let cancelled = false
-    let timer: ReturnType<typeof setTimeout> | undefined
+    let stop: (() => void) | undefined
     const level = STRENGTH[strength]
     const command = `position sfen ${game.start}${game.moves.length ? ` moves ${game.moves.join(' ')}` : ''}`
     const analysis = (async () => {
@@ -90,9 +91,9 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
           ? chooseOpponentMove({ sfen, strength, maxLoss: level.maxLoss, analysis, history: game.moves })
           : analysis.bestmove
         if (!usi || !applyUsi(sfen, usi)) throw new Error(t('watch.invalidMove'))
-        timer = setTimeout(() => {
+        stop = afterLanding(900, () => {
           if (!cancelled) play(usi)
-        }, 900)
+        })
       })
       .catch((cause: unknown) => {
         if (cancelled) return
@@ -102,7 +103,7 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
       })
     return () => {
       cancelled = true
-      clearTimeout(timer)
+      stop?.()
     }
   }, [running, atEnd, preview, reviewReady, game, sfen, strength, strategy, epoch, play, session.toMove, session.visualMoving, t])
 

@@ -8,6 +8,7 @@ import { logPractice } from '@/app/daily'
 import { mateToday } from '@/app/path'
 import type { Level, Tab } from '@/app/types'
 import { playSound } from '@/appearance/settings'
+import { afterLanding } from '@/utils/landings'
 import { within } from '@/utils/within'
 import { exitHint, tsumeMarks } from './boardMarks'
 import { hintsLeft, hintStep } from './hints'
@@ -155,7 +156,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab, level 
     const recorded = { ...finish(current, 'failed'), endedAt: undefined }
     const before = { ply: cursor, onBook: current.onBook, good: current.good }
     setTsume((prev) => prev && { ...prev, ...recorded, status: 'wrong', missed: true, miss, reply, before })
-    if (reply) setTimeout(() => token === attempt.current && playLatest.current(reply), 250)
+    if (reply) afterLanding(250, () => token === attempt.current && playLatest.current(reply), 80)
   }
 
   const commit = (usi: string) => {

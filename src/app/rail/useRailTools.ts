@@ -1,6 +1,7 @@
 import { useHydrated } from '@/utils/hydrated'
 import { useTranslation } from 'react-i18next'
 import type { View } from '@/app/hooks/useView'
+import type { Angle } from '@/rendering/board3d/pose'
 import type { IconName } from '@/app/icons'
 import { setSettings, useSettings } from '@/appearance/settings'
 import { spellMarks } from '@/utils/notation'
@@ -17,6 +18,8 @@ export type RailTool = {
   run: () => void
 }
 
+export const ANGLE_ICONS: Record<Angle, IconName> = { seat: 'seat', tilted: 'tilt', above: 'above' }
+
 export type ToolGroup = { id: 'first' | 'games' | 'view' | 'other'; tools: RailTool[] }
 
 type ToolActions = {
@@ -24,6 +27,7 @@ type ToolActions = {
   view: View
   settingsOpen: boolean
   onSettings: () => void
+  onRoom?: () => void
   onPalette: () => void
   snapshotName: string
   onFlipTable: () => void
@@ -40,6 +44,7 @@ export function useRailTools({
   view,
   settingsOpen,
   onSettings,
+  onRoom,
   onPalette,
   snapshotName,
   onFlipTable,
@@ -54,21 +59,17 @@ export function useRailTools({
   const hydrated = useHydrated()
   const settingsNow = useSettings()
   const ja = settingsNow.lang === 'ja'
-  const { tilted, setTilted, orbit, setOrbit, flatView, showControl, setShowControl, setHideUi, fullscreen, toggleFullscreen } = view
+  const { angle, turnable, nextAngle, flatView, showControl, setShowControl, setHideUi, fullscreen, toggleFullscreen } = view
   const viewTools: RailTool[] = [
-    ...(!flatView
-      ? [{ id: 'tilt', icon: 'tilt', label: t('app.tilt'), title: t('app.tiltTheBoardT'), on: tilted, run: () => setTilted((v) => !v) } satisfies RailTool]
-      : []),
-    ...(!flatView
+    ...(turnable
       ? [
           {
-            id: 'orbit',
-            icon: 'orbit',
-            label: t('app.lookAround'),
-            title: t('app.lookAroundHint'),
-            on: orbit,
-            pressed: orbit,
-            run: () => setOrbit((v) => !v),
+            id: 'tilt',
+            icon: ANGLE_ICONS[angle],
+            label: t(`shell.view.${angle}`),
+            title: t('shell.view.next'),
+            on: angle !== 'above',
+            run: nextAngle,
           } satisfies RailTool,
         ]
       : []),
@@ -102,6 +103,7 @@ export function useRailTools({
     labelClass: ja ? 'app-ja' : 'app-en',
     run: onSettings,
   }
+  const room: RailTool | null = onRoom ? { id: 'room', icon: 'room', label: t('shell.room'), title: t('shell.roomHint'), run: onRoom } : null
   const audible = settingsNow.sound && settingsNow.volume > 0
   const sound: RailTool = {
     id: 'sound',
@@ -140,10 +142,10 @@ export function useRailTools({
     ...(onInstall ? [{ id: 'install', icon: 'install', label: t('rail.install'), run: onInstall } satisfies RailTool] : []),
   ]
   const groups: ToolGroup[] = [
-    { id: 'first', tools: compact ? [settings, sound, ...guide] : [] },
+    { id: 'first', tools: compact ? [settings, ...(room ? [room] : []), sound, ...guide] : [] },
     { id: 'games', tools: [...review, ...boardTools] },
     { id: 'view', tools: [...controlMap, ...viewTools, ...screenTools] },
     { id: 'other', tools: other },
   ]
-  return { settings, groups }
+  return { settings, room, groups }
 }

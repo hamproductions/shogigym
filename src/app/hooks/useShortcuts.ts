@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { BoardSession } from './useBoardSession'
+import { lookHome } from '@/utils/events'
 import type { View } from './useView'
 import { getSettings, setSettings } from '@/appearance/settings'
 import { focusBoard } from '@/features/board-keys/BoardKeys'
@@ -42,7 +43,7 @@ export function useShortcuts({
   lineAhead,
 }: Shortcuts) {
   const { preview, promotion, playing, nav, play, setPlaying, setPromotion, setSelection, setPeekFrom, setFlipped, exitPreview, modeRef } = session
-  const { hideUi, setHideUi, flatView, setTilted, setShowControl } = view
+  const { hideUi, setHideUi, flatView, nextAngle, setShowControl } = view
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -102,7 +103,8 @@ export function useShortcuts({
         const { sound, volume } = getSettings()
         setSettings(sound && volume > 0 ? { sound: false } : { sound: true, volume: volume || 0.6 })
         return
-      } else if (letter === 't' && !flatView) setTilted((v) => !v)
+      } else if (letter === 't' && !flatView) nextAngle()
+      else if (letter === '0' && !flatView) lookHome()
       else if (letter === 'c') setShowControl((v) => !v)
       else if (letter === 'k' && modeRef.current === 'tsume') toggleEscape()
       else if (event.key === 'Escape') {

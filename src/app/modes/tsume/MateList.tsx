@@ -32,7 +32,7 @@ const Row = styled('button', {
     fontSize: 'sm',
     _hover: { bg: 'surface.2' },
     _focusVisible: { outline: '2px solid {colors.accent}', outlineOffset: '-2px' },
-    '&[aria-current]': { bg: 'surface.2', boxShadow: 'inset 3px 0 0 {colors.accent}', fontWeight: 'bold' },
+    '&[aria-current]': { bg: 'accent.soft', fontWeight: 'bold', _hover: { bg: 'accent.soft' } },
   },
 })
 

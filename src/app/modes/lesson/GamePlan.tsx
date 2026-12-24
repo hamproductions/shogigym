@@ -20,9 +20,11 @@ const Label = styled('span', { base: { display: 'block', mb: '0.5', fontSize: 'x
 
 const Note = styled('p', { base: { m: '0', color: 'fg.muted', fontSize: 'xs', lineHeight: 'normal' } })
 
+const SOFT = { danger: 'danger.soft', success: 'success.soft', highlight: 'warning.soft' } as const
+
 function Point({ tone, label, children }: { tone: 'danger' | 'success' | 'highlight'; label: string; children: ReactNode }) {
   return (
-    <Box mt="3" pl="3" borderLeft="3px solid" borderLeftColor={tone}>
+    <Box mt="3" p="{spacing.2} {spacing.3}" borderRadius="md" bg={SOFT[tone]}>
       <Label color={tone}>{label}</Label>
       <styled.p m="0" lineHeight="normal">
         {children}

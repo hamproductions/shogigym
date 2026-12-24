@@ -53,7 +53,7 @@ const MoveTag = styled('span', {
   },
   variants: {
     tone: {
-      tesuji: { bg: 'accent.soft', color: 'accent.text' },
+      tesuji: { bg: 'accent.soft', color: 'accent.text', '[aria-current] &': { bg: 'card' } },
       kifu: { bg: 'surface.2', color: 'fg.muted', boxShadow: 'inset 0 0 0 1px {colors.border}' },
     },
   },

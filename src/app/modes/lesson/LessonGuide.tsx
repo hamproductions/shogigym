@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { coursesOf, setupOf } from '@/utils/book'
 import { courseById, findPath, sideToMove, type Course, type JosekiMove } from '@/utils/model'
 import { sideMark } from '@/utils/notation'
+import { afterLanding } from '@/utils/landings'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import type { ShownMistake as Mistake } from '@/utils/mistake'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
@@ -35,6 +36,7 @@ type Series = {
 }
 
 const PLAY_MS = 650
+const REST_MS = 120
 const positions = new Map<string, number>()
 
 type Props = { course: Course; lesson: Lesson; series: Series | null; mistake: Mistake | null; shown: Mistake | null; onRetry: () => void }
@@ -135,8 +137,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
 
   useEffect(() => {
     if (here?.anchor || hold || pending || cursor < game.moves.length || !synced || !theirTurn || node.figures?.length) return
-    const id = setTimeout(() => go(index + 1), PLAY_MS)
-    return () => clearTimeout(id)
+    return afterLanding(PLAY_MS, () => go(index + 1), REST_MS)
   })
 
   useArrowKeys(!shown, forward, back)

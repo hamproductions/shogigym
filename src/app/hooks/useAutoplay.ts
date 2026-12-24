@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { applyUsi } from '@/utils/shogi'
 import { mainBranch, strip } from '@/utils/book'
+import { afterLanding } from '@/utils/landings'
 import type { BoardSession } from './useBoardSession'
+
+const REST_MS = 200
 
 export function useMovePlayback(playing: boolean, ready: boolean, available: boolean, step: () => void, stop: () => void, cursor: number) {
   const lastStep = useRef<number | null>(null)
@@ -15,14 +18,14 @@ export function useMovePlayback(playing: boolean, ready: boolean, available: boo
       stop()
       return
     }
-    const timer = setTimeout(
+    return afterLanding(
+      lastStep.current === null ? 0 : Math.max(0, 1100 - (performance.now() - lastStep.current)),
       () => {
         lastStep.current = performance.now()
         step()
       },
-      lastStep.current === null ? 0 : Math.max(0, 1100 - (performance.now() - lastStep.current)),
+      REST_MS,
     )
-    return () => clearTimeout(timer)
   }, [playing, ready, available, step, stop, cursor])
 }
 

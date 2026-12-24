@@ -39,7 +39,7 @@ export const AppShell = styled(ShellBase, {
   base: {
     '&[data-panel-hidden]:not([data-fs])': { gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr) 0' },
     '&[data-zoned]:not([data-fs])': { gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr)' },
-    '&[data-fs]': { p: '0', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'minmax(0, 1fr)' },
+    '&[data-fs]': { p: '0 0 env(safe-area-inset-bottom)', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'minmax(0, 1fr)' },
     _compact: {
       '&[data-panel-hidden]:not([data-fs])': { gridTemplateColumns: 'minmax(0, 1fr)' },
       '&[data-drawer-open]': { pb: '0' },

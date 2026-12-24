@@ -1,14 +1,15 @@
 import { styled } from 'styled-system/jsx'
 
 const railButton = {
-  w: '64px',
+  w: '100%',
+  maxW: '64px',
   minH: '58px',
   p: '{spacing.2} 0',
   flexDirection: 'column',
   justifyContent: 'center',
   gap: '1',
   color: 'fg.muted',
-  '&[data-on]': { bg: 'surface.2', color: 'fg.default', boxShadow: 'inset 3px 0 0 {colors.accent}' },
+  '&[data-on]': { bg: 'accent.soft', color: 'accent.text', _hover: { bg: 'accent.soft', color: 'accent.text' } },
   _short: { w: '44px', minH: '44px', p: '0' },
 } as const
 
@@ -16,11 +17,14 @@ const compactButton = {
   flex: '1',
   w: 'auto',
   minW: '0',
-  h: '52px',
+  maxW: 'none',
+  h: '44px',
+  borderRadius: 'lg',
+  '.app-shell[data-room] &': { h: '40px' },
   minH: '0',
   p: '0',
   justifyContent: 'center',
-  '&[data-on]': { bg: 'transparent', color: 'accent.text', boxShadow: 'inset 0 2px 0 {colors.accent}' },
+  '&[data-on]': { bg: 'accent.soft', color: 'accent.text', _hover: { bg: 'accent.soft', color: 'accent.text' } },
 } as const
 
 export const RailNav = styled('nav', {
@@ -36,12 +40,19 @@ export const RailNav = styled('nav', {
     overflowY: 'auto',
     scrollbarWidth: 'none',
     '.app-shell[data-fs] > &': { display: 'none' },
+    '.app-shell[data-room] > &': {
+      m: '{spacing.2} 0 {spacing.2} {spacing.2}',
+      border: '0',
+      borderRadius: 'xl',
+      boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.md}',
+    },
     _compact: {
+      '.app-shell[data-room] > &': { m: '0 {spacing.1.5} {spacing.1.5}' },
       gridRow: '3',
       flexDirection: 'row',
       alignItems: 'stretch',
       gap: '0',
-      p: '0 {spacing.1}',
+      p: '1',
       borderRight: '0',
       borderTop: '1px solid {colors.border}',
       overflow: 'hidden',
@@ -77,7 +88,7 @@ export const RailButton = styled('button', {
         minH: '44px',
         p: '0 {spacing.3}',
         color: 'fg.default',
-        '&[data-on]': { bg: 'accent.soft', boxShadow: 'none', _hover: { bg: 'accent.soft' } },
+        '&[data-on]': { bg: 'accent.soft', _hover: { bg: 'accent.soft' } },
       },
     },
   },

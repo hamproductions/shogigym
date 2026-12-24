@@ -27,13 +27,22 @@ export function RailSeal({ training }: { training?: RailTraining }) {
       _disabled={{ bg: 'transparent' }}
       css={{
         '&[aria-current]': {
-          color: 'fg.default',
-          bg: 'surface.2',
-          boxShadow: 'inset 3px 0 0 {colors.accent}',
-          _compact: { bg: 'transparent', color: 'accent.text', boxShadow: 'inset 0 2px 0 {colors.accent}' },
+          color: 'accent.text',
+          bg: 'accent.soft',
+          _hover: { bg: 'accent.soft', color: 'accent.text' },
         },
       }}
-      _compact={{ flex: '1', w: 'auto', minW: '0', h: '52px', p: '0', m: '0', alignContent: 'center', borderRadius: '0' }}
+      _compact={{
+        flex: '1',
+        w: 'auto',
+        minW: '0',
+        h: '44px',
+        p: '0',
+        m: '0',
+        borderRadius: 'lg',
+        alignContent: 'center',
+        '.app-shell[data-room] &': { h: '40px' },
+      }}
       _short={{ w: '44px', mb: '0' }}
       title={t(training ? 'today.title' : 'app.shogilab')}
     >

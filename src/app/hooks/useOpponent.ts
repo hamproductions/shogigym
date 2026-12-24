@@ -4,6 +4,7 @@ import { scoreWinRate, usiGame, usiPosition } from '@/utils/analysis'
 import { analyze, engineSupported, useEngineStatus } from '@/utils/engine'
 import { courseNodeAt, goodBranches, mainBranch, quizReply, rememberReply, strip } from '@/utils/book'
 import i18n from '@/utils/i18n'
+import { afterLanding } from '@/utils/landings'
 import { chooseOpponentMove, playsLikeHuman, usesSearch } from '@/utils/opponentMove'
 import { colorSide, positionOf } from '@/utils/shogi'
 import { within } from '@/utils/within'
@@ -178,8 +179,7 @@ export function useOpponent(
   useEffect(() => {
     if (!due || !armed || (spar && hold) || session.visualMoving || (mode === 'lesson' && lessonMode === 'study')) return
     const wait = spar ? Math.max(0, (due.until ?? 0) - performance.now()) : 1000
-    const timer = setTimeout(() => (spar ? playRef.current(due.usi, endRef.current) : playRef.current(due.usi)), wait)
-    return () => clearTimeout(timer)
+    return afterLanding(wait, () => (spar ? playRef.current(due.usi, endRef.current) : playRef.current(due.usi)))
   }, [due, armed, spar, hold, mode, lessonMode, playRef, endRef, session.visualMoving])
 
   return { reply, forget: () => setPending(null), land: () => due && spar && playRef.current(due.usi, endRef.current) }

@@ -10,8 +10,8 @@ import type { Insight } from '@/utils/coach/insight'
 import { BetterMove, Rating } from './CoachMessageCard'
 
 const Point = styled('div', {
-  base: { mt: '3', pl: '3', borderLeft: '3px solid', fontSize: 'sm', lineHeight: 'normal' },
-  variants: { tone: { quiet: { borderLeftColor: 'border.strong' }, danger: { borderLeftColor: 'danger' }, success: { borderLeftColor: 'success' } } },
+  base: { mt: '3', p: '{spacing.2} {spacing.3}', borderRadius: 'md', fontSize: 'sm', lineHeight: 'normal' },
+  variants: { tone: { quiet: { bg: 'surface.2' }, danger: { bg: 'danger.soft' }, success: { bg: 'success.soft' } } },
 })
 
 export function MoveCard({ insight, coach }: { insight: Insight; coach: Coach }) {
