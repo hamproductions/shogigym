@@ -20,7 +20,7 @@ export function CandidateMoves({ model, error, book }: { model: Candidates; erro
   const { sfen, play, ai } = useSession()
   const status = useEngineStatus()
   const feedback = useMemo(() => {
-    const idea = model.selected && ideaOf(sfen, model.selected.move, { review: { after: model.selected.score } })
+    const idea = model.selected && ideaOf(sfen, model.selected.move, { approved: true, review: { after: model.selected.score } })
     return idea ? ideaText(idea) : null
   }, [sfen, model.selected, i18n.language])
   const explain = feedback ? `${feedback.text} ${feedback.why}` : model.selected ? moveGloss(sfen, model.selected.move) : ''

@@ -1,34 +1,34 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { useFlipped, useSession } from '@/app/hooks/session'
+import type { Coach } from '@/app/hooks/useCoach'
 import { Icon } from '@/app/icons'
 import { Button } from '@/app/ui/Button'
 import { FlipMarks, Marks } from '@/app/ui/SideMark'
 import type { BookMove } from '@/utils/book'
-import { ideaOf, ideaText } from '@/utils/coach/ideas'
-import { lessonFor, type Insight } from '@/utils/coach/insight'
+import { lessonFor, type Insight, type LessonPick } from '@/utils/coach/insight'
+import type { CoachMessage } from '@/utils/coach/message'
 import { topicSetup } from '@/utils/coach/topics'
-import type { Candidate } from '@/utils/engine'
 import { useCourseVersion } from '@/utils/model'
+import { isBad } from '@/utils/mistake'
 import { moveText } from '@/utils/shogi'
+import { CoachMessageCard, HintRow, Rating } from './CoachMessageCard'
 import { MoveCard } from './MoveCard'
 import { Muted } from './panels.styles'
+import { usePresents } from './usePresents'
 
 type CoachPaneProps = {
   insights: Insight[]
-  best?: Candidate
-  hintMove: string | null
-  onHintMove: (usi: string) => void
+  coach: Coach
+  over: boolean
   onLesson: (topicId: string) => void
-  onTakeBack?: () => void
   bookHere: BookMove[]
 }
 
-export function LessonLink({ insights, onLesson }: { insights: Insight[]; onLesson: (topicId: string) => void }) {
+function LessonLink({ pick, onLesson }: { pick: LessonPick | null; onLesson: (topicId: string) => void }) {
   const { t, i18n } = useTranslation()
   useCourseVersion()
-  const pick = lessonFor(insights)
   const topic = pick && topicSetup(pick.id)
   if (!topic) return null
   return (
@@ -57,60 +57,69 @@ export function LessonLink({ insights, onLesson }: { insights: Insight[]; onLess
   )
 }
 
-function Hint({ best, move, onMove }: { best: Candidate; move: string | null; onMove: (usi: string) => void }) {
+function YourMove({ insight, onTakeBack }: { insight: Insight; onTakeBack?: () => void }) {
   const { t } = useTranslation()
-  const { sfen } = useSession()
-  const [asked, setAsked] = useState('')
-  const idea = ideaOf(sfen, best.move)
-  const text = idea && ideaText(idea)
-  const open = asked === sfen
+  if (!insight.review) return null
   return (
-    <Flex align="center" gap="3" mb="3" flexWrap="wrap">
-      {open && text && (
-        <styled.p flex="1 1 200px" m="0" lineHeight="normal" role="status">
-          {move ? (
-            <>
-              <strong>
-                <Marks>{moveText(sfen, move)}</Marks>
-              </strong>{' '}
-              {text.text}
-            </>
-          ) : (
-            text.hint
-          )}
-        </styled.p>
-      )}
-      {!move && (
-        <Button minH="11" onClick={() => (open ? onMove(best.move) : setAsked(sfen))}>
-          {t(open ? 'ideas.coach.hintMove' : 'ideas.coach.hint')}
+    <Flex align="center" gap="2" minH="11" mb="3" px="4" fontSize="sm">
+      <styled.span color="fg.muted">{t('ideas.coach.you')}</styled.span>
+      <strong>
+        <Marks>{insight.move}</Marks>
+      </strong>
+      <Rating review={insight.review} />
+      {onTakeBack && isBad(insight.review.label) && (
+        <Button minH="11" onClick={onTakeBack}>
+          {t('ideas.coach.takeBack')}
         </Button>
       )}
     </Flex>
   )
 }
 
-export function CoachPane({ insights, best, hintMove, onHintMove, onLesson, onTakeBack, bookHere }: CoachPaneProps) {
+function useFirstTime(message: CoachMessage | null) {
+  const shown = useRef(new Map<string, number>())
+  if (!message) return false
+  const { ply } = message.insight
+  if (ply <= 2) for (const [kind, at] of shown.current) if (at > 2) shown.current.delete(kind)
+  const kind = message.idea ?? message.kind
+  if (!shown.current.has(kind)) shown.current.set(kind, ply)
+  return shown.current.get(kind) === ply
+}
+
+export function CoachPane({ insights, coach, over, onLesson, bookHere }: CoachPaneProps) {
   const { t } = useTranslation()
   const flipped = useFlipped()
-  const { mode, sfen, atEnd, userTurn, gameOver, play } = useSession()
+  const { mode, sfen, userTurn, play } = useSession()
   const spar = mode === 'spar'
-  const erred = insights[1]?.yours && !!insights[1].problem
-  const shown = !spar ? insights.slice(0, 1) : erred ? [insights[1], insights[0]] : insights
+  const { message } = coach
+  const first = useFirstTime(message)
+  const presents = usePresents(spar && over)
+  const yours = insights.find((insight) => insight.yours)
+  const wrong = message?.kind === 'mistake' && yours
+  const told = message?.kind === 'idea' && message.insight.yours
+  const pick = !spar ? lessonFor(insights.slice(0, 1)) : wrong ? lessonFor([yours]) : message?.topic && first ? { id: message.topic, fix: false } : null
   return (
     <div className="app-coach">
-      {shown.length === 0 && <Muted>{t('ideas.coach.start')}</Muted>}
-      {shown.map((insight, i) => (
-        <MoveCard
-          key={insight.yours ? 'yours' : 'theirs'}
-          insight={insight}
-          fresh={i === 0}
-          explain={!spar || insight.yours}
-          who={spar ? t(insight.yours ? 'ideas.coach.you' : 'ideas.coach.ai') : undefined}
-          onTakeBack={insight.yours ? onTakeBack : undefined}
-        />
-      ))}
-      {spar && best && userTurn && atEnd && !gameOver && <Hint best={best} move={hintMove} onMove={onHintMove} />}
-      <LessonLink insights={shown} onLesson={onLesson} />
+      {presents && (
+        <styled.p layerStyle="card" m="0 0 {spacing.3}" p="{spacing.3} {spacing.4}" fontWeight="bold">
+          {presents}
+        </styled.p>
+      )}
+      {!insights.length && <Muted>{t('ideas.coach.start')}</Muted>}
+      {spar ? (
+        <>
+          <CoachMessageCard coach={coach} explain={first} />
+          {wrong && (
+            <Box mb="3" px="4" lineHeight="normal">
+              <HintRow coach={coach} />
+            </Box>
+          )}
+          {yours && !wrong && !told && <YourMove insight={yours} onTakeBack={coach.takeBack} />}
+        </>
+      ) : (
+        insights.slice(0, 1).map((insight) => <MoveCard key="last" insight={insight} coach={coach} />)
+      )}
+      <LessonLink pick={pick} onLesson={onLesson} />
       {mode === 'analyze' && bookHere.length > 0 && (
         <styled.div mt="5">
           <styled.h3 m="0 0 {spacing.1.5}" color="fg.muted" fontSize="sm" fontWeight="medium">

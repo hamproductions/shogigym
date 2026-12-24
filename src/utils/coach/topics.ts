@@ -59,6 +59,8 @@ const KINDS: Record<string, string> = {
   saveBlock: 'basics-attack-defense',
   attack: 'basics-attack-defense',
   attackFree: 'basics-attack-defense',
+  pawnBacked: 'basics-attack-defense',
+  pawnRisk: 'basics-value',
   support: 'basics-attack-defense',
   guardFile: 'basics-opening',
   closeFile: 'tesuji-pawn',

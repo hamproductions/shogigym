@@ -40,7 +40,7 @@ export function MovesTab({ model }: { model: PanelModel }) {
     [game.detectionPreset, game.detectionResult, mate, winner],
   )
   const title = analyze.gameTitle || t('app.thisGame')
-  const ratings = mode !== 'spar' || spar.assist
+  const ratings = mode === 'spar' ? spar.assist : !(mode === 'analyze' && analyze.ownRules)
   if (preview && previewSfens)
     return (
       <>
@@ -58,7 +58,7 @@ export function MovesTab({ model }: { model: PanelModel }) {
     )
   return (
     <>
-      {isGameMode(mode) && !preview && (mode !== 'spar' || spar.over) && <GamesBox games={analyze} browse={mode !== 'analyze'} />}
+      {isGameMode(mode) && !preview && (mode !== 'spar' || spar.over) && <GamesBox games={analyze} level={spar.config.opponent} browse={mode !== 'analyze'} />}
       <MovesPane
         sfens={sfens}
         detectionResult={detectionResult}
@@ -67,6 +67,7 @@ export function MovesTab({ model }: { model: PanelModel }) {
         ply={cursor}
         setCursor={setCursor}
         title={title}
+        owner={mode === 'spar' || (mode === 'analyze' && analyze.own) ? userSide : undefined}
         tree={isGameMode(mode) || mode === 'view' ? tree : null}
         rating={model.rating}
         ratings={ratings}

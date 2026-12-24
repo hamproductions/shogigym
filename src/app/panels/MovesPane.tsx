@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { styled, Wrap } from 'styled-system/jsx'
 import { LABELS, type MoveReview } from '@/utils/analysis'
 import type { RatingProgress } from '@/app/hooks/useAutoRate'
-import { loadMistakes, saveMistakes } from '@/utils/mistakes'
-import { moveText } from '@/utils/shogi'
+import { loadMistakes, mistakeId, saveMistakes } from '@/utils/mistakes'
+import { colorSide, moveText, positionOf, type Side } from '@/utils/shogi'
 import { FlipMarks } from '@/app/ui/SideMark'
 import { isBad } from '@/utils/mistake'
 import { cachedReview } from '@/app/memory'
@@ -33,6 +33,8 @@ type MovesPaneProps = {
   empty?: string
   detectionPreset?: DetectionPreset
   detectionResult?: DetectionPreset & { winner?: Color; checkmate?: boolean; impasse?: boolean }
+  /** Whose mistakes the learner can keep. Without it those of both sides. */
+  owner?: Side
 }
 
 const QUIET_LABELS = ['good', 'excellent', 'best']
@@ -101,6 +103,7 @@ export function MovesPane({
   empty,
   detectionResult,
   detectionPreset,
+  owner,
 }: MovesPaneProps) {
   const { t, i18n } = useTranslation()
   const { showTesuji } = useSettings()
@@ -137,15 +140,15 @@ export function MovesPane({
   const labels = ratings && (rated || reviews.some(Boolean)) ? reviews.map((r) => r?.label ?? null) : null
   if (moves.length === 0) return <Muted>{empty ?? t('moves.noMovesYetPlayOn')}</Muted>
 
-  const mistakeId = (i: number) => `${sfens[i]}|${moves[i]}`
-  const savedIds = new Set(loadMistakes().map((m) => m.id))
-  const allSaved = reviews.every((r, i) => !r || !isBad(r.label) || savedIds.has(mistakeId(i)))
+  const idAt = (i: number) => mistakeId({ sfen: sfens[i], played: moves[i] })
+  const savedIds = new Set(loadMistakes().map(mistakeId))
+  const isMine = (i: number) => !owner || colorSide(positionOf(sfens[i]).color) === owner
+  const allSaved = reviews.every((r, i) => !r || !isBad(r.label) || !isMine(i) || savedIds.has(idAt(i)))
   const saveMine = () => {
     const items = reviews.flatMap((r, i) =>
-      r && isBad(r.label)
+      r && isBad(r.label) && isMine(i)
         ? [
             {
-              id: mistakeId(i),
               sfen: sfens[i],
               played: moves[i],
               best: r.best.move,
@@ -189,6 +192,7 @@ export function MovesPane({
                 tag.annotation !== false &&
                 !tesuji?.ja.startsWith(tag.name) &&
                 !QUIET_NAMES.includes(tag.name) &&
+                formationName(tag.name, i18n.language) &&
                 (showTesuji || tag.kind !== 'technique'),
             )
             .map((tag) => (
@@ -263,7 +267,7 @@ export function MovesPane({
       </MoveCell>
     )
   }
-  const mistakes = labels?.filter((l) => l !== null && isBad(l)).length ?? 0
+  const mistakes = labels?.filter((l, i) => l !== null && isBad(l) && isMine(i)).length ?? 0
   return (
     <div>
       <Wrap gap="2" align="center" mb="2.5">

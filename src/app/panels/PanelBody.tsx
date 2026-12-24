@@ -1,11 +1,11 @@
 import { useGameChoice } from '@/app/modes/analyze/useGameChoice'
-import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LABELS, type Label } from '@/utils/analysis'
-import { colorSide, enginePositionIssue, positionOf } from '@/utils/shogi'
+import { enginePositionIssue, turnSide } from '@/utils/shogi'
 import { useEngineSupported } from '@/utils/engine'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { useSession } from '@/app/hooks/session'
+import { useShortScreen } from '@/app/hooks/useShortScreen'
 import type { Evaluation } from '@/app/hooks/useEvaluation'
 import type { CandidateMoves } from '@/app/hooks/useCandidateMoves'
 import { CandidateMoves as CandidateMoveChoices } from './CandidateMoves'
@@ -13,10 +13,10 @@ import type { RatingProgress } from '@/app/hooks/useAutoRate'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Reply } from '@/app/hooks/useOpponent'
 import { strip, type BookHit, type BookMove } from '@/utils/book'
+import type { Coach } from '@/app/hooks/useCoach'
 import type { Insight } from '@/utils/coach/insight'
 import type { Course } from '@/utils/model'
 import type { Lane } from '@/utils/lanes'
-import { mistakeIsBad } from '@/utils/mistake'
 import type { AnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
 import type { Drill } from '@/app/modes/drill/useDrill'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
@@ -29,19 +29,28 @@ import { isGameMode, type Confirm, type Level, type Mode, type Tab } from '@/app
 import { Button } from '@/app/ui/Button'
 import type { FixRoute } from '@/utils/coach/topics'
 import type { Mistake } from '@/utils/mistakes'
-import { styled } from 'styled-system/jsx'
+import { Box, styled } from 'styled-system/jsx'
 import { CountsHeading, CountsSection, Muted, Note, PanelContent, PinnedGraph } from './panels.styles'
 import { PanelSkeleton } from './PanelSkeleton'
 import { MovesTab } from './MovesTab'
 import { PasteGame } from '@/app/modes/analyze/PasteGame'
 import type { GameReviewFlow } from '@/app/modes/analyze/useReview'
 import { KifuNotes } from '@/app/modes/analyze/KifuNotes'
-import { ReviewPane } from '@/app/modes/drill/ReviewPane'
+import { ReviewPane, type NextStep } from '@/app/modes/drill/ReviewPane'
+import { OtherGames, YourGames } from '@/app/modes/drill/YourGames'
 import { PlayOutCard } from '@/app/modes/lesson/finish/PlayOutCard'
+import { JobLine } from '@/features/opponents/JobLine'
+import { useRivalGame } from '@/features/opponents/useRivalGame'
+import { useLearnView } from '@/app/modes/lesson/learnView'
 import { LessonPane } from '@/app/modes/lesson/LessonPane'
 import type { LearnActions } from '@/app/modes/lesson/LearnPage'
 import { SheetRecall } from '@/features/sheets/SheetRecall'
+import { StuckNow } from '@/features/sheets/StuckNow'
 import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
+import { MateRoundPane } from '@/features/is-it-mate/MateRoundPane'
+import type { MateRound } from '@/features/is-it-mate/useMateRound'
+import { ThinkButton, ThinkCard } from '@/features/think-with-me/ThinkCard'
+import type { ThinkingRun } from '@/features/think-with-me/useThinking'
 import { TesujiPane } from '@/app/modes/tesuji/TesujiPane'
 import { TsumePane } from '@/app/modes/tsume/TsumePane'
 import { ComingUp } from './ComingUp'
@@ -49,15 +58,17 @@ import { CoachPane } from './CoachPane'
 import { EnginePane } from './EnginePane'
 import { EvalGraph } from './EvalGraph'
 import { FlowPane } from './FlowPane'
-import { LookUp } from './LookUp'
+import { LookUp, useLookUp } from './LookUp'
 import { Marks } from '@/app/ui/SideMark'
+import { WindowGuard } from '@/app/ui/WindowGuard'
+import { lazyWindow } from '@/app/ui/lazyWindow'
+import { reloadBringsAi, reloadForAi } from '@/utils/isolation'
 
-const LessonMap = lazy(() => import('@/components/Flowchart').then((m) => ({ default: m.LessonMap })))
-const GameReview = lazy(() => import('@/app/modes/analyze/GameReview').then((m) => ({ default: m.GameReview })))
-const GameReport = lazy(() => import('@/app/dialogs/ReportDialog').then((m) => ({ default: m.GameReport })))
+const LessonMap = lazyWindow(() => import('@/components/Flowchart').then((m) => ({ default: m.LessonMap })))
+const GameReview = lazyWindow(() => import('@/app/modes/analyze/GameReview').then((m) => ({ default: m.GameReview })))
+const GameReport = lazyWindow(() => import('@/app/dialogs/ReportDialog').then((m) => ({ default: m.GameReport })))
 
 export type PanelModel = {
-  analyzeMoves: number
   rating: RatingProgress | null
   ratingPaused: boolean
   onToggleRating: () => void
@@ -66,8 +77,11 @@ export type PanelModel = {
   tsume: Tsume
   tesuji: TesujiTrainer
   recall: SheetRecaller
+  mateRound: MateRound
+  thinking: ThinkingRun
   learn: LearnActions
   onSheet: (id: string) => void
+  nextStep?: NextStep
   spar: Spar
   watch: Watch
   analyze: AnalyzeGames
@@ -76,8 +90,7 @@ export type PanelModel = {
   candidateMoves: CandidateMoves
   insights: Insight[]
   flow: GameReviewFlow
-  hintMove: string | null
-  onHintMove: (usi: string) => void
+  coach: Coach
   level: Level
   reply: Reply | null
   spoilerFree: boolean
@@ -87,6 +100,7 @@ export type PanelModel = {
   lanesSfen: string
   onHoverLane: (usi: string | null) => void
   onBack: () => void
+  onPlayAi: () => void
   setConfirm: (confirm: Confirm) => void
   onReportRoute: (route: FixRoute) => void
   onReportExpand: () => void
@@ -109,13 +123,13 @@ function EngineSection({ model }: { model: PanelModel }) {
           <Muted>
             {t(
               !supported
-                ? 'app.theAiNeedsACross'
+                ? 'robust.engine.unsupported'
                 : course?.noEngine
                   ? 'engine.disabledForLesson'
                   : `engine.positionUnavailable.${enginePositionIssue(sfen) ?? 'invalid'}`,
             )}
           </Muted>
-          {!supported && <Button onClick={() => location.reload()}>{t('engine.reloadPage')}</Button>}
+          {!supported && reloadBringsAi() && <Button onClick={reloadForAi}>{t('robust.reload')}</Button>}
         </div>
       )}
       {ai && spoilerFree && <Muted>{t('app.theAiStaysQuietUntil')}</Muted>}
@@ -144,45 +158,69 @@ function EngineSection({ model }: { model: PanelModel }) {
 
 function CoachSection({ model }: { model: PanelModel }) {
   const { t } = useTranslation()
-  const { mode, game, cursor, sfens, assist, preview } = useSession()
-  const { tesuji, recall, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack, analyzeMoves } = model
+  const { mode, game, cursor, assist, preview } = useSession()
+  const { tesuji, recall, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack } = model
+  const rivalGame = useRivalGame(spar)
+  const lookUp = useLookUp()
+  const small = mode === 'spar' && !!spar.small
+  const coachFirst = useShortScreen()
+  const questions = (mode === 'spar' || (mode === 'analyze' && game.moves.length > 0)) && <StuckNow openId={lookUp.look?.sheet} onOpen={lookUp.toggle} />
+  const think = mode === 'spar' && !model.thinking.open && <ThinkButton run={model.thinking} />
+  const job = rivalGame?.job && (
+    <styled.div mb="3" px="4" role="status">
+      <JobLine game={rivalGame} />
+    </styled.div>
+  )
   return (
     <>
+      {!coachFirst && questions}
       {mode === 'tesuji' && recall.active && <SheetRecall recall={recall} onBack={model.onSheet} />}
       {mode === 'tesuji' && !recall.active && tesuji.drill && (
         <TesujiPane trainer={tesuji} drill={tesuji.drill} replaying={!!mistakes.mistake && mistakes.previewing} onBack={onBack} />
       )}
+      {model.mateRound.active && <MateRoundPane round={model.mateRound} />}
       {mode === 'tsume' && tsume.tsume && <TsumePane trainer={tsume} tsume={tsume.tsume} banner={!!mistakes.mistake && !!preview} onBack={onBack} />}
       {mode === 'drill' && (
         <ReviewPane
           trainer={drill}
-          startSfen={drill.item ? sfens[drill.drill?.base ?? 0] : null}
           mistakePreview={mistakes.previewing}
-          mistakeOk={!!mistakes.mistake && !mistakeIsBad(mistakes.mistake)}
-          onOpenGame={(g) => analyze.reviewSlot(g, analyzeMoves)}
+          nextStep={model.nextStep}
+          onOpenGame={(g) => analyze.openSlot(g)}
           onReturn={drill.origin ? () => model.onReturnTo(drill.origin!) : undefined}
           onSheet={model.onSheet}
+          onMates={() => model.learn.onLink({ kind: 'tsume', id: 'due' })}
+          onLesson={() => model.onReturnTo('lesson')}
         />
       )}
+      {mode === 'spar' && model.thinking.open && <ThinkCard run={model.thinking} />}
+      {!coachFirst && think}
       {mode === 'spar' && <PlayOutCard spar={spar} />}
+      {!coachFirst && job}
       {mode === 'view' && <Note>{t('watch.description')}</Note>}
-      {mode === 'analyze' && !game.moves.length && <PasteGame onImport={analyze.importGame} />}
-      {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
-      {(isGameMode(mode) || mode === 'view') && !assist && <Muted>{t(mode === 'spar' ? 'app.coachAfterGame' : 'app.helpIsOffNoRatings')}</Muted>}
-      {(isGameMode(mode) || mode === 'view') && assist && (
-        <CoachPane
-          insights={model.insights}
-          best={evaluation.best}
-          hintMove={model.hintMove}
-          onHintMove={model.onHintMove}
-          onLesson={model.onReportLesson}
-          onTakeBack={spar.erred ? spar.takeBack : undefined}
-          bookHere={bookHere}
-        />
+      {mode === 'analyze' && !game.moves.length && (
+        <>
+          <YourGames onOpen={analyze.openSlot} onPlay={model.onPlayAi} />
+          <PasteGame onImport={analyze.importGame} />
+        </>
       )}
-      {mode === 'spar' && assist && model.level !== 'new' && <ComingUp />}
-      {isGameMode(mode) && <LookUp />}
-      {isGameMode(mode) && assist && <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />}
+      {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
+      {mode === 'analyze' && analyze.ownRules && <Muted>{t('myGames.ownRules.text')}</Muted>}
+      {(isGameMode(mode) || mode === 'view') && !assist && !(mode === 'spar' ? spar.unjudged : mode === 'analyze' && analyze.ownRules) && (
+        <Muted>{t(mode === 'spar' ? 'app.coachAfterGame' : 'app.helpIsOffNoRatings')}</Muted>
+      )}
+      {(isGameMode(mode) || mode === 'view') && assist && !model.thinking.open && (
+        <CoachPane insights={model.insights} coach={model.coach} over={spar.over} onLesson={model.onReportLesson} bookHere={bookHere} />
+      )}
+      {coachFirst && (
+        <>
+          {job}
+          {questions}
+          {think}
+        </>
+      )}
+      {isGameMode(mode) && <LookUp state={lookUp} plan={!small} />}
+      {mode === 'spar' && assist && model.level !== 'new' && !small && !model.thinking.open && <ComingUp />}
+      {isGameMode(mode) && assist && !model.thinking.open && <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />}
       {isGameMode(mode) && assist && <MoveCounts />}
     </>
   )
@@ -195,7 +233,7 @@ function MoveCounts() {
   const counts = new Map<Label, number>()
   let total = 0
   for (const [i, usi] of game.moves.entries()) {
-    if (colorSide(positionOf(sfens[i]).color) !== userSide) continue
+    if (turnSide(sfens[i]) !== userSide) continue
     total++
     const review = cachedReview(sfens[i], usi)
     if (review) counts.set(review.label, (counts.get(review.label) ?? 0) + 1)
@@ -251,54 +289,66 @@ function FlowSection({ model }: { model: PanelModel }) {
 }
 
 export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: PanelModel; overlays?: boolean }) {
+  const { t } = useTranslation()
   const session = useSession()
   useReviewVersion()
   const { mode, course, game, sfens, sfen, cursor, setCursor, selection, ai, assist, userSide, nodes, play } = session
   const { lesson, tsume, drill, mistakes, evaluation, level, reply, bookLast, onBack } = model
   const [choice, choose] = useGameChoice(model.analyze)
+  const viewer = mode === 'spar' || (mode === 'analyze' && model.analyze.sideKnown && model.analyze.mine) ? userSide : undefined
+  const line = mode === 'analyze' && tab === 'report' ? model.flow.line : { game, sfens, ply: cursor, show: setCursor }
+  const { castle } = useLearnView()
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
   const report = (
     <GameReport
       key={game.start}
-      game={game}
+      game={line.game}
       userSide={userSide}
       rate={false}
+      ended={mode !== 'spar' || model.spar.over}
       choice={choice}
       onChoose={choose}
       progress={model.rating}
-      onShow={(ply) => setCursor(ply - 1)}
+      onShow={(ply) => line.show(ply - 1)}
       onRoute={model.onReportRoute}
       onExpand={model.onReportExpand}
       onPractice={model.onReportPractice}
       onLesson={model.onReportLesson}
     />
   )
+  const otherGames = mode === 'analyze' && game.moves.length > 0 && !model.flow.busy && (
+    <OtherGames key={model.analyze.slotId} openId={model.analyze.slotId} onOpen={model.analyze.openSlot} />
+  )
   return (
     <>
-      {(tab === 'moves' || (tab === 'report' && !(mode === 'analyze' && (model.flow.moment || !model.analyze.sideKnown)))) &&
+      {(tab === 'moves' || (tab === 'report' && !(mode === 'analyze' && (model.flow.busy || !model.analyze.sideKnown)))) &&
         ai &&
         assist &&
         game.moves.length > 0 &&
         (isGameMode(mode) || mode === 'view') && (
           <PinnedGraph>
             <EvalGraph
-              values={sfens.map((s) => evaluation.evals[strip(s)])}
-              labels={sfens.map((_, i) => (i > 0 ? cachedReview(sfens[i - 1], game.moves[i - 1])?.label : undefined))}
-              ply={cursor}
-              onJump={setCursor}
+              values={line.sfens.map((s) => evaluation.evals[strip(s)])}
+              labels={line.sfens.map((_, i) =>
+                i > 0 && (!viewer || turnSide(line.sfens[i - 1]) === viewer) ? cachedReview(line.sfens[i - 1], line.game.moves[i - 1])?.label : undefined,
+              )}
+              viewer={viewer}
+              ply={line.ply}
+              onJump={line.show}
             />
           </PinnedGraph>
         )}
       <PanelContent className="app-panel-body" key={key}>
-        {overlays && level === 'new' && selection && !(mode === 'lesson' && course) && <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />}
-        {tab === 'engine' && (
+        {tab === 'coach' && otherGames}
+        {tab === 'engine' && mode === 'analyze' && model.analyze.ownRules && <Muted>{t('myGames.ownRules.text')}</Muted>}
+        {tab === 'engine' && !(mode === 'analyze' && model.analyze.ownRules) && (
           <>
             <EngineSection model={model} />
             <FlowSection model={model} />
           </>
         )}
         {tab === 'report' && isGameMode(mode) && game.moves.length > 0 && (
-          <Suspense fallback={<PanelSkeleton />}>
+          <WindowGuard fallback={<PanelSkeleton />}>
             {mode === 'analyze' ? (
               <GameReview
                 flow={model.flow}
@@ -313,8 +363,9 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
             ) : (
               report
             )}
-          </Suspense>
+          </WindowGuard>
         )}
+        {tab === 'report' && otherGames}
         {tab === 'coach' && mode === 'lesson' && (
           <LessonPane
             lesson={lesson}
@@ -330,13 +381,18 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
           />
         )}
         {overlays && lesson.mapOpen && course && (
-          <Suspense fallback={null}>
+          <WindowGuard onClose={() => lesson.setMapOpen(false)}>
             <LessonMap course={course} currentNodeId={nodes?.get(strip(sfen))?.id ?? null} onJump={lesson.jumpTo} onClose={() => lesson.setMapOpen(false)} />
-          </Suspense>
+          </WindowGuard>
         )}
         {tab === 'coach' && <CoachSection model={model} />}
         {tab === 'moves' && <MovesTab model={model} />}
       </PanelContent>
+      {overlays && level === 'new' && selection && !model.flow.busy && !(mode === 'lesson' && (course || castle)) && (
+        <Box flex="none" px="4" pt="2">
+          <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />
+        </Box>
+      )}
     </>
   )
 }

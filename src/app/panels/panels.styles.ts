@@ -21,6 +21,7 @@ export const HeaderButton = styled(Button, { base: { flex: 'none', w: '36px', h:
 
 export const PanelContent = styled('div', {
   base: {
+    position: 'relative',
     flex: '1',
     overflowY: 'auto',
     p: '4',
@@ -28,12 +29,14 @@ export const PanelContent = styled('div', {
       minHeight: '0',
       p: '{spacing.3} {spacing.4} {spacing.6}',
       WebkitOverflowScrolling: 'touch',
+      '.app-shell[data-focus]:has(.app-board-wrap > [data-banner]) &': { pb: '14' },
       '.app-shell[data-panel-side] &': { px: '3' },
     },
+    _short: { p: '3', pt: '2' },
   },
 })
 
-export const PinnedGraph = styled('div', { base: { flex: 'none', p: '{spacing.4} {spacing.4} 0' } })
+export const PinnedGraph = styled('div', { base: { flex: 'none', p: '{spacing.4} {spacing.4} 0', _compact: { pt: '2' } } })
 
 export const CountsSection = styled('section', { base: { mt: '4', pt: '3', borderTop: '1px solid {colors.border}', fontSize: 'sm' } })
 
@@ -73,6 +76,7 @@ export const PlateBox = styled('div', {
     pointerEvents: 'none',
     '&.top': { top: '2' },
     '&.bottom': { bottom: '2' },
+    '&[data-brief]': { maxW: 'calc(100% - 144px)' },
     '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' },
     '.app-shell[data-fs] &': { display: 'none' },
     _compact: {
@@ -85,17 +89,19 @@ export const PlateBox = styled('div', {
   },
   variants: {
     placement: {
-      scene: { _compact: { fontSize: 'sm', gap: '1' } },
+      scene: { _compact: { maxW: 'calc(100% - {spacing.4})', fontSize: 'sm', gap: '1' } },
       caption: { position: 'static', transform: 'none', maxW: '100%' },
     },
   },
 })
 
-export const PlateSide = styled('span', { base: { pl: '1.5', fontWeight: 'bold', _compact: { pl: '0' } } })
+export const PlateSide = styled('span', { base: { flex: 'none', pl: '1.5', fontWeight: 'bold', whiteSpace: 'nowrap', _compact: { pl: '0' } } })
 
 export const Clock = styled('span', {
   base: {
+    flex: 'none',
     minWidth: '64px',
+    whiteSpace: 'nowrap',
     p: '{spacing.0.5} {spacing.2}',
     borderRadius: 'sm',
     bg: 'surface.3',
@@ -166,7 +172,7 @@ export const VerdictTitle = styled('strong', { base: { fontFamily: 'mincho', fon
 export const LabelBadge = styled('span', {
   base: {
     flex: 'none',
-    bg: 'light-dark(color-mix(in srgb, var(--label) 56%, #000), var(--label))',
+    bg: 'color-mix(in srgb, var(--label) 56%, #000)',
     display: 'grid',
     placeItems: 'center',
     w: '28px',

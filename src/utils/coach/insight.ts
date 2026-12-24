@@ -1,11 +1,13 @@
-import type { MoveReview } from '@/utils/analysis'
+import { givesAway, type MoveReview } from '@/utils/analysis'
+import { bookAtPly } from '@/utils/book'
 import type { Candidate } from '@/utils/engine'
 import { formationTagsAt, type DetectionPreset } from '@/utils/formationTags'
 import { weaknessOf, type Weakness } from '@/utils/learning'
 import { isWeak } from '@/utils/mistake'
 import { colorSide, moveText, positionOf, type Side } from '@/utils/shogi'
-import { ideaOf, ideaText, nextOf, type Idea, type Next } from './ideas'
-import { problemOf } from './problem'
+import { nextOf, type Next } from './danger'
+import { ideaOf, type Idea } from './ideas'
+import { isVague, problemOf } from './problem'
 import { fixFor, topicOf } from './topics'
 
 export type Insight = {
@@ -18,13 +20,21 @@ export type Insight = {
   review: MoveReview | null
   weakness: Weakness | null
   idea: Idea | null
+  note: string | null
   next: Next | null
+  read: boolean
   problem: string | null
+  vague: boolean
   better: { move: string; idea: Idea | null; line: string[] } | null
 }
 
 type Line = { sfens: string[]; moves: string[]; preset?: DetectionPreset }
 type Known = { review: MoveReview | null; candidate?: Candidate | null }
+
+function noteAt({ sfens, moves }: Line, ply: number) {
+  const branch = bookAtPly(sfens, moves, ply)?.branch
+  return (branch?.kind === 'deviation' && branch.punishNote) || branch?.note || null
+}
 
 export function insightAt({ sfens, moves, preset }: Line, ply: number, userSide: Side, { review, candidate }: Known): Insight | null {
   const [sfen, usi] = [sfens[ply - 1], moves[ply - 1]]
@@ -44,23 +54,24 @@ export function insightAt({ sfens, moves, preset }: Line, ply: number, userSide:
     weakness,
     idea: ideaOf(sfen, usi, {
       review,
+      approved: !review || review.label === 'book' || !givesAway(sfen, review),
       previous: ply > 1 && positionOf(sfens[ply - 2]).createMoveByUSI(moves[ply - 2])?.capturedPieceType ? moves[ply - 2] : undefined,
       tags,
     }),
+    note: noteAt({ sfens, moves }, ply),
     next: candidate === undefined ? null : nextOf(sfens[ply], candidate),
-    problem: weakness && problemOf(sfen, usi, review!, weakness),
+    read: candidate !== undefined,
+    problem: weakness && problemOf(sfen, usi, review!, true),
+    vague: weak && isVague(sfen, usi, review!),
     better: weak
       ? {
           move: moveText(sfen, review!.best.move, moves[ply - 2]),
-          idea: ideaOf(sfen, review!.best.move, { review: { after: review!.best.score } }),
+          idea: ideaOf(sfen, review!.best.move, { approved: true, review: { after: review!.best.score } }),
           line: review!.best.pv,
         }
       : null,
   }
 }
-
-export const insightText = (insight: Insight) =>
-  [insight.idea && ideaText(insight.idea).text, insight.next && ideaText(insight.next.idea).text].filter(Boolean).join('\n')
 
 export type LessonPick = { id: string; fix: boolean }
 

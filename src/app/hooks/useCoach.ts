@@ -1,0 +1,45 @@
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { Analysis } from '@/utils/engine'
+import { hintSteps, type HintStep } from '@/utils/coach/hint'
+import type { Insight } from '@/utils/coach/insight'
+import { messageOf, type CoachMessage } from '@/utils/coach/message'
+import type { BoardSession } from './useBoardSession'
+
+type CoachInput = { insights: Insight[]; analysis: Analysis | null; reads: boolean; erred: boolean; takeBack: () => void; over: boolean; spoilerFree: boolean }
+
+export type Coach = {
+  message: CoachMessage | null
+  hint: HintStep | null
+  hintStep: number
+  nextHint?: () => void
+  takeBack?: () => void
+}
+
+export function useCoach(session: BoardSession, { insights, analysis, reads, erred, takeBack, over, spoilerFree }: CoachInput): Coach {
+  const { mode, sfen, atEnd, userTurn, gameOver, visualMoving, preview } = session
+  const { i18n } = useTranslation()
+  const [asked, setAsked] = useState({ sfen: '', step: 0 })
+  const candidates = analysis?.candidates ?? (reads && !gameOver ? null : [])
+  const message = useMemo(
+    () => (spoilerFree ? null : messageOf({ sfen, insights, candidates, asks: mode !== 'view' && !over })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sfen, insights, analysis, reads, gameOver, mode, over, spoilerFree, i18n.language],
+  )
+  const best = candidates?.[0]
+  const open = !!best && userTurn && !gameOver && !over && !preview && !visualMoving && !spoilerFree
+  const wanted = open && ((mode === 'spar' && atEnd) || (mode === 'analyze' && (message?.kind === 'chance' || message?.kind === 'mate')))
+  const hintStep = wanted && asked.sfen === sfen ? asked.step : 0
+  const steps = useMemo(
+    () => (hintStep && best ? hintSteps(sfen, best, message) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hintStep, sfen, best?.move, message, i18n.language],
+  )
+  return {
+    message,
+    hint: steps[hintStep - 1] ?? null,
+    hintStep,
+    nextHint: wanted && hintStep < 2 ? () => setAsked({ sfen, step: hintStep + 1 }) : undefined,
+    takeBack: erred ? takeBack : undefined,
+  }
+}

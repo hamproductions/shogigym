@@ -76,6 +76,7 @@ export function MoveNavigation({
       p="2.5"
       borderTop="1px solid {colors.border}"
       _compact={{ pb: 'max({spacing.2.5}, env(safe-area-inset-bottom))' }}
+      _short={{ py: '1.5' }}
       css={{ '@container (max-width: 300px)': { gap: '0.5', px: '1' } }}
     >
       <NavButton onClick={first} disabled={!canBack} title={t('app.startHome')}>

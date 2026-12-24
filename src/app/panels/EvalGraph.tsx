@@ -2,28 +2,35 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box, styled } from 'styled-system/jsx'
 import { LABELS, type Label } from '@/utils/analysis'
+import { isBad } from '@/utils/mistake'
+import type { Side } from '@/utils/shogi'
 import { SvgPath, SvgText } from '@/app/ui/Svg'
-import { Marks } from '@/app/ui/SideMark'
 
 const W = 360
 const H = 88
+
+const End = styled('span', { base: { alignSelf: 'flex-start', px: '1', borderRadius: 'xs', bg: 'color-mix(in srgb, {colors.surface.1} 80%, transparent)' } })
 
 export function EvalGraph({
   values,
   labels,
   ply: cursor,
   onJump,
+  viewer,
 }: {
   values: (number | undefined)[]
   labels: (Label | undefined)[]
   ply: number
   onJump: (i: number) => void
+  /** Whose graph it is: up is good for this side. Without it up is good for Sente. */
+  viewer?: Side
 }) {
   const { t } = useTranslation()
   const id = useId()
   const n = Math.max(values.length - 1, 1)
   const x = (i: number) => (i / n) * W
-  const y = (cp: number) => H / 2 - (Math.max(-2000, Math.min(2000, cp)) / 2000) * (H / 2 - 4)
+  const up = viewer === 'gote' ? -1 : 1
+  const y = (cp: number) => H / 2 - up * (Math.max(-2000, Math.min(2000, cp)) / 2000) * (H / 2 - 4)
   const known = values.map((v, i) => (v === undefined ? null : [x(i), y(v)])).filter((p): p is number[] => p !== null)
   const line = known.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join('')
   const area = known.length ? `${line}L${known.at(-1)![0].toFixed(1)},${H / 2}L${known[0][0].toFixed(1)},${H / 2}Z` : ''
@@ -45,12 +52,8 @@ export function EvalGraph({
         lineHeight="tight"
         _narrow={{ h: '26px', fontSize: '2xs' }}
       >
-        <span title={t('graph.senteAhead')} aria-label={t('graph.senteAhead')}>
-          <Marks>☗</Marks>
-        </span>
-        <span title={t('graph.goteAhead')} aria-label={t('graph.goteAhead')}>
-          <Marks>☖</Marks>
-        </span>
+        <End>{t(viewer ? 'myGames.graph.you' : 'graph.senteAhead')}</End>
+        <End>{t(viewer ? 'myGames.graph.they' : 'graph.goteAhead')}</End>
       </Box>
       <styled.svg
         display="block"
@@ -79,12 +82,18 @@ export function EvalGraph({
         </defs>
         <styled.line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="border.strong" strokeWidth="1" />
         {area && <SvgPath d={area} fill="color-mix(in srgb, {colors.success} 24%, transparent)" clipPath={`url(#${id}-sente)`} />}
-        {area && <SvgPath d={area} fill="color-mix(in srgb, {colors.info} 24%, transparent)" clipPath={`url(#${id}-gote)`} />}
+        {area && (
+          <SvgPath
+            d={area}
+            fill={viewer ? 'color-mix(in srgb, {colors.danger} 24%, transparent)' : 'color-mix(in srgb, {colors.info} 24%, transparent)'}
+            clipPath={`url(#${id}-gote)`}
+          />
+        )}
         {line && <SvgPath d={line} fill="none" stroke="fg.default" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />}
         <styled.line x1={x(cursor)} x2={x(cursor)} y1="0" y2={H} stroke="accent" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         {labels.map((label, i) => {
           const value = values[i]
-          if (!label || value === undefined) return null
+          if (!label || value === undefined || !(isBad(label) || i === cursor)) return null
           const meta = LABELS[label]
           return (
             <styled.g key={i} fill="light-dark(color-mix(in srgb, var(--label) 55%, #000), var(--label))" style={{ ['--label' as string]: meta.color }}>

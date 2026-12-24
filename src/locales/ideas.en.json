@@ -3,7 +3,7 @@
     "kinds": {
       "mate": {
         "name": "Checkmate",
-        "text": "{{piece}} on {{square}}: checkmate.",
+        "text": "The {{piece}} on {{square}} gives checkmate.",
         "why": "The king has no safe square, and nothing can take or block the checking piece.",
         "hint": "There is a checkmate right now."
       },
@@ -11,10 +11,11 @@
         "name": "Forced mate",
         "text": "This starts a forced checkmate, at most {{count}} moves long.",
         "why": "Every check leaves the king fewer places to go. Read checks first when a king is short of exits.",
-        "hint": "There is a forced mate. Look at the checks first."
+        "hint": "There is a forced checkmate from here.",
+        "text_one": "This is checkmate in one move."
       },
       "evadeTake": {
-        "name": "Takes the checker",
+        "name": "Takes the checking piece",
         "text": "Answers the check by taking the piece that gave it.",
         "why": "Of the three answers to check, taking the attacker is usually worth looking at first: the attack loses a piece.",
         "hint": "You are in check. Can you take the piece giving it?"
@@ -34,13 +35,13 @@
       "fork": {
         "name": "Fork",
         "text": "The {{piece}} on {{square}} hits the {{first}} on {{firstSquare}} and the {{second}} on {{secondSquare}} at once.",
-        "why": "Only one of the two can be saved each turn.",
+        "why": "One move rarely saves two pieces.",
         "hint": "One move can hit two pieces at once."
       },
       "checkFork": {
         "name": "Check and attack",
         "text": "The {{piece}} on {{square}} gives check and hits the {{first}} on {{firstSquare}} too.",
-        "why": "The check has to be answered first, so the other piece is left behind.",
+        "why": "Check has to be answered first. That often leaves the other piece behind.",
         "hint": "There is a check that hits something else as well."
       },
       "takeBack": {
@@ -51,7 +52,7 @@
       },
       "bishopTrade": {
         "name": "Bishop trade",
-        "text": "Offers to trade bishops on {{square}}. After it is taken back, both sides hold a bishop in hand.",
+        "text": "Offers a bishop trade on {{square}}. If it is taken back, each side has one in hand.",
         "why": "With bishops in hand, every empty square inside a camp is a place to drop one. Close your gaps before attacking.",
         "hint": "Bishops can come off the board. What would that open up?"
       },
@@ -59,13 +60,13 @@
         "name": "Free piece",
         "text": "Takes the {{captured}} on {{square}}, and nothing can take back.",
         "why": "Before each move, check which pieces on the board have no guard. That one habit wins the most material.",
-        "hint": "One of their pieces has no guard."
+        "hint": "One of their pieces is free to take."
       },
       "fileOpen": {
         "name": "Opens the rook file",
-        "text": "The rook takes the pawn on {{square}}. That pawn is in hand now, and the file has opened up.",
+        "text": "The rook takes the pawn on {{square}}. That pawn is in hand now.",
         "why": "A traded rook pawn gives three things: the rook sees further, a pawn to drop, and room for a silver to advance.",
-        "hint": "The pawn in front of your rook can be traded."
+        "hint": "Your rook can take the pawn in front of it."
       },
       "pawnGrab": {
         "name": "Wins a pawn",
@@ -75,8 +76,8 @@
       },
       "winTrade": {
         "name": "Winning trade",
-        "text": "Takes the {{captured}} on {{square}} with the {{piece}}. Even after it is taken back, the trade comes out ahead.",
-        "why": "Compare what leaves the board on each side. Giving a cheaper piece for a dearer one is a win, even when you get taken.",
+        "text": "Takes the {{captured}} on {{square}}: a good trade, even if it is taken back.",
+        "why": "Compare what leaves the board on each side. Giving a small piece for a more valuable one is a win, even when they take back.",
         "hint": "A trade is available where you give less than you get."
       },
       "sacrifice": {
@@ -87,14 +88,14 @@
       },
       "pawnTrade": {
         "name": "Pawn trade",
-        "text": "Takes the pawn on {{square}}. If it is taken back, a pawn changes hands on both sides and the file opens.",
+        "text": "Takes the pawn on {{square}}. If it is taken back, each side has won a pawn.",
         "why": "Open files help the side whose pieces are already pointing down them.",
         "hint": "A pawn trade would open a line."
       },
       "trade": {
         "name": "Even trade",
-        "text": "Trades the {{piece}} for a {{captured}} on {{square}}.",
-        "why": "An even trade favours the side with the safer king: there are more pieces to drop from here on.",
+        "text": "The {{piece}} takes the {{captured}} on {{square}}: an even trade if it is taken back.",
+        "why": "An even trade favors the side with the safer king: there are more pieces to drop from here on.",
         "hint": "A trade is possible. Whose king is safer afterwards?"
       },
       "check": {
@@ -111,7 +112,7 @@
       },
       "saveGuard": {
         "name": "Guards a piece",
-        "text": "Protects the {{piece}} on {{square}}, so {{attack}} no longer wins it.",
+        "text": "Guards the {{piece}} on {{square}}. If {{attack}} takes it, you can take back.",
         "why": "Guarding beats running when the piece is already on a good square.",
         "hint": "One of your pieces needs a guard."
       },
@@ -129,9 +130,9 @@
       },
       "attack": {
         "name": "Attacks a piece",
-        "text": "Aims at the {{piece}} on {{square}}: the {{by}} can take it next and come out ahead.",
+        "text": "Aims at the {{piece}} on {{square}}: the {{by}} can take it next.",
         "why": "A move that makes a threat gives the other side one less free move.",
-        "hint": "You can attack something worth more than the attacker."
+        "hint": "You can threaten to win one of their pieces."
       },
       "attackFree": {
         "name": "Attacks a loose piece",
@@ -153,21 +154,21 @@
       },
       "kingHome": {
         "name": "King into the castle",
-        "text": "The king reaches {{square}}, with {{count}} generals right beside it.",
-        "why": "A king with two or three generals touching it can take a few hits while you attack.",
-        "hint": "Your king can join its generals."
+        "text": "The king reaches {{square}}. Golds and silvers beside it: {{count}}.",
+        "why": "A king with two or three golds and silvers touching it stays safe longer while you attack.",
+        "hint": "Your king can join its golds and silvers."
       },
       "kingWalk": {
         "name": "King away from the rook",
         "text": "The king walks to {{square}}, further from its own rook.",
         "why": "Fights start where the rooks are. Rook on one side, king on the other: that is the first rule of castling.",
-        "hint": "Your king is close to where the fight will start."
+        "hint": "Your king could stand further from your rook."
       },
       "kingAway": {
         "name": "King out of the firing line",
         "text": "The king steps to {{square}}, further from the enemy rook.",
         "why": "One quiet king move before the fight often saves two or three during it.",
-        "hint": "The enemy rook is close to your king."
+        "hint": "Your king could stand further from the enemy rook."
       },
       "kingStep": {
         "name": "King move",
@@ -177,7 +178,7 @@
       },
       "rookPawnContact": {
         "name": "Opens the rook file",
-        "text": "The pawn on {{square}} meets the enemy pawn with the rook behind it. A trade opens file {{file}}.",
+        "text": "The pawn on {{square}} meets the enemy pawn, with the rook behind it.",
         "why": "A rook is strongest on an open file. Trading the pawn in front of it is how you get one.",
         "hint": "Your rook’s pawn can start a trade."
       },
@@ -195,13 +196,13 @@
       },
       "closeBishop": {
         "name": "Closes the bishop line",
-        "text": "The pawn on {{square}} shuts the diagonal, so bishops cannot be traded.",
+        "text": "The pawn on {{square}} shuts the bishop’s diagonal.",
         "why": "Closing the line slows the game down and buys time to build a castle first.",
         "hint": "You may not want a bishop trade here."
       },
       "contact": {
         "name": "Starts the fight",
-        "text": "The pawn on {{square}} runs into the pawn on {{target}}. One of them has to give.",
+        "text": "The pawns on {{square}} and {{target}} now face each other.",
         "why": "Fights begin with pawns touching. Check first who has more pieces pointing at that square.",
         "hint": "A pawn push can open the position."
       },
@@ -215,7 +216,7 @@
         "name": "Edge pawn near the king",
         "text": "The pawn steps up to {{square}}, on the same side as the enemy king.",
         "why": "The edge has few guards. Later a knight, lance or bishop can join in there.",
-        "hint": "The edge near their king is thin."
+        "hint": "Look at the edge near their king."
       },
       "edgeSpace": {
         "name": "Edge pawn",
@@ -227,30 +228,30 @@
         "name": "Makes room",
         "text": "The pawn on {{square}} leaves {{room}} free for the {{piece}}.",
         "why": "Pawns move first so that better pieces can follow. Ask which piece your pawn move helps.",
-        "hint": "One of your pieces has no square to go to yet."
+        "hint": "A pawn step can make room for a piece behind it."
       },
       "centre": {
         "name": "Central pawn",
         "text": "The central pawn moves to {{square}}.",
-        "why": "Pieces in the centre reach both sides. Whoever holds file 5 can switch the attack faster.",
-        "hint": "The centre is open to claim."
+        "why": "Pieces in the center reach both sides. Whoever holds file 5 can switch the attack faster.",
+        "hint": "One of your pieces can move to the center."
       },
       "space": {
         "name": "Takes space",
-        "text": "The pawn on {{square}} now guards {{ahead}}, so enemy pieces cannot settle there.",
+        "text": "The pawn on {{square}} now covers {{ahead}}.",
         "why": "A pawn that has advanced gives your pieces room behind it, but it can never go back.",
         "hint": "A pawn step would take space."
       },
       "pressureWins": {
         "name": "More attackers than guards",
-        "text": "Another piece aims at the {{piece}} on {{square}}: {{count}} attackers against {{guards}} guards.",
-        "why": "Count both sides before opening a fight. More attackers than guards means you can break through there.",
+        "text": "Another piece aims at the {{piece}} on {{square}}. Attackers: {{count}}, guards: {{guards}}.",
+        "why": "Count both sides before you open a fight. More attackers than guards is a good sign.",
         "hint": "Count attackers and guards on one square."
       },
       "pressure": {
         "name": "Adds an attacker",
-        "text": "Another piece aims at the {{piece}} on {{square}}: {{count}} attackers against {{guards}} guards so far.",
-        "why": "An equal count holds. Bring one more attacker, or remove a guard, before you start.",
+        "text": "Another piece aims at the {{piece}} on {{square}}. Attackers so far: {{count}}, guards: {{guards}}.",
+        "why": "With as many guards as attackers, the square usually holds. Bring one more, or remove a guard.",
         "hint": "Your attack needs one more piece."
       },
       "breakthrough": {
@@ -261,7 +262,7 @@
       },
       "guardFile": {
         "name": "Holds the rook file",
-        "text": "The {{piece}} on {{to}} guards {{square}}, the point the enemy rook is aiming at.",
+        "text": "The {{piece}} on {{to}} guards {{square}}, on the enemy rook’s file.",
         "why": "The rook’s attack always arrives on the same square. Guard that square before the pawn gets there and the attack stalls.",
         "hint": "The enemy rook is aiming at one square. Is it guarded?"
       },
@@ -274,36 +275,36 @@
       "invade": {
         "name": "Gets inside",
         "text": "The {{piece}} reaches {{square}}, inside the enemy camp.",
-        "why": "A piece in the last three rows can promote, and it pulls guards away from the king.",
+        "why": "Most pieces can promote once they reach the last three rows.",
         "hint": "One of your pieces can get into their camp."
       },
       "support": {
         "name": "Backs up a piece",
         "text": "The move to {{to}} guards the {{piece}} on {{square}}, which is under fire.",
         "why": "Guard the piece before it is taken, not after. A guarded piece turns a loss into a trade.",
-        "hint": "A piece under fire needs a second guard."
+        "hint": "You can guard a piece that is under fire."
       },
       "connect": {
         "name": "Links the pieces",
         "text": "From {{to}} it guards the {{piece}} on {{square}}.",
-        "why": "Generals that guard each other are hard to pull apart. Loose ones get picked off one by one.",
-        "hint": "Two of your generals could guard each other."
+        "why": "Golds and silvers that guard each other are hard to pull apart. Loose ones are taken one by one.",
+        "hint": "Two of your golds and silvers could guard each other."
       },
       "openLine": {
         "name": "Opens a line",
-        "text": "Clears the way for the {{piece}} on {{square}}, which reaches {{count}} more squares.",
+        "text": "Clears the way for the {{piece}} on {{square}}. Squares it gains: {{count}}.",
         "why": "Rooks, bishops and lances are worth their value only when their line is open.",
         "hint": "One of your long-range pieces is blocked."
       },
       "cutoff": {
         "name": "Shuts the exits",
-        "text": "The {{piece}} on {{square}} leaves the king {{now}} ways out instead of {{was}}.",
+        "text": "The {{piece}} on {{square}} closes exits. Squares left for the king: {{now}} (before: {{was}}).",
         "why": "In the endgame, closing exits beats giving check. A king with nowhere to go falls to the next check.",
         "hint": "Do not check yet. Which exit can you close?"
       },
       "swing": {
         "name": "Ranging Rook",
-        "text": "The rook swings to file {{file}}. The king will go the other way.",
+        "text": "The rook swings to file {{file}}. The king usually goes the other way.",
         "why": "Ranging Rook lets the enemy come forward, then hits back on the side they left.",
         "hint": "The rook can work on the other side."
       },
@@ -317,12 +318,12 @@
         "name": "Silver joins the rook",
         "text": "The silver climbs to {{square}}, near the rook’s file {{file}}.",
         "why": "One attacker gets stopped; rook and silver together break through. Count two or three before you strike.",
-        "hint": "Your rook is attacking alone."
+        "hint": "A silver can climb up near your rook."
       },
       "guardKing": {
         "name": "Guards the king",
-        "text": "The {{piece}} comes to {{square}}. Now {{count}} generals touch the king.",
-        "why": "Three generals near the king is a full castle. Below two, start building before you attack.",
+        "text": "The {{piece}} comes to {{square}}. Golds and silvers beside the king: {{count}}.",
+        "why": "Three golds and silvers near the king make a full castle. Below two, start building before you attack.",
         "hint": "Your king wants another guard."
       },
       "knightJump": {
@@ -335,7 +336,7 @@
         "name": "Fills a gap",
         "text": "Drops the {{piece}} on {{square}} to fill a gap at home.",
         "why": "A drop at home is a move not spent attacking. Use the cheapest piece that does the job.",
-        "hint": "There is a hole in your camp."
+        "hint": "A piece in hand can strengthen your camp."
       },
       "dropFront": {
         "name": "Drops a piece in",
@@ -351,7 +352,7 @@
       },
       "develop": {
         "name": "Better square",
-        "text": "The {{piece}} goes to {{square}} and reaches {{now}} squares, up from {{was}}.",
+        "text": "The {{piece}} goes to {{square}}. Squares it reaches: {{now}} (before: {{was}}).",
         "why": "When nothing is urgent, improve the piece that does the least.",
         "hint": "Which of your pieces does the least?"
       },
@@ -366,17 +367,47 @@
         "text": "The {{piece}} settles on {{square}}.",
         "why": "Give every quiet move a job: guard, attack or make room. A move with no job hands over the turn.",
         "hint": "A quiet move is needed here."
+      },
+      "pawnBacked": {
+        "name": "Takes a pawn with support",
+        "text": "The {{piece}} takes the pawn on {{square}}, and a second piece backs it up.",
+        "why": "A capture is safer when a second piece aims at the same square.",
+        "hint": "There is a pawn to take, and a second piece aims at it."
+      },
+      "pawnRisk": {
+        "name": "Takes a guarded pawn",
+        "text": "The {{piece}} takes the pawn on {{square}}, but it can be taken back.",
+        "why": "A piece for a pawn is a bad deal. Look first who can take back.",
+        "hint": "There is a pawn to take. Who can take back?"
+      },
+      "tradeUneven": {
+        "name": "Trade",
+        "text": "Takes the {{captured}} on {{square}}. If it is taken back: {{piece}} for {{captured}}.",
+        "why": "Compare the two pieces before you trade. Which one is worth more?",
+        "hint": "A trade is possible. Which piece is worth more?"
+      },
+      "loose": {
+        "name": "Can be taken",
+        "text": "The {{piece}} on {{square}} can be taken. This move costs more than it wins.",
+        "why": "Before you let go of a piece, ask: who can take it there?",
+        "hint": "Which of your pieces can be taken?"
+      },
+      "edgePlan": {
+        "name": "Edge pawn",
+        "text": "The edge pawn on {{square}} prepares an exit for a king that castles on this side.",
+        "why": "An edge exit helps a castled king in the endgame. One pawn step is enough for now.",
+        "hint": "Look at the edge."
       }
     },
     "tactics": {
       "底歩": {
         "name": "Bottom pawn",
-        "text": "A pawn on {{square}}, on the back rank, shuts out a rook coming from the side.",
+        "text": "A pawn on {{square}}, on the back rank, stands in the way of a rook from the side.",
         "why": "One pawn does the work of a gold here, as long as that file stays free of other pawns of yours."
       },
       "合わせの歩": {
         "name": "Matching pawn",
-        "text": "A pawn is dropped face to face on {{square}}. If it is taken, the line opens.",
+        "text": "A pawn is dropped on {{square}}, face to face with the enemy pawn.",
         "why": "You spend one pawn to pull theirs forward and get your piece a new square."
       },
       "焦点の歩": {
@@ -387,12 +418,12 @@
       "叩きの歩": {
         "name": "Striking pawn",
         "text": "The pawn on {{square}} hits the piece right in front of it.",
-        "why": "It must take, move or be lost. Each answer pulls it out of position."
+        "why": "Taking it, moving away or staying: each answer changes the enemy shape."
       },
       "垂れ歩": {
         "name": "Dangling pawn",
         "text": "The pawn on {{square}} waits one step from promotion.",
-        "why": "Next move it becomes a tokin, which moves like a gold and costs you only a pawn."
+        "why": "If it is left alone, it becomes a tokin next: it moves like a gold and costs you only a pawn."
       },
       "王手飛車取り": {
         "name": "Check and rook fork"
@@ -441,13 +472,13 @@
       },
       "吊るし桂": {
         "name": "Hanging knight",
-        "text": "A knight on {{square}}, two squares in front of the king, covers the squares on both sides of it.",
+        "text": "The knight on {{square}} covers the squares on both sides of the king.",
         "why": "It is not check yet, but the king has lost its sideways exits. The next check can be mate."
       },
       "捨て駒の王手": {
         "name": "Sacrifice check",
         "text": "The {{piece}} checks on {{square}}, where it can be taken.",
-        "why": "Taking it drags the king or a guard to a worse square. Read what comes after the capture."
+        "why": "Read what comes after the capture before you give a piece away."
       },
       "腹銀": {
         "name": "Belly silver",
@@ -459,34 +490,16 @@
     "coach": {
       "you": "You",
       "ai": "AI",
-      "sente": "☗ Sente",
-      "gote": "☖ Gote",
-      "idea": "Idea",
-      "threat": "Watch out",
-      "threatYours": "Your threat",
-      "next": "Wants next",
-      "nextYours": "Follow-up",
       "threatMark": "Threat",
-      "why": "Why it matters",
-      "problem": "Problem",
-      "allows": "It lets in {{move}}. {{text}}",
       "better": "Better idea",
       "showLine": "Show the line",
       "takeBack": "Take back",
-      "thinking": "Reading the move…",
-      "slip": "That was a slip. There is a chance here.",
       "hint": "Hint",
       "hintMove": "Show the move",
-      "hintTitle": "Your move",
-      "hintPlay": "{{move}}",
-      "hintAsk": "Before you play: what does the last move threaten?",
       "learn": "Learn this idea",
       "learnFix": "Fix this mistake",
       "start": "Make a move. After each one the coach tells you the idea, yours and theirs.",
-      "followup": "{{move}} comes next: ",
-      "phoneThreat": "Watch out, {{move}}: {{text}}",
-      "phoneIdea": "{{move}} · {{name}}: {{text}}",
-      "phoneMistake": "{{move}} was a {{label}}. {{text}}",
+      "phoneIdea": "{{move}}: {{text}}",
       "open": "Why?"
     },
     "review": {
@@ -527,9 +540,7 @@
       "next": "Next moment",
       "finish": "Finish",
       "again": "Go through them again",
-      "lesson": "The lesson of this game",
-      "practise": "Practise these positions",
-      "saved": "Saved to your review. They come back until you get them right.",
+      "practise": "Practice these positions",
       "numbers": "Numbers and all mistakes",
       "stop": "Stop",
       "resume": "Continue the review",

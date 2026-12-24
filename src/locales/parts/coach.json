@@ -1,0 +1,142 @@
+{
+  "ja": {
+    "coachSays": {
+      "title": {
+        "check": "王手",
+        "chance": "チャンス",
+        "danger": "注意"
+      },
+      "about": "{{move}}：{{text}}",
+      "or": "・",
+      "reading": "手を読んでいます…",
+      "check": "{{square}}の{{piece}}で王手です。受け方：{{ways}}",
+      "ways": {
+        "run": "玉が逃げる",
+        "take": "その駒を取る",
+        "block": "間に駒を入れる"
+      },
+      "chance": {
+        "free": "{{square}}の{{piece}}をただで取れます。どの駒で取りますか。",
+        "attacker": "{{square}}の{{piece}}に狙われていますが、先に取れます。どの駒で取りますか。",
+        "trade": "{{square}}の{{piece}}を取ると得です。どの駒で取りますか。",
+        "seen": "{{square}}の{{piece}}が取れる形です。",
+        "back": "{{square}}で駒を取られました。その{{piece}}は取り返せます。どの駒で取りますか。"
+      },
+      "look": "{{square}}には、{{from}}の{{piece}}が利いています。",
+      "watch": "{{square}}の{{piece}}に注目しましょう。",
+      "watchHand": "持ち駒の{{piece}}に注目しましょう。",
+      "save": "逃げる、守る、狙っている駒を取る。この三つを考えます。",
+      "danger": {
+        "take": "{{square}}の{{piece}}が取られそうです（{{move}}）。",
+        "mate": "このままだと{{move}}で詰みです。",
+        "mating": "このままだと、{{move}}から詰まされます。",
+        "fork": "{{move}}で、{{first}}と{{second}}が同時に狙われます。",
+        "checkFork": "{{move}}は、王手をしながら{{firstSquare}}の{{first}}も狙う手です。",
+        "enter": "相手の{{piece}}が{{square}}に成りこめます（{{move}}）。"
+      },
+      "threat": {
+        "take": "次に{{move}}で、{{square}}の{{piece}}を取れます。",
+        "mate": "次に{{move}}で詰みです。",
+        "mating": "次に{{move}}から詰みがあります。",
+        "fork": "次に{{move}}で、{{first}}と{{second}}を同時に狙えます。",
+        "checkFork": "次に{{move}}で、王手をしながら{{firstSquare}}の{{first}}も狙えます。",
+        "enter": "次に{{piece}}が{{square}}に成りこめます（{{move}}）。"
+      },
+      "problem": {
+        "missedMateNow": "{{move}}で詰みでした。",
+        "missedMateNowQuiet": "ここに一手詰がありました。",
+        "missedMate": "{{move}}から詰みがありました。",
+        "missedMateQuiet": "ここに詰みがありました。",
+        "allowsMateNow": "{{move}}で詰まされます。",
+        "allowsMate": "{{move}}から詰まされます。",
+        "taken": "{{square}}の{{piece}}を取られます（{{move}}）。",
+        "took": "{{square}}の{{piece}}を取られました（{{move}}）。",
+        "spared": "{{square}}の{{piece}}を取られるところでした（{{move}}）。",
+        "missed": "{{square}}の{{piece}}を取るチャンスでした（{{move}}）。",
+        "missedQuiet": "取れる駒がありました。",
+        "loses": "{{move}}から、{{pieces}}を取られます。",
+        "allows": "{{move}}を許します。{{text}}",
+        "better": "ここは{{move}}のほうが良い手でした。",
+        "plain": "もっと良い手がありました。"
+      },
+      "presents": "ただ取りのチャンス：{{total}}回中{{taken}}回",
+      "mateNow": "いま、一手で詰みます。どの王手ですか。",
+      "mate": "長くても{{count}}手で詰みます。王手を探しましょう。",
+      "mateQuiet": "長くても{{count}}手で詰みます。最初の一手は、王手ではない静かな手です。"
+    },
+    "coachReport": {
+      "part": "{{total}}手のうち{{done}}手を判定したところまでの結果です。",
+      "notYet": "こちら側の手はまだ判定していません。上の ⤢ を押して、こちら側を選んでください。"
+    }
+  },
+  "en": {
+    "coachSays": {
+      "title": {
+        "check": "Check!",
+        "chance": "Your chance",
+        "danger": "Watch out"
+      },
+      "about": "{{move}}: {{text}}",
+      "or": " / ",
+      "reading": "Reading the move…",
+      "check": "Check from the {{piece}} on {{square}}. You can: {{ways}}",
+      "ways": {
+        "run": "move the king",
+        "take": "take that piece",
+        "block": "block it"
+      },
+      "chance": {
+        "free": "The {{piece}} on {{square}} is free to take. Which of your pieces can reach it?",
+        "attacker": "The {{piece}} on {{square}} attacks you, but you can take it first. With which piece?",
+        "trade": "Take the {{piece}} on {{square}} and you come out ahead. With which piece?",
+        "seen": "The {{piece}} on {{square}} can be taken now.",
+        "back": "The {{piece}} on {{square}} just took your piece. You can take back. With which one?"
+      },
+      "look": "Your {{piece}} on {{from}} can reach {{square}}.",
+      "watch": "Look at your {{piece}} on {{square}}.",
+      "watchHand": "Look at the {{piece}} in your hand.",
+      "save": "Three ways to save it: move it, guard it, or take the attacker.",
+      "danger": {
+        "take": "Your {{piece}} on {{square}} is in danger: {{move}} would take it.",
+        "mate": "If you do nothing, {{move}} is checkmate.",
+        "mating": "Your king is in danger: {{move}} would start a forced checkmate.",
+        "fork": "{{move}} would attack your {{first}} and your {{second}} at once.",
+        "checkFork": "{{move}} would give check and attack your {{first}} on {{firstSquare}}.",
+        "enter": "Their {{piece}} can break in on {{square}} and promote: {{move}}."
+      },
+      "threat": {
+        "take": "Next, {{move}} can take the {{piece}} on {{square}}.",
+        "mate": "Next, {{move}} is checkmate.",
+        "mating": "Next, {{move}} starts a forced checkmate.",
+        "fork": "Next, {{move}} attacks the {{first}} and the {{second}} at once.",
+        "checkFork": "Next, {{move}} gives check and attacks the {{first}} on {{firstSquare}}.",
+        "enter": "Next, the {{piece}} can break in on {{square}} and promote: {{move}}."
+      },
+      "problem": {
+        "missedMateNow": "{{move}} was checkmate.",
+        "missedMateNowQuiet": "There was a checkmate in one move here.",
+        "missedMate": "There was a forced checkmate, starting with {{move}}.",
+        "missedMateQuiet": "There was a forced checkmate here.",
+        "allowsMateNow": "It allows {{move}}, checkmate.",
+        "allowsMate": "It allows a forced checkmate, starting with {{move}}.",
+        "taken": "{{move}} can take your {{piece}} on {{square}}.",
+        "took": "{{move}} took your {{piece}} on {{square}}.",
+        "spared": "{{move}} could have taken your {{piece}} on {{square}}.",
+        "missed": "You could have taken the {{piece}} on {{square}}: {{move}}.",
+        "missedQuiet": "There was a piece to take.",
+        "loses": "After {{move}} you lose: {{pieces}}.",
+        "allows": "It allows {{move}}. {{text}}",
+        "better": "{{move}} was better here.",
+        "plain": "Another move was better here."
+      },
+      "presents": "Free pieces taken: {{taken}} of {{total}}",
+      "mateNow": "You can checkmate right now. Which check is it?",
+      "mate": "There is a checkmate within {{count}} moves. Look for a check.",
+      "mateQuiet": "There is a checkmate within {{count}} moves. It starts with a quiet move, not a check."
+    },
+    "coachReport": {
+      "part": "This covers the {{done}} of {{total}} moves rated so far.",
+      "notYet": "The moves of this side are not rated yet. Press ⤢ above and choose this side."
+    }
+  }
+}

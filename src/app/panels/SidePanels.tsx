@@ -11,6 +11,7 @@ import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
 import { LearnTabs } from '@/app/modes/lesson/LearnTabs'
 import { Icon } from '@/app/icons'
+import { TurnNote } from '@/app/modes/spar/TurnNote'
 import { NavFooter } from './NavFooter'
 import { PanelBody, type PanelModel } from './PanelBody'
 import { HeaderButton, PanelHeader, TabLabel, floatingTabs, panelTabs } from './panels.styles'
@@ -50,6 +51,7 @@ const PanelAside = styled('aside', {
       boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.md}',
     },
     '.app-shell[data-fs] > &': { display: 'none' },
+    '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
       gridRow: '2',
       borderLeft: '0',
@@ -123,11 +125,13 @@ const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
 export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
   const { t } = useTranslation()
   const { mode, game, course, preview } = useSession()
-  const reportable = isGameMode(mode) && game.moves.length > 0
+  const ownRules = mode === 'spar' && model.spar.ownRules
+  const reportable = isGameMode(mode) && game.moves.length > 0 && !ownRules
+  const engineless = ownRules || !!course?.noEngine
   const ja = useSettings().lang === 'ja'
   const { compact, zones, twoPanels, setPanel } = layout
   const rightTab =
-    coachOnly(mode, picking, model.spoilerFree) || (tab === 'engine' && course?.noEngine) || (twoPanels && tab === 'moves') || (tab === 'report' && !reportable)
+    coachOnly(mode, picking, model.spoilerFree) || (tab === 'engine' && engineless) || (twoPanels && tab === 'moves') || (tab === 'report' && !reportable)
       ? 'coach'
       : tab
   const labelClass = ja ? 'app-ja' : 'app-en'
@@ -137,9 +141,8 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
     !!setupOf(course)?.path &&
     model.lesson.lessonMode === 'study' &&
     rightTab === 'coach' &&
-    !preview &&
     !model.lesson.offBook &&
-    !model.mistakes.previewing
+    (model.mistakes.previewing ? model.lesson.guided : !preview)
   if (quiet)
     return (
       <SidePanel layout={layout} sheetOpen={sheetOpen} header={dock}>
@@ -167,7 +170,7 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
                   items={TABS.filter((id) =>
                     coachOnly(mode, picking, model.spoilerFree)
                       ? id === 'coach'
-                      : !(id === 'engine' && course?.noEngine) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
+                      : !(id === 'engine' && engineless) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
                   ).map((id) => ({
                     id,
                     label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
@@ -176,6 +179,7 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
                   onChange={setTab}
                 />
               )}
+              {compact && mode === 'spar' && <TurnNote words={model.spar.turnWords()} />}
               {!compact && (!layout.panelSide || layout.floatingAvailable) && (
                 <HeaderButton
                   variant="icon"
@@ -308,6 +312,7 @@ export function SidePanel({
   return (
     <PanelAside
       className="app-panel"
+      aria-label={t('app.panel')}
       hidden={(zoned && panelPrefsHidden) || undefined}
       style={zoned && !panelPrefsHidden ? floatingRect : undefined}
       onClickCapture={(event) => {
@@ -349,7 +354,7 @@ export function SidePanel({
         _compact={{
           display: 'block',
           flex: 'none',
-          h: '12px',
+          h: '24px',
           p: '0',
           touchAction: 'none',
           cursor: 'row-resize',

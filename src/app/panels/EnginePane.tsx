@@ -66,15 +66,7 @@ function EngineAnalysis({ sfen, toMove, analysis, showBest, setShowBest, onPlay,
   if (!supported)
     return (
       <div role="alert">
-        <Muted>{t('engine.theAiNeedsACross')}</Muted>
-        <Button
-          onClick={() => {
-            sessionStorage.removeItem(`coi-controlled-reload-v2:${import.meta.env.BASE_URL}`)
-            location.reload()
-          }}
-        >
-          {t('engine.reloadPage')}
-        </Button>
+        <Muted>{t('robust.engine.unsupported')}</Muted>
       </div>
     )
   if (status.error && status.kind === (settings.engineAnalysis ?? settings.engine)) return name
