@@ -1,7 +1,7 @@
 export default {
   id: 'yokofu-vs-85hisha--68gyoku',
-  title: '横歩取り対△８五飛：６八玉と角打ちの切り返し',
-  titleEn: 'Side Pawn Picker vs R8e: K6h and a Bishop Counter',
+  title: '横歩取り対△８五飛：角を打って飛車を追い返す',
+  titleEn: 'Side Pawn Capture vs the Rook on 8e: Drive It Away with a Bishop Drop',
   myStrategy: 'yokofudori',
   opponentStrategy: 'yoko-85hi',
   mySide: 'sente',
@@ -26,7 +26,7 @@ export default {
   ],
   goalSfen: 'lnsg1g1nl/4k4/p1pppp1sp/1r7/9/2P3R2/P1NPPPPBP/1SGK3P1/L4GSNL w 3Pbp 1',
   rootComment:
-    '８五に構えた後手の飛車に対して、玉を左の６八へ寄せる形です。玉は７八の金と並んで固くなりますが、右側の２筋が手薄になります。後手の飛車はそこへ回ってきます。歩で道をふさぎ、角を交換して、打った角で飛車を追い返してください。',
+    '８五に構えた後手の飛車に対して、玉を左の６八へ寄せる形です。玉は７八の金と並んで堅くなりますが、右側の２筋が手薄になります。後手の飛車はそこへ回ってきます。歩で道をふさぎ、角を交換して、打った角で飛車を追い返してください。',
   rootCommentEn:
     'Gote’s rook sits on 8e, and Sente answers by moving the king left to 6h. Next to the gold on 7h the king is solid, but the second file on the right becomes thin, and that is where Gote’s rook will go. Sente blocks the file with a pawn, trades bishops and drives the rook away with a bishop drop.',
   line: {
@@ -214,6 +214,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '2g2h+ 1f2e 2h3i 4i3i',
                         notes: {
                           0: '△２八歩成。飛車を助けずに、と金（成った歩）を作ってきました。３九の銀と２九の桂が狙われています。',
@@ -423,6 +424,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: 'P*2c 2d2c+ 2b8h+ 7i8h',
             notes: {
               0: '△２三歩。飛車の前に歩を打って、止めにきました。でも、この歩を守る駒がいません。',

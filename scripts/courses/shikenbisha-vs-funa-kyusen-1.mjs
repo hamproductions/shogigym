@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-funa-kyusen--1',
-  title: '四間飛車対舟囲い急戦：５筋の歩を銀で取り返す',
-  titleEn: 'Fourth-File Rook vs Boat Quick Attack: Recapture on the Fifth File',
+  title: '四間飛車対舟囲い急戦：相手が開けた８筋で反撃する',
+  titleEn: 'Fourth File Rook vs Boat Castle Rapid Attack: Hit Back on the File They Opened',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'funa-kyusen',
   mySide: 'sente',
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '相手は玉を簡単に囲い、銀をどんどん前へ出して早く攻めてきます。玉を小さく囲うこの形を「舟囲い」といいます。先手は飛車を左へ回し、玉を右に囲って待ちます。相手の銀が角の斜めの線に入った時が反撃の合図です。最後は、相手が開いた８筋を逆に使って攻めます。',
   rootCommentEn:
-    'Gote builds a small, quick castle called the Boat Castle and sends a silver forward at once. Sente swings the rook to the left, castles on the right and waits. When Gote’s silver steps onto the diagonal of Sente’s bishop, it is time to hit back. In the end Sente turns the file that Gote opened into a road for a counterattack.',
+    'Gote builds a small, quick castle called the Boat castle and sends a silver forward at once. Sente swings the rook to the left, castles on the right and waits. When Gote’s silver steps onto the diagonal of Sente’s bishop, it is time to hit back. In the end Sente turns the file that Gote opened into a road for a counterattack.',
   line: {
     moves: '7g7f 3c3d 6g6f 8c8d 7i7h 8d8e 8h7g',
     notes: {
@@ -70,13 +70,13 @@ export default {
           12: '△４四銀は５五や３五へ出る手を見せますが、後手自身の角の前をふさぎました。',
           13: '▲６五歩で７七の角が４四の銀に当たります。銀が動けば、今度は２二の角まで届きます。',
           14: '△５五歩は角の利きを止め、５筋で前へ出る手です。',
-          15: '▲５六歩とぶつけます。５五の歩がいなくなれば、角の斜線がまた４四まで通ります。',
+          15: '▲５六歩とぶつけます。５五の歩がいなくなれば、角の斜めの線がまた４四まで通ります。',
           16: '△同歩で５五が空き、角が再び銀に当たりました。',
         },
         notesEn: {
           1: '▲6八飛 supports the pawn on 6f and leaves the right side for the king.',
           3: '▲4八玉. The rook went left, so the king heads for the empty right side.',
-          4: '△3二玉 heads for the Boat Castle, which is quick to build but weak against attacks along the ranks.',
+          4: '△3二玉 heads for the Boat castle, which is quick to build but weak against attacks along the ranks.',
           5: '▲3八玉. One more step and a silver and a gold can guard the king’s side.',
           7: '▲2八玉 takes the king away from the center of the fight.',
           9: '▲3八銀 builds the frame of the Mino castle. The king’s side is covered before the attack begins.',
@@ -90,8 +90,8 @@ export default {
         },
         asks: {
           11: '後手の銀が中央に出てきました。５筋から７筋までの歩をまとめて支える銀の位置はどこですか？',
-          13: '後手の銀が、こちらの角の斜線上に入りました。その斜線を開いて圧力をかける手はどれですか？',
-          15: '後手は歩で角の斜線を止めました。その歩に働きかけて、もう一度争点を作る手はどれですか？',
+          13: '後手の銀が、こちらの角の斜めの線上に入りました。その斜めの線を開いて圧力をかける手はどれですか？',
+          15: '後手は歩で角の斜めの線を止めました。その歩に、こちらの歩をぶつける手はどれですか？',
         },
         asksEn: {
           11: 'Gote’s silver has entered the center. Where does your silver support the fifth to seventh files all at once?',
@@ -177,6 +177,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '8b8f 7g8f 4d3e 8f7g',
                         notes: {
                           0: '△同飛と歩を取りました。８六には、７七の角がずっと利いています。',
@@ -229,6 +230,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4d5e 5f5e 2b5e 7g5e',
                 notes: {
                   0: '△５五銀。角から逃げながらぶつけてきました。でも５五には、先手の銀と角が両方届いています。',
@@ -281,6 +283,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2],
         moves: '8e8f 8g8f 8b8f 7g8f 2b6f 8f7g',
         notes: {
           0: '△８六歩。玉を囲う前に、いきなり飛車の前の歩をぶつけてきました。',

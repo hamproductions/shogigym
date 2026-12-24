@@ -26,7 +26,7 @@ export default {
   ],
   goalSfen: 'ln6k/1r1sg1gs1/p1pp3pn/4p1pbL/1p1P5/2P1S4/PPB1PPPP1/2R2KS2/LN1G1G3 w LPn2p 1',
   rootComment:
-    '穴熊は、玉を盤の隅に入れて金と銀で固める囲いです。トマホークは、三間飛車から右の桂を端に使い、その隅を攻める作戦です。端の歩、２五の桂、７七の角の三つで玉をねらいます。',
+    '穴熊は、玉を盤の隅に入れて金と銀で固める囲いです。トマホークは、三間飛車から右の桂を端に使い、その隅を攻める作戦です。端の歩、２五の桂、７七の角の三つで玉を狙います。',
   rootCommentEn:
     'Anaguma is a castle with the king in the corner, packed in by golds and silvers. Tomahawk is a Third File Rook plan that uses the right knight on the edge to attack that corner. The edge pawn, a knight on 2e and the bishop on 7g all aim at the king.',
   line: {
@@ -47,7 +47,7 @@ export default {
       21: '△１一玉と隅に入りました。もう簡単には逃げられません。',
       22: '▲１七桂と端へ跳ねます。端の歩を伸ばしたので、桂が通れるようになりました。',
       23: '△３二金と囲いを固めにきました。',
-      24: '▲２五桂と跳ねます。３三の角に当たり、１三もねらっています。',
+      24: '▲２五桂と跳ねます。３三の角に当たり、１三も狙っています。',
     },
     notesEn: {
       0: '▲7六歩 opens the bishop’s line.',
@@ -163,6 +163,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '2d3e 5f5e 3a2b 5e4d 3e2d 7h6h',
                 notes: {
                   0: '△３五角と出て、４四の歩を守りました。',
@@ -180,7 +181,7 @@ export default {
                   4: '△2四角 runs away.',
                   5: '▲6八飛 slides over to attack on the sixth file too.',
                 },
-                asks: { 1: '４四の歩が角で守られました。ねらう駒を、もう一枚増やしてください。' },
+                asks: { 1: '４四の歩が角で守られました。狙う駒を、もう一枚増やしてください。' },
                 asksEn: { 1: 'The bishop now protects the pawn on 4d. Add one more attacker.' },
                 comment: '一歩得で、銀が敵陣の前まで進みました。飛車を６六へ上げ、銀・角・桂と一緒に攻めます。',
                 commentEn: 'Sente is a pawn up, and the silver stands at Gote’s door. Raise the rook to 6f and attack together with silver, bishop and knight.',
@@ -205,6 +206,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '3c4b 2e1c+ 1b1c 1e1d 1c1d 1i1d 1a2b P*1c',
         notes: {
           0: '△４二角と引きました。角が端を守らなくなりました。',

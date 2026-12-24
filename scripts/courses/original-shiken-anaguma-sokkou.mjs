@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-anaguma--sokkou',
-  title: '四間飛車の速攻：３九玉から４筋へ向かう',
-  titleEn: 'Fourth File Rook Rapid Attack: From King 3i toward the Fourth File',
+  title: '四間飛車の速攻：穴熊が完成する前に４筋から攻める',
+  titleEn: 'Fourth File Rook Rapid Attack: Strike Before the Anaguma Is Done',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -12,7 +12,7 @@ export default {
   goalLabel: '穴熊の完成前に４筋から攻める',
   ideas: [
     {
-      ja: '桂で追われた相手の角は、端の近くへ逃げながら、こちらの玉の近くへ利きを通してきます。追い払って安心せず、新しい斜線の先を自陣までたどります。',
+      ja: '桂で追われた相手の角は、端の近くへ逃げながら、こちらの玉の近くへ利きを通してきます。追い払って安心せず、新しい斜めの線の先を自陣までたどります。',
       en: 'When your knight chases their bishop to the side, its new line may run close to your king. Do not relax after driving it off; follow the diagonal all the way into your camp.',
     },
     {
@@ -24,13 +24,13 @@ export default {
       en: 'When your advanced knight is attacked, it cannot go back, so look for a trade with check. They have to answer the check, and you pocket a knight without losing the initiative.',
     },
     {
-      ja: '飛車の筋と角の斜線が一つのマスで交わっていたら、飛車を切る手を考えます。相手が角で取り返すとこちらの角も取り返せるので、交換の最後まで数えて決めます。',
+      ja: '飛車の筋と角の斜めの線が一つのマスで交わっていたら、飛車を切る手を考えます。相手が角で取り返すとこちらの角も取り返せるので、交換の最後まで数えて決めます。',
       en: 'When your rook’s file and your bishop’s diagonal meet on one square, consider giving up the rook there. If their bishop recaptures, yours takes it, so count the exchange to its end before deciding.',
     },
   ],
   goalSfen: 'ln2b1s2/1r2g1gkl/p1pps2pp/4pPp2/1p1P3N1/2P3P1P/PPB1P2P1/3S1RS2/LN1G1GK1L w Pn 1',
   rootComment:
-    '後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七へ成り込む斜線を、攻める前に必ず確かめてください。',
+    '後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七へ成り込む斜めの線を、攻める前に必ず確かめてください。',
   rootCommentEn:
     'This Fourth File Rook attacks with the right knight and a rook on the fourth file before Gote can finish an Anaguma in the corner. Sente’s king stops on 3i, and the saved moves go into the attack. The defense is thin in return, so before each attacking move check whether Gote’s bishop can break in from 2d toward 5g.',
   line: {
@@ -94,7 +94,7 @@ export default {
         notes: {
           0: '△１二香は、玉を１一へ入れる準備です。穴熊の完成まではまだ手数がかかります。',
           1: '▲２五桂で３三の角に当てます。後手は囲いを進める前に、角の始末をしなければなりません。',
-          2: '△２四角と逃げ、逆に４六の歩を狙います。３五、４六、５七と続く斜線が、先手陣への通り道です。',
+          2: '△２四角と逃げ、逆に４六の歩を狙います。３五、４六、５七と続く斜めの線が、先手陣への通り道です。',
           3: '▲４八飛で４六の歩を守り、次の▲４五歩を飛車で後押しします。',
         },
         notesEn: {
@@ -111,7 +111,7 @@ export default {
             asksEn: {
               0: 'Pushing your fourth-file pawn opens the line of Gote’s bishop. See where it leads in your camp, and prepare with a piece you have not used yet.',
             },
-            notes: { 0: '▲６八銀で５七を守ります。▲４五歩と突いて斜線が開いても、角の成り込みを銀で取り返せます。' },
+            notes: { 0: '▲６八銀で５七を守ります。▲４五歩と突いて斜めの線が開いても、角の成り込みを銀で取り返せます。' },
             notesEn: { 0: '▲6八銀 guards 5g. Even if ▲4五歩 opens the line, the silver can capture a bishop that promotes there.' },
             branches: [
               {
@@ -155,6 +155,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '9c9d',
                 notes: { 0: '△９四歩と別の場所の歩を突きました。４筋の備えをしない、一手の休みです。' },
                 notesEn: { 0: '△9四歩 pushes a pawn elsewhere. It does nothing about the fourth file.' },
@@ -169,6 +170,7 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: true,
                         moves: '2d5g+ 6h5g',
                         asks: { 1: '角が成り込んできました。この場所には、前もって備えがあります。' },
                         asksEn: { 1: 'The bishop has promoted in your camp. You prepared for this square earlier.' },
@@ -185,6 +187,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '2a3c 2e3c+ 2d3c 4e4d 5c4d',
                         asks: {
                           1: '後手の桂が、あなたの桂に当たっています。取られる前に、王手で解決してください。',
@@ -222,7 +225,7 @@ export default {
                             },
                             notes: {
                               0: '▲同飛と銀を取ります。飛車は取られますが、７七の角が４四に利いています。',
-                              1: '△同角で飛車を取られました。角は先手の角の斜線上に出ています。',
+                              1: '△同角で飛車を取られました。角は先手の角の斜めの線上に出ています。',
                               2: '▲同角は王手です。飛車一枚で銀と角を手に入れました。',
                             },
                             notesEn: {
@@ -295,6 +298,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: '4d4e 3g4e 6a5b 4e3c+ 2a3c',
         asks: {
           1: '歩が進んで、角どうしの道が開きました。あなたの桂で、二つの駒を同時に狙える場所があります。',

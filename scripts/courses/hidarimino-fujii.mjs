@@ -253,7 +253,7 @@ export default {
                           7: '△6二玉 starts castling once the attack has stopped. In this order there is time.',
                         },
                         comment:
-                          '守りを先に入れておいたので、同じ攻めが止まりました。お互いに角を持っています。次は玉を７二へ進め、角を打ち込まれる隙を作らないように囲います。',
+                          '守りを先に入れておいたので、同じ攻めが止まりました。おたがいに角を持っています。次は玉を７二へ進め、角を打ち込まれる隙を作らないように囲います。',
                         commentEn:
                           'Because the guard came first, the same attack bounced off. Both sides hold a bishop. Next, move the king to 7b and castle without leaving gaps for a drop.',
                       },
@@ -359,6 +359,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4g4f 3c7g+ 8i7g 4e4f 3i4h 4f4g+ 4h4g 4b4g+',
                 asks: {
                   1: 'あなたの飛車がいる筋で、歩がぶつかりました。この筋を開く前に、向かい合っている強い駒どうしを片づけてください。',
@@ -400,6 +401,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d',
             asks: {
               1: '歩がぶつかりました。角は今の場所で見張りを続けられるように、取り方を選んでください。',

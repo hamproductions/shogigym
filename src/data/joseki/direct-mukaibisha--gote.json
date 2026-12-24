@@ -1,7 +1,7 @@
 {
  "id": "direct-mukaibisha--gote",
- "title": "後手ダイレクト向かい飛車：角打ちへの受けと飛車の向き合い",
- "titleEn": "Gote Direct Opposing Rook: Meeting a Bishop Drop",
+ "title": "後手ダイレクト向かい飛車：打たれた角を押し込める",
+ "titleEn": "Gote Direct Opposing Rook: Box In the Dropped Bishop",
  "myStrategy": "mukaibisha",
  "opponentStrategy": "ibisha",
  "mySide": "gote",
@@ -31,7 +31,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "相手の飛車の正面に、自分の飛車を置く戦法です。まず自分から角を交換して２二を空け、そこへ飛車を一手で動かします。相手が２筋の歩をぶつけてくると、飛車どうしの取り合いになります。お互いに角を持っているので、守りのない駒と、飛車がいなくなった８筋に気をつけてください。",
+  "comment": "相手の飛車の正面に、自分の飛車を置く戦法です。まず自分から角を交換して２二を空け、そこへ飛車を一手で動かします。相手が２筋の歩をぶつけてくると、飛車どうしの取り合いになります。おたがいに角を持っているので、守りのない駒と、飛車がいなくなった８筋に気をつけてください。",
   "commentEn": "This strategy puts Gote’s rook right in front of Sente’s rook. First Gote trades bishops to empty 2b, then swings the rook there in one move. If Sente starts a pawn trade on the second file, the two rooks meet. Both sides hold a bishop, so watch for pieces without protection and for the eighth file, which the rook has left.",
   "branches": [
    {
@@ -406,6 +406,7 @@
                                                                      {
                                                                       "usi": "2e2d",
                                                                       "kind": "alt",
+                                                                      "slip": true,
                                                                       "note": "▲２四歩。金が守りについたのに、構わず２筋を攻めてきました。",
                                                                       "noteEn": "▲2四歩 attacks the second file even though the gold already guards it.",
                                                                       "child": {
@@ -437,7 +438,7 @@
                                                                                "kind": "main",
                                                                                "note": "△同金。２三に利いているのは、先手が角一枚、後手が金と飛車の二枚です。数で勝っているので取れます。",
                                                                                "noteEn": "△同金. Sente has one piece aimed at 2c, the bishop. Gote has two, the gold and the rook. Two against one, so Gote can take.",
-                                                                               "ask": "強い駒のすぐ前に歩を打たれました。このマスに利いている駒を、お互いに何枚ずつあるか数えてから取ってください。",
+                                                                               "ask": "強い駒のすぐ前に歩を打たれました。このマスに利いている駒を、おたがいに何枚ずつあるか数えてから取ってください。",
                                                                                "askEn": "A pawn was dropped right in front of a strong piece. Count how many pieces each side has aimed at that square, then take.",
                                                                                "child": {
                                                                                 "id": "nb0b0b0b0b0b1_3",
@@ -690,6 +691,7 @@
                            {
                             "usi": "2e2d",
                             "kind": "alt",
+                            "slip": true,
                             "note": "▲２四歩。いつもの調子で歩を交換しに来ました。でも、今日は正面に後手の飛車がいます。",
                             "noteEn": "▲2四歩 starts the usual pawn trade. But this time Gote’s rook stands on the same file.",
                             "child": {
@@ -710,6 +712,7 @@
                                  {
                                   "usi": "2h2d",
                                   "kind": "main",
+                                  "slip": true,
                                   "note": "▲同飛。歩を取り返したつもりですが、後手の飛車の前に出てしまいました。",
                                   "noteEn": "▲同飛 takes the pawn back, but steps right in front of Gote’s rook.",
                                   "child": {

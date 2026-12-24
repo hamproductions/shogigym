@@ -1,14 +1,14 @@
 export default {
   id: 'aigakari--gote',
-  title: '後手相掛かり：浮き飛車の横道と大駒交換',
-  titleEn: 'Gote Aigakari: Lateral Rook Routes and Major-Piece Exchanges',
+  title: '後手相掛かり：飛車を浮かせ、角を手に持つ',
+  titleEn: 'Gote Double Wing Attack: Float the Rook, Keep a Bishop in Hand',
   myStrategy: 'aigakari',
   opponentStrategy: 'aigakari',
   mySide: 'gote',
   userSide: 'gote',
   source:
     '相掛かりの標準的な歩交換、浮き飛車、角交換の考え方から独立して構成。序盤の候補手は新ペタショック定跡（MIT）で照合し、解説はこのアプリのために書き下ろし。',
-  goalFormation: '後手の飛車が８四に浮き、銀が２二、金が３二に並ぶ。角は両方の持ち駒。先手の飛車や銀が前へ出てきたら、角を打って二つの駒を同時にねらう。',
+  goalFormation: '後手の飛車が８四に浮き、銀が２二、金が３二に並ぶ。角は両方の持ち駒。先手の飛車や銀が前へ出てきたら、角を打って二つの駒を同時に狙う。',
   goalLabel: '飛車が８四に浮き、角を手に持つ形',
   ideas: [
     {
@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: 'ln1gk2nl/3s2gs1/p1pppp1pp/1r4p2/9/2P6/PP1PPPP1P/2G4R1/LNS1KGSNL b BPbp 1',
   rootComment:
-    '相掛かりは、お互いに飛車の前の歩を伸ばす戦いです。後手はあわてて攻めません。先手の飛車が下がった瞬間に歩を交換し、自分の飛車を８四に浮かせて、角を打つすきを待ちます。',
+    '相掛かりは、おたがいに飛車の前の歩を伸ばす戦いです。後手はあわてて攻めません。先手の飛車が下がった瞬間に歩を交換し、自分の飛車を８四に浮かせて、角を打つすきを待ちます。',
   rootCommentEn:
-    'In Aigakari both players push the pawn in front of the rook. Gote does not rush. As soon as Sente’s rook goes home, Gote trades the pawn, keeps the rook on 8d, and waits for a chance to drop the bishop.',
+    'In the Double Wing Attack both players push the pawn in front of the rook. Gote does not rush. As soon as Sente’s rook goes home, Gote trades the pawn, keeps the rook on 8d, and waits for a chance to drop the bishop.',
   line: {
     moves: '2g2f 4a3b 6i7h 8c8d 2f2e 8d8e 2e2d 2c2d 2h2d P*2c',
     notes: {
@@ -36,7 +36,7 @@ export default {
       1: '△３二金と角の横に上がり、２三を守ります。飛車が攻めてきても、ここを破られません。',
       2: '▲７八金と、先手も同じ考えで８七を守りました。',
       3: '△８四歩で、後手も飛車の前の歩を動かします。守りを先にすませたので、もう遅れても大丈夫です。',
-      4: '▲２五歩で、次に２四での歩交換をねらっています。',
+      4: '▲２五歩で、次に２四での歩交換を狙っています。',
       5: '△８五歩まで伸ばし、自分も８六で歩を交換できるようにします。',
       6: '▲２四歩とぶつけてきました。',
       7: '△同歩と取ります。あとで好きな場所に打てる歩が、手に一枚入りました。',
@@ -96,7 +96,7 @@ export default {
               2: '先手の飛車が下まで帰り、横の見張りが消えました。待っていた交換を始めてください。',
             },
             asksEn: {
-              0: 'Sente’s rook has stopped halfway and watches the rank sideways. Do not attack yet. Open the path of your other major piece.',
+              0: 'Sente’s rook has stopped halfway and watches the rank sideways. Do not attack yet. Open the path of your other big piece.',
               2: 'Sente’s rook went home and no longer watches sideways. Start the trade you were waiting for.',
             },
             branches: [
@@ -134,6 +134,7 @@ export default {
                 branches: [
                   {
                     kind: 'alt',
+                    slip: [2],
                     moves: '2h2f B*4d 2f2h',
                     notes: {
                       0: '▲２六飛と、先手の飛車がまた前へ出てきました。',
@@ -146,7 +147,7 @@ export default {
                       2: '▲2八飛 saves the rook but leaves the way to the lance open. Dropping a bishop on 6f to block it was the better defense.',
                     },
                     asks: {
-                      1: '先手の飛車が、斜めからねらえる場所へ出ました。その奥にいる別の駒も、同時にねらってください。',
+                      1: '先手の飛車が、斜めから狙える場所へ出ました。その奥にいる別の駒も、同時に狙ってください。',
                     },
                     asksEn: {
                       1: 'Sente’s rook has stepped onto a square you can hit diagonally. Aim at it and at a second piece deep in Sente’s camp.',
@@ -170,7 +171,7 @@ export default {
                           4: '△9八馬 steps one square straight to dodge. A plain bishop could not do that.',
                         },
                         asks: {
-                          0: '飛車には逃げられましたが、ねらいはもう一つありました。道がふさがれる前に実行してください。',
+                          0: '飛車には逃げられましたが、狙いはもう一つありました。道がふさがれる前に実行してください。',
                           4: '銀が馬に当たってきました。成った駒だけができる動きで、安全にかわしてください。',
                         },
                         asksEn: {
@@ -213,10 +214,10 @@ export default {
                       2: '▲3八銀 develops the right silver.',
                     },
                     asks: {
-                      1: '８四の飛車は右側も見たいのに、自分の駒が道に立っています。横の道を開けてください。',
+                      1: '８四の飛車は左側も見たいのに、自分の駒が道に立っています。横の道を開けてください。',
                     },
                     asksEn: {
-                      1: 'Your rook on 8d would like to see the right side too, but one of your own pieces is in the way. Open the rank.',
+                      1: 'Your rook on 8d would like to see the left side too, but one of your own pieces is in the way. Open the rank.',
                     },
                     branches: [
                       {
@@ -257,7 +258,7 @@ export default {
                           0: '△２四飛と、道が開いた勢いで飛車をぶつけました。',
                           1: '▲同飛と交換に応じました。',
                           2: '△同歩で飛車を取り返し、二人とも飛車を持ちました。',
-                          3: '▲８三飛と打たれ、８一の桂がねらわれました。',
+                          3: '▲８三飛と打たれ、８一の桂が狙われました。',
                           4: '△７一金と桂を守ります。',
                           5: '▲８五飛成で龍ができました。後手の陣地は、ばらばらのままです。',
                         },
@@ -277,6 +278,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [4],
                     moves: '3i3h 3d3e 3h2g 9c9d 2g3f 3e3f 3g3f B*5e 2h2f 5e9i+',
                     notes: {
                       0: '▲３八銀は攻めの準備です。２七から３六へ出て、飛車と一緒に攻めようとしています。',
@@ -286,7 +288,7 @@ export default {
                       4: '▲３六銀と出てきました。歩が利いているのを見落とした手です。',
                       5: '△同歩と、歩一枚で銀を取ります。',
                       6: '▲同歩と取り返されましたが、渡したのは歩だけです。しかも３七が空きました。',
-                      7: '△５五角と打ちます。空いた３七を通って２八の飛車に当たり、反対側では９九の香をねらっています。',
+                      7: '△５五角と打ちます。空いた３七を通って２八の飛車に当たり、反対側では９九の香を狙っています。',
                       8: '▲２六飛と逃げました。',
                       9: '△９九角成で香を取り、馬も作りました。',
                     },
@@ -305,24 +307,25 @@ export default {
                     asks: {
                       1: '先手の銀は、２七を通って次の段へ出たがっています。その足場を、先に押さえてください。',
                       5: '銀が、あなたが押さえていた場所に入ってきました。待っていた駒を使ってください。',
-                      7: '先手の陣地に、斜めの道が二本開いています。飛車と奥の駒を同時にねらってください。',
+                      7: '先手の陣地に、斜めの道が二本開いています。飛車と奥の駒を同時に狙ってください。',
                     },
                     asksEn: {
                       1: 'Sente’s silver wants to travel through 2g to the next rank. Take away its foothold first.',
                       5: 'The silver has stepped onto the square you were covering. Use the piece that was waiting for it.',
                       7: 'Two diagonals into Sente’s camp are open. Aim at the rook and at a piece deep in the corner at once.',
                     },
-                    comment: '銀と香を得して、馬もできました。次は８九の桂もねらいながら、取った銀で自分の玉を固めます。',
+                    comment: '銀と香を得して、馬もできました。次は８九の桂も狙いながら、取った銀で自分の玉を固めます。',
                     commentEn: 'Gote has won a silver and a lance and made a horse. Next, eye the knight on 8i and use the silver to strengthen the king.',
                   },
                 ],
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '3i3h P*8g 3h2g 8g8h+ 7i8h 8f8d',
                 notes: {
                   0: '▲３八銀と、角が当たっているのに攻めを急ぎました。',
-                  1: '△８七歩と、角の目の前に打ちます。うしろに飛車がいるので、金で取れば飛車で取り返せます。',
+                  1: '△８七歩と、角の目の前に打ちます。後ろに飛車がいるので、金で取れば飛車で取り返せます。',
                   2: '▲２七銀と、先手はそのまま攻めを続けました。角には逃げ場がありません。',
                   3: '△８八歩成で角を取ります。歩が、敵陣で大きな駒に変わりました。',
                   4: '▲同銀と取り返しましたが、後手が渡したのは歩一枚です。',
@@ -373,6 +376,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2d2c+ 3b2c 3i3h 8e8f 8g8f 8b8f P*8g 8f8b',
         notes: {
           0: '▲２三飛成と、打った歩を取ってきました。龍ができたように見えますが、隣に金がいます。',
@@ -402,7 +406,7 @@ export default {
           1: 'The rook took your pawn and promoted. Stay calm and remember which piece was guarding that square.',
           3: 'You are a whole rook ahead. Now open the way for your own rook.',
         },
-        comment: '歩一枚と引きかえに飛車を取りました。次は、先手の右側の空いた場所に、手に持った飛車を打ち込むねらいです。',
+        comment: '歩一枚と引きかえに飛車を取りました。次は、先手の右側の空いた場所に、手に持った飛車を打ち込む狙いです。',
         commentEn: 'Gote took a rook for a pawn. The next plan is to drop that rook into the empty area on Sente’s right side.',
       },
     ],

@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-shikenbisha--yamada',
-  title: '山田の構想：３二銀を見て歩から接触する',
-  titleEn: 'The Yamada Plan: Pawn Contact against a Silver on 3b',
+  title: '山田定跡：銀が３二にいる間に歩をぶつける',
+  titleEn: 'The Yamada Line: Strike While Their Silver Is Still on 3b',
   myStrategy: 'ibisha',
   opponentStrategy: 'shikenbisha',
   mySide: 'sente',
@@ -175,6 +175,7 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: true,
                                 moves: '4b4c',
                                 notes: { 0: '△４三飛。飛車を一つ前へ出し、横の利きで２三を守りました。' },
                                 notesEn: { 0: '△4三飛 steps the rook forward so that it guards 2c along the rank.' },
@@ -193,6 +194,7 @@ export default {
                                     branches: [
                                       {
                                         kind: 'main',
+                                        slip: true,
                                         moves: '4c5c',
                                         notes: { 0: '△５三飛。飛車を中央へ寄せました。２三は横から守れますが、その奥の２二には利いていません。' },
                                         notesEn: { 0: '△5三飛 moves toward the center. It still guards 2c along the rank, but not 2b behind it.' },
@@ -213,7 +215,7 @@ export default {
                                               0: 'Gote has no pawn on the second file. Enter the camp with your strongest piece, on the square where it attacks three pieces at once.',
                                             },
                                             comment:
-                                              '龍ができ、桂か香を必ず取れます。後手の持ち駒には角と銀があるので、次は龍で駒を取りながら、自玉のそばへ打たれる角に気をつけます。',
+                                              '龍ができ、桂か香を必ず取れます。後手の持ち駒には角と銀があるので、次は龍で駒を取りながら、自分の玉のそばへ打たれる角に気をつけます。',
                                             commentEn:
                                               'Sente has a dragon and will win the knight or the lance. Gote still holds a bishop and a silver, so collect pieces with the dragon and watch for a bishop drop near Sente’s king.',
                                           },
@@ -262,6 +264,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: 'P*2c 2d2c+ S*2b 2c2e',
                                 notes: {
                                   0: '△２三歩。歩を打って飛車の道をふさぎました。でも、この歩を守る駒がいません。',
@@ -309,6 +312,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '3f3g+',
                         notes: { 0: '△３七歩成。受けずに攻め合ってきました。と金が２八の飛車と４八の銀に当たっています。' },
                         notesEn: { 0: '△3七歩成 attacks instead of defending. The tokin hits the rook on 2h and the silver on 4h.' },
@@ -391,6 +395,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '3b4c 2e2d 2c2d 3e2d 3c2b 2d2c+ 2b3a P*2b',
                 notes: {
                   0: '△４三銀。３四を守りに来ました。でも銀が３二を離れたので、２三の守りが一枚減っています。',
@@ -432,6 +437,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [4],
         moves: '3b4c 3e3d 4c3d 2h3h 4d4e 8h3c+ 2a3c 3h3d',
         notes: {
           0: '△４三銀。歩を取らず、銀を上げて３四を守りました。',

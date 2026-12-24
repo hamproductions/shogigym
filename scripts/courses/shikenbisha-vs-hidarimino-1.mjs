@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-hidarimino--1',
-  title: '四間飛車対左美濃：４筋へ飛車を振り替える',
-  titleEn: 'Fourth-File Rook vs Left Mino: Shift to the Fourth File',
+  title: '四間飛車対左美濃：玉に近い４筋へ飛車を回す',
+  titleEn: 'Fourth File Rook vs Left Mino: Move the Rook Closer to Their King',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'hidarimino',
   mySide: 'sente',
@@ -193,6 +193,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '4d4e 4h4e 5b4c 4e4h',
                             asks: {
                               1: '追ってきた歩が、もう一歩進みました。今もその歩を守っている駒があるか確かめてください。',
@@ -239,6 +240,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3c6f 7g6f P*4d 6f4d',
                     asks: {
                       1: '歩を一枚取られました。その歩を見張っていた駒を思い出してください。',
@@ -267,6 +269,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [0, 2],
                 moves: '7c7d 4e4d 3c4d 4h4d',
                 asks: {
                   1: 'ぶつけた歩を放っておかれました。そのまま進むと何が得られますか？',
@@ -312,6 +315,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2],
         moves: '8e8f 8g8f 8b8f 7g8f',
         asks: {
           1: '歩がぶつかりました。角を今の場所に残したまま取り返してください。',

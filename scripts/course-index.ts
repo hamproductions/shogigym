@@ -6,7 +6,16 @@ import { DERIVED, derive } from '../src/utils/derivedCourses.ts'
 import { lessonLeadIn } from '../src/utils/lessonLeadIn.ts'
 import { positionHash } from '../src/utils/positionHash.ts'
 
-type IndexBranch = { usi: string; kind: string; note?: string; noteEn?: string; punishNote?: string; punishNoteEn?: string; child?: IndexNode | null }
+type IndexBranch = {
+  usi: string
+  kind: string
+  slip?: boolean
+  note?: string
+  noteEn?: string
+  punishNote?: string
+  punishNoteEn?: string
+  child?: IndexNode | null
+}
 type IndexNode = { sfen: string; figures?: unknown[]; branches: IndexBranch[] }
 
 type IndexCourse = {
@@ -82,9 +91,10 @@ const bookLine = (node: IndexNode, plies: number): BookLine => ({
 
 const bookNode = ({ sfen, branches }: IndexNode): BookEntry[1] => ({
   sfen,
-  branches: branches.map(({ usi, kind, note, noteEn, punishNote, punishNoteEn, child }) => ({
+  branches: branches.map(({ usi, kind, slip, note, noteEn, punishNote, punishNoteEn, child }) => ({
     usi,
     kind,
+    slip,
     note,
     noteEn,
     punishNote,

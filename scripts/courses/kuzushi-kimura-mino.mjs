@@ -240,6 +240,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '5h6h 4f3h+ 4g3h 5e3c',
             asks: {
               1: '飛車だけが逃げました。残ったもう一つの標的を、王手で取ってください。',
@@ -266,6 +267,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '3h3i 4f5h+ 4g5h 5e3c',
             asks: {
               1: '今度は金が逃げました。もう一つの、より大きな標的を取ってください。',
@@ -292,6 +294,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '5h4h 4f3h+ 4h3h 5e3c',
             asks: {
               1: '飛車が逃げながら金を守りました。守られた金を取って、得か損かを数えてください。',

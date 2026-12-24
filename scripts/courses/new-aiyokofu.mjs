@@ -1,6 +1,6 @@
 export default {
   id: 'aiyokofu',
-  title: '相横歩取り：受けながら当て、角ですみをねらう',
+  title: '相横歩取り：受けながら当て、角で隅を狙う',
   titleEn: 'Double Side Pawn: Defend with a Threat, Aim at the Corner',
   myStrategy: 'yokofudori',
   opponentStrategy: 'yokofudori',
@@ -58,7 +58,7 @@ export default {
         notes: {
           0: '△８八角成と、後手から角を交換してきました。',
           1: '▲同銀と取り返します。金で取ると、７八の守りが薄くなります。',
-          2: '△７六飛と、後手も横の歩を取りました。次に７八の金を取るねらいがあります。',
+          2: '△７六飛と、後手も横の歩を取りました。次に７八の金を取る狙いがあります。',
         },
         notesEn: {
           0: '△8八角成 trades bishops.',
@@ -71,7 +71,7 @@ export default {
             moves: '8h7g',
             notes: { 0: '▲７七銀と上がり、飛車の道をふさぎます。銀が飛車に当たるので、後手は飛車を動かすのに一手使います。' },
             notesEn: { 0: '▲7七銀 blocks the rook’s road and attacks the rook, so Gote has to spend a move running.' },
-            asks: { 0: '７八の金が飛車にねらわれています。歩を使わずに道をふさぎ、しかも飛車に当ててください。' },
+            asks: { 0: '７八の金が飛車に狙われています。歩を使わずに道をふさぎ、しかも飛車に当ててください。' },
             asksEn: { 0: 'The rook aims at your gold on 7h. Block its road without using a pawn, and attack the rook at the same time.' },
             branches: [
               {
@@ -86,7 +86,7 @@ export default {
                     notes: {
                       0: '▲同飛と交換します。取り返すために、７三の歩が前へ動きます。',
                       1: '△同歩と取りました。７三が空き、９一の香まで斜めの道が開きました。',
-                      2: '▲４六角と打ち、９一の香をねらいます。',
+                      2: '▲４六角と打ち、９一の香を狙います。',
                     },
                     notesEn: {
                       0: '▲同飛 trades rooks. To take back, the pawn on 7c has to step forward.',
@@ -95,7 +95,7 @@ export default {
                     },
                     asks: {
                       0: '飛車と飛車が横に並びました。相手の飛車を守る歩を、動かしたいところです。',
-                      2: '歩が動いて、すみの香まで斜めの道が開きました。盤の真ん中に打つと、横から飛車で追われます。もっと安全な所からねらってください。',
+                      2: '歩が動いて、隅の香まで斜めの道が開きました。盤の真ん中に打つと、横から飛車で追われます。もっと安全な所から狙ってください。',
                     },
                     asksEn: {
                       0: 'The two rooks stand on the same rank. You would like the pawn behind their rook to move.',
@@ -122,11 +122,12 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: true,
                                 moves: '8b8c 4f9a+ B*2g L*3h 2g5d+ 9a8a 5d6d R*2d P*2h 3i2h R*2b 2d6d 6c6d P*2g',
                                 notes: {
                                   0: '△同歩と取りましたが、これが大きな間違いです。角の道が開きました。△７二金と、取らずに守るのが正しい受けでした。',
                                   1: '▲９一角成と香を取り、馬（成った角）を作ります。',
-                                  2: '△２七角と打ち込んできました。３八へ成って、４九の金に迫るねらいです。',
+                                  2: '△２七角と打ち込んできました。３八へ成って、４九の金に迫る狙いです。',
                                   3: '▲３八香と、取った香で角の道をふさぎます。金も銀も動かさずに受かりました。',
                                   4: '△５四角成と、馬を作って戻りました。',
                                   5: '▲８一馬と桂も取ります。香と桂の得になりました。',
@@ -233,16 +234,17 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: 'B*8b 4f8b+ 7a8b B*5e R*8e R*8f 8e8f 7g8f P*2h 5e8b+ 2h2i+ 3i4h',
                         notes: {
                           0: '△８二角と、角を打って受けてきました。',
                           1: '▲同角成と交換します。取り返す銀が、守りのいない８二へ出てきます。',
                           2: '△同銀と取りました。',
                           3: '▲５五角と、中央から打ち直します。左の銀と右の香に同時に当たります。',
-                          4: '△８五飛と、横から角に当て、後ろの桂もねらってきました。',
+                          4: '△８五飛と、横から角に当て、後ろの桂も狙ってきました。',
                           5: '▲８六飛と飛車をぶつけて受けます。',
                           6: '△同飛と交換しました。',
-                          7: '▲同銀と取り返します。５五の角はまだ二つの駒をねらっています。',
+                          7: '▲同銀と取り返します。５五の角はまだ二つの駒を狙っています。',
                           8: '△２八歩と、桂を取りにきました。',
                           9: '▲８二角成と、先に銀を取って馬を作ります。桂より大きい駒です。',
                           10: '△２九歩成と桂を取りました。',
@@ -263,8 +265,8 @@ export default {
                           11: '▲4八銀 saves the silver from the promoted pawn. A silver for a knight is a gain.',
                         },
                         asks: {
-                          3: '８二へ出た銀には守りがありません。左の銀と、右のすみの香に、同時に当ててください。',
-                          5: '飛車が、角と８九の桂を両方ねらっています。受けながら、その飛車に当ててください。',
+                          3: '８二へ出た銀には守りがありません。左の銀と、右の隅の香に、同時に当ててください。',
+                          5: '飛車が、角と８九の桂を両方狙っています。受けながら、その飛車に当ててください。',
                         },
                         asksEn: {
                           3: 'The silver on 8b has no protection. Attack it together with the lance in the right-hand corner.',
@@ -281,7 +283,7 @@ export default {
                           0: '△７三角と、空いたマスに角を打って道を止めました。',
                           1: '▲同角成と交換します。取り返した桂が、次の目標になります。',
                           2: '△同桂と取りました。',
-                          3: '▲５五角と打ちます。７三の桂と１一の香を、一枚でねらいます。',
+                          3: '▲５五角と打ちます。７三の桂と１一の香を、一枚で狙います。',
                           4: '△６五桂と、逃げながら７七の銀に当ててきました。',
                           5: '▲６六銀と、逃げながら桂に当て返します。',
                         },
@@ -294,14 +296,14 @@ export default {
                           5: '▲6六銀 also escapes with a threat: it attacks the knight.',
                         },
                         asks: {
-                          3: '桂が跳ねて出てきました。その桂と、反対側のすみの香を、同時にねらえる所はどこですか。',
+                          3: '桂が跳ねて出てきました。その桂と、反対側の隅の香を、同時に狙える所はどこですか。',
                           5: '桂が銀に当たりました。逃げるなら、その桂に当て返せる所へ。',
                         },
                         asksEn: {
                           3: 'The knight has come out. Where can you attack it together with the lance in the opposite corner?',
                           5: 'The knight attacks your silver. If you move away, move to where you attack the knight.',
                         },
-                        comment: '先手が少しよい形です。香取りと桂取りの両方が残っています。お互いに飛車を持っているので、玉のまわりにも気を配ります。',
+                        comment: '先手が少しよい形です。香取りと桂取りの両方が残っています。おたがいに飛車を持っているので、玉のまわりにも気を配ります。',
                         commentEn:
                           'Sente is slightly better, with threats against both the lance and the knight. Both sides hold a rook, so keep an eye on your king.',
                       },
@@ -319,6 +321,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '7f7e P*2b',
                 notes: {
                   0: '△７五飛と一つだけ引きましたが、これは間違いです。△７四飛なら歩が守ってくれました。ここでは飛車を守る駒がありません。',
@@ -329,10 +332,11 @@ export default {
                   1: '▲2二歩 is dropped in front of the knight. Whichever piece takes it, the third file loses a defender.',
                 },
                 asks: { 1: 'あなたの飛車の先には、金と銀が縦に並んでいます。歩一枚で、その守りをくずしてください。' },
-                asksEn: { 1: 'In front of your rook, a gold and a silver stand in one column. Break up that defense with a single pawn.' },
+                asksEn: { 1: 'In front of your rook, a gold and a silver stand on one file. Break up that defense with a single pawn.' },
                 branches: [
                   {
                     kind: 'main',
+                    slip: true,
                     moves: '3b2b 3d3a+ 5a6b 3a2b',
                     notes: {
                       0: '△同金と取りましたが、これは大きな間違いです。歩を取らずに△８五飛と回って攻め合うほうが、ずっと粘れました。',
@@ -383,9 +387,10 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '7f2f',
                 notes: {
-                  0: '△２六飛と、右の桂をねらって大きく逃げました。これも間違いで、△７四飛が正しい逃げ方でした。玉と飛車の両方を、斜めに見られるマスができています。',
+                  0: '△２六飛と、右の桂を狙って大きく逃げました。これも間違いで、△７四飛が正しい逃げ方でした。玉と飛車の両方を、斜めに見られるマスができています。',
                 },
                 notesEn: {
                   0: '△2六飛 runs far to the right and aims at the knight. This is a mistake too; △7四飛 was the right retreat. There is now one square that looks at both king and rook along its diagonals.',
@@ -397,7 +402,7 @@ export default {
                     notes: {
                       0: '▲１五角と打ち、王手をかけながら飛車にも当てます。',
                       1: '△３三歩と王手を止め、先手の飛車に当ててきました。',
-                      2: '▲２六角と飛車を取ります。お互いに飛車を取り合います。',
+                      2: '▲２六角と飛車を取ります。おたがいに飛車を取り合います。',
                       3: '△３四歩と飛車を取られました。',
                       4: '▲５三角成と歩を取り、玉の前に馬を作ります。',
                       5: '△６二銀と馬に当ててきました。',
@@ -413,7 +418,7 @@ export default {
                       6: '▲2六馬 returns to a square where it attacks and defends.',
                     },
                     asks: {
-                      0: '相手の玉と飛車を、一枚で同時にねらえる所があります。',
+                      0: '相手の玉と飛車を、一枚で同時に狙える所があります。',
                       4: '角にはまだ仕事があります。玉のすぐ前の歩へ、線がつながっていませんか。',
                     },
                     asksEn: {

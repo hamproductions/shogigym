@@ -1,7 +1,7 @@
 export default {
   id: 'gokigen-vs-chousoku--56fu',
-  title: 'ゴキゲン中飛車 vs 超速3七銀(後手・△5六歩)',
-  titleEn: 'Gokigen Central Rook vs Rapid Silver (Gote, △5六歩)',
+  title: 'ゴキゲン中飛車対超速３七銀：中央の歩を交換して受ける',
+  titleEn: 'Gokigen Central Rook vs Super-fast Silver: Trade the Center Pawn in Time',
   myStrategy: 'nakabisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -34,7 +34,7 @@ export default {
       1: '△３四歩。角道を開けます。ゴキゲン中飛車は、この道を閉じずに戦う作戦です。',
       3: '△５四歩。飛車が中央に来たときに押し出す歩を、先に進めておきます。',
       5: '△５二飛。５四の歩を支え、中央から攻める準備です。角道は開いたままです。',
-      7: '△５五歩。角どうしの斜線を止め、先手からの角交換を防ぎます。中央の広さも得ました。',
+      7: '△５五歩。角どうしの斜めの線を止め、先手からの角交換を防ぎます。中央の広さも得ました。',
     },
     notesEn: {
       1: '△3四歩 opens the bishop diagonal. Gokigen Central Rook fights without closing it.',
@@ -167,6 +167,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: 'P*5g 5f5g+ 4i5h 5g5b',
                 notes: {
                   0: '▲５七歩打と、歩で飛車の道を止めようとしました。でも５七を守る駒がいません。',
@@ -195,6 +196,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '3g4f 5f5g+ 4i5h 3c8h+ 7i8h 5g5h 6i5h',
             notes: {
               0: '▲４六銀と、ぶつかった歩を無視して銀を進めてきました。',

@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-anaguma--basic',
-  title: '四間飛車と穴熊：囲いの途中で４五歩を比べる',
-  titleEn: 'Fourth File Rook versus Anaguma: Consider △4五歩 during Construction',
+  title: '四間飛車対穴熊：ふたが閉まる前に攻めの形を作る',
+  titleEn: 'Fourth File Rook vs Anaguma: Get Ready While They Build',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -16,7 +16,7 @@ export default {
       en: 'When their king heads for the corner, remember the order: lance, king, then silver. See which step they are on, and you know how many moves remain before the lid closes.',
     },
     {
-      ja: '相手が囲いに一手使ったら、こちらは攻め駒を一枚前へ出します。固さでは追いつけないので、使える桂や銀の数で差をつけます。',
+      ja: '相手が囲いに一手使ったら、こちらは攻め駒を一枚前へ出します。堅さでは追いつけないので、使える桂や銀の数で差をつけます。',
       en: 'Each time they spend a move on the castle, bring one attacker forward. You will not match their castle, so build your lead in active knights and silvers.',
     },
     {
@@ -98,13 +98,13 @@ export default {
                 },
                 asks: {
                   4: '角道を開く準備として、４四の歩の守りを増やします。守りながら前にも出られる手はどれですか？',
-                  6: '先手の玉は隅へ向かっています。左の桂を攻めに使えるよう、通り道を作る手はどれですか？',
+                  6: '先手の玉は隅へ向かっています。右の桂を攻めに使えるよう、通り道を作る手はどれですか？',
                   8: '先手は香を上げ、玉が隅に入る場所を作りました。その間に攻め駒を一枚増やす手はどれですか？',
                   10: '先手の玉は隅に入りましたが、隣の銀のふたがまだありません。今のうちに角を働かせる手はどれですか？',
                 },
                 asksEn: {
                   4: 'Before you open the bishop’s line, the pawn on 4d needs more support. Which move protects it and also steps forward?',
-                  6: 'Sente’s king is heading for the corner. Which move makes way for your left knight to join the attack?',
+                  6: 'Sente’s king is heading for the corner. Which move makes way for your right knight to join the attack?',
                   8: 'Sente has lifted the lance to let the king into the corner. Which move uses that time to add an attacker?',
                   10: 'The king is in the corner, but the silver lid beside it is still missing. Which move activates your bishop now?',
                 },
@@ -175,6 +175,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '4g4f 4e4f 5g4f 4c5d P*4g 5d4e 4f4e 4b4e',
                     notes: {
                       0: '▲４六歩と、伸びてきた歩にぶつけてきました。ふたはまだ開いたままです。',
@@ -211,6 +212,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [4],
                     moves: '2e2d 2c2d 3g3f 4b2b 2h3h 2d2e 2i3g 2e2f',
                     notes: {
                       0: '▲２四歩と突いてきました。歩を捨てて、２筋と３筋から攻めようとしています。',
@@ -271,20 +273,20 @@ export default {
                       2: '△7四歩 improves the camp. Gote can play slowly, leaving no hole for a bishop drop.',
                     },
                     asks: {
-                      0: '角を取り返せる駒は二つあります。右の隅に空き場所を作らない取り方はどちらですか？',
+                      0: '角を取り返せる駒は二つあります。左の隅に空き場所を作らない取り方はどちらですか？',
                     },
                     asksEn: {
-                      0: 'Two pieces can take back. Which one leaves no hole in your right corner?',
+                      0: 'Two pieces can take back. Which one leaves no hole in your left corner?',
                     },
-                    comment: '角交換型の戦いになりました。お互いに角を持っているので、駒を動かした後にできる空き場所へ角を打たれないかを毎回確かめます。',
+                    comment: '角交換型の戦いになりました。おたがいに角を持っているので、駒を動かした後にできる空き場所へ角を打たれないかを毎回確かめます。',
                     commentEn: 'Both sides now hold a bishop. After every move, check whether it leaves an empty spot where a bishop could be dropped.',
                   },
                   {
                     kind: 'deviation',
                     punishNote:
-                      '桂で取り返すと、桂のいた２一が空いて右の隅が手薄になります。▲２二角と打たれ、１一の香を取りながら角が強い「馬」に成ります。銀で取れば防げました。',
+                      '桂で取り返すと、桂のいた２一が空いて左の隅が手薄になります。▲２二角と打たれ、１一の香を取りながら角が強い「馬」に成ります。銀で取れば防げました。',
                     punishNoteEn:
-                      'Recapturing with the knight empties 2a and leaves the right corner thin. After ▲2二角 the bishop takes the lance on 1a and becomes a horse. Recapturing with the silver avoids this.',
+                      'Taking back with the knight empties 2a and leaves the left corner thin. After ▲2二角 the bishop takes the lance on 1a and becomes a horse. Taking back with the silver avoids this.',
                     moves: '2a3c B*2b 4e4f 4g4f 4b4f 2b1a+',
                     notes: {
                       1: '▲２二角と、空いた隅に打たれました。１一の香が狙われています。',
@@ -309,9 +311,10 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d',
             notes: {
-              0: '▲２四歩とすぐにぶつけてきました。歩を交換して、飛車を前へ出すねらいです。',
+              0: '▲２四歩とすぐにぶつけてきました。歩を交換して、飛車を前へ出す狙いです。',
               1: '△同歩と取ります。２四には３三の角が利いているので安心です。',
               2: '▲同飛は、角の利きを見落とした手です。',
               3: '△同角で飛車を取りました。この角を取り返せる駒は先手にありません。',

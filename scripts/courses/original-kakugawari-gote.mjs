@@ -1,7 +1,7 @@
 export default {
   id: 'kakugawari--gote',
-  title: '後手の角換わり：角の持ち駒と中央の守り',
-  titleEn: 'Gote Bishop Exchange: Bishops in Hand and Central Defenders',
+  title: '後手の角換わり：すき間をなくして攻めを受ける',
+  titleEn: 'Gote Bishop Exchange: Leave No Gaps and Hold',
   myStrategy: 'kakugawari',
   opponentStrategy: 'kakugawari',
   mySide: 'gote',
@@ -42,7 +42,7 @@ export default {
       7: '△３四歩で角の道を開け、７七の角と向かい合わせます。',
       8: '▲８八銀は、角を取られたときに銀で取り返す準備です。',
       9: '△７七角成と取って王手をかけます。おたがいが角を手に持つ将棋になります。この戦い方を角換わりと呼びます。',
-      10: '▲同銀と取り返しました。銀が７七に来て、８筋の守りも固くなりました。',
+      10: '▲同銀と取り返しました。銀が７七に来て、８筋の守りも堅くなりました。',
       11: '△２二銀で、角のいた場所を埋めます。次に３三へ上がって２四を守る予定です。',
     },
     notesEn: {
@@ -61,7 +61,7 @@ export default {
     asks: {
       3: '先手の飛車の歩が伸びてきます。飛車に入られる前に、守りの駒を一枚寄せてください。',
       9: '角と角が向かい合いました。おたがいに角を手に持つ将棋へ、こちらから進めてください。',
-      11: '角がいなくなり、玉の右側に穴があきました。守りの駒でその穴を埋めてください。',
+      11: '角がいなくなり、玉の左側に穴があきました。守りの駒でその穴を埋めてください。',
     },
     asksEn: {
       3: 'Sente’s rook pawn is advancing. Bring one defender over before the rook gets in.',
@@ -186,6 +186,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '6f6e 7c6e 7g6f 8e8f 8g8f 8b8f P*8g 8f8a',
                 notes: {
                   0: '▲６五歩。先手は６筋から攻めてきました。でも、そこには後手の桂が利いています。',
@@ -224,6 +225,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [0, 4],
                 moves: '3f3e 4d3e 5f4e B*1e 4e3d 1e3g+',
                 notes: {
                   0: '▲３五歩。歩を捨てて、４四の銀を横へ誘い出してきました。',
@@ -256,6 +258,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '3g4e B*3g 2h2i 3g4f+',
                 notes: {
                   0: '▲４五桂。先手は歩の準備をせずに、桂を跳ねてきました。桂のいた３七が空いています。',
@@ -286,6 +289,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '2e2d 2c2d 2h2d',
             notes: {
               0: '▲２四歩。３三の銀が守っているのに、先手は歩を交換しに来ました。',
@@ -327,12 +331,13 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2e2d 2c2d 2h2d B*3e',
         notes: {
           0: '▲２四歩。後手の銀が３三へ上がる前に、急いで歩を交換してきました。',
           1: '△同歩と取ります。放っておくと歩を成られます。',
           2: '▲同飛。今度は銀がまだ２二なので、この飛車は取れません。',
-          3: '△３五角打で、２四の飛車と５七の歩を一本の斜線で狙います。飛車が逃げれば、角が成れます。',
+          3: '△３五角打で、２四の飛車と５七の歩を一本の斜めの線で狙います。飛車が逃げれば、角が成れます。',
         },
         notesEn: {
           0: '▲2四歩 hurries the pawn trade before Gote’s silver reaches 3c.',
@@ -352,7 +357,7 @@ export default {
               2: '▲２四角打。先手は自分の角をぶつけて、強い馬を消しに来ました。',
               3: '△同馬と取ります。角どうしの交換なので損はなく、歩を取った得が残ります。',
               4: '▲同飛と取り返しましたが、飛車がまた同じ場所に出てきました。',
-              5: '△５七角打。もう一度、同じ斜線から飛車を狙います。今度は敵陣に打ったので、次に動けばすぐ成れます。',
+              5: '△５七角打。もう一度、同じ斜めの線から飛車を狙います。今度は敵陣に打ったので、次に動けばすぐ成れます。',
             },
             notesEn: {
               0: '▲2八飛 runs, and the bishop’s road is open.',
@@ -364,7 +369,7 @@ export default {
             },
             asks: {
               1: '飛車が逃げて、角の道が通りました。得をしながら角を強くしてください。',
-              5: '飛車がさっきと同じ場所に来ました。同じ斜線を、今度はもっと敵陣の奥から使えませんか？',
+              5: '飛車がさっきと同じ場所に来ました。同じ斜めの線を、今度はもっと敵陣の奥から使えませんか？',
             },
             asksEn: {
               1: 'The rook ran and your bishop’s road is open. Gain something while making the bishop stronger.',
@@ -396,7 +401,7 @@ export default {
             },
             asks: { 3: '馬が狙われました。でも、相手にも逃げにくい大きな駒があります。逃げずに、安い駒で狙い返せませんか？' },
             asksEn: { 3: 'Your horse is attacked. But your opponent also has a big piece that is short of room. Can a cheap piece attack it back?' },
-            comment: '角と飛車の交換になり、後手は盤上と手に飛車が一枚ずつあります。次は△３三銀と上がって玉の右側を固め、飛車を打つ場所を探します。',
+            comment: '角と飛車の交換になり、後手は盤上と手に飛車が一枚ずつあります。次は△３三銀と上がって玉の左側を固め、飛車を打つ場所を探します。',
             commentEn:
               'A bishop was traded for a rook, so Gote has one rook on the board and one in hand. Next, play △3三銀 to firm up beside the king, then look for a place to drop the rook.',
           },

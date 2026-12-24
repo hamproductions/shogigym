@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-bougin--gote',
-  title: '後手四間飛車対棒銀：３四歩打ちで銀を追う',
-  titleEn: 'Gote Fourth-File Rook vs Climbing Silver: Drive Back the Silver with P*3d',
+  title: '後手四間飛車対棒銀：歩を打って銀を追い返す',
+  titleEn: 'Gote Fourth File Rook vs Climbing Silver: Drive the Silver Back with a Pawn',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'bougin',
   mySide: 'gote',
@@ -175,7 +175,7 @@ export default {
                             notes: {
                               0: '▲２六銀。前へ進んだ銀が、元の場所へ戻りました。先手は攻めに使った手を損しています。',
                               1: '△４六歩とぶつけます。飛車と角がどちらも４六に利いているので、▲同歩なら取り返せます。',
-                              3: '△同飛で飛車が前へ出ました。横の列で２六の銀と７六の歩に当たり、縦では先手陣をにらんでいます。',
+                              3: '△同飛で飛車が前へ出ました。同じ段の２六の銀と７六の歩に当たり、縦では先手陣をにらんでいます。',
                             },
                             notesEn: {
                               0: '▲2六銀 goes back to where the silver came from. The moves spent on the attack are lost.',
@@ -253,6 +253,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '2f3e 3d3e P*3d 3c4d',
                                 asks: {
                                   1: '大駒が銀に狙われました。動かす前に、狙ってきた銀をこちらが取れないか見てください。',
@@ -283,6 +284,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '3e4d 3c4d 7g4d 4b4d',
                         asks: {
                           1: '銀がさらに進んで、大駒に当たりました。その場所に利いている駒を、両方の側で数えてください。',
@@ -337,6 +339,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '2f1e 3c1e 1g1f 1e3c',
                 asks: {
                   1: '銀が端まで出てきました。その銀を守る駒はありますか？こちらの駒の利きも、遠くまでたどってください。',
@@ -366,6 +369,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d',
             asks: {
               3: 'いちばん強い駒が飛び込んできました。先に守っておいた手が、ここで生きます。',

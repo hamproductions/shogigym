@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-shikenbisha--gote',
-  title: '後手居飛車：四間飛車を見て舟囲いへ',
-  titleEn: 'Gote Static Rook: A Boat Castle against Fourth File Rook',
+  title: '後手居飛車対四間飛車：舟囲いを組んで待つ',
+  titleEn: 'Gote Static Rook vs Fourth File Rook: Build a Boat Castle and Wait',
   myStrategy: 'ibisha',
   opponentStrategy: 'shikenbisha',
   mySide: 'gote',
@@ -30,9 +30,9 @@ export default {
   ],
   goalSfen: 'ln5nl/1r1sggkb1/p3sp1p1/2ppp1p1p/1p7/2PPPP2P/PPBS2PP1/3RG1SK1/LN3G1NL b - 1',
   rootComment:
-    'あなたは後手です。先手は飛車を６筋へ動かす「四間飛車」で攻めてきます。後手は飛車を動かさず、玉を３二へ運んで「舟囲い」を作ります。少ない手数でできる小さな囲いです。金と銀を中央に集め、先手が６筋の歩を突いてきた時に得をする形を目指します。',
+    '先手は飛車を６筋へ動かす「四間飛車」で攻めます。後手は飛車を動かさず、玉を３二へ運んで「舟囲い」を作ります。少ない手数でできる小さな囲いです。金と銀を中央に集め、先手が６筋の歩を突いてきた時に得をする形を目指します。',
   rootCommentEn:
-    'You play Gote. Sente swings the rook to the sixth file, which is called Fourth File Rook, and attacks there. Gote leaves the rook at home and builds a Boat Castle, a small castle that takes few moves, with the king on 3b. Golds and silvers gather in the center, so that Gote comes out ahead when Sente pushes the sixth-file pawn.',
+    'Sente swings the rook to the sixth file, which is called Fourth File Rook, and attacks there. Gote leaves the rook at home and builds a Boat castle, a small castle that takes few moves, with the king on 3b. Golds and silvers gather in the center, so that Gote comes out ahead when Sente pushes the sixth-file pawn.',
   line: {
     moves: '7g7f 8c8d 6g6f 8d8e',
     notes: {
@@ -100,7 +100,7 @@ export default {
                   13: '△４二金で、５三の銀を二枚の金が守ります。玉の隣も固まり、戦える形になりました。',
                 },
                 notesEn: {
-                  1: '△3二玉 reaches its home in the Boat Castle. Beside the bishop, the king also protects it.',
+                  1: '△3二玉 reaches its home in the Boat castle. Beside the bishop, the king also protects it.',
                   3: '△5二金 stands between king and center. If pieces clash on 5c or 6c, this gold can recapture.',
                   5: '△4二銀 is on its way to 5c, so a silver that was doing little joins the center.',
                   7: '△7四歩 empties 7c, so the knight can jump out later and join the attack.',
@@ -135,9 +135,9 @@ export default {
                     asksEn: {
                       1: 'Sente is ready to push the pawn in front of the rook. Prepare to capture it with your cheapest piece.',
                     },
-                    comment: '玉３二と金二枚の舟囲いが完成し、６四の歩が先手の仕掛けを待っています。攻めを急がず、先手がどの歩を動かすかを見て応じます。',
+                    comment: '３二の玉と金二枚の舟囲いが完成し、６四の歩が先手の仕掛けを待っています。攻めを急がず、先手がどの歩を動かすかを見て応じます。',
                     commentEn:
-                      'The Boat Castle is complete, and the pawn on 6d is waiting for Sente’s attack. There is no hurry. Watch which pawn Sente moves and answer it.',
+                      'The Boat castle is complete, and the pawn on 6d is waiting for Sente’s attack. There is no hurry. Watch which pawn Sente moves and answer it.',
                     branches: [
                       {
                         kind: 'alt',
@@ -198,6 +198,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '6g6f 6e6f 6h6f 2b6f 7g6f S*3c',
                                 notes: {
                                   0: '▲６六銀で６五の歩を取りに来ました。でも、その歩の正面に出ています。',
@@ -253,6 +254,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [0, 6],
                     moves: '6f6e 2b7g+ 8i7g 8e8f 8g8f 8b8f 6h8h 8f8h+',
                     notes: {
                       0: '▲６五歩と仕掛けました。後手の６四の歩がまだなく、早い者勝ちだと考えています。',
@@ -401,6 +403,7 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: true,
             moves: '7i7h 8f8h+ 7h7g 8h9i',
             notes: {
               0: '▲７八銀で８七を守りました。ところが、８八の角を守っていたのはこの銀でした。',

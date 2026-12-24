@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-gokigen--chousoku',
-  title: '超速２枚銀：４六と６六から５五を調べる',
-  titleEn: 'Chousoku Two Silvers: Examine 5e from 4f and 6f',
+  title: '超速の二枚銀：角を誘い出して真ん中の歩を取る',
+  titleEn: 'Super-fast Two Silvers: Lure the Bishop, Win the Center Pawn',
   myStrategy: 'ibisha',
   opponentStrategy: 'nakabisha',
   mySide: 'sente',
@@ -138,7 +138,7 @@ export default {
                         moves: '2e2d 3c2d 6f5e 4d5e 8h5e 5b5e 4f5e 2d3c 5e6f',
                         notes: {
                           0: '▲２四歩は、３三の角を動かすための誘いです。５五の取り合いに角が参加できなくなれば、攻めが成立しやすくなります。',
-                          1: '△同角と取ると、角は４六の銀に当たりますが、３三から５五への斜線を離れました。',
+                          1: '△同角と取ると、角は４六の銀に当たりますが、３三から５五への斜めの線を離れました。',
                           2: '▲５五銀で歩を取ります。５五に利く後手の駒は銀と飛車だけになり、先手は銀と角で取り返せます。',
                           3: '△同銀と取り、その銀は４六の銀にも当たっています。',
                           4: '▲同角と取り、１一の香にも当てます。４六の銀が角を支えているので、飛車で取られても取り返せます。',
@@ -263,6 +263,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4d3e 3f3e 3d3e S*3d 3c5a 3d4c+',
                 notes: {
                   0: '△３五銀とぶつけてきました。でもそこには、先手の歩と銀が利いています。',

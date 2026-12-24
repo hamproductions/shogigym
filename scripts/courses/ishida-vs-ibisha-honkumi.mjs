@@ -1,7 +1,7 @@
 export default {
   id: 'ishida-vs-ibisha--honkumi',
-  title: '石田流本組み対居飛車：桂と角の配置を８筋の攻めに結びつける',
-  titleEn: 'Full Ishida Formation vs Static Rook: Coordinate Knight and Bishop',
+  title: '石田流本組み対居飛車：桂と角をそろえて攻める',
+  titleEn: 'Full Ishida vs Static Rook: Knight and Bishop Join the Rook',
   myStrategy: 'ishida',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -13,11 +13,11 @@ export default {
   goalLabel: '組み上げた桂、歩、角を順番に使って攻める',
   ideas: [
     {
-      ja: '自分の歩が角の道をふさいでいたら、角を端へ出して別の斜線で使います。角のいた側に桂の跳ねる場所も残り、眠っていた二枚が続けて働き始めます。',
+      ja: '自分の歩が角の道をふさいでいたら、角を端へ出して別の斜めの線で使います。角のいた側に桂の跳ねる場所も残り、眠っていた二枚が続けて働き始めます。',
       en: 'When your own pawn shuts in your bishop, bring the bishop out to the edge and use another diagonal. The knight keeps a free square to jump to, so two sleeping pieces wake up one after the other.',
     },
     {
-      ja: '相手の角が奥でじっとしているときは、斜線の途中にいるあなたの駒がどくのを待っています。桂を跳ねる前に、その後ろの香まで見通されないかを確かめます。',
+      ja: '相手の角が奥でじっとしているときは、斜めの線の途中にいるあなたの駒がどくのを待っています。桂を跳ねる前に、その後ろの香まで見通されないかを確かめます。',
       en: 'A quiet bishop deep in their camp is waiting for your piece on its diagonal to move. Before your knight jumps, check whether the line behind it runs all the way to your lance.',
     },
     {
@@ -191,6 +191,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '8a7c 7e7d P*7e 7d7c+ 6d7c 7f7e',
                             notes: {
                               0: '△同桂。桂で取りました。すると銀は６四に残ったままです。',
@@ -366,6 +367,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '8e8f 8g8f 8b8f 7f8f 2b8h+ 7i8h',
             notes: {
               0: '△８六歩。先手の受けを確かめずに突いてきました。',

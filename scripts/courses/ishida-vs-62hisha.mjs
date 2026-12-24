@@ -1,7 +1,7 @@
 export default {
   id: 'ishida-vs-62hisha',
-  title: '石田流対右四間飛車：６筋の歩を取る前に飛車の利きを読む',
-  titleEn: 'Ishida vs Right Fourth-File Rook: Count the Sixth-File Recapture',
+  title: '石田流対右四間飛車：６筋を止めて、角で香を取る',
+  titleEn: 'Ishida vs Right Fourth File Rook: Stop the Sixth File, Win a Lance',
   myStrategy: 'ishida',
   opponentStrategy: 'migishiken',
   mySide: 'sente',
@@ -13,7 +13,7 @@ export default {
   goalLabel: '６筋の攻めを飛車で止め、角の王手で香を取る',
   ideas: [
     {
-      ja: '相手の飛車と角が同じ歩をねらい始めたら、ぶつかる前に、その歩のすぐ後ろへ銀を上げます。守る駒の数を、攻める駒の数に合わせておきます。',
+      ja: '相手の飛車と角が同じ歩を狙い始めたら、ぶつかる前に、その歩のすぐ後ろへ銀を上げます。守る駒の数を、攻める駒の数に合わせておきます。',
       en: 'When their rook and bishop start aiming at the same pawn, put a silver right behind that pawn before the clash. Keep as many defenders as they have attackers.',
     },
     {
@@ -21,7 +21,7 @@ export default {
       en: 'When their rook comes forward with nothing protecting it, face it with your own rook on a square your pieces guard. Only they lose out if the rooks start capturing.',
     },
     {
-      ja: '相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方をねらえるマスを探します。王手が入れば、飛車は逃げられません。',
+      ja: '相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方を狙えるマスを探します。王手が入れば、飛車は逃げられません。',
       en: 'When their king and a loose rook stand apart, look for one square from which a bishop hits both. If it is check, the rook has no time to run.',
     },
   ],
@@ -29,7 +29,7 @@ export default {
   rootComment:
     '「石田流」は、飛車を７六へ上げて縦にも横にも使う形です。後手は飛車を６筋へ動かし、角と一緒に６筋だけを集中して攻めてきます。この攻めを「右四間飛車」と呼びます。攻められる前に守りの数をそろえ、飛車が出てきたら自分の飛車で正面から止めます。',
   rootCommentEn:
-    'In the Ishida, the rook stands on 7f and works both forward and sideways. Gote moves the rook to the sixth file and, together with the bishop, attacks that one file with everything. This is called a Right Fourth-File Rook. Sente matches the number of attackers with defenders in time, and when the rook comes out, stops it head-on with a protected rook.',
+    'In the Ishida, the rook stands on 7f and works both forward and sideways. Gote moves the rook to the sixth file and, together with the bishop, attacks that one file with everything. This is called a Right Fourth File Rook. Sente matches the number of attackers with defenders in time, and when the rook comes out, stops it head-on with a protected rook.',
   line: {
     moves: '7g7f 3c3d 7f7e 8c8d 2h7h 8b6b 7h7f 6c6d 6g6f',
     notes: {
@@ -45,7 +45,7 @@ export default {
       0: '▲7六歩 opens the way for the bishop. The seventh-file pawn will take one more step.',
       2: '▲7五歩 clears 7f. With the rook on that square, the formation is called Ishida.',
       4: '▲7八飛 brings the rook behind the pawn on 7e and prepares ▲7六飛.',
-      5: '△6二飛. The rook comes to the sixth file to attack that file alone, a Right Fourth-File Rook. It has left the eighth file.',
+      5: '△6二飛. The rook comes to the sixth file to attack that file alone, a Right Fourth File Rook. It has left the eighth file.',
       6: '▲7六飛 supports the pawn on 7e and also works sideways. Soon it will help to guard 6f.',
       7: '△6四歩. Next Gote wants △6五歩 to pry the file open with the rook behind it.',
       8: '▲6六歩 is ready to capture a pawn on 6e. It also closes the bishop’s line, so Sente can castle without worrying about a trade.',
@@ -63,6 +63,7 @@ export default {
     branches: [
       {
         kind: 'main',
+        slip: [16],
         moves: '7a7b 5i4h 5a4b 4h3h 4a3b 7i6h 6a5b 6h6g 5c5d 4i5h 2b3c 9g9f 9c9d 8h7g 1c1d 3i4h 6d6e',
         notes: {
           1: '▲４八玉。攻められる６筋から遠い、右側へ玉を動かします。',
@@ -73,7 +74,7 @@ export default {
           11: '▲９六歩。急ぐ場所がないので、端の歩を進めます。角や桂があとで端へ動けるようになります。',
           13: '▲７七角。６六を守ったまま、８六にも利かせます。後手が８筋の歩を使ってきても取り返せます。',
           15: '▲４八銀。残っていた銀を玉の横へ寄せます。戦いの前に、守りはこれで整いました。',
-          16: '△６五歩。ついに仕掛けてきました。後ろには飛車がいて、角も６六をねらっています。',
+          16: '△６五歩。ついに仕掛けてきました。後ろには飛車がいて、角も６六を狙っています。',
         },
         notesEn: {
           1: '▲4八玉 takes the king to the right, away from the sixth file.',
@@ -87,7 +88,7 @@ export default {
           16: '△6五歩. The attack begins, with the rook behind the pawn and the bishop aiming at 6f.',
         },
         asks: {
-          7: '６筋の攻めが近づいています。ねらわれる歩のすぐ後ろに、守りを一枚増やしてください。',
+          7: '６筋の攻めが近づいています。狙われる歩のすぐ後ろに、守りを一枚増やしてください。',
           13: '後手は８筋の歩も使えます。６筋の守りを減らさずに、８筋にも目を配ってください。',
         },
         asksEn: {
@@ -105,7 +106,7 @@ export default {
               0: '▲同歩 takes the pawn. The sixth file and the bishops’ line both open, but a rook and a knight protect the bishop on 7g.',
             },
             asks: {
-              0: '歩がぶつかりました。放っておくと、ねらわれていた歩を先に取られます。どう応じますか？',
+              0: '歩がぶつかりました。放っておくと、狙われていた歩を先に取られます。どう応じますか？',
             },
             asksEn: {
               0: 'The pawns have met. If you wait, they will take the pawn they have been aiming at. How do you answer?',
@@ -169,7 +170,7 @@ export default {
                             notes: {
                               0: '▲３三角成。先に角を交換し、好きなマスに打てる持ち駒にします。王手なので、相手は取り返すしかありません。',
                               1: '△同金。守りの金が、また一枚動きました。',
-                              2: '▲６四角。４二の玉に王手しながら、反対側では９一の香をねらいます。',
+                              2: '▲６四角。４二の玉に王手しながら、反対側では９一の香を狙います。',
                               3: '△３二玉。王手を避けたので、香を守る時間はありません。',
                               4: '▲９一角成。香を取り、馬（成った角）を作ります。',
                             },
@@ -182,8 +183,8 @@ export default {
                             },
                             asks: {
                               0: '角どうしが向かい合ったままです。好きな場所で使えるように、先に動いてください。',
-                              2: '相手の玉は斜めから見えています。王手をかけながら、反対側の駒もねらえるマスを探してください。',
-                              4: '王手は受けられました。もう一つのねらいを忘れずに。',
+                              2: '相手の玉は斜めから見えています。王手をかけながら、反対側の駒も狙えるマスを探してください。',
+                              4: '王手は受けられました。もう一つの狙いを忘れずに。',
                             },
                             asksEn: {
                               0: 'The bishops still face each other. Move first, so that you can use yours anywhere.',
@@ -199,6 +200,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '6e7e 7g8f 7c7d P*7f',
                         notes: {
                           0: '△７五飛。逃げながら歩を取ってきました。でも、飛車の後ろを斜めに見ると、４二に玉がいます。',
@@ -256,7 +258,7 @@ export default {
                           1: '▲同角。角で取り返します。取った角が、３三の角とその後ろの玉をにらみます。',
                           2: '△同角。角も交換してきました。',
                           3: '▲同銀。６七の銀が前へ出て取り返します。最初に銀を上げておいたおかげです。',
-                          4: '△８八角。香と銀の両方をねらって、角を打ちこんできました。',
+                          4: '△８八角。香と銀の両方を狙って、角を打ちこんできました。',
                           5: '▲７七角。角を打って、銀への道をふさぎます。取られても、８九の桂で取り返せます。',
                         },
                         notesEn: {
@@ -268,14 +270,14 @@ export default {
                           5: '▲7七角 drops a bishop to block the way to the silver. If it is taken, the knight on 8i recaptures.',
                         },
                         asks: {
-                          1: '飛車を交換されました。取り返した駒が、そのまま相手の陣地もねらえる取り方を選んでください。',
-                          5: '相手の角が二つの駒をねらっています。取られても取り返せるマスで、道をふさいでください。',
+                          1: '飛車を交換されました。取り返した駒が、そのまま相手の陣地も狙える取り方を選んでください。',
+                          5: '相手の角が二つの駒を狙っています。取られても取り返せるマスで、道をふさいでください。',
                         },
                         asksEn: {
                           1: 'The rooks were traded. Choose the recapture that also aims at their camp.',
                           5: 'Their bishop attacks two pieces. Block the line on a square where you can recapture.',
                         },
-                        comment: '形勢は互角ですが、後手の６筋の攻めはなくなりました。次は持ち駒の飛車を、守りの少ない８二へ打つのがねらいです。',
+                        comment: '形勢は互角ですが、後手の６筋の攻めはなくなりました。次は持ち駒の飛車を、守りの少ない８二へ打つのが狙いです。',
                         commentEn:
                           'The game is even, but Gote’s sixth-file attack is gone. Next, look at 8b, where few pieces defend, as a square for a rook drop.',
                       },
@@ -300,6 +302,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [2],
                 moves: '3c7g+ 8i7g 6b6e 7g6e',
                 notes: {
                   0: '△７七角成。歩を取り返す前に、角を交換してきました。',

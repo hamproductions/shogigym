@@ -1,7 +1,7 @@
 {
  "id": "ishida-vs-62hisha",
- "title": "石田流対右四間飛車：６筋の歩を取る前に飛車の利きを読む",
- "titleEn": "Ishida vs Right Fourth-File Rook: Count the Sixth-File Recapture",
+ "title": "石田流対右四間飛車：６筋を止めて、角で香を取る",
+ "titleEn": "Ishida vs Right Fourth File Rook: Stop the Sixth File, Win a Lance",
  "myStrategy": "ishida",
  "opponentStrategy": "migishiken",
  "mySide": "sente",
@@ -11,7 +11,7 @@
  "goalLabel": "６筋の攻めを飛車で止め、角の王手で香を取る",
  "ideas": [
   {
-   "ja": "相手の飛車と角が同じ歩をねらい始めたら、ぶつかる前に、その歩のすぐ後ろへ銀を上げます。守る駒の数を、攻める駒の数に合わせておきます。",
+   "ja": "相手の飛車と角が同じ歩を狙い始めたら、ぶつかる前に、その歩のすぐ後ろへ銀を上げます。守る駒の数を、攻める駒の数に合わせておきます。",
    "en": "When their rook and bishop start aiming at the same pawn, put a silver right behind that pawn before the clash. Keep as many defenders as they have attackers."
   },
   {
@@ -19,7 +19,7 @@
    "en": "When their rook comes forward with nothing protecting it, face it with your own rook on a square your pieces guard. Only they lose out if the rooks start capturing."
   },
   {
-   "ja": "相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方をねらえるマスを探します。王手が入れば、飛車は逃げられません。",
+   "ja": "相手の玉と飛車が、守りのないまま離れて立っていたら、角一枚で両方を狙えるマスを探します。王手が入れば、飛車は逃げられません。",
    "en": "When their king and a loose rook stand apart, look for one square from which a bishop hits both. If it is check, the rook has no time to run."
   }
  ],
@@ -28,7 +28,7 @@
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
   "comment": "「石田流」は、飛車を７六へ上げて縦にも横にも使う形です。後手は飛車を６筋へ動かし、角と一緒に６筋だけを集中して攻めてきます。この攻めを「右四間飛車」と呼びます。攻められる前に守りの数をそろえ、飛車が出てきたら自分の飛車で正面から止めます。",
-  "commentEn": "In the Ishida, the rook stands on 7f and works both forward and sideways. Gote moves the rook to the sixth file and, together with the bishop, attacks that one file with everything. This is called a Right Fourth-File Rook. Sente matches the number of attackers with defenders in time, and when the rook comes out, stops it head-on with a protected rook.",
+  "commentEn": "In the Ishida, the rook stands on 7f and works both forward and sideways. Gote moves the rook to the sixth file and, together with the bishop, attacks that one file with everything. This is called a Right Fourth File Rook. Sente matches the number of attackers with defenders in time, and when the rook comes out, stops it head-on with a protected rook.",
   "branches": [
    {
     "usi": "7g7f",
@@ -77,7 +77,7 @@
                    "usi": "8b6b",
                    "kind": "main",
                    "note": "△６二飛。飛車が６筋へ来ました。６筋だけを集中して攻める「右四間飛車」です。８筋からは飛車がいなくなりました。",
-                   "noteEn": "△6二飛. The rook comes to the sixth file to attack that file alone, a Right Fourth-File Rook. It has left the eighth file.",
+                   "noteEn": "△6二飛. The rook comes to the sixth file to attack that file alone, a Right Fourth File Rook. It has left the eighth file.",
                    "child": {
                     "id": "n_5",
                     "sfen": "lnsgkgsnl/3r3b1/p1pppp1pp/1p4p2/2P6/9/PP1PPPPPP/1BR6/LNSGKGSNL b - 1",
@@ -173,7 +173,7 @@
                                                     "kind": "main",
                                                     "note": "▲６七銀。飛車と角に銀が加わり、６六の守りが三枚になりました。前へ出た飛車も支えています。",
                                                     "noteEn": "▲6七銀 joins the rook and the bishop, so three pieces guard 6f. It also protects the advanced rook.",
-                                                    "ask": "６筋の攻めが近づいています。ねらわれる歩のすぐ後ろに、守りを一枚増やしてください。",
+                                                    "ask": "６筋の攻めが近づいています。狙われる歩のすぐ後ろに、守りを一枚増やしてください。",
                                                     "askEn": "The sixth-file attack is coming. Add a guard right behind the pawn it is aimed at.",
                                                     "child": {
                                                      "id": "nb0_7",
@@ -248,7 +248,8 @@
                                                                               {
                                                                                "usi": "6d6e",
                                                                                "kind": "main",
-                                                                               "note": "△６五歩。ついに仕掛けてきました。後ろには飛車がいて、角も６六をねらっています。",
+                                                                               "slip": true,
+                                                                               "note": "△６五歩。ついに仕掛けてきました。後ろには飛車がいて、角も６六を狙っています。",
                                                                                "noteEn": "△6五歩. The attack begins, with the rook behind the pawn and the bishop aiming at 6f.",
                                                                                "child": {
                                                                                 "id": "nb0_16",
@@ -259,7 +260,7 @@
                                                                                   "kind": "main",
                                                                                   "note": "▲同歩。ぶつかった歩を取ります。６筋と角の道が開きますが、７七の角は飛車と桂が守っています。",
                                                                                   "noteEn": "▲同歩 takes the pawn. The sixth file and the bishops’ line both open, but a rook and a knight protect the bishop on 7g.",
-                                                                                  "ask": "歩がぶつかりました。放っておくと、ねらわれていた歩を先に取られます。どう応じますか？",
+                                                                                  "ask": "歩がぶつかりました。放っておくと、狙われていた歩を先に取られます。どう応じますか？",
                                                                                   "askEn": "The pawns have met. If you wait, they will take the pawn they have been aiming at. How do you answer?",
                                                                                   "child": {
                                                                                    "id": "nb0b0_0",
@@ -357,9 +358,9 @@
                                                                                                                {
                                                                                                                 "usi": "B*6d",
                                                                                                                 "kind": "main",
-                                                                                                                "note": "▲６四角。４二の玉に王手しながら、反対側では９一の香をねらいます。",
+                                                                                                                "note": "▲６四角。４二の玉に王手しながら、反対側では９一の香を狙います。",
                                                                                                                 "noteEn": "▲6四角 checks the king on 4b and, in the other direction, attacks the lance on 9a.",
-                                                                                                                "ask": "相手の玉は斜めから見えています。王手をかけながら、反対側の駒もねらえるマスを探してください。",
+                                                                                                                "ask": "相手の玉は斜めから見えています。王手をかけながら、反対側の駒も狙えるマスを探してください。",
                                                                                                                 "askEn": "Their king can be seen along a diagonal. Find a square that gives check and also attacks something on the other side.",
                                                                                                                 "child": {
                                                                                                                  "id": "nb0b0b0b0b0b0_2",
@@ -379,7 +380,7 @@
                                                                                                                       "kind": "main",
                                                                                                                       "note": "▲９一角成。香を取り、馬（成った角）を作ります。",
                                                                                                                       "noteEn": "▲9一角成 takes the lance and makes a horse, a promoted bishop.",
-                                                                                                                      "ask": "王手は受けられました。もう一つのねらいを忘れずに。",
+                                                                                                                      "ask": "王手は受けられました。もう一つの狙いを忘れずに。",
                                                                                                                       "askEn": "They answered the check. Do not forget your second target.",
                                                                                                                       "child": {
                                                                                                                        "id": "nb0b0b0b0b0b0_4",
@@ -419,6 +420,7 @@
                                                                                           {
                                                                                            "usi": "6e7e",
                                                                                            "kind": "alt",
+                                                                                           "slip": true,
                                                                                            "note": "△７五飛。逃げながら歩を取ってきました。でも、飛車の後ろを斜めに見ると、４二に玉がいます。",
                                                                                            "noteEn": "△7五飛 runs away and grabs a pawn. But look along the diagonal behind the rook: the king stands on 4b.",
                                                                                            "child": {
@@ -534,7 +536,7 @@
                                                                                               "kind": "main",
                                                                                               "note": "▲同角。角で取り返します。取った角が、３三の角とその後ろの玉をにらみます。",
                                                                                               "noteEn": "▲同角 takes back with the bishop, which now looks at the bishop on 3c and the king behind it.",
-                                                                                              "ask": "飛車を交換されました。取り返した駒が、そのまま相手の陣地もねらえる取り方を選んでください。",
+                                                                                              "ask": "飛車を交換されました。取り返した駒が、そのまま相手の陣地も狙える取り方を選んでください。",
                                                                                               "askEn": "The rooks were traded. Choose the recapture that also aims at their camp.",
                                                                                               "child": {
                                                                                                "id": "nb0b0b0b0b3_1",
@@ -561,7 +563,7 @@
                                                                                                       {
                                                                                                        "usi": "B*8h",
                                                                                                        "kind": "main",
-                                                                                                       "note": "△８八角。香と銀の両方をねらって、角を打ちこんできました。",
+                                                                                                       "note": "△８八角。香と銀の両方を狙って、角を打ちこんできました。",
                                                                                                        "noteEn": "△8八角 drops a bishop that aims at the lance and the silver.",
                                                                                                        "child": {
                                                                                                         "id": "nb0b0b0b0b3_4",
@@ -572,13 +574,13 @@
                                                                                                           "kind": "main",
                                                                                                           "note": "▲７七角。角を打って、銀への道をふさぎます。取られても、８九の桂で取り返せます。",
                                                                                                           "noteEn": "▲7七角 drops a bishop to block the way to the silver. If it is taken, the knight on 8i recaptures.",
-                                                                                                          "ask": "相手の角が二つの駒をねらっています。取られても取り返せるマスで、道をふさいでください。",
+                                                                                                          "ask": "相手の角が二つの駒を狙っています。取られても取り返せるマスで、道をふさいでください。",
                                                                                                           "askEn": "Their bishop attacks two pieces. Block the line on a square where you can recapture.",
                                                                                                           "child": {
                                                                                                            "id": "nb0b0b0b0b3_5",
                                                                                                            "sfen": "ln4snl/2s1gkg2/2p2p1p1/pp2p1p1p/2P6/P2S5/1PB1PPPPP/1b2GSK2/LN1G3NL w RPrp 1",
                                                                                                            "branches": [],
-                                                                                                           "comment": "形勢は互角ですが、後手の６筋の攻めはなくなりました。次は持ち駒の飛車を、守りの少ない８二へ打つのがねらいです。",
+                                                                                                           "comment": "形勢は互角ですが、後手の６筋の攻めはなくなりました。次は持ち駒の飛車を、守りの少ない８二へ打つのが狙いです。",
                                                                                                            "commentEn": "The game is even, but Gote’s sixth-file attack is gone. Next, look at 8b, where few pieces defend, as a square for a rook drop."
                                                                                                           }
                                                                                                          }
@@ -651,6 +653,7 @@
                                                                                           {
                                                                                            "usi": "6b6e",
                                                                                            "kind": "main",
+                                                                                           "slip": true,
                                                                                            "note": "△６五飛。いつもの手順で歩を取りにきました。守りが増えたことを見落としています。",
                                                                                            "noteEn": "△6五飛 takes the pawn as planned and misses that it now has a protector.",
                                                                                            "child": {

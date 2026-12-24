@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-anaguma--sabaki',
-  title: '四間飛車対穴熊：６筋から飛角をさばく',
-  titleEn: 'Fourth-File Rook vs Anaguma: Open the Sixth File',
+  title: '四間飛車対穴熊：６筋から飛車と角を働かせる',
+  titleEn: 'Fourth File Rook vs Anaguma: Open the Sixth File for Rook and Bishop',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha-anaguma',
   mySide: 'sente',
@@ -29,7 +29,7 @@ export default {
   rootComment:
     '穴熊に対して、６筋の歩をぶつけて飛車と角を軽く動かす「さばき」を学びます。穴熊の守り駒を直接はがすより先に、眠っている大駒を交換や前進で働かせるのが目的です。飛車が前に出たら角の打ち込みを警戒し、８筋で反撃されたときに角をどこへ打てるかも考えておきます。',
   rootCommentEn:
-    'Learn sabaki against the Anaguma: a pawn break on the sixth file that frees Sente’s rook and bishop. The aim is to activate the idle major pieces through exchanges and advances before trying to strip the castle’s defenders. Once the rook comes forward, watch for bishop drops, and know where Sente’s own bishop belongs if Gote counterattacks on the eighth file.',
+    'Learn sabaki against the Anaguma: a pawn break on the sixth file that frees Sente’s rook and bishop. The aim is to activate the idle big pieces through exchanges and advances before trying to strip the castle’s defenders. Once the rook comes forward, watch for bishop drops, and know where Sente’s own bishop belongs if Gote counterattacks on the eighth file.',
   line: {
     moves: '7g7f 3c3d 6g6f 8c8d 7i7h 8d8e',
     notes: {
@@ -59,6 +59,7 @@ export default {
         },
         branches: [
           {
+            slip: [16],
             moves: '2b3c 2h6h 5a4b 5i4h 4b3b 4h3h 3b2b 3h2h 1a1b 4i5h 2b1a 3i3h 3a2b 6i7i 4a3b 9g9f 6c6d 6f6e',
             notes: {
               1: '▲６八飛。６筋の歩を突けば、飛車がそのまま前へ働く形です。',
@@ -150,7 +151,7 @@ export default {
                           0: '△８六歩で反撃です。角が７七からいなくなったので、８筋は手薄になっています。',
                           1: '▲同歩で、△８七歩成と成り込まれるのを防ぎます。',
                           2: '△同飛と走り、７六や９六の歩にも横から当てています。',
-                          3: '▲９七角打。端の歩を突いておいたので、ここに角を打てます。飛車の後ろには７五、６四、５三と空いた斜線が続きます。',
+                          3: '▲９七角打。端の歩を突いておいたので、ここに角を打てます。飛車の後ろには７五、６四、５三と空いた斜めの線が続きます。',
                           4: '△８二飛と自陣へ戻りました。飛車がどいたので、角の道が開いています。',
                           5: '▲５三角成。歩を取って角が強い「馬」になり、後手陣の中央に攻めの拠点ができました。',
                         },
@@ -169,6 +170,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '3c4d P*6c',
                         notes: {
                           0: '△４四銀と中央へ出てきました。玉の周りから守り駒が一枚離れました。',
@@ -214,6 +216,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '7b6c 6h6c+ 6a5a 6c6i',
                             notes: {
                               0: '△同銀と、打った歩を取ってきました。',
@@ -243,6 +246,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '8e8f',
                     notes: {
                       0: '△８六歩と、８筋で反撃してきました。６一の金を守る手を忘れています。',
@@ -295,14 +299,15 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '8b6b 7g3c+ 3b3c 6e6d 7a7b B*8b',
                 notes: {
                   0: '△６二飛と、飛車を６筋に回して守りに来ました。８二が空きます。',
                   1: '▲３三角成と角を交換します。飛車がいなくなった８筋側に、角を打つ場所ができました。',
                   2: '△同金と、玉のそばの金で取り返しました。',
-                  3: '▲６四歩と取り込みます。次に▲６三歩成と、歩を金と同じ動きの「と金」にするねらいです。',
+                  3: '▲６四歩と取り込みます。次に▲６三歩成と、歩を金と同じ動きの「と金」にする狙いです。',
                   4: '△７二銀で６三を守りました。',
-                  5: '▲８二角と打ちます。９一の香を取りながら、馬を作るねらいです。',
+                  5: '▲８二角と打ちます。９一の香を取りながら、馬を作る狙いです。',
                 },
                 notesEn: {
                   0: '△6二飛 swings the rook over to defend the sixth file and leaves 8b empty.',
@@ -327,6 +332,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '8e8f 8g8f 8b8f 7g8f 2b6f 8f7g',
             notes: {
               0: '△８六歩と突いてきました。角で守った場所でも、構わず歩を交換するつもりです。',
@@ -346,7 +352,7 @@ export default {
             },
             asks: {
               3: '後手の飛車が前へ出てきました。その場所に利いている駒はありませんか？',
-              5: '歩を取った駒が、左の隅をねらっています。道をふさぎながら交換を迫る手はどれですか？',
+              5: '歩を取った駒が、左の隅を狙っています。道をふさぎながら交換を迫る手はどれですか？',
             },
             asksEn: {
               3: 'Gote’s rook has come forward. Does one of your pieces cover the square it stands on?',

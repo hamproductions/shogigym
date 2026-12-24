@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-ponponkei--basic',
-  title: 'ポンポン桂への四間飛車：桂取りと龍への備え',
-  titleEn: 'Fourth File Rook against Ponpon Knight: Capture the Knight and Defend the Pieces',
+  title: '四間飛車対ポンポン桂：桂を取り、龍を受け止める',
+  titleEn: 'Fourth File Rook vs Pon-pon Knight: Win the Knight, Hold Off the Dragon',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '先手が右桂を▲３七桂から▲４五桂と早く跳ねて攻めてくる「ポンポン桂」への受け方です。桂は歩で取れますが、その瞬間に角道が開き、角交換と２筋の飛車の攻めが続きます。駒得を守り切るために、桂を取った後に何が当たっているかと、金と飛車で支える場所を考えてください。',
   rootCommentEn:
-    'Defend against Ponpon Knight, in which Sente jumps the right knight early to 3g and 4e. A pawn can capture it, but that opens the diagonal, and a bishop trade and rook attack on the second file follow. To keep the material won, look at what is attacked after the capture and which squares Gote’s gold and rook must support.',
+    'Defend against Pon-pon Knight, in which Sente jumps the right knight early to 3g and 4e. A pawn can capture it, but that opens the diagonal, and a bishop trade and rook attack on the second file follow. To keep the material won, look at what is attacked after the capture and which squares Gote’s gold and rook must support.',
   line: {
     moves: '2g2f 3c3d 7g7f 4c4d 2f2e 2b3c 3i4h 8b4b 5g5f 3a3b 5i6h 5a6b 6h7h 6b7b 4i5h 7b8b 7i6h 7a7b 6h5g 4a5b 6i6h 5c5d 3g3f 3b4c 2i3g 6c6d',
     asks: {
@@ -146,6 +146,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '2d2a+ 4a2a B*3b 4c3b',
                         asks: {
                           1: '先手はいちばん奥まで成り込んできました。飛車を引いた理由を思い出してください。',
@@ -222,6 +223,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '2e2d 3c8h+',
                 asks: { 1: '先手は角交換をせずに２筋を攻めてきました。角の道が開いている今、相手がほかの手を指せなくなる一手を探してください。' },
                 asksEn: {
@@ -238,6 +240,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [2],
                     moves: '7h8h 2c2d 2h2d B*3c 8h7h 3c2d',
                     asks: {
                       1: '王手の間に、ぶつかった歩が残っています。成られて困る歩を片付けてください。',
@@ -268,6 +271,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '7h6i 8h9i 2d2c+ N*8d',
                     asks: {
                       1: '玉が逃げたので、あなたの馬は取られませんでした。すぐ横に、ただで取れる駒があります。',
@@ -297,6 +301,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '5g4f 3c8h+ 7h8h 4e4f 4g4f',
                 asks: {
                   1: '先手は銀を前に出し、角のにらみ合いをそのままにしました。先に動いて、相手の玉を引き出してください。',

@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-hayaishida--42gyoku',
-  title: '早石田への４二玉：王手の線を外して中央を整える',
-  titleEn: '△4二玉 against Haya-Ishida: Leave the Checking Diagonal and Develop',
+  title: '早石田を受ける：玉を先に上げて、あとで反撃する',
+  titleEn: 'Meeting Quick Ishida: Move the King First, Then Hit Back',
   myStrategy: 'ibisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'gote',
@@ -13,7 +13,7 @@ export default {
   goalLabel: '飛車を交換し、先に両取りを打って龍を中央に戻す',
   ideas: [
     {
-      ja: '角道が開いたまま相手が攻めの歩を急いだら、角を打って王手する筋を狙っています。飛車の前の歩を伸ばす前に、玉を一つずらして王手の斜線から外します。',
+      ja: '角道が開いたまま相手が攻めの歩を急いだら、角を打って王手する筋を狙っています。飛車の前の歩を伸ばす前に、玉を一つずらして王手の斜めの線から外します。',
       en: 'When they rush an attacking pawn with the bishop line still open, a bishop drop with check is part of their plan. Step your king off that diagonal before you push the pawn in front of your rook.',
     },
     {
@@ -29,7 +29,7 @@ export default {
   rootComment:
     '先手が三手目に歩を７五まで進めたら、早石田という速い攻めの合図です。最初の狙いは、角を打って玉に王手しながら駒を取ること。後手は先に玉を動かしてその狙いを消し、囲ってから６筋と８筋で反撃します。',
   rootCommentEn:
-    'When Sente pushes a pawn to 7e on move three, a fast attack called Haya-Ishida is coming. Its first trick is a bishop drop that gives check and wins something. Gote moves the king first to remove that trick, builds a castle, then hits back on the sixth and eighth files.',
+    'When Sente pushes a pawn to 7e on move three, a fast attack called the Quick Ishida is coming. Its first trick is a bishop drop that gives check and wins something. Gote moves the king first to remove that trick, builds a castle, then hits back on the sixth and eighth files.',
   line: {
     moves: '7g7f 3c3d 7f7e 5a4b',
     notes: {
@@ -41,7 +41,7 @@ export default {
     notesEn: {
       0: '▲7六歩 opens Sente’s bishop.',
       1: '△3四歩 opens Gote’s bishop too. It gets more squares and can trade itself for Sente’s bishop.',
-      2: '▲7五歩 is the signal for Haya-Ishida: the rook will swing to the seventh file and attack at once.',
+      2: '▲7五歩 is the signal for the Quick Ishida: the rook will swing to the seventh file and attack at once.',
       3: '△4二玉. A diagonal from 9e to 5a opens easily, and a bishop could give check there. The king steps off that line early.',
     },
     asks: {
@@ -157,6 +157,7 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: true,
                         moves: '7f8f',
                         notes: {
                           0: '▲同飛。飛車どうしが向かい合いました。先手は▲同歩と取るほうが、飛車の交換を避けられます。',
@@ -258,6 +259,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '7g6e 5d6e 6f6e 3c8h+ 7e7d 7c7d 7f7d P*7c',
                     notes: {
                       0: '▲６五桂。歩を取りながら、桂が前へ跳んできました。でも、このマスには後手の銀が利いています。',
@@ -290,7 +292,7 @@ export default {
                       7: 'You are far ahead. Now just keep the rook out, as cheaply as you can.',
                     },
                     comment:
-                      '後手は角と桂を取り、渡したのは銀です。８八の馬は次に９九の香も取れます。自玉の近くの３四の歩を飛車に取られても、あわてず受ければ大きな得が残ります。',
+                      '後手は角と桂を取り、渡したのは銀です。８八の馬は次に９九の香も取れます。自分の玉の近くの３四の歩を飛車に取られても、あわてず受ければ大きな得が残ります。',
                     commentEn:
                       'Gote won a bishop and a knight for a silver, and the horse can take the lance on 9i next. The rook may grab the pawn on 3d, but if Gote defends calmly the big gain remains.',
                   },
@@ -384,6 +386,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '5i4h 8e8f 8g8f 8b8f 4h3h 8f8g+',
             notes: {
               0: '▲４八玉。玉を囲うのは自然ですが、８筋の受けが遅れました。先に▲７六飛と浮くべきでした。',
@@ -420,6 +423,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [8],
         moves: '2h7h 4b3b 7e7d 7c7d 8h2b+ 3a2b B*5e 8b9b 5e2b+ 3b2b',
         notes: {
           0: '▲７八飛。角の道を開けたまま飛車を振りました。早石田の激しい攻めが来ます。',
@@ -434,7 +438,7 @@ export default {
           9: '△同玉。角と銀の交換になり、後手の得です。７四の歩は▲同飛と取り返されますが、△７二飛とぶつけて受かります。',
         },
         notesEn: {
-          0: '▲7八飛 swings the rook with the bishop’s line still open. The sharp Haya-Ishida attack is coming.',
+          0: '▲7八飛 swings the rook with the bishop’s line still open. The sharp Quick Ishida attack is coming.',
           1: '△3二玉 moves the king once more. From here it also protects 2b, which will matter soon.',
           2: '▲7四歩 starts the attack.',
           3: '△同歩 takes the pawn. A line opens to the rook on 8b, but the answer is ready.',
@@ -462,6 +466,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [8],
         moves: '7e7d 7c7d 8h2b+ 3a2b B*5e B*3c 5e8b+ 7a8b 2h7h 3c9i+',
         notes: {
           0: '▲７四歩。飛車が来る前に、もう歩をぶつけてきました。',

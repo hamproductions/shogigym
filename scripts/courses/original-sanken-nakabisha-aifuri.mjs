@@ -1,7 +1,7 @@
 export default {
   id: 'sankenbisha-vs-nakabisha--aifuri',
-  title: '石田流と中飛車：７筋の歩と中央の銀',
-  titleEn: 'Ishida versus Central Rook: Seventh-File Pawns and a Central Silver',
+  title: '石田流対中飛車：７筋の歩を交換し、角も働かせる',
+  titleEn: 'Ishida vs Central Rook: Trade the Seventh-File Pawn, Wake the Bishop',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'nakabisha',
   mySide: 'sente',
@@ -92,7 +92,7 @@ export default {
           7: '▲3八玉 reaches the castle square. Golds and a silver will gather here.',
           9: '▲4八金 puts a gold beside the king against an attack from the center.',
           11: '▲5八金上 lines up the two golds and guards 5g, where Gote’s rook is pointing.',
-          13: '▲2八銀 closes the other side of the king. Two golds side by side: this castle is called Kinmusou.',
+          13: '▲2八銀 closes the other side of the king. Two golds side by side: this castle is called Kin Muso.',
           14: '△4四銀 clears the rook’s file. Silver and rook now both support the pawn on 5e.',
           15: '▲7七桂 gets the knight ready to attack and supports ▲6五歩 next. In return it blocks the bishop on 8h.',
           17: '▲6五歩 empties 6f, so the rook’s power now runs sideways to 5f. Silver and rook both guard the center.',
@@ -215,6 +215,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '9d9e 9f9e 9a9e P*9f 9e9f 7f9f',
                     notes: {
                       0: '△９五歩。９七へ出た角を狙い、端から攻めてきました。',
@@ -250,6 +251,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [2],
                 moves: '5e5f 5g5f 4e5f 6g5f 5b5f 7f5f',
                 notes: {
                   0: '△５六歩。後手が真ん中を破りに来ました。歩、銀、飛車の三枚が縦と斜めに力を合わせています。',
@@ -322,6 +324,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '9d9e 7d7c+ 7b7c P*7d',
                 notes: {
                   0: '△９五歩。後手は７筋を放っておき、端を進めました。',
@@ -394,6 +397,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: '5e5f 5g5f 5b5f 6g5f',
         notes: {
           0: '△５六歩。銀の応援を待たずに、もうぶつけてきました。',

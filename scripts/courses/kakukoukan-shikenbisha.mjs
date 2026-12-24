@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-ibisha--kakukoukan',
-  title: '角交換四間飛車：交換後の守備と銀の通路',
-  titleEn: 'Bishop-Exchange Fourth File Rook: Defenders and Silver Routes',
+  title: '角交換四間飛車：すき間を埋めてから左の銀を出す',
+  titleEn: 'Bishop-Exchange Fourth File Rook: Close the Gaps, Then Send the Silver',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -9,7 +9,7 @@ export default {
   source:
     '角交換四間飛車の標準的な駒組みを題材に、候補手を新ペタショック定跡（MIT）と照合し、合法手・エンジンで検証した独自の比較教材。日々頓死の記事 https://hibitonshi.com/kakukoukan-shiken/ は戦法の概念を確認する参考資料で、記事の図・分岐構成・文章は使用していない。',
   goalFormation:
-    '先手は玉を２八、銀を３八、金を５八と７八に置いて、角を打ち込まれる隙を減らした。６筋の歩を交換してから飛車を６九へ引き、左の銀が６六まで安全に出ている。お互いに角を持ったまま、次の戦いに備えている。',
+    '先手は玉を２八、銀を３八、金を５八と７八に置いて、角を打ち込まれる隙を減らした。６筋の歩を交換してから飛車を６九へ引き、左の銀が６六まで安全に出ている。おたがいに角を持ったまま、次の戦いに備えている。',
   goalLabel: '隙を埋めて、左の銀を６六へ出す',
   ideas: [
     {
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln5nl/1r2ggk2/p3spsp1/2ppp1p1p/1p7/2PSP3P/PP3PPP1/2G1G1SK1/LN1R3NL w BPb 1',
   rootComment:
-    '四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。お互いに角を持つと、駒の間の空いたマスが角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。',
+    '四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。おたがいに角を持つと、駒の間の空いたマスが角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。',
   rootCommentEn:
     'Fourth File Rook puts the rook on the fourth file from the left. In this version Sente leaves the bishop’s diagonal open and starts the bishop trade. With a bishop in each hand, every empty square between the pieces is a landing spot. Sente closes those gaps with the left silver and gold, and drops the bishop as soon as Gote leaves a gap first.',
   line: {
@@ -226,6 +226,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: [0, 2],
                         moves: '7c7d 6e6d 5c6d 6h6d',
                         asks: {
                           1: 'ぶつけた歩を放っておかれました。取れるものを取って、前へ進んでください。',
@@ -275,6 +276,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '8e8f 8g8f 8b8f B*7e 8f8c 7e5c+',
             asks: {
               1: '歩がぶつかりました。まず取って、飛車が出てくるかどうかを見てください。',

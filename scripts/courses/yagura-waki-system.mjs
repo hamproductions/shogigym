@@ -1,7 +1,7 @@
 export default {
   id: 'yagura--waki-system',
-  title: '相矢倉・脇システム：向かい合う角をどう扱うか',
-  titleEn: 'Double Yagura Waki System: Decide When to Trade the Facing Bishops',
+  title: '相矢倉・脇システム：角を交換して馬を作る',
+  titleEn: 'Double Yagura, Waki System: Trade Bishops, Make a Horse',
   myStrategy: 'yagura',
   opponentStrategy: 'yagura',
   mySide: 'sente',
@@ -25,7 +25,7 @@ export default {
     },
     {
       ja: '飛車と角の二枚で歩を取れそうでも、そこに銀が一枚利いていたら待ちます。先に取った大駒が銀に取られるので、まず銀や桂を攻めに加えます。',
-      en: 'When your rook and bishop both reach a pawn but a silver guards it, hold off. The first major piece to capture falls to the silver, so add a silver or knight to the attack first.',
+      en: 'When your rook and bishop both reach a pawn but a silver guards it, hold off. The first big piece to capture falls to the silver, so add a silver or knight to the attack first.',
     },
   ],
   goalSfen: 'l6nl/1r1s2gk1/2n2gspp/p1+Bpppp2/1p5P1/2PPP1P2/PPSG1PS1P/1KG4R1/LN5NL w Pb 1',
@@ -196,6 +196,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '6b6c 5b6c+ 4c5c 6c5c',
                         notes: {
                           0: '△６三銀。銀で７四への道をふさぎました。でも、この銀を守っている駒がいません。',
@@ -292,6 +293,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '7d7e 7f7e 6d7e 4f8b+ 8a7c 8b9a',
             notes: {
               0: '△７五歩。角で歩を取りに行こうと、７筋でぶつけてきました。',
@@ -323,6 +325,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '6d4f 3g4f B*3i 2h3h 3i5g+ 6g5g',
             notes: {
               0: '△４六角。後手のほうから角を交換してきました。',
@@ -358,6 +361,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '5e3g+ 2i3g 6b5c 7i4f',
         notes: {
           0: '△３七角成。追われた角が、歩を取って飛び込んできました。しかも王手です。',

@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-sankenbisha--37kei',
-  title: '三間飛車への３七桂：５筋と４筋の歩を比べる',
-  titleEn: '▲3七桂 against Third File Rook: Compare the Fifth- and Fourth-File Pawns',
+  title: '三間飛車への３七桂：４五に攻めの足場を作る',
+  titleEn: 'Right Knight vs Third File Rook: Build a Foothold on 4e',
   myStrategy: 'ibisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -16,7 +16,7 @@ export default {
       en: 'When your knight is about to jump, have a silver ready where it can support the knight in one move. A knight cannot go back, so the opponent will try to win it next.',
     },
     {
-      ja: '筋を開くと相手の角が働きそうなら、先に隣の歩を突き捨て、相手の歩を角の斜線に誘い込みます。自分の歩にふさがれた角は、筋が開いても働きません。',
+      ja: '筋を開くと相手の角が働きそうなら、先に隣の歩を突き捨て、相手の歩を角の斜めの線に誘い込みます。自分の歩にふさがれた角は、筋が開いても働きません。',
       en: 'When opening a file would wake up the enemy bishop, first give up the pawn next to it to draw an enemy pawn onto the diagonal. Blocked by its own pawn, the bishop does little when the file opens.',
     },
     {
@@ -42,7 +42,7 @@ export default {
       10: '▲７八玉で右側の戦いから離れました。',
       12: '▲５六歩で中央を伸ばし、５七を銀のために空けます。この歩は後で５五への突き出しにも使います。',
       14: '▲３六歩で桂が跳ねる３七を空けます。',
-      16: '▲５八金で中央を守ります。玉の横もこれで一枚固くなりました。',
+      16: '▲５八金で中央を守ります。玉の横もこれで一枚堅くなりました。',
       18: '▲４六歩で、次の４五の歩突きを用意します。歩が交換されると、桂が４五へ跳べるようになります。',
       20: '▲３七桂で４五に利かせます。歩を取られても、桂が取り返しながら角に当たる狙いができました。',
     },
@@ -88,7 +88,7 @@ export default {
             kind: 'main',
             moves: '5f5e 5d5e 4f4e',
             notes: {
-              0: '▲５五歩と先に中央を突きます。△同歩なら、その歩が３三の角の前方の斜線に入り、４筋が開いても角の働きが抑えられます。',
+              0: '▲５五歩と先に中央を突きます。△同歩なら、その歩が３三の角の前方の斜めの線に入り、４筋が開いても角の働きが抑えられます。',
               1: '△同歩で一歩得しましたが、歩が５五へつり出されました。',
               2: '▲４五歩とぶつけます。△同歩なら▲同桂が３三の角に当たり、攻めに勢いがつきます。',
             },
@@ -99,7 +99,7 @@ export default {
             },
             asks: {
               0: '４筋を攻める前に、相手の角の働きを弱めておきたいところです。相手の歩を角の道へ誘い出してください。',
-              2: '後手の歩が中央へ出ました。桂が控えている筋で、二つ目の争点を作ってください。',
+              2: '後手の歩が中央へ出ました。桂が狙っているマスで、もう一か所、歩をぶつけてください。',
             },
             asksEn: {
               0: 'Before you attack the fourth file, make Gote’s bishop weaker. Lure one of Gote’s own pawns onto its diagonal.',
@@ -144,6 +144,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4d4e 3g4e',
                 notes: {
                   0: '△同歩と取り、相手の歩が前へ出てきました。',
@@ -162,6 +163,7 @@ export default {
                 branches: [
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3c2d 2e2d 2c2d 8h5e',
                     notes: {
                       0: '△２四角と逃げました。でもそこは、２五の歩の目の前です。',
@@ -320,6 +322,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2c2d 2e2d 3c2d 2h2d',
         notes: {
           0: '△２四歩。飛車先を自分からぶつけてきました。２四は３三の角が守っているつもりです。',

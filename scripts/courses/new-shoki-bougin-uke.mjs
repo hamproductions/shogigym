@@ -32,7 +32,7 @@ export default {
   rootComment:
     '棒銀は、右の銀を飛車の前へまっすぐ進め、２筋を破る作戦です。相手が囲いも作らず、すぐに銀を出してきたときの受け方を後手番で練習します。三枚の駒で２筋を守り、銀が止まったところで、相手の動いていない角を攻めます。',
   rootCommentEn:
-    'Climbing Silver marches the right silver up in front of the rook to break the second file. Here you practise the Gote side when Sente does it right away, with no castle. Three pieces hold the second file, and when the silver stalls, Gote turns on the bishop that never moved.',
+    'Climbing Silver marches the right silver up in front of the rook to break the second file. Here you practice the Gote side when Sente does it right away, with no castle. Three pieces hold the second file, and when the silver stalls, Gote turns on the bishop that never moved.',
   line: {
     moves: '2g2f 3c3d 2f2e 2b3c 3i3h 3a2b 3h2g 4a3b 2g2f 8c8d',
     notes: {
@@ -200,7 +200,7 @@ export default {
               0: '▲７八金と、８七を先に守ってきました。落ち着いた相手なら、こう指してきます。',
               1: '△８六歩とぶつけます。角は取れなくなりましたが、飛車を前へ使えます。',
               2: '▲同歩と取ります。',
-              3: '△同飛と飛車が出ました。横にも利くので、右側の歩まで見えています。',
+              3: '△同飛と飛車が出ました。横にも利くので、３六の歩まで見えています。',
               4: '▲８七歩と打って飛車を追います。',
               5: '△３六飛と横へ動いて歩を取り、２六の銀にも当てました。',
               6: '▲３七銀と、銀が下がりました。',
@@ -210,7 +210,7 @@ export default {
               0: '▲7八金 guards 8g first. A calmer opponent plays this way.',
               1: '△8六歩 still makes contact. The bishop can no longer be trapped, but the rook gets into play.',
               2: '▲同歩 captures.',
-              3: '△同飛 brings the rook out. It also sees sideways, all the way to the pawns on the right.',
+              3: '△同飛 brings the rook out. It also sees sideways, all the way to the pawn on 3f.',
               4: '▲8七歩 drops a pawn to chase the rook.',
               5: '△3六飛 slides across, takes a pawn and attacks the silver on 2f.',
               6: '▲3七銀 retreats.',
@@ -225,6 +225,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2f1e',
         notes: { 0: '▲１五銀と端へ出てきました。２四を狙う手ですが、後手の角の斜めに入っています。' },
         notesEn: { 0: '▲1五銀 goes to the edge to aim at 2d, but it has stepped onto Gote’s bishop diagonal.' },
@@ -266,6 +267,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2],
         moves: '2e2d 2c2d 2f3e 3d3e 2h2d 3c2d',
         notes: {
           0: '▲２四歩とすぐにぶつけてきました。',

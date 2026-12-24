@@ -1,7 +1,7 @@
 export default {
   id: 'sankenbisha-vs-mukaibisha--aifuri',
-  title: '相振り三間飛車：歩を交換して相手の飛車を受ける',
-  titleEn: 'Double Ranging Rook: Exchange Pawns and Meet the Opposing Rook',
+  title: '相振り飛車：３筋の歩を交換し、玉の上を守る',
+  titleEn: 'Double Ranging Rook: Trade a Pawn, Then Guard Above the King',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'mukaibisha',
   mySide: 'gote',
@@ -86,9 +86,9 @@ export default {
           7: '△7二銀 guards 8c together with the king. If a pawn has to be dropped there later, these two will support it.',
           9: '△5二金左 links with the gold on 6a. A silver and two golds beside the king: this is the Mino castle.',
           11: '△4二銀 brings the left silver toward the rook to support the third-file attack from behind.',
-          12: '▲5八金上 puts two golds side by side. Sente is building the castle called Kinmusou.',
+          12: '▲5八金上 puts two golds side by side. Sente is building the castle called Kin Muso.',
           13: '△4四歩 empties 4c for the silver. It closes Gote’s own bishop, but for now the rook does the attacking.',
-          14: '▲2八銀 completes Kinmusou.',
+          14: '▲2八銀 completes Kin Muso.',
           15: '△4三銀 guards 3d. If the rook goes out and is chased, it can come home to a square the silver protects.',
           16: '▲8六歩. Sente starts to move, aiming the pawn above Gote’s king.',
           17: '△5四歩 leaves room for a piece on 5c before the fight. The rook’s way home is already prepared.',
@@ -207,6 +207,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '8d5d 4c5d 6f6e R*8g',
                                 notes: {
                                   0: '▲５四飛。逃げながら、横にあった歩を取りました。',
@@ -355,6 +356,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '3g3f 3e3f 3i4h 2b5e 2h1h 3a4b',
         notes: {
           0: '▲３六歩。飛車がいる筋で、いきなり歩をぶつけてきました。',

@@ -192,6 +192,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7g6e 6d6e 8h2b+ 3a2b B*5e',
             notes: {
               0: '▲６五桂と、かまわず跳んできました。勢いはありますが、桂を支える駒がありません。',

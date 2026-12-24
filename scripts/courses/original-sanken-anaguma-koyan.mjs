@@ -1,7 +1,7 @@
 export default {
   id: 'sankenbisha-vs-anaguma--koyan',
-  title: 'コーヤン流三間飛車：玉３九と端の桂',
-  titleEn: 'Koyan Third File Rook: King on 3i and an Edge Knight',
+  title: 'コーヤン流三間飛車対穴熊：桂・歩・香で端を攻める',
+  titleEn: 'Koyan-style Third File Rook vs Anaguma: Attack the Edge',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -9,7 +9,7 @@ export default {
   source:
     'コーヤン流の玉３九・桂２五と角７七の連携という標準的な構想を、新ペタショック定跡（MIT）の候補手から独立して選択。端の交換後は異なる受けを比較し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '先手の角７七から、後手の銀２二、玉１一までが斜めの一本の線に並び、銀はこの線から外れられない。桂２五と歩１五、香１九が、銀の助けを借りられない１三の歩をねらう。先手玉は３九で止まり、端の戦いから離れている。',
+    '先手の角７七から、後手の銀２二、玉１一までが斜めの一本の線に並び、銀はこの線から外れられない。桂２五と歩１五、香１九が、銀の助けを借りられない１三の歩を狙う。先手玉は３九で止まり、端の戦いから離れている。',
   goalLabel: '角の線で銀を止め、桂・歩・香で端を攻める',
   ideas: [
     {
@@ -73,7 +73,7 @@ export default {
           19: '▲５七銀。銀を中央へ進めます。６六の歩を支え、玉の横も守ります。',
           21: '▲１六歩。後手の玉がいる１筋で、歩を進め始めます。',
           23: '▲１五歩。後ろの香が支えています。次に▲１四歩とぶつける準備です。',
-          25: '▲３七桂。次に▲２五桂と跳べば、１三の歩をねらえます。',
+          25: '▲３七桂。次に▲２五桂と跳べば、１三の歩を狙えます。',
         },
         notesEn: {
           1: '▲7八飛 leaves the eighth file to the bishop and moves the rook to the seventh, the Third File Rook. The right side is free for the king.',
@@ -107,7 +107,7 @@ export default {
             kind: 'main',
             moves: '3c4b',
             notes: {
-              0: '△４二角。１五の歩をねらっています。でも角が３三を離れたので、隅の玉へ続く斜めの線が通りやすくなりました。',
+              0: '△４二角。１五の歩を狙っています。でも角が３三を離れたので、隅の玉へ続く斜めの線が通りやすくなりました。',
             },
             notesEn: {
               0: '△4二角 aims at the pawn on 1e. But by leaving 3c, the bishop no longer blocks the diagonal to the king in the corner.',
@@ -120,7 +120,7 @@ export default {
                   0: '▲６五歩。角の線を開きます。角・２二の銀・１一の玉が一本の線に並び、銀はこの線の外へ出られなくなりました。',
                   2: '▲４七金。桂が跳ねたあとの守りを、先に補います。３六と４六の歩も支えています。',
                   3: '△５四歩。中央の歩を進めました。端の１三を守る駒は増えていません。',
-                  4: '▲２五桂。１三の歩をねらいます。銀は線の外へ出られないので、守りは見た目より一枚少なくなっています。',
+                  4: '▲２五桂。１三の歩を狙います。銀は線の外へ出られないので、守りは見た目より一枚少なくなっています。',
                 },
                 notesEn: {
                   0: '▲6五歩 opens the bishop’s line. The bishop, the silver on 2b and the king on 1a now stand on one diagonal, so the silver cannot leave that line.',
@@ -131,7 +131,7 @@ export default {
                 asks: {
                   0: '後手の角がどきました。あなたの角を、隅の玉まで届く線で働かせてください。',
                   2: '桂が跳ねると、玉の近くの守りが一枚減ります。跳ねる前に、３六の歩も支えられる場所へ守りを上げてください。',
-                  4: '相手の銀は、線の外へ出ると玉を取られます。守りが一枚足りない端をねらってください。',
+                  4: '相手の銀は、線の外へ出ると玉を取られます。守りが一枚足りない端を狙ってください。',
                 },
                 asksEn: {
                   0: 'Gote’s bishop has stepped aside. Make your own bishop work on the line that reaches the cornered king.',
@@ -271,6 +271,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: 'N*5e',
                             notes: {
                               0: '△５五桂。角の線の途中に桂を打ちました。道がふさがったので、２二の銀は自由に動けます。',
@@ -281,6 +282,7 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: [1],
                                 moves: '5f5e 5d5e 1d1c+ 2b1c 7g5e',
                                 notes: {
                                   0: '▲同歩。ふたになった桂を歩で取ります。桂を一枚得しました。',
@@ -331,10 +333,11 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [0, 2],
                     moves: '1c1d 1e1d 1b1d 1i1d',
                     notes: {
                       0: '△１四歩。攻められる前に、後手から端の歩をぶつけてきました。',
-                      1: '▲同歩。まず歩で取ります。次は▲１三歩成で、と金（成った歩）を作るねらいです。',
+                      1: '▲同歩。まず歩で取ります。次は▲１三歩成で、と金（成った歩）を作る狙いです。',
                       2: '△同香。香で取り返しましたが、隅の玉の前に何もいなくなりました。',
                       3: '▲同香。香を取り、そのまま玉に王手がかかります。',
                     },
@@ -357,6 +360,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '4b3c 2e3c+ 3b3c 7h6h',
                     notes: {
                       0: '△３三角。角を戻して、斜めの線をふさぎました。これで銀が自由になります。',
@@ -383,6 +387,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '2c2d 2e1c+ 1b1c 1e1d',
                     notes: {
                       0: '△２四歩。桂を歩で追い払いにきました。',
@@ -434,6 +439,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: '8e8f 8g8f 8b8f 7g8f',
         notes: {
           0: '△８六歩。準備をせずに、８筋の歩をぶつけてきました。',

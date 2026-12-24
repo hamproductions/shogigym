@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-migishiken--41kin',
-  title: '右四間への４一金型：守る駒のつながりを読む',
-  titleEn: 'Gold on 4a against Right Fourth File Rook: Trace the Defenders',
+  title: '四間飛車対右四間飛車：左の金を４一に残して受ける',
+  titleEn: 'Fourth File Rook vs Right Fourth File Rook: Keep One Gold Back on 4a',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -14,7 +14,7 @@ export default {
   ideas: [
     {
       ja: '相手の攻めがどこに着くか分からないうちは、金を一枚決めずに残します。大駒が入ってきた場所を見てから動かせば、一手で二つの駒を守れます。',
-      en: 'While you cannot see where their attack will land, leave one gold uncommitted. Move it after a major piece has come in, and one step can protect two things.',
+      en: 'While you cannot see where their attack will land, leave one gold uncommitted. Move it after a big piece has come in, and one step can protect two things.',
     },
     {
       ja: '角道が開けば隅まで成り込まれると分かったら、その前に香を一つ上げます。入られることは防げなくても、取られる駒がなければ損をしません。',
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln1g1g1n1/1ks2r2l/ppppp2pp/4sppb1/7N1/2P1SPPP1/PP1PP3P/1BK1GR3/LNSG4L b - 1',
   rootComment:
-    '先手は飛車を４八、銀を５六に置き、右桂も跳ねて４筋を一気に攻めてきます。後手四間飛車は、美濃に囲いながら左の金を４一に残し、飛車と桂を後で守れるようにして受けます。先手の角が通る斜線と、隅にいる香や桂が取られないかに注意してください。',
+    '先手は飛車を４八、銀を５六に置き、右桂も跳ねて４筋を一気に攻めてきます。後手四間飛車は、美濃に囲いながら左の金を４一に残し、飛車と桂を後で守れるようにして受けます。先手の角が通る斜めの線と、隅にいる香や桂が取られないかに注意してください。',
   rootCommentEn:
     'Sente places the rook on 4h and a silver on 5f, adds the right knight and storms the fourth file. Gote’s Fourth File Rook builds a Mino but keeps the left gold on 4a, where it can later protect the rook and knight. Watch the diagonal of Sente’s bishop and the lance and knight in the corner it points at.',
   line: {
@@ -50,7 +50,7 @@ export default {
       5: '△４二飛で、狙われる４筋へ先に飛車を置きます。',
       7: '△６二玉。戦いが起きる４筋から、玉を離し始めます。',
       9: '△７二玉と、もう一歩４筋から遠ざかります。',
-      10: '▲５六銀。歩のうしろから銀が出てきました。次に４五で歩をぶつける準備です。',
+      10: '▲５六銀。歩の後ろから銀が出てきました。次に４五で歩をぶつける準備です。',
       11: '△３二銀。次に４三へ上がれば、４四の歩をすぐ後ろから守れます。',
       12: '▲４八飛で、飛車、銀、歩が４筋に向かいました。右四間飛車という攻めの形です。',
       13: '△８二玉で、４筋からいちばん遠い安全な場所に着きました。',
@@ -169,6 +169,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '4h3h 4f1i+ 3f3e 1i2i 3h3f',
                             asks: {
                               1: '飛車には逃げられました。角の斜めの先には、まだ取れる駒があります。',
@@ -200,6 +201,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '1a2a 3a2a N*6f 2a3b 6f5d 5c5d',
                         asks: {
                           1: '相手の馬が駒を取りに来ました。守りの駒が働くところです。',
@@ -254,6 +256,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [0, 2],
                 moves: '5f4e 5d4e 4h4e 4b4e 8h1a+ 4e4i+',
                 asks: {
                   1: '先手は銀で歩を取ってきました。４筋に利いているあなたの駒を数えて、応じてください。',
@@ -287,6 +290,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 4],
             moves: '2e1c+ 1b1c 2f2e 2d1e 1g1f 1e4h+ 5h4h',
             asks: {
               1: '桂が飛び込んできました。桂を取り、２四の角も守られたままにしてください。',
@@ -329,6 +333,7 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: [5],
             moves: '3b4c 4e4d 4c4d 5f4e P*4g 4e4d 4g4h+ 4i4h 2b4d',
             asks: {
               0: '歩がぶつかりました。あなたの角には、まだ守りの駒がいません。角の道を閉じたまま受けてください。',

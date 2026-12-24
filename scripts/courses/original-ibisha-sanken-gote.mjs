@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-sankenbisha--gote',
-  title: '後手居飛車：通常の三間飛車に備える',
-  titleEn: 'Gote Static Rook: Preparing against Normal Third File Rook',
+  title: '後手居飛車対三間飛車：歩で銀を取って反撃する',
+  titleEn: 'Gote Static Rook vs Third File Rook: Win a Silver with a Pawn',
   myStrategy: 'ibisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'gote',
@@ -26,9 +26,9 @@ export default {
   ],
   goalSfen: 'ln3g1nl/1r1sg1kb1/p4p1p1/2p1psp1p/1p7/2PBPP2P/PP4PP1/1R2G1SK1/LN5NL w SPgp 1',
   rootComment:
-    '先手は飛車を７八へ動かす「三間飛車」です。後手は玉を右へ小さく囲い、銀を中央へ出して構えます。先手は６筋の歩をぶつけ、角と飛車で攻めてきます。銀を歩で守っておけば、慌てずに歩を取れます。相手が待つなら、銀を引いて角の道を開け、こちらから攻めます。',
+    '先手は飛車を７八へ動かす「三間飛車」です。後手は玉を左へ小さく囲い、銀を中央へ出して構えます。先手は６筋の歩をぶつけ、角と飛車で攻めてきます。銀を歩で守っておけば、慌てずに歩を取れます。相手が待つなら、銀を引いて角の道を開け、こちらから攻めます。',
   rootCommentEn:
-    'Sente moves the rook to 7h, which is called Third File Rook. Gote castles small on the right and brings a silver to the center. Sente will strike on the sixth file with bishop and rook. As long as a pawn protects the silver, Gote can calmly take the pawn. If Sente waits instead, Gote pulls the silver back, opens the bishop’s diagonal and attacks first.',
+    'Sente moves the rook to 7h, which is called Third File Rook. Gote castles small on the left and brings a silver to the center. Sente will strike on the sixth file with bishop and rook. As long as a pawn protects the silver, Gote can calmly take the pawn. If Sente waits instead, Gote pulls the silver back, opens the bishop’s diagonal and attacks first.',
   line: {
     moves: '7g7f 8c8d 6g6f 8d8e',
     notes: {
@@ -57,7 +57,7 @@ export default {
           2: '▲７八飛で三間飛車です。７筋の歩を伸ばして攻める手を狙っています。',
           3: '△６二銀で７三と６三を守り、７筋の攻めに備えます。',
           5: '△５四歩。後で銀が５三や４四へ出る時の道を開けておきます。',
-          7: '△４二玉で右側へ寄ります。攻め合いになっても、玉が飛車の巻き添えになりにくくなります。',
+          7: '△４二玉で左側へ寄ります。攻め合いになっても、玉が飛車の巻き添えになりにくくなります。',
           9: '△３二玉で舟囲いの位置に着きました。２二の角が玉の横を守っています。',
           11: '△５二金で中央を守ります。６三や５三で戦いが起きたときに支える駒です。',
           13: '△４二銀。玉のそばの銀を動かし始めます。次に５三へ上がります。',
@@ -74,8 +74,8 @@ export default {
           2: '▲7八飛 is Third File Rook, planning to push the seventh-file pawn.',
           3: '△6二銀 guards 7c and 6c against play on the seventh file.',
           5: '△5四歩 clears the way for a silver to come to 5c and 4d later.',
-          7: '△4二玉 moves right, so attacks on Gote’s rook will not hit the king as well.',
-          9: '△3二玉 settles in the Boat Castle beside the bishop on 2b.',
+          7: '△4二玉 moves left, so attacks on Gote’s rook will not hit the king as well.',
+          9: '△3二玉 settles in the Boat castle beside the bishop on 2b.',
           11: '△5二金 guards the center and will support 6c and 5c if fighting breaks out there.',
           13: '△4二銀 starts moving the silver beside the king. It will step up to 5c next.',
           15: '△7四歩 contests the seventh file and stops Sente’s pawn from gaining space.',
@@ -128,6 +128,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: true,
                     moves: '6g6f 6e6f 7g6f S*6i 7h8h 6i5h+ 4i5h',
                     notes: {
                       0: '▲６六銀と、６五の歩を取りに来ました。でも銀は、その歩の目の前にいます。',
@@ -163,6 +164,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '7g4d 2b4d 7f7e 4d9i+',
                     notes: {
                       0: '▲４四角と銀を取りました。守りがいるのを見落としています。',
@@ -215,6 +217,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '5f5e 4d5e 7h6h 8a7c',
             notes: {
               0: '▲５五歩。中央から銀を追い返そうとしました。',
@@ -288,6 +291,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2h7h 8e8f 8g8f 8b8f 8h7g 8f8i+',
         notes: {
           0: '▲７八飛。▲７七角と守る前に、飛車を動かしました。８六を守る駒がまだいません。',

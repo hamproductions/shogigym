@@ -1,7 +1,7 @@
 export default {
   id: 'fujii-system--anaguma-3',
-  title: '藤井システム対穴熊：４筋を銀で取り返す',
-  titleEn: 'Fujii System vs Anaguma: Recapture on the Fourth File with Silver',
+  title: '藤井システム対穴熊：銀で取り返しながら前へ出る',
+  titleEn: 'Fujii System vs Anaguma: Take Back with the Silver and Move Up',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha-anaguma',
   mySide: 'sente',
@@ -58,7 +58,7 @@ export default {
       16: '▲５八金で５七と４七を守ります。銀が前へ出た後も、居玉の前に守りが残ります。',
       17: '△１一玉。後手は囲いに手をかけているので、４筋の守りはまだ手薄です。',
       18: '▲５六銀で４五に利かせます。▲４五歩と突いて取られても、銀で取り返しながら前へ出られます。',
-      19: '△４四歩は先手の銀の前進を止める手ですが、４筋に争点ができ、３三の角道も自分で止めました。',
+      19: '△４四歩は先手の銀の前進を止める手ですが、４筋で歩をぶつけられるようになり、３三の角道も自分で止めました。',
       20: '▲４五歩とぶつけます。△同歩なら▲同銀と、銀が一歩前へ進みます。',
       21: '△同歩で角道が開き、６六の歩に当たりました。６六は角と飛車で守れています。',
       22: '▲同銀で歩を取り返し、次に３四の歩を狙います。',
@@ -101,6 +101,7 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: true,
             moves: '4a3b',
             notes: {
               0: '△３二金で３三と２三の守りを増やしました。',
@@ -179,6 +180,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '3c6f 6h6f 8b4b P*4c 4b8b 6f6c+',
             notes: {
               0: '△６六角と、銀に当てられた角で歩を取ってきました。６六には角と飛車が利いています。',
@@ -211,6 +213,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: 'P*4d 4e3d 4a3b 3d3c+ 2a3c 6f6e 6a5b 7g4d',
         notes: {
           0: '△４四歩打で銀を追い返そうとしました。その歩が、３三の角の道を自分で止めています。',

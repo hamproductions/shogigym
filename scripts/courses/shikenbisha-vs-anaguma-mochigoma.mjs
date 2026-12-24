@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-anaguma--mochigoma',
-  title: '四間飛車対穴熊：交換で得た歩を使う',
-  titleEn: 'Fourth-File Rook vs Anaguma: Spend the Pawn Gained in the Trade',
+  title: '四間飛車対穴熊：交換した歩を打って攻める',
+  titleEn: 'Fourth File Rook vs Anaguma: Trade a Pawn, Then Drop It',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha-anaguma',
   mySide: 'sente',
@@ -49,12 +49,12 @@ export default {
       0: '▲７六歩で角の道を開けます。角が動けるようになり、あとで７七に上がれます。',
       2: '▲６六歩で角交換を避けます。この歩が、後で穴熊への仕掛けに使われます。',
       4: '▲７八銀。左の銀を上げ、７七へ上がる角の後ろを支えます。',
-      6: '▲７七角で８六を守ります。同じ斜線の先には３三の角がいて、後の交換も見据えています。',
+      6: '▲７七角で８六を守ります。同じ斜めの線の先には３三の角がいて、後の交換も見据えています。',
       8: '▲６八飛で６六の歩を支えます。歩が進めば、飛車がそのまま攻めに加わります。',
       9: '△１二香は、玉を１一へ入れる「穴熊」の準備です。隅の玉を金銀で囲う、とても堅い形です。',
       10: '▲４八玉。戦いが起きる６筋から、玉を離し始めます。',
       12: '▲３八玉と、もう一歩遠ざかります。',
-      14: '▲２八玉で囲いを急ぎます。穴熊は堅いので、大駒を交換する前に自玉も整えておきます。',
+      14: '▲２八玉で囲いを急ぎます。穴熊は堅いので、大駒を交換する前に自分の玉も整えておきます。',
       16: '▲３八銀で玉の横を守ります。２八の玉と並ぶ、美濃囲いという守りの骨組みです。',
       17: '△１一玉。２二に銀が入れば、玉の入口がふさがります。',
       18: '▲５八金で玉の側へ金を寄せます。',
@@ -74,7 +74,7 @@ export default {
       9: '△1二香 prepares an Anaguma: the king goes into the corner on 1a behind gold and silver, a very solid castle.',
       10: '▲4八玉 starts moving the king away from the sixth file, where the fight will be.',
       12: '▲3八玉 takes one more step away.',
-      14: '▲2八玉 hurries the castle. Since the Anaguma is solid, Sente’s king must also be ready before major pieces are traded.',
+      14: '▲2八玉 hurries the castle. Since the Anaguma is solid, Sente’s king must also be ready before big pieces are traded.',
       16: '▲3八銀 guards the king’s side. With the king on 2h, this is the frame of the Mino castle.',
       17: '△1一玉. Once a silver reaches 2b, the entrance to the king is closed.',
       18: '▲5八金 brings a gold toward the king.',
@@ -183,6 +183,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '8e8f 6e6a+ 8f8g+ 6a7a 8b6b 7a6b 5b6b 7h8g',
             asks: {
               1: '後手は守らずに攻めてきました。あなたの飛車の前には、何もいません。',
@@ -221,6 +222,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: 'B*5d 6e6a+ 5d7f 6a7a',
             asks: {
               1: '角で飛車を狙われました。後ろへ逃げる必要はありません。前を見てください。',

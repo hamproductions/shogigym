@@ -1,7 +1,7 @@
 {
  "id": "yokofu-vs-45kaku",
- "title": "横歩取り対△４五角：角打ちの時機を見分ける",
- "titleEn": "Side Pawn Picker vs B*4e: Timing the Bishop Drop",
+ "title": "横歩取り対△４五角：逃げながら攻め返す",
+ "titleEn": "Side Pawn Capture vs a Bishop on 4e: Escape and Attack in One Move",
  "myStrategy": "yokofudori",
  "opponentStrategy": "yoko-45kaku",
  "mySide": "sente",
@@ -31,7 +31,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "横歩取りは、前へ出た飛車で後手の「横の歩」を取り、歩の得から戦いを始める作戦です。その代わり、飛車は角に狙われやすい場所に立ちます。後手は角を交換し、その角や自分の飛車で、先手の飛車を追ってきます。狙われるたびに、逃げながら攻められる場所を探すのがこの講座の練習です。",
+  "comment": "横歩取りは、前へ出た飛車で後手の「横の歩」を取り、歩の得から戦いを始める作戦です。その代わり、飛車は角に狙われやすい場所に立ちます。後手は角を交換し、その角や自分の飛車で、先手の飛車を追ってきます。狙われるたびに、逃げながら攻められる場所を探すのがこのレッスンの練習です。",
   "commentEn": "Sente’s rook comes forward and takes a pawn standing to its side, so the fight starts with Sente a pawn ahead. The price is that the rook now stands where bishops can chase it. Gote trades bishops and attacks that rook with a bishop or with the other rook. Each time, look for an escape that also attacks.",
   "branches": [
    {
@@ -245,7 +245,7 @@
                                                                      {
                                                                       "usi": "3i2h",
                                                                       "kind": "main",
-                                                                      "note": "▲同銀。と金を取り、金と銀が互いに支え合う形が残りました。",
+                                                                      "note": "▲同銀。と金を取り、金と銀が支え合う形が残りました。",
                                                                       "noteEn": "▲同銀 takes the tokin. The gold and silver are left protecting each other.",
                                                                       "child": {
                                                                        "id": "nb0b0b0_3",
@@ -404,6 +404,7 @@
                                                                               {
                                                                                "usi": "P*8c",
                                                                                "kind": "alt",
+                                                                               "slip": true,
                                                                                "note": "△８三歩。８四の飛車の前に歩を打って、追い返しにきました。",
                                                                                "noteEn": "△8三歩 drops a pawn in front of the rook on 8d to drive it back.",
                                                                                "child": {
@@ -413,7 +414,7 @@
                                                                                  {
                                                                                   "usi": "P*2c",
                                                                                   "kind": "main",
-                                                                                  "note": "▲２三歩。逃げずに、後手の飛車にも歩をぶつけます。お互いに飛車を取れる形です。",
+                                                                                  "note": "▲２三歩。逃げずに、後手の飛車にも歩をぶつけます。おたがいに飛車を取れる形です。",
                                                                                   "noteEn": "▲2三歩 does not run. It hits Gote’s rook with a pawn too, so both rooks can be taken.",
                                                                                   "ask": "強い駒が歩に当てられました。引き下がる代わりに、後手の飛車にも同じことをしてください。",
                                                                                   "askEn": "A pawn attacks your strong piece. Instead of backing off, do the same to Gote’s rook.",
@@ -726,6 +727,7 @@
                                                                   {
                                                                    "usi": "4e6g+",
                                                                    "kind": "main",
+                                                                   "slip": true,
                                                                    "note": "△６七角成。飛車が引いたのを見て、また金を引き離しにきました。",
                                                                    "noteEn": "△6七角成. Gote tries to pull the gold away again.",
                                                                    "child": {

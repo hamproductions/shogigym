@@ -1,7 +1,7 @@
 export default {
   id: 'mukaibisha-vs-sankenbisha',
-  title: '向かい飛車対三間飛車：８筋の飛車の向き合い方',
-  titleEn: 'Opposing Rook vs Third-File Rook: Facing the Eighth-File Rook',
+  title: '向かい飛車対三間飛車：支えをそろえて飛車を交換する',
+  titleEn: 'Opposing Rook vs Third File Rook: Get Support, Then Trade Rooks',
   myStrategy: 'mukaibisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -82,6 +82,7 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: true,
             moves: '8c8d',
             notes: {
               0: '△８四歩。▲８五歩と伸びてきたら、歩で取れるようにしました。でも、後手の飛車はまだ７筋にいます。',
@@ -238,6 +239,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: [0, 4],
                             moves: '4d4e 6f2b+ 3b2b B*5e 4b3c 5e8b+',
                             notes: {
                               0: '△４五歩。後手は角の道を開け、６六の角に自分の角をぶつけてきました。',
@@ -273,6 +275,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: [0, 2],
                         moves: '8d8e 8f8e 8b8e 8h8e',
                         notes: {
                           0: '△８五歩。待ちきれずに、後手から歩をぶつけてきました。',
@@ -404,6 +407,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [4],
         moves: '2b7g+ 8i7g B*4e 7i7h 4e2g+ 2h2g',
         notes: {
           0: '△同角成。後手はすぐに角を交換してきました。',

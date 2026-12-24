@@ -1,7 +1,7 @@
 export default {
   id: 'yagura--36gin37kei',
-  title: '矢倉の３六銀・３七桂：歩を使う前の準備',
-  titleEn: 'Yagura Silver 3f and Knight 3g: Prepare Before Spending Pawns',
+  title: '矢倉の３六銀・３七桂：歩を一枚持ってから攻める',
+  titleEn: 'Yagura, Silver 3f and Knight 3g: Get a Pawn in Hand First',
   myStrategy: 'yagura',
   opponentStrategy: 'yagura',
   mySide: 'sente',
@@ -9,7 +9,7 @@ export default {
   source:
     '矢倉の３筋交換、３六銀・３七桂という標準的な構想を新ペタショック定跡（MIT）の候補手と照合。２筋の歩の再投入、６筋での角交換と打ち直しを独立した比較として新しく構成。',
   goalFormation:
-    '矢倉から３筋の歩を角で取り返して持ち歩を得る。角４六が玉の道を空け、相手飛車への斜線は相手の桂７三で遮られる。玉８八・銀３六・桂３七を整え、２筋の継ぎ歩、角交換後に守りの外れた駒を取る手を比べる。',
+    '矢倉から３筋の歩を角で取り返して持ち歩を得る。角４六が玉の道を空け、相手飛車への斜めの線は相手の桂７三で遮られる。玉８八・銀３六・桂３七を整え、２筋の継ぎ歩、角交換後に守りの外れた駒を取る手を比べる。',
   goalLabel: '歩の補充・駒の配置・角の活用',
   ideas: [
     {
@@ -17,7 +17,7 @@ export default {
       en: 'When a pawn trade costs you nothing, make it before the main attack. With a pawn in hand you can renew the contact after your first pawn is taken, so the attack keeps going.',
     },
     {
-      ja: '角を引くときは、新しい斜線を盤の端までたどります。遠くに相手の飛車がいれば、静かに見える一手がそのまま飛車取りになります。',
+      ja: '角を引くときは、新しい斜めの線を盤の端までたどります。遠くに相手の飛車がいれば、静かに見える一手がそのまま飛車取りになります。',
       en: 'When you pull your bishop back, follow its new diagonal to the far edge. If their rook stands at the end of it, a quiet retreat is also a threat.',
     },
     {
@@ -43,7 +43,7 @@ export default {
       12: '▲５八金で右の金を左へ寄せます。次に６七へ上がります。',
       14: '▲６七金で６六の歩を支えます。角が動いても、この歩は守られたままです。',
       16: '▲７七銀で８六に利かせます。これで後手は、飛車の前の歩を簡単には交換できません。',
-      18: '▲７九角で玉の入る８八を空けます。角は右側の斜線に乗り、３五まで見通せます。',
+      18: '▲７九角で玉の入る８八を空けます。角は右側の斜めの線に乗り、３五まで見通せます。',
       20: '▲６九玉と囲いへ近づきます。角が７九からどくまで、ここで待ちます。',
       22: '▲３六歩で３七を空け、３五で歩をぶつける準備をします。',
       23: '駒組みの骨組みができました。ここから、攻めに必要な持ち歩と右側の銀桂を用意していきます。',
@@ -72,7 +72,7 @@ export default {
       30: '▲4六角 attacks the rook on 8b through 5e, 6d and 7c. It also sidesteps a pawn drop on 3d in advance.',
     },
     asks: {
-      26: '攻めに使う歩を一枚手に入れたいところです。７九の角の斜線が届いている場所で、交換を仕掛けてください。',
+      26: '攻めに使う歩を一枚手に入れたいところです。７九の角の斜めの線が届いている場所で、交換を仕掛けてください。',
       30: '角は歩を打たれると追われる場所にいます。相手の飛車をにらめる、落ち着いた位置へ引いてください。',
     },
     asksEn: {
@@ -84,7 +84,7 @@ export default {
         kind: 'main',
         moves: '8a7c 6i7i 3a4b 7i8h 4a3a 2g2f 3a2b 3g3f 6c6d 2i3g 6b6c 9g9f',
         notes: {
-          0: '△７三桂で飛車への斜線を止めました。後手の桂も使える形になっています。',
+          0: '△７三桂で飛車への斜めの線を止めました。後手の桂も使える形になっています。',
           1: '▲７九玉と、角のいなくなったマスを通ります。',
           3: '▲８八玉で、玉が囲いに入りました。これで右側の駒を前へ出しても、玉が中央に取り残されません。',
           5: '▲２六歩で飛車の前の歩を動かします。２五まで伸ばすと、２四での戦いに飛車が加わります。',
@@ -119,7 +119,7 @@ export default {
             kind: 'alt',
             moves: '8d8e 2f2e 7d7e',
             notes: {
-              1: '▲２五歩で飛車先を伸ばし、２四での接触を用意します。',
+              1: '▲２五歩で飛車先を伸ばし、次に２四で歩をぶつける準備をします。',
               2: '△７五歩で後手も７筋から攻めてきました。攻め合いなので、手を抜かれたときの速さが大切です。',
             },
             notesEn: {
@@ -154,7 +154,7 @@ export default {
                           0: '▲2五歩 follows up with a dropped pawn. If △同歩, the knight jumps in; otherwise ▲2四歩 captures. This is what the earlier pawn trade was for.',
                         },
                         asks: {
-                          0: '２四の歩には守りの銀が利いていて、飛車や角で取ると取り返されます。ためておいた持ち歩で、もう一度争点を作ってください。',
+                          0: '２四の歩には守りの銀が利いていて、飛車や角で取ると取り返されます。ためておいた持ち歩を打って、もう一度ぶつけてください。',
                         },
                         asksEn: {
                           0: 'The silver guards the pawn on 2d and would recapture your rook or bishop. Use the pawn you saved to create a second point of contact.',
@@ -233,6 +233,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '4b5c 2d2c+ 3b2c',
                     notes: {
                       1: '▲２三歩成で歩を取り、王手になります。成った歩（と金）は取られますが、後手の金が２三へつり出されます。',
@@ -273,6 +274,7 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: [7, 9],
                 moves: '6f6e 4b5c 6e6d 5c6d 4f6d 6c6d B*4a 1d1e 4a7d+ 6d6e 7d7c 8b9b P*6f 6e7f 7g7f',
                 notes: {
                   0: '▲６五歩で６筋を開き、４六の角を働かせます。２筋だけでなく、角の通る側からも攻められます。先に▲３五歩と打って右側を固める手は、さらに有力です。',
@@ -325,7 +327,7 @@ export default {
                 kind: 'alt',
                 moves: 'P*3e 1d1e 2f2e',
                 notes: {
-                  0: '▲３五歩と持ち歩を打ちます。ここを空けておくと、後手に△３五歩と打たれ、３六の銀をねらわれます。先に場所を取る手です。',
+                  0: '▲３五歩と持ち歩を打ちます。ここを空けておくと、後手に△３五歩と打たれ、３六の銀を狙われます。先に場所を取る手です。',
                   1: '△１五歩と、後手は端の歩を伸ばしました。',
                   2: '▲２五歩。二枚の歩が横に並び、後手の銀や歩は前へ出にくくなりました。銀・桂・飛車が後ろから支えています。',
                 },
@@ -344,6 +346,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: 'P*3d 4f8b+ 3a6d 8b8a',
         notes: {
           0: '△３四歩打と、３筋の傷を直しました。しかし飛車が角ににらまれたままです。',

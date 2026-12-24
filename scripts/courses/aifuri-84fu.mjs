@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-aifuri--2fu',
-  title: '相振り飛車：六筋の交換から八筋へ転じる',
-  titleEn: 'Double Ranging Rook: From a Sixth-File Exchange to the Eighth File',
+  title: '相振り飛車：６筋で歩を交換して８筋へ回る',
+  titleEn: 'Double Ranging Rook: Trade a Pawn, Then Swing to the Eighth File',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -32,6 +32,7 @@ export default {
   rootCommentEn:
     'Both players swing their rooks sideways, so this is called a Double Ranging Rook game. Sente trades a pawn on the sixth file to get one in hand, ready to be dropped anywhere useful. When Gote shuts that file, the rook swings to the eighth and picks up another. Each time, check that none of Sente’s own pieces stands in the rook’s way along the rank.',
   line: {
+    slip: [11],
     moves: '7g7f 3c3d 6g6f 8b3b 2h6h 8c8d 5i4h 8d8e 8h7g 7a7b 4h3h 4c4d',
     notes: {
       0: '▲７六歩。角の前を開けます。角はあとで８筋の守りと攻めに働きます。',
@@ -84,7 +85,7 @@ export default {
             kind: 'main',
             moves: '6d6e 6h6e',
             notes: {
-              1: '▲同飛。歩を取り返し、飛車が前へ出ました。持ち歩が一枚でき、横の８五の歩もねらっています。',
+              1: '▲同飛。歩を取り返し、飛車が前へ出ました。持ち歩が一枚でき、横の８五の歩も狙っています。',
             },
             notesEn: {
               1: '▲同飛 takes back and brings the rook forward. Sente has a pawn in hand, and the rook also attacks the pawn on 8e from the side.',
@@ -213,7 +214,7 @@ export default {
                     kind: 'alt',
                     moves: '6e2e 3b3c 2e8e',
                     notes: {
-                      0: '▲２五飛。横へ大きく動き、守る駒のいない２三の歩をねらいます。そこで成れれば龍（成った飛車）ができます。',
+                      0: '▲２五飛。横へ大きく動き、守る駒のいない２三の歩を狙います。そこで成れれば龍（成った飛車）ができます。',
                       1: '△３三飛と上がり、横から２三の歩を守りました。',
                       2: '▲８五飛。また横へ動き、今度は守りのない８五の歩を取ります。持ち歩が二枚になりました。',
                     },
@@ -222,7 +223,7 @@ export default {
                       1: '△3三飛 moves up and protects the pawn on 2c from the side.',
                       2: '▲8五飛 slides back across and takes the unprotected pawn on 8e. Sente now has two pawns in hand.',
                     },
-                    comment: '後手が一つを守る間に、もう一つの歩を取りました。次は▲４四角と、中央の歩もねらえます。',
+                    comment: '後手が一つを守る間に、もう一つの歩を取りました。次は▲４四角と、中央の歩も狙えます。',
                     commentEn: 'While Gote protected one pawn, Sente took the other. Next, ▲4四角 can take the pawn in the center too.',
                   },
                   {
@@ -256,6 +257,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '7b6c 6e6c+ 3b6b 6c5c',
                 notes: {
                   0: '△６三銀。歩を打つ代わりに、銀で止めにきました。でも、この銀を守る駒がいません。',
@@ -271,7 +273,7 @@ export default {
                 },
                 asks: {
                   1: '銀が道をふさぎにきました。その銀を守る駒がいるか、数えてください。',
-                  3: 'できたばかりの強い駒がねらわれました。得をしながら動けるマスを探してください。',
+                  3: 'できたばかりの強い駒が狙われました。得をしながら動けるマスを探してください。',
                 },
                 asksEn: {
                   1: 'A silver has come to block you. Count the pieces that protect it.',

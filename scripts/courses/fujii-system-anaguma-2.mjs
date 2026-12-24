@@ -1,7 +1,7 @@
 export default {
   id: 'fujii-system--anaguma-2',
-  title: '藤井システム対穴熊：２五桂の二つの狙い',
-  titleEn: 'Fujii System vs Anaguma: Read Both Targets of the 2e Knight',
+  title: '藤井システム対穴熊：桂で角と端を同時に狙う',
+  titleEn: 'Fujii System vs Anaguma: One Knight, Two Targets',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha-anaguma',
   mySide: 'sente',
@@ -57,7 +57,7 @@ export default {
       17: '△１一玉と入りました。△２二銀で入口をふさぐまでが、先手の攻めの急ぎどころです。',
       18: '▲１六歩と端を突きます。後手玉が入った隅に近い筋なので、先に伸ばすほど攻めの足場になります。',
       19: '△２二銀で入口がふさがりました。この銀は１三と３三にも利いています。',
-      20: '▲１五歩と端の位を取ります。次に桂が２五へ来れば、１三への攻めが厚くなります。',
+      20: '▲１五歩と、端の歩を真ん中の段まで伸ばします。次に桂が２五へ来れば、１三への攻めが厚くなります。',
       22: '▲３六歩で３七を空け、桂の通り道を作りました。',
       24: '▲３七桂で、次の▲２五桂が見えてきました。',
     },
@@ -166,12 +166,13 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '4d3c 2e3c+ 3b3c B*4f',
                         notes: {
                           0: '△３三角と、元の場所へ戻ってしまいました。そこには２五の桂が利いています。',
                           1: '▲３三桂成で角を取ります。',
                           2: '△同金と取り返し、金が玉から一歩離れました。',
-                          3: '▲４六角打と据えます。７三の歩がもう動いているので、８二の飛車まで斜線が通っています。',
+                          3: '▲４六角打と据えます。７三の歩がもう動いているので、８二の飛車まで斜めの線が通っています。',
                         },
                         notesEn: {
                           0: '△3三角 goes back where it came from, but the knight on 2e covers that square.',
@@ -181,7 +182,7 @@ export default {
                         },
                         asks: {
                           1: '角が桂の前へ戻ってきました。最初の狙いを思い出してください。',
-                          3: '角が手に入りました。後手の大きな駒まで、何にも止められない斜線を探してください。',
+                          3: '角が手に入りました。後手の大きな駒まで、何にも止められない斜めの線を探してください。',
                         },
                         asksEn: {
                           1: 'The bishop has returned to a square your knight attacks. Remember what the knight was aiming at first.',
@@ -198,7 +199,7 @@ export default {
               {
                 kind: 'deviation',
                 moves: '4f4e 4d5e 5g5f 5e1i+',
-                punishNote: '４六の歩が動くと、５五から１九までの斜線が開きます。△５五角とかわされ、次に香を取られます。',
+                punishNote: '４六の歩が動くと、５五から１九までの斜めの線が開きます。△５五角とかわされ、次に香を取られます。',
                 punishNoteEn: 'When the pawn leaves 4f, the diagonal from 5e to 1i opens. △5五角 dodges the pawn and threatens the lance.',
                 notes: {
                   0: '▲４五歩はすぐ角を追う手ですが、５五への逃げ道が空いたままです。',
@@ -219,6 +220,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7c7d 2e3c+ 2b3c 6f6e',
             notes: {
               0: '△７四歩と、後手は自分の攻めを急ぎました。３三の角は桂に当たられたままです。',

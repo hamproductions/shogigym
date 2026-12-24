@@ -1,7 +1,7 @@
 export default {
   id: 'gokigen-vs-maruyama',
-  title: 'ゴキゲン中飛車 vs 丸山ワクチン：角交換後の中央を整える',
-  titleEn: 'Gokigen Central Rook vs Maruyama Vaccine: Organise the Centre after Bishop Exchange',
+  title: 'ゴキゲン中飛車対丸山ワクチン：二枚の銀で中央を押さえる',
+  titleEn: 'Gokigen Central Rook vs Maruyama Vaccine: Two Silvers Hold the Center',
   myStrategy: 'gokigen',
   opponentStrategy: 'maruyama',
   mySide: 'gote',
@@ -62,7 +62,7 @@ export default {
           3: '△６二玉。戦いの起きやすい５筋から玉を外します。',
           5: '△７二玉。中央からさらに離れ、囲いの場所へ近づきます。',
           6: '▲８八銀。玉の横に銀を上げましたが、守っているのは玉だけです。',
-          7: '△５五角打。８八の銀と３七の歩を両方の斜線でにらみます。どちらも今は守られていますが、先手の駒組みを制限できます。',
+          7: '△５五角打。８八の銀と３七の歩を両方の斜めの線でにらみます。どちらも今は守られていますが、先手の駒組みを制限できます。',
           8: '▲５六歩。角を追いながら、５七に銀を上げる場所を作りました。',
         },
         notesEn: {
@@ -85,7 +85,7 @@ export default {
           {
             moves: '5e6d 4h5g 9c9d 9g9f 7a6b 6i6h 6b5c 4i5h 4a3b 2h3h 5c4d 6g6f 7b8b',
             notes: {
-              0: '△６四角。歩の当たりを避け、３七の歩から２八、１九へ続く斜線を残します。６三の歩がこの角を守ります。',
+              0: '△６四角。歩の当たりを避け、３七の歩から２八、１九へ続く斜めの線を残します。６三の歩がこの角を守ります。',
               1: '▲５七銀。５六の歩を支えました。その代わり、３七の歩の守りは桂だけに減りました。',
               2: '△９四歩。玉が端へ逃げる道を広げます。',
               4: '△６二銀。５三へ進み、中央を支える準備です。',
@@ -93,7 +93,7 @@ export default {
               8: '△３二金。３三の銀と２三の歩を支え、２筋を突破されにくくします。',
               9: '▲３八飛。角に狙われている３七の歩を、飛車で支えました。２筋への攻めは一度弱まります。',
               10: '△４四銀。飛車の縦の道を開け、５五に利かせます。先手が中央の歩を進めれば、銀でも取れます。',
-              11: '▲６六歩。３七の歩を動かさずに待ちました。この歩が動くと、６四の角の斜線が１九の香まで通ってしまいます。',
+              11: '▲６六歩。３七の歩を動かさずに待ちました。この歩が動くと、６四の角の斜めの線が１九の香まで通ってしまいます。',
               12: '△８二玉。中央の戦いに備えて、玉をもう一つ遠ざけました。',
             },
             notesEn: {
@@ -162,6 +162,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '5g5f 5e5f 3h2h 3d3e',
                     notes: {
                       0: '▲５六銀と、銀をぶつけてきました。でも５六を守る先手の駒がありません。',
@@ -188,6 +189,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '3g3f 6d1i+ 3h3i 5d5e 5f5e 5b5e',
                 notes: {
                   0: '▲３六歩と、桂を使うために３筋の歩を突いてきました。',
@@ -206,11 +208,11 @@ export default {
                   5: '△同飛 brings the rook to the middle of the board.',
                 },
                 asks: {
-                  1: '先手が右の歩を一つ動かしました。あなたの駒の利きが、どこまで伸びたか確かめてください。',
+                  1: '先手が歩を一つ動かしました。あなたの駒の利きが、どこまで伸びたか確かめてください。',
                   3: '先手の飛車は隅の守りに回りました。手薄になった場所で戦いを始めるには？',
                 },
                 asksEn: {
-                  1: 'Sente has moved a pawn on the right. Check how far your piece’s line reaches now.',
+                  1: 'Sente has moved a pawn. Check how far your piece’s line reaches now.',
                   3: 'Sente’s rook is busy in the corner. How do you start a fight where the guard has become thin?',
                 },
                 comment: '香を得して馬ができ、飛車も働き始めました。次は△２五飛と回って２筋を破るか、馬を自陣へ引いて守りを固めます。',
@@ -273,6 +275,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2e2d 2c2d 2h2d B*3c 2d2h 3c9i+ B*7g 9i7g 8i7g',
         notes: {
           0: '▲２四歩と、角の守りが消えた２筋をすぐに突いてきました。',
@@ -309,9 +312,10 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: 'B*6e 7a7b 6e5f 2b3c',
         notes: {
-          0: '▲６五角打と、８三の歩をねらって角を打ってきました。成って馬を作るのが目的です。',
+          0: '▲６五角打と、８三の歩を狙って角を打ってきました。成って馬を作るのが目的です。',
           1: '△７二銀と上がり、８三を守ります。▲８三角成なら△同銀と角を取れます。',
           2: '▲５六角と引きました。先手だけが持ち駒の角を使ってしまい、まだ何も得ていません。',
           3: '△３三銀と、予定どおり２筋を守ります。後手はまだ角を手に持っています。',
@@ -323,10 +327,10 @@ export default {
           3: '△3三銀 guards the second file as planned. Gote still holds a bishop in hand.',
         },
         asks: {
-          1: '打たれた角は、左側の歩を取って成ろうとしています。金を玉のそばに残したまま、その場所を守る手はどれですか？',
+          1: '打たれた角は、右側の歩を取って成ろうとしています。金を玉のそばに残したまま、その場所を守る手はどれですか？',
         },
         asksEn: {
-          1: 'The dropped bishop wants to take a pawn on the left and promote. Keep your golds beside the king. Which move guards that square?',
+          1: 'The dropped bishop wants to take a pawn on the right and promote. Keep your golds beside the king. Which move guards that square?',
         },
         comment: '相手の狙いを一手で受けました。角を持っているのは後手だけなので、先手の駒組みにすきができたら打ち込めます。',
         commentEn: 'One move stopped the threat. Only Gote still has a bishop to drop, so any hole in Sente’s camp becomes a target.',

@@ -28,7 +28,7 @@ export default {
   rootComment:
     'パックマンは、２手目に歩をただで差し出す奇襲です。角で取ると、相手の飛車が角の後ろに回ってきます。このコースでは、歩に触らず２筋を攻めるやさしい道を本線にし、取った場合の正しい続け方も練習します。',
   rootCommentEn:
-    'Pac-Man offers a free pawn on move two. If the bishop takes it, Gote’s rook swings in behind. The main line here is the simple road: leave the pawn alone and attack the second file. You can also practise the right follow-up if you do take it.',
+    'Pac-Man offers a free pawn on move two. If the bishop takes it, Gote’s rook swings in behind. The main line here is the simple road: leave the pawn alone and attack the second file. You can also practice the right follow-up if you do take it.',
   line: {
     moves: '7g7f 4c4d',
     notes: { 0: '▲７六歩で角道を開けます。', 1: '△４四歩。先手の角で取れる場所へ、わざと歩を出しました。これが餌です。' },
@@ -78,7 +78,7 @@ export default {
                       3: '▲同銀と取り返します。銀が前へ出て、角も手に入りました。',
                       4: '△２二飛と、龍に飛車をぶつけてきました。',
                       5: '▲同龍と交換に応じます。先手は歩を得しているので、交換は歓迎です。',
-                      6: '△同銀で、お互いに飛車と角を手に持ちました。',
+                      6: '△同銀で、おたがいに飛車と角を手に持ちました。',
                       7: '▲２八飛と打ちます。２筋から２二の銀を狙い、自陣も守れる場所です。',
                       8: '△３二金と銀を守りました。',
                       9: '▲６五角は８三と４三の両方で成る狙いです。',

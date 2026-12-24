@@ -1,7 +1,7 @@
 export default {
   id: 'kakugawari--hayakurigin',
-  title: '角換わり早繰り銀：３五から２四への交換',
-  titleEn: 'Bishop Exchange Fast Silver: From 3e to an Exchange on 2d',
+  title: '角換わり早繰り銀：守りの銀を消して龍を作る',
+  titleEn: 'Bishop Exchange Rapid Silver: Trade Off the Defending Silver, Make a Dragon',
   myStrategy: 'kakugawari',
   opponentStrategy: 'kakugawari',
   mySide: 'sente',
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '角を取り合ったあと、右の銀を３七から４六へ急いで出し、３筋の歩をぶつけて攻めます。この攻めを早繰り銀と呼びます。前へ出た銀は、すぐ歩に追われます。そこで引かずに、守りの銀と交換できるかが勝負どころです。',
   rootCommentEn:
-    'After the bishops are traded, rush the right silver through 3g to 4f and push a pawn on the third file. This attack is called Fast Silver. A silver that goes forward is soon chased by a pawn. The key question is whether you can trade it for the silver that defends, instead of retreating.',
+    'After the bishops are traded, rush the right silver through 3g to 4f and push a pawn on the third file. This attack is called Rapid Silver. A silver that goes forward is soon chased by a pawn. The key question is whether you can trade it for the silver that defends, instead of retreating.',
   line: {
     moves: '2g2f 8c8d 7g7f 4a3b 2f2e 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 6i7h 2b3c 3i3h 7a6b 3g3f 6c6d 3h3g 6b6c 3g4f 6c5d 5i6h 5a4b 3f3e',
     notes: {
@@ -159,7 +159,8 @@ export default {
                         asks: { 1: '銀を取られましたが、守りの銀も同じ場所へ出てきました。開いた筋を使って取り返してください。' },
                         asksEn: { 1: 'You lost a silver, but the defending silver has stepped onto the same square. Use the open file to take back.' },
                         comment: '攻めの銀と守りの銀が交換になりました。早繰り銀の狙いは、ここまでで成功です。あとは飛車を働かせ続けます。',
-                        commentEn: 'The attacking silver was traded for the defending one. That is what Fast Silver aims for. From here, keep the rook active.',
+                        commentEn:
+                          'The attacking silver was traded for the defending one. That is what Rapid Silver aims for. From here, keep the rook active.',
                         branches: [
                           {
                             kind: 'main',
@@ -177,6 +178,7 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: true,
                                 moves: '8b8d',
                                 notes: { 0: '△８四飛。横から５四の銀を守るつもりですが、６四の自分の歩がじゃまで届いていません。' },
                                 notesEn: { 0: '△8四飛 wants to protect the silver on 5d from the side, but Gote’s own pawn on 6d is in the way.' },
@@ -191,6 +193,7 @@ export default {
                                     branches: [
                                       {
                                         kind: 'main',
+                                        slip: true,
                                         moves: '4b5b',
                                         notes: { 0: '△５二玉と逃げました。王手は外れましたが、玉が３二の金から離れました。' },
                                         notesEn: { 0: '△5二玉 escapes the check, but the king has moved away from the gold on 3b.' },
@@ -257,11 +260,12 @@ export default {
                                               },
                                               {
                                                 kind: 'alt',
+                                                slip: [3],
                                                 moves: 'S*7b 6a7b 1e5a+ 8d8b 5a5b',
                                                 notes: {
                                                   0: '▲７二銀と打って王手です。銀を捨てて、６一の金を動かします。△７四玉と逃げれば、▲７五金と打って詰みです。',
                                                   1: '△同金と取りました。金が６一を離れ、角が成りたい５一を守る駒がいなくなりました。',
-                                                  2: '▲５一角成で馬（成った角）を作ります。次は▲５二馬の詰みがねらいです。後手がどう受けても、もう詰みは防げません。',
+                                                  2: '▲５一角成で馬（成った角）を作ります。次は▲５二馬の詰みが狙いです。後手がどう受けても、もう詰みは防げません。',
                                                   3: '△８二飛と引きましたが、自分の金がじゃまで５二まで届きません。',
                                                   4: '▲５二馬で詰みです。３二の龍が馬を守り、玉が逃げるマスも残っていません。',
                                                 },
@@ -365,6 +369,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: 'P*2c 2d2c+ 3b2c 2h2c+',
                         notes: {
                           0: '△２三歩。銀を取らずに、歩で追い返そうとしてきました。でも、銀の後ろには飛車がいます。',
@@ -394,6 +399,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3d3e 2d2c+ 3b2c 2h2c+ P*2b 2c2h',
                     notes: {
                       0: '△３五歩と、銀をただで取ってきました。２四まで進んだ歩が成れることを見落としています。',
@@ -450,6 +456,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '8e8f 8g8f 8b8f 7g8f',
             notes: {
               0: '△８六歩。後手は銀を追わずに、８筋から攻め合ってきました。',
@@ -480,6 +487,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '5d6e 3e3d 3c3d P*3e 3d2e 2h2e',
         notes: {
           0: '△６五銀。後手はぶつかった歩を取らず、７六の歩を狙って攻め合いに来ました。',

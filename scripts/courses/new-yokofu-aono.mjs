@@ -12,7 +12,7 @@ export default {
   goalLabel: '飛車と角を交換して角で両取り',
   ideas: [
     {
-      ja: '飛車が追われたら、逃げるだけでなく、角と交換する手も見ます。飛車のほうが価値が高いので、あとに両取りなどのねらいがあるときだけ選びます。',
+      ja: '飛車が追われたら、逃げるだけでなく、角と交換する手も見ます。飛車のほうが価値が高いので、あとに両取りなどの狙いがあるときだけ選びます。',
       en: 'When your rook is chased, also look at trading it for a bishop. The rook is worth more, so do it only when a follow-up such as a fork is waiting.',
     },
     {
@@ -26,7 +26,7 @@ export default {
   ],
   goalSfen: '+Bn1g4l/3s1kg2/p2pppn1p/2p6/8s/1rP3P2/P2PPPN1P/1BG1K1S2/LNS2G2L w L2Pr3p 1',
   rootComment:
-    '横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたら角と交換し、二つの駒に同時に当てる両取りをねらいます。',
+    '横歩取りは、飛車で３四の歩を取って一歩得する作戦です。青野流では、その飛車をすぐには引かず、玉を５八へ寄せて桂を活躍させます。飛車を追われたら角と交換し、二つの駒に同時に当てる両取りを狙います。',
   rootCommentEn:
     'In Side Pawn Capture, your rook takes the pawn on 3d. In the Aono style it does not retreat at once: the king steps to 5h and the knight gets ready. When the rook is chased, trade it for the bishop and aim for a fork, one move that attacks two pieces.',
   line: {
@@ -82,7 +82,7 @@ export default {
             kind: 'main',
             moves: '7a6b 2i3g 5a4b 3i3h 2b2c',
             notes: {
-              1: '▲３七桂と跳ねます。４五や２五へ出て、角をねらえる桂です。',
+              1: '▲３七桂と跳ねます。４五や２五へ出て、角を狙える桂です。',
               3: '▲３八銀で、桂と右側を支えます。',
               4: '△２三銀と上がり、飛車に当ててきました。',
             },
@@ -99,7 +99,7 @@ export default {
                 moves: '3d3e',
                 notes: { 0: '▲３五飛と一つだけ引きます。３三の角を正面からにらみ続けます。' },
                 notesEn: { 0: '▲3五飛 goes back only one square and keeps staring at the bishop on 3c.' },
-                asks: { 0: '飛車が銀に当てられました。ねらいを残したまま逃げられる場所はどこですか。' },
+                asks: { 0: '飛車が銀に当てられました。狙いを残したまま逃げられる場所はどこですか。' },
                 asksEn: { 0: 'The silver attacks your rook. Where can it go and still keep its target?' },
                 branches: [
                   {
@@ -143,11 +143,12 @@ export default {
                           1: 'You would like a bishop drop that hits two pieces. First pull the silver to a square that suits you.',
                           3: 'Two pieces, far apart, now stand on the same diagonal.',
                         },
-                        comment: '馬ができ、香も手に入りました。少し先手がよい形です。持ち駒の香を、相手の玉の近くへ打つねらいがあります。',
+                        comment: '馬ができ、香も手に入りました。少し先手がよい形です。持ち駒の香を、相手の玉の近くへ打つ狙いがあります。',
                         commentEn: 'Sente has a horse and a lance in hand, and is somewhat better. Look for a lance drop near Gote’s king.',
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '3b3c P*8g 8f7f P*2b P*2g 2b2a+',
                         notes: {
                           0: '△同金と金で取りました。金が守りから離れ、桂の逃げ道もふさぎました。',
@@ -213,13 +214,14 @@ export default {
                   2: 'The knight takes the bishop in return.',
                   3: '△同桂 takes back. Sente gave a rook and a knight for a bishop.',
                 },
-                punishNote: '角には当たりますが、先に飛車を取られます。飛車を一つ引いても、角をねらう形は残ります。',
+                punishNote: '角には当たりますが、先に飛車を取られます。飛車を一つ引いても、角を狙う形は残ります。',
                 punishNoteEn: 'The knight attacks the bishop, but your rook falls first. Step the rook back one square, and it still aims at the bishop.',
               },
             ],
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '3c8h+ 3d3b+ 6a5b G*4a 5a6b 7i8h',
             notes: {
               0: '△８八角成と、角を交換してきました。角が動いて、飛車の前が空きました。',

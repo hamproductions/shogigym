@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-45hayashikake--gote-1",
- "title": "後手四間飛車対４五歩早仕掛け：角打ちを見て飛車を引く",
- "titleEn": "Gote Fourth-File Rook vs Early P4e: Retreating from a Bishop Drop",
+ "title": "後手四間飛車対４五歩早仕掛け：飛車で角を追いかける",
+ "titleEn": "Gote Fourth File Rook vs the Early 4e Pawn Attack: Chase the Bishop with the Rook",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "hayashikake45",
  "mySide": "gote",
@@ -27,7 +27,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "先手が玉を囲う前に▲４五歩と突き、角交換から速い攻めを狙う早仕掛けに対する指し方です。後手は歩を取って角道が開くのを受け入れ、交換後の角の打ち込みに飛車と玉を対応させます。角が飛車に当たる斜線と、８三や６三の歩の守りを毎回確かめてください。",
+  "comment": "先手が玉を囲う前に▲４五歩と突き、角交換から速い攻めを狙う早仕掛けに対する指し方です。後手は歩を取って角道が開くのを受け入れ、交換後の角の打ち込みに飛車と玉を対応させます。角が飛車に当たる斜めの線と、８三や６三の歩の守りを毎回確かめてください。",
   "commentEn": "Sente attacks before castling, pushing ▲4五歩 to force a bishop trade and quick play. Gote accepts the pawn, lets the diagonal open and then adjusts the rook and king to the bishop drops that follow. Keep checking the diagonals that reach Gote’s rook and the protection of the pawns on 8c and 6c.",
   "branches": [
    {
@@ -188,7 +188,7 @@
                                                       {
                                                        "usi": "4c4b",
                                                        "kind": "main",
-                                                       "note": "△４二飛と一つ引けば角の斜線から外れます。４五の歩への縦の利きも残りました。",
+                                                       "note": "△４二飛と一つ引けば角の斜めの線から外れます。４五の歩への縦の利きも残りました。",
                                                        "noteEn": "△4二飛 steps off the diagonal and still supports the pawn on 4e along the file.",
                                                        "ask": "角に飛車を狙われました。４筋の歩を支え続けられる逃げ場所はどこですか？",
                                                        "askEn": "The bishop attacks your rook. Where can it go and still support the fourth-file pawn?",
@@ -224,9 +224,9 @@
                                                                   {
                                                                    "usi": "7c7d",
                                                                    "kind": "main",
-                                                                   "note": "△７四歩で８三への斜線を止めます。この歩自体は角に取られますが、いきなり馬を作られるのは防げます。",
+                                                                   "note": "△７四歩で８三への斜めの線を止めます。この歩自体は角に取られますが、いきなり馬を作られるのは防げます。",
                                                                    "noteEn": "△7四歩 blocks the line to 8c. The bishop can take this pawn, but it cannot promote right away.",
-                                                                   "ask": "６五の角は８三への成り込みを狙っています。その斜線を遮る手はどれですか？",
+                                                                   "ask": "６五の角は８三への成り込みを狙っています。その斜めの線を遮る手はどれですか？",
                                                                    "askEn": "The bishop on 6e wants to promote on 8c. Which move blocks that diagonal?",
                                                                    "child": {
                                                                     "id": "nb0b0b0_1",
@@ -372,6 +372,7 @@
                                                                                  {
                                                                                   "usi": "7d8c+",
                                                                                   "kind": "alt",
+                                                                                  "slip": true,
                                                                                   "note": "▲８三角成と、守りを無視して飛び込んできました。",
                                                                                   "noteEn": "▲8三角成 jumps in without looking at the guard.",
                                                                                   "child": {
@@ -494,6 +495,7 @@
                                                                {
                                                                 "usi": "4h4g",
                                                                 "kind": "alt",
+                                                                "slip": true,
                                                                 "note": "▲４七銀と、歩の前へ銀を出してきました。そこには４六の歩が利いています。",
                                                                 "noteEn": "▲4七銀 puts the silver in front of the pawn on 4f, which covers that square.",
                                                                 "child": {
@@ -634,6 +636,7 @@
                            {
                             "usi": "4f4e",
                             "kind": "alt",
+                            "slip": true,
                             "note": "▲４五歩とすぐ突く順です。先手の右銀はまだ３九にいます。",
                             "noteEn": "▲4五歩 comes at once, with Sente’s right silver still on 3i.",
                             "child": {
@@ -681,6 +684,7 @@
                                  {
                                   "usi": "2h2d",
                                   "kind": "main",
+                                  "slip": true,
                                   "note": "▲同飛は、角の利きを見落とした手です。",
                                   "noteEn": "▲同飛 overlooks the bishop.",
                                   "child": {

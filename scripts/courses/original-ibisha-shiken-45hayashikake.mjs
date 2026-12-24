@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-shikenbisha--45hayashikake',
-  title: '四間飛車への４五歩：角道と交換する駒',
-  titleEn: '▲4五歩 against Fourth File Rook: Bishop Lines and Exchanges',
+  title: '四間飛車への４五歩：角を交換して飛車で攻める',
+  titleEn: 'Early 4e Pawn vs Fourth File Rook: Trade Bishops, Attack with the Rook',
   myStrategy: 'ibisha',
   opponentStrategy: 'shikenbisha',
   mySide: 'sente',
@@ -17,7 +17,7 @@ export default {
       en: 'When the bishop guarding against your rook has closed its own diagonal with a pawn, challenge that pawn. If it captures, you can trade bishops, and the guard of your rook’s file goes too.',
     },
     {
-      ja: '前へ出た飛車の後ろに桂が跳んできたら、退路を断って次に角を打つ狙いです。まず桂に守りがあるかを見て、なければすぐ飛車で取ります。',
+      ja: '前へ出た飛車の後ろに桂が跳んできたら、逃げ道をふさいで次に角を打つ狙いです。まず桂に守りがあるかを見て、なければすぐ飛車で取ります。',
       en: 'When a knight jumps in behind your advanced rook, it is cutting off the retreat before a bishop drop. Check whether the knight is protected, and if it is not, take it with the rook right away.',
     },
     {
@@ -90,7 +90,7 @@ export default {
             },
             asks: {
               12: '４筋で戦いを起こす前に、中央の守りと攻めの両方に使える駒を前へ出してください。',
-              18: '後手の角道をふさいでいる４筋の歩に触れたいところです。まず一歩、仕掛けの準備をしてください。',
+              18: '後手の角道をふさいでいる４筋の歩に、こちらの歩をぶつけたいところです。まず一歩、仕掛けの準備をしてください。',
               20: '準備は整いました。後手の角道を閉じている歩に、どう応じるかを迫ってください。',
             },
             asksEn: {
@@ -117,7 +117,7 @@ export default {
                   5: '▲同飛 brings the rook forward. There is no pawn on 2c, so promotion is the next threat.',
                 },
                 asks: {
-                  1: '角の斜線が通りました。２四を守っている駒を、盤上から消してください。',
+                  1: '角の斜めの線が通りました。２四を守っている駒を、盤上から消してください。',
                   3: '角が消えて、２筋の守りが薄くなりました。飛車の力をすぐに使ってください。',
                 },
                 asksEn: {
@@ -131,6 +131,7 @@ export default {
                 branches: [
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3c2e',
                     notes: {
                       0: '△２五桂と跳ねて、飛車が２八へ戻る道をふさぎました。ただし、桂を守る駒はありません。',
@@ -178,7 +179,7 @@ export default {
                             kind: 'main',
                             moves: 'B*3c 2d2e 3c9i+',
                             notes: {
-                              0: '△３三角打。隣の飛車と、斜線の先にある９九の香に同時に当たります。',
+                              0: '△３三角打。隣の飛車と、斜めの線の先にある９九の香に同時に当たります。',
                               1: '▲２五飛と桂を取りながら逃げますが、香までは守れません。',
                               2: '△９九角成で香を取られ、馬も作られました。',
                             },
@@ -193,9 +194,10 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '4c4d',
                             notes: {
-                              0: '△４四銀で３三を守る準備をします。銀４四は後ろ斜めの３三にも利きます。',
+                              0: '△４四銀で３三を守る準備をします。４四の銀は斜め後ろの３三にも利きます。',
                             },
                             notesEn: {
                               0: '△4四銀 prepares control of 3c, a backward diagonal square for this silver.',

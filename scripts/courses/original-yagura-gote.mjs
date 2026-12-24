@@ -1,7 +1,7 @@
 export default {
   id: 'yagura--gote',
-  title: '後手矢倉：３筋の接触と持ち歩の守り',
-  titleEn: 'Gote Yagura: Third-File Contact and a Defensive Pawn',
+  title: '後手矢倉：囲いながら３筋の攻めに備える',
+  titleEn: 'Gote Yagura: Build the Castle, Be Ready on the Third File',
   myStrategy: 'yagura',
   opponentStrategy: 'yagura',
   mySide: 'gote',
@@ -43,7 +43,7 @@ export default {
       15: '△７四歩で７三を空けます。後で銀や桂が前へ出る場所になります。',
       17: '△５二金で二枚目の金を寄せ、４三へ上がる準備をします。',
       19: '△３三銀で２四を守り、飛車先の歩交換を簡単には許しません。角道は止まりますが、角は次に３一から使えます。',
-      21: '△３一角で２二を空け、角を６四へ出る斜線に乗せます。玉を入れる準備と反撃を兼ねた引き方です。',
+      21: '△３一角で２二を空け、角を６四へ出る斜めの線に乗せます。玉を入れる準備と反撃を兼ねた引き方です。',
       23: '△４四歩で４筋を伸ばし、金が４三へ上がったときの前の壁を作ります。',
     },
     notesEn: {
@@ -63,11 +63,11 @@ export default {
     asks: {
       11: '飛車先の２三は、先手の飛車が狙う場所です。角の横に立って、玉が来るまで守れる駒を用意してください。',
       19: '先手は飛車と角で２四や１三の方向を見ています。角道は閉じても構わないので、２筋の守りの要を据えてください。',
-      21: '銀で斜線がふさがった駒が、玉の入る場所に残っています。働く斜線へ移しながら、そこを空けてください。',
+      21: '銀で斜めの線がふさがった駒が、玉の入る場所に残っています。働く斜めの線へ移しながら、そこを空けてください。',
     },
     asksEn: {
       11: 'Sente’s rook aims down the file at 2c. Post a defender beside your bishop before the king arrives.',
-      19: 'Sente’s rook and bishop both look toward your right-hand corner. You can afford to close your own diagonal. Put the key defender of the second file in place.',
+      19: 'Sente’s rook and bishop both look toward your left-hand corner. You can afford to close your own diagonal. Put the key defender of the second file in place.',
       21: 'The silver has blocked a piece that sits on your king’s future square. Clear that square and give the piece a working diagonal.',
     },
     comment: '後手の骨組みができました。玉はまだ４一で、３二の金が通り道に立っています。次は金を４三へ上げて、玉を２二まで運びます。',
@@ -141,9 +141,9 @@ export default {
                   3: 'Sente’s silver wants to step forward and work with the rook. Use one pawn in hand to make that step cost a piece.',
                 },
                 comment:
-                  '打った歩が３六を守るので、先手の銀は前へ出ると取られます。相手の攻め駒が通りたいマスを、一番安い駒で押さえました。次は動いていない左の銀を使います。',
+                  '打った歩が３六を守るので、先手の銀は前へ出ると取られます。相手の攻め駒が通りたいマスを、一番安い駒で押さえました。次は６二で待っている銀を使います。',
                 commentEn:
-                  'The dropped pawn covers 3f, so Sente’s silver is lost if it steps forward. The cheapest piece now holds the square the attacker needs. Next, bring out the silver that has not moved yet.',
+                  'The dropped pawn covers 3f, so Sente’s silver is lost if it steps forward. The cheapest piece now holds the square the attacker needs. Next, bring out the silver waiting on 6b.',
                 branches: [
                   {
                     kind: 'main',
@@ -153,18 +153,18 @@ export default {
                         kind: 'main',
                         moves: '6c6d 7i8h 1c1d',
                         notes: {
-                          0: '△６四歩で６三を空け、６二の銀が使えるようになります。守りに回った右側とは別に、中央の駒も働かせます。',
+                          0: '△６四歩で６三を空け、６二の銀が使えるようになります。守りに回った左側とは別に、中央の駒も働かせます。',
                           2: '△１四歩で玉の逃げ道を１三に作ります。端から攻められたときの余裕にもなります。',
                         },
                         notesEn: {
-                          0: '△6四歩 frees 6c for the silver on 6b. The right side is defending, so the center pieces need work too.',
+                          0: '△6四歩 frees 6c for the silver on 6b. The left side is defending, so the center pieces need work too.',
                           2: '△1四歩 gives the king an escape square on 1c and some breathing space on the edge.',
                         },
                         asks: {
-                          0: '相手の銀は止まりました。今のうちに、動いていない左の銀が前へ出るマスを作ってください。',
+                          0: '相手の銀は止まりました。今のうちに、中央で待っている銀が前へ出るマスを作ってください。',
                         },
                         asksEn: {
-                          0: 'Sente’s silver is held back. Use the time to make room for your undeveloped left silver to advance.',
+                          0: 'Sente’s silver is held back. Use the time to make room for the silver waiting in the center to advance.',
                         },
                         comment:
                           '先手の攻めを止め、６筋の駒も動けるようになりました。双方が角を持っているので、打ち込まれる隙を作らないように、次は６二の銀を６三へ上げます。',
@@ -197,6 +197,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3g3f 3e3f 6i7i 1c1d',
                     notes: {
                       0: '▲３六銀は、打ったばかりの歩の利きへ進む手です。',
@@ -223,6 +224,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '2f2e P*3f 3g4f 4d4e 6f6e 6d7c 7f7e 4e4f',
                 notes: {
                   0: '▲２五歩で飛車の前から攻めを急いできました。３七の銀は、まだ後手の角ににらまれています。',
@@ -230,7 +232,7 @@ export default {
                   2: '▲４六銀と逃げました。',
                   3: '△４五歩でまた銀に当てます。３七は後手の歩、５七へ引くと角が２八の飛車まで届きます。',
                   4: '▲６五歩と、先に角を追ってきました。',
-                  5: '△７三角と同じ斜線の上で引きます。銀への狙いは消えません。',
+                  5: '△７三角と同じ斜めの線の上で引きます。銀への狙いは消えません。',
                   7: '△４六歩で銀を取りました。',
                 },
                 notesEn: {
@@ -258,6 +260,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [0, 2],
                 moves: 'P*3e P*3f 3e3d 3f3g+ 2i3g 6d3g+',
                 notes: {
                   0: '▲３五歩打で３四の銀に当て、力ずくで３筋を破ろうとしています。',
@@ -276,7 +279,7 @@ export default {
                 asks: {
                   1: '銀が当たりになりました。逃げる前に、相手の銀にも当て返せないか考えてください。',
                   3: '銀を取られました。同じだけ取り返しながら、さらに大きな駒にも当たる手を探してください。',
-                  5: '長い斜線の先に、相手の駒が残っています。取ると、次に何が狙えますか？',
+                  5: '長い斜めの線の先に、相手の駒が残っています。取ると、次に何が狙えますか？',
                 },
                 asksEn: {
                   1: 'A pawn attacks your silver. Before you run, see whether you can attack a silver in return.',

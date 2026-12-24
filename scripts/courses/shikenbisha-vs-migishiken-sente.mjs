@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-migishiken--sente',
-  title: '四間飛車対右四間飛車：６筋を飛車で支える',
-  titleEn: 'Fourth-File Rook vs Right Fourth-File Rook: Support the Sixth File with the Rook',
+  title: '四間飛車対右四間飛車：６筋を受け止めて香を狙う',
+  titleEn: 'Fourth File Rook vs Right Fourth File Rook: Hold the Sixth File, Aim at the Lance',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'migishiken',
   mySide: 'sente',
@@ -223,6 +223,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '6d6e 6f6e',
                 asks: {
                   1: '後手が早くも仕掛けてきました。角と飛車に守りがあることを確かめて、この歩に応じてください。',
@@ -241,6 +242,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [4],
                     moves: '2b7g+ 7h7g 8a7c 6e6d 6b6d 6h6d',
                     asks: {
                       1: '銀でも桂でも取り返せます。このあと６筋の守りに加わりやすいのは、どちらですか？',
@@ -275,6 +277,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '6b6e 6h6e 2b7g+ 7h7g',
                     asks: {
                       1: '後手の飛車が歩を取りに出てきました。その飛車を守る駒がいるかを見て、応じてください。',
@@ -368,6 +371,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 4],
         moves: '6d6e 6f6e 2b8h+ 7i8h 6b6e 6h6e B*3c 6i7h',
         asks: {
           1: '玉も囲わずに攻めてきました。角には銀の守りがあります。落ち着いて歩に応じてください。',

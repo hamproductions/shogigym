@@ -1,7 +1,7 @@
 export default {
   id: 'ittezon-vs-bougin',
-  title: '一手損角換わり対棒銀：２筋の銀と角の斜線',
-  titleEn: 'Tempo-loss Bishop Exchange vs Climbing Silver: The Rook File and Bishop Line',
+  title: '一手損角換わり対棒銀：銀を追い返して一歩得する',
+  titleEn: 'Tempo-loss Bishop Exchange vs Climbing Silver: Turn the Silver Back, Win a Pawn',
   myStrategy: 'ittezon',
   opponentStrategy: 'bougin',
   mySide: 'gote',
@@ -17,7 +17,7 @@ export default {
       en: 'Not sure whether you can take the pawn they push at you? Look in front of their rook. While their own silver stands there, the rook cannot recapture. A crowd of attackers is harmless when it blocks itself.',
     },
     {
-      ja: '相手の飛車の斜め前の歩が動いたら、飛車へ続く斜線が開きます。持ち駒の角を、自分の歩が守る離れたマスへ打ちます。角を合わせて受けられても、交換のあと歩で取り返せます。',
+      ja: '相手の飛車の斜め前の歩が動いたら、飛車へ続く斜めの線が開きます。持ち駒の角を、自分の歩が守る離れたマスへ打ちます。角を合わせて受けられても、交換のあと歩で取り返せます。',
       en: 'When the pawn diagonally in front of their rook moves, a line to the rook opens. Drop your bishop far away, on a square your own pawn guards: even if they block with a bishop and trade, the pawn takes back.',
     },
     {
@@ -219,6 +219,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2i3g 2d2e 2f2e 6d3g+',
             notes: {
               0: '▲３七桂。桂を跳ねて、飛車への道をふさぎました。この桂を守っているのは、２六の銀だけです。',
@@ -245,6 +246,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '2h3h 6d1i+ 2i3g 1i2i',
             notes: {
               0: '▲３八飛。飛車が角の道から逃げました。でも、その後ろに香が残っています。',
@@ -311,6 +313,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2f2e 2d2e 2h2e P*2c',
         notes: {
           0: '▲２五銀。銀が前へ出て、２四の歩のすぐ前に立ちました。',

@@ -1,7 +1,7 @@
 export default {
   id: 'sujichigai-uke--52kin',
   title: '筋違い角を受ける：金を上げて角を追う',
-  titleEn: 'Meeting the Wrong-Diagonal Bishop: Guard with Gold, Then Chase',
+  titleEn: 'Meeting the Wrong-diagonal Bishop: Guard with Gold, Then Chase',
   myStrategy: 'ibisha',
   opponentStrategy: 'sujichigai',
   mySide: 'gote',
@@ -28,7 +28,7 @@ export default {
   rootComment:
     '筋違い角は、すぐに角を交換し、その角を４五に打って歩を取る奇襲です。このコースでは、右の金を一つ上げるだけで成り込みを防ぎ、歩を渡した代わりに角を追って自分の駒を進めます。',
   rootCommentEn:
-    'In the Wrong-Diagonal Bishop, Sente trades bishops at once and drops one on 4e to win a pawn. In this course one gold move stops every promotion. Gote gives up a pawn and gains time by chasing the bishop.',
+    'In the Wrong-diagonal Bishop, Sente trades bishops at once and drops one on 4e to win a pawn. In this course one gold move stops every promotion. Gote gives up a pawn and gains time by chasing the bishop.',
   line: {
     moves: '7g7f 3c3d 8h2b+ 3a2b B*4e',
     notes: {
@@ -51,8 +51,8 @@ export default {
         moves: '6a5b',
         notes: { 0: '△５二金右で、今成られる６三と、３四へ来られた後の４三を一度に守ります。３四の歩は渡します。' },
         notesEn: { 0: '△5二金右 guards 6c, where the bishop could promote now, and 4c, which it could reach from 3d. The pawn on 3d can go.' },
-        asks: { 0: '角が今成れる場所と、右の歩を取った後に成れる場所を探してください。両方の守りに役立つ一枚はどれですか？' },
-        asksEn: { 0: 'Find where the bishop can promote now, and where it could after taking the pawn on the right. Which one piece helps guard both?' },
+        asks: { 0: '角が今成れる場所と、左の歩を取った後に成れる場所を探してください。両方の守りに役立つ一枚はどれですか？' },
+        asksEn: { 0: 'Find where the bishop can promote now, and where it could after taking the pawn on the left. Which one piece helps guard both?' },
         branches: [
           {
             kind: 'main',
@@ -134,6 +134,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: [2],
                         moves: '8h7g 5d5e 5f2c+ 3b2c 2g2f 6c6d',
                         notes: {
                           0: '▲７七銀と、角の逃げ場所を作らずに進めました。',
@@ -151,7 +152,7 @@ export default {
                           4: '▲2六歩 tries to go on, but',
                           5: '△6四歩 stays calm. Gote now holds two bishops.',
                         },
-                        asks: { 1: '角のよい退路がまだありません。今すぐ使える一番安い駒で追ってください。' },
+                        asks: { 1: '角のよい逃げ道がまだありません。今すぐ使える一番安い駒で追ってください。' },
                         asksEn: { 1: 'The bishop has no good retreat yet. Chase it with the cheapest piece that is ready.' },
                         comment: '角を歩二枚で手に入れました。次は玉を囲い、二枚の角を打てる場所をゆっくり探します。',
                         commentEn: 'Gote got a bishop for two pawns. Castle next, then take your time finding squares for both bishops.',

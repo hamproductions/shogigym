@@ -1,13 +1,13 @@
 {
  "id": "aigakari--gote",
- "title": "後手相掛かり：浮き飛車の横道と大駒交換",
- "titleEn": "Gote Aigakari: Lateral Rook Routes and Major-Piece Exchanges",
+ "title": "後手相掛かり：飛車を浮かせ、角を手に持つ",
+ "titleEn": "Gote Double Wing Attack: Float the Rook, Keep a Bishop in Hand",
  "myStrategy": "aigakari",
  "opponentStrategy": "aigakari",
  "mySide": "gote",
  "userSide": "gote",
  "source": "相掛かりの標準的な歩交換、浮き飛車、角交換の考え方から独立して構成。序盤の候補手は新ペタショック定跡（MIT）で照合し、解説はこのアプリのために書き下ろし。",
- "goalFormation": "後手の飛車が８四に浮き、銀が２二、金が３二に並ぶ。角は両方の持ち駒。先手の飛車や銀が前へ出てきたら、角を打って二つの駒を同時にねらう。",
+ "goalFormation": "後手の飛車が８四に浮き、銀が２二、金が３二に並ぶ。角は両方の持ち駒。先手の飛車や銀が前へ出てきたら、角を打って二つの駒を同時に狙う。",
  "goalLabel": "飛車が８四に浮き、角を手に持つ形",
  "ideas": [
   {
@@ -27,8 +27,8 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "相掛かりは、お互いに飛車の前の歩を伸ばす戦いです。後手はあわてて攻めません。先手の飛車が下がった瞬間に歩を交換し、自分の飛車を８四に浮かせて、角を打つすきを待ちます。",
-  "commentEn": "In Aigakari both players push the pawn in front of the rook. Gote does not rush. As soon as Sente’s rook goes home, Gote trades the pawn, keeps the rook on 8d, and waits for a chance to drop the bishop.",
+  "comment": "相掛かりは、おたがいに飛車の前の歩を伸ばす戦いです。後手はあわてて攻めません。先手の飛車が下がった瞬間に歩を交換し、自分の飛車を８四に浮かせて、角を打つすきを待ちます。",
+  "commentEn": "In the Double Wing Attack both players push the pawn in front of the rook. Gote does not rush. As soon as Sente’s rook goes home, Gote trades the pawn, keeps the rook on 8d, and waits for a chance to drop the bishop.",
   "branches": [
    {
     "usi": "2g2f",
@@ -71,7 +71,7 @@
                {
                 "usi": "2f2e",
                 "kind": "main",
-                "note": "▲２五歩で、次に２四での歩交換をねらっています。",
+                "note": "▲２五歩で、次に２四での歩交換を狙っています。",
                 "noteEn": "▲2五歩 prepares a pawn trade on 2d.",
                 "child": {
                  "id": "n_4",
@@ -139,7 +139,7 @@
                                      "note": "△３四歩で角道を開きます。歩の交換は急ぎません。先手の飛車が六段目を見張っている間は、出ると危ないからです。",
                                      "noteEn": "△3四歩 opens the bishop’s line. The pawn trade can wait: coming out is dangerous while Sente’s rook watches the sixth rank.",
                                      "ask": "先手の飛車は、途中の段で横を見張っています。今は攻めを急がず、別の大駒の道を開けてください。",
-                                     "askEn": "Sente’s rook has stopped halfway and watches the rank sideways. Do not attack yet. Open the path of your other major piece.",
+                                     "askEn": "Sente’s rook has stopped halfway and watches the rank sideways. Do not attack yet. Open the path of your other big piece.",
                                      "child": {
                                       "id": "nb0b0_0",
                                       "sfen": "lnsgk1snl/1r4gb1/p1pppp1pp/6p2/1p7/7R1/PPPPPPP1P/1BG6/LNS1KGSNL b P 1",
@@ -254,7 +254,7 @@
                                                                          "kind": "main",
                                                                          "note": "△４四角と打ちます。２六の飛車に当たり、反対側の斜めの先には９九の香がいます。",
                                                                          "noteEn": "△4四角 attacks the rook on 2f. At the far end of the other diagonal stands the lance on 9i.",
-                                                                         "ask": "先手の飛車が、斜めからねらえる場所へ出ました。その奥にいる別の駒も、同時にねらってください。",
+                                                                         "ask": "先手の飛車が、斜めから狙える場所へ出ました。その奥にいる別の駒も、同時に狙ってください。",
                                                                          "askEn": "Sente’s rook has stepped onto a square you can hit diagonally. Aim at it and at a second piece deep in Sente’s camp.",
                                                                          "child": {
                                                                           "id": "nb0b0b0b0_1",
@@ -263,6 +263,7 @@
                                                                            {
                                                                             "usi": "2f2h",
                                                                             "kind": "main",
+                                                                            "slip": true,
                                                                             "note": "▲２八飛と逃げました。香への道は開いたままです。▲６六角と打って道をふさぐほうが強い受けでした。",
                                                                             "noteEn": "▲2八飛 saves the rook but leaves the way to the lance open. Dropping a bishop on 6f to block it was the better defense.",
                                                                             "child": {
@@ -274,7 +275,7 @@
                                                                                "kind": "main",
                                                                                "note": "△９九角成で香を取り、馬ができました。馬は角の動きに、縦横一マスを足した駒です。",
                                                                                "noteEn": "△9九角成 takes the lance and makes a horse: a bishop that can also step one square straight.",
-                                                                               "ask": "飛車には逃げられましたが、ねらいはもう一つありました。道がふさがれる前に実行してください。",
+                                                                               "ask": "飛車には逃げられましたが、狙いはもう一つありました。道がふさがれる前に実行してください。",
                                                                                "askEn": "The rook got away, but you had a second target. Take it before the path closes.",
                                                                                "child": {
                                                                                 "id": "nb0b0b0b0b0_0",
@@ -384,8 +385,8 @@
                                                                          "kind": "main",
                                                                          "note": "△３五歩と伸ばします。８四の飛車が、四段目を横に遠くまで見通せます。先手の銀も３六へ出にくくなりました。",
                                                                          "noteEn": "△3五歩 lets the rook on 8d see far along the fourth rank. It also makes 3f a poor square for Sente’s silver.",
-                                                                         "ask": "８四の飛車は右側も見たいのに、自分の駒が道に立っています。横の道を開けてください。",
-                                                                         "askEn": "Your rook on 8d would like to see the right side too, but one of your own pieces is in the way. Open the rank.",
+                                                                         "ask": "８四の飛車は左側も見たいのに、自分の駒が道に立っています。横の道を開けてください。",
+                                                                         "askEn": "Your rook on 8d would like to see the left side too, but one of your own pieces is in the way. Open the rank.",
                                                                          "child": {
                                                                           "id": "nb0b0b0b1_1",
                                                                           "sfen": "ln1gk2nl/3s2gs1/p1pppp1pp/1r7/6p2/2P6/PP1PPPP1P/2GK3R1/LNS2GSNL b BPbp 1",
@@ -496,7 +497,7 @@
                                                                                        {
                                                                                         "usi": "R*8c",
                                                                                         "kind": "main",
-                                                                                        "note": "▲８三飛と打たれ、８一の桂がねらわれました。",
+                                                                                        "note": "▲８三飛と打たれ、８一の桂が狙われました。",
                                                                                         "noteEn": "▲8三飛 drops in and aims at the knight on 8a.",
                                                                                         "child": {
                                                                                          "id": "nb0b0b0b1b1_3",
@@ -589,6 +590,7 @@
                                                                                  {
                                                                                   "usi": "2g3f",
                                                                                   "kind": "main",
+                                                                                  "slip": true,
                                                                                   "note": "▲３六銀と出てきました。歩が利いているのを見落とした手です。",
                                                                                   "noteEn": "▲3六銀 walks into the pawn’s reach by oversight.",
                                                                                   "child": {
@@ -618,9 +620,9 @@
                                                                                           {
                                                                                            "usi": "B*5e",
                                                                                            "kind": "main",
-                                                                                           "note": "△５五角と打ちます。空いた３七を通って２八の飛車に当たり、反対側では９九の香をねらっています。",
+                                                                                           "note": "△５五角と打ちます。空いた３七を通って２八の飛車に当たり、反対側では９九の香を狙っています。",
                                                                                            "noteEn": "△5五角 attacks the rook on 2h through the empty 3g. In the other direction it aims at the lance on 9i.",
-                                                                                           "ask": "先手の陣地に、斜めの道が二本開いています。飛車と奥の駒を同時にねらってください。",
+                                                                                           "ask": "先手の陣地に、斜めの道が二本開いています。飛車と奥の駒を同時に狙ってください。",
                                                                                            "askEn": "Two diagonals into Sente’s camp are open. Aim at the rook and at a piece deep in the corner at once.",
                                                                                            "child": {
                                                                                             "id": "nb0b0b0b2_7",
@@ -644,7 +646,7 @@
                                                                                                   "id": "nb0b0b0b2_9",
                                                                                                   "sfen": "ln1gk2nl/3s2gs1/2pppp1pp/pr7/9/2P3PR1/PP1PPP2P/2G6/+bNS1KG1NL b B2Pslp 1",
                                                                                                   "branches": [],
-                                                                                                  "comment": "銀と香を得して、馬もできました。次は８九の桂もねらいながら、取った銀で自分の玉を固めます。",
+                                                                                                  "comment": "銀と香を得して、馬もできました。次は８九の桂も狙いながら、取った銀で自分の玉を固めます。",
                                                                                                   "commentEn": "Gote has won a silver and a lance and made a horse. Next, eye the knight on 8i and use the silver to strengthen the king."
                                                                                                  }
                                                                                                 }
@@ -698,6 +700,7 @@
                                                    {
                                                     "usi": "3i3h",
                                                     "kind": "alt",
+                                                    "slip": true,
                                                     "note": "▲３八銀と、角が当たっているのに攻めを急ぎました。",
                                                     "noteEn": "▲3八銀 hurries the attack although the bishop is under fire.",
                                                     "child": {
@@ -707,7 +710,7 @@
                                                       {
                                                        "usi": "P*8g",
                                                        "kind": "main",
-                                                       "note": "△８七歩と、角の目の前に打ちます。うしろに飛車がいるので、金で取れば飛車で取り返せます。",
+                                                       "note": "△８七歩と、角の目の前に打ちます。後ろに飛車がいるので、金で取れば飛車で取り返せます。",
                                                        "noteEn": "△8七歩 is dropped right in front of the bishop. The rook stands behind it, so if the gold takes, the rook takes back.",
                                                        "ask": "飛車が角に当たっているのに、先手は受けませんでした。飛車の力を借りて、角をつかまえてください。",
                                                        "askEn": "Your rook attacks the bishop and Sente did not defend. With the rook behind you, trap that bishop.",
@@ -842,6 +845,7 @@
                                  {
                                   "usi": "2d2c+",
                                   "kind": "alt",
+                                  "slip": true,
                                   "note": "▲２三飛成と、打った歩を取ってきました。龍ができたように見えますが、隣に金がいます。",
                                   "noteEn": "▲2三飛成 grabs the dropped pawn. It looks like a dragon, but a gold stands right next to it.",
                                   "child": {
@@ -915,7 +919,7 @@
                                                         "id": "nb1_7",
                                                         "sfen": "lnsgk1snl/1r5b1/p1pppppgp/9/9/9/PPPPPPP1P/1BG3S2/LNS1KG1NL b 2Prp 1",
                                                         "branches": [],
-                                                        "comment": "歩一枚と引きかえに飛車を取りました。次は、先手の右側の空いた場所に、手に持った飛車を打ち込むねらいです。",
+                                                        "comment": "歩一枚と引きかえに飛車を取りました。次は、先手の右側の空いた場所に、手に持った飛車を打ち込む狙いです。",
                                                         "commentEn": "Gote took a rook for a pawn. The next plan is to drop that rook into the empty area on Sente’s right side."
                                                        }
                                                       }

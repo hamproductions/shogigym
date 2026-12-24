@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-millennium--65fu',
-  title: '四間飛車(後手) vs ミレニアム(▲3七桂型・△6五歩〜△5五歩の仕掛け)',
-  titleEn: 'Fourth File Rook vs Millennium (▲3七桂 shape, △6五歩–△5五歩 attack)',
+  title: '後手四間飛車対ミレニアム：囲いが仕上がる前に攻める',
+  titleEn: 'Gote Fourth File Rook vs Millennium: Strike Before the Castle Is Done',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -17,7 +17,7 @@ export default {
     },
     {
       ja: '自分の歩一枚が飛車と角の両方の道をふさいでいたら、その歩を突く瞬間のために準備します。一手で大駒が二枚とも動き出すので、相手の受けが足りなくなります。',
-      en: 'When one of your pawns blocks both your rook and your bishop, prepare everything for the moment it moves. One push wakes both major pieces, and a single defensive move cannot meet them.',
+      en: 'When one of your pawns blocks both your rook and your bishop, prepare everything for the moment it moves. One push wakes both big pieces, and a single defensive move cannot meet them.',
     },
     {
       ja: '相手の角の後ろに飛車が控えていたら、角が王手で捨てられる手に注意します。応じている間に飛車の利きが通るので、その筋に置いた自分の駒が狙われます。',
@@ -29,7 +29,7 @@ export default {
     },
   ],
   rootComment:
-    '先手は玉を８九まで運び、まわりを金と銀で固めます。これが「ミレニアム囲い」です。とても固いのですが、完成までに手数がかかります。後手は飛車を４筋へ動かす「四間飛車」で、囲いが仕上がる一手前に攻めます。６筋、５筋、４筋と歩を続けてぶつけ、眠っていた飛車と角を同時に働かせます。',
+    '先手は玉を８九まで運び、まわりを金と銀で固めます。これが「ミレニアム囲い」です。とても堅いのですが、完成までに手数がかかります。後手は飛車を４筋へ動かす「四間飛車」で、囲いが仕上がる一手前に攻めます。６筋、５筋、４筋と歩を続けてぶつけ、眠っていた飛車と角を同時に働かせます。',
   rootCommentEn:
     'Sente walks the king to 8i and packs golds and silvers around it. This is the Millennium castle. It is very strong, but it takes many moves to finish. Gote plays Fourth File Rook, with the rook on the fourth file, and attacks one move before the castle is done. Pawn pushes on the sixth, fifth and fourth files wake up the sleeping rook and bishop at the same time.',
   line: {
@@ -60,7 +60,7 @@ export default {
       16: '▲６六角。玉の通り道を空ける、ミレニアム囲いの準備です。でも、ここは歩で狙われやすい場所です。',
       17: '△４三銀で４四の歩を守ります。飛車の前の歩がしっかりすると、あとで中央でも戦えます。',
       18: '▲８八銀。玉が入る８九の屋根になる銀です。',
-      19: '△５二金。６一の金が、この金と７二の銀を両方守っています。離れた駒がない、固い形です。',
+      19: '△５二金。６一の金が、この金と７二の銀を両方守っています。離れた駒がない、堅い形です。',
       21: '△７一玉。囲いの中へもう一歩進みます。戦いが始まる前に、玉を先に動かしておきます。',
       23: '△６四歩。次に６五へ突けば、６六の角に当たります。攻めの最初の一手になる歩です。',
       24: '▲７七桂。６五に利かせながら、玉が入る８九も空けました。',
@@ -206,7 +206,7 @@ export default {
                                           3: '▲6八銀 finally connects the castle, but the horse controls the other side of the camp.',
                                         },
                                         comment:
-                                          '後手は桂を得し、馬もできました。先手の囲いは固く、戦いはこれからです。次は取った桂を△８四桂と打ち、先手玉に近い７六の歩を狙います。',
+                                          '後手は桂を得し、馬もできました。先手の囲いは堅く、戦いはこれからです。次は取った桂を△８四桂と打ち、先手玉に近い７六の歩を狙います。',
                                         commentEn:
                                           'Gote is a knight ahead and has a horse. Sente’s castle is strong and the game is still open. Next, drop the captured knight with △8四桂 and aim at the pawn on 7f, close to Sente’s king.',
                                       },
@@ -226,6 +226,7 @@ export default {
                                   },
                                   {
                                     kind: 'alt',
+                                    slip: true,
                                     moves: '5e5f 6d3g+ B*3a 4b3b',
                                     asks: {
                                       1: '飛車には逃げられました。その飛車の向こう側に、守りのない駒が残っていませんか？',
@@ -303,6 +304,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [0, 2],
                 moves: '3g4e 4b4e 2h5h 4e4g+',
                 asks: {
                   1: '桂が歩を取り、あなたの角にも当ててきました。角を逃がす前に、その桂に守りがあるか確かめてください。',
@@ -335,6 +337,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '7g6e 7c6e 5i5h 4d4e',
         asks: {
           1: '桂が歩を取って飛び出してきました。こうなったときのために、前もって用意した駒があります。',

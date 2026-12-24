@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-shikenbisha--saginomiya',
-  title: '鷺宮の構想：３八飛と左銀の連携',
-  titleEn: 'The Saginomiya Plan: Rook on 3h and the Left Silver',
+  title: '鷺宮定跡：飛車と左の銀で３筋を破る',
+  titleEn: 'Saginomiya vs Fourth File Rook: Rook and Left Silver on the Third File',
   myStrategy: 'ibisha',
   opponentStrategy: 'shikenbisha',
   mySide: 'sente',
@@ -41,7 +41,7 @@ export default {
       2: '▲７六歩で角の道を開けます。このコースでは、この角をいつ交換するかが大事になります。',
       3: '△４四歩で角の道が閉じました。今はどちらからも角を交換できません。',
       4: '▲２五歩。次に２四で歩をぶつける手を見せます。後手は受けなければなりません。',
-      5: '△３三角で２四を守りました。２筋が固いので、先手は隣の３筋へ攻めを移します。',
+      5: '△３三角で２四を守りました。２筋が堅いので、先手は隣の３筋へ攻めを移します。',
       6: '▲４八銀。あとで飛車が横へ動くと右側が空くので、この銀を留守番に残します。',
       7: '△４二飛。飛車を４筋へ動かす四間飛車です。',
       8: '▲５六歩。左の銀が５七へ上がれるように、場所を空けます。',
@@ -139,6 +139,7 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: true,
                         moves: 'B*4d 3e4d 4c4d P*3d 4b3b 3d3c+ 3b3c 3h3c+ 4d3c R*3a',
                         asks: {
                           1: '打たれた角は、あなたの駒と当たり合っています。取り返されることも計算して、得になる手を選んでください。',
@@ -183,6 +184,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: 'P*3d 3e3d 4c3d 3h3d',
                         asks: {
                           1: '前へ出た駒に、歩を当てられました。飛車が後ろに控えています。下がらずに得をする手はありますか？',
@@ -239,6 +241,7 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: true,
                                 moves: '3b3c 3d3c+',
                                 notes: {
                                   0: '△同飛。飛車で角を取ってきました。',
@@ -266,13 +269,14 @@ export default {
                                 },
                                 asks: { 1: '香には逃げられました。敵陣から出る手でも成れることを使い、前へ出すぎた桂を狙ってください。' },
                                 asksEn: {
-                                  1: 'The lance escaped. A move that leaves enemy territory can also promote: use that to go after the knight that came too far.',
+                                  1: 'The lance escaped. A move that leaves the enemy camp can also promote: use that to go after the knight that came too far.',
                                 },
                                 comment: '馬ができ、次に桂を取れます。馬は自陣の近くに引くと、守りにも強い駒です。',
                                 commentEn: 'Sente has a horse and can take the knight next. A horse near home is also a strong defender.',
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '7c7d 3c1a+',
                                 notes: {
                                   0: '△７四歩。香が狙われているのに、別の場所を指しました。',
@@ -344,6 +348,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '7c7d 3e3d 4c3d 3h3d',
         asks: {
           1: '後手はぶつかった歩を放っておきました。先に取ると、後手の大事な駒に何が起きるか見てください。',

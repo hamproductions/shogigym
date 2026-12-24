@@ -1,7 +1,7 @@
 {
  "id": "ibisha-vs-sankenbisha--gote",
- "title": "後手居飛車：通常の三間飛車に備える",
- "titleEn": "Gote Static Rook: Preparing against Normal Third File Rook",
+ "title": "後手居飛車対三間飛車：歩で銀を取って反撃する",
+ "titleEn": "Gote Static Rook vs Third File Rook: Win a Silver with a Pawn",
  "myStrategy": "ibisha",
  "opponentStrategy": "sankenbisha",
  "mySide": "gote",
@@ -27,8 +27,8 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "先手は飛車を７八へ動かす「三間飛車」です。後手は玉を右へ小さく囲い、銀を中央へ出して構えます。先手は６筋の歩をぶつけ、角と飛車で攻めてきます。銀を歩で守っておけば、慌てずに歩を取れます。相手が待つなら、銀を引いて角の道を開け、こちらから攻めます。",
-  "commentEn": "Sente moves the rook to 7h, which is called Third File Rook. Gote castles small on the right and brings a silver to the center. Sente will strike on the sixth file with bishop and rook. As long as a pawn protects the silver, Gote can calmly take the pawn. If Sente waits instead, Gote pulls the silver back, opens the bishop’s diagonal and attacks first.",
+  "comment": "先手は飛車を７八へ動かす「三間飛車」です。後手は玉を左へ小さく囲い、銀を中央へ出して構えます。先手は６筋の歩をぶつけ、角と飛車で攻めてきます。銀を歩で守っておけば、慌てずに歩を取れます。相手が待つなら、銀を引いて角の道を開け、こちらから攻めます。",
+  "commentEn": "Sente moves the rook to 7h, which is called Third File Rook. Gote castles small on the left and brings a silver to the center. Sente will strike on the sixth file with bishop and rook. As long as a pawn protects the silver, Gote can calmly take the pawn. If Sente waits instead, Gote pulls the silver back, opens the bishop’s diagonal and attacks first.",
   "branches": [
    {
     "usi": "7g7f",
@@ -128,8 +128,8 @@
                                     {
                                      "usi": "5a4b",
                                      "kind": "main",
-                                     "note": "△４二玉で右側へ寄ります。攻め合いになっても、玉が飛車の巻き添えになりにくくなります。",
-                                     "noteEn": "△4二玉 moves right, so attacks on Gote’s rook will not hit the king as well.",
+                                     "note": "△４二玉で左側へ寄ります。攻め合いになっても、玉が飛車の巻き添えになりにくくなります。",
+                                     "noteEn": "△4二玉 moves left, so attacks on Gote’s rook will not hit the king as well.",
                                      "ask": "先手の飛車は７筋にいます。自分の飛車からも離れるように、玉を囲いへ向かわせてください。",
                                      "askEn": "Sente’s rook is on the seventh file. Start your king toward its castle, away from your own rook as well.",
                                      "child": {
@@ -147,7 +147,7 @@
                                            "usi": "4b3b",
                                            "kind": "main",
                                            "note": "△３二玉で舟囲いの位置に着きました。２二の角が玉の横を守っています。",
-                                           "noteEn": "△3二玉 settles in the Boat Castle beside the bishop on 2b.",
+                                           "noteEn": "△3二玉 settles in the Boat castle beside the bishop on 2b.",
                                            "child": {
                                             "id": "nb0_9",
                                             "sfen": "ln1g1gsnl/1r1s2kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/2R4K1/LNSG1GSNL b - 1",
@@ -297,6 +297,7 @@
                                                                                              {
                                                                                               "usi": "6g6f",
                                                                                               "kind": "main",
+                                                                                              "slip": true,
                                                                                               "note": "▲６六銀と、６五の歩を取りに来ました。でも銀は、その歩の目の前にいます。",
                                                                                               "noteEn": "▲6六銀 goes after the pawn on 6e, but it stands right in front of that pawn.",
                                                                                               "child": {
@@ -388,6 +389,7 @@
                                                                                              {
                                                                                               "usi": "7g4d",
                                                                                               "kind": "alt",
+                                                                                              "slip": true,
                                                                                               "note": "▲４四角と銀を取りました。守りがいるのを見落としています。",
                                                                                               "noteEn": "▲4四角 takes the silver and overlooks its defenders.",
                                                                                               "child": {
@@ -498,6 +500,7 @@
                                                                                        {
                                                                                         "usi": "5f5e",
                                                                                         "kind": "alt",
+                                                                                        "slip": true,
                                                                                         "note": "▲５五歩。中央から銀を追い返そうとしました。",
                                                                                         "noteEn": "▲5五歩 tries to push the silver back.",
                                                                                         "child": {
@@ -754,6 +757,7 @@
                {
                 "usi": "2h7h",
                 "kind": "alt",
+                "slip": true,
                 "note": "▲７八飛。▲７七角と守る前に、飛車を動かしました。８六を守る駒がまだいません。",
                 "noteEn": "▲7八飛 moves the rook before defending with ▲7七角. Nothing guards 8f yet.",
                 "child": {

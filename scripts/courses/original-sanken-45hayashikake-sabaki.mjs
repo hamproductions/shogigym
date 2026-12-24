@@ -1,7 +1,7 @@
 export default {
   id: 'sankenbisha-vs-45hayashikake--sabaki',
-  title: '三間飛車の捌き：４筋への接触に５筋も使う',
-  titleEn: 'Third File Rook Activity: Meeting Fourth-File Contact with Fifth-File Play',
+  title: '三間飛車の反撃：４筋を攻められたら５筋も突く',
+  titleEn: 'Third File Rook Hits Back: Attacked on the Fourth File, Push the Fifth',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -9,8 +9,8 @@ export default {
   source:
     '三間飛車への４五歩早仕掛けで５筋の歩を進め、大駒の交換と再投入を考える標準的な構想から独立して構成。新ペタショック定跡（MIT）の候補手を照合し、説明はこのアプリ用に新しく執筆。',
   goalFormation:
-    '後手の角が５五にいて、３三の銀を支えながら、２八の飛車と９九の香を同時にねらっている。先手の桂が４五へ跳ねて３七が空いたので、飛車までの道が通った。飛車が逃げれば香を取って馬を作る。',
-  goalLabel: '５五の角で飛車と香を同時にねらう',
+    '後手の角が５五にいて、３三の銀を支えながら、２八の飛車と９九の香を同時に狙っている。先手の桂が４五へ跳ねて３七が空いたので、飛車までの道が通った。飛車が逃げれば香を取って馬を作る。',
+  goalLabel: '５五の角で飛車と香を同時に狙う',
   ideas: [
     {
       ja: '歩がぶつかったら、囲いより先に答えます。角のいるマスを味方が何枚で支えているかを数え、足りていれば歩を取って平気です。',
@@ -25,13 +25,13 @@ export default {
       en: 'When their knight jumps, look at the square it left. If a diagonal to a big piece has opened there, you have a chance to drop a bishop.',
     },
     {
-      ja: '駒をねらわれたら、すぐに逃げません。先に、守りながら相手の飛車や角もねらえる手を探します。',
+      ja: '駒を狙われたら、すぐに逃げません。先に、守りながら相手の飛車や角も狙える手を探します。',
       en: 'When a piece of yours is attacked, do not run at once. First look for a move that protects it and also threatens their rook or bishop.',
     },
   ],
   goalSfen: 'lns2g1nl/1k2g1r2/pppp2spp/6p2/4bN1P1/2P1p1P2/PP1P4P/2K1GS1R1/LNSG4L b BP2p 1',
   rootComment:
-    '囲いが終わる前に、先手が４筋の歩をぶつけてきます。これを「早仕掛け」と呼びます。守るだけだと攻められ続けるので、歩を取って角の道を開き、中央の歩も進めます。最後は角一枚で二つの駒を同時にねらう「両取り」を決めます。',
+    '囲いが終わる前に、先手が４筋の歩をぶつけてきます。これを「早仕掛け」と呼びます。守るだけだと攻められ続けるので、歩を取って角の道を開き、中央の歩も進めます。最後は角一枚で二つの駒を同時に狙う「両取り」を決めます。',
   rootCommentEn:
     'Sente pushes the fourth-file pawn into Gote’s before the castles are finished. This is called an early attack. Only defending invites more of it, so Gote takes the pawn, opens the bishop’s line and pushes in the center too. The reward is a fork: one bishop that attacks two pieces at once.',
   line: {
@@ -141,7 +141,7 @@ export default {
                           1: '△5六歩 leaves the pawn on 4e alone and steps right in front of Sente’s gold and silver. It can promote at any time, and the bishop’s line is open too.',
                         },
                         asks: {
-                          1: '前に出た歩が一枚ねらわれています。守るより速く、先手の玉の近くに迫る手を探してください。',
+                          1: '前に出た歩が一枚狙われています。守るより速く、先手の玉の近くに迫る手を探してください。',
                         },
                         asksEn: {
                           1: 'One of your advanced pawns is a target. Find something faster than guarding it, close to Sente’s king.',
@@ -171,13 +171,13 @@ export default {
                                 kind: 'main',
                                 moves: 'B*5e',
                                 notes: {
-                                  0: '△５五角。３三の銀を支えながら、２八の飛車と９九の香をねらいます。先手は一手で一つしか助けられません。',
+                                  0: '△５五角。３三の銀を支えながら、２八の飛車と９九の香を狙います。先手は一手で一つしか助けられません。',
                                 },
                                 notesEn: {
                                   0: '△5五角 supports the silver on 3c and attacks both the rook on 2h and the lance on 9i. Sente can save only one of them.',
                                 },
                                 asks: {
-                                  0: '銀がねらわれましたが、桂がいたマスを通る道が開いています。守りながら、二つの駒を同時にねらってください。',
+                                  0: '銀が狙われましたが、桂がいたマスを通る道が開いています。守りながら、二つの駒を同時に狙ってください。',
                                 },
                                 asksEn: {
                                   0: 'Your silver is attacked, but a line has opened through the square the knight left. Defend and attack two pieces with one move.',
@@ -188,7 +188,7 @@ export default {
                                     moves: '4e3c+ 2a3c',
                                     notes: {
                                       0: '▲３三桂成。逃げる前に、取れる銀を取ってきました。',
-                                      1: '△同桂。桂で取り返します。角は５五のままなので、二つのねらいも残っています。',
+                                      1: '△同桂。桂で取り返します。角は５五のままなので、二つの狙いも残っています。',
                                     },
                                     notesEn: {
                                       0: '▲3三桂成. Before running, Sente takes the silver.',
@@ -207,18 +207,19 @@ export default {
                                           1: '△9九角成 takes the lance that was left behind and makes a horse, a promoted bishop.',
                                         },
                                         asks: {
-                                          1: '飛車は逃げました。もう一つのねらいを思い出してください。',
+                                          1: '飛車は逃げました。もう一つの狙いを思い出してください。',
                                         },
                                         asksEn: {
                                           1: 'The rook got away. Remember your other target.',
                                         },
                                         comment:
-                                          '銀を渡して桂と香を取り、馬もできました。次に▲２四歩と攻められたら△同歩と取り、飛車を４筋へ回して４八の銀をねらいます。',
+                                          '銀を渡して桂と香を取り、馬もできました。次に▲２四歩と攻められたら△同歩と取り、飛車を４筋へ回して４八の銀を狙います。',
                                         commentEn:
                                           'Gote gave a silver for a knight and a lance, and has a horse. If Sente attacks with ▲2四歩 next, take the pawn and swing the rook to the fourth file, where it aims at the silver on 4h.',
                                       },
                                       {
                                         kind: 'alt',
+                                        slip: true,
                                         moves: '2e2d 5e2h+ 2d2c+ 3b4b 2c3c 4b4e',
                                         notes: {
                                           0: '▲２四歩。飛車を助けず、攻め合いにきました。',
@@ -238,7 +239,7 @@ export default {
                                         },
                                         asks: {
                                           1: '相手はどちらの駒も助けませんでした。大きいほうをもらってください。',
-                                          3: '二つの駒を同時にねらわれました。大きいほうを、前が先手陣まで開いている筋へ逃がしてください。',
+                                          3: '二つの駒を同時に狙われました。大きいほうを、前が先手陣まで開いている筋へ逃がしてください。',
                                         },
                                         asksEn: {
                                           1: 'They saved neither piece. Take the bigger one.',
@@ -281,10 +282,11 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '3g4e 3c8h+',
                             notes: {
                               0: '▲４五桂。角を交換しないまま跳ね、３三の角に当ててきました。',
-                              1: '△８八角成。ねらわれた角を、先手の角と交換します。歩を成るより先に、取られそうな大駒を使います。',
+                              1: '△８八角成。狙われた角を、先手の角と交換します。歩を成るより先に、取られそうな大駒を使います。',
                             },
                             notesEn: {
                               0: '▲4五桂 jumps without trading bishops first and attacks the bishop on 3c.',
@@ -315,16 +317,17 @@ export default {
                                   1: 'A knight cannot move backward. Challenge the one that has jumped too far.',
                                 },
                                 comment:
-                                  '桂どうしの交換になれば、銀が３三に戻って２筋の守りも固まります。次は、△４五桂と桂を取る手と、飛車に当てる△５五角がねらいです。',
+                                  '桂どうしの交換になれば、銀が３三に戻って２筋の守りも固まります。次は、△４五桂と桂を取る手と、飛車に当てる△５五角が狙いです。',
                                 commentEn:
                                   'If the knights are traded, the silver lands on 3c and the second file is solid again. The next ideas are △4五桂, taking the knight, and △5五角, which hits the rook.',
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '7h8h B*5e 6g6f 5e2h+',
                                 notes: {
-                                  0: '▲同玉。玉で取り返しました。８八の玉と２八の飛車が、一枚の角で同時にねらえる形です。',
-                                  1: '△５五角。玉に王手をかけながら、飛車もねらいます。「王手飛車」と呼ぶ両取りです。',
+                                  0: '▲同玉。玉で取り返しました。８八の玉と２八の飛車が、一枚の角で同時に狙える形です。',
+                                  1: '△５五角。玉に王手をかけながら、飛車も狙います。「王手飛車」と呼ぶ両取りです。',
                                   2: '▲６六歩。王手は必ず受けなければならないので、飛車は動かせません。',
                                   3: '△２八角成。飛車を取り、馬（成った角）もできました。',
                                 },
@@ -335,7 +338,7 @@ export default {
                                   3: '△2八角成 takes the rook and makes a horse.',
                                 },
                                 asks: {
-                                  1: '玉が前へ出て取り返しました。王手をかけながら、もう一つ大きな駒もねらえるマスを探してください。',
+                                  1: '玉が前へ出て取り返しました。王手をかけながら、もう一つ大きな駒も狙えるマスを探してください。',
                                   3: '相手は王手を受けました。残った獲物を取ってください。',
                                 },
                                 asksEn: {
@@ -351,10 +354,11 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '8h5e 3c5e 2h2f 5e9i+',
                         notes: {
                           0: '▲同角。ただの歩に見えて取りました。でも４四が空いているので、後手の角も５五に届きます。',
-                          1: '△同角。歩一枚と引き換えに角を取りました。５五の角は、２八の飛車と９九の香も同時にねらっています。',
+                          1: '△同角。歩一枚と引き換えに角を取りました。５五の角は、２八の飛車と９九の香も同時に狙っています。',
                           2: '▲２六飛。飛車を逃がしましたが、香は助けられません。',
                           3: '△９九角成。残ったほうの香を取り、馬（成った角）を作ります。',
                         },
@@ -366,7 +370,7 @@ export default {
                         },
                         asks: {
                           1: '先手の大きな駒が前へ出てきました。そのマスに、あなたのどの駒が届くかを見てください。',
-                          3: '飛車は逃げました。あなたの駒は、もう一つ別の駒もねらっています。',
+                          3: '飛車は逃げました。あなたの駒は、もう一つ別の駒も狙っています。',
                         },
                         asksEn: {
                           1: 'A big piece has come forward. See which of your pieces reaches that square.',
@@ -408,6 +412,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [5],
                     moves: '4b3c 2e2d 2c2d 2i3g 3b4b 3g4e 4b4e',
                     notes: {
                       0: '△同銀。銀で取り返します。３三の銀が、角の代わりに２四を守ります。',
@@ -433,7 +438,7 @@ export default {
                       4: 'The knight is about to take your advanced pawn. Support that pawn from directly behind.',
                       6: 'Their knight has jumped onto a square you support.',
                     },
-                    comment: '桂を得しました。先手は角を持っているので、次は飛車を一度引いて、角でねらわれない場所に置きます。',
+                    comment: '桂を得しました。先手は角を持っているので、次は飛車を一度引いて、角で狙われない場所に置きます。',
                     commentEn: 'Gote has won a knight. Sente holds a bishop, so next bring the rook back to a square where a bishop drop cannot hit it.',
                   },
                   {
@@ -476,6 +481,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: '2e2d 2c2d 2h2d 3c2d',
         notes: {
           0: '▲２四歩。準備をせずに、いきなり２筋を攻めてきました。',
@@ -497,7 +503,7 @@ export default {
           1: 'A pawn runs into yours at once. Take it, but keep a guard on the square the rook wants.',
           3: 'The rook has come forward. Does one of your pieces reach that square?',
         },
-        comment: '飛車をまるごと得しました。▲４四角と１一の香をねらわれたら、角を３三へ戻して道をふさぎます。次は持ち駒の飛車で攻めます。',
+        comment: '飛車をまるごと得しました。▲４四角と１一の香を狙われたら、角を３三へ戻して道をふさぎます。次は持ち駒の飛車で攻めます。',
         commentEn:
           'Gote has won a whole rook. If ▲4四角 aims at the lance on 1a, bring the bishop back to 3c to close the line. Then attack with the rook in hand.',
       },

@@ -1,7 +1,7 @@
 export default {
   id: 'nakabisha-vs-anaguma--basic',
-  title: '後手中飛車：穴熊を見て銀冠へ組み替える',
-  titleEn: 'Gote Central Rook: Reshaping to Silver Crown against Anaguma',
+  title: '後手中飛車対穴熊：銀冠に組んで中央を突く',
+  titleEn: 'Gote Central Rook vs Anaguma: Build a Silver Crown, Push the Center',
   myStrategy: 'nakabisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -21,7 +21,7 @@ export default {
       en: 'Chase an advanced silver with a pawn that your knight supports. Nobody wants to give a silver for a pawn, so it goes back and the space in the center becomes yours.',
     },
     {
-      ja: '固さで勝てない囲いが相手なら、攻められていない間に、玉の上を銀、横を金で守る形へ組み替えます。途中で横に穴が空くので、戦いが始まってからでは間に合いません。',
+      ja: '堅さで勝てない囲いが相手なら、攻められていない間に、玉の上を銀、横を金で守る形へ組み替えます。途中で横に穴が空くので、戦いが始まってからでは間に合いません。',
       en: 'Against a castle you cannot match, rebuild while nothing is attacking you: silver above the king, gold beside it. There is a hole at the side halfway through, so it is too late once the fight has started.',
     },
     {
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'l7l/1kg3g2/1sn2snpp/ppp3p2/3prp2P/PPP3P2/1G1PSP3/LS5R1/KNG4NL b B2Pbp 1',
   rootComment:
-    '後手の中飛車で、角の道を止めてゆっくり玉を囲います。先手は玉を隅の９九まで運ぶ穴熊という堅い囲いを選びます。固さでは勝てないので、先手の銀の行き先を歩で押さえ、その間に銀冠（玉の上を銀、横を金で守る形）へ組み替えます。中央の歩をいつ突くかが、この作戦の勝負どころです。',
+    '後手の中飛車で、角の道を止めてゆっくり玉を囲います。先手は玉を隅の９九まで運ぶ穴熊という堅い囲いを選びます。堅さでは勝てないので、先手の銀の行き先を歩で押さえ、その間に銀冠（玉の上を銀、横を金で守る形）へ組み替えます。中央の歩をいつ突くかが、この作戦の勝負どころです。',
   rootCommentEn:
     'Gote plays Central Rook with the bishop’s diagonal closed and castles slowly. Sente chooses the Anaguma, a very solid castle with the king in the corner on 9i. Gote cannot win a contest of walls, so pawns limit where Sente’s silver can go while Gote rebuilds into a Silver Crown (silver above the king, gold beside it). Choosing the right moment to push the central pawn decides the game.',
   line: {
@@ -71,7 +71,7 @@ export default {
               0: '▲７七角。４四の歩に当てながら、玉が隅へ向かう道を空けました。',
               1: '△５二飛。２筋の守りができたので、安心して飛車を中央へ振れます。飛車のいた側は玉の場所になります。',
               3: '△６四歩。６三を空け、銀が上がれるようにします。後で６五へ伸ばして、先手の銀を追う歩にもなります。',
-              5: '△６二銀。銀を６三へ運ぶ途中です。先に銀が出ると、玉が左へ移る道も空きます。',
+              5: '△６二銀。銀を６三へ運ぶ途中です。先に銀が出ると、玉が右へ移る道も空きます。',
               6: '▲９八香。隅の９九を空けました。先手は穴熊に入るつもりです。',
               7: '△６三銀。中央を守りながら、６二を玉の通り道として空けます。玉が通り過ぎたら、７二へ戻して囲いに使います。',
               9: '△６二玉。先手の飛車がいる２筋から、玉を遠ざけ始めます。先手も玉を動かしているので、今は安全です。',
@@ -93,7 +93,7 @@ export default {
               0: '▲7七角 attacks the pawn on 4d and clears the king’s road to the corner.',
               1: '△5二飛. The second file is guarded, so the rook can go to the center safely. The side it left becomes the king’s home.',
               3: '△6四歩 empties 6c so the silver can climb there. Later this pawn can go to 6e and chase Sente’s silver.',
-              5: '△6二銀 is on its way to 6c. Moving the silver first also clears the king’s road to the left.',
+              5: '△6二銀 is on its way to 6c. Moving the silver first also clears the king’s road to the right.',
               6: '▲9八香 empties the corner on 9i. Sente is heading for the Anaguma.',
               7: '△6三銀 guards the center and leaves 6b free for the king to pass. Once the king is past, this silver returns to 7b and joins the castle.',
               9: '△6二玉 starts moving away from the second file, where Sente’s rook stands. Sente’s king is walking too, so this is safe now.',
@@ -310,6 +310,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '5g4f 4e4f 7g3c+ 2a3c 4g4f B*3i 2h2g 3i8d+',
                 notes: {
                   0: '▲４六銀。歩が利いているマスへ、銀がそのまま出てきました。',
@@ -390,6 +391,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d 8h4d 2d3c 4d3c+ 2a3c',
             notes: {
               0: '▲２四歩。先手は準備をせずに、飛車の前の歩をぶつけてきました。',

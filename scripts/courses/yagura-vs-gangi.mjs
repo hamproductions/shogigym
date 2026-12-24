@@ -1,7 +1,7 @@
 export default {
   id: 'yagura-vs-gangi',
-  title: '矢倉対雁木：４筋の歩交換と８筋の守りを数える',
-  titleEn: 'Yagura vs Gangi: Count Fourth-File and Eighth-File Defenders',
+  title: '矢倉対雁木：玉を中へ入れてから２筋を攻める',
+  titleEn: 'Yagura vs Gangi: Bring the King In, Then Attack the Second File',
   myStrategy: 'yagura',
   opponentStrategy: 'gangi',
   mySide: 'sente',
@@ -13,7 +13,7 @@ export default {
   goalLabel: '矢倉に入った玉と、前へ出た飛車',
   ideas: [
     {
-      ja: '相手の角の前にその歩があり、同じ斜線の先にあなたの歩がいたら、歩を一つ突くだけで角の攻めになります。道が開く前に、狙われる歩の守りを数えておきます。',
+      ja: '相手の角の前にその歩があり、同じ斜めの線の先にあなたの歩がいたら、歩を一つ突くだけで角の攻めになります。道が開く前に、狙われる歩の守りを数えておきます。',
       en: 'When the enemy bishop waits behind its own pawn and your pawn stands further along the same line, one push becomes a bishop attack. Count the guards of your pawn before that diagonal opens.',
     },
     {
@@ -232,6 +232,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '3c6f 5g6f 4e4f 6f1a+',
                         notes: {
                           0: '△６六角。開いた道を通って、角で歩を取ってきました。でも、そこは三枚で守っているマスです。',
@@ -262,6 +263,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [0, 2],
                     moves: '7d7e 7f7e 8a7c 7e7d 7c6e 6f6e',
                     notes: {
                       0: '△７五歩。後手が７筋で歩をぶつけてきました。',
@@ -359,6 +361,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '8e8f 8g8f 8b8f 7g8f',
             notes: {
               0: '△８六歩。囲いができる前に、飛車の力で破ろうとしてきました。',
@@ -387,6 +390,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [4],
         moves: '6d6e 6f6e 4d4e 2g2f 2b7g+ 8i7g',
         notes: {
           0: '△６五歩。後手がいきなり６筋で歩をぶつけてきました。',

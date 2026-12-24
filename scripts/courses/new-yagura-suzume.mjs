@@ -28,7 +28,7 @@ export default {
   rootComment:
     '雀刺しは、銀・香・飛車・角を、端の一マスへ向けて並べる攻めです。矢倉の金と銀は玉の前をしっかり守りますが、端までは届きません。左を銀と金で守ったら、右の駒を順番に端へ集めます。必ず勝てる作戦ではありません。本線では相手が途中で間違えます。相手が先に左から攻めてきたときの指し方も練習します。',
   rootCommentEn:
-    'The Sparrow Attack points silver, lance, rook and bishop at one square on the edge. The golds and silvers of a Yagura castle cover the front of the king well, but they do not reach the edge. Guard your left with a silver and a gold, then bring the right-hand pieces over one by one. It does not win by force: in the main line Gote goes wrong on the way. You also practise what to do when Gote attacks your left first.',
+    'The Sparrow Attack points silver, lance, rook and bishop at one square on the edge. The golds and silvers of a Yagura castle cover the front of the king well, but they do not reach the edge. Guard your left with a silver and a gold, then bring the right-hand pieces over one by one. It does not win by force: in the main line Gote goes wrong on the way. You also practice what to do when Gote attacks your left first.',
   line: {
     moves: '7g7f 8c8d 7i6h 3c3d 6h7g 7a6b 5g5f 5c5d 6i7h 3a4b 2g2f 4a3b 3g3f 6a5b 3i4h 4b3c 8h7i 4c4d 4h3g 5a4a 5i6i 2b3a 1g1f',
     notes: {
@@ -72,6 +72,7 @@ export default {
     branches: [
       {
         kind: 'main',
+        slip: [6, 8],
         moves: '1c1d 2f2e 5b4c 1i1g 3a4b 2h1h 4a3a 3g2f 3a2b 1f1e',
         notes: {
           0: '△１四歩と突き返してきました。この歩が、端でぶつける目標になります。',
@@ -124,6 +125,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: true,
                     moves: '1a1e 1g1e P*1c',
                     notes: {
                       0: '△同香と銀を取りましたが、これが大きな間違いです。端を守る香が前へ出てしまいました。△１二歩と低く受けるほうが粘れました。',
@@ -277,10 +279,11 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [4],
                     moves: 'P*1b 1e1d 4b6d P*1c 2b3a 1c1b+ 1a1b 1d2c+ 1b1g+ 2c3b 3a3b 1h1g',
                     notes: {
                       0: '△１二歩と低く受けました。銀を取らず、香の前を固める手です。',
-                      1: '▲１四銀と進み、２三と１三をねらいます。',
+                      1: '▲１四銀と進み、２三と１三を狙います。',
                       2: '△６四角と、先手の右側をにらんできました。',
                       3: '▲１三歩と打ちます。低く受けた歩に、歩でぶつけます。',
                       4: '△３一玉と逃げましたが、これは間違いです。△同歩と取るほうが粘れました。',
@@ -339,6 +342,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '8d8e 1e1d 8e8f 8g8f 2b3a 1d1c+ 2a1c 1g1c+ 1a1c 1h1c+',
             notes: {
               0: '△８五歩と、端を放っておいて８筋から攻めてきました。ここでは遅すぎる手で、△同歩と取るべき所でした。',
@@ -426,6 +430,7 @@ export default {
           },
           {
             kind: 'main',
+            slip: [2],
             moves: '3a4b 2h1h 4a3a',
             branches: [
               {
@@ -445,7 +450,7 @@ export default {
                   3: '△同香 trades lances.',
                   4: '▲同飛 takes back, and the rook controls the edge file.',
                 },
-                comment: '香を交換し、飛車が端に出ました。先手が指しやすい形です。次は▲１三飛成をねらいます。',
+                comment: '香を交換し、飛車が端に出ました。先手が指しやすい形です。次は▲１三飛成を狙います。',
                 commentEn: 'The lances are traded and the rook stands on the open edge. Sente is better and threatens to promote on 1c.',
               },
             ],

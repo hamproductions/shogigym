@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-bougin--kuboryu',
-  title: '久保流の四間飛車：６五歩から角を使い直す',
-  titleEn: 'Kubo-Style Fourth File Rook: From △6五歩 to a Redeployed Bishop',
+  title: '久保流四間飛車対棒銀：銀の後ろへ角を打つ',
+  titleEn: 'Kubo-style Fourth File Rook vs Climbing Silver: Drop a Bishop Behind the Silver',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -144,6 +144,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: true,
                     moves: '4f4e 3c8h+ 7h8h B*2g',
                     asks: {
                       1: '先手は歩を取りましたが、大駒の問題を放っておきました。王手になる手で得をしてください。',
@@ -196,6 +197,7 @@ export default {
                         branches: [
                           {
                             kind: 'main',
+                            slip: true,
                             moves: 'B*2f 5d5e 2e2d',
                             asks: {
                               1: '次は中央の先手の歩を取りに行きたいところです。取り返されても攻めが続くように、味方を一枚増やしてください。',
@@ -216,6 +218,7 @@ export default {
                             branches: [
                               {
                                 kind: 'main',
+                                slip: [3],
                                 moves: '4e5f 5g5f 5e5f 1g1f',
                                 notes: {
                                   0: '△５六銀と歩を取り、銀の交換を迫ります。わかりやすい手ですが、銀を残す△５六歩や、飛車を浮く△３四飛の方が有力です。',
@@ -232,6 +235,7 @@ export default {
                                 branches: [
                                   {
                                     kind: 'main',
+                                    slip: [1, 11],
                                     moves: '3b3c 2f1e 3c5c P*5d 5c5d S*4e 5d8d 4e5f 8d7d 5f4e 7d7f P*3i',
                                     asks: {
                                       2: '横へ自由に動ける大駒があります。中央に残した歩を、後ろから支えてください。',
@@ -399,6 +403,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '5h4h 2g3h+ 4h3h 3d4e',
                         asks: {
                           1: '先手は大駒を逃がしませんでした。取り返されたあと、どちらの駒が強いかを比べてください。',
@@ -428,6 +433,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3h3d 3c8h+ 7h8h 3b3d',
                     asks: {
                       1: '銀を取られました。でも、こちらの大駒の前も開いています。王手になる取り方で仕返しをしてください。',
@@ -531,6 +537,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '2f3e 3d3e 2h3h 3c5a',
             asks: {
               1: '先手の銀が目の前に来ました。その銀を守っている駒があるか、確かめてください。',

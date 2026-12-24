@@ -90,6 +90,7 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: true,
             moves: '3b4c 4f3e',
             notes: {
               0: '△４三銀と３四を守りました。自然な受けですが、歩を取らせてしまいます。',

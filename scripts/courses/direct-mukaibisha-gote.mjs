@@ -1,7 +1,7 @@
 export default {
   id: 'direct-mukaibisha--gote',
-  title: '後手ダイレクト向かい飛車：角打ちへの受けと飛車の向き合い',
-  titleEn: 'Gote Direct Opposing Rook: Meeting a Bishop Drop',
+  title: '後手ダイレクト向かい飛車：打たれた角を押し込める',
+  titleEn: 'Gote Direct Opposing Rook: Box In the Dropped Bishop',
   myStrategy: 'mukaibisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -31,7 +31,7 @@ export default {
   ],
   goalSfen: 'ln1g4l/2k2sgr1/1spp2npp/pp7/2P1pp1P1/P2P2P2/1PSBPP2P/4GS1R1/LN1GK2NL b Pb 1',
   rootComment:
-    '相手の飛車の正面に、自分の飛車を置く戦法です。まず自分から角を交換して２二を空け、そこへ飛車を一手で動かします。相手が２筋の歩をぶつけてくると、飛車どうしの取り合いになります。お互いに角を持っているので、守りのない駒と、飛車がいなくなった８筋に気をつけてください。',
+    '相手の飛車の正面に、自分の飛車を置く戦法です。まず自分から角を交換して２二を空け、そこへ飛車を一手で動かします。相手が２筋の歩をぶつけてくると、飛車どうしの取り合いになります。おたがいに角を持っているので、守りのない駒と、飛車がいなくなった８筋に気をつけてください。',
   rootCommentEn:
     'This strategy puts Gote’s rook right in front of Sente’s rook. First Gote trades bishops to empty 2b, then swings the rook there in one move. If Sente starts a pawn trade on the second file, the two rooks meet. Both sides hold a bishop, so watch for pieces without protection and for the eighth file, which the rook has left.',
   line: {
@@ -213,10 +213,11 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '2e2d 2c2d P*2c 3b2c 5f2c+ 2b2c',
                             asks: {
                               1: '歩がぶつかりました。相手の飛車が出てきたらどうなるかを考えて、応じてください。',
-                              3: '強い駒のすぐ前に歩を打たれました。このマスに利いている駒を、お互いに何枚ずつあるか数えてから取ってください。',
+                              3: '強い駒のすぐ前に歩を打たれました。このマスに利いている駒を、おたがいに何枚ずつあるか数えてから取ってください。',
                               5: '角で突っ込んできました。数えたとおりに、最後まで取り返してください。',
                             },
                             asksEn: {
@@ -323,6 +324,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: '2e2d 2c2d 2h2d 2b2d B*1e R*2e 1e2d 2e2d',
         asks: {
           1: '歩がぶつかりました。取ったあと、２筋で何が起きるかを最後まで数えて応じてください。',

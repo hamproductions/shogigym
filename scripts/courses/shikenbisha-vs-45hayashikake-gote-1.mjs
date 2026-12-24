@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-45hayashikake--gote-1',
-  title: '後手四間飛車対４五歩早仕掛け：角打ちを見て飛車を引く',
-  titleEn: 'Gote Fourth-File Rook vs Early P4e: Retreating from a Bishop Drop',
+  title: '後手四間飛車対４五歩早仕掛け：飛車で角を追いかける',
+  titleEn: 'Gote Fourth File Rook vs the Early 4e Pawn Attack: Chase the Bishop with the Rook',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'hayashikake45',
   mySide: 'gote',
@@ -27,7 +27,7 @@ export default {
   ],
   goalSfen: 'lnsg1g2l/2k3s2/pp1p2npp/3r2p2/3B3P1/2P2p3/PP1P2P1P/2K1GS1R1/LNSG3NL b 2Pb2p 1',
   rootComment:
-    '先手が玉を囲う前に▲４五歩と突き、角交換から速い攻めを狙う早仕掛けに対する指し方です。後手は歩を取って角道が開くのを受け入れ、交換後の角の打ち込みに飛車と玉を対応させます。角が飛車に当たる斜線と、８三や６三の歩の守りを毎回確かめてください。',
+    '先手が玉を囲う前に▲４五歩と突き、角交換から速い攻めを狙う早仕掛けに対する指し方です。後手は歩を取って角道が開くのを受け入れ、交換後の角の打ち込みに飛車と玉を対応させます。角が飛車に当たる斜めの線と、８三や６三の歩の守りを毎回確かめてください。',
   rootCommentEn:
     'Sente attacks before castling, pushing ▲4五歩 to force a bishop trade and quick play. Gote accepts the pawn, lets the diagonal open and then adjusts the rook and king to the bishop drops that follow. Keep checking the diagonals that reach Gote’s rook and the protection of the pawns on 8c and 6c.',
   line: {
@@ -93,7 +93,7 @@ export default {
             kind: 'main',
             moves: '4c4b 5i6h 4e4f',
             notes: {
-              0: '△４二飛と一つ引けば角の斜線から外れます。４五の歩への縦の利きも残りました。',
+              0: '△４二飛と一つ引けば角の斜めの線から外れます。４五の歩への縦の利きも残りました。',
               2: '△４六歩で４七に利かせ、４八の銀が真っすぐ出られないようにします。飛車がこの歩を後ろから支えています。',
             },
             notesEn: {
@@ -113,7 +113,7 @@ export default {
                 kind: 'main',
                 moves: '4i5h 7c7d 5f5e 3a3b 6e7d',
                 notes: {
-                  1: '△７四歩で８三への斜線を止めます。この歩自体は角に取られますが、いきなり馬を作られるのは防げます。',
+                  1: '△７四歩で８三への斜めの線を止めます。この歩自体は角に取られますが、いきなり馬を作られるのは防げます。',
                   3: '△３二銀で３三の桂を後ろから支えます。桂が動いた後の３筋を補強する手です。',
                   4: '▲７四角と歩を取り、８三と６三への成り込みを同時に狙います。',
                 },
@@ -123,7 +123,7 @@ export default {
                   4: '▲7四角 takes the pawn and threatens to promote on 8c or 6c.',
                 },
                 asks: {
-                  1: '６五の角は８三への成り込みを狙っています。その斜線を遮る手はどれですか？',
+                  1: '６五の角は８三への成り込みを狙っています。その斜めの線を遮る手はどれですか？',
                 },
                 asksEn: {
                   1: 'The bishop on 6e wants to promote on 8c. Which move blocks that diagonal?',
@@ -187,6 +187,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '7d8c+ 7b8c 6h7h 7a7b',
                         notes: {
                           0: '▲８三角成と、守りを無視して飛び込んできました。',
@@ -236,6 +237,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4h4g 4f4g+ 6h7h 4b4e',
                 notes: {
                   0: '▲４七銀と、歩の前へ銀を出してきました。そこには４六の歩が利いています。',
@@ -288,6 +290,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '4f4e 4d4e',
         asks: {
           1: '先手は銀を動かす前に歩をぶつけてきました。この早い仕掛けにどう応じますか？',
@@ -309,6 +312,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2],
         moves: '2e2d 2c2d 2h2d 3c2d',
         notes: {
           0: '▲２四歩と、飛車の前の歩を交換しに来ました。',

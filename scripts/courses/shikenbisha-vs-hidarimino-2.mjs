@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-hidarimino--2',
-  title: '四間飛車対左美濃：８筋を銀で守り飛車を出す',
-  titleEn: 'Fourth-File Rook vs Left Mino: Guard the Eighth File',
+  title: '四間飛車対左美濃：８筋を守ってから歩を得する',
+  titleEn: 'Fourth File Rook vs Left Mino: Guard the Eighth File, Then Win Pawns',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'hidarimino',
   mySide: 'sente',
@@ -314,6 +314,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [2],
                     moves: '3c7g+ 8i7g 8b8f 8g8f',
                     asks: {
                       3: '守りの角がいなくなり、飛車が飛び込んできました。この筋を守る駒は、もう残っていませんか？',
@@ -322,7 +323,7 @@ export default {
                       3: 'The guarding bishop is gone, and the rook has jumped in. Does anything still protect this file?',
                     },
                     notes: {
-                      0: '△７七角成。角の道が開いたので、後手から交換してきました。８六を守る角を消すねらいです。',
+                      0: '△７七角成。角の道が開いたので、後手から交換してきました。８六を守る角を消す狙いです。',
                       1: '▲同桂。桂で取り返します。８七の銀は動かさず、８筋の守りを続けます。',
                       2: '△８六飛。角がいなくなったので、もう取れると思ったようです。',
                       3: '▲同銀。飛車を取りました。先に▲８七銀と上げておいたので、角がいなくても８六は守られていました。',

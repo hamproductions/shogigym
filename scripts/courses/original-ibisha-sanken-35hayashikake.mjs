@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-sankenbisha--35hayashikake',
-  title: '三間飛車への３五歩：左銀を使う早仕掛け',
-  titleEn: '▲3五歩 against Third File Rook: An Early Attack with the Left Silver',
+  title: '三間飛車への早い３五歩：左の銀で角を追い払う',
+  titleEn: 'Early Attack vs Third File Rook: The Left Silver Chases the Bishop',
   myStrategy: 'ibisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -98,7 +98,7 @@ export default {
               1: '▲4六銀 supports the pawn on 3e. If the pawns are exchanged, the silver gets a path to that square.',
             },
             asks: {
-              1: '後手は守りを一枚増やしました。こちらも、争点の後ろから支える駒を増やしてください。',
+              1: '後手は守りを一枚増やしました。こちらも、ぶつかっている歩を後ろから支える駒を増やしてください。',
             },
             asksEn: {
               1: 'Gote has added a defender. Add a piece behind the point of contact on your side too.',
@@ -239,6 +239,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '4d4e',
             notes: {
               0: '△４五歩。角の道を開き、先手の銀が４六へ出られないようにしました。',
@@ -314,6 +315,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '6d6e 3e3d 3c2b 2e2d 2c2d 2h2d 4b4c 2d2c+',
             notes: {
               0: '△６五歩。３筋を放っておいて、別の場所で反撃を急ぎました。',
@@ -353,6 +355,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '3d3e 3f3e 4b4c 5g4f',
         notes: {
           0: '△３五歩。自分から歩をぶつけてきました。飛車が後ろにいるので大丈夫だと思っています。',

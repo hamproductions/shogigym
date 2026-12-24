@@ -26,10 +26,12 @@ function buildSegment(position, segment, lastMove, idPrefix) {
   const moves = parseSegment(position, segment, lastMove)
   const p = position.clone()
   const head = { branches: [] }
+  const slips = segment.slip === true ? [0] : (segment.slip ?? [])
   let node = head
   moves.forEach((move, i) => {
     const notes = segment.notes ?? {}
     const branch = { usi: move.usi, kind: i === 0 ? (segment.kind ?? 'main') : 'main' }
+    if (slips.includes(i)) branch.slip = true
     if (notes[i]) branch.note = notes[i]
     if (segment.notesEn?.[i]) branch.noteEn = segment.notesEn[i]
     if (segment.asks?.[i]) branch.ask = segment.asks[i]

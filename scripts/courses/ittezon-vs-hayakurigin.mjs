@@ -1,7 +1,7 @@
 export default {
   id: 'ittezon-vs-hayakurigin',
-  title: '一手損角換わり対早繰り銀：３筋の受けと８八の守り',
-  titleEn: 'Tempo-loss Bishop Exchange vs Rapid Silver: Defending the Third File and 8h',
+  title: '一手損角換わり対早繰り銀：銀を止め、飛車も追い返す',
+  titleEn: 'Tempo-loss Bishop Exchange vs Rapid Silver: Stop the Silver, Chase the Rook',
   myStrategy: 'ittezon',
   opponentStrategy: 'hayakurigin',
   mySide: 'gote',
@@ -200,6 +200,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '4f3e 3d3e 2e2d 2c2d 2h2d 3e2d',
                         notes: {
                           0: '▲３五銀。先手の銀が歩を取ってきました。でも３五は、上がったばかりの銀が見張っているマスです。',
@@ -288,6 +289,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [2],
                     moves: '8g8f P*8h 7g8h B*5e 2h3h 5e8h+',
                     notes: {
                       0: '▲同歩。先手は歩で取りました。８筋に後手の歩がなくなり、また歩を打てます。',
@@ -321,10 +323,11 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '7g8f B*5e 2h3h 5e9i+',
                     notes: {
                       0: '▲同銀。今度は銀で取ってきました。７七が空いて、中央から９九まで道が通りました。',
-                      1: '△５五角。左は９九の香、右は２８の飛車に当たります。',
+                      1: '△５五角。９九の香と２八の飛車に、同時に当たります。',
                       2: '▲３八飛。先手は飛車を逃がしました。',
                       3: '△９九角成。香を取り、馬（成った角）ができました。',
                     },
@@ -352,6 +355,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '2h8h B*3c 8h7h 3c9i+',
             notes: {
               0: '▲同飛。先手は飛車で取り返しました。飛車が、盤の隅まで続く長い斜めの線に乗りました。',

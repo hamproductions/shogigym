@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-anaguma--fujii',
-  title: '藤井システム：居玉で端と右桂を準備する',
-  titleEn: 'Fujii System: Prepare the Edge and Right Knight with the King at Home',
+  title: '藤井システム：玉を囲う前に桂と角で攻める',
+  titleEn: 'Fujii System: Attack with Knight and Bishop Before Castling',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -111,6 +111,7 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: true,
                 moves: '4d4e',
                 notes: { 0: '△４五歩は攻めを急いだ手です。４四の歩が動いて角の道が開き、桂が取れる場所に歩が来ました。' },
                 notesEn: { 0: '△4五歩 is too hasty. The pawn has left 4d, so the bishop line opens, and it now stands where the knight can take it.' },
@@ -128,7 +129,7 @@ export default {
                         moves: '3c8h+ 6h8h B*3g 5i6h 3g1i+ 4e5c+ 5b5c B*6f',
                         asks: {
                           1: '角を先に取られました。取り返すと、飛車もあなたの角がいた場所へ移ります。',
-                          3: '角を打たれて王手です。あなたの玉は囲っていません。攻めの駒を動かさずに、角の斜線から外れてください。',
+                          3: '角を打たれて王手です。あなたの玉は囲っていません。攻めの駒を動かさずに、角の斜めの線から外れてください。',
                           5: '後手が隅の香を取っている間に、あなたの番が来ました。桂が狙っていた駒が、まだ残っています。',
                           7: '後手玉の近くまで、斜めの長い道が開いています。持ち駒で、相手に休む時間を与えないでください。',
                         },
@@ -159,12 +160,13 @@ export default {
                           7: '▲6六角 is check: the line runs through 5e, 4d and 3c to the king on 2b.',
                         },
                         comment:
-                          '後手は桂と香を、先手は銀と歩を手に入れました。後手玉は穴熊に入れないまま王手をかけられています。先手が指しやすい形です。次は▲３八金と、自玉の近くの馬を抑えます。',
+                          '後手は桂と香を、先手は銀と歩を手に入れました。後手玉は穴熊に入れないまま王手をかけられています。先手が指しやすい形です。次は▲３八金と、自分の玉の近くの馬を抑えます。',
                         commentEn:
                           'Gote won a lance and a knight; Sente won a silver and a pawn. Gote’s king is in check without its Anaguma, and Sente’s side is easier to play. Next, ▲3八金 holds back the horse near Sente’s king.',
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '5c4d 4e3c+ 4d3c 3f3e',
                         asks: {
                           1: '後手は銀を逃がしました。桂が狙っていた駒は、もう一枚あります。',
@@ -291,7 +293,7 @@ export default {
               3: '△3二玉 steps off that diagonal.',
               4: '▲4四角 takes the pawn. The bishop has come right up to Gote’s camp.',
             },
-            comment: '歩を一枚得しました。△２二銀と守られたら▲６六角と引き、遠くから後手陣の隅をねらい続けます。',
+            comment: '歩を一枚得しました。△２二銀と守られたら▲６六角と引き、遠くから後手陣の隅を狙い続けます。',
             commentEn: 'Sente has won a pawn. If △2二銀 defends, step back with ▲6六角 and keep aiming at Gote’s corner from a distance.',
           },
         ],

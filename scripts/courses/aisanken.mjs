@@ -1,7 +1,7 @@
 export default {
   id: 'aisanken',
   title: '相三間飛車：角を引いて７筋を交換する',
-  titleEn: 'Double Third-File Rook: Clear the Bishop Before the Pawn Trade',
+  titleEn: 'Double Third File Rook: Bishop Back First, Then Trade the Pawn',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -61,7 +61,7 @@ export default {
       2: '▲6六歩 closes the diagonal to avoid a trade. Both players get time to castle.',
       3: '△4四歩 closes Gote’s diagonal in the same way.',
       4: '▲7八飛 goes behind the seventh-file pawn. The plan is to push that pawn and attack near Gote’s king.',
-      5: '△3二飛 copies the setup, which makes this a Double Third-File Rook. Gote will attack down the third file.',
+      5: '△3二飛 copies the setup, which makes this a Double Third File Rook. Gote will attack down the third file.',
       6: '▲7七角 steps up to guard 6f and 8f, but for now it stands in front of its own rook.',
       7: '△3三角. Gote’s bishop also stands in front of its rook.',
       8: '▲4八玉. The fight will be on the left, so the king moves away from the rook.',

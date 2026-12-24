@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-aifuri--nishikawa',
-  title: '相振り飛車：西川流で飛車の行き先を見極める',
-  titleEn: 'Double Ranging Rook: Nishikawa-Style Delayed Rook Choice',
+  title: '相振り飛車・西川流：相手を見てから飛車を振る',
+  titleEn: 'Double Ranging Rook, Nishikawa Style: Wait, Then Choose Your File',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'sente',
@@ -14,7 +14,7 @@ export default {
   goalLabel: '相手の攻めを止めてから、６筋で飛車を前へ出す',
   ideas: [
     {
-      ja: '相手が先に飛車の筋を決めたら、あなたの飛車はまだ動かしません。どの筋でも役に立つ歩と角を進め、相手のねらいを見てから筋を選びます。',
+      ja: '相手が先に飛車の筋を決めたら、あなたの飛車はまだ動かしません。どの筋でも役に立つ歩と角を進め、相手の狙いを見てから筋を選びます。',
       en: 'When they commit their rook first, keep yours at home. Make pawn and bishop moves that help on any file, and choose your file once you have seen their plan.',
     },
     {
@@ -222,11 +222,12 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '8c8d 8e8d 3b8b 8h2b+ 3a2b 2h8h',
             notes: {
               0: '△８四歩。伸びてきた歩に、歩をぶつけてきました。でも、後手の飛車はもう８筋にいません。',
               1: '▲同歩。支える駒のない歩なので、そのまま取ります。',
-              2: '△８二飛。飛車が戻り、８四の歩をねらってきました。',
+              2: '△８二飛。飛車が戻り、８四の歩を狙ってきました。',
               3: '▲２二角成。角を交換すると、８八のマスが空きます。飛車が横へ動く道を開ける手です。',
               5: '▲８八飛。飛車が横へ一気に動き、８四の歩を後ろから支えます。',
             },
@@ -239,7 +240,7 @@ export default {
             },
             asks: {
               1: '相手から歩をぶつけてきました。その歩の後ろに、支える駒がいるかを見てください。',
-              3: '進んだ歩がねらわれました。後ろから支えたいのですが、通り道に自分の駒が一枚立っています。',
+              3: '進んだ歩が狙われました。後ろから支えたいのですが、通り道に自分の駒が一枚立っています。',
               5: '道が空きました。進んだ歩を、後ろから支えてください。',
             },
             asksEn: {
@@ -252,6 +253,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '2b8h+',
             notes: {
               0: '△８八角成。後手から角を交換してきました。',
@@ -262,10 +264,11 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: [1],
                 moves: '7i8h B*4e 6i7h',
                 notes: {
                   0: '▲同銀。銀で取り返し、飛車の行き先をまだ見せません。２八の飛車は、２七の歩も守っています。',
-                  1: '△４五角。２七と６七の両方で、成るねらいを見せました。',
+                  1: '△４五角。２七と６七の両方で、成る狙いを見せました。',
                   2: '▲７八金。金で６七を守ります。２七は飛車が守っているので、これで両方止まりました。',
                 },
                 notesEn: {
@@ -275,7 +278,7 @@ export default {
                 },
                 asks: {
                   0: '取り返し方は二つあります。飛車の行き先を、まだ見せずにすむのはどちらですか？',
-                  2: '角が二か所をねらっています。片方にはもう守りがあります。８八の銀も支えながら、残りを守ってください。',
+                  2: '角が二か所を狙っています。片方にはもう守りがあります。８八の銀も支えながら、残りを守ってください。',
                 },
                 asksEn: {
                   0: 'There are two ways to recapture. Which one still hides where your rook is going?',
@@ -289,7 +292,7 @@ export default {
                 moves: '2h8h B*4e B*5f',
                 notes: {
                   0: '▲同飛。飛車で取るのも良い手です。行き先は決まりますが、８五の歩の後ろにすぐ立てます。',
-                  1: '△４五角。飛車が離れた２七と、６七の両方をねらいました。',
+                  1: '△４五角。飛車が離れた２七と、６七の両方を狙いました。',
                   2: '▲５六角。角を打って、相手の角にぶつけます。６七への道もふさぎました。',
                 },
                 notesEn: {
@@ -298,12 +301,12 @@ export default {
                   2: '▲5六角 drops a bishop right against Gote’s. It also blocks the way to 6g.',
                 },
                 asks: {
-                  2: '角が二か所をねらっています。両方を守ろうとせず、ねらっている駒そのものに働きかけてください。',
+                  2: '角が二か所を狙っています。両方を守ろうとせず、狙っている駒そのものに働きかけてください。',
                 },
                 asksEn: {
                   2: 'The bishop aims at two places. Do not try to guard both. Deal with the piece that makes the threats.',
                 },
-                comment: '角の交換になれば、後手のねらいは二つとも消えます。飛車はもう８筋にいるので、次は▲８四歩から攻めます。',
+                comment: '角の交換になれば、後手の狙いは二つとも消えます。飛車はもう８筋にいるので、次は▲８四歩から攻めます。',
                 commentEn: 'If the bishops are traded, both threats are gone. The rook is already on the eighth file, so ▲8四歩 is the next attack.',
               },
             ],

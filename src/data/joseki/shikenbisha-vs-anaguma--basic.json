@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-anaguma--basic",
- "title": "四間飛車と穴熊：囲いの途中で４五歩を比べる",
- "titleEn": "Fourth File Rook versus Anaguma: Consider △4五歩 during Construction",
+ "title": "四間飛車対穴熊：ふたが閉まる前に攻めの形を作る",
+ "titleEn": "Fourth File Rook vs Anaguma: Get Ready While They Build",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "ibisha",
  "mySide": "gote",
@@ -15,7 +15,7 @@
    "en": "When their king heads for the corner, remember the order: lance, king, then silver. See which step they are on, and you know how many moves remain before the lid closes."
   },
   {
-   "ja": "相手が囲いに一手使ったら、こちらは攻め駒を一枚前へ出します。固さでは追いつけないので、使える桂や銀の数で差をつけます。",
+   "ja": "相手が囲いに一手使ったら、こちらは攻め駒を一枚前へ出します。堅さでは追いつけないので、使える桂や銀の数で差をつけます。",
    "en": "Each time they spend a move on the castle, bring one attacker forward. You will not match their castle, so build your lead in active knights and silvers."
   },
   {
@@ -224,8 +224,8 @@
                                                                          "kind": "main",
                                                                          "note": "△７四歩で７三を空け、８一の桂が跳ねる場所を作ります。",
                                                                          "noteEn": "△7四歩 clears 7c for the knight on 8a.",
-                                                                         "ask": "先手の玉は隅へ向かっています。左の桂を攻めに使えるよう、通り道を作る手はどれですか？",
-                                                                         "askEn": "Sente’s king is heading for the corner. Which move makes way for your left knight to join the attack?",
+                                                                         "ask": "先手の玉は隅へ向かっています。右の桂を攻めに使えるよう、通り道を作る手はどれですか？",
+                                                                         "askEn": "Sente’s king is heading for the corner. Which move makes way for your right knight to join the attack?",
                                                                          "child": {
                                                                           "id": "nb0b0b0_6",
                                                                           "sfen": "lnkg3nl/2s1gr3/pp2psbpp/2pp1pp2/7P1/2PPP4/PPB1SPP1P/1K2G2R1/LNSG3NL b - 1",
@@ -423,6 +423,7 @@
                                                                                        {
                                                                                         "usi": "4g4f",
                                                                                         "kind": "alt",
+                                                                                        "slip": true,
                                                                                         "note": "▲４六歩と、伸びてきた歩にぶつけてきました。ふたはまだ開いたままです。",
                                                                                         "noteEn": "▲4六歩 meets the advanced pawn. The lid is still open.",
                                                                                         "child": {
@@ -562,6 +563,7 @@
                                                                                                    {
                                                                                                     "usi": "2h3h",
                                                                                                     "kind": "main",
+                                                                                                    "slip": true,
                                                                                                     "note": "▲３八飛と、飛車も３筋へ移ってきました。２筋を守る駒がいなくなりました。",
                                                                                                     "noteEn": "▲3八飛 shifts the rook to the third file and leaves the second file unguarded.",
                                                                                                     "child": {
@@ -678,8 +680,8 @@
                                                              "kind": "main",
                                                              "note": "△同銀と、銀で取り返します。桂が２一に残るので、１一の香と２二の空き場所を守れます。",
                                                              "noteEn": "△同銀 recaptures with the silver. The knight stays on 2a, so the corner around 1a and 2b stays covered.",
-                                                             "ask": "角を取り返せる駒は二つあります。右の隅に空き場所を作らない取り方はどちらですか？",
-                                                             "askEn": "Two pieces can take back. Which one leaves no hole in your right corner?",
+                                                             "ask": "角を取り返せる駒は二つあります。左の隅に空き場所を作らない取り方はどちらですか？",
+                                                             "askEn": "Two pieces can take back. Which one leaves no hole in your left corner?",
                                                              "child": {
                                                               "id": "nb0b0b1b0_0",
                                                               "sfen": "lnkg1g1nl/2s2r3/ppppp1spp/6p2/5p1P1/2P1P4/PP1P1PP1P/2K1GS1R1/LNSG3NL b Bb 1",
@@ -702,7 +704,7 @@
                                                                     "id": "nb0b0b1b0_2",
                                                                     "sfen": "lnkg1g1nl/2s2r3/pp1pp1spp/2p3p2/5p1P1/2P1P4/PP1PSPP1P/2K1G2R1/LNSG3NL b Bb 1",
                                                                     "branches": [],
-                                                                    "comment": "角交換型の戦いになりました。お互いに角を持っているので、駒を動かした後にできる空き場所へ角を打たれないかを毎回確かめます。",
+                                                                    "comment": "角交換型の戦いになりました。おたがいに角を持っているので、駒を動かした後にできる空き場所へ角を打たれないかを毎回確かめます。",
                                                                     "commentEn": "Both sides now hold a bishop. After every move, check whether it leaves an empty spot where a bishop could be dropped."
                                                                    }
                                                                   }
@@ -715,8 +717,8 @@
                                                             {
                                                              "usi": "2a3c",
                                                              "kind": "deviation",
-                                                             "punishNote": "桂で取り返すと、桂のいた２一が空いて右の隅が手薄になります。▲２二角と打たれ、１一の香を取りながら角が強い「馬」に成ります。銀で取れば防げました。",
-                                                             "punishNoteEn": "Recapturing with the knight empties 2a and leaves the right corner thin. After ▲2二角 the bishop takes the lance on 1a and becomes a horse. Recapturing with the silver avoids this.",
+                                                             "punishNote": "桂で取り返すと、桂のいた２一が空いて左の隅が手薄になります。▲２二角と打たれ、１一の香を取りながら角が強い「馬」に成ります。銀で取れば防げました。",
+                                                             "punishNoteEn": "Taking back with the knight empties 2a and leaves the left corner thin. After ▲2二角 the bishop takes the lance on 1a and becomes a horse. Taking back with the silver avoids this.",
                                                              "child": {
                                                               "id": "nb0b0b1b1_0",
                                                               "sfen": "lnkg1g2l/2s2rs2/ppppp1npp/6p2/5p1P1/2P1P4/PP1P1PP1P/2K1GS1R1/LNSG3NL b Bb 1",
@@ -827,7 +829,8 @@
                      {
                       "usi": "2e2d",
                       "kind": "alt",
-                      "note": "▲２四歩とすぐにぶつけてきました。歩を交換して、飛車を前へ出すねらいです。",
+                      "slip": true,
+                      "note": "▲２四歩とすぐにぶつけてきました。歩を交換して、飛車を前へ出す狙いです。",
                       "noteEn": "▲2四歩 strikes at once, hoping to trade pawns and bring the rook out.",
                       "child": {
                        "id": "nb0b1_0",
@@ -845,6 +848,7 @@
                            {
                             "usi": "2h2d",
                             "kind": "main",
+                            "slip": true,
                             "note": "▲同飛は、角の利きを見落とした手です。",
                             "noteEn": "▲同飛 overlooks the bishop.",
                             "child": {

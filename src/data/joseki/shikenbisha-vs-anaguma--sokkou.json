@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-anaguma--sokkou",
- "title": "四間飛車の速攻：３九玉から４筋へ向かう",
- "titleEn": "Fourth File Rook Rapid Attack: From King 3i toward the Fourth File",
+ "title": "四間飛車の速攻：穴熊が完成する前に４筋から攻める",
+ "titleEn": "Fourth File Rook Rapid Attack: Strike Before the Anaguma Is Done",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "ibisha",
  "mySide": "sente",
@@ -11,7 +11,7 @@
  "goalLabel": "穴熊の完成前に４筋から攻める",
  "ideas": [
   {
-   "ja": "桂で追われた相手の角は、端の近くへ逃げながら、こちらの玉の近くへ利きを通してきます。追い払って安心せず、新しい斜線の先を自陣までたどります。",
+   "ja": "桂で追われた相手の角は、端の近くへ逃げながら、こちらの玉の近くへ利きを通してきます。追い払って安心せず、新しい斜めの線の先を自陣までたどります。",
    "en": "When your knight chases their bishop to the side, its new line may run close to your king. Do not relax after driving it off; follow the diagonal all the way into your camp."
   },
   {
@@ -23,7 +23,7 @@
    "en": "When your advanced knight is attacked, it cannot go back, so look for a trade with check. They have to answer the check, and you pocket a knight without losing the initiative."
   },
   {
-   "ja": "飛車の筋と角の斜線が一つのマスで交わっていたら、飛車を切る手を考えます。相手が角で取り返すとこちらの角も取り返せるので、交換の最後まで数えて決めます。",
+   "ja": "飛車の筋と角の斜めの線が一つのマスで交わっていたら、飛車を切る手を考えます。相手が角で取り返すとこちらの角も取り返せるので、交換の最後まで数えて決めます。",
    "en": "When your rook’s file and your bishop’s diagonal meet on one square, consider giving up the rook there. If their bishop recaptures, yours takes it, so count the exchange to its end before deciding."
   }
  ],
@@ -31,7 +31,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七へ成り込む斜線を、攻める前に必ず確かめてください。",
+  "comment": "後手が玉を隅へ運んで穴熊に囲う前に、右桂と４筋の飛車で先に攻める四間飛車の速攻です。自分の玉は３九で止め、囲いに使う手数を攻めに回します。その代わり守りは薄いので、後手の角が２四から５七へ成り込む斜めの線を、攻める前に必ず確かめてください。",
   "commentEn": "This Fourth File Rook attacks with the right knight and a rook on the fourth file before Gote can finish an Anaguma in the corner. Sente’s king stops on 3i, and the saved moves go into the attack. The defense is thin in return, so before each attacking move check whether Gote’s bishop can break in from 2d toward 5g.",
   "branches": [
    {
@@ -254,7 +254,7 @@
                                                                               {
                                                                                "usi": "3c2d",
                                                                                "kind": "main",
-                                                                               "note": "△２四角と逃げ、逆に４六の歩を狙います。３五、４六、５七と続く斜線が、先手陣への通り道です。",
+                                                                               "note": "△２四角と逃げ、逆に４六の歩を狙います。３五、４六、５七と続く斜めの線が、先手陣への通り道です。",
                                                                                "noteEn": "△2四角 escapes and attacks the pawn on 4f. The line through 3e, 4f and 5g leads into Sente’s camp.",
                                                                                "child": {
                                                                                 "id": "nb0_2",
@@ -281,7 +281,7 @@
                                                                                        {
                                                                                         "usi": "7i6h",
                                                                                         "kind": "main",
-                                                                                        "note": "▲６八銀で５七を守ります。▲４五歩と突いて斜線が開いても、角の成り込みを銀で取り返せます。",
+                                                                                        "note": "▲６八銀で５七を守ります。▲４五歩と突いて斜めの線が開いても、角の成り込みを銀で取り返せます。",
                                                                                         "noteEn": "▲6八銀 guards 5g. Even if ▲4五歩 opens the line, the silver can capture a bishop that promotes there.",
                                                                                         "ask": "４筋の歩を突くと、後手の角の道が開きます。その先の自陣を見て、まだ使っていない駒で先に備えてください。",
                                                                                         "askEn": "Pushing your fourth-file pawn opens the line of Gote’s bishop. See where it leads in your camp, and prepare with a piece you have not used yet.",
@@ -397,6 +397,7 @@
                                                                                           {
                                                                                            "usi": "9c9d",
                                                                                            "kind": "alt",
+                                                                                           "slip": true,
                                                                                            "note": "△９四歩と別の場所の歩を突きました。４筋の備えをしない、一手の休みです。",
                                                                                            "noteEn": "△9四歩 pushes a pawn elsewhere. It does nothing about the fourth file.",
                                                                                            "child": {
@@ -417,6 +418,7 @@
                                                                                                 {
                                                                                                  "usi": "2d5g+",
                                                                                                  "kind": "main",
+                                                                                                 "slip": true,
                                                                                                  "note": "△５七角成は歩を取って馬を作りますが、６八の銀が見張っている場所です。",
                                                                                                  "noteEn": "△5七角成 takes a pawn and makes a horse, but the silver on 6h guards that square.",
                                                                                                  "child": {
@@ -444,6 +446,7 @@
                                                                                                 {
                                                                                                  "usi": "2a3c",
                                                                                                  "kind": "alt",
+                                                                                                 "slip": true,
                                                                                                  "note": "△３三桂と、２五の桂に当ててきました。",
                                                                                                  "noteEn": "△3三桂 attacks the knight on 2e.",
                                                                                                  "child": {
@@ -504,7 +507,7 @@
                                                                                                                   {
                                                                                                                    "usi": "3c4d",
                                                                                                                    "kind": "main",
-                                                                                                                   "note": "△同角で飛車を取られました。角は先手の角の斜線上に出ています。",
+                                                                                                                   "note": "△同角で飛車を取られました。角は先手の角の斜めの線上に出ています。",
                                                                                                                    "noteEn": "△同角 takes the rook and puts the bishop on the diagonal of Sente’s bishop.",
                                                                                                                    "child": {
                                                                                                                     "id": "nb0b0b1b0b1b0_1",
@@ -654,6 +657,7 @@
                                                                         {
                                                                          "usi": "4d4e",
                                                                          "kind": "alt",
+                                                                         "slip": true,
                                                                          "note": "△４五歩。角の道を開けて反発してきましたが、そこは桂が跳べる場所です。",
                                                                          "noteEn": "△4五歩 hits back by opening the bishop line, but the knight can jump to that square.",
                                                                          "child": {
@@ -674,6 +678,7 @@
                                                                               {
                                                                                "usi": "6a5b",
                                                                                "kind": "main",
+                                                                               "slip": true,
                                                                                "note": "△５二金右と銀を守りました。角のほうは、狙われたままです。",
                                                                                "noteEn": "△5二金右 protects the silver. The bishop is still under attack.",
                                                                                "child": {

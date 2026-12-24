@@ -1,7 +1,7 @@
 {
  "id": "tateishi--gote",
- "title": "後手立石流：３筋へ浮く条件",
- "titleEn": "Gote Tateishi Style: When the Rook Can Shift to the Third File",
+ "title": "後手立石流：待ってから飛車を横へ回す",
+ "titleEn": "Gote Tateishi Style: Wait, Then Slide the Rook Sideways",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "ibisha",
  "mySide": "gote",
@@ -32,7 +32,7 @@
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
   "comment": "「立石流」は、飛車を４四まで前へ出して、縦にも横にも使う作戦です。これを「飛車を浮かせる」と言います。まず４筋の歩を進めて飛車の居場所を作り、次に３筋の歩をぶつけます。３四が空けば、飛車が横へすべり込めます。ただし、先手の歩が３四をにらんでいる間は動けません。いつ回り、いつ待つかを見分けましょう。",
-  "commentEn": "In the Tateishi Style, Gote “floats” the rook: it comes forward to 4d and works both up the board and sideways. First the fourth-file pawn advances to make room, then the third-file pawn makes contact. Once 3d is free, the rook can slide over. But while a Sente pawn covers 3d, the rook has to stay. Learn when to swing and when to wait.",
+  "commentEn": "In the Tateishi style, Gote “floats” the rook: it comes forward to 4d and works both up the board and sideways. First the fourth-file pawn advances to make room, then the third-file pawn makes contact. Once 3d is free, the rook can slide over. But while a Sente pawn covers 3d, the rook has to stay. Learn when to swing and when to wait.",
   "branches": [
    {
     "usi": "7g7f",
@@ -328,6 +328,7 @@
                                                                                  {
                                                                                   "usi": "3e3d",
                                                                                   "kind": "alt",
+                                                                                  "slip": true,
                                                                                   "note": "▲３四歩。飛車の行き先に、先手から歩を進めてきました。",
                                                                                   "noteEn": "▲3四歩 pushes a pawn onto the very square the rook wanted.",
                                                                                   "child": {
@@ -419,6 +420,7 @@
                                              {
                                               "usi": "2e2d",
                                               "kind": "alt",
+                                              "slip": true,
                                               "note": "▲２四歩。飛車を前へ出そうと、急いで歩をぶつけてきました。",
                                               "noteEn": "▲2四歩 is in a hurry to bring the rook out.",
                                               "child": {
@@ -477,7 +479,7 @@
                                                        "kind": "main",
                                                        "note": "△７四飛。横へ大きく逃げながら、７六の歩を狙います。この歩を守る駒はいません。",
                                                        "noteEn": "△7四飛 swings all the way across and aims at the pawn on 7f. Nothing protects that pawn.",
-                                                       "ask": "歩を打たれて、強い駒が狙われました。同じ横の列で、守りのいない歩を狙える場所を探してください。",
+                                                       "ask": "歩を打たれて、強い駒が狙われました。同じ段で、守りのいない歩を狙える場所を探してください。",
                                                        "askEn": "A dropped pawn attacks your strong piece. Look along the same rank for a square that aims at an unguarded pawn.",
                                                        "child": {
                                                         "id": "nb0b0b0b0b0b1b0b1_1",
@@ -556,6 +558,7 @@
                                        {
                                         "usi": "5i6h",
                                         "kind": "alt",
+                                        "slip": true,
                                         "note": "▲６八玉。玉を囲う手ですが、３筋では歩がぶつかったままです。",
                                         "noteEn": "▲6八玉 is a castle move, but the pawns on the third file are still in contact.",
                                         "child": {
@@ -615,6 +618,7 @@
                                  {
                                   "usi": "3f3e",
                                   "kind": "alt",
+                                  "slip": true,
                                   "note": "▲３五歩。後手が３五へ来る前に、先手からぶつけてきました。でも、この歩を守る駒はいません。",
                                   "noteEn": "▲3五歩 makes contact before Gote can, but nothing supports this pawn.",
                                   "child": {
@@ -788,6 +792,7 @@
                {
                 "usi": "4d8h",
                 "kind": "main",
+                "slip": true,
                 "note": "▲８八角と、元の場所へ逃げました。",
                 "noteEn": "▲8八角 goes back home.",
                 "child": {

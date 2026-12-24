@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-nakabisha--anaguma',
-  title: '中飛車への居飛車穴熊：入口を空けて金銀を寄せる',
-  titleEn: 'Static Rook Anaguma against Central Rook: Clear the Corner and Add Guards',
+  title: '中飛車への居飛車穴熊：玉は隅へ、銀一枚は攻めへ',
+  titleEn: 'Static Rook Anaguma vs Central Rook: King in the Corner, One Silver Attacks',
   myStrategy: 'ibisha',
   opponentStrategy: 'nakabisha',
   mySide: 'sente',
@@ -191,7 +191,7 @@ export default {
                       0: '△４五歩。角の道を開けながら、４六の銀に当ててきました。',
                       1: '▲３三角成と先に交換します。角を取られる前に取る形です。',
                       2: '△同桂と取り返しました。',
-                      3: '▲５七銀と引いて、銀を助けます。玉の近くへ戻るので、守りも固くなります。',
+                      3: '▲５七銀と引いて、銀を助けます。玉の近くへ戻るので、守りも堅くなります。',
                       4: '△同歩と、３五の歩を取りました。',
                       5: '▲４一角。５二の飛車と３二の金に同時に当たっています。',
                       6: '△３六歩と攻め合いに来ました。',
@@ -288,11 +288,12 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [3],
         moves: '2e2d 2c2d 2h2d P*2c 2d2c+',
         notes: {
           0: '▲２四歩とぶつけます。後手は２三を守る駒がまだいないので、囲う前でも攻められます。',
           1: '△同歩と取りました。',
-          2: '▲同飛と取り返します。歩が一枚手に入り、次は２三へ成り込む手をねらっています。',
+          2: '▲同飛と取り返します。歩が一枚手に入り、次は２三へ成り込む手を狙っています。',
           3: '△２三歩は失敗です。この歩を守る駒がいません。',
           4: '▲同飛成で歩を取り、龍（成った飛車）を作ります。２二の角にも当たっています。',
         },

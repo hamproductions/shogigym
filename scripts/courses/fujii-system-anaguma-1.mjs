@@ -1,7 +1,7 @@
 export default {
   id: 'fujii-system--anaguma-1',
-  title: '藤井システム対穴熊：８筋の浮き飛車を受ける',
-  titleEn: 'Fujii System vs Anaguma: Meet the Floating Rook',
+  title: '藤井システム対穴熊：浮いた飛車から８筋を守る',
+  titleEn: 'Fujii System vs Anaguma: Hold the Eighth File against a Floating Rook',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha-anaguma',
   mySide: 'sente',
@@ -212,6 +212,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '8b8f 7g8f P*8h 8i7g',
         notes: {
           0: '△同飛と、飛車で歩を取り返してきました。８六には角が利いています。',

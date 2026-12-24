@@ -1,13 +1,13 @@
 {
  "id": "shikenbisha-vs-ibisha--kakukoukan",
- "title": "角交換四間飛車：交換後の守備と銀の通路",
- "titleEn": "Bishop-Exchange Fourth File Rook: Defenders and Silver Routes",
+ "title": "角交換四間飛車：すき間を埋めてから左の銀を出す",
+ "titleEn": "Bishop-Exchange Fourth File Rook: Close the Gaps, Then Send the Silver",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "ibisha",
  "mySide": "sente",
  "userSide": "sente",
  "source": "角交換四間飛車の標準的な駒組みを題材に、候補手を新ペタショック定跡（MIT）と照合し、合法手・エンジンで検証した独自の比較教材。日々頓死の記事 https://hibitonshi.com/kakukoukan-shiken/ は戦法の概念を確認する参考資料で、記事の図・分岐構成・文章は使用していない。",
- "goalFormation": "先手は玉を２八、銀を３八、金を５八と７八に置いて、角を打ち込まれる隙を減らした。６筋の歩を交換してから飛車を６九へ引き、左の銀が６六まで安全に出ている。お互いに角を持ったまま、次の戦いに備えている。",
+ "goalFormation": "先手は玉を２八、銀を３八、金を５八と７八に置いて、角を打ち込まれる隙を減らした。６筋の歩を交換してから飛車を６九へ引き、左の銀が６六まで安全に出ている。おたがいに角を持ったまま、次の戦いに備えている。",
  "goalLabel": "隙を埋めて、左の銀を６六へ出す",
  "ideas": [
   {
@@ -31,7 +31,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。お互いに角を持つと、駒の間の空いたマスが角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。",
+  "comment": "四間飛車は、飛車を左から４筋目に置く戦法です。ここでは角の道を開けたまま飛車を動かし、自分から角を交換します。おたがいに角を持つと、駒の間の空いたマスが角を打ち込まれる場所になります。左の銀と金でその隙間を埋め、相手が先に隙を見せたら、すぐに角を打ちます。",
   "commentEn": "Fourth File Rook puts the rook on the fourth file from the left. In this version Sente leaves the bishop’s diagonal open and starts the bishop trade. With a bishop in each hand, every empty square between the pieces is a landing spot. Sente closes those gaps with the left silver and gold, and drops the bishop as soon as Gote leaves a gap first.",
   "branches": [
    {
@@ -430,6 +430,7 @@
                                                                                           {
                                                                                            "usi": "7c7d",
                                                                                            "kind": "alt",
+                                                                                           "slip": true,
                                                                                            "note": "△７四歩。ぶつけられた歩には触れず、７筋の歩を進めました。",
                                                                                            "noteEn": "△7四歩 ignores the contact and advances on the seventh file.",
                                                                                            "child": {
@@ -450,6 +451,7 @@
                                                                                                 {
                                                                                                  "usi": "5c6d",
                                                                                                  "kind": "main",
+                                                                                                 "slip": true,
                                                                                                  "note": "△同銀。銀で取り返したつもりですが、飛車の道の上に出てしまいました。",
                                                                                                  "noteEn": "△同銀 takes back, but steps right into the rook’s path.",
                                                                                                  "child": {
@@ -568,6 +570,7 @@
                               {
                                "usi": "8e8f",
                                "kind": "alt",
+                               "slip": true,
                                "note": "△８六歩。玉を動かさないまま、急いで８筋の歩をぶつけてきました。",
                                "noteEn": "△8六歩 rushes into contact on the eighth file without moving the king first.",
                                "child": {

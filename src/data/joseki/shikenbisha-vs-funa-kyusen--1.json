@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-funa-kyusen--1",
- "title": "四間飛車対舟囲い急戦：５筋の歩を銀で取り返す",
- "titleEn": "Fourth-File Rook vs Boat Quick Attack: Recapture on the Fifth File",
+ "title": "四間飛車対舟囲い急戦：相手が開けた８筋で反撃する",
+ "titleEn": "Fourth File Rook vs Boat Castle Rapid Attack: Hit Back on the File They Opened",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "funa-kyusen",
  "mySide": "sente",
@@ -32,7 +32,7 @@
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
   "comment": "相手は玉を簡単に囲い、銀をどんどん前へ出して早く攻めてきます。玉を小さく囲うこの形を「舟囲い」といいます。先手は飛車を左へ回し、玉を右に囲って待ちます。相手の銀が角の斜めの線に入った時が反撃の合図です。最後は、相手が開いた８筋を逆に使って攻めます。",
-  "commentEn": "Gote builds a small, quick castle called the Boat Castle and sends a silver forward at once. Sente swings the rook to the left, castles on the right and waits. When Gote’s silver steps onto the diagonal of Sente’s bishop, it is time to hit back. In the end Sente turns the file that Gote opened into a road for a counterattack.",
+  "commentEn": "Gote builds a small, quick castle called the Boat castle and sends a silver forward at once. Sente swings the rook to the left, castles on the right and waits. When Gote’s silver steps onto the diagonal of Sente’s bishop, it is time to hit back. In the end Sente turns the file that Gote opened into a road for a counterattack.",
   "branches": [
    {
     "usi": "7g7f",
@@ -129,7 +129,7 @@
                                      "usi": "4b3b",
                                      "kind": "main",
                                      "note": "△３二玉まで寄っただけの舟囲いは、手数が短い代わりに横からの攻めに弱い囲いです。",
-                                     "noteEn": "△3二玉 heads for the Boat Castle, which is quick to build but weak against attacks along the ranks.",
+                                     "noteEn": "△3二玉 heads for the Boat castle, which is quick to build but weak against attacks along the ranks.",
                                      "child": {
                                       "id": "nb0_4",
                                       "sfen": "ln1g1gsnl/1r1s2kb1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/2SR1K3/LN1G1GSNL b - 1",
@@ -209,7 +209,7 @@
                                                                 "kind": "main",
                                                                 "note": "▲６五歩で７七の角が４四の銀に当たります。銀が動けば、今度は２二の角まで届きます。",
                                                                 "noteEn": "▲6五歩 lets the bishop on 7g attack the silver on 4d. If that silver moves away, the line reaches the bishop on 2b.",
-                                                                "ask": "後手の銀が、こちらの角の斜線上に入りました。その斜線を開いて圧力をかける手はどれですか？",
+                                                                "ask": "後手の銀が、こちらの角の斜めの線上に入りました。その斜めの線を開いて圧力をかける手はどれですか？",
                                                                 "askEn": "Gote’s silver has stepped onto your bishop’s diagonal. Which move opens that line and puts pressure on it?",
                                                                 "child": {
                                                                  "id": "nb0_13",
@@ -227,9 +227,9 @@
                                                                      {
                                                                       "usi": "5g5f",
                                                                       "kind": "main",
-                                                                      "note": "▲５六歩とぶつけます。５五の歩がいなくなれば、角の斜線がまた４四まで通ります。",
+                                                                      "note": "▲５六歩とぶつけます。５五の歩がいなくなれば、角の斜めの線がまた４四まで通ります。",
                                                                       "noteEn": "▲5六歩 challenges the pawn. If it leaves 5e, the bishop’s line to 4d opens again.",
-                                                                      "ask": "後手は歩で角の斜線を止めました。その歩に働きかけて、もう一度争点を作る手はどれですか？",
+                                                                      "ask": "後手は歩で角の斜めの線を止めました。その歩に、こちらの歩をぶつける手はどれですか？",
                                                                       "askEn": "Gote has blocked your bishop with a pawn. Which move challenges that pawn and reopens the question?",
                                                                       "child": {
                                                                        "id": "nb0_15",
@@ -357,6 +357,7 @@
                                                                                     {
                                                                                      "usi": "8b8f",
                                                                                      "kind": "alt",
+                                                                                     "slip": true,
                                                                                      "note": "△同飛と歩を取りました。８六には、７七の角がずっと利いています。",
                                                                                      "noteEn": "△同飛 takes the pawn, but the bishop on 7g has been covering 8f all along.",
                                                                                      "child": {
@@ -467,6 +468,7 @@
                                                                               {
                                                                                "usi": "4d5e",
                                                                                "kind": "alt",
+                                                                               "slip": true,
                                                                                "note": "△５五銀。角から逃げながらぶつけてきました。でも５五には、先手の銀と角が両方届いています。",
                                                                                "noteEn": "△5五銀 escapes from the bishop and attacks, but Sente’s silver and bishop both reach 5e.",
                                                                                "child": {
@@ -645,6 +647,7 @@
                               {
                                "usi": "8b8f",
                                "kind": "main",
+                               "slip": true,
                                "note": "△同飛と歩を取り返しました。でもそこは、７七の角が届くマスです。",
                                "noteEn": "△同飛 takes the pawn back, but the bishop on 7g reaches that square.",
                                "child": {

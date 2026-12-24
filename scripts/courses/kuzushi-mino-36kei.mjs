@@ -155,6 +155,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7h6g 6f5h+ 4i5h 3a3b',
             asks: {
               1: '角が一つ前へ逃げ、金を守る利きも増えました。それでも得になる取り方はどれですか？',
@@ -181,13 +182,14 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '5h4h 6f7h+ 6h7h 3a3b',
             asks: {
               1: '金が玉の近くへ逃げ、もう一方が残りました。大駒を取ってください。',
               3: '角を手に入れました。今度は、渡した桂で自分が同じことをされないように守ってください。',
             },
             asksEn: {
-              1: 'The gold moved closer to the king and left the other target. Capture the major piece.',
+              1: 'The gold moved closer to the king and left the other target. Capture the big piece.',
               3: 'You have won a bishop. Now make sure the knight you gave away cannot fork you in return.',
             },
             notes: {
@@ -207,6 +209,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '6h6f 7e6f N*4c 5a6b 4c3a+ 2b3a 7h3d 4a3b',
             asks: {
               1: '桂が飛車に取られました。最初に桂を支えていた駒の出番です。',
@@ -246,6 +249,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7g7f 6f7h+ 7i7h 7e8d',
             asks: {
               1: '狙いを無視して、銀に当ててきました。どちらを先に取るのがいちばん得ですか？',

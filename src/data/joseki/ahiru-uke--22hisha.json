@@ -15,8 +15,8 @@
    "en": "When their big piece floats forward, look for something that can chase it. While it runs, you gain a move for your own attack."
   },
   {
-   "ja": "同じ筋に相手の駒が二枚並んでいたら、香や飛車で前の駒をねらいます。前が逃げると、後ろの駒が取れます。",
-   "en": "When two of their pieces stand in one column, aim a lance or rook at the front one. If it runs, you take the one behind it."
+   "ja": "同じ筋に相手の駒が二枚並んでいたら、香や飛車で前の駒を狙います。前が逃げると、後ろの駒が取れます。",
+   "en": "When two of their pieces stand on one file, aim a lance or rook at the front one. If it runs, you take the one behind it."
   },
   {
    "ja": "変わった形に出会っても、急いで攻めません。玉を寄せて駒を守り合う形にすると、相手の形の弱い所が見えてきます。",
@@ -27,7 +27,7 @@
  "root": {
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
-  "comment": "アヒル戦法は、飛車を２六に浮かせ、角を９七へ出し、金と銀を左右に広げる指し方です。鳥のアヒルに形が似ています。大駒の打ち込みには強い形ですが、浮いた飛車と端に出た角がねらわれやすくなります。あなたは後手で、落ち着いて駒を組んでから、その二枚を追います。必ず勝てる手順ではありません。本線では先手が途中で間違えるので、どの手が間違いだったかも見ておきましょう。",
+  "comment": "アヒル戦法は、飛車を２六に浮かせ、角を９七へ出し、金と銀を左右に広げる指し方です。鳥のアヒルに形が似ています。大駒の打ち込みには強い形ですが、浮いた飛車と端に出た角が狙われやすくなります。あなたは後手で、落ち着いて駒を組んでから、その二枚を追います。必ず勝てる手順ではありません。本線では先手が途中で間違えるので、どの手が間違いだったかも見ておきましょう。",
   "commentEn": "The Duck floats the rook on 2f, brings the bishop out to 9g and spreads golds and silvers to both sides, so the shape looks like a duck. It leaves few holes for dropped pieces, but the floating rook and the bishop on the edge are easy targets. You play Gote: develop calmly first, then go after those two. It does not win by force. In the main line Sente goes wrong on the way, so notice which moves were the mistakes.",
   "branches": [
    {
@@ -195,7 +195,7 @@
                                                          {
                                                           "usi": "6i7i",
                                                           "kind": "main",
-                                                          "note": "▲７九金で、金と銀が左右に開きました。アヒルの形が完成です。ただし、▲８八角と戻すほうがよい手でした。端に残った角がねらえます。",
+                                                          "note": "▲７九金で、金と銀が左右に開きました。アヒルの形が完成です。ただし、▲８八角と戻すほうがよい手でした。端に残った角が狙えます。",
                                                           "noteEn": "▲7九金 completes the shape, with golds and silvers spread to both sides. Going back with ▲8八角 was better: the bishop left on the edge is a target.",
                                                           "child": {
                                                            "id": "nb0b0_12",
@@ -225,9 +225,9 @@
                                                                    "usi": "9d9e",
                                                                    "kind": "main",
                                                                    "note": "△９五歩とぶつけます。９筋では、相手の角と香が縦に並んでいます。",
-                                                                   "noteEn": "△9五歩 makes contact. On the ninth file, Sente’s bishop and lance stand in one column.",
+                                                                   "noteEn": "△9五歩 makes contact. On the ninth file, Sente’s bishop and lance stand one behind the other.",
                                                                    "ask": "飛車は帰りました。今度は反対側で、角と香が縦に並んでいる筋を開いてください。",
-                                                                   "askEn": "The rook has gone home. On the other side, a bishop and a lance stand in one column. Open that file.",
+                                                                   "askEn": "The rook has gone home. On the other side, a bishop and a lance stand on one file. Open that file.",
                                                                    "child": {
                                                                     "id": "nb0b0b0_1",
                                                                     "sfen": "ln1g3nl/1sk1gs1r1/1ppppp1pp/5bp2/p6P1/P8/BPPPPPP1P/3SKS1R1/LNG3GNL b - 1",
@@ -253,6 +253,7 @@
                                                                            {
                                                                             "usi": "9g8f",
                                                                             "kind": "main",
+                                                                            "slip": true,
                                                                             "note": "▲８六角と逃げましたが、これが大きな間違いです。９九の香の前に、駒がいなくなりました。▲４六歩と、後手の角を追い返すほうが粘れました。",
                                                                             "noteEn": "▲8六角 escapes, and that is the big mistake: nothing stands in front of the lance on 9i any more. Chasing Gote’s bishop with ▲4六歩 would have held out longer.",
                                                                             "child": {
@@ -284,7 +285,7 @@
                                                                                      "kind": "main",
                                                                                      "note": "△２六香と、取った香を飛車の前に打ちます。４四の角が支えています。",
                                                                                      "noteEn": "△2六香 is dropped in front of the rook, protected by the bishop on 4d.",
-                                                                                     "ask": "取ったばかりの駒は、まっすぐ遠くまで進めます。４四の角が支えるマスで、相手の飛車をねらってください。",
+                                                                                     "ask": "取ったばかりの駒は、まっすぐ遠くまで進めます。４四の角が支えるマスで、相手の飛車を狙ってください。",
                                                                                      "askEn": "The piece you have just won runs straight ahead as far as it likes. Aim it at their rook from a square your bishop on 4d protects.",
                                                                                      "child": {
                                                                                       "id": "nb0b0b0b0b0b0_2",
@@ -320,10 +321,10 @@
                                                                                                 {
                                                                                                  "usi": "R*9f",
                                                                                                  "kind": "main",
-                                                                                                 "note": "△９六飛と、香と桂の間に打ちます。手前の香と奥の桂を、同時にねらいます。",
+                                                                                                 "note": "△９六飛と、香と桂の間に打ちます。手前の香と奥の桂を、同時に狙います。",
                                                                                                  "noteEn": "△9六飛 lands between the lance and the knight and attacks both.",
                                                                                                  "ask": "香と桂が同じ筋に並び、間が一マス空いています。手に入れた駒を使ってください。",
-                                                                                                 "askEn": "Their lance and knight stand in one column with one empty square between them. Use what you have won.",
+                                                                                                 "askEn": "Their lance and knight stand on one file with one empty square between them. Use what you have won.",
                                                                                                  "child": {
                                                                                                   "id": "nb0b0b0b0b0b0_6",
                                                                                                   "sfen": "1n1g3nl/1sk1gs1r1/1ppppp1pp/6p2/L6P1/rB5b1/NPPPPPP1P/3SKS3/+l1G3GNL b Pp 1",
@@ -470,7 +471,7 @@
                                                                {
                                                                 "usi": "2f3f",
                                                                 "kind": "alt",
-                                                                "note": "▲３六飛と、３四の歩をねらって横へ逃げました。",
+                                                                "note": "▲３六飛と、３四の歩を狙って横へ逃げました。",
                                                                 "noteEn": "▲3六飛 moves sideways and aims at the pawn on 3d.",
                                                                 "child": {
                                                                  "id": "nb0b0b1_0",
@@ -481,7 +482,7 @@
                                                                    "kind": "main",
                                                                    "note": "△２四歩とぶつけます。飛車がいなくなった２筋を、こちらの飛車で攻めます。",
                                                                    "noteEn": "△2四歩 makes contact on the file the rook has just left.",
-                                                                   "ask": "歩をねらわれましたが、相手の飛車がいた筋は空きました。守るより攻めてください。",
+                                                                   "ask": "歩を狙われましたが、相手の飛車がいた筋は空きました。守るより攻めてください。",
                                                                    "askEn": "They aim at a pawn, but the file their rook stood on is empty. Attack instead of defending.",
                                                                    "child": {
                                                                     "id": "nb0b0b1_1",
@@ -490,7 +491,7 @@
                                                                      {
                                                                       "usi": "3f3d",
                                                                       "kind": "main",
-                                                                      "note": "▲３四飛と歩を取りました。３二へ成り込むねらいもあります。",
+                                                                      "note": "▲３四飛と歩を取りました。３二へ成り込む狙いもあります。",
                                                                       "noteEn": "▲3四飛 takes a pawn and also looks at promoting on 3b.",
                                                                       "child": {
                                                                        "id": "nb0b0b1b0_0",
@@ -626,7 +627,8 @@
                                                                      {
                                                                       "usi": "2e2d",
                                                                       "kind": "alt",
-                                                                      "note": "▲同歩と応じましたが、これは間違いです。後手の飛車に２筋の道を開けてしまいました。▲３四飛と横の歩をねらうほうが、まだ戦えました。",
+                                                                      "slip": true,
+                                                                      "note": "▲同歩と応じましたが、これは間違いです。後手の飛車に２筋の道を開けてしまいました。▲３四飛と横の歩を狙うほうが、まだ戦えました。",
                                                                       "noteEn": "▲同歩 takes the pawn, and that is a mistake: it lets Gote’s rook out. ▲3四飛 was the better choice.",
                                                                       "child": {
                                                                        "id": "nb0b0b1b1_0",
@@ -749,6 +751,7 @@
                      {
                       "usi": "2f3f",
                       "kind": "alt",
+                      "slip": true,
                       "note": "▲３六飛と、駒組みの前に３四の歩を取りにきました。欲張りすぎで、これが大きな間違いです。▲３八銀と駒を組むところでした。",
                       "noteEn": "▲3六飛 goes for the pawn on 3d before developing. That is too greedy and a big mistake. Developing with ▲3八銀 was right.",
                       "child": {
@@ -760,7 +763,7 @@
                          "kind": "main",
                          "note": "△２四歩とぶつけます。歩を一枚渡しても、２筋を破れます。",
                          "noteEn": "△2四歩 makes contact. Gote gives a pawn and breaks through on the second file.",
-                         "ask": "３四の歩がねらわれました。その歩を守る代わりに、飛車がいなくなった筋を見てください。",
+                         "ask": "３四の歩が狙われました。その歩を守る代わりに、飛車がいなくなった筋を見てください。",
                          "askEn": "Your pawn on 3d is attacked. Instead of protecting it, look at the file the rook has left.",
                          "child": {
                           "id": "nb0b1_1",
@@ -875,8 +878,8 @@
                   {
                    "usi": "8c8d",
                    "kind": "alt",
-                   "note": "△８四歩と、飛車の前の歩を進めるふつうの指し方もよい手です。形勢だけならこちらが少し上です。この講座では、浮いた飛車と向かい合う△２二飛を練習します。",
-                   "noteEn": "△8四歩, the ordinary advance in front of the rook, is also good and even scores slightly higher. This course practises △2二飛, which faces the floating rook.",
+                   "note": "△８四歩と、飛車の前の歩を進めるふつうの指し方もよい手です。形勢だけならこちらが少し上です。このレッスンでは、浮いた飛車と向かい合う△２二飛を練習します。",
+                   "noteEn": "△8四歩, the ordinary advance in front of the rook, is also good and even scores slightly higher. This course practices △2二飛, which faces the floating rook.",
                    "child": {
                     "id": "nb1_0",
                     "sfen": "lnsgkgsnl/1r7/p1ppppbpp/1p4p2/7P1/7R1/PPPPPPP1P/1B7/LNSGKGSNL b - 1",

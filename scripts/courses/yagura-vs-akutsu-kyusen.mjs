@@ -1,7 +1,7 @@
 export default {
   id: 'yagura-vs-akutsu-kyusen',
-  title: '矢倉 vs 阿久津流急戦：中央の接点を数える',
-  titleEn: 'Yagura vs Akutsu Rapid Attack: Count the Central Contact',
+  title: '矢倉対阿久津流急戦：中央でぶつかる駒を数える',
+  titleEn: 'Yagura vs Akutsu Rapid Attack: Count the Pieces in the Center',
   myStrategy: 'yagura',
   opponentStrategy: 'kyusen-yagura',
   mySide: 'sente',
@@ -161,6 +161,7 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: [2],
                         moves: '8e8f 8g8f 8b8f',
                         notes: {
                           0: '△８六歩。中央がだめなので、今度は飛車の前から攻めてきました。',
@@ -233,6 +234,7 @@ export default {
                         branches: [
                           {
                             kind: 'main',
+                            slip: [5],
                             moves: '7g6f 8e8f 8g8f 8b8f P*8g 8f8b 6f6e',
                             notes: {
                               0: '▲６六銀。銀を逃がしながら、桂に当て返します。逃げる手が、そのまま攻めの手になりました。',
@@ -348,6 +350,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2, 4],
         moves: '8d8e 8h7g 8e8f 8g8f 8b8f 7g8f',
         notes: {
           0: '△８五歩。後手は飛車の前の歩を、もう一つ先まで急いで伸ばしてきました。次に△８六歩とぶつけてきます。',

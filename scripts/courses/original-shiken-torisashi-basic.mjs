@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-torisashi--basic',
-  title: '鳥刺しへの四間飛車：銀を足してから飛車を寄せる',
-  titleEn: 'Fourth File Rook against Torisashi: Add the Silver before Transferring the Rook',
+  title: '四間飛車対鳥刺し：銀で守ってから飛車を寄せる',
+  titleEn: 'Fourth File Rook vs Bird Catcher: Guard with the Silver, Then Bring the Rook',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -13,7 +13,7 @@ export default {
   goalLabel: '銀で前を守り、玉の上を厚くして待つ',
   ideas: [
     {
-      ja: '相手が角道を開けずに角を一番下へ引いたら、新しい斜線を先までたどります。前へ出る銀とその線が重なるマスが、次に攻められる場所です。',
+      ja: '相手が角道を開けずに角を一番下へ引いたら、新しい斜めの線を先までたどります。前へ出る銀とその線が重なるマスが、次に攻められる場所です。',
       en: 'When they keep the bishop’s pawn closed and pull the bishop back to the first rank, trace its new diagonal. Where that line meets the advancing silver is where they will attack.',
     },
     {
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '「鳥刺し」は、先手が角の道を開けずに戦う作戦です。左の銀を中央から前へ出し、角は一番下へ引いて、斜めに３筋を狙います。後手は狙われる３四の歩を先に銀で守り、それから飛車も３筋へ回して迎え撃ちます。角の通る斜めの道を、一手ごとにたどってみてください。',
   rootCommentEn:
-    'Torisashi is a plan in which Sente never opens the bishop’s diagonal. The left silver comes forward through the center, and the bishop drops back to the first rank to aim at the third file from there. Gote first guards the pawn on 3d with a silver, then brings the rook to the third file to meet the attack. Trace the bishop’s diagonal after every move.',
+    'The Bird Catcher is a plan in which Sente never opens the bishop’s diagonal. The left silver comes forward through the center, and the bishop drops back to the first rank to aim at the third file from there. Gote first guards the pawn on 3d with a silver, then brings the rook to the third file to meet the attack. Trace the bishop’s diagonal after every move.',
   line: {
     moves: '7i6h 3c3d 5g5f 4c4d 6h5g 8b4b 2g2f 5a6b 2f2e 7a7b',
     notes: {
@@ -48,7 +48,7 @@ export default {
       9: '△７二銀。玉が入る場所の横に、先に銀を置いて壁にします。',
     },
     notesEn: {
-      0: '▲6八銀 develops the left silver without opening the bishop’s diagonal. This is how Torisashi starts.',
+      0: '▲6八銀 develops the left silver without opening the bishop’s diagonal. This is how the Bird Catcher starts.',
       1: '△3四歩 opens Gote’s diagonal and empties 3c, so the bishop can step up there to defend later.',
       2: '▲5六歩 clears a path through the center for the silver.',
       3: '△4四歩 stops Sente’s silver from coming to 4e before it even starts.',
@@ -208,6 +208,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [2],
             moves: '2e2d 2c2d 2h2d 3c2d',
             asks: {
               1: '先手が２筋で歩をぶつけてきました。引いた角は、本当にそこまで届いていますか？道をたどってから、いちばん安い駒で応じてください。',

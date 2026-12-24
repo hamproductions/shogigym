@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-nakabisha--gote',
-  title: '後手居飛車穴熊：１一玉と中央の銀',
-  titleEn: 'Gote Static Rook Anaguma: The King on 1a and a Central Silver',
+  title: '後手居飛車穴熊：玉を隅へ入れ、打った角で馬を作る',
+  titleEn: 'Gote Static Rook Anaguma: Hide the King, Make a Horse',
   myStrategy: 'ibisha',
   opponentStrategy: 'nakabisha',
   mySide: 'gote',
@@ -41,6 +41,7 @@ export default {
     branches: [
       {
         kind: 'main',
+        slip: [30],
         moves:
           '8h7g 3c3d 6g6f 7a6b 2h5h 5c5d 7i6h 5a4b 5i4h 4b3b 4h3h 2b3c 3h2h 1a1b 3i3h 3b2b 6h6g 2b1a 6i7h 3a2b 1g1f 4a3a 9g9f 6a5b 4g4f 5b4b 3g3f 4b3b 6f6e 6b5c 6g6f 5c4d 5f5e 4d5e',
         notes: {
@@ -48,8 +49,8 @@ export default {
           3: '△６二銀。この銀は囲いに使わず、後で中央の戦いに出します。',
           4: '▲５八飛で中飛車になりました。戦いは５筋で起こるので、玉は遠い１一を目指します。',
           5: '△５四歩で中央の５五を争う準備をします。',
-          7: '△４二玉から右の隅へ向かいます。',
-          9: '△３二玉。中央から離れながら、囲いを作る右の隅へ近づきます。',
+          7: '△４二玉から左の隅へ向かいます。',
+          9: '△３二玉。中央から離れながら、囲いを作る左の隅へ近づきます。',
           11: '△３三角で２二を空けます。６六の歩への利きも残り、２四も守っています。',
           13: '△１二香で１一を空けます。香は玉の前の壁として残ります。',
           15: '△２二玉と進み、隅まであと一歩です。',
@@ -70,7 +71,7 @@ export default {
           3: '△6二銀. This silver will not join the castle. It will fight in the center later.',
           4: '▲5八飛 is Central Rook. The fight will come on the fifth file, so Gote’s king heads for distant 1a.',
           5: '△5四歩 prepares to contest 5e.',
-          7: '△4二玉 sets off toward the right corner.',
+          7: '△4二玉 sets off toward the left corner.',
           9: '△3二玉 gets away from the center and closer to the corner where the castle will stand.',
           11: '△3三角 frees 2b, still eyes the pawn on 6f and also covers 2d.',
           13: '△1二香 vacates 1a and leaves the lance as a wall in front of the king.',
@@ -88,7 +89,7 @@ export default {
           33: '△同銀 captures with the silver. The pawn on 5d supports it and can recapture.',
         },
         asks: {
-          11: '玉は隅へ向かっています。通り道にいる大駒を、先手の歩をにらむ斜線に残したまま動かしてください。',
+          11: '玉は隅へ向かっています。通り道にいる大駒を、先手の歩をにらむ斜めの線に残したまま動かしてください。',
           13: '玉を一番奥まで入れるつもりです。その場所にいる駒を一段だけ進めてください。',
           19: '玉の斜め前が開いたままです。王手の道を減らすため、一番近い銀でふさいでください。',
           21: 'ふたの銀だけでは、取られたときに玉が裸になります。銀を支える金を寄せてください。',
@@ -96,7 +97,7 @@ export default {
           33: 'ぶつけられた歩は二枚の駒で取れます。取ったあとも後ろから支えが残る取り方を選んでください。',
         },
         asksEn: {
-          11: 'Your king is heading for the corner. Move the major piece out of its way while keeping it on the diagonal that eyes Sente’s pawn.',
+          11: 'Your king is heading for the corner. Move the big piece out of its way while keeping it on the diagonal that eyes Sente’s pawn.',
           13: 'You want the king in the deepest square. Advance the piece that occupies it by one rank.',
           19: 'The square diagonally in front of your king is still open. Close it with the nearest silver to cut down the checking lines.',
           21: 'If that silver is captured, nothing remains behind it. Bring a gold closer to support it.',
@@ -187,6 +188,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '1f1e',
             notes: {
               0: '▲１五歩。中央を放っておいて、穴熊の弱い端を攻めてきました。',
@@ -247,6 +249,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [4],
         moves: '2h5h 8e8f 8g8f 8b8f 5i4h 8f8g+',
         notes: {
           0: '▲５八飛。８筋を守る前に、中飛車にしました。',

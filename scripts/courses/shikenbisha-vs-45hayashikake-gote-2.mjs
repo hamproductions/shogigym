@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-45hayashikake--gote-2',
-  title: '後手四間飛車対４五歩早仕掛け：４筋の歩を進める',
-  titleEn: 'Gote Fourth-File Rook vs Early P4e: Advance the Fourth-File Pawn',
+  title: '後手四間飛車対４五歩早仕掛け：取った歩を伸ばして銀を止める',
+  titleEn: 'Gote Fourth File Rook vs the Early 4e Pawn Attack: Hold the Silver Back with a Pawn',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'hayashikake45',
   mySide: 'gote',
@@ -31,6 +31,7 @@ export default {
   rootCommentEn:
     'Gote captures Sente’s early ▲4五歩, keeps the extra pawn and pushes it further up the fourth file. The advanced pawn restrains Sente’s silver, but after the bishops are traded Gote must also close the holes where a bishop could be dropped. Watch when the diagonal opens and how the king, silver and gold cover those gaps.',
   line: {
+    slip: [8],
     moves: '7g7f 3c3d 2g2f 4c4d 2f2e 8b4b 4g4f 2b3c 4f4e 4d4e',
     asks: {
       7: '先手は２筋の歩交換も４筋の仕掛けも狙っています。両方に利く受けの手はどれですか？',
@@ -85,7 +86,7 @@ export default {
             notes: {
               0: '▲５八金で４七を守り、次の△４七歩成に備えます。',
               1: '△８八角成で交換を迫ります。先手は７九の銀で取り返すしかなく、その銀は中央から遠くなります。',
-              2: '▲同銀で角の交換が終わりました。ここからは、互いに角の打ち込みを警戒します。',
+              2: '▲同銀で角の交換が終わりました。ここからは、おたがいに角の打ち込みを警戒します。',
             },
             notesEn: {
               0: '▲5八金 guards 4g against △4七歩成.',
@@ -113,6 +114,7 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [2],
                     moves: '6h7h 3a2b 6g6f 2b3c 8h7g 4a3b',
                     notes: {
                       1: '△２二銀は、角がいた側の守りを作り直す手です。２三と３三に利かせました。',
@@ -141,6 +143,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: [2],
                     moves: '2e2d 2c2d 2h2d B*3c 2d2h 3c8h+',
                     notes: {
                       0: '▲２四歩と、角がいなくなった２筋をすぐに攻めてきました。',
@@ -157,14 +160,14 @@ export default {
                       5: '△8八角成 takes the silver that was left behind and makes a horse.',
                     },
                     asks: {
-                      3: '先手の飛車と、離れた場所の銀には守りがありません。持ち駒一枚で両方を狙える斜線を探してください。',
+                      3: '先手の飛車と、離れた場所の銀には守りがありません。持ち駒一枚で両方を狙える斜めの線を探してください。',
                       5: '飛車は逃げました。もう一つの標的はどうなっていますか？',
                     },
                     asksEn: {
                       3: 'Sente’s rook and a distant silver are both unguarded. Find one diagonal where a piece in hand attacks both.',
                       5: 'The rook ran away. What about the other target?',
                     },
-                    comment: '角一枚で飛車と銀を同時に狙い、銀を取りました。角を持ち合ったら、守りのない駒が同じ斜線に二つ並んでいないかを毎手確かめます。',
+                    comment: '角一枚で飛車と銀を同時に狙い、銀を取りました。角を持ち合ったら、守りのない駒が同じ斜めの線に二つ並んでいないかを毎手確かめます。',
                     commentEn:
                       'One bishop attacked rook and silver at once and won the silver. When bishops are in hand, check every move for two unguarded pieces on one diagonal.',
                   },
@@ -195,6 +198,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '4h4g 3c8h+ 7i8h 4f4g+',
             notes: {
               0: '▲４七銀と上がってきました。４六の歩の目の前なので、取られる場所です。',

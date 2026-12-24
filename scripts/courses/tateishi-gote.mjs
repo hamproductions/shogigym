@@ -1,7 +1,7 @@
 export default {
   id: 'tateishi--gote',
-  title: '後手立石流：３筋へ浮く条件',
-  titleEn: 'Gote Tateishi Style: When the Rook Can Shift to the Third File',
+  title: '後手立石流：待ってから飛車を横へ回す',
+  titleEn: 'Gote Tateishi Style: Wait, Then Slide the Rook Sideways',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '「立石流」は、飛車を４四まで前へ出して、縦にも横にも使う作戦です。これを「飛車を浮かせる」と言います。まず４筋の歩を進めて飛車の居場所を作り、次に３筋の歩をぶつけます。３四が空けば、飛車が横へすべり込めます。ただし、先手の歩が３四をにらんでいる間は動けません。いつ回り、いつ待つかを見分けましょう。',
   rootCommentEn:
-    'In the Tateishi Style, Gote “floats” the rook: it comes forward to 4d and works both up the board and sideways. First the fourth-file pawn advances to make room, then the third-file pawn makes contact. Once 3d is free, the rook can slide over. But while a Sente pawn covers 3d, the rook has to stay. Learn when to swing and when to wait.',
+    'In the Tateishi style, Gote “floats” the rook: it comes forward to 4d and works both up the board and sideways. First the fourth-file pawn advances to make room, then the third-file pawn makes contact. Once 3d is free, the rook can slide over. But while a Sente pawn covers 3d, the rook has to stay. Learn when to swing and when to wait.',
   line: {
     moves: '7g7f 4c4d',
     notes: {
@@ -178,6 +178,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '3e3d 4d3d P*3e 3d3e',
                                 asks: {
                                   1: 'あなたを待たせていた歩が動きました。行きたかった場所を、今は何が守っていますか？',
@@ -207,6 +208,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '2e2d',
                             notes: { 0: '▲２四歩。飛車を前へ出そうと、急いで歩をぶつけてきました。' },
                             notesEn: { 0: '▲2四歩 is in a hurry to bring the rook out.' },
@@ -243,7 +245,7 @@ export default {
                                     kind: 'alt',
                                     moves: 'P*2e 2d7d 7i7h 7d7f',
                                     asks: {
-                                      1: '歩を打たれて、強い駒が狙われました。同じ横の列で、守りのいない歩を狙える場所を探してください。',
+                                      1: '歩を打たれて、強い駒が狙われました。同じ段で、守りのいない歩を狙える場所を探してください。',
                                       3: '先手は狙われた歩を守れていません。狙いをそのまま実行してください。',
                                     },
                                     asksEn: {
@@ -288,6 +290,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '5i6h 3e3f 4i5h 4d3d',
                     asks: {
                       1: '先手は歩を取らずに玉を動かしました。歩がぶつかったままの筋で、先に得をする手はどれですか？',
@@ -318,6 +321,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '3f3e 3d3e 3i4h 4d3d',
                 asks: {
                   1: '先手から歩をぶつけてきました。取ったあと、あなたの強い駒はどこまで動けるようになりますか？',
@@ -400,6 +404,7 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: true,
                 moves: '4d8h 4b4g+ 4i5h',
                 asks: { 1: '角は逃げました。開いた筋を、どこまで進めますか？' },
                 asksEn: { 1: 'The bishop ran away. How far can you go on the open file?' },

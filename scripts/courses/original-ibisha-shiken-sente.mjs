@@ -1,7 +1,7 @@
 export default {
   id: 'ibisha-vs-shikenbisha--sente',
-  title: '４六銀左：二枚の銀を取り違えない急戦',
-  titleEn: 'Left Silver on 4f: Track the Two Silvers Separately',
+  title: '４六銀左：攻める銀と守る銀を分ける',
+  titleEn: 'Left Silver on 4f: One Silver Attacks, One Guards',
   myStrategy: 'ibisha',
   opponentStrategy: 'shikenbisha',
   mySide: 'sente',
@@ -279,6 +279,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '2e3d 3h3d 5b4c 3d3f',
                             notes: {
                               0: '△３四銀と戻りました。後ろに飛車がいるので安全だと考えた手ですが、誤りです。',
@@ -329,6 +330,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '3c2b 2e2d 2c2d 2h2d 4c3d P*3e 3d4c 2d2c+',
                     notes: {
                       0: '△２二角と逃げました。２四を守っていた角の利きがなくなりました。',
@@ -404,6 +406,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '4d4e 8h3c+ 2a3c 4f5e 6d6e 2e2d 2c2d 2h2d',
         notes: {
           0: '△４五歩。角道を開けながら、４六の銀に歩で当ててきました。',

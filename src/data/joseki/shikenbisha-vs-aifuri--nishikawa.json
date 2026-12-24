@@ -1,7 +1,7 @@
 {
  "id": "shikenbisha-vs-aifuri--nishikawa",
- "title": "相振り飛車：西川流で飛車の行き先を見極める",
- "titleEn": "Double Ranging Rook: Nishikawa-Style Delayed Rook Choice",
+ "title": "相振り飛車・西川流：相手を見てから飛車を振る",
+ "titleEn": "Double Ranging Rook, Nishikawa Style: Wait, Then Choose Your File",
  "myStrategy": "shikenbisha",
  "opponentStrategy": "sankenbisha",
  "mySide": "sente",
@@ -11,7 +11,7 @@
  "goalLabel": "相手の攻めを止めてから、６筋で飛車を前へ出す",
  "ideas": [
   {
-   "ja": "相手が先に飛車の筋を決めたら、あなたの飛車はまだ動かしません。どの筋でも役に立つ歩と角を進め、相手のねらいを見てから筋を選びます。",
+   "ja": "相手が先に飛車の筋を決めたら、あなたの飛車はまだ動かしません。どの筋でも役に立つ歩と角を進め、相手の狙いを見てから筋を選びます。",
    "en": "When they commit their rook first, keep yours at home. Make pawn and bishop moves that help on any file, and choose your file once you have seen their plan."
   },
   {
@@ -563,6 +563,7 @@
                   {
                    "usi": "8c8d",
                    "kind": "alt",
+                   "slip": true,
                    "note": "△８四歩。伸びてきた歩に、歩をぶつけてきました。でも、後手の飛車はもう８筋にいません。",
                    "noteEn": "△8四歩 pushes into the advanced pawn. But Gote’s rook has already left the eighth file.",
                    "child": {
@@ -583,7 +584,7 @@
                         {
                          "usi": "3b8b",
                          "kind": "main",
-                         "note": "△８二飛。飛車が戻り、８四の歩をねらってきました。",
+                         "note": "△８二飛。飛車が戻り、８四の歩を狙ってきました。",
                          "noteEn": "△8二飛 hurries back and attacks the pawn on 8d.",
                          "child": {
                           "id": "nb0b1_2",
@@ -594,7 +595,7 @@
                             "kind": "main",
                             "note": "▲２二角成。角を交換すると、８八のマスが空きます。飛車が横へ動く道を開ける手です。",
                             "noteEn": "▲2二角成 trades bishops and empties 8h, which clears the rook’s road along the rank.",
-                            "ask": "進んだ歩がねらわれました。後ろから支えたいのですが、通り道に自分の駒が一枚立っています。",
+                            "ask": "進んだ歩が狙われました。後ろから支えたいのですが、通り道に自分の駒が一枚立っています。",
                             "askEn": "Your advanced pawn is a target. You want to support it from behind, but one of your own pieces stands in the way.",
                             "child": {
                              "id": "nb0b1_3",
@@ -640,6 +641,7 @@
                   {
                    "usi": "2b8h+",
                    "kind": "alt",
+                   "slip": true,
                    "note": "△８八角成。後手から角を交換してきました。",
                    "noteEn": "△8八角成. Gote trades the bishops.",
                    "child": {
@@ -660,7 +662,8 @@
                         {
                          "usi": "B*4e",
                          "kind": "main",
-                         "note": "△４五角。２七と６七の両方で、成るねらいを見せました。",
+                         "slip": true,
+                         "note": "△４五角。２七と６七の両方で、成る狙いを見せました。",
                          "noteEn": "△4五角 threatens to promote on both 2g and 6g.",
                          "child": {
                           "id": "nb0b2b0_1",
@@ -671,7 +674,7 @@
                             "kind": "main",
                             "note": "▲７八金。金で６七を守ります。２七は飛車が守っているので、これで両方止まりました。",
                             "noteEn": "▲7八金 guards 6g with a gold. The rook already guards 2g, so both threats are stopped.",
-                            "ask": "角が二か所をねらっています。片方にはもう守りがあります。８八の銀も支えながら、残りを守ってください。",
+                            "ask": "角が二か所を狙っています。片方にはもう守りがあります。８八の銀も支えながら、残りを守ってください。",
                             "askEn": "The bishop aims at two places. One of them is already protected. Guard the other with a piece that also supports your silver on 8h.",
                             "child": {
                              "id": "nb0b2b0_2",
@@ -699,7 +702,7 @@
                         {
                          "usi": "B*4e",
                          "kind": "main",
-                         "note": "△４五角。飛車が離れた２七と、６七の両方をねらいました。",
+                         "note": "△４五角。飛車が離れた２七と、６七の両方を狙いました。",
                          "noteEn": "△4五角 aims at 2g, which the rook has left, and at 6g as well.",
                          "child": {
                           "id": "nb0b2b1_1",
@@ -710,13 +713,13 @@
                             "kind": "main",
                             "note": "▲５六角。角を打って、相手の角にぶつけます。６七への道もふさぎました。",
                             "noteEn": "▲5六角 drops a bishop right against Gote’s. It also blocks the way to 6g.",
-                            "ask": "角が二か所をねらっています。両方を守ろうとせず、ねらっている駒そのものに働きかけてください。",
+                            "ask": "角が二か所を狙っています。両方を守ろうとせず、狙っている駒そのものに働きかけてください。",
                             "askEn": "The bishop aims at two places. Do not try to guard both. Deal with the piece that makes the threats.",
                             "child": {
                              "id": "nb0b2b1_2",
                              "sfen": "lnsgkgsnl/6r2/pppppp1pp/6p2/1P3b3/2P1B4/P2PPPPPP/1R7/LNSGKGSNL w - 1",
                              "branches": [],
-                             "comment": "角の交換になれば、後手のねらいは二つとも消えます。飛車はもう８筋にいるので、次は▲８四歩から攻めます。",
+                             "comment": "角の交換になれば、後手の狙いは二つとも消えます。飛車はもう８筋にいるので、次は▲８四歩から攻めます。",
                              "commentEn": "If the bishops are traded, both threats are gone. The rook is already on the eighth file, so ▲8四歩 is the next attack."
                             }
                            }

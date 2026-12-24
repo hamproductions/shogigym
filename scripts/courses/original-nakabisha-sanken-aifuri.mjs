@@ -1,7 +1,7 @@
 export default {
   id: 'nakabisha-vs-sankenbisha--aifuri',
-  title: '相振り中飛車：美濃と金無双、前へ出た銀',
-  titleEn: 'Double Ranging Rook: Mino, Kinmusou and an Advanced Silver',
+  title: '相振りの中飛車：中央で交換し、玉の横は歩で閉じる',
+  titleEn: 'Double Ranging Rook from the Center: Trade in the Middle, Close the File by the King',
   myStrategy: 'nakabisha',
   opponentStrategy: 'sankenbisha',
   mySide: 'gote',
@@ -99,7 +99,7 @@ export default {
           9: '△8二玉 reaches the castle square. But Sente’s rook is on the next file, so the defenders have to hurry.',
           11: '△7二銀 stands beside the king, the base of the Mino castle. A pawn clash on the seventh file no longer breaks through at once.',
           13: '△6二金 joins the silver. If the silver moves, this gold still guards 7b and 7c.',
-          14: '▲2八銀 completes Sente’s castle. With two golds side by side it is called Kinmusou.',
+          14: '▲2八銀 completes Sente’s castle. With two golds side by side it is called Kin Muso.',
           15: '△4四銀 empties 5c, so the rook’s power reaches the pawn on 5e. Silver and rook now both support it.',
           16: '▲7七桂 prepares to use the knight, but it now stands in front of Sente’s own bishop on 8h.',
           17: '△9四歩 opens an escape square next to the king. Once the fight has started there is no time for this move.',
@@ -199,6 +199,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '7d3d 4e3d 5g5f R*8i 8h9g 8i9i+',
                 notes: {
                   0: '▲３四飛。真ん中を受けずに、守りの付いた３四の歩を取りました。',
@@ -270,6 +271,7 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: [1],
                 moves: '4e4f 4h4g 4f4g+ 5h4g G*8i 8h9g 8i9i',
                 notes: {
                   0: '△同銀。この歩には守りがありません。ただで取れます。',
@@ -325,6 +327,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7g8e 8c8d 8e7c+ 6b7c 7e7d 7c8c',
             notes: {
               0: '▲８五桂。７三を狙って、桂が一枚だけ先に跳ねました。',
@@ -359,6 +362,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '5g5f 5e5f 6i5h 3a4b',
         notes: {
           0: '▲５六歩。歩をぶつけ、真ん中を取り返しに来ました。でも、ここには後手の飛車が利いています。',

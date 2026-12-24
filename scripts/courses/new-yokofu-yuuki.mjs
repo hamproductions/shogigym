@@ -28,7 +28,7 @@ export default {
   rootComment:
     '横歩取りは、飛車で３四の歩を取って始まる作戦です。勇気流では、玉を６八へ寄せて７八の金を守ります。飛車を前に置いたまま、歩と桂で３筋を攻めます。右側が少し手薄になるので、角を打たれたときの答えも練習します。正しく受けられると、ほぼ互角の作戦です。本線では相手が何度か間違えます。どの手が間違いだったかも、見ておきましょう。',
   rootCommentEn:
-    'In Side Pawn Capture, your rook takes the pawn on 3d. In the Yuuki style the king steps to 6h, where it guards the gold on 7h. The rook stays forward, and pawn and knight attack the third file. Your right side is a little thin, so you also practise the answer to a bishop drop there. Against good defense the game stays about even. In the main line Gote goes wrong more than once, so notice which moves were the mistakes.',
+    'In Side Pawn Capture, your rook takes the pawn on 3d. In the Yuuki style the king steps to 6h, where it guards the gold on 7h. The rook stays forward, and pawn and knight attack the third file. Your right side is a little thin, so you also practice the answer to a bishop drop there. Against good defense the game stays about even. In the main line Gote goes wrong more than once, so notice which moves were the mistakes.',
   line: {
     moves: '7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c',
     notes: {
@@ -53,7 +53,7 @@ export default {
       11: '△8六歩 does the same on the other side.',
       12: '▲同歩 takes. If Sente ignores it, the pawn promotes on 8g.',
       14: '▲3四飛 slides over and takes a pawn. Sente is a pawn ahead.',
-      15: '△3三角 comes up. In front of the rook, the bishop and the gold on 3b now stand in one column.',
+      15: '△3三角 comes up. In front of the rook, the bishop and the gold on 3b now stand on one file.',
     },
     asks: { 12: '自分の攻めを続ける前に、８筋を見てください。次に何が起きそうですか。' },
     asksEn: { 12: 'Before you go on attacking, look at the eighth file. What is about to happen there?' },
@@ -94,10 +94,11 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: true,
                     moves: '6a7b P*2b',
                     notes: {
                       0: '△７二金と左側を守りましたが、ここでは緩い手です。△７四飛と飛車をぶつければ、ほぼ互角でした。右側で金を守っているのは、３一の銀だけです。',
-                      1: '▲２二歩と桂の前に打ちます。放っておけば▲２一歩成です。取らせて、金を守る銀をずらすねらいです。',
+                      1: '▲２二歩と桂の前に打ちます。放っておけば▲２一歩成です。取らせて、金を守る銀をずらす狙いです。',
                     },
                     notesEn: {
                       0: '△7二金 guards the left, but it is a slip. Offering a rook trade with △7四飛 would have kept the game about even. On the right, only the silver on 3a protects the gold.',
@@ -137,7 +138,7 @@ export default {
                                       0: '▲３三桂成と、先に角を取ります。飛車は取られても、こちらも相手の飛車を取れます。',
                                       1: '△同銀と取り返し、飛車に当ててきました。',
                                       2: '▲７四飛と、飛車を交換します。角と桂の交換で、大きな得をしました。',
-                                      3: '△同歩で、お互いに飛車を手に持ちました。',
+                                      3: '△同歩で、おたがいに飛車を手に持ちました。',
                                     },
                                     notesEn: {
                                       0: '▲3三桂成 takes the bishop first. The rooks can still be traded afterwards.',
@@ -158,7 +159,7 @@ export default {
                                         kind: 'main',
                                         moves: '6h5h P*8f P*2b',
                                         notes: {
-                                          0: '▲５八玉と、一つ中央へ戻ります。６八のままだと、△７六桂で玉と角を同時にねらわれます。',
+                                          0: '▲５八玉と、一つ中央へ戻ります。６八のままだと、△７六桂で玉と角を同時に狙われます。',
                                           1: '△８六歩と、反撃の足場を作りました。',
                                           2: '▲２二歩と、また桂の前に打ちます。次の▲２一歩成が受けにくい形です。',
                                         },
@@ -247,6 +248,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: true,
                                 moves: '3c8h+',
                                 notes: {
                                   0: '△８八角成と、当てられた角で角を取ってきました。これは大きな間違いで、△７五飛と引くほうが粘れました。王手ではないので、先手には一手の余裕があります。',
@@ -257,6 +259,7 @@ export default {
                                 branches: [
                                   {
                                     kind: 'main',
+                                    slip: [1],
                                     moves: '3d3b+ 5b5a G*5b',
                                     notes: {
                                       0: '▲３二飛成と、金を取って王手です。龍（成った飛車）ができました。',
@@ -350,7 +353,7 @@ export default {
                           1: 'They took your bishop, and their silver still guards the gold from the back. Do not rush. Take back without moving your gold on 7h.',
                           3: 'A pawn has closed the third file. Look for a file they are not guarding.',
                         },
-                        comment: '先手が少し指しやすい形です。▲３八銀と右側を締めてから、角と桂で３三の歩をねらいます。',
+                        comment: '先手が少し指しやすい形です。▲３八銀と右側を締めてから、角と桂で３三の歩を狙います。',
                         commentEn: 'Sente is a little better. Close the right side with ▲3八銀, then aim bishop and knight at the pawn on 3c.',
                       },
                     ],
@@ -370,7 +373,7 @@ export default {
                       2: '△同歩 takes back.',
                       3: '▲3八銀 leaves less room for a rook drop on 2h or 2i.',
                     },
-                    asks: { 3: 'お互いに飛車を持っています。自分の陣地で、打ち込まれやすい側を先に締めてください。' },
+                    asks: { 3: 'おたがいに飛車を持っています。自分の陣地で、打ち込まれやすい側を先に締めてください。' },
                     asksEn: { 3: 'Both sides hold a rook. Tighten the side of your camp where a drop would hurt.' },
                     comment: '相手がうまく受けた形で、ほぼ互角です。右側の守りを確かめながら、桂の跳ねる機会を待ちます。',
                     commentEn: 'Gote has defended well, and the game is about even. Keep the right side safe and wait for the moment to jump with the knight.',
@@ -410,7 +413,7 @@ export default {
               11: '▲３五飛と、ここで飛車を一つ引いて逃げます。',
               12: '△８四飛と歩を取りました。この飛車が角の目標になります。',
               13: '▲７五角と打ちます。飛車に当てながら、玉の前の５三も見ています。',
-              14: '△２四飛と逃げながら、２九へ成る手をねらってきました。',
+              14: '△２四飛と逃げながら、２九へ成る手を狙ってきました。',
               15: '▲５三角成と、歩を取って馬（成った角）を作ります。',
               16: '△６二金と、馬に当ててきました。',
               17: '▲７五馬と引きます。前にも後ろにも働く場所です。',
@@ -481,7 +484,7 @@ export default {
                   6: '▲5三角成 takes a pawn and makes a horse for Sente too.',
                 },
                 asks: {
-                  0: '角が、あなたの金をねらっています。金を動かさずに道をふさぎ、角に当て返してください。',
+                  0: '角が、あなたの金を狙っています。金を動かさずに道をふさぎ、角に当て返してください。',
                   2: '馬が飛車に当たっています。守りの少ない筋へ逃げてください。',
                   4: 'あなたも角を持っています。飛車に当てて、玉の前にも利く所はどこですか。',
                 },
@@ -490,7 +493,7 @@ export default {
                   2: 'The horse attacks your rook. Escape to a file with few defenders.',
                   4: 'You have a bishop too. Where does it hit the rook and also reach the square in front of the king?',
                 },
-                comment: 'お互いに馬ができ、先手が少し指しやすい形です。馬を守りにも使いながら、２筋を攻めます。',
+                comment: 'おたがいに馬ができ、先手が少し指しやすい形です。馬を守りにも使いながら、２筋を攻めます。',
                 commentEn: 'Both sides have a horse, and Sente is slightly better. Let the horse help the defense while you press on the second file.',
               },
               {
@@ -504,7 +507,7 @@ export default {
                   0: '▲3六飛 tries to attack the bishop with the rook.',
                   1: '△4九角成 takes the gold, escapes and becomes a horse.',
                 },
-                punishNote: '角に当てる前に、角が何をねらっているかを見ます。▲３八銀なら、道をふさぎながら当てられました。',
+                punishNote: '角に当てる前に、角が何を狙っているかを見ます。▲３八銀なら、道をふさぎながら当てられました。',
                 punishNoteEn: 'Before you attack the bishop, see what it attacks. ▲3八銀 blocks its road and hits it at the same time.',
               },
             ],

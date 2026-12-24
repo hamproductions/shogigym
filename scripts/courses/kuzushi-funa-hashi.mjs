@@ -34,7 +34,7 @@ export default {
   rootComment:
     '舟囲いは、玉のすぐ近くに角が残りやすい囲いです。後手の持ち駒は桂一枚。この桂で玉と角を同時に狙い、角を手に入れます。先手の７筋の歩が前へ出て、その後ろが空いていることに注目してください。',
   rootCommentEn:
-    'In a Boat Castle the bishop often stays right beside the king. Gote has one knight in hand. Use it to hit the king and the bishop together and win the bishop. Notice that Sente’s seventh-file pawn has run ahead and left a gap behind it.',
+    'In a Boat castle the bishop often stays right beside the king. Gote has one knight in hand. Use it to hit the king and the bishop together and win the bishop. Notice that Sente’s seventh-file pawn has run ahead and left a gap behind it.',
   line: {
     moves: '',
     branches: [

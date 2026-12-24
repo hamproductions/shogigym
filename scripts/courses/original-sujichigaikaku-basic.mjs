@@ -1,7 +1,7 @@
 export default {
   id: 'sujichigaikaku--basic',
-  title: '筋違い角：角の目標と向かい飛車の準備',
-  titleEn: 'Wrong-Diagonal Bishop: Targets and Opposing Rook Preparation',
+  title: '筋違い角：歩を取り、８筋に駒を集める',
+  titleEn: 'Wrong-diagonal Bishop: Win a Pawn, Gather on the Eighth File',
   myStrategy: 'sujichigaikaku',
   opponentStrategy: 'ibisha',
   mySide: 'sente',
@@ -9,7 +9,7 @@ export default {
   source:
     '早い角交換と４五角打という標準的な戦法の定義を新ペタショック定跡（MIT）の収録手と照合。歩を取る角、守る飛車・銀、向かい飛車の駒組みを独立した比較に組み直し、説明を新しく執筆。',
   goalFormation: '歩を一枚得した角が５六に戻り、銀が６六、桂が７七、飛車が８八に並ぶ。角と飛車の力が８三に集まり、８筋の歩を進めて攻められる。',
-  goalLabel: '角・飛車・銀・桂で８筋をねらう形',
+  goalLabel: '角・飛車・銀・桂で８筋を狙う形',
   ideas: [
     {
       ja: '早く角を交換したら、守りのない歩を二つ同時に狙えるマスへ打ちます。相手は一手で両方を守りにくく、残ったほうを取れます。どちらも守られなければ、成れるほうを選びます。',
@@ -50,7 +50,7 @@ export default {
       4: '▲4五角 attacks the pawns on 3d and 6c at the same time. Neither has a guard, so Sente will win one of them.',
     },
     asks: {
-      4: '後手陣には、守りのない歩が二枚あります。両方を同時にねらえる場所を見つけて、持っている駒を打ってください。',
+      4: '後手陣には、守りのない歩が二枚あります。両方を同時に狙える場所を見つけて、持っている駒を打ってください。',
     },
     asksEn: {
       4: 'Two of Gote’s pawns have no guard. Find the spot that aims at both and drop the piece in your hand there.',
@@ -114,9 +114,9 @@ export default {
                         kind: 'main',
                         moves: '7a7b 7i8h 5a6b 8h7g 6b7a 2h8h 4a5b 8g8f 5c5d 7g6f 4c4d 8i7g 2b3c 6i7h',
                         notes: {
-                          0: '△７二銀と、角がねらっていた８三を守りました。',
+                          0: '△７二銀と、角が狙っていた８三を守りました。',
                           1: '▲８八銀は、攻めに使う銀の一歩目です。７七を通って６六へ向かいます。',
-                          2: '△６二玉と、玉が左へ動き始めました。先手がねらう８筋に近づいています。',
+                          2: '△６二玉と、玉が左へ動き始めました。先手が狙う８筋に近づいています。',
                           3: '▲７七銀と進みます。８八が空いて、飛車の通る場所ができました。',
                           4: '△７一玉と、金銀の近くに玉を落ち着けました。',
                           5: '▲８八飛と回ります。角も飛車も８三を見ているので、攻める場所が一つに決まりました。',
@@ -151,7 +151,7 @@ export default {
                           13: '攻めの駒はそろいました。相手も角を持っています。始める前に、飛車のそばのすきを埋めてください。',
                         },
                         asksEn: {
-                          5: 'Your bishop eyes the eighth-file pawn. Point your other major piece at the same file so that you have one clear target.',
+                          5: 'Your bishop eyes the eighth-file pawn. Point your other big piece at the same file so that you have one clear target.',
                           11: 'The silver has made room. Move in the piece that can support your eighth-file pawn from behind.',
                           13: 'Your attackers are ready, but Gote holds a bishop too. Fill the gap near your rook before you start.',
                         },
@@ -175,20 +175,20 @@ export default {
                                 moves: '6f5e 4b4c',
                                 notes: {
                                   0: '▲同銀と、角を動かさずに歩を取ります。持ち歩が二枚になり、銀は４四の歩にも当たっています。',
-                                  1: '△４三飛と、ねらわれた４四の歩を守りました。',
+                                  1: '△４三飛と、狙われた４四の歩を守りました。',
                                 },
                                 notesEn: {
                                   0: '▲同銀 takes the pawn and the bishop does not have to move. Sente now holds two pawns, and the silver also attacks the pawn on 4d.',
                                   1: '△4三飛 guards the pawn on 4d.',
                                 },
-                                asks: { 0: '角が歩にねらわれました。逃げる前に、その歩を取れる味方がいないか見てください。' },
+                                asks: { 0: '角が歩に狙われました。逃げる前に、その歩を取れる味方がいないか見てください。' },
                                 asksEn: { 0: 'A pawn attacks your bishop. Before it runs, see whether one of your other pieces can take that pawn.' },
                                 branches: [
                                   {
                                     kind: 'main',
                                     moves: '5e6f',
                                     notes: {
-                                      0: '▲６六銀と帰ります。得はもう手に入ったので、８筋を攻める形に戻します。▲６五角と飛車をねらう手は、さらに有力です。',
+                                      0: '▲６六銀と帰ります。得はもう手に入ったので、８筋を攻める形に戻します。▲６五角と飛車を狙う手は、さらに有力です。',
                                     },
                                     notesEn: {
                                       0: '▲6六銀 goes back. The gain is already in hand, so Sente returns to the eighth-file plan. Aiming at the rook with ▲6五角 is even stronger.',
@@ -200,9 +200,10 @@ export default {
                                     branches: [
                                       {
                                         kind: 'alt',
+                                        slip: [4],
                                         moves: '7a8b 6f7e 1c1d 8f8e 2c2d 8e8d 8c8d P*8c 8b7a 8h8d 7a6b 8c8b+',
                                         notes: {
-                                          0: '△８二玉と、玉がねらわれている筋へ入ってきました。',
+                                          0: '△８二玉と、玉が狙われている筋へ入ってきました。',
                                           1: '▲７五銀と出て、８四を後ろから支えます。歩がぶつかったとき、銀も攻めに加われます。',
                                           2: '△１四歩と、遠くの端を突きました。',
                                           3: '▲８五歩と進め、次に８四でぶつけます。',
@@ -230,7 +231,7 @@ export default {
                                           11: '▲8二歩成 makes a tokin, which moves like a gold. It attacks the knight on 8a and the silver on 7b.',
                                         },
                                         asks: {
-                                          1: '玉が、あなたのねらう筋へ入ってきました。８筋で歩がぶつかる前に、もう一枚の攻め駒を近づけてください。',
+                                          1: '玉が、あなたの狙う筋へ入ってきました。８筋で歩がぶつかる前に、もう一枚の攻め駒を近づけてください。',
                                           5: '後手は遠くで手を使っています。攻め駒は三枚そろいました。戦いを始めてください。',
                                           7: '歩を取り返す前に、もっと厳しい手があります。遠くの角に支えてもらって、玉に直接せまってください。',
                                           11: '玉が逃げていきます。敵陣にいる一番小さな駒を、大きな駒に変えてください。',
@@ -252,10 +253,10 @@ export default {
                                         notes: {
                                           0: '△４二飛と飛車を引きました。５二の金に守られた、安全な場所です。',
                                           1: '▲８五歩で、予定どおり８筋の歩を伸ばします。',
-                                          2: '△３二角と打ち、遠くから７六の歩をねらってきました。',
+                                          2: '△３二角と打ち、遠くから７六の歩を狙ってきました。',
                                           3: '▲８四歩とぶつけます。７六の歩を守るより、玉のそばを破るほうがずっと大きいからです。',
                                           4: '△同歩と取りました。',
-                                          5: '▲８三歩と打ち、次に成り込むねらいです。５六の角が支えていて、銀で取られても取り返せます。',
+                                          5: '▲８三歩と打ち、次に成り込む狙いです。５六の角が支えていて、銀で取られても取り返せます。',
                                           6: '△７六角と歩を取りました。その間に、８筋の守りが遅れています。',
                                           7: '▲８四飛と歩を取り、飛車が前線へ出ます。次に▲８二歩成とすれば、玉のすぐ隣にと金ができます。',
                                         },
@@ -270,7 +271,7 @@ export default {
                                           7: '▲8四飛 takes the pawn and brings the rook to the front. Next, ▲8二歩成 makes a tokin right beside the king.',
                                         },
                                         asks: {
-                                          3: '後手の角が、あなたの歩を遠くからねらっています。その歩一枚と、玉のそばの攻め。どちらが大きいか比べてください。',
+                                          3: '後手の角が、あなたの歩を遠くから狙っています。その歩一枚と、玉のそばの攻め。どちらが大きいか比べてください。',
                                           5: '玉のすぐ近くに、守りのうすいマスができました。遠くにいる大駒が見張っているマスです。そこに攻めの足場を作ってください。',
                                         },
                                         asksEn: {
@@ -287,7 +288,7 @@ export default {
                                     kind: 'alt',
                                     moves: '5f6e 3c4b 6e4c+ 4b4c',
                                     notes: {
-                                      0: '▲６五角と一つ前へ出ます。斜めの先にいる４三の飛車をねらう手です。',
+                                      0: '▲６五角と一つ前へ出ます。斜めの先にいる４三の飛車を狙う手です。',
                                       1: '△４二銀と引き、銀で飛車を支えました。',
                                       2: '▲４三角成で飛車を取ります。取り返されても、角を渡してもっと強い飛車が手に入ります。',
                                       3: '△同銀と馬（成った角）を取り返しました。',
@@ -331,7 +332,7 @@ export default {
                               2: '△４四銀と、後手の銀は８筋から離れたままです。',
                               3: '▲８四歩とぶつけて、飛車の道を開けます。',
                               4: '△同歩と取りました。',
-                              5: '▲８三歩と打ち、次に成り込むねらいです。５六の角が、斜めの先でこの歩を支えています。',
+                              5: '▲８三歩と打ち、次に成り込む狙いです。５六の角が、斜めの先でこの歩を支えています。',
                               6: '△７四歩と、角の斜めの道をふさいできました。',
                               7: '▲８四飛と歩を取ります。角の代わりに、今度は飛車が８三の歩を支えています。',
                             },
@@ -346,12 +347,12 @@ export default {
                               7: '▲8四飛 takes the pawn. Now the rook supports the pawn on 8c in place of the bishop.',
                             },
                             asks: {
-                              1: '後手は反対側の歩を伸ばしました。あなたの攻め駒は、もう並んでいます。ねらいの筋で動き出してください。',
+                              1: '後手は反対側の歩を伸ばしました。あなたの攻め駒は、もう並んでいます。狙いの筋で動き出してください。',
                               7: '角の道がふさがれ、打った歩の支えが消えそうです。別の大駒で支え直してください。',
                             },
                             asksEn: {
                               1: 'Gote pushed a pawn on the other side. Your attackers are already lined up, so get moving on your target file.',
-                              7: 'Your bishop’s line is blocked, and your dropped pawn may lose its support. Support it again with your other major piece.',
+                              7: 'Your bishop’s line is blocked, and your dropped pawn may lose its support. Support it again with your other big piece.',
                             },
                             comment:
                               '飛車が前線に出て、８三の歩が後手陣に食い込みました。後手が△７三銀と飛車を追ってきたら、いったん引いて次の攻めを準備します。',
@@ -362,9 +363,10 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '1c1d 5f8c+ 7a7b 8c5f 6c6d 2h8h',
                         notes: {
-                          0: '△１四歩と、８三がねらわれているのに気づいていません。',
+                          0: '△１四歩と、８三が狙われているのに気づいていません。',
                           1: '▲８三角成で、また歩を取りながら馬を作ります。馬は角の動きに、縦横一マスを足した駒です。',
                           2: '△７二銀と、おくれて馬を追ってきました。',
                           3: '▲５六馬と、同じ道を通って帰ります。馬は自陣にいると、守りにも強い駒です。',
@@ -413,6 +415,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '2b3c 3d4c+ 4a3b 4c5c 5a4a 5c6b 6a6b',
                 notes: {
                   0: '△３三銀と、銀で角を追ってきました。でも、銀が動いただけで４三の歩は守られていません。',
@@ -434,8 +437,8 @@ export default {
                 },
                 asks: {
                   1: '銀が角を追ってきました。ただ逃げるのはもったいない場面です。守りのない歩を取りながら、強い駒になってください。',
-                  3: '金にも追われました。逃げ先で、もう一つ大きな駒をねらえる場所を探してください。',
-                  5: '玉は逃げましたが、ねらっていた大きな駒が残っています。取り返されたときの損得も数えて決めてください。',
+                  3: '金にも追われました。逃げ先で、もう一つ大きな駒を狙える場所を探してください。',
+                  5: '玉は逃げましたが、狙っていた大きな駒が残っています。取り返されたときの損得も数えて決めてください。',
                 },
                 asksEn: {
                   1: 'A silver chases your bishop. Do not waste the move by only running. Take an unguarded pawn and become stronger.',
@@ -453,26 +456,27 @@ export default {
             punishNote: '６三の歩は、たった今６二の飛車に守られました。△同飛で、歩一枚のために角を失います。',
             punishNoteEn: 'The rook on 6b has just guarded the pawn on 6c. △同飛 takes the bishop, and Sente got only a pawn.',
             notes: {
-              0: '▲６三角成は、馬を作れるので取りたくなる歩です。でも、うしろに飛車が来ています。',
+              0: '▲６三角成は、馬を作れるので取りたくなる歩です。でも、後ろに飛車が来ています。',
               1: '△同飛で、できたばかりの馬を取られました。',
             },
             notesEn: {
               0: '▲6三角成 is tempting because it makes a horse, but the rook now stands behind that pawn.',
               1: '△同飛 takes the brand-new horse.',
             },
-            comment: 'ねらっていた歩でも、相手が一手指したら、守りがついたかどうかを見直します。',
+            comment: '狙っていた歩でも、相手が一手指したら、守りがついたかどうかを見直します。',
             commentEn: 'Even when a pawn has been the target for a while, look at it again after every move of the opponent. It may have gained a guard.',
           },
         ],
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '9c9d 4e6c+ 7a6b 6c4e 6a5b 4e3d 4a3b 3d5f',
         notes: {
-          0: '△９四歩と、後手は二つのねらいのどちらも受けませんでした。',
+          0: '△９四歩と、後手は二つの狙いのどちらも受けませんでした。',
           1: '▲６三角成で、歩を取りながら馬を作ります。３四の歩でも得ですが、成れるほうが大きな得です。',
           2: '△６二銀と馬を追ってきました。',
-          3: '▲４五馬と下がります。安全な場所から、まだ３四の歩もねらっています。',
+          3: '▲４五馬と下がります。安全な場所から、まだ３四の歩も狙っています。',
           4: '△５二金右と玉のまわりを固めましたが、３四の歩はそのままです。',
           5: '▲３四馬と、二枚目の歩も取ります。この歩を守る駒がいないので、安心して取れます。',
           6: '△３二金と、近くの歩をまとめて守りました。',
@@ -490,8 +494,8 @@ export default {
         },
         asks: {
           1: 'どちらの歩も取れます。取ったあと、自分の駒がより強くなるほうを選んでください。',
-          3: '銀が馬に当たってきました。もう一枚の歩をねらったまま、安全な場所へ下がってください。',
-          5: '後手は玉のそばを固めました。さっきからねらっている歩に守りがついたかどうか、確かめてください。',
+          3: '銀が馬に当たってきました。もう一枚の歩を狙ったまま、安全な場所へ下がってください。',
+          5: '後手は玉のそばを固めました。さっきから狙っている歩に守りがついたかどうか、確かめてください。',
         },
         asksEn: {
           1: 'You can take either pawn. Choose the one that leaves your piece stronger.',
@@ -503,6 +507,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2b3c 4e6c+ 6a5b 6c3f 7a7b 7i8h',
         notes: {
           0: '△３三銀と、３四の歩を銀で守りました。でも、反対側の６三はそのままです。',
@@ -521,7 +526,7 @@ export default {
           5: '▲8八銀 starts the attacking silver. The horse is safe, so it is time to bring out the other pieces.',
         },
         asks: {
-          1: '後手は片方の歩を守りました。ねらいが二つあったことを思い出してください。',
+          1: '後手は片方の歩を守りました。狙いが二つあったことを思い出してください。',
         },
         asksEn: {
           1: 'Gote guarded one pawn. Remember that you had two targets.',

@@ -86,7 +86,7 @@ export default {
                 },
                 asks: {
                   0: '香だけで攻めると、歩を打たれて取られます。先に回っておきたい大駒はどれですか？',
-                  4: '１三に届く駒を、お互いに数えてください。足りていれば、一番安い駒からぶつけます。',
+                  4: '１三に届く駒を、おたがいに数えてください。足りていれば、一番安い駒からぶつけます。',
                 },
                 asksEn: {
                   0: 'A lance alone gets trapped by a pawn drop. Which big piece should join the file first?',

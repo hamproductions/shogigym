@@ -1,7 +1,7 @@
 export default {
   id: 'migigyoku-vs-kakugawari',
   title: '右玉対角換わり：受け止めて桂を取る',
-  titleEn: 'Migi-gyoku (Right King) vs Bishop Exchange: Hold, Then Trap the Knight',
+  titleEn: 'Right King vs Bishop Exchange: Hold, Then Trap the Knight',
   myStrategy: 'migigyoku',
   opponentStrategy: 'kakugawari',
   mySide: 'gote',
@@ -28,7 +28,7 @@ export default {
   rootComment:
     '右玉は、角を交換したあと玉を右側へ動かし、広く構えて待つ作戦です。先手は４筋から攻めてきます。歩を取り、銀をかわし、戻れなくなった桂をつかまえるところまで進めます。',
   rootCommentEn:
-    'Migi-gyoku (Right King) means trading bishops, walking the king to the right side and waiting in a wide formation. Sente will attack on the fourth file. Take the pawn, step the silver aside, and catch the knight that can no longer go back.',
+    'The Right King means trading bishops, walking the king to the right side and waiting in a wide formation. Sente will attack on the fourth file. Take the pawn, step the silver aside, and catch the knight that can no longer go back.',
   line: {
     moves: '7g7f 8c8d 2g2f 4a3b 6i7h 3c3d 8h2b+ 3a2b 7i8h 7a6b 8h7g 6c6d 3i4h 6b6c 4g4f 2b3c 4h4g 7c7d 5i6h 8a7c 4g5f 8b8a 3g3f 6a5b 2i3g 5a6b 2f2e 4c4d',
     notes: {
@@ -219,6 +219,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '3g4e 4d4e 4f4e B*4f 2h1h 4f3g+ 4i3h 3g3f',
         notes: {
           0: '▲４五桂と、歩を突かずに跳ねてきました。これは早すぎます。',
@@ -240,7 +241,7 @@ export default {
           6: '▲3八金 chases the horse.',
           7: '△3六馬 takes a pawn on the way back. Gote has won a knight and made a horse.',
         },
-        asks: { 3: '先手の歩が動いて、空いたマスがあります。持ち駒を打って飛車をねらえませんか。' },
+        asks: { 3: '先手の歩が動いて、空いたマスがあります。持ち駒を打って飛車を狙えませんか。' },
         asksEn: { 3: 'A Sente pawn has moved and left a square empty. Can you drop something that aims at the rook?' },
         comment: '桂得で馬もできた後手がはっきり優勢です。馬を自陣の近くへ引いて守りにも使い、取った桂で反撃します。',
         commentEn:
@@ -248,6 +249,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '3f3e 3d3e 5f4g 3b4c 4i5h 4c3d',
         notes: {
           0: '▲３五歩と、隣の３筋から攻めてきました。',

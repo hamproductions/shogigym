@@ -1,7 +1,7 @@
 export default {
   id: 'yokofu-vs-85hisha--58gyoku',
-  title: '横歩取り対△８五飛：５八玉と桂の利き',
-  titleEn: 'Side Pawn Picker vs R8e: K5h and the Knight’s Reach',
+  title: '横歩取り対△８五飛：玉は真ん中、桂で飛車を追う',
+  titleEn: 'Side Pawn Capture vs the Rook on 8e: Chase It with the Knight',
   myStrategy: 'yokofudori',
   opponentStrategy: 'yoko-85hi',
   mySide: 'sente',
@@ -224,6 +224,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '8f8g+ 7g8e 8g8h 7i8h',
             notes: {
               0: '△８七歩成。飛車を逃がさず、と金（成った歩）を作りました。８八の角と７八の金に当たっています。',
@@ -326,6 +327,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [2, 4],
         moves: '2b8h+ 7i8h B*4e 3d2d 4e6g+',
         notes: {
           0: '△８八角成。角を交換してきました。',
@@ -339,7 +341,7 @@ export default {
           1: '▲同銀 takes back with the silver and leaves the gold on 7h.',
           2: '△4五角 is a fork, an attack on two pieces at once: the rook on 3d and the pawn on 6g.',
           3: '▲2四飛 saves only the rook. The king and the gold both guard 6g, so there is no need to worry.',
-          4: '△6七角成 takes the pawn and becomes a horse, a promoted bishop, all the same. Gote wants to pull the gold away from 7h.',
+          4: '△6七角成 still takes the pawn and becomes a horse, a promoted bishop. Gote wants to pull the gold away from 7h.',
         },
         asks: {
           3: '二か所を同時に狙われました。もう一方を守っている駒を数えてから、どちらを動かすか決めてください。',

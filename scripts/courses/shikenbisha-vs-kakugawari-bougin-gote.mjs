@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-kakugawari-bougin--gote',
-  title: '後手四間飛車対角交換棒銀：４筋から飛車を使う',
-  titleEn: 'Gote Fourth-File Rook vs Bishop-Exchange Climbing Silver: Using the Fourth File',
+  title: '後手四間飛車対角交換棒銀：４筋から攻めて銀を取る',
+  titleEn: 'Gote Fourth File Rook vs Bishop-Exchange Climbing Silver: Attack Elsewhere, Win the Silver',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'bougin',
   mySide: 'gote',
@@ -107,7 +107,7 @@ export default {
               1: 'Take the pawn back and hit the advanced silver from the side at the same time.',
             },
             notes: {
-              1: '△同飛。横の列で２六の銀と７六の歩に当たります。銀は２八の飛車に守られていますが、７六の歩は守られていません。',
+              1: '△同飛。同じ段の２六の銀と７六の歩に当たります。銀は２八の飛車に守られていますが、７六の歩は守られていません。',
             },
             notesEn: {
               1: '△同飛 looks along the rank at the silver on 2f and the pawn on 7f. The rook on 2h protects the silver, but nothing protects the pawn.',
@@ -218,13 +218,14 @@ export default {
                     punishNote: '△２六飛で銀は取れますが、後ろで２八の飛車が見張っています。取り返されて、大きな損になります。',
                     punishNoteEn:
                       'The rook can take the silver, but the rook on 2h stands guard behind it. After the recapture Gote has lost far more than was won.',
-                    comment: '取る前に、その駒を後ろから守っている駒を見ます。同じ横の列でも、７六の歩には守りがありませんでした。',
+                    comment: '取る前に、その駒を後ろから守っている駒を見ます。同じ段でも、７六の歩には守りがありませんでした。',
                     commentEn: 'Before capturing, look for the piece that guards from behind. On the same rank, the pawn on 7f had no protection at all.',
                   },
                 ],
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: 'B*6d 6c6d P*4g 4f7f',
                 asks: {
                   1: '角で大駒を狙われました。逃げる前に、打たれた駒が置かれた場所をよく見てください。',
@@ -253,10 +254,11 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '2f1e 4f4g+ 2e2d 4g5h 6i5h 2c2d',
             asks: {
               1: '先手は、ぶつかった歩を放っておきました。守りに回る前に、攻めを一歩進めてください。',
-              3: 'お互いの攻めがぶつかりました。先に大きな駒を取れる手を探してください。',
+              3: 'おたがいの攻めがぶつかりました。先に大きな駒を取れる手を探してください。',
               5: '得をしました。今度は、入られそうな所を落ち着いて止めてください。',
             },
             asksEn: {
@@ -288,6 +290,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: [0, 2],
         moves: 'B*6e 7a7b 6e4c+ 4b4c',
         asks: {
           1: '打たれた角は、二つの歩を狙っています。片方はもう守られています。守りのない方を助けてください。',

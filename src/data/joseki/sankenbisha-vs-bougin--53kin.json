@@ -1,7 +1,7 @@
 {
  "id": "sankenbisha-vs-bougin--53kin",
- "title": "三間飛車の５三金型：銀を追う歩と角の経路",
- "titleEn": "Third File Rook with Gold 5c: A Pawn against the Silver and a Bishop Route",
+ "title": "三間飛車対棒銀：金と銀で歩を守る",
+ "titleEn": "Third File Rook vs Climbing Silver: Gold and Silver Guard the Pawns",
  "myStrategy": "sankenbisha",
  "opponentStrategy": "ibisha",
  "mySide": "gote",
@@ -15,7 +15,7 @@
    "en": "When their silver settles right behind the rook’s pawn, they will clash on the next file and bring the silver forward by recapturing. Before that, cover the pawns it is heading for with a gold and a silver."
   },
   {
-   "ja": "攻められる筋で、自分の飛車の前に角がいたら、歩が交換される前に角を引きます。飛車がその筋を直接守れるようになり、角は別の斜線から反撃に回れます。",
+   "ja": "攻められる筋で、自分の飛車の前に角がいたら、歩が交換される前に角を引きます。飛車がその筋を直接守れるようになり、角は別の斜めの線から反撃に回れます。",
    "en": "When your bishop stands in front of your rook on the file they are attacking, pull it back before the pawns are traded. The rook then defends the file directly, and the bishop can return on another diagonal as a counterattacker."
   },
   {
@@ -32,7 +32,7 @@
   "id": "n0",
   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
   "comment": "後手の三間飛車に、先手が右の銀を２六まで進めて３筋を破ろうとします。飛車の近くへ銀をまっすぐ出すこの攻めを「棒銀」といいます。後手は金を５三、銀を４三に置いて歩を守り、角を３筋からどかして飛車を働かせます。前へ出てきた銀を歩で追い返すのが目標です。",
-  "commentEn": "Gote plays Third File Rook, and Sente sends the right silver to 2f to break the third file. This straight silver attack is called the climbing silver. Gote guards the pawns with a gold on 5c and a silver on 4c, then moves the bishop off the third file so the rook can work. The goal is to drive the silver back with a pawn.",
+  "commentEn": "Gote plays Third File Rook, and Sente sends the right silver to 2f to break the third file. This straight silver attack is called Climbing Silver. Gote guards the pawns with a gold on 5c and a silver on 4c, then moves the bishop off the third file so the rook can work. The goal is to drive the silver back with a pawn.",
   "branches": [
    {
     "usi": "2g2f",
@@ -254,7 +254,7 @@
                                                                                   "usi": "3g2f",
                                                                                   "kind": "main",
                                                                                   "note": "▲２六銀。次に▲３五歩とぶつけ、銀を３五へ進めるのが棒銀の狙いです。",
-                                                                                  "noteEn": "▲2六銀 prepares ▲3五歩 and an advance of the silver to 3e. That is the idea of the climbing silver.",
+                                                                                  "noteEn": "▲2六銀 prepares ▲3五歩 and an advance of the silver to 3e. That is the idea of Climbing Silver.",
                                                                                   "child": {
                                                                                    "id": "n_26",
                                                                                    "sfen": "ln1g3nl/1ks2sr2/ppp1g1bpp/3pppp2/7P1/2P1PPPS1/PP1PS3P/1BK1G2R1/LN1G3NL w - 1",
@@ -300,7 +300,7 @@
                                                                                                 {
                                                                                                  "usi": "1a1b",
                                                                                                  "kind": "main",
-                                                                                                 "note": "△１二香。すぐに歩を取らず、８八の角がにらむ斜線の端から香をどかします。４筋の歩が動いても、香を取られません。",
+                                                                                                 "note": "△１二香。すぐに歩を取らず、８八の角がにらむ斜めの線の端から香をどかします。４筋の歩が動いても、香を取られません。",
                                                                                                  "noteEn": "△1二香 does not take yet. It moves the lance off the far end of the diagonal from the bishop on 8h, so the lance stays safe if the fourth file opens.",
                                                                                                  "child": {
                                                                                                   "id": "nb0b0_0",
@@ -508,6 +508,7 @@
                                                                                                                                        {
                                                                                                                                         "usi": "2f1e",
                                                                                                                                         "kind": "main",
+                                                                                                                                        "slip": true,
                                                                                                                                         "note": "▲同銀。先手は銀で取り返しました。",
                                                                                                                                         "noteEn": "▲同銀. Sente recaptures with the silver.",
                                                                                                                                         "child": {
@@ -658,6 +659,7 @@
                                                                                                                      {
                                                                                                                       "usi": "3e4d",
                                                                                                                       "kind": "alt",
+                                                                                                                      "slip": true,
                                                                                                                       "note": "▲４四銀。先手は下がらず、歩を取って突っ込んできました。しかし、そこは二枚で守っているマスです。これは誤りです。",
                                                                                                                       "noteEn": "▲4四銀. Sente takes a pawn instead of retreating, but two Gote pieces guard that square. This is a mistake.",
                                                                                                                       "child": {
@@ -679,7 +681,7 @@
                                                                                                                             "usi": "8h4d",
                                                                                                                             "kind": "main",
                                                                                                                             "note": "▲同角。先手は角で銀を取りました。４四は敵陣の外なので、角は成れません。",
-                                                                                                                            "noteEn": "▲同角. The bishop takes the silver. 4d is outside the promotion zone, so it cannot promote.",
+                                                                                                                            "noteEn": "▲同角. The bishop takes the silver. 4d is outside the enemy camp, so it cannot promote.",
                                                                                                                             "child": {
                                                                                                                              "id": "nb0b0b0b0b0b1_2",
                                                                                                                              "sfen": "ln1gb2n1/1ks3r1l/ppp1g2p1/3ppBp1p/7P1/P1P1PP2P/1P1PS4/2K1G1R2/LN1G3NL w S2Ps 1",
@@ -871,6 +873,7 @@
                                                                                                                {
                                                                                                                 "usi": "2f3e",
                                                                                                                 "kind": "main",
+                                                                                                                "slip": true,
                                                                                                                 "note": "▲３五銀。先手の誤りです。後ろに飛車がいるので大丈夫だと考えました。",
                                                                                                                 "noteEn": "▲3五銀 is a mistake. Sente trusts the rook behind it to keep it safe.",
                                                                                                                 "child": {
@@ -997,7 +1000,7 @@
                                                                                                                     "id": "nb0b1_6",
                                                                                                                     "sfen": "ln1gb2nl/1ks3r2/pp2gs1p1/2ppppp1p/7P1/2P1PP1SP/PP1PS4/1BK1G1R2/LN1G3NL b P 1",
                                                                                                                     "branches": [],
-                                                                                                                    "comment": "同じ形に一手早く着きました。その代わり、１一の香は８八の角の斜線に残っています。中央の歩を動かすときは、香を取られないかを先に確かめてください。",
+                                                                                                                    "comment": "同じ形に一手早く着きました。その代わり、１一の香は８八の角の斜めの線に残っています。中央の歩を動かすときは、香を取られないかを先に確かめてください。",
                                                                                                                     "commentEn": "Gote reaches the same setup one move faster. In return, the lance on 1a stays on the diagonal of the bishop on 8h. Before moving a central pawn, check that this lance is safe."
                                                                                                                    }
                                                                                                                   }
@@ -1025,6 +1028,7 @@
                                                                                              {
                                                                                               "usi": "2f1e",
                                                                                               "kind": "alt",
+                                                                                              "slip": true,
                                                                                               "note": "▲１五銀。先手は準備を待たず、銀だけで端へ突っ込んできました。これは誤りです。",
                                                                                               "noteEn": "▲1五銀 is a mistake. The silver charges at the edge alone, without preparation.",
                                                                                               "child": {

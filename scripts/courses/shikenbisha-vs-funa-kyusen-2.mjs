@@ -1,7 +1,7 @@
 export default {
   id: 'shikenbisha-vs-funa-kyusen--2',
-  title: '四間飛車対舟囲い急戦：銀の進出で開く角道',
-  titleEn: 'Fourth-File Rook vs Boat Quick Attack: The Open Bishop Diagonal',
+  title: '四間飛車対舟囲い急戦：角の道を開けて銀を追い返す',
+  titleEn: 'Fourth File Rook vs Boat Castle Rapid Attack: Open the Bishop Line, Push the Silver Back',
   myStrategy: 'shikenbisha',
   opponentStrategy: 'funa-kyusen',
   mySide: 'sente',
@@ -29,7 +29,7 @@ export default {
   rootComment:
     '相手は玉を小さく囲う「舟囲い」から、銀を前へ出して７筋を攻めてきます。守ってばかりだと押されてしまいます。先手は６五の歩で角の道を開き、銀と角を同時に困らせます。角を交換してから攻めの足場の歩を取り、最後は前に出すぎた銀を追い返します。',
   rootCommentEn:
-    'From the small Boat Castle, Gote sends a silver forward and attacks on the seventh file. Only defending would mean being pushed back. Sente opens the bishop line with a pawn push to 6e, which troubles the silver and the bishop at once. After trading bishops, Sente takes the pawn Gote’s attack stands on and drives the silver back.',
+    'From the small Boat castle, Gote sends a silver forward and attacks on the seventh file. Only defending would mean being pushed back. Sente opens the bishop line with a pawn push to 6e, which troubles the silver and the bishop at once. After trading bishops, Sente takes the pawn Gote’s attack stands on and drives the silver back.',
   line: {
     moves: '7g7f 3c3d 6g6f 8c8d 7i7h 8d8e 8h7g 7a6b 2h6h 5a4b 5i4h 4b3b 4h3h 5c5d 3h2h 6a5b 3i3h 6b5c 7h6g 5c6d 6i7h 7c7d 4i5h 7d7e',
     notes: {
@@ -81,7 +81,7 @@ export default {
         kind: 'main',
         moves: '6f6e',
         notes: {
-          0: '▲６五歩は６四の銀に当たり、同時に７七の角から２二まで斜線を通します。後手は両方には応じにくくなりました。',
+          0: '▲６五歩は６四の銀に当たり、同時に７七の角から２二まで斜めの線を通します。後手は両方には応じにくくなりました。',
         },
         notesEn: {
           0: '▲6五歩 attacks the silver on 6d and opens the line from 7g to 2b. Gote now has two problems at once.',
@@ -154,6 +154,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '6e7f 6g7f B*4d B*6f 4d6f 6h6f',
                     notes: {
                       0: '△７六銀。前へ進んで６七の銀に当てましたが、その銀から取られる場所です。',
@@ -186,6 +187,7 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: '6e5f 5g5f 8e8f 8g8f 8b8f B*7g 2b3b 7g8f',
                     notes: {
                       0: '△５六銀。中央へもぐり込む狙いですが、歩の目の前です。',
@@ -250,6 +252,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: true,
             moves: '7e7f 7g2b+ 3a2b 6e6d 6c6d 6g7f',
             notes: {
               0: '△７六歩。銀が当てられているのに、角に当て返してきました。',

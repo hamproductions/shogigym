@@ -1,7 +1,7 @@
 export default {
   id: 'yokofu-vs-45kaku',
-  title: '横歩取り対△４五角：角打ちの時機を見分ける',
-  titleEn: 'Side Pawn Picker vs B*4e: Timing the Bishop Drop',
+  title: '横歩取り対△４五角：逃げながら攻め返す',
+  titleEn: 'Side Pawn Capture vs a Bishop on 4e: Escape and Attack in One Move',
   myStrategy: 'yokofudori',
   opponentStrategy: 'yoko-45kaku',
   mySide: 'sente',
@@ -30,7 +30,7 @@ export default {
   ],
   goalSfen: 'l+Rsgkgsnl/9/p1pppp1+Pp/9/9/2P6/P2PP1P1P/1SG4+b1/LN2K2NL w RBNPgs4p 1',
   rootComment:
-    '横歩取りは、前へ出た飛車で後手の「横の歩」を取り、歩の得から戦いを始める作戦です。その代わり、飛車は角に狙われやすい場所に立ちます。後手は角を交換し、その角や自分の飛車で、先手の飛車を追ってきます。狙われるたびに、逃げながら攻められる場所を探すのがこの講座の練習です。',
+    '横歩取りは、前へ出た飛車で後手の「横の歩」を取り、歩の得から戦いを始める作戦です。その代わり、飛車は角に狙われやすい場所に立ちます。後手は角を交換し、その角や自分の飛車で、先手の飛車を追ってきます。狙われるたびに、逃げながら攻められる場所を探すのがこのレッスンの練習です。',
   rootCommentEn:
     'Sente’s rook comes forward and takes a pawn standing to its side, so the fight starts with Sente a pawn ahead. The price is that the rook now stands where bishops can chase it. Gote trades bishops and attacks that rook with a bishop or with the other rook. Each time, look for an escape that also attacks.',
   line: {
@@ -121,7 +121,7 @@ export default {
                   0: '△２七歩。歩をぶつけて、道をもう一度こじ開けるつもりです。',
                   1: '▲３八金。２八を守る駒が、金と銀の二枚になりました。成り込まれても取り返せます。',
                   2: '△２八歩成。歩を取って、と金になりました。',
-                  3: '▲同銀。と金を取り、金と銀が互いに支え合う形が残りました。',
+                  3: '▲同銀。と金を取り、金と銀が支え合う形が残りました。',
                   4: '△２五角。３四の飛車に当て、反対側では４七の歩も狙っています。',
                   5: '▲８四飛。横へ逃げながら、８一の桂を狙います。後手の飛車が２筋へ移ったので、８筋には守りがいません。',
                 },
@@ -212,10 +212,11 @@ export default {
                   },
                   {
                     kind: 'alt',
+                    slip: true,
                     moves: 'P*8c P*2c 2b2c P*2d 8c8d 2d2c+',
                     notes: {
                       0: '△８三歩。８四の飛車の前に歩を打って、追い返しにきました。',
-                      1: '▲２三歩。逃げずに、後手の飛車にも歩をぶつけます。お互いに飛車を取れる形です。',
+                      1: '▲２三歩。逃げずに、後手の飛車にも歩をぶつけます。おたがいに飛車を取れる形です。',
                       2: '△同飛。目の前の歩を取りました。',
                       3: '▲２四歩。もう一度、同じ場所をたたきます。飛車を取り合っても、先手にはと金が残ります。',
                       4: '△８四歩。後手も飛車を取ってきました。',
@@ -373,6 +374,7 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: [1],
                         moves: '2d2h 4e6g+ 7h6g 8b8h+ 2h8h',
                         notes: {
                           0: '▲２八飛。元の場所まで引きます。ここなら横に長く利き、７八の金が動いても８八の銀まで見張れます。',

@@ -1,53 +1,20 @@
-export default {
-  id: 'sankenbisha-vs-ibisha--basic',
-  title: '後手三間飛車：３二の飛車と美濃の配置',
-  titleEn: 'Gote Third File Rook: Rook 3b and the Mino Arrangement',
-  myStrategy: 'sankenbisha',
-  opponentStrategy: 'ibisha',
-  mySide: 'gote',
-  userSide: 'gote',
-  source: '角道を止める後手三間飛車と美濃囲いの標準的な駒組みを、新ペタショック定跡（MIT）の候補手から独立して選択。比較枝と説明はこのアプリ用に新しく構成。',
-  goalFormation:
-    '後手は玉８二・銀７二・金５二・金６一の美濃囲いに収まり、飛車を４二、桂を４五、歩を３六へ進める。守りの形を保ったまま、飛車・桂・歩の三枚で先手の飛車側を攻める。',
-  goalLabel: '美濃囲いで受けてから、飛車・桂・歩で攻め返す',
-  ideas: [
-    {
-      ja: '角交換で取り返す前に、消えた角がどのマスを守っていたかを思い出します。同じマスに利く銀で取れば守りが続きます。飛車で取ると強そうでも、相手の飛車の前が空いてしまいます。',
-      en: 'Before you recapture after a bishop trade, remember which square your bishop was guarding. A silver that covers the same square keeps the defense going. The rook may look stronger there, but it leaves the file open to their rook.',
-    },
-    {
-      ja: '角交換の直後に相手の桂が上がったら、次は、取り返したばかりのあなたの駒へ跳ねて当ててきます。当てられてから逃げるのではなく、その一手前に自分の飛車の筋で歩を突き始めます。',
-      en: 'When their knight comes up right after the trade, the next jump hits the piece you just recaptured with. Do not wait and run: start pushing the pawn on your rook’s file one move earlier.',
-    },
-    {
-      ja: '自分の駒が狙われたら、逃げる手と、相手陣の一歩手前まで歩を進める手を比べます。その歩が成って飛車と銀に当たるなら、銀を渡しても次の狙いが残ります。',
-      en: 'When one of your pieces is attacked, compare saving it with pushing a pawn to the edge of their camp. If that pawn will promote and hit a rook and a silver, you can let your silver go and still have the next threat.',
-    },
-  ],
-  goalSfen: 'ln1g4l/1ks1gr3/1pp4pp/p2pp4/5n1P1/P1P1P1p2/1P1P4P/2KSGSPR1/LN1G4L b BSbn2p 1',
-  rootComment:
-    '後手で飛車を３二へ動かし、玉を反対側の美濃囲い（銀一枚と金二枚で玉の横を守る形）に入れてから戦います。先手は飛車のいる２筋と、４筋の歩から攻めてきます。角と銀で２四を守り続け、攻められたら飛車の筋で攻め返すのが、このコースの流れです。',
-  rootCommentEn:
-    'As Gote, move the rook to 3b and put the king on the other side in a Mino castle: one silver and two golds beside the king. Sente attacks on the rook’s second file and with the fourth-file pawn. Keep 2d guarded with the bishop or silver, and when the attack comes, hit back on your own rook’s file.',
-  line: {
-    moves: '2g2f 3c3d 7g7f 4c4d 2f2e',
+const bishopsFacing = [
+  {
+    kind: 'main',
+    moves: '4c4d 2f2e',
     notes: {
-      0: '▲２六歩。先手は飛車の前の歩を伸ばし、２筋から攻めるつもりです。',
-      1: '△３四歩。角の通り道を開けます。この歩は、後で飛車が攻める筋の先頭にもなります。',
-      3: '△４四歩。角の交換を避け、ゆっくり玉を囲う時間を作ります。その代わり、この歩が狙われやすくなります。',
-      4: '▲２五歩。次に▲２四歩とぶつけて、飛車を前に出す狙いです。',
+      0: '△４四歩。角の交換を避け、ゆっくり玉を囲う時間を作ります。その代わり、この歩が狙われやすくなります。',
+      1: '▲２五歩。次に▲２四歩とぶつけて、飛車を前に出す狙いです。',
     },
     notesEn: {
-      0: '▲2六歩 pushes the pawn in front of the rook. Sente plans to attack on the second file.',
-      1: '△3四歩 opens the bishop’s path. It will also be the front pawn of the file the rook attacks later.',
-      3: '△4四歩 avoids a bishop trade and buys time to castle. In return, this pawn becomes a target.',
-      4: '▲2五歩 threatens ▲2四歩, a pawn trade that brings the rook forward.',
+      0: '△4四歩 avoids a bishop trade and buys time to castle. In return, this pawn becomes a target.',
+      1: '▲2五歩 threatens ▲2四歩, a pawn trade that brings the rook forward.',
     },
     asks: {
-      3: '角どうしが向かい合っています。戦いの前に囲う時間がほしいとき、どう指しますか？',
+      0: '角どうしが向かい合っています。戦いの前に囲う時間がほしいとき、どう指しますか？',
     },
     asksEn: {
-      3: 'The bishops face each other. If you want time to castle before any fighting, what do you play?',
+      0: 'The bishops face each other. If you want time to castle before any fighting, what do you play?',
     },
     branches: [
       {
@@ -221,6 +188,7 @@ export default {
                                   },
                                   {
                                     kind: 'alt',
+                                    slip: [2],
                                     moves: '2e2d 3f3g+ 4h3g 3c4e 3g4h 4e5g+ 5h5g S*3g',
                                     notes: {
                                       0: '▲２四歩。先手は△３七歩成を受けず、自分の攻めを急ぎました。',
@@ -261,6 +229,7 @@ export default {
                               },
                               {
                                 kind: 'alt',
+                                slip: [4],
                                 moves: '3f3e P*3f 3g4e 3c4d 3e3d 4d4e',
                                 notes: {
                                   0: '▲同歩。先手は歩を一枚取りました。しかし、桂の前の歩がいなくなりました。',
@@ -326,6 +295,7 @@ export default {
                       },
                       {
                         kind: 'alt',
+                        slip: [2],
                         moves: '2e2d 2c2d 2h2d 3c2d',
                         notes: {
                           0: '▲２四歩。角がいなくなったので、２筋を破れると考えました。',
@@ -386,6 +356,7 @@ export default {
           },
           {
             kind: 'alt',
+            slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d 3g3f 2d3c',
             notes: {
               0: '▲２四歩。先手は駒を増やさず、飛車と歩だけで攻めてきました。',
@@ -444,6 +415,78 @@ export default {
         comment: '玉も囲えないうちに龍を作られ、角と飛車が狙われています。飛車を振る前に、相手の飛車が次に来るマスを守っておきます。次からは△３三角が先です。',
         commentEn:
           'Sente has a dragon before Gote could castle, and both the bishop and rook are under attack. Guard the square their rook wants before swinging your own. Next time, play △3三角 first.',
+      },
+    ],
+  },
+]
+
+export default {
+  id: 'sankenbisha-vs-ibisha--basic',
+  title: '後手三間飛車：美濃囲いを組んで反撃を待つ',
+  titleEn: 'Gote Third File Rook: Build Mino, Then Hit Back',
+  myStrategy: 'sankenbisha',
+  opponentStrategy: 'ibisha',
+  mySide: 'gote',
+  userSide: 'gote',
+  source: '角道を止める後手三間飛車と美濃囲いの標準的な駒組みを、新ペタショック定跡（MIT）の候補手から独立して選択。比較枝と説明はこのアプリ用に新しく構成。',
+  goalFormation:
+    '後手は玉８二・銀７二・金５二・金６一の美濃囲いに収まり、飛車を４二、桂を４五、歩を３六へ進める。守りの形を保ったまま、飛車・桂・歩の三枚で先手の飛車側を攻める。',
+  goalLabel: '美濃囲いで受けてから、飛車・桂・歩で攻め返す',
+  ideas: [
+    {
+      ja: '角交換で取り返す前に、消えた角がどのマスを守っていたかを思い出します。同じマスに利く銀で取れば守りが続きます。飛車で取ると強そうでも、相手の飛車の前が空いてしまいます。',
+      en: 'Before you recapture after a bishop trade, remember which square your bishop was guarding. A silver that covers the same square keeps the defense going. The rook may look stronger there, but it leaves the file open to their rook.',
+    },
+    {
+      ja: '角交換の直後に相手の桂が上がったら、次は、取り返したばかりのあなたの駒へ跳ねて当ててきます。当てられてから逃げるのではなく、その一手前に自分の飛車の筋で歩を突き始めます。',
+      en: 'When their knight comes up right after the trade, the next jump hits the piece you just recaptured with. Do not wait and run: start pushing the pawn on your rook’s file one move earlier.',
+    },
+    {
+      ja: '自分の駒が狙われたら、逃げる手と、相手陣の一歩手前まで歩を進める手を比べます。その歩が成って飛車と銀に当たるなら、銀を渡しても次の狙いが残ります。',
+      en: 'When one of your pieces is attacked, compare saving it with pushing a pawn to the edge of their camp. If that pawn will promote and hit a rook and a silver, you can let your silver go and still have the next threat.',
+    },
+  ],
+  goalSfen: 'ln1g4l/1ks1gr3/1pp4pp/p2pp4/5n1P1/P1P1P1p2/1P1P4P/2KSGSPR1/LN1G4L b BSbn2p 1',
+  rootComment:
+    '後手で飛車を３二へ動かし、玉を反対側の美濃囲い（銀一枚と金二枚で玉の横を守る形）に入れてから戦います。先手は飛車のいる２筋と、４筋の歩から攻めてきます。角と銀で２四を守り続け、攻められたら飛車の筋で攻め返すのが、このコースの流れです。',
+  rootCommentEn:
+    'As Gote, move the rook to 3b and put the king on the other side in a Mino castle: one silver and two golds beside the king. Sente attacks on the rook’s second file and with the fourth-file pawn. Keep 2d guarded with the bishop or silver, and when the attack comes, hit back on your own rook’s file.',
+  line: {
+    moves: '',
+    branches: [
+      {
+        kind: 'main',
+        moves: '2g2f 3c3d 7g7f',
+        notes: {
+          0: '▲２六歩。先手は飛車の前の歩を伸ばし、２筋から攻めるつもりです。',
+          1: '△３四歩。角の通り道を開けます。この歩は、後で飛車が攻める筋の先頭にもなります。',
+        },
+        notesEn: {
+          0: '▲2六歩 pushes the pawn in front of the rook. Sente plans to attack on the second file.',
+          1: '△3四歩 opens the bishop’s path. It will also be the front pawn of the file the rook attacks later.',
+        },
+        branches: bishopsFacing,
+      },
+      {
+        kind: 'alt',
+        moves: '7g7f 3c3d 2g2f',
+        notes: {
+          0: '▲７六歩と、角の道の歩から始めてきました。',
+          1: '△３四歩と、いつもどおり角の道を開けます。飛車先の歩が来たら、いつもの三間飛車の形です。',
+          2: '▲２六歩と、飛車の前の歩も突いてきました。いつもの局面です。',
+        },
+        notesEn: {
+          0: '▲7六歩 starts with the pawn that opens the bishop’s line.',
+          1: '△3四歩 opens the bishop’s line as usual. When the rook pawn comes, this is the normal Third File Rook position.',
+          2: '▲2六歩 adds the pawn in front of the rook. This is the usual position.',
+        },
+        asks: {
+          1: '初手が違っても作戦は変えません。角の道を開け、あとで飛車が進む筋の歩も動かしてください。',
+        },
+        asksEn: {
+          1: 'Their first move is different, but keep your plan. Open the bishop’s line on the file your rook will use later.',
+        },
+        branches: bishopsFacing,
       },
     ],
   },

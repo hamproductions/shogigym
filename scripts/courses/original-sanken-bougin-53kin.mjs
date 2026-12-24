@@ -1,7 +1,7 @@
 export default {
   id: 'sankenbisha-vs-bougin--53kin',
-  title: '三間飛車の５三金型：銀を追う歩と角の経路',
-  titleEn: 'Third File Rook with Gold 5c: A Pawn against the Silver and a Bishop Route',
+  title: '三間飛車対棒銀：金と銀で歩を守る',
+  titleEn: 'Third File Rook vs Climbing Silver: Gold and Silver Guard the Pawns',
   myStrategy: 'sankenbisha',
   opponentStrategy: 'ibisha',
   mySide: 'gote',
@@ -17,7 +17,7 @@ export default {
       en: 'When their silver settles right behind the rook’s pawn, they will clash on the next file and bring the silver forward by recapturing. Before that, cover the pawns it is heading for with a gold and a silver.',
     },
     {
-      ja: '攻められる筋で、自分の飛車の前に角がいたら、歩が交換される前に角を引きます。飛車がその筋を直接守れるようになり、角は別の斜線から反撃に回れます。',
+      ja: '攻められる筋で、自分の飛車の前に角がいたら、歩が交換される前に角を引きます。飛車がその筋を直接守れるようになり、角は別の斜めの線から反撃に回れます。',
       en: 'When your bishop stands in front of your rook on the file they are attacking, pull it back before the pawns are traded. The rook then defends the file directly, and the bishop can return on another diagonal as a counterattacker.',
     },
     {
@@ -33,7 +33,7 @@ export default {
   rootComment:
     '後手の三間飛車に、先手が右の銀を２六まで進めて３筋を破ろうとします。飛車の近くへ銀をまっすぐ出すこの攻めを「棒銀」といいます。後手は金を５三、銀を４三に置いて歩を守り、角を３筋からどかして飛車を働かせます。前へ出てきた銀を歩で追い返すのが目標です。',
   rootCommentEn:
-    'Gote plays Third File Rook, and Sente sends the right silver to 2f to break the third file. This straight silver attack is called the climbing silver. Gote guards the pawns with a gold on 5c and a silver on 4c, then moves the bishop off the third file so the rook can work. The goal is to drive the silver back with a pawn.',
+    'Gote plays Third File Rook, and Sente sends the right silver to 2f to break the third file. This straight silver attack is called Climbing Silver. Gote guards the pawns with a gold on 5c and a silver on 4c, then moves the bishop off the third file so the rook can work. The goal is to drive the silver back with a pawn.',
   line: {
     moves:
       '2g2f 3c3d 7g7f 4c4d 2f2e 2b3c 3i4h 8b3b 5g5f 3a4b 5i6h 5a6b 6h7h 6b7b 4i5h 7b8b 7i6h 7a7b 6h5g 4a5b 3g3f 5c5d 4g4f 6c6d 4h3g 5b5c 3g2f 4b4c 1g1f 1c1d',
@@ -74,7 +74,7 @@ export default {
       23: '△6四歩 lines up the central pawns and prepares a path for the bishop to work from the other side later.',
       24: '▲3七銀 can go to 2f or 4f to join an attack on the third file.',
       25: '△5三金 takes over the job of guarding 4d, so the bishop is free to move. The gold leaves the king, but the silver on 7b still protects it.',
-      26: '▲2六銀 prepares ▲3五歩 and an advance of the silver to 3e. That is the idea of the climbing silver.',
+      26: '▲2六銀 prepares ▲3五歩 and an advance of the silver to 3e. That is the idea of Climbing Silver.',
       27: '△4三銀 guards the pawn on 3d. The gold and silver now both guard 4d as well.',
       28: '▲1六歩 adds the option of an edge attack.',
       29: '△1四歩 stops Sente’s edge pawn from reaching 1e. The pawn also watches 1e in case the silver on 2f steps there.',
@@ -103,7 +103,7 @@ export default {
           {
             moves: '1a1b',
             notes: {
-              0: '△１二香。すぐに歩を取らず、８八の角がにらむ斜線の端から香をどかします。４筋の歩が動いても、香を取られません。',
+              0: '△１二香。すぐに歩を取らず、８八の角がにらむ斜めの線の端から香をどかします。４筋の歩が動いても、香を取られません。',
             },
             notesEn: {
               0: '△1二香 does not take yet. It moves the lance off the far end of the diagonal from the bishop on 8h, so the lance stays safe if the fourth file opens.',
@@ -220,6 +220,7 @@ export default {
                                 notesEn: { 0: '▲1五歩 turns to the edge, backed by the silver and lance.' },
                                 branches: [
                                   {
+                                    slip: [1],
                                     moves: '1d1e 2f1e 1b1e 1i1e 5a1e 3h1h 1e3c',
                                     notes: {
                                       0: '△同歩。反撃の準備ができていても、先に届く攻めを受けます。',
@@ -285,6 +286,7 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: true,
                             moves: '3e4d 4c4d 8h4d 5c4d',
                             notes: {
                               0: '▲４四銀。先手は下がらず、歩を取って突っ込んできました。しかし、そこは二枚で守っているマスです。これは誤りです。',
@@ -295,7 +297,7 @@ export default {
                             notesEn: {
                               0: '▲4四銀. Sente takes a pawn instead of retreating, but two Gote pieces guard that square. This is a mistake.',
                               1: '△同銀. Take with the silver first. If a piece will be captured next, let it be the cheaper silver, not the gold.',
-                              2: '▲同角. The bishop takes the silver. 4d is outside the promotion zone, so it cannot promote.',
+                              2: '▲同角. The bishop takes the silver. 4d is outside the enemy camp, so it cannot promote.',
                               3: '△同金. The waiting gold takes the bishop. With two defenders, Gote makes the last capture.',
                             },
                             asks: {
@@ -364,6 +366,7 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: [4],
                 moves: '3e3d 4c3d 2h3h 3c5a 2f3e 3d3e 3h3e 3b3e',
                 notes: {
                   0: '▲３四歩。先手は準備をせず、すぐに歩を取ってきました。',
@@ -424,7 +427,7 @@ export default {
               6: '△7四歩. Without the lance move, Gote makes the bishop’s exit one move earlier.',
             },
             comment:
-              '同じ形に一手早く着きました。その代わり、１一の香は８八の角の斜線に残っています。中央の歩を動かすときは、香を取られないかを先に確かめてください。',
+              '同じ形に一手早く着きました。その代わり、１一の香は８八の角の斜めの線に残っています。中央の歩を動かすときは、香を取られないかを先に確かめてください。',
             commentEn:
               'Gote reaches the same setup one move faster. In return, the lance on 1a stays on the diagonal of the bishop on 8h. Before moving a central pawn, check that this lance is safe.',
           },
@@ -432,6 +435,7 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2f1e 1d1e 1f1e 3d3e 1e1d 3e3f',
         notes: {
           0: '▲１五銀。先手は準備を待たず、銀だけで端へ突っ込んできました。これは誤りです。',
