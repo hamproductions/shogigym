@@ -1,100 +1,119 @@
-import { useState, useLayoutEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
-import { colorSide, positionOf } from '@/utils/shogi'
-import { record } from '@/utils/srs'
-import type { BoardArrow } from '@/rendering/Board3D'
-import type { BoardSession } from '@/app/hooks/useBoardSession'
-import type { Mistakes } from '@/app/hooks/useMistake'
-import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCounts, type ReviewItem, type ReviewQueue } from '@/app/practice'
-import type { Mistake } from '@/utils/mistakes'
-import type { Mode, Tab } from '@/app/types'
+import { hideMoveLines, playSound } from '@/appearance/settings'
+import { PHONE_SCREEN } from '@/utils/screens'
 import { logPractice } from '@/app/daily'
+import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
+import type { Mistakes } from '@/app/hooks/useMistake'
+import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCounts, reviewedSfen, type ReviewItem, type ReviewQueue } from '@/app/practice'
+import type { Mode, Tab } from '@/app/types'
+import { isWeak } from '@/utils/mistake'
+import type { Mistake } from '@/utils/mistakes'
+import { colorSide, positionOf } from '@/utils/shogi'
+import { isRoundPiece } from './cards'
+import { arrowsOf, heatOf } from './marks'
+import { questionOf } from './questions'
+import { remember } from './remember'
+import { cardNumber, cardOf, following, placeOf, type DrillState, type Outcome } from './state'
+import { useOrigin } from './useOrigin'
+import { useTapCard } from './useTapCard'
+import { useCheckCard } from '@/features/is-it-mate/useCheckCard'
+import { branchItem, chartRound } from '@/features/which-one/rounds'
+import { useBranchCard } from '@/features/which-one/useBranchCard'
+import { loadPlan } from '@/utils/plans'
+import { stripOf, verdictOf } from './words'
 
-export type DrillState = {
-  queue: ReviewQueue
-  items: ReviewItem[]
-  index: number
-  base: number
-  result: null | 'right' | 'wrong'
-  retry: boolean
-  answered: number
-}
+const fresh = { result: null, hint: 0, checking: false, aside: undefined, other: undefined, fixed: undefined, shown: undefined }
 
-const LESSON_GREEN = '#4f8a2a'
-const ORIGIN_KEY = 'joseki-practice:drill-origin:v1'
+type Deps = { mistakes: Mistakes; setTab: (tab: Tab) => void; setNudge: (text: string | null) => void }
+type Settled = { patch?: Partial<DrillState>; solved?: boolean; silent?: boolean }
 
-export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes: Mistakes; setTab: (tab: Tab) => void }) {
-  const { t } = useTranslation()
+export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: Deps) {
+  const { t, i18n } = useTranslation()
   const [drill, setDrill] = useState<DrillState | null>(null)
+  const { origin, setOrigin } = useOrigin()
   const modeNow = useLatest(session.mode)
-  const item = drill && session.mode === 'drill' ? drill.items[drill.index] : undefined
+  const item = session.mode === 'drill' ? cardOf(drill) : undefined
   const asking = !!item && !drill?.result
+  const learning = asking && drill?.queue === 'new'
+  const drillNow = useLatest(drill)
+  const plain = !!item && isRoundPiece(item)
+  useEffect(() => {
+    if (!plain) return
+    hideMoveLines(true)
+    return () => hideMoveLines(false)
+  }, [plain])
 
-  const show = (queue: ReviewQueue, items: ReviewItem[], index: number, retry = false, answered = 0) => {
+  /** On the phone the strip keeps the question, so everything else is said on the board. */
+  const tell = (text: string) => {
+    if (matchMedia(PHONE_SCREEN).matches) setNudge(text)
+  }
+
+  const show = (
+    queue: ReviewQueue,
+    items: ReviewItem[],
+    index: number,
+    { retry = false, outcomes = [], again }: Partial<Pick<DrillState, 'retry' | 'outcomes' | 'again'>> = {},
+  ) => {
     const next = items[index]
-    if (!next) {
-      session.setMode('drill')
-      setTab('coach')
-      session.setPreview(null)
-      mistakes.setMistake(null)
-      session.setCourse(null)
-      session.setGame({ start: InitialPositionSFEN.STANDARD, moves: [] })
-      session.setCursor(0)
-      session.setPlyBase(0)
-      session.setFlipped(false)
-      return setDrill({ queue, items, index, base: 0, result: null, retry: false, answered })
-    }
-    if (next.kind === 'position') {
-      session.setPlyBase(0)
-      session.setGame({ start: next.course.root.sfen, moves: next.moves })
-      session.setCursor(next.moves.length)
-      session.setUserSide(next.course.userSide)
-      session.setFlipped(next.course.userSide === 'gote')
-      session.setCourse(next.course)
-    } else {
-      const sfen = next.kind === 'sheet' ? next.card.board.sfen : next.mistake.sfen
-      session.setGame({ start: sfen, moves: [] })
-      session.setCursor(0)
-      session.setPlyBase(next.kind === 'sheet' ? 0 : next.mistake.ply - 1)
-      const side = colorSide(positionOf(sfen).color)
-      session.setUserSide(side)
-      session.setFlipped(side === 'gote')
-      session.setCourse(null)
-    }
     session.setMode('drill')
     session.setPreview(null)
     session.setSelection(null)
     mistakes.setMistake(null)
-    setDrill({ queue, items, index, base: next.kind === 'position' ? next.moves.length : 0, result: null, retry, answered })
+    setNudge(null)
     setTab('coach')
+    const moves = next && 'moves' in next ? next.moves : []
+    const course = next && 'course' in next && next.kind !== 'tap' ? next.course : null
+    const start = next?.kind === 'branch' ? next.start : (course?.root.sfen ?? (next ? reviewedSfen(next) : InitialPositionSFEN.STANDARD))
+    const side = next?.kind === 'branch' ? next.branch.side : (course?.userSide ?? colorSide(positionOf(start).color))
+    session.setGame({ start, moves })
+    session.setCursor(moves.length)
+    session.setPlyBase(next?.kind === 'mistake' ? next.mistake.ply - 1 : 0)
+    session.setCourse(course)
+    session.setUserSide(side)
+    session.setFlipped(side === 'gote' && next?.kind !== 'check')
+    if (!next && items.length && !retry) playSound('complete')
+    setDrill({
+      ...fresh,
+      queue,
+      items,
+      index,
+      turn: (drillNow.current?.turn ?? 0) + 1,
+      base: moves.length,
+      retry,
+      outcomes,
+      again,
+      hint: next?.kind === 'win' ? 1 : 0,
+    })
+    if (next?.kind === 'win') {
+      holdPiece(next)
+      tell(t('cards.welcomeBack'))
+    } else if (again?.length) tell(t('cards.askAgain'))
+  }
+
+  const holdPiece = (card: ReviewItem) => {
+    const [usi] = expectedMoves(card)
+    const move = usi && positionOf(reviewedSfen(card)).createMoveByUSI(usi)
+    if (move) session.setSelection({ from: move.from, color: move.color })
   }
 
   const start = (queue: ReviewQueue) => {
     setOrigin(undefined)
     const requested = modeNow.current
-    return loadReview().then(
+    return loadReview(queue).then(
       () => modeNow.current === requested && show(queue, buildQueue(queue), 0),
       (error) => console.warn('review queue not loaded', error),
     )
   }
-  const [origin, setOriginState] = useState<Mode | undefined>(undefined)
-  useLayoutEffect(() => {
-    try {
-      setOriginState((sessionStorage.getItem(ORIGIN_KEY) as Mode | null) ?? undefined)
-    } catch {
-      setOriginState(undefined)
-    }
-  }, [])
-  const setOrigin = (mode: Mode | undefined) => {
-    setOriginState(mode)
-    try {
-      if (mode) sessionStorage.setItem(ORIGIN_KEY, mode)
-      else sessionStorage.removeItem(ORIGIN_KEY)
-    } catch {
-      void 0
-    }
+  const chart = (plan: string) => {
+    setOrigin('lesson')
+    const requested = modeNow.current
+    return loadPlan(plan).then(
+      () => modeNow.current === requested && show('chart', chartRound(plan).map(branchItem), 0),
+      (error) => console.warn('chart round not loaded', error),
+    )
   }
   const practice = (list: Mistake[], from?: Mode) => {
     setOrigin(from)
@@ -109,53 +128,155 @@ export function useDrill(session: BoardSession, { mistakes, setTab }: { mistakes
     void start(counts.due === 0 && counts.mistakes > 0 ? 'mistakes' : 'due')
   }
 
-  const commit = (usi: string) => {
-    if (!asking || !drill || session.cursor !== drill.base || !item) return false
-    const ok = isExpected(item, usi)
-    if (!drill.retry) {
-      record(item.key, ok, item.kind === 'position' ? item.course.id : undefined)
-      logPractice('review', item.key)
+  const logAnswer = ({ items, index }: DrillState, card: ReviewItem) => {
+    if (!isRoundPiece(card)) logPractice('review', card.key)
+    else if (!items.slice(index + 1).some(isRoundPiece)) logPractice('review', 'round')
+  }
+
+  const settle = (outcome: Outcome, { patch, solved = outcome !== 'wrong', silent }: Settled = {}) => {
+    const now = drillNow.current
+    const card = cardOf(now)
+    if (!now || !card || now.result) return
+    setNudge(null)
+    if (!now.retry) {
+      remember(card, outcome)
+      logAnswer(now, card)
     }
-    setDrill({ ...drill, result: ok ? 'right' : 'wrong', answered: drill.retry ? drill.answered : drill.answered + 1 })
-    if (ok) return false
-    if (item.kind === 'sheet') {
+    if (!silent) playSound(!solved ? 'wrong' : card.kind === 'win' ? 'complete' : 'right')
+    const earned = now.again && outcome === 'right' ? 'again' : outcome
+    const outcomes = now.retry && !now.again ? now.outcomes : Object.assign([...now.outcomes], { [now.index]: earned })
+    setDrill({ ...now, ...fresh, ...patch, hint: now.hint, result: outcome === 'wrong' ? 'wrong' : 'right', outcomes })
+  }
+
+  const taps = useTapCard(session, item?.kind === 'tap' ? item : null, {
+    place: placeOf(drill),
+    over: !asking,
+    onDone: (clean) => settle(clean ? 'right' : 'wrong', { solved: true }),
+  })
+
+  const check = useCheckCard(session, item?.kind === 'check' ? item : null, {
+    place: placeOf(drill),
+    onDone: (right) => settle(right ? 'right' : 'wrong', { silent: true }),
+  })
+
+  const which = useBranchCard(session, item?.kind === 'branch' ? item : null, {
+    place: placeOf(drill),
+    retry: !!drill?.retry,
+    onDone: (right) => settle(right ? 'right' : 'wrong', { solved: true }),
+  })
+
+  const turnDown = (now: DrillState, patch: Partial<DrillState>) => {
+    mistakes.setMistake(null)
+    session.setSelection(null)
+    setDrill({ ...now, checking: false, other: undefined, ...patch })
+    if (patch.aside && patch.aside !== 'follow') tell(t(`cards.aside.${patch.aside}`))
+  }
+
+  const judge = async (now: DrillState, card: Exclude<ReviewItem, { kind: 'tap' | 'check' | 'branch' }>, usi: string) => {
+    const place = placeOf(now)
+    const played = card.kind === 'position' ? card.node.branches.find((branch) => branch.usi === usi) : undefined
+    setDrill({ ...now, checking: true, aside: undefined })
+    const verdict = await mistakes.show(usi, expectedMoves(card)[0], played)
+    if (verdict === null || placeOf(drillNow.current) !== place || drillNow.current?.result) return
+    if (played?.kind === 'deviation' || (verdict && isWeak(verdict.label)) || (!verdict && card.kind === 'sheet')) return settle('wrong')
+    if (!verdict) return turnDown(now, { aside: 'unsure' })
+    if (card.kind !== 'mistake') return turnDown(now, { aside: 'fine', other: usi })
+    mistakes.setMistake(null)
+    settle(now.hint ? 'helped' : 'right', { patch: { other: usi } })
+    session.play(usi)
+  }
+
+  const commit = (usi: string) => {
+    if (session.mode !== 'drill') return false
+    if (item?.kind === 'check' || item?.kind === 'branch') {
+      ;(item.kind === 'check' ? check : which).commit(usi)
+      return true
+    }
+    if (!drill || !item || item.kind === 'tap' || drill.checking) {
       session.setSelection(null)
       return true
     }
-    void mistakes.show(usi, expectedMoves(item)[0], item.kind === 'position' ? item.node.branches.find((b) => b.usi === usi) : undefined)
+    if (session.cursor !== drill.base || drill.result === 'right') return false
+    const right = isExpected(item, usi)
+    if (drill.result === 'wrong') {
+      if (!right) session.setSelection(null)
+      else {
+        mistakes.setMistake(null)
+        playSound('right')
+        setDrill({ ...drill, fixed: true })
+      }
+      return !right
+    }
+    if (right) {
+      settle(drill.hint > 0 && item.kind !== 'win' ? 'helped' : 'right')
+      return false
+    }
+    if (item.kind === 'win') {
+      playSound('wrong')
+      turnDown(drill, { aside: 'follow', hint: 2 })
+      holdPiece(item)
+    } else void judge(drill, item, usi)
     return true
   }
 
-  const arrows: BoardArrow[] =
-    item && !session.preview && (drill?.result === 'wrong' || (drill?.queue === 'new' && !drill.result))
-      ? [{ usi: expectedMoves(item)[0], color: LESSON_GREEN }]
-      : []
+  const reveal = () => {
+    session.setSelection(null)
+    mistakes.setMistake(null)
+    settle('wrong', { patch: { shown: true } })
+  }
+  const hint = () => {
+    if (!drill || !item || !asking || item.kind === 'check' || item.kind === 'branch') return
+    if (item.kind === 'tap' || (item.kind !== 'win' && drill.hint > 0)) return reveal()
+    holdPiece(item)
+    setDrill(item.kind === 'win' ? { ...drill, hint: 2, aside: 'follow' } : { ...drill, hint: 1 })
+  }
+  const next = () => {
+    if (!drill) return
+    const { index, again } = following(drill)
+    show(drill.queue, drill.items, index, { retry: !!again?.length, outcomes: drill.outcomes, again })
+  }
 
-  const instruction = () =>
-    item
-      ? item.kind === 'mistake' && !drill?.result
-        ? t('app.findABetterMoveThan')
-        : drill?.result
-          ? t('app.nextCardWhenYouAre')
-          : drill?.queue === 'new'
-            ? t('app.learnThisMovePlayThe')
-            : t('app.playTheMoveYouLearned')
-      : t('app.pickWhatToReview')
+  const question = item ? questionOf(item, t, i18n.language) : ''
+  const seen = { drill, item, learning, taps, check, which }
+  const arrows = arrowsOf(seen, !session.preview && session.cursor === drill?.base)
+  const heat = session.preview ? [] : heatOf(seen, { question, lastMove: session.lastMove })
+  const [first] = drill?.items ?? []
+  const plan = drill?.queue === 'chart' && first?.kind === 'branch' ? first.plan : undefined
+  const words = { t, drill, item, question, taps }
+  const nextLabel = t(drill && following(drill).index < drill.items.length ? 'cards.next' : 'cards.finish')
+  const helpLabel = item?.kind === 'tap' ? 'tasks.showMe' : drill?.hint && item?.kind !== 'win' ? 'tesuji.showAnswer' : 'review.hint'
+  const help =
+    asking && item.kind !== 'check' && item.kind !== 'branch' && !learning && !drill?.checking && drill?.aside !== 'follow'
+      ? { action: t(helpLabel), run: hint }
+      : undefined
 
   return {
     drill,
     item,
     asking,
-    hidesAnswer: asking && drill?.queue !== 'new',
+    hidesAnswer: asking && !learning,
     arrows,
-    title: item && drill ? t('app.reviewCardOf', { value: drill.index + 1, itemsCount: drill.items.length }) : t('app.review'),
-    instruction,
+    heat,
+    taps,
+    check,
+    which,
+    question,
+    verdict: verdictOf(words),
+    title: item && drill?.again ? t('cards.onceMore') : item && drill ? t('app.reviewCardOf', cardNumber(drill)) : t('app.review'),
+    instruction: () => stripOf(words),
+    help,
+    task: () => ({ text: stripOf(words), quiet: asking, ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })) }),
+    nextLabel,
+    plan,
     start,
+    chart,
     startDefault,
     practice,
     origin,
-    next: () => drill && show(drill.queue, drill.items, drill.index + 1, false, drill.answered),
-    retry: () => drill && show(drill.queue, drill.items, drill.index, true, drill.answered),
+    next,
+    retry: () => drill && show(drill.queue, drill.items, drill.index, { retry: true, outcomes: drill.outcomes, again: drill.again }),
+    hint,
+    reveal,
     commit,
   }
 }
