@@ -1,5 +1,7 @@
 # Lessons: authoring, sources and build
 
+What a finished unit, course and cheat sheet must offer, and the mistakes readers keep finding: [playable-lessons.md](playable-lessons.md).
+
 Every lesson in 学ぶ (Learn) is written for this app. Do not edit `src/data/lessons/` by hand; edit the unit in `data/lessons/units/` and rebuild.
 
 ```sh

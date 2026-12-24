@@ -53,6 +53,8 @@ lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1
 SFEN
 ```
 
+Open one engine per process, outside every loop and function, and send all positions through it. A helper that opened a new engine per position reached 22 GB and nearly filled the disk. Run engine scripts with `node`: one engine takes about 0.25 GB there, but about 1.2 GB under `bun`, where it also hung several times without using the processor. Node runs the project's TypeScript with `--experimental-transform-types` and a small resolver for `@/`. With several writers at once, let engine jobs wait in one queue; five at a time was the useful maximum on a 16 GB machine.
+
 For an actual claim, feed the exact relevant before/after positions and legal alternatives. Compare perspectives correctly: after the side-to-move flips, negate its score before comparing. The main-line diagnostics use `score(before) + score(after)` for that reason. Do not treat this formula across arbitrary same-turn positions as a mover loss.
 
 When judging many moves, treat a short search as a filter only. Search every position at 400 ms, repeat the moves that lose more than 300 at 900 ms, and settle what still loses more than 350 at 4 s. Many flags disappear at the longer search. Leave out moves inside a line that is meant to be a mistake. If the asked move is not the best one, first check whether the position has a better move that belongs to another plan; changing the position is often the right repair.

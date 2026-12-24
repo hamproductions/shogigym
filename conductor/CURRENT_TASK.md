@@ -55,20 +55,21 @@ Ten releases are live. The ninth carries wave two (104 lessons), the tenth the l
 
 How the work is organised:
 
-- Workers write only their own files; briefs, reports, the course gate and `RELEASE.md` are in `.cache/swarm/` (not in git). Shell files are wired by the coordinator.
+- What a finished lesson, course or cheat sheet needs, and what readers keep finding: `docs/playable-lessons.md`. The course gate is `scripts/lessons/check-course-quality.mjs`.
+- Workers write only their own files; briefs, readers' notes, release and browser-test tools are in `.cache/swarm/` of this checkout (not in git). Shell files are wired by the coordinator.
 - Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs and jobs above 3 GB are ended, TypeScript jobs run under node).
 - A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
 
 ## Next action
 
-Nothing is open. New work starts from `main` in this checkout; the steps for a release are in `.cache/swarm/RELEASE.md`.
+Nothing is open. New work starts from `main` in `~/code/shogigym-swarm`; the steps for a release are in `.cache/swarm/RELEASE.md` there. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both were left alone.
 
 Done on 2026-12-24:
 
 - Joseki courses for the last four strategies without one (Yuuki, Double Side Pawn, Sparrow Attack, meeting the Duck), read by someone who did not write them and solved as quizzes. Answers to surprise openings are filed under surprise openings. One word for a square (マス) in lessons, courses, charts and app texts; only the name 升田 stays.
 - Wave two: the 104 strategy lessons outside the beginner path went from 1,049 of 2,445 steps with something to do (43%) to 2,638 of 3,089 (85%), in 458 chapters. Nine writers, five readers who did not write them (every unit read twice, notes in `.cache/swarm/reports/wave2-*.md`), all chapters played at phone size. A few asked moves stay 200 to 530 below the best move because the opening or a flow chart rests on them; a better move is accepted there with an honest note.
 - After a strategy quiz the result card shows the line to remember, and the notebook saves it.
-- Memory: a helper script opened a new engine per position, took 22 GB and nearly filled the disk. `.cache/swarm/slot` ends a job above 3 GB, `.cache/swarm/watch6.sh` reports memory too, and the briefs demand one engine per process.
+- Memory: a helper script opened a new engine per position, took 22 GB and nearly filled the disk. `.cache/swarm/slot` ends a job above 3 GB, `.cache/swarm/watch.sh` reports memory too, and the rule of one engine per process is in the lesson skill.
 - Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it (each one played in the quiz to the end of its line). Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
 - All 471 chapters of the 58 rebuilt units played in a browser at desktop size, no page error.
 - All 103 joseki courses solved as quizzes from start to end at phone size, against 96 varied replies: no failure, no right answer turned down.

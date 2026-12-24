@@ -17,7 +17,7 @@ Identify the requested lesson IDs, learning objective, declared references, and 
 
 Choose the mode from the request: author/revise changes source content; audit uses read-only inspection/checks and returns findings; handoff records the current state. An audit does not authorize source edits or regeneration.
 
-Read [sources-and-authoring.md](references/sources-and-authoring.md) before consulting references or writing content. Read [engine-and-verification.md](references/engine-and-verification.md) before validating positions or interpreting engine results. Read each selected reference completely; load only project sources relevant to the requested content.
+Read [playable-lessons.md](../../../docs/playable-lessons.md) for what a finished unit, course or sheet must offer. Read [sources-and-authoring.md](references/sources-and-authoring.md) before consulting references or writing content. Read [engine-and-verification.md](references/engine-and-verification.md) before validating positions or interpreting engine results. Read each selected reference completely; load only project sources relevant to the requested content.
 
 ## Execute
 
