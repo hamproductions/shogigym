@@ -1,6 +1,6 @@
 # First load
 
-Updated 2026-12-23. The rules for the code are in `CLAUDE.md` under "3D rendering"; this page is about results, measuring and traps.
+Updated 2026-12-25. The rules for the code are in `CLAUDE.md` under "3D rendering"; this page is about results, measuring and traps.
 
 ## Result
 
@@ -16,6 +16,15 @@ Brand-new visit, production build, 20 Mbit/s and 40 ms per request, old and new 
 | Sent in total, browser    | up to 140 MB | 17 MB |
 
 What cost the time, largest first: every optional file was downloaded for offline use behind the first visit, the app started twice because the page reloads once to become cross-origin isolated, the board waited for the 3D library or for pieces drawn on the device.
+
+## First picture of a room
+
+- `scripts/build-stills.mjs` (`bun run look:rooms <site> [out] [rooms] [views]`) lets the app take its own pictures: for each room the seat on a computer, on a phone and in a low place, each also with the pieces of the start position, and the view from above in three stand layouts. 36 files; a visit loads one or two of them.
+- A picture is measured in lens lengths, not pixels (`src/rendering/stills.ts`), so one file fits every screen that uses the same eye. A change of `far`, `rise` or `look` in `VIEWS` needs new pictures; a change of `hold` or `at` does not.
+- `src/boot/look.ts` places it before any script of the app runs, then `RoomStill` keeps the same picture in the same place and counts taps on it. The live canvas first draws only the board over it and takes over once the room is whole, and the people too, for whom it waits at most twelve seconds more. Until then the camera stays where the picture was taken; what the player turned is made up for afterwards.
+- A game that is under way: `StillPieces` lays the ready piece pictures on the still with one perspective matrix (`planeMatrix`), at most 1.2 px from the live places.
+- No picture from the seat for a turned board or without characters: the live board comes first there. The view from above is the same picture turned by half a circle.
+- Check: `.cache/swarm/audit/seat/gap.sh` compares the first picture with the page's own. 0.0 px apart on `/play`, `/view`, `/tsume` and `/analyze` at 390 x 844 and 1440 x 900 on 2026-12-25.
 
 ## Measuring
 

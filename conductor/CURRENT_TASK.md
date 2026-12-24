@@ -1,18 +1,27 @@
 # Current task: audit of the whole app, then fix and improve it
 
-Status: **first release of this round out, rooms, hands, brush stroke and furniture in work** (started 2026-12-24 15:07). Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main` 048ba5c at the start. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched. The first swarm (2026-12-23 and 24, ten releases) is finished; its results are described below under State.
+Status: **both releases of this round are out** (first: abe26c8) (started 2026-12-24 15:07). Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched. The first swarm (2026-12-23 and 24, ten releases) is finished; its results are described below under State.
 
 ## This round
 
 1. **Audit (done):** 23 auditors, one part each: order of learning, mates, tactics, coach, opponents, sheets and charts, replies outside the joseki, English, Japanese, state bugs, engine and board bugs, ideas; first phone session, week two, games, one strategy, practice, own games, access, design; speed and memory, first session on a computer, menus and settings. 236 findings and ideas. List: `node .cache/swarm/audit/merge.mjs`.
 2. **Fix and improve (done):** 21 parts with one owner each, then used in the running app by someone who did not write them (192 more defects), then closed by the owner. Tasks and reports: `.cache/swarm/audit/fix/<part>.{task.md,more.md,json}`; every report lists what stays open.
 3. **Independent code reading (done):** two rounds over the whole change (`.cache/swarm/audit/r1/`), the second one without anything that stops or loses something.
-4. **Rooms:** tatami room (summer morning) and night room (winter evening) are in the release, modelled in three.js code without any external modelling or rendering program (`src/rendering/rooms/`, `docs/rooms.md`). Two more are in work and not offered in the settings yet: `sakura` (pavilion under cherry trees, spring) and `momiji` (farmhouse with hearth, autumn).
-5. **In work for the next release:** the characters' hands, the brush stroke behind names and 王手, komadai, carved board legs and tables, a leak of textures when leaving the night room, the first picture of the board baked again (`bun run look`, sharper board picture prepared in `bake.ts`), then the split of `Application.tsx` and `settings.ts` (both over 500 lines).
+4. **Rooms (done):** four, one per season, modelled in three.js code without any external modelling program (`src/rendering/rooms/`, `docs/rooms.md`): cherry pavilion `sakura` (spring), tatami room `traditional` (summer), farmhouse with hearth `momiji` (autumn), night room `casual` (winter). Picked by picture in the settings (`public/previews/rooms`). Mulberry stands, carved legs, real wood on board and night table (`board3d/furniture/`).
+5. **Players (done):** hands that pick up, carry and set down, taking back, promotion in the fingers; sitting postures (rest, thinking, hand at the chin, bow, chair), checked by numbers: hands and fingers never inside cloth. Open: in the night room White's fingertips touch the board edge for a moment when taking on 5b, and Black's hair dips up to 2.7 cm into the vest when reaching for the farthest row; hands rest 1.5 to 2.5 cm above the thighs. Resting hands and hair were measured frame by frame on a Mac: no more jumps (`touch.ts`, `springs.ts`).
+6. **Brush stroke (done):** black ink, brush letters, red seal for openings, castles, tactics and 王手 on every board (`src/app/stage/AnnounceBadge.tsx`).
+7. **In the room (done):** games open in the seat view with the opponent across, the room over the whole screen behind floating bars, no intro, ready still pictures as first picture, free camera without a mode; the seat is the first view everywhere a room is on. Room sound (`src/appearance/ambience/`) is off until switched on. On upright phones the board takes 78 % of the width in the floor rooms; board and both stands fill the screen.
+8. **Pieces (done):** five clear grains cut from one block, five finishes, larger lettering; first 3D board 3.0 s instead of 3.6 s and 5.7 MB of piece textures instead of 27.8 MB on the same machine.
+9. **Marks and bars (done):** no one-sided coloured line on rounded boxes, even margins in all bars, new name plates.
+10. **Split (done, reviewed):** `Application.tsx` into `src/app/shell/`, `settings.ts` into `src/appearance/settings/`.
+11. **Measured:** four rooms in the seat view at 2880 x 1800 on an M2 Pro: 60 frames per second, longest gap 17 ms. Memory: 60 lessons in a row 858 to 889 MB, 92 games and 276 changes of place 697 to 725 MB. Robots: 929 chapters and 107 courses without a failure.
+12. **Independent reviews (done):** rooms and furniture, banner and settings, hands and sound, seat view, pieces, split; every confirmed point is cured or named here.
 
-Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt`.
+Not tested: real iPhone and Android phones (long press, home bar, graphics chips), a screen reader, music playing on a phone while a room sounds.
 
-The Mac is the limit: 16 GB shared with other projects, one kernel panic on 2026-12-24 at 17:39 when the swap ran full. Since then every build, check, engine job and test browser runs on two rented 8-core machines through `.cache/swarm/{slot,heavy,audit/staging,audit/browser}`; only editing and pictures with real graphics happen here.
+Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt` (none at the moment).
+
+The Mac is the limit: 16 GB shared with other projects, one kernel panic on 2026-12-24 at 17:39 when the swap ran full. Builds, checks, engine jobs and lesson robots run on a rented 8-core machine, pictures of the 3D board on a second one with a Tesla T4 (`.cache/swarm/audit/browser` with `LOOK=real`); only editing happens here.
 
 ## Goal
 
@@ -74,7 +83,7 @@ How the work is organised:
 
 ## Next action
 
-Bring in the five things in work above, each with a look by the owner, then the second release and a look at the live site. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
+None for this round. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
 
 Done on 2026-12-24:
 
