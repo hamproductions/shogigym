@@ -1,14 +1,9 @@
-import { useEffect, useState } from 'react'
-import { PieceType } from 'tsshogi'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
-import { guideKey } from '@/appearance/pieceHelp'
-import { loadPieceSet } from '@/appearance/pieceSets'
-import { loadPieceFont, PIECE_FINISHES, pieceFinishOptions, selectedPieceFinish, setSettings, useSettings, type PieceFinish } from '@/appearance/settings'
-import { Text } from '@/components/ui'
-import { bakePreviews } from '@/rendering/board3d/bake'
+import { PIECE_FINISHES, pieceFinishOptions, selectedPieceFinish, setSettings, useSettings, type PieceFinish } from '@/appearance/settings'
 import { finishProfile } from '@/rendering/board3d/relief'
 import { OptionGroup } from './OptionGroup'
+import { pieceCard } from './pieceCard'
 
 function FinishSection({ finish }: { finish: PieceFinish }) {
   const { t } = useTranslation()
@@ -51,77 +46,20 @@ function FinishSection({ finish }: { finish: PieceFinish }) {
   )
 }
 
-const finishPreviewCache = new Map<string, Map<string, string[]>>()
-
 export function FinishOptions() {
   const { t } = useTranslation()
   const st = useSettings()
-  const key = `finish-coating-v9|${pieceFinishOptions(st.pieceMaterial).join()}|${st.pieceSet}|${st.pieceFont}|${st.pieceStyle}|${guideKey(st)}|${st.pieceMaterial}|${st.pieceColor}|${st.pieceGrain}`
-  const [ready, setReady] = useState<{ key: string; images: Map<string, string[]> }>()
-  const [error, setError] = useState<string>()
-  const images = finishPreviewCache.get(key) ?? (ready?.key === key ? ready.images : undefined)
-  useEffect(() => {
-    setError(undefined)
-    if (finishPreviewCache.has(key)) return
-    const controller = new AbortController()
-    const appearance = {
-      pieceSet: st.pieceSet,
-      pieceFont: st.pieceFont,
-      pieceStyle: st.pieceStyle,
-      pieceGuide: st.pieceGuide,
-      plainPieces: st.plainPieces,
-      pieceMaterial: st.pieceMaterial,
-      pieceColor: st.pieceColor,
-      pieceGrain: st.pieceGrain,
-    }
-    void Promise.all([loadPieceSet(st.pieceSet, st.pieceGuide), loadPieceFont(st.pieceFont)])
-      .then(() =>
-        bakePreviews(
-          pieceFinishOptions(st.pieceMaterial).map((pieceFinish) => ({ key: `finish:${pieceFinish}`, ...appearance, pieceFinish })),
-          controller.signal,
-          [PieceType.KING],
-        ),
-      )
-      .then((images) => {
-        if (!controller.signal.aborted) {
-          finishPreviewCache.set(key, images)
-          if (finishPreviewCache.size > 8) finishPreviewCache.delete(finishPreviewCache.keys().next().value!)
-          setReady({ key, images })
-        }
-      })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted) setError(String(error))
-      })
-    return () => controller.abort()
-  }, [key, st.pieceSet, st.pieceFont, st.pieceStyle, st.pieceGuide, st.plainPieces, st.pieceMaterial, st.pieceColor, st.pieceGrain])
-  if (!images)
-    return (
-      <section data-finish-options aria-busy={!error}>
-        <Text tone="muted" size="sm" my="1em">
-          {t('settings.finish')}
-        </Text>
-        <Text tone="muted" size="sm" my="1em" role="status">
-          {error ?? t('settings.renderingFinishPreviews')}
-        </Text>
-      </section>
-    )
   return (
     <div data-finish-options>
       <OptionGroup
-        finish
+        kind="finish"
         label={t('settings.finish')}
         options={pieceFinishOptions(st.pieceMaterial).map((key) => ({
           key,
           label: PIECE_FINISHES[key].label,
           preview: (
             <>
-              <styled.span display="grid" placeItems="center" w="100%" h="140px" overflow="hidden">
-                {images ? (
-                  <styled.img w="100%" h="140px" objectFit="cover" src={images.get(`finish:${key}`)?.[0]} alt="" />
-                ) : (
-                  <span role="status">{error ?? t('settings.renderingPreview')}</span>
-                )}
-              </styled.span>
+              <styled.img w="100%" h="140px" objectFit="cover" src={pieceCard('finish', key)} alt="" loading="lazy" />
               <FinishSection finish={key} />
               <styled.span fontSize="xs" color="fg.muted">
                 {PIECE_FINISHES[key].coating === 'lacquer' ? t('settings.lacquer') : t('settings.paint')}

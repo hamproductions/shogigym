@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import {
@@ -7,24 +6,17 @@ import {
   PIECE_MATERIALS,
   pieceFinishOptions,
   setSettings,
+  swatchTone,
   useSettings,
-  type PieceAppearance,
+  type PieceColor,
   type PieceGrain,
   type PieceMaterial,
 } from '@/appearance/settings'
-import { pieceSurface } from '@/rendering/board3d/textures'
-import { PreviewCanvas } from '../previews.styles'
+import { PreviewImage } from '../previews.styles'
 import { OptionGroup } from './OptionGroup'
+import { pieceCard } from './pieceCard'
 
 const ColorSwatch = styled('span', { base: { w: '100%', h: '100%', borderRadius: 'sm' } })
-
-function SurfaceSample({ piece }: { piece: PieceAppearance }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    ref.current?.getContext('2d')?.drawImage(pieceSurface(42, piece), 0, 0)
-  }, [piece])
-  return <PreviewCanvas ref={ref} htmlWidth={256} htmlHeight={256} />
-}
 
 export function MaterialOptions() {
   const { t } = useTranslation()
@@ -36,7 +28,7 @@ export function MaterialOptions() {
         options={Object.entries(PIECE_COLORS).map(([key, spec]) => ({
           key,
           label: spec.label,
-          preview: <ColorSwatch style={{ background: `rgb(${(spec.tone ?? PIECE_MATERIALS[st.pieceMaterial].tone).join(',')})` }} />,
+          preview: <ColorSwatch style={{ background: `rgb(${swatchTone(st.pieceMaterial, key as PieceColor).join(',')})` }} />,
         }))}
         value={st.pieceColor}
         onChange={(key) => setSettings({ pieceColor: key as typeof st.pieceColor })}
@@ -52,7 +44,7 @@ export function MaterialOptions() {
                 background:
                   key === 'glass'
                     ? `linear-gradient(135deg, rgba(${spec.tone.join(',')},0.35), rgba(255,255,255,0.85) 48%, rgba(${spec.tone.join(',')},0.2) 52%, rgba(${spec.tone.join(',')},0.5))`
-                    : `rgb(${spec.tone.join(',')})`,
+                    : `rgb(${swatchTone(key as PieceMaterial, 'natural').join(',')})`,
                 boxShadow: key === 'glass' ? 'inset 0 0 0 1px rgba(255,255,255,0.7)' : undefined,
               }}
             />
@@ -70,7 +62,7 @@ export function MaterialOptions() {
           options={Object.entries(PIECE_GRAINS).map(([key, spec]) => ({
             key,
             label: spec.label,
-            preview: <SurfaceSample piece={{ pieceSet: 'letters', pieceMaterial: st.pieceMaterial, pieceColor: 'natural', pieceGrain: key as PieceGrain }} />,
+            preview: <PreviewImage cover src={pieceCard('grain', key)} alt="" loading="lazy" />,
           }))}
           value={st.pieceGrain}
           onChange={(key) => setSettings({ pieceGrain: key as PieceGrain })}

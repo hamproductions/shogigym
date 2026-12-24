@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { setSettings, playSound, useSettings, type Lang } from '@/appearance/settings'
+import { isRoom } from '@/appearance/rooms'
 import type { Level } from '@/app/types'
 import { SegmentedField, SettingRow } from '@/app/ui/Segmented'
 import { Text } from '@/components/ui'
@@ -80,6 +81,18 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           </Slider.Control>
         </Slider.Root>
       </SettingRow>
+      {isRoom(st.environment) && (
+        <SegmentedField
+          label={t('settings.roomSound')}
+          disabled={!st.sound}
+          value={st.roomSound}
+          options={[
+            { v: true, t: t('settings.on') },
+            { v: false, t: t('settings.off') },
+          ]}
+          onChange={(v) => setSettings({ roomSound: v })}
+        />
+      )}
       {voice && (
         <>
           <SegmentedField

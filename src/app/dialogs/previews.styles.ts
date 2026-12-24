@@ -12,6 +12,7 @@ export const OptionGrid = styled('div', {
       typeface: { gridTemplateColumns: 'repeat(auto-fit, minmax(104px, 1fr))' },
       type: { display: 'flex', flexWrap: 'wrap' },
       finish: { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', '@media (max-width: 760px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
+      room: { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', '@media (max-width: 760px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
     },
   },
   defaultVariants: { kind: 'plain' },
@@ -34,6 +35,7 @@ export const OptionButton = styled('button', {
       typeface: { p: '6px', gap: '4px', fontSize: '12px' },
       type: { flex: '0 1 160px', minW: '120px' },
       finish: {},
+      room: { p: '1.5' },
     },
   },
   defaultVariants: { kind: 'plain' },
@@ -56,14 +58,13 @@ export const OptionPreview = styled('span', {
       typeface: { h: '64px', '--prepared-size': '64px', '--prepared-max': '100%', '--glyph-size': '44px' },
       type: { h: '82px' },
       finish: { display: 'flex', flexDirection: 'column', h: '210px' },
+      room: { h: 'auto', aspectRatio: '8 / 5' },
     },
   },
   defaultVariants: { kind: 'plain' },
 })
 
-export const PreviewCanvas = styled('canvas', { base: previewFill })
-
-export const PreviewImage = styled('img', { base: previewFill })
+export const PreviewImage = styled('img', { base: previewFill, variants: { cover: { true: { objectFit: 'cover' } } } })
 
 export const GlyphFace = styled('span', {
   base: { display: 'block', fontSize: 'var(--glyph-size, 52px)', lineHeight: '1', writingMode: 'vertical-rl', color: '#0e0804' },

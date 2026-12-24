@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { solidBoardFailed } from '@/appearance/boardFallback'
 import { BOARD_STYLES } from '@/appearance/boardStyles'
-import { isRoom } from '@/appearance/rooms'
+import { isRoom, ROOMS, type Room } from '@/appearance/rooms'
 import { setSettings, useSettings, type BoardStyle, type Environment } from '@/appearance/settings'
 import { SegmentedField } from '@/app/ui/Segmented'
 import { Text } from '@/components/ui'
@@ -41,12 +41,21 @@ export function BoardTab() {
   const st = useSettings()
   return (
     <>
+      <OptionGroup
+        kind="room"
+        label={t('settings.room')}
+        options={ROOMS.map((room) => ({
+          key: room,
+          label: t(`settings.${room}`),
+          preview: <PreviewImage cover src={asset('rooms', room)} alt="" loading="lazy" />,
+        }))}
+        value={st.environment}
+        onChange={(room) => setSettings({ environment: room as Room })}
+      />
       <SegmentedField<Environment>
-        label={t('settings.setting')}
+        label={t('settings.noRoom')}
         value={st.environment}
         options={[
-          { v: 'traditional', t: t('settings.traditional') },
-          { v: 'casual', t: t('settings.casual') },
           { v: 'battlefield', t: st.lang === 'ja' ? '合戦場' : 'Battlefield' },
           { v: 'flat', t: t('settings.2d') },
           { v: 'diagram', t: t('settings.diagram') },

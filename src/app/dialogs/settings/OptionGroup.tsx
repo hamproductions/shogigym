@@ -8,24 +8,19 @@ export function OptionGroup({
   options,
   value,
   onChange,
-  finish = false,
+  kind: chosen,
 }: {
   label: string
   options: { key: string; label: string; preview?: ReactNode }[]
   value: string
   onChange: (key: string) => void
-  finish?: boolean
+  kind?: 'finish' | 'room'
 }) {
   const { t } = useTranslation()
-  const kind = finish
-    ? 'finish'
-    : label === t('settings.typeface')
-      ? 'typeface'
-      : label === t('settings.type') || label === t('settings.guideStyle')
-        ? 'type'
-        : 'plain'
+  const byLabel = label === t('settings.typeface') ? 'typeface' : label === t('settings.type') || label === t('settings.guideStyle') ? 'type' : 'plain'
+  const kind = chosen ?? byLabel
   return (
-    <section>
+    <section role="group" aria-label={label}>
       <Text tone="muted" size="sm" mt="3" mx="0" mb="2">
         {label}
       </Text>
