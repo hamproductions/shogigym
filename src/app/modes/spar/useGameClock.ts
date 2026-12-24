@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Side } from '@/utils/shogi'
+import { otherSide, type Side } from '@/utils/shogi'
 import { clockTime } from '@/utils/notation'
 import { say } from '@/utils/voice'
 import { TIME_CONTROLS, type TimeControl } from '@/appearance/settings'
 
 type TimeControlSpec = (typeof TIME_CONTROLS)[keyof typeof TIME_CONTROLS]
-type ClockState = { sente: number; gote: number; byo: number; flagged: Side | null }
+export type ClockState = { sente: number; gote: number; byo: number; flagged: Side | null }
 
 export type ClockFace = { text: string; active: boolean; low: boolean; out: boolean }
+
+type Seen = { moves: number; ticking: Side }
+type Timed = { spec: TimeControlSpec; clock: ClockState; seen?: Seen }
 
 const freshClock = (tc: TimeControlSpec): ClockState => ({ sente: tc.main * 1000, gote: tc.main * 1000, byo: tc.byoyomi * 1000, flagged: null })
 
@@ -32,30 +35,21 @@ export function useGameClock({
   const { t } = useTranslation()
   const timeControl = TIME_CONTROLS[control] ?? TIME_CONTROLS.none
   const clockOn = timeControl.main + timeControl.byoyomi > 0
-  const [clock, setClock] = useState(() => freshClock(timeControl))
+  const [timed, setTimed] = useState<Timed>(() => ({ spec: timeControl, clock: freshClock(timeControl) }))
+  const { clock, seen } = timed
+  const setClock = useCallback((edit: (clock: ClockState) => ClockState) => setTimed((timed) => ({ ...timed, clock: edit(timed.clock) })), [])
   const running = enabled && clockOn && !stopped && !clock.flagged && moveCount > 0
-  const movesSeen = useRef(moveCount)
 
-  const [clockSpec, setClockSpec] = useState(timeControl)
-  if (clockSpec !== timeControl) {
-    setClockSpec(timeControl)
-    setClock(freshClock(timeControl))
+  const turned = (from: Seen): ClockState => {
+    const moved = moveCount === from.moves + 1 && !stopped
+    if (!moved && ticking === from.ticking) return clock
+    const mover = otherSide(toMove)
+    const gain = moved && (clock[mover] > 0 || !timeControl.byoyomi) ? timeControl.increment * 1000 : 0
+    return { ...clock, [mover]: clock[mover] + gain, byo: timeControl.byoyomi * 1000 }
   }
-
-  useEffect(() => {
-    const before = movesSeen.current
-    movesSeen.current = moveCount
-    if (!enabled || !clockOn || moveCount <= before || stopped) return
-    const mover: Side = toMove === 'sente' ? 'gote' : 'sente'
-    setClock((c) => ({ ...c, [mover]: c[mover] + (c[mover] > 0 || !timeControl.byoyomi ? timeControl.increment * 1000 : 0), byo: timeControl.byoyomi * 1000 }))
-  }, [moveCount, enabled, clockOn, stopped, toMove, timeControl])
-
-  const ticked = useRef(ticking)
-  useEffect(() => {
-    if (ticked.current === ticking) return
-    ticked.current = ticking
-    setClock((c) => ({ ...c, byo: timeControl.byoyomi * 1000 }))
-  }, [ticking, timeControl])
+  if (timed.spec !== timeControl) setTimed({ spec: timeControl, clock: freshClock(timeControl) })
+  else if (enabled && (seen?.moves !== moveCount || seen.ticking !== ticking))
+    setTimed({ ...timed, clock: seen && clockOn ? turned(seen) : clock, seen: { moves: moveCount, ticking } })
 
   useEffect(() => {
     if (!running) return
@@ -75,7 +69,7 @@ export function useGameClock({
       })
     }, 100)
     return () => window.clearInterval(id)
-  }, [running, ticking, timeControl])
+  }, [running, ticking, timeControl, setClock])
 
   const spoken = useRef('')
   const byoyomiCalled = useRef(false)
@@ -118,7 +112,17 @@ export function useGameClock({
     return { text, active, low: active && total <= 10, out: clock.flagged === side }
   }
 
+  const restore = (saved: ClockState, savedControl: TimeControl) => setTimed({ spec: TIME_CONTROLS[savedControl] ?? TIME_CONTROLS.none, clock: saved })
+
   const remaining = (side: Side) => clock[side] + (timeControl.byoyomi ? (ticking === side ? clock.byo : timeControl.byoyomi * 1000) : 0)
 
-  return { flagged: clock.flagged, face, remaining, spec: timeControl, reset: () => setClock(freshClock(timeControl)) }
+  return {
+    flagged: clock.flagged,
+    face,
+    remaining,
+    spec: timeControl,
+    reset: () => setTimed({ spec: timeControl, clock: freshClock(timeControl) }),
+    state: clockOn ? clock : undefined,
+    restore,
+  }
 }

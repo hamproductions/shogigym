@@ -16,7 +16,7 @@ export const GameOverPanel = styled('div', {
     py: '5',
     px: '8',
     borderRadius: 'xl',
-    bg: 'overlay',
+    bg: 'surface.1',
     boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.lg}',
     textAlign: 'center',
   },

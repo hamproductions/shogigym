@@ -1,9 +1,11 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Circle, Grid, styled } from 'styled-system/jsx'
 import { Icon } from '@/app/icons'
-import { SvgPath, SvgText } from '@/app/ui/Svg'
-import { OPPONENTS, type Opponent, type Win } from '@/data/opponents'
+import { KomaFace } from '@/app/ui/KomaFace'
+import { STAR_PATH } from '@/app/modes/lesson/finish/Stars'
+import { SvgPath } from '@/app/ui/Svg'
+import { OPPONENTS, jobStars, type Opponent, type Win } from '@/data/opponents'
 
 const Choice = styled('label', {
   base: {
@@ -26,33 +28,11 @@ const Choice = styled('label', {
   },
 })
 
-export function KomaFace({ mark }: { mark: string }) {
-  const letters = [...mark]
-  return (
-    <svg viewBox="0 0 48 54" width="44" height="50" aria-hidden>
-      <SvgPath d="M24 2 39 9 45 52H3L9 9Z" fill="koma.light" stroke="koma.dark" strokeWidth="1.5" strokeLinejoin="round" />
-      {letters.map((letter, i) => (
-        <SvgText
-          key={i}
-          x={24}
-          y={letters.length > 1 ? 26 + i * 18 : 39}
-          textAnchor="middle"
-          fontFamily="mincho"
-          fontWeight="heavy"
-          fill="koma.ink"
-          style={{ fontSize: letters.length > 1 ? 18 : 25 }}
-        >
-          {letter}
-        </SvgText>
-      ))}
-    </svg>
-  )
-}
-
 export function OpponentGrid({ value, beaten, onChange }: { value: string; beaten: Record<string, Win>; onChange: (opponent: Opponent) => void }) {
   const { t, i18n } = useTranslation()
   const ja = i18n.language === 'ja'
   const group = useId()
+  const [stars] = useState(jobStars)
   return (
     <Grid role="radiogroup" aria-label={t('opponents.choose')} gridTemplateColumns="repeat(5, minmax(0, 1fr))" gap="1">
       {OPPONENTS.map((opponent) => (
@@ -62,6 +42,11 @@ export function OpponentGrid({ value, beaten, onChange }: { value: string; beate
           <styled.span maxW="100%" fontSize="xs" fontWeight="bold" lineHeight="tight" textAlign="center" overflowWrap="anywhere">
             {ja ? opponent.name.ja : opponent.name.en}
           </styled.span>
+          {stars[opponent.id] && (
+            <styled.svg viewBox="0 0 24 24" w="5" h="5" pos="absolute" top="1" left="1" role="img" aria-label={t('opponents.goalDone')}>
+              <SvgPath d={STAR_PATH} fill="highlight" />
+            </styled.svg>
+          )}
           {beaten[opponent.id] && (
             <Circle size="5" pos="absolute" top="1" right="1" bg="success.fill" color="onFill">
               <Icon name="check" size={14} />

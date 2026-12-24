@@ -1,102 +1,158 @@
 import { useTranslation } from 'react-i18next'
-import { Wrap } from 'styled-system/jsx'
+import { Flex, Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { useEngineSupported } from '@/utils/engine'
 import { flipTable } from '@/utils/events'
 import { useReviewVersion } from '@/app/memory'
+import { BackLink } from '@/app/panels/panels.styles'
 import { TurningPoint } from '@/app/modes/lesson/finish/TurningPoint'
+import { SmallGameEnd } from '@/features/small-games/SmallGameEnd'
+import { usePresents } from '@/app/panels/usePresents'
 import type { Spar } from './useSpar'
 import { Button } from '@/app/ui/Button'
 import { Text } from '@/components/ui'
 import { GameOverHeadline, GameOverPanel } from './game-over.styles'
+import { RivalToken } from './RivalToken'
+import { EasierGame, easierGame } from '@/features/opponents/EasierGame'
+import { isRivalStart } from '@/features/opponents/handicap'
+import { Job } from '@/features/opponents/JobLine'
+import { useRivalGame } from '@/features/opponents/useRivalGame'
 import { Marks } from '@/app/ui/SideMark'
 
 export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boolean }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { mode, gameOver, toMove, userSide, sfen } = useSession()
   useReviewVersion()
+  const presents = usePresents(mode === 'spar' && spar.assist)
+  const rivalGame = useRivalGame(spar)
   const supported = useEngineSupported()
   const flagged = mode === 'spar' ? spar.flagged : null
   const winner = (side: 'sente' | 'gote') => t(side === 'sente' ? 'common.sente' : 'common.gote')
   const other = (side: 'sente' | 'gote') => (side === 'sente' ? 'gote' : 'sente')
   const aiEnded = mode === 'spar' && !gameOver ? spar.aiEnded : null
-  const headline = aiEnded
-    ? t(aiEnded === 'resign' ? 'app.aiResignedHeadline' : 'app.aiDeclaredHeadline')
-    : flagged && !gameOver
-      ? t('app.outOfTime')
-      : spar.resigned && !gameOver
-        ? t('app.resigned')
-        : t('app.checkmate')
-  const detail = aiEnded
-    ? t(aiEnded === 'resign' ? 'app.aiResignedYouWin' : 'app.aiDeclaredWin')
-    : flagged && !gameOver
-      ? t(flagged === userSide ? 'app.youFlagged' : 'app.aiFlagged', { winner: winner(other(flagged)) })
-      : spar.resigned && !gameOver
-        ? t('app.youResigned', { winner: winner(other(userSide)) })
-        : t(mode !== 'spar' ? 'app.wins' : other(toMove) === userSide ? 'app.youWin' : 'app.aiWins', { winner: winner(other(toMove)) })
+  const repeated = mode === 'spar' && !gameOver ? spar.repeated : null
+  const headline = repeated
+    ? t('robust.repetition.headline')
+    : aiEnded
+      ? t(aiEnded === 'resign' ? 'app.aiResignedHeadline' : 'app.aiDeclaredHeadline')
+      : flagged && !gameOver
+        ? t('app.outOfTime')
+        : spar.resigned && !gameOver
+          ? t('app.resigned')
+          : t('app.checkmate')
+  const detail = repeated
+    ? t(`robust.repetition.${repeated}`)
+    : aiEnded
+      ? t(aiEnded === 'resign' ? 'app.aiResignedYouWin' : 'app.aiDeclaredWin')
+      : flagged && !gameOver
+        ? t(flagged === userSide ? 'app.youFlagged' : 'app.aiFlagged', { winner: winner(other(flagged)) })
+        : spar.resigned && !gameOver
+          ? t('app.youResigned', { winner: winner(other(userSide)) })
+          : t(mode !== 'spar' ? 'app.wins' : other(toMove) === userSide ? 'app.youWin' : 'app.aiWins', { winner: winner(other(toMove)) })
   const summary = spar.summary()
-  const lost =
-    !!summary && (aiEnded ? aiEnded === 'declare' : flagged && !gameOver ? flagged === userSide : spar.resigned && !gameOver ? true : toMove === userSide)
-  const { origin, backToLesson } = spar
-  const mistaken = !!summary?.firstBad
-  const main = lost ? (mistaken ? 'retry' : 'again') : backToLesson ? 'lesson' : mistaken ? 'review' : 'again'
+  const lost = mode === 'spar' && spar.outcome === 'lost'
+  const { origin, backToLesson, backToGame, small } = spar
+  const drawn = mode === 'spar' && spar.outcome === 'drawn'
+  if (mode === 'spar' && small && !drawn && (!lost || small.kind !== 'battle')) return <SmallGameEnd spar={spar} smallGame={small} won={!lost} />
+  const rival = mode === 'spar' ? spar.rival : undefined
+  const named =
+    rival && !repeated && aiEnded !== 'declare' && t(lost ? 'shell.lostTo' : 'shell.beat', { name: i18n.language === 'ja' ? rival.name.ja : rival.name.en })
+  const mistaken = !repeated && !!summary?.worst
+  const easier = lost && !repeated ? easierGame(rivalGame) : undefined
+  const next = mode === 'spar' && !backToLesson ? spar.nextRival() : undefined
+  const main = lost ? (easier ? 'easier' : mistaken ? 'retry' : 'again') : backToLesson ? 'lesson' : next ? 'next' : mistaken ? 'review' : 'again'
   const tone = (kind: typeof main) => (kind === main ? 'primary' : 'secondary')
-  const facts = summary && [t('app.gameMoves', { count: summary.moves }), ...(summary.reviewed ? [t('app.gameBadMoves', { count: summary.bad })] : [])]
+  const facts = summary && [t('app.gameMoves', { count: summary.moves }), ...(summary.reviewed && !lost ? [t('app.gameBadMoves', { count: summary.bad })] : [])]
   return (
     <GameOverPanel
       role="status"
       maxH="calc(100% - 16px)"
       overflowY="auto"
-      css={{ '&[data-lost]': { top: '50%' } }}
-      _compact={{ px: '4', py: '4' }}
+      css={{
+        '&[data-won]': { top: 'auto', bottom: '2', transform: 'translateX(-50%)' },
+        '&[data-lost]': { top: '2', transform: 'translateX(-50%)' },
+        '&[data-fresh]': { animation: 'app-end-card 200ms 700ms ease-out backwards', _motionReduce: { animation: 'none' } },
+      }}
+      _compact={{ px: '4', py: '4', '@media (max-height: 700px)': { py: '2.5', gap: '1.5' } }}
+      data-won={(mode === 'spar' && spar.outcome === 'won') || undefined}
       data-lost={lost || undefined}
+      data-fresh={!spar.reopened || undefined}
     >
       <Button
         variant="icon"
         position="absolute"
-        top="1"
-        right="1"
+        top="0"
+        right="0"
+        minW="11"
+        minH="11"
         onClick={() => spar.setEndHidden(sfen)}
         aria-label={t('app.hideThisAndLookAt')}
         title={t('app.lookAtTheBoard')}
       >
         ×
       </Button>
-      <GameOverHeadline>
-        <Marks>{headline}</Marks>
-      </GameOverHeadline>
+      <Flex align="center" gap="3">
+        {rival && <RivalToken mark={rival.mark} beaten={!lost && !drawn} />}
+        <GameOverHeadline>
+          <Marks>{headline}</Marks>
+        </GameOverHeadline>
+      </Flex>
       <span>
-        <Marks>{detail}</Marks>
+        <Marks>{named || detail}</Marks>
       </span>
       {facts && (
-        <Text as="span" tone="muted" size="sm">
+        <Text as="span" tone="muted" size="sm" css={{ '@media (max-height: 700px)': { display: 'none' } }}>
           <Marks>{facts.join(' · ')}</Marks>
         </Text>
       )}
-      {lost && <TurningPoint summary={summary} rating={spar.assist && supported} side={userSide} onRetry={spar.retryFrom} />}
-      {!lost && origin && <strong>{t(`finish.won.${origin.goal}`)}</strong>}
+      {presents && (
+        <Text as="span" tone="muted" size="sm" css={{ '@media (max-height: 700px)': { display: 'none' } }}>
+          {presents}
+        </Text>
+      )}
+      {rivalGame?.job && rivalGame.done && <Job job={rivalGame.job} side={userSide} done />}
+      {easier && rivalGame && <EasierGame spar={spar} game={rivalGame} easier={easier} />}
+      {lost && summary && !repeated && !easier && !(flagged && !mistaken) && (
+        <TurningPoint summary={summary} rating={spar.assist && supported} stopped={spar.resigned && !gameOver} side={userSide} onRetry={spar.retryFrom} />
+      )}
+      {!lost && !drawn && origin && <strong>{t(`finish.won.${origin.goal}`)}</strong>}
       {mode === 'spar' && (
         <Wrap gap="2" align="center" justifyContent="center" mt="1">
           {backToLesson && (
             <Button minH="11" variant={tone('lesson')} onClick={backToLesson}>
-              {t('finish.game.back')}
+              {t(origin?.fromGame ? 'myGames.back' : 'finish.game.back')}
+            </Button>
+          )}
+          {backToGame && (
+            <Button minH="11" onClick={backToGame}>
+              {t('smallGames.backToGame')}
+            </Button>
+          )}
+          {next && (
+            <Button minH="11" variant={tone('next')} onClick={() => spar.setNewGameOpen(true, { opponent: next.strength, rival: next.id })}>
+              {t('playing.next', { name: i18n.language === 'ja' ? next.name.ja : next.name.en })}
             </Button>
           )}
           <Button minH="11" variant={tone('again')} onClick={spar.rematch}>
-            {t(origin ? 'finish.game.again' : 'app.rematch')}
+            {t(origin && !isRivalStart(origin.sfen) ? 'finish.game.again' : 'app.rematch')}
           </Button>
           <Button minH="11" variant={tone('review')} onClick={spar.reviewGame}>
             {t('app.reviewThisGame')}
           </Button>
-          <Button minH="11" onClick={() => spar.setNewGameOpen(true)}>
+          <Button
+            minH="11"
+            data-spare={origin ? '' : undefined}
+            css={{ '&[data-spare]': { '@media (max-height: 700px)': { display: 'none' } } }}
+            onClick={() => spar.setNewGameOpen(true)}
+          >
             {t('app.newGame')}
           </Button>
-          {!flatView && (
-            <Button minH="11" onClick={flipTable}>
-              {t('rail.tableFlip')}
-            </Button>
-          )}
         </Wrap>
+      )}
+      {mode === 'spar' && !flatView && (
+        <BackLink minH="11" fontSize="xs" onClick={flipTable}>
+          {t('rail.tableFlip')}
+        </BackLink>
       )}
     </GameOverPanel>
   )

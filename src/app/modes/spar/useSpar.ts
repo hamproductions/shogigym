@@ -1,27 +1,40 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { reviewMove } from '@/utils/analysis'
-import { saveMistakes } from '@/utils/mistakes'
+import { InitialPositionSFEN } from 'tsshogi'
+import { opponentAt, rivalOf } from '@/data/opponents'
+import { isRivalStart } from '@/features/opponents/handicap'
 import { colorSide, hasLegalMove, otherSide, positionOf, type Side } from '@/utils/shogi'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { CoachReview } from '@/app/hooks/useMoveReview'
-import type { Load, ModeSlots } from '@/app/hooks/useModeSwitch'
+import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { isBad } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
-import { cachedReview, rememberReview } from '@/app/memory'
 import { removeBranch } from '@/app/tree'
-import type { Confirm, Tab } from '@/app/types'
-import { getSettings, setSettings, sparGameOf, TIME_CONTROLS, type SparGame } from '@/appearance/settings'
-import { logGame } from '@/app/daily'
+import type { Confirm, Level, Tab } from '@/app/types'
+import { TIME_CONTROLS, type SparGame } from '@/appearance/settings'
 import { gameSummary } from '@/app/modes/lesson/finish/gameSummary'
-import { unfinishedGame, type PlayOrigin, type PlayOut, type SparConfig } from '@/app/modes/lesson/finish/playOut'
+import { EASIEST, smallOrigin, type PlayOrigin, type PlayOut } from '@/app/modes/lesson/finish/playOut'
+import { smallGameAt, type SmallGame } from '@/app/modes/lesson/finish/smallGames'
+import { useSmallGame } from '@/features/small-games/useSmallGame'
+import { resolveAiStrategy } from '@/utils/book'
 import { say } from '@/utils/voice'
+import { configOf, gameFromSettings, unfinishedGame, type SparConfig } from './game'
+import { inviteToSmallGames, sparInstruction } from './instruction'
+import { lessonReturn, type LessonLinks } from './lessonReturn'
+import { paceOn, quickPace, type MoveKind } from './pace'
+import { nextRival } from './nextRival'
+import { outcomeOf, resultOf, turnWords } from './outcome'
+import { useGameRecord } from './useGameRecord'
 import { useGameClock } from './useGameClock'
+import { useGameReviews } from './useGameReviews'
+import { repetitionOf } from '@/utils/repetition'
 
 export type AiEnd = 'resign' | 'declare'
 
-const COUNTS_FROM = 6
+const REOPENED = 'reopened'
+
+export type GamePreset = Partial<SparGame> & { rival?: string }
 
 type SparDeps = {
   load: Load
@@ -31,15 +44,14 @@ type SparDeps = {
   setNudge: (text: string) => void
   setConfirm: (confirm: Confirm) => void
   forgetReply: () => void
-  openInAnalyze: (title: string, autoRate: string) => void
+  openInAnalyze: (title: string) => void
   preserveAnalysis: () => boolean
   paused?: boolean
+  keepSide?: boolean
   onOpenAnalyze?: () => void
-  onRematch?: (side: Side, drawn: boolean) => void
-  slots?: Pick<ModeSlots, 'stash' | 'stashed'>
-  onBackToLesson?: (courseId: string) => void
-  startNewRecord?: () => void
-}
+  onRematch?: (side: Side, drawn: boolean, game: SparConfig) => void
+  showBoard?: () => void
+} & LessonLinks
 
 export function useSpar(
   session: BoardSession,
@@ -54,84 +66,63 @@ export function useSpar(
     openInAnalyze,
     preserveAnalysis,
     paused = false,
+    keepSide = false,
     onOpenAnalyze,
     onRematch,
     slots,
     onBackToLesson,
-    startNewRecord,
+    onResumeGame,
+    lessonAfter,
+    showBoard,
   }: SparDeps,
 ) {
-  const { t } = useTranslation()
-  const { mode, game, sfens, cursor, userSide, atEnd, ai, position, userTurn, opponentMoving } = session
+  const { t, i18n } = useTranslation()
+  const { mode, game, sfens, cursor, userSide, opponentMoving } = session
   const [resigned, setResigned] = useState(false)
-  const [aiEnded, setAiEnded] = useState<AiEnd | null>(null)
+  const [aiStopped, setAiEnded] = useState<AiEnd | null>(null)
   const [endHidden, setEndHidden] = useState('')
-  const [newGame, setNewGame] = useState<{ preset: Partial<SparGame> } | null>(null)
+  const [newGame, setNewGame] = useState<{ preset: GamePreset } | null>(null)
   const [furigomaBanner, setFurigomaBanner] = useState<string | null>(null)
-  const [config, setConfig] = useState<SparConfig>(() => sparGameOf(getSettings()))
+  const [config, setConfig] = useState<SparConfig>(gameFromSettings)
+  const { origin } = config
+  const { small, ownRules, winner, taken } = useSmallGame(session, origin)
+  const aiEnded = small && small.kind !== 'battle' ? winner && (winner === userSide ? 'resign' : 'declare') : aiStopped
   const [coachHidden, setCoachHidden] = useState(false)
   const [drawn, setDrawn] = useState(false)
   const end = useMemo(() => positionOf(sfens[sfens.length - 1]), [sfens])
   const mated = !hasLegalMove(end)
+  const repetition = useMemo(() => (mode === 'spar' ? repetitionOf(game.start, game.moves) : null), [mode, game.start, game.moves])
+  const repeated: 'draw' | 'win' | 'loss' | null =
+    !repetition || mated ? null : !repetition.checkedBy ? 'draw' : repetition.checkedBy === userSide ? 'loss' : 'win'
   const liveTurn = colorSide(end.color)
   const clock = useGameClock({
     enabled: mode === 'spar',
     toMove: liveTurn,
     ticking: opponentMoving ? otherSide(userSide) : liveTurn,
     moveCount: game.moves.length,
-    stopped: paused || resigned || !!aiEnded || mated,
+    stopped: paused || resigned || !!aiEnded || !!repeated || mated,
     userSide,
     timeControl: config.timeControl,
   })
-  const over = resigned || !!aiEnded || !!clock.flagged || mated
-  const assist = over ? !coachHidden : config.coach === 'live'
+  const over = resigned || !!aiEnded || !!clock.flagged || !!repeated || mated
+  const ending = { mated, turn: liveTurn, userSide, repeated, aiEnded, resigned, flagged: clock.flagged }
+  const outcome = outcomeOf(ending)
+  const unjudged = ownRules || repeated === 'loss' || (!!small && !!repeated)
+  const assist = !unjudged && (over ? !coachHidden : config.coach === 'live')
   const { review, reviewAt } = coach
-  const { origin } = config
 
-  const inPlay = useRef('')
-  useEffect(() => {
-    if (mode !== 'spar' || !origin) return
-    if (!over) inPlay.current = origin.sfen
-    else if (inPlay.current === origin.sfen && game.moves.length >= COUNTS_FROM) logGame(game.moves.join(' '))
-  }, [mode, origin, over, game.moves])
+  useGameRecord(session, { over, origin, small })
+  useEffect(() => setEndHidden(''), [game])
 
+  const { aiStrategy, opening } = config
   useEffect(() => {
-    if (mode !== 'spar' || !ai || !atEnd || game.moves.length === 0) return
-    const n = game.moves.length
-    const before = sfens[n - 1]
-    const usi = game.moves[n - 1]
-    if (!before || colorSide(positionOf(before).color) === userSide || cachedReview(before, usi)) return
-    const timer = setTimeout(() => {
-      reviewMove(before, usi, { movetime: 400, idle: true })
-        .then((r) => rememberReview(before, usi, r))
-        .catch(() => undefined)
-    }, 1500)
-    return () => clearTimeout(timer)
-  }, [mode, ai, atEnd, game.moves, sfens, userSide])
+    if (mode === 'spar' && opening === undefined) setConfig((now) => ({ ...now, opening: resolveAiStrategy(aiStrategy, otherSide(userSide)) }))
+  }, [mode, config, opening, aiStrategy, userSide])
 
-  useEffect(() => {
-    if (mode !== 'spar' || !review || reviewAt === 0 || !isBad(review.label)) return
-    const before = sfens[reviewAt - 1]
-    const usi = game.moves[reviewAt - 1]
-    if (!before || !usi || colorSide(positionOf(before).color) !== userSide) return
-    const added = saveMistakes([
-      {
-        id: `${before}|${usi}`,
-        sfen: before,
-        played: usi,
-        best: review.best.move,
-        bestPv: review.best.pv,
-        label: review.label,
-        reasons: review.reasons,
-        game: t('app.yourGameVsTheAi'),
-        ply: reviewAt,
-      },
-    ])
-    if (added && assist) setNudge(t('app.savedToReviewYouWill'))
-  }, [review, reviewAt, mode, userSide, sfens, game.moves, t, setNudge, assist])
+  useGameReviews(session, { coach, ownRules, assist, setNudge })
 
   const lastUserMove = (() => {
-    for (let i = Math.min(cursor, game.moves.length) - 1; i >= 0; i--) if (sfens[i] && colorSide(positionOf(sfens[i]).color) === userSide) return i
+    for (let i = game.moves.length - 1; i >= 0; i--) if (sfens[i] && colorSide(positionOf(sfens[i]).color) === userSide) return i
     return -1
   })()
 
@@ -144,12 +135,6 @@ export function useSpar(
     session.truncate(ply)
   }
 
-  const takeBack = () => {
-    if (lastUserMove < 0) return
-    returnTo(lastUserMove)
-    setNudge(t('app.takeBackYourLastMove'))
-  }
-
   const reopen = () => {
     setResigned(false)
     setAiEnded(null)
@@ -158,8 +143,15 @@ export function useSpar(
     clock.reset()
   }
 
+  const takeBack = () => {
+    if (lastUserMove < 0) return
+    session.exitPreview()
+    returnTo(lastUserMove)
+    if (over) reopen()
+    setNudge(t('app.takeBackYourLastMove'))
+  }
+
   const retryFrom = (ply: number) => {
-    startNewRecord?.()
     session.exitPreview()
     returnTo(ply - 1)
     reopen()
@@ -167,118 +159,138 @@ export function useSpar(
     setNudge(t('finish.game.findBetter'))
   }
 
-  const startFrom = (from: PlayOrigin, opponent = config.opponent) => {
+  const begin = (start: string, side: Side, next: SparConfig) => {
     forgetReply()
-    load(from.sfen, from.side, 'spar', null)
-    setEndHidden('')
-    setConfig({ opponent, timeControl: 'none', aiStrategy: '', coach: 'live', origin: from })
+    load(start, side, 'spar', null)
+    setConfig({ ...next, begun: true, opening: undefined, gameId: undefined })
+  }
+
+  const startNew = (side: Side, next = gameFromSettings()) => begin(InitialPositionSFEN.STANDARD, side, { ...next, origin: undefined, parked: config.parked })
+
+  const startFrom = (from: PlayOrigin, { opponent, rival, parked }: Pick<SparConfig, 'opponent' | 'rival' | 'parked'>) => {
+    begin(from.sfen, from.side, { opponent, rival, parked, timeControl: 'none', aiStrategy: from.aiStrategy ?? '', coach: 'live', origin: from })
     setTab('coach')
     say('よろしくお願いします', true)
   }
 
-  const playOut: PlayOut = (from, opponent) => startFrom({ ...from, parked: unfinishedGame(slots?.stashed('spar')) }, opponent)
-
-  const backToLesson = () => {
-    if (!origin) return
-    onBackToLesson?.(origin.courseId)
-    if (origin.parked) slots?.stash('spar', origin.parked)
+  const playOut: PlayOut = (from, opponent, rival) => {
+    const usual = isRivalStart(from.sfen) || smallGameAt(from.sfen) ? opponentAt(opponent).id : undefined
+    startFrom(from, { opponent, rival: rival ?? usual, parked: unfinishedGame(slots.current('spar')) })
   }
+
+  const playSmall = (game: SmallGame) => {
+    setNewGame(null)
+    showBoard?.()
+    playOut(smallOrigin(game, small && origin), EASIEST)
+  }
+
+  const exercise = !!small && small.kind !== 'battle'
+  const replaceGame = (run: () => void) =>
+    mode === 'spar' && lastUserMove >= 0 && !over && !exercise ? setConfirm({ text: t('newGame.endCurrent'), run }) : run()
 
   const reviewGame = () => {
     const { moves, start } = game
-    const first = gameSummary(game, userSide).firstBad?.ply ?? 0
+    const worst = gameSummary(game, userSide).worst?.ply ?? 0
     const run = () => {
       if (!preserveAnalysis()) return
       load(start, userSide, 'analyze', null)
       session.setGame({ start, moves })
-      session.setCursor(first)
-      openInAnalyze(t('app.yourGameVsTheAi'), moves.join(' '))
+      session.setCursor(worst)
+      openInAnalyze(t('app.yourGameVsTheAi'))
       setTab('report')
       onOpenAnalyze?.()
     }
     run()
   }
 
-  const pace = ({ book, sharp }: { book: boolean; sharp: boolean }) => {
-    const { main, byoyomi, increment } = clock.spec
-    const between = (low: number, high: number) => low + Math.random() * (high - low)
-    if (main + byoyomi === 0) return between(900, 2000)
-    const left = clock.remaining(otherSide(userSide))
-    const mainLeft = Math.max(0, left - byoyomi * 1000)
-    const think = book
-      ? between(1000, 3000)
-      : (Math.min(mainLeft / 40, 6000) + (mainLeft > 0 ? 0 : Math.min(byoyomi * 300, 8000)) + increment * 1000) * between(0.7, 1.3) * (sharp ? 1.5 : 1)
-    return Math.max(0, Math.min(think, left - 2000))
-  }
+  const pace = (move: MoveKind) => (small ? quickPace() : paceOn(clock, otherSide(userSide), move))
 
-  const instruction = () =>
-    aiEnded
-      ? t(aiEnded === 'resign' ? 'app.aiResignedYouWin' : 'app.aiDeclaredWin')
-      : resigned
-        ? t('app.youResignedReviewTheGame')
-        : position.checked && !hasLegalMove(position)
-          ? t('app.checkmateTheGameIsOver')
-          : !atEnd
-            ? t('app.lookingBackAtEarlierMoves')
-            : opponentMoving
-              ? t('app.theAiIsThinking')
-              : userTurn
-                ? position.checked
-                  ? t('app.checkYourKingIsIn')
-                  : t(origin && !game.moves.length ? 'finish.game.yourMove' : 'app.yourMove')
-                : t('app.theAiIsThinking')
+  const instruction = () => sparInstruction({ session, origin, small, smallWinner: winner, taken, aiEnded, resigned, flagged: clock.flagged, repeated })
 
   return {
     resigned,
     over,
-    restoreResigned: () => setResigned(true),
+    outcome,
+    result: mode === 'spar' && game.moves.length > 0 ? resultOf(ending) : null,
+    turnWords: () => (paused ? null : turnWords(session, outcome)),
     aiEnded,
     endByAi: setAiEnded,
     aiThinking: mode === 'spar' && !over && !paused && (opponentMoving || liveTurn !== userSide),
     pace,
     confirmResign: () => setConfirm({ text: t('app.resignThisGameYouCan'), run: () => setResigned(true), yes: t('app.resign2'), no: t('app.keepPlaying') }),
     flagged: clock.flagged,
-    halted: paused || resigned || !!aiEnded || (mode === 'spar' && !!clock.flagged),
+    repeated,
+    clockState: clock.state,
+    halted: paused || resigned || !!aiEnded || !!repeated || (mode === 'spar' && !!clock.flagged),
     clockFace: clock.face,
     endHidden,
     setEndHidden,
+    showEnd: () => {
+      session.exitPreview()
+      session.setCursor(game.moves.length)
+      setEndHidden(REOPENED)
+    },
+    reopened: endHidden === REOPENED,
+    nextRival: () => (outcome === 'won' && game.start === InitialPositionSFEN.STANDARD ? nextRival(rivalOf(config)) : undefined),
     newGameOpen: !!newGame,
     newGamePreset: newGame?.preset,
-    setNewGameOpen: (open: boolean, preset: Partial<SparGame> = {}) => setNewGame(open ? { preset } : null),
-    openNewGame: () =>
-      game.moves.length > 0 && !over ? setConfirm({ text: t('newGame.endCurrent'), run: () => setNewGame({ preset: {} }) }) : setNewGame({ preset: {} }),
+    setNewGameOpen: (open: boolean, preset: GamePreset = {}) => setNewGame(open ? { preset } : null),
+    openNewGame: () => setNewGame({ preset: {} }),
+    replaceGame,
+    startNew,
     config,
-    restoreConfig: setConfig,
+    setConfig,
+    restore: (back: Snapshot) => {
+      const known = configOf(back)
+      setConfig(known)
+      if (back.clock) clock.restore(back.clock, known.timeControl)
+      setResigned(!!back.resigned)
+      setAiEnded(back.aiEnded ?? null)
+    },
     assist,
     toggleCoach: () => (over ? setCoachHidden((h) => !h) : setConfig((c) => ({ ...c, coach: c.coach === 'live' ? 'after' : 'live' }))),
     lastUserMove,
-    erred: mode === 'spar' && assist && !resigned && !!review && reviewAt > 0 && reviewAt === lastUserMove + 1 && isBad(review.label),
+    erred: mode === 'spar' && assist && !over && !!review && reviewAt > 0 && cursor >= reviewAt && reviewAt === lastUserMove + 1 && isBad(review.label),
     takeBack,
     reviewGame,
-    summary: () => (mode === 'spar' ? gameSummary(game, userSide) : null),
+    summary: () => (mode === 'spar' && !ownRules ? gameSummary(game, userSide) : null),
     setDrawn,
     origin,
+    small,
+    ownRules,
+    unjudged,
+    rival: rivalOf(config),
+    smallWinner: winner,
+    taken,
     playOut,
+    playSmall,
     retryFrom,
-    backToLesson: origin && onBackToLesson ? backToLesson : undefined,
+    ...lessonReturn(config, { slots, onBackToLesson, onResumeGame, lessonAfter }),
     rematch: () => {
-      if (origin) return startFrom(origin)
-      setSettings({ opponent: config.opponent, timeControl: config.timeControl, aiStrategy: config.aiStrategy, sparCoach: config.coach })
-      onRematch?.(drawn ? userSide : otherSide(userSide), drawn)
+      if (origin) return replaceGame(() => startFrom(origin, config))
+      const next = drawn || keepSide ? userSide : otherSide(userSide)
+      onRematch?.(next, drawn, config)
+      if (next !== userSide) setNudge(t(`playing.swapped.${next}`))
     },
-    title: origin
-      ? t(`finish.goal.${origin.goal}`)
-      : config.timeControl === 'none'
-        ? t('app.vsAi', { side: sideMark(userSide) })
-        : `${t('app.vsAi', { side: sideMark(userSide) })} · ${TIME_CONTROLS[config.timeControl].label}`,
+    title: small
+      ? small.name[i18n.language === 'ja' ? 'ja' : 'en']
+      : origin
+        ? origin.goal === 'first' && !origin.courseId
+          ? origin.title[i18n.language === 'ja' ? 'ja' : 'en']
+          : t(`finish.goal.${origin.goal}`)
+        : config.timeControl === 'none' || !game.moves.length
+          ? t('app.vsAi', { side: sideMark(userSide) })
+          : `${t('app.vsAi', { side: sideMark(userSide) })} · ${TIME_CONTROLS[config.timeControl].label}`,
     furigomaBanner,
     setFurigomaBanner,
     clearFurigomaBanner: () => setFurigomaBanner(null),
     instruction,
+    phoneTask: (openPanel: () => void, level: Level) =>
+      small ? { text: instruction() } : level === 'new' && !game.moves.length && !origin ? inviteToSmallGames(openPanel) : null,
     reset: () => {
       reopen()
       setFurigomaBanner(null)
-      setConfig(sparGameOf(getSettings()))
+      setConfig(gameFromSettings())
     },
   }
 }
