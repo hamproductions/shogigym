@@ -68,7 +68,10 @@ const list = (dir, path) => {
 list(out, '')
 files.sort((a, b) => a.url.localeCompare(b.url))
 const heavy = /^assets\/(rapier|ort\.bundle|ort-wasm|TaikyokuPage|controller|room)[.-]/
-const app = (url) => (url.startsWith('look/') && !/pieces-(lines|one)/.test(url)) || (/^assets\/.*\.(js|css)$/.test(url) && !heavy.test(url))
+const app = (url) =>
+  url.startsWith('previews/rooms/') ||
+  (url.startsWith('look/') && !/pieces-(lines|one)|rooms\//.test(url)) ||
+  (/^assets\/.*\.(js|css)$/.test(url) && !heavy.test(url))
 const shell = (url) => url.endsWith('.html') || url === 'manifest.webmanifest' || url.startsWith('icon-') || url === 'favicon.svg'
 const version = createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 12)
 const toUrl = (url) => (url.endsWith('/index.html') ? url.slice(0, -'index.html'.length) : url === 'index.html' ? './' : url)

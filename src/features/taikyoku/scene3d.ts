@@ -14,7 +14,7 @@ import { LIFT, stepPieceAnimation, type PieceAnimation } from '@/rendering/board
 import { cameraFitFor, projectedZoneReporter } from '@/rendering/board3d/layout'
 import type { StandZones } from '@/rendering/board3d/types'
 import { addLights, createRenderer, disposeRenderer, disposeScene } from '@/rendering/board3d/scene'
-import { boardSurface, coordPlane, setFaceCacheLimit, srgbTexture } from '@/rendering/board3d/textures'
+import { boardSurface, coordPlane, releaseVariantFaces, setFaceCacheLimit, srgbTexture } from '@/rendering/board3d/textures'
 import { SIZE, catalog, fileLabel, same, type Cell, type EngineMove, type Pos, type Snapshot } from './notation'
 import { taikyokuPiece } from './pieces'
 import { PieceInstances } from './instances'
@@ -1000,6 +1000,7 @@ export class TaikyokuScene {
     this.pending.clear()
     this.textures.clear()
     disposeScene(this.scene)
+    releaseVariantFaces()
     disposeRenderer(this.renderer)
   }
 }

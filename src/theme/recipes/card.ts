@@ -5,10 +5,10 @@ export const card = defineSlotRecipe({
   slots: ['root', 'title', 'body'],
   base: {
     root: {
-      '--tone': 'transparent',
-      bg: 'card',
+      '--tone': '{colors.card}',
+      bg: 'color-mix(in srgb, var(--tone) 9%, {colors.card})',
       borderRadius: 'l3',
-      boxShadow: 'inset 3px 0 0 var(--tone), inset 0 0 0 1px {colors.border}, {shadows.sm}',
+      boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.sm}',
       mt: '3',
       px: '4',
       py: '3',

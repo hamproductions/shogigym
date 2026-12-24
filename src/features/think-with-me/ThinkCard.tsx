@@ -96,6 +96,7 @@ const Start = styled(Button, {
         bg: 'overlay',
         fontSize: 'xs',
         _before: { content: '""', position: 'absolute', inset: '-2px 0 -6px' },
+        '.app-board-wrap[data-seated] &': { top: '11', bottom: 'auto' },
       },
     },
   },

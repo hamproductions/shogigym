@@ -92,11 +92,9 @@ export default function ReelTest() {
     const tick = () => {
       const now = (performance.now() - startAt.current) / 1000
       const s = (window as unknown as { __dbg?: SceneState }).__dbg
-      if (s?.controls) {
+      if (s) {
         const c = camera(now)
-        s.camera.position.set(...c.pos)
-        s.controls.target.set(...c.look)
-        s.camera.lookAt(new THREE.Vector3(...c.look))
+        s.pilot = { eye: new THREE.Vector3(...c.pos), at: new THREE.Vector3(...c.look), lens: 30 }
       }
       while (done.current < MOVES.length && MOVES[done.current].at <= now) {
         const beat = MOVES[done.current++]
@@ -130,7 +128,6 @@ export default function ReelTest() {
           position={position}
           flipped={false}
           tilted={false}
-          orbit
           lastMove={lastMove}
           selected={null}
           targets={[]}

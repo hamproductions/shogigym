@@ -3,10 +3,10 @@ import { defineLayerStyles } from '@pandacss/dev'
 export const layerStyles = defineLayerStyles({
   card: {
     value: {
-      '--tone': 'transparent',
+      '--tone': '{colors.card}',
       borderRadius: 'lg',
-      background: 'card',
-      boxShadow: 'inset 3px 0 0 var(--tone), inset 0 0 0 1px {colors.border}, {shadows.sm}',
+      background: 'color-mix(in srgb, var(--tone) 9%, {colors.card})',
+      boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.sm}',
     },
   },
   disabled: {

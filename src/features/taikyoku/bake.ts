@@ -4,6 +4,7 @@ import { withBakeRenderer } from '@/rendering/board3d/bake'
 import { createCapture } from '@/rendering/board3d/capture'
 import { disposePiece, pieceMesh } from '@/rendering/board3d/piece'
 import { addLights } from '@/rendering/board3d/scene'
+import { releaseIdleVariants } from '@/rendering/board3d/textures'
 import { SPRITE_BOX } from '@/rendering/sprites'
 import { taikyokuPiece } from './pieces'
 import type { Cell } from './notation'
@@ -84,6 +85,7 @@ export function bakeTaikyoku(cells: Cell[], signal: AbortSignal, onPiece: (key: 
           if (object.userData.pieceResources) disposePiece(object)
           if (object instanceof THREE.Light) object.dispose()
         })
+        releaseIdleVariants()
       }
     }
   })

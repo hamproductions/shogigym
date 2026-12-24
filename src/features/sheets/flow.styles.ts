@@ -23,7 +23,7 @@ const box = cva({
     '&:is(button)': { cursor: 'pointer', transition: 'background {durations.fast}', _hover: { bg: 'card.hover' } },
     '&:focus-visible': { outline: '2px solid {colors.focus}', outlineOffset: '2px' },
     '[data-known] > &': { bg: 'success.soft' },
-    '&[data-open]': { boxShadow: 'inset 3px 0 0 var(--tone), inset 0 0 0 2px {colors.accent}, {shadows.sm}' },
+    '&[data-open]': { boxShadow: 'inset 0 0 0 2px {colors.accent}, {shadows.sm}' },
   },
   variants: {
     kind: {

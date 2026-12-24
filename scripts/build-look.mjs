@@ -11,7 +11,7 @@ const views = [
   [390, 844],
 ]
 
-mkdirSync(out, { recursive: true })
+for (const folder of [out, 'public/previews/pieces']) mkdirSync(folder, { recursive: true })
 try {
   for (const [width, height] of views) {
     browser('open', `${site}/dev/look`)

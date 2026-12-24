@@ -7,6 +7,7 @@ import { useLatest } from '@/app/hooks/useLatest'
 import type { BoardArrow } from '@/rendering/Board3D'
 import { lookHeat } from '@/features/sheets/useSheetBoard'
 import { reviewMove } from '@/utils/analysis'
+import { afterLanding } from '@/utils/landings'
 import { isWeak } from '@/utils/mistake'
 import { sfenAfter } from '@/utils/notation'
 import { alsoMates } from '@/utils/shogi'
@@ -27,6 +28,7 @@ type Attempt = {
 }
 
 const STEP = 650
+const REST = 60
 const PATIENCE = 4000
 const GREEN = '#4f8a2a'
 const SOLVED = { color: 0x4f8a2a, opacity: 0.5 }
@@ -56,9 +58,9 @@ export function useBranchCard(
     const skip = () => latest.current({ step: card.moves.length })
     if (still()) return skip()
     setTrial({ base: liveSfen, sfens: sfens.slice(0, step + 1), moves: card.moves.slice(0, step), onSquare: skip })
-    const timer = setTimeout(() => latest.current({ step: step + 1 }), STEP)
+    const stop = afterLanding(STEP, () => latest.current({ step: step + 1 }), REST)
     return () => {
-      clearTimeout(timer)
+      stop()
       setTrial(null)
     }
   }, [running, sfens, card, step, liveSfen, setTrial, latest])
