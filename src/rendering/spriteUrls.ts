@@ -1,4 +1,4 @@
-import { drawCell, drawSheet, type EncodeRequest, type EncodeResponse } from './spriteEncoder'
+import { SPRITE_FORMAT, drawCell, drawSheet, type EncodeRequest, type EncodeResponse } from './spriteEncoder'
 
 type Unsent<T> = T extends unknown ? Omit<T, 'id'> : never
 
@@ -17,7 +17,7 @@ function localSheet(pixels: Uint8Array, width: number, height: number, px: numbe
   const cell = canvas2d(px, px)
   return Array.from({ length: count }, (_, index) => {
     drawCell(cell.ctx, sheet.canvas, index, width / px, px)
-    return cell.canvas.toDataURL('image/png')
+    return cell.canvas.toDataURL(SPRITE_FORMAT.type, SPRITE_FORMAT.quality)
   })
 }
 

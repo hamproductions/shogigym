@@ -2,10 +2,12 @@ import * as THREE from 'three'
 import { PieceType, Square, type ImmutablePosition } from 'tsshogi'
 import { boardFontLoaded, coordinatesVisible, getSettings } from '@/appearance/settings'
 import { HALF_D, HALF_W, MARGIN, SQ_D, squareX, squareZ } from './dimensions'
+import { inTheAir } from './landing'
 import { handSpot, handSurface } from './hand'
 import { standCenter, standSize } from './layout'
 import { arrowTag, badgeSprite, coordPlane, coordSprite, faceTextureRevision, labelSprite } from './textures'
 import { layout } from './layout'
+import { calm } from '@/utils/calm'
 import { shortArrows } from '../shortArrows'
 import type { Board3DProps, BoardArrow, SceneState } from './types'
 
@@ -30,6 +32,28 @@ const sharedMaterial = (key: string, make: () => THREE.MeshBasicMaterial) => {
     sharedMaterials.set(key, material)
   }
   return material
+}
+
+const spare = new Map<string, THREE.MeshBasicMaterial[]>()
+const spareOf = ({ transparent, depthTest, depthWrite, map, side }: THREE.MeshBasicMaterial) => {
+  const key = [transparent, depthTest, depthWrite, !!map, side].join()
+  if (!spare.has(key)) spare.set(key, [])
+  return spare.get(key)!
+}
+
+/** The board waits for materials it has never drawn, so the marks of the next move take over those of the last one. */
+function reuseMaterials(marks: THREE.Object3D, entering: Entering[]) {
+  marks.traverse((object) => {
+    const { material } = object as THREE.Mesh
+    if (!(material instanceof THREE.MeshBasicMaterial) || material.userData.shared) return
+    const known = spareOf(material).pop()
+    if (!known) return
+    known.color.copy(material.color)
+    known.opacity = material.opacity
+    known.map = material.map
+    for (const entry of entering) if (entry.material === material) entry.material = known
+    ;(object as THREE.Mesh).material = known
+  })
 }
 
 const flatOnBoard = <T extends THREE.Object3D>(obj: T, square: Square, y: number) => {
@@ -197,6 +221,55 @@ function castleBox({ squares, color, label }: { squares: Square[]; color: string
   return group
 }
 
+type Entering = { material: THREE.Material; opacity: number }
+const entering = new WeakMap<SceneState, { marks: Entering[]; since: number }>()
+const ENTER = 140
+
+/** The marks of a move wait for the piece to touch the board, then fade in. */
+export function stepMarks(s: SceneState, time: number) {
+  stepWave(s, time)
+  const fresh = entering.get(s)
+  if (!fresh) return
+  if (!fresh.since) {
+    if (inTheAir(s)) return
+    fresh.since = time
+  }
+  const shown = Math.min(1, Math.max(0, (time - fresh.since) / ENTER))
+  for (const { material, opacity } of fresh.marks) material.opacity = opacity * shown
+  if (shown === 1) entering.delete(s)
+}
+
+type Wave = { from: string; dots: { mesh: THREE.Object3D; delay: number }[]; since: number }
+const waves = new WeakMap<SceneState, Wave>()
+const PER_STEP = 16
+const OPEN = 110
+
+function openTargets(s: SceneState, { selected, selectedColor, targets, position }: Board3DProps, dots: THREE.Object3D[]) {
+  const from = selected === null ? '' : `${selected instanceof Square ? selected.usi : `${selected}${selectedColor}`}|${position.sfen}`
+  const wave = waves.get(s)
+  if (wave && wave.from === from) {
+    if (wave.since < 0) return
+    dots.forEach((mesh, i) => wave.dots[i] && (wave.dots[i].mesh = mesh))
+    return
+  }
+  const origin = selected instanceof Square ? selected : null
+  const delays = targets.map((to) => (origin ? Math.max(Math.abs(to.file - origin.file), Math.abs(to.rank - origin.rank)) - 1 : 0) * PER_STEP)
+  waves.set(s, { from, dots: dots.map((mesh, i) => ({ mesh, delay: delays[i] })), since: dots.length && !calm() ? 0 : -1 })
+}
+
+function stepWave(s: SceneState, time: number) {
+  const wave = waves.get(s)
+  if (!wave || wave.since < 0) return
+  wave.since ||= time
+  let open = true
+  for (const { mesh, delay } of wave.dots) {
+    const u = Math.min(1, Math.max(0.001, (time - wave.since - delay) / OPEN))
+    mesh.scale.setScalar(u < 1 ? 1 - (1 - u) ** 3 + 0.35 * Math.sin(Math.PI * u) : 1)
+    if (u < 1) open = false
+  }
+  if (open) wave.since = -1
+}
+
 const markKeys = new WeakMap<SceneState, string>()
 const pendingMarks = new WeakMap<SceneState, Board3DProps>()
 
@@ -247,21 +320,37 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     for (const item of Array.isArray(material) ? material : material ? [material] : []) {
       const map = (item as THREE.MeshBasicMaterial).map
       if (map && !map.userData.shared) map.dispose()
-      if (!item.userData.shared) item.dispose()
+      if (item.userData.shared) continue
+      const kept = item instanceof THREE.MeshBasicMaterial ? spareOf(item) : null
+      if (!kept) item.dispose()
+      else if (!kept.includes(item as THREE.MeshBasicMaterial)) kept.push(item as THREE.MeshBasicMaterial)
     }
   })
   s.marks.clear()
-  const tile = (square: Square, color: number, opacity: number) => s.marks.add(flatOnBoard(squareTile(color, opacity), square, 0.004))
+  const waits = inTheAir(s)
+  const fresh: Entering[] = []
+  entering.delete(s)
+  const enter = (material: THREE.Material) => {
+    if (!waits) return
+    fresh.push({ material, opacity: material.opacity })
+    material.opacity = 0
+  }
+  const tile = (square: Square, color: number, opacity: number) => {
+    const mark = flatOnBoard(squareTile(color, opacity), square, 0.004)
+    s.marks.add(mark)
+    return mark.material
+  }
   const tinted = new Set(props.heat?.map((entry) => entry.square.usi))
   if (lastMove && !tinted.has(lastMove.slice(0, 2)) && !tinted.has(lastMove.slice(2, 4))) {
     const to = Square.newByUSI(lastMove.slice(2, 4))
-    if (to) tile(to, 0xe8a63a, 0.55)
+    if (to) enter(tile(to, 0xe8a63a, 0.55))
     if (lastMove[1] !== '*') {
       const from = Square.newByUSI(lastMove.slice(0, 2))
       if (from) tile(from, 0xe8a63a, 0.38)
     }
   }
-  if (props.checkSquare) tile(props.checkSquare, 0xe0301e, 0.6)
+  const besieged = settings.environment === 'battlefield' ? props.checkSquare : null
+  if (besieged) tile(besieged, 0xe0301e, 0.6)
   if (selected instanceof Square) {
     tile(selected, 0xfff1c9, 0.45)
     s.marks.add(flatOnBoard(squareFrame(0.66, new THREE.MeshBasicMaterial({ color: 0xc8442f, depthWrite: false })), selected, 0.006))
@@ -273,7 +362,9 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     ring.position.set(slot.x, handSurface() + 0.008, slot.z)
     s.marks.add(ring)
   }
-  for (const target of targets) s.marks.add(flatOnBoard(moveTarget(), target, 0.006))
+  const dots = targets.map((target) => flatOnBoard(moveTarget(), target, 0.006))
+  if (dots.length) s.marks.add(...dots)
+  openTargets(s, props, dots)
   for (const { from, to, color } of shortArrows(arrows, position)) {
     const paint = new THREE.Color(color).getHex()
     tile(from, paint, 0.3)
@@ -322,8 +413,7 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     }
   }
   for (const castle of props.castles ?? []) s.marks.add(castleBox(castle, !!flipped))
-  if (props.checkSquare)
-    s.marks.add(flatOnBoard(squareFrame(0.6, new THREE.MeshBasicMaterial({ color: 0xc62a1a, depthWrite: false })), props.checkSquare, 0.007))
+  if (besieged) s.marks.add(flatOnBoard(squareFrame(0.6, new THREE.MeshBasicMaterial({ color: 0xc62a1a, depthWrite: false })), besieged, 0.007))
   if (props.pointer)
     for (const [inner, color, lift] of [
       [0.5, 0xffffff, 0.008],
@@ -332,10 +422,12 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
       s.marks.add(flatOnBoard(squareFrame(inner, new THREE.MeshBasicMaterial({ color, depthWrite: false })), props.pointer, lift))
   const stamp = props.stamp && Square.newByUSI(props.stamp.square)
   if (props.stamp && stamp) {
-    const badge = boardMarker(badgeSprite(props.stamp.text, props.stamp.color), 0.5, 0.5, !!flipped)
-    badge.position.set(squareX(stamp.file) + 0.3 * flip, 0.012, squareZ(stamp.rank) - 0.3 * SQ_D * flip)
+    const badge = boardMarker(badgeSprite(props.stamp.text, props.stamp.color), 0.5, 0.5, !!flipped, true)
+    enter(badge.material)
+    badge.position.set(squareX(stamp.file) + 0.3 * flip, settings.environment === 'battlefield' ? 0.012 : 0.24, squareZ(stamp.rank) - 0.24 * SQ_D * flip)
     s.marks.add(badge)
   }
-  const animating = new Set(s.animations.map((a) => a.mesh))
-  for (const piece of s.pieces.children) if (piece.userData.square && !animating.has(piece)) piece.position.y = 0
+  reuseMaterials(s.marks, fresh)
+  if (fresh.length) entering.set(s, { marks: fresh, since: 0 })
+  if (selected !== null) s.check.hush()
 }

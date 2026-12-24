@@ -10,12 +10,11 @@ import { useDecoded } from '@/app/hooks/useDecoded'
 import { useSvgBoard } from '@/app/hooks/useSvgBoard'
 import { SPRITE_BOX, spriteKey } from './sprites'
 import { boardLabel } from './boardLabel'
-import { CH, KANJI_NUM, Koma, PAD, U } from './flatBoard'
+import { CH, HandCount, KANJI_NUM, Koma, PAD, U } from './flatBoard'
 import { MARGIN, setBoardDims, sideStandsFit, stripDepth, tableNow } from '@/rendering/board3d/dimensions'
 import { flatGeometry } from '@/rendering/board3d/framing'
 import { handArrangement } from '@/rendering/board3d/handArrangement'
 import { arrangeStands, cameraFit } from '@/rendering/board3d/standLayout'
-import { LOOK, TABLE_VIEW, tableOf } from './lookFiles'
 import { steppedMove } from '@/utils/stepped'
 import { coordinatesVisible, playSound, useSettings } from '@/appearance/settings'
 import { flat, komaLift } from './board.styles'
@@ -98,15 +97,14 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
     return () => window.removeEventListener('resize', measure)
   }, [])
   const roomForPanels = !!props.onZones && viewport.w >= 1100 && sideStandsFit(viewport.w - 88, viewport.h - 16)
-  const arranged = arrangeStands(box.w, box.h, !standIn && props.emptyStands)
+  const arranged = arrangeStands(box.w, box.h, { empty: !standIn && props.emptyStands })
   const g = flatGeometry(arranged.stands, tableNow(), stripDepth(), U)
   const pad = box.w < 560 ? 3 : PAD
-  const table = TABLE_VIEW[tableOf(arranged.stands)]
   const fit = standIn ? cameraFit(box.w / box.h, 0, 0) * U : 0
   const viewBox = standIn ? [g.ox - (fit * box.w) / box.h / 2, g.oy - fit / 2, (fit * box.w) / box.h, fit] : [-pad, -pad, g.width + 2 * pad, g.height + 2 * pad]
   const margin = MARGIN * U
   const { baked: pieces, loading: baking, error } = useBakedPieces()
-  const drawn = useDecoded(standIn ? (box.w > 1 ? [LOOK.table(arranged.stands)] : []) : pieces ? [pieces.board, pieces.stand] : [])
+  const drawn = useDecoded(!standIn && pieces ? [pieces.board, pieces.stand] : [])
   const baked = drawn && box.w > 1 ? pieces : null
   const loading = baking || !baked
   const { onReady } = props
@@ -298,24 +296,7 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
                   transform={bottom ? undefined : 'rotate(180)'}
                 />
               </g>
-              {spot.count && spot.count > 1 && (
-                <g
-                  transform={`rotate(${(spot.rot * 180) / Math.PI}) translate(${U * (g.vertical && bottom ? -0.42 : 0.34)} ${-U * 0.36})${bottom ? '' : ' rotate(180)'}`}
-                  pointerEvents="none"
-                >
-                  <circle r={U * 0.17} fill="#2a241e" stroke="#fbf6ec" strokeWidth={2.5} />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontSize={U * 0.22}
-                    fontWeight={700}
-                    fontFamily="'Zen Kaku Gothic New', sans-serif"
-                    fill="#fff"
-                  >
-                    {spot.count}
-                  </text>
-                </g>
-              )}
+              <HandCount count={spot.count} x={g.vertical && bottom ? -0.42 : 0.34} up={bottom} turn={(spot.rot * 180) / Math.PI} />
             </g>
           )
         })}
@@ -349,17 +330,7 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
         onPointerUp={onUp}
         onPointerCancel={() => setDrag(null)}
       >
-        {standIn ? (
-          <image
-            href={LOOK.table(arranged.stands)}
-            x={g.ox - (table.width * U) / 2}
-            y={g.oy - (table.height * U) / 2}
-            width={table.width * U}
-            height={table.height * U}
-          />
-        ) : (
-          <image href={baked.board} x={g.bx} y={g.by} width={g.bw} height={g.bh} preserveAspectRatio="none" />
-        )}
+        {!standIn && <image href={baked.board} x={g.bx} y={g.by} width={g.bw} height={g.bh} preserveAspectRatio="none" />}
         <SvgRect stroke="none" x={g.bx - 6} y={g.by - 6} width={g.bw + 12} height={g.bh + 12} rx={10} fill="none" pointerEvents="none" />
         {(g.bare || standIn ? [] : [g.stands.top, g.stands.bottom]).map((stand, i) => (
           <g key={i} pointerEvents="none">
@@ -373,7 +344,7 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
             <g
               key={`c${i}`}
               fill={coordFill}
-              fontSize={Math.min(U * 0.3, margin * 0.74)}
+              fontSize={standIn ? margin * 0.5125 : Math.min(U * 0.3, margin * 0.74)}
               fontWeight={800}
               fontFamily="'Shippori Mincho B1', serif"
               textAnchor="middle"

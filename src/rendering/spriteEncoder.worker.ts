@@ -1,4 +1,4 @@
-import { drawCell, drawSheet, type EncodeRequest, type EncodeResponse } from './spriteEncoder'
+import { SPRITE_FORMAT, drawCell, drawSheet, type EncodeRequest, type EncodeResponse } from './spriteEncoder'
 
 const reader = new FileReaderSync()
 
@@ -23,7 +23,7 @@ async function run(request: EncodeRequest) {
   const urls: string[] = []
   for (let index = 0; index < count; index++) {
     drawCell(cell.ctx, sheet.canvas, index, width / px, px)
-    urls.push(await encode(cell.canvas, { type: 'image/png' }))
+    urls.push(await encode(cell.canvas, SPRITE_FORMAT))
   }
   return urls
 }

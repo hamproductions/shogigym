@@ -35,10 +35,18 @@ function loadRoom(room: Room) {
 }
 
 const TRY_AGAIN_AFTER = 10000
+const TRIES = 3
 
 const notLoaded = (error: unknown) => console.warn('room not loaded', error)
 
-export type Surroundings = { need: () => void; prefetch: () => () => void; dispose: () => void }
+export type Surroundings = {
+  need: () => void
+  shown: () => boolean
+  whole: () => boolean
+  lost: () => boolean
+  prefetch: () => () => void
+  dispose: () => void
+}
 
 export function surroundings(root: THREE.Group, dims: RoomDims): Surroundings {
   const { environment } = getSettings()
@@ -46,13 +54,28 @@ export function surroundings(root: THREE.Group, dims: RoomDims): Surroundings {
   let built = environment === 'battlefield'
   let disposed = false
   let asked = false
+  let tries = 0
+  let missed = 0
   let handle: RoomHandle | void
+  const failed = () => {
+    handle?.dispose()
+    if (++tries < TRIES) window.setTimeout(() => (built = asked = false), TRY_AGAIN_AFTER)
+  }
+  root.userData.roomFailed = failed
   const build = (make: Build) => {
     if (built || disposed) return
     built = true
-    handle = make(root, dims)
+    try {
+      handle = make(root, dims)
+    } catch (error) {
+      notLoaded(error)
+      failed()
+    }
   }
   return {
+    shown: () => environment === 'battlefield' || !dims.floor.visible,
+    lost: () => tries >= TRIES || missed >= TRIES,
+    whole: () => environment === 'battlefield' || (!dims.floor.visible && !root.userData.waits),
     dispose: () => {
       disposed = true
       handle?.dispose()
@@ -64,6 +87,7 @@ export function surroundings(root: THREE.Group, dims: RoomDims): Surroundings {
       asked = true
       loadRoom(room).then(build, (error) => {
         notLoaded(error)
+        missed++
         window.setTimeout(() => (asked = false), TRY_AGAIN_AFTER)
       })
     },

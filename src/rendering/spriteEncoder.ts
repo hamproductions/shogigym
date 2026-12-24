@@ -4,6 +4,8 @@ export type EncodeRequest =
 
 export type EncodeResponse = { id: number; urls?: string[]; error?: string }
 
+export const SPRITE_FORMAT = { type: 'image/webp', quality: 0.92 }
+
 type Context = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
 
 export function drawSheet(ctx: Context, pixels: Uint8Array, width: number, height: number) {

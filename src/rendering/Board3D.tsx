@@ -5,11 +5,15 @@ import { avatarSlot } from './avatars'
 import { updateView } from '@/rendering/board3d/camera'
 import { HALF_D, HALF_W, LEG, THICK, pieceSegments, setBoardDims } from '@/rendering/board3d/dimensions'
 import { flipCameraOffset, resetTableFlip, saveSnapshot, startTableFlip, stepTableFlip } from '@/rendering/board3d/effects'
+import { bindTableFlip } from '@/rendering/board3d/flipTap'
 import { createFurigoma3D } from '@/rendering/board3d/furigoma'
 import { bindPointer } from '@/rendering/board3d/interaction'
-import { arrangeStands, cameraFit, zoneReporter } from '@/rendering/board3d/layout'
+import { arrangeStands, zoneReporter } from '@/rendering/board3d/layout'
+import { createMinimap } from '@/rendering/board3d/minimap'
+import { yourSeat } from '@/rendering/board3d/pose'
 import { pictureWatch } from '@/rendering/board3d/picture'
 import { drawMarks } from '@/rendering/board3d/marks'
+import { keepView } from '@/rendering/board3d/onScreen'
 import { liftSelected, piecePreparation, rebuild, stepAnimations } from '@/rendering/board3d/pieces'
 import { createPower, moveEvent, type Power } from '@/rendering/board3d/power'
 import { buildScene, createRenderer, disposeRenderer, disposeScene } from '@/rendering/board3d/scene'
@@ -19,11 +23,11 @@ import { disposePiece, pieceMesh } from '@/rendering/board3d/piece'
 import { clearFaceTextures } from '@/rendering/board3d/textures'
 import { disposeUnusedResource } from '@/rendering/board3d/resources'
 import { shadowUpdater } from '@/rendering/board3d/shadows'
+import { frameOf, placeCanvas, sameFrame, type Frame } from '@/rendering/board3d/stage'
 import { shaderKeeper } from '@/rendering/board3d/shaders'
 import type { Board3DProps, SceneState } from '@/rendering/board3d/types'
-import { SNAPSHOT_EVENT, TABLE_FLIP_EVENT } from '@/utils/events'
+import { SNAPSHOT_EVENT } from '@/utils/events'
 import { getSettings, loadBoardFont, playSound, subscribeSettings } from '@/appearance/settings'
-import { PIECE_CHAR } from '@/utils/shogi'
 import { nextTask } from '@/utils/nextTask'
 import { boardLabel } from './boardLabel'
 
@@ -31,6 +35,8 @@ export type { Board3DProps, BoardArrow, StandZones, ZoneRect } from '@/rendering
 
 const MOST_LOSSES = 3
 const LOSSES_WITHIN = 60000
+const ROOM_AFTER = 800
+const WAITS_FOR_PEOPLE = 12000
 let losses: number[] = []
 
 // A dead GL context (lock screen, memory pressure) cannot be repaired in place, so rebuild the scene on a fresh renderer.
@@ -58,7 +64,14 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
   useEffect(() => {
     latest.current.onReady?.(ready)
   }, [ready])
-  useEffect(() => () => latest.current.onReady?.(false), [])
+  useEffect(
+    () => () => {
+      latest.current.onReady?.(false)
+      latest.current.onWhole?.(false)
+      latest.current.onLook?.(false)
+    },
+    [],
+  )
   const previous = useRef<ImmutablePosition | null>(null)
   const power = useRef<Power | null>(null)
   const flipTimer = useRef(0)
@@ -73,28 +86,12 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
   useEffect(() => {
     const el = host.current!
     const renderer = createRenderer()
-    renderer.domElement.style.width = '100%'
-    renderer.domElement.style.height = '100%'
+    const { wide = false } = latest.current
+    placeCanvas(renderer.domElement, wide)
     el.appendChild(renderer.domElement)
-    const minimap = getSettings().environment === 'battlefield' ? document.createElement('canvas') : null
-    let minimapPosition: ImmutablePosition | undefined
-    let minimapFlipped = false
-    if (minimap) {
-      minimap.width = minimap.height = 288
-      minimap.setAttribute('aria-label', 'Battlefield minimap')
-      Object.assign(minimap.style, {
-        position: 'absolute',
-        right: '12px',
-        bottom: '64px',
-        width: 'clamp(144px, 18vw, 216px)',
-        height: 'clamp(144px, 18vw, 216px)',
-        pointerEvents: 'none',
-        border: '1px solid #6e7055',
-        opacity: '0.9',
-      })
-      el.appendChild(minimap)
-    }
+    const minimap = getSettings().environment === 'battlefield' ? createMinimap(el) : null
     const s = buildScene(renderer)
+    s.stage = el
     if (getSettings().environment !== 'battlefield') {
       s.avatars = avatarSlot({ root: s.root, camera: s.camera, dims: { thick: THICK, leg: LEG, halfW: HALF_W, halfD: HALF_D } })
       if (latest.current.cues) s.avatars.cue(latest.current.cues)
@@ -115,32 +112,27 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     }
     syncPower()
     const unsubscribePower = subscribeSettings(syncPower)
-    let width = 0
-    let height = 0
     const renderRatio = () => Math.min(window.devicePixelRatio || 1, getSettings().environment === 'battlefield' ? 1.25 : Infinity)
-    let pixelRatio = renderRatio()
+    let pixelRatio = 0
+    let arranged = false
     let resizePending = true
     let bufferPending = false
     let relayoutPending = false
 
+    const measured = {} as Frame
     const resize = () => {
-      const { clientWidth: w, clientHeight: h } = el
-      if (!w || !h) return
+      const frame = frameOf(el, wide, measured)
+      if (!frame) return
       resizePending = false
+      const seated = !!latest.current.seated
+      const before = s.frame
+      const ratioChanged = pixelRatio !== renderRatio()
+      if (before && sameFrame(before, frame) && !ratioChanged && arranged === seated) return
       pixelRatio = renderRatio()
-      if (width === w && height === h && renderer.getPixelRatio() === pixelRatio) return
-      width = w
-      height = h
-      bufferPending = true
-      const previousFit = cameraFit(s.camera.aspect, s.tilt, latest.current.sideRoom ?? 0)
-      s.camera.aspect = w / h
-      s.camera.updateProjectionMatrix()
-      const relayout = arrangeStands(w, h).changed
-      if (s.controls && !s.tilePov && !s.flip) {
-        const ratio = cameraFit(s.camera.aspect, s.tilt, latest.current.sideRoom ?? 0) / previousFit
-        s.camera.position.sub(s.controls.target).multiplyScalar(ratio).add(s.controls.target)
-      }
-      if (relayout) relayoutPending = true
+      arranged = seated
+      if (ratioChanged || before?.width !== frame.width || before.height !== frame.height) bufferPending = true
+      s.frame = { ...frame }
+      if (arrangeStands(frame.w, frame.h, { seated }).changed) relayoutPending = true
     }
     const observer = new ResizeObserver(() => {
       resizePending = true
@@ -158,11 +150,32 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       beforeRender.apply(s.scene, args)
       updateShadows()
     }
-    const draw = () => renderer.render(s.scene, s.camera)
+    const board = new Set(s.root.children)
+    /** Before the room and the people are there, only the board is drawn, over the still picture of the room. */
+    const alone = (render: () => void) => {
+      const hidden = s.root.children.filter((child) => child.visible && (s.plain.has(child) || !(board.has(child) || child.userData.board)))
+      for (const child of hidden) child.visible = false
+      try {
+        render()
+      } finally {
+        for (const child of hidden) child.visible = true
+      }
+    }
+    const draw = () => {
+      const render = () => renderer.render(s.scene, s.camera)
+      if (whole || !latest.current.still || s.flip) render()
+      else alone(render)
+    }
+    const peopled = (time: number) => !getSettings().characters || !!s.avatars?.ready() || time - shownAt > WAITS_FOR_PEOPLE
+    const complete = (time: number) => !wide || s.room.lost() || (s.room.whole() && peopled(time))
 
     let frame = 0
     let stale = true
     let rendered = false
+    let looked = false
+    let whole = false
+    let told = false
+    let shownAt = Infinity
     let warmed = false
     let live = true
     let boardFontReady = false
@@ -176,22 +189,26 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
         frame = requestAnimationFrame(loop)
         return
       }
-      if (resizePending) resize()
+      if (wide || resizePending || arranged !== !!latest.current.seated) resize()
       if (relayoutPending && piecesReady.current && latest.current.assetsReady !== false) {
         refresh(false, true)
         relayoutPending = false
       }
-      if (s.tiltTarget > 0 || latest.current.orbit || s.flip) {
+      if (s.tiltTarget > 0 || s.around.moved || s.flip || latest.current.seated) {
         s.room.need()
         s.avatars?.request()
-      }
+      } else if (wide && time - shownAt > ROOM_AFTER) s.room.need()
+      s.held = !whole && !!latest.current.still && !s.flip
       updateView(s, latest.current, dt)
       liftSelected(s, latest.current, dt)
       stepTableFlip(s, time, dt, refresh)
       stepAnimations(s, time)
       furigoma.current?.step(dt)
       power.current?.update(dt)
-      s.avatars?.update(dt * (power.current?.timeScale() ?? 1), s.flip?.way ?? 0, !!s.controls, prepared, !!power.current)
+      const looks = s.around.moved || !!s.tilePov
+      if (looks !== looked) latest.current.onLook?.((looked = looks))
+      s.avatars?.ownBody('hand', latest.current.seated && s.frame ? yourSeat(s.frame).across : null)
+      s.avatars?.update(dt * (power.current?.timeScale() ?? 1), s.flip?.way ?? 0, looks, prepared, !!power.current)
       const shake = flipCameraOffset(s, time)
       if (shake) s.camera.position.add(shake)
       const restoreCamera = power.current?.applyCamera()
@@ -202,7 +219,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       if (drew) {
         warmed = true
         if (bufferPending) {
-          renderer.setDrawingBufferSize(width, height, pixelRatio)
+          renderer.setDrawingBufferSize(s.frame!.width, s.frame!.height, pixelRatio)
           bufferPending = false
         }
         beforeRender = s.scene.onBeforeRender
@@ -214,10 +231,17 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
         }
         stale = false
         picture.drawn()
+        keepView(el, s)
         shaders.drawn()
+        if (whole && !told) {
+          told = true
+          latest.current.onWhole?.(true)
+        }
       }
+      if (!whole && rendered && complete(time)) whole = stale = true
       if (drew && !rendered && piecesReady.current && boardFontReady) {
         rendered = true
+        shownAt = time
         setReady(true)
         if (!performance.getEntriesByName('board-first-frame').length) performance.mark('board-first-frame')
       }
@@ -228,69 +252,12 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
         reportZones = reportFactory(s, latest)
       }
       reportZones()
-      if (minimap && (minimapPosition !== latest.current.position || minimapFlipped !== latest.current.flipped)) {
-        minimapPosition = latest.current.position
-        minimapFlipped = latest.current.flipped
-        const ctx = minimap.getContext('2d')!
-        ctx.fillStyle = '#d1c5a0'
-        ctx.fillRect(0, 0, 288, 288)
-        ctx.strokeStyle = '#958b6e'
-        for (let i = 0; i <= 9; i++) {
-          ctx.beginPath()
-          ctx.moveTo(i * 32, 0)
-          ctx.lineTo(i * 32, 288)
-          ctx.moveTo(0, i * 32)
-          ctx.lineTo(288, i * 32)
-          ctx.stroke()
-        }
-        for (const square of latest.current.position.board.listNonEmptySquares()) {
-          const piece = latest.current.position.board.at(square)!
-          const x = (latest.current.flipped ? square.file - 1 : 9 - square.file) * 32 + 16
-          const y = (latest.current.flipped ? 9 - square.rank : square.rank - 1) * 32 + 16
-          const forward = (piece.color === Color.BLACK) !== latest.current.flipped ? -1 : 1
-          ctx.save()
-          ctx.translate(x, y)
-          if (forward === 1) ctx.rotate(Math.PI)
-          ctx.fillStyle = '#29261f'
-          ctx.font = 'bold 26px "Noto Serif JP", serif'
-          ctx.textAlign = 'center'
-          ctx.textBaseline = 'middle'
-          ctx.fillText(PIECE_CHAR[piece.type], 0, 1)
-          ctx.restore()
-        }
-      }
+      minimap?.draw(latest.current.position, latest.current.flipped)
       frame = requestAnimationFrame(loop)
     }
     frame = requestAnimationFrame(loop)
 
-    const onFlip = () => {
-      power.current?.clear()
-      startTableFlip(s)
-    }
-    const releaseFlip = () => {
-      if (!s.flip) return
-      power.current?.clear()
-      resetTableFlip(s)
-      refresh()
-    }
-    let flipClick: { id: number; x: number; y: number; moved: boolean } | null = null
-    const onFlipDown = (event: PointerEvent) => {
-      if (!s.flip || !event.isPrimary || event.button !== 0) {
-        flipClick = null
-        return
-      }
-      flipClick = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
-    }
-    const onFlipMove = (event: PointerEvent) => {
-      if (flipClick?.id === event.pointerId && Math.hypot(event.clientX - flipClick.x, event.clientY - flipClick.y) > 5) flipClick.moved = true
-    }
-    const onFlipUp = (event: PointerEvent) => {
-      if (flipClick?.id === event.pointerId && !flipClick.moved && Math.hypot(event.clientX - flipClick.x, event.clientY - flipClick.y) <= 5) releaseFlip()
-      flipClick = null
-    }
-    const onFlipCancel = () => {
-      flipClick = null
-    }
+    const unbindFlip = bindTableFlip(s, el, { clear: () => power.current?.clear(), refresh })
     let lostTimer = 0
     // A browser may drop the GL context under memory pressure; once restored, rebuild every texture and piece.
     const onContextRestored = () => {
@@ -316,13 +283,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     document.addEventListener('visibilitychange', onReturn)
     window.addEventListener('pageshow', onReturn)
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored)
-    renderer.domElement.addEventListener('pointerdown', onFlipDown)
-    renderer.domElement.ownerDocument.addEventListener('pointermove', onFlipMove, true)
-    renderer.domElement.ownerDocument.addEventListener('pointerup', onFlipUp, true)
-    renderer.domElement.ownerDocument.addEventListener('pointercancel', onFlipCancel, true)
-    s.releaseFlip = releaseFlip
     const onSnapshot = (event: Event) => saveSnapshot(s, (event as CustomEvent<string>).detail)
-    window.addEventListener(TABLE_FLIP_EVENT, onFlip)
     window.addEventListener(SNAPSHOT_EVENT, onSnapshot)
 
     void loadBoardFont()
@@ -342,24 +303,20 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       cancelAnimationFrame(frame)
       furigoma.current?.dispose()
       furigoma.current = null
-      window.removeEventListener(TABLE_FLIP_EVENT, onFlip)
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)
-      renderer.domElement.removeEventListener('pointerdown', onFlipDown)
-      renderer.domElement.ownerDocument.removeEventListener('pointermove', onFlipMove, true)
-      renderer.domElement.ownerDocument.removeEventListener('pointerup', onFlipUp, true)
-      renderer.domElement.ownerDocument.removeEventListener('pointercancel', onFlipCancel, true)
       window.clearTimeout(flipTimer.current)
       window.removeEventListener(SNAPSHOT_EVENT, onSnapshot)
       unbind()
+      unbindFlip()
       minimap?.remove()
       cancelPrefetch()
       s.room.dispose()
       s.avatars?.dispose()
+      s.check.dispose()
       observer.disconnect()
       unsubscribePower()
       power.current?.dispose()
       power.current = null
-      s.controls?.dispose()
       s.instances.dispose()
       disposeScene(s.scene)
       disposeRenderer(renderer)
@@ -379,6 +336,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     window.clearTimeout(flipTimer.current)
     const changed = prev !== null
     const dragged = performance.now() - (s.droppedAt ?? 0) <= 400
+    delete s.droppedAt
     const stepped = changed ? moveEvent(prev, props.position, latest.current.lastMove) : null
     const event = power.current ? stepped : null
     const fx = power.current
@@ -472,7 +430,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
   useEffect(() => {
     const scene = state.current
     if (!scene || !props.furigoma) return
-    const toss = createFurigoma3D(scene, (faces) => latest.current.onFurigoma?.(faces))
+    const toss = createFurigoma3D(scene, props.furigoma, () => latest.current.onFurigoma?.())
     furigoma.current = toss
     return () => {
       toss.dispose()
@@ -516,7 +474,13 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       flex="1"
       minW="0"
       minH="0"
-      css={{ '& canvas': { display: 'block', touchAction: 'none' }, '&[aria-busy=true] canvas': { visibility: 'hidden' } }}
+      touchAction="none"
+      css={{
+        '& canvas': { display: 'block' },
+        '&[aria-busy=true] canvas': { visibility: 'hidden' },
+        '&[data-wide]': { _before: { content: '""', position: 'absolute', inset: 'calc(-1 * var(--band, 0px)) 0' } },
+      }}
+      data-wide={props.wide || undefined}
       aria-busy={!ready}
       role="img"
       aria-label={boardLabel(props.position, props.lastMove)}

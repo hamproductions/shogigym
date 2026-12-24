@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { Color, Position, Square } from 'tsshogi'
 import { loadAvatars, type AvatarController, type AvatarInspect, type AvatarSlot } from '@/rendering/avatars'
 import { HALF_D, HALF_W, LEG, THICK, setBoardDims, squareX, squareZ } from '@/rendering/board3d/dimensions'
-import { rebuild } from '@/rendering/board3d/pieces'
+import { rebuild, stepAnimations } from '@/rendering/board3d/pieces'
 import { buildScene, createRenderer, disposeRenderer } from '@/rendering/board3d/scene'
 import type { Board3DProps, SceneState } from '@/rendering/board3d/types'
 import { loadPieceFont, setSettings, useSettings } from '@/appearance/settings'
@@ -56,7 +56,7 @@ const SPEEDS = [1, 0.5, 0.25, 0.1]
 const FINGERS = ['Index', 'Middle', 'Ring', 'Little'].flatMap((f) => ['Proximal', 'Intermediate', 'Distal'].map((j) => `Right${f}${j}`))
 
 const framesFor = (pattern: Pattern) =>
-  Math.round(((Position.newBySFEN(pattern.sfen)!.board.at(Square.newByUSI(pattern.usi.slice(2, 4))!) ? 2 : 1) * 0.66 + 0.7) / DT)
+  Math.round(((Position.newBySFEN(pattern.sfen)!.board.at(Square.newByUSI(pattern.usi.slice(2, 4))!) ? 2 : 1) * 0.66 + 1.3) / DT)
 
 const props = (position: Position, lastMove?: string): Board3DProps => ({
   position,
@@ -72,17 +72,7 @@ const props = (position: Position, lastMove?: string): Board3DProps => ({
 })
 
 function slotFor(controller: AvatarController): AvatarSlot {
-  return {
-    request: () => undefined,
-    ready: () => true,
-    walls: controller.walls,
-    inspect: controller.inspect,
-    swap: controller.swap,
-    playMove: (move) => (controller.playMove({ ...move, sound: move.kind === 'capture' ? 'capture' : 'move' }), true),
-    cue: controller.cue,
-    update: controller.update,
-    dispose: controller.dispose,
-  }
+  return { ...controller, request: () => undefined, ready: () => true, waits: controller.ready }
 }
 
 const ROOMS = createListCollection({
@@ -168,6 +158,7 @@ export default function HandsTest() {
     const mover = prev.color
     const total = framesFor(pattern)
     let simFrame = -1
+    let began = 0
     const inspect = () => controller?.inspect().find((a) => a.color === mover) ?? null
     const draw = (a: AvatarInspect | null) => {
       const { show } = display.current
@@ -188,10 +179,15 @@ export default function HandsTest() {
         seed = 1
         controller.reset()
         rebuild(s, props(prev), false)
+        delete s.steppedAt
         rebuild(s, props(next, pattern.usi), true, prev)
+        began = performance.now()
         simFrame = 0
       }
-      for (; simFrame < f; simFrame++) controller.update(DT, 0, !display.current.cut)
+      for (; simFrame < f; simFrame++) {
+        stepAnimations(s, began + simFrame * DT * 1000)
+        controller.update(DT, 0, !display.current.cut)
+      }
       const a = inspect()
       draw(a)
       if (follow && a) {
@@ -412,8 +408,7 @@ export default function HandsTest() {
           </Slider.Control>
         </Slider.Root>
         <div data-testid="hands-status">
-          t {(frame * DT).toFixed(3)} s · frame {frame}/{total} · phase <b>{info?.phase ?? '–'}</b> · {info?.kind ?? '–'} · sample{' '}
-          {info && info.sample >= 0 ? info.sample.toFixed(1) : '–'}
+          t {(frame * DT).toFixed(3)} s · frame {frame}/{total} · phase <b>{info?.phase ?? '–'}</b>
         </div>
         <div>
           <span style={{ color: '#ff3b30' }}>● IK target</span> <span style={{ color: '#34c759' }}>● grip point</span>{' '}

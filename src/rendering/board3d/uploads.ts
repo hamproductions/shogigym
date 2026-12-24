@@ -1,8 +1,10 @@
 import * as THREE from 'three'
+import { PieceMaterial } from './pieceMaterial'
 
 export function* texturesOf(object: THREE.Object3D) {
   const { material } = object as THREE.Mesh
   for (const item of Array.isArray(material) ? material : material ? [material] : []) {
+    if (item instanceof PieceMaterial) yield* item.sharedTextures()
     const uniforms = item instanceof THREE.ShaderMaterial ? Object.values(item.uniforms).map((uniform) => uniform.value) : []
     for (const value of [...Object.values(item), ...uniforms]) if (value instanceof THREE.Texture) yield value
   }

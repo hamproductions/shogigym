@@ -40,11 +40,15 @@ export function paintWord(canvas: HTMLCanvasElement, text: string, below: string
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   g.fillStyle = WASHI
-  g.font = `400 ${below ? 172 : 206}px ${BRUSH}`
-  g.fillText(text, w * 0.47, h * (below ? 0.44 : 0.51))
+  g.font = `400 ${below ? 196 : 246}px ${BRUSH}`
+  g.strokeStyle = WASHI
+  g.lineWidth = 7
+  g.lineJoin = 'round'
+  g.strokeText(text, w * 0.45, h * (below ? 0.41 : 0.51))
+  g.fillText(text, w * 0.45, h * (below ? 0.41 : 0.51))
   if (!below) return
   g.font = "700 52px 'Zen Kaku Gothic New', sans-serif"
-  g.fillText(below, w * 0.47, h * 0.71)
+  g.fillText(below, w * 0.45, h * 0.73)
 }
 
 export function paintSeal(canvas: HTMLCanvasElement, text: string) {
@@ -63,5 +67,8 @@ export function paintSeal(canvas: HTMLCanvasElement, text: string) {
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   g.font = `400 88px ${BRUSH}`
+  g.strokeStyle = WASHI
+  g.lineWidth = 4
+  g.strokeText(text, w / 2, h / 2 + 4)
   g.fillText(text, w / 2, h / 2 + 4)
 }

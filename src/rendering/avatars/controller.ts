@@ -1,104 +1,38 @@
 import * as THREE from 'three'
-import { GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { VRMLoaderPlugin, VRMUtils, type VRM } from '@pixiv/three-vrm'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
 import { Color } from 'tsshogi'
+import { calm } from '@/utils/calm'
 import { TABLE_H } from '@/utils/roomMetrics'
 import { UNITS_PER_M, createCharacter, type Character, type HandPose, type Seat } from './character'
-import handMotion from './handMotion.json'
-import { clamp01, damp, ease } from './ik'
-import { playSound } from '@/appearance/settings'
-import { disposePiece } from '@/rendering/board3d/piece'
-import { uploadOnce } from '@/rendering/board3d/uploads'
+import { newHand, poseFingers } from './fingers'
+import { bezier, reachAt, type Reach, type Stroke } from './stroke'
+import { damp, ease } from './ik'
+import { AT_TABLE, PLACES } from './hands'
+import { inspectActor } from './inspect'
+import { DEEPEST, createPosture, type Posture } from './posture'
+import { decodeEmbeddedImages, loadVrm, type Fade } from './model'
 import { animatedBounds, type Sight } from './bounds'
-import {
-  AVATAR_MODELS,
-  type AvatarInspect,
-  type AvatarPhase,
-  type Knock,
-  type MotionKind,
-  type AvatarController,
-  type AvatarCues,
-  type AvatarMove,
-  type AvatarOptions,
-} from '.'
+import { AVATAR_MODELS, type AvatarController, type AvatarCues, type AvatarOptions, type Across, type OwnBody } from '.'
 
 const mm = (n: number) => n / 35.2
 const UP = new THREE.Vector3(0, 1, 0)
-const GRIP_Y = 0.38
-const REACH = 0.24
-const CLOSE = 0.07
-const CARRY = 0.22
-const DOWN = 0.06
-const STEP = REACH + CLOSE + CARRY + DOWN
-const WITHDRAW = 0.4
-const LIFT: Record<MotionKind, number> = { slide: 0.12, carry: 0.45, drop: 0.45, capture: 0.35, promote: 0.6 }
-const MOTIONS = handMotion.moves as Record<MotionKind, { samples: HandPose[] }>
-const SHAPES = {
-  open: { Index: [8, 5, 4], Middle: [8, 5, 4], Ring: [40, 45, 28], Little: [50, 50, 32] },
-  grip: { Index: [14, 7, 5], Middle: [10, 5, 3], Ring: [50, 55, 32], Little: [55, 55, 36] },
-  press: { Index: [6, 3, 3], Middle: [12, 5, 3], Ring: [40, 45, 28], Little: [50, 50, 32] },
-}
-const MOCAP = 0
-const PAD_DEPTH = 0.15
+const HOME = 0.46
+const HOME_PER_UNIT = 0.02
+const WAIT = 0.34
 const WAKE_STEPS = 4
 const SETTLE = 2
+/** How far a thinking player leans in, in degrees, and which part of it stays while waiting across from your own eyes. */
+const LEAN = 24
+const WAITING = 0.55
+/** Seconds of rest before a bow. */
+const BOW_AFTER = 0.35
+const FADE = 0.16
+const DOOR_X = 6
+const DOOR_Y = 1.2
 
-const topOf = (mesh: THREE.Object3D) => {
-  if (mesh.userData.top !== undefined) return mesh.userData.top as number
-  let top = 0
-  mesh.traverse((o) => {
-    const g = (o as THREE.Mesh).geometry
-    if (!g) return
-    if (!g.boundingBox) g.computeBoundingBox()
-    top = Math.max(top, g.boundingBox!.max.y)
-  })
-  mesh.userData.top = top
-  return top
-}
-
-type HandShape = keyof typeof SHAPES
-
-function motion(kind: MotionKind, u: number, shape: HandShape, to: HandShape = shape, w = 0): HandPose {
-  const { samples } = MOTIONS[kind]
-  const x = clamp01(u) * (samples.length - 1)
-  const i = Math.min(samples.length - 2, Math.floor(x))
-  const f = x - i
-  const sample = (key: string) => samples[i][key].map((v, k) => v + (samples[i + 1][key][k] - v) * f)
-  return Object.fromEntries(
-    Object.keys(samples[i]).map((key) => {
-      const m = sample(key)
-      const finger = /Right(Index|Middle|Ring|Little)(Proximal|Intermediate|Distal)/.exec(key)
-      if (!finger) return [key, m.map((v) => v * 0.6)]
-      const j = ['Proximal', 'Intermediate', 'Distal'].indexOf(finger[2])
-      const a = SHAPES[shape][finger[1] as 'Index'][j]
-      const bend = (-(a + (SHAPES[to][finger[1] as 'Index'][j] - a) * w) * Math.PI) / 180
-      return [key, [m[0] * MOCAP, m[1] * MOCAP, bend + (m[2] - bend) * MOCAP]]
-    }),
-  )
-}
-
-type Step = {
-  mesh: THREE.Object3D
-  from: THREE.Vector3
-  to: THREE.Vector3
-  fromQ: THREE.Quaternion
-  toQ: THREE.Quaternion | null
-  flip: THREE.Object3D | null
-  done: () => void
-}
-
-type Action = {
-  kind: MotionKind
-  steps: Step[]
-  index: number
-  t: number
-  wait: number
-  lock: THREE.Vector3 | null
-  last: THREE.Vector3 | null
-  sound: Knock | null
-  land: (() => void) | null
-  placed: THREE.Vector3 | null
-}
+type Way = { from: THREE.Vector3; t: number }
+type Action = ({ kind: 'stroke'; stroke: Stroke } | { kind: 'wait'; to: THREE.Vector3 } | { kind: 'home'; lasts: number }) & Way
 
 type Actor = {
   color: Color
@@ -107,104 +41,19 @@ type Actor = {
   outlines: { material: THREE.Material; visible: boolean }[]
   bounds: ReturnType<typeof animatedBounds>
   uniforms: Fade
+  cut: boolean
+  /** How far the character is cut away for the camera. It only rests at 0 or 1. */
+  near: number
   still: number
   rested: number
   sight: Sight
-  thinking: boolean
+  posture: Posture
   action: Action | null
-  out: number
-  glance: number
-  nextGlance: number
-  focus: THREE.Vector3 | null
-  focusFor: number
+  hand: HandPose
+  tip: THREE.Vector3
+  sway: THREE.Vector3
+  focus: THREE.Vector3
   nod: number
-  bow: number
-  happyFor: number
-}
-
-type Fade = { fade: { value: THREE.Vector2 }; band: { value: THREE.Vector4 }; board: { value: THREE.Vector4 }; arms: { value: THREE.Vector3[] } }
-
-const FADE_HEAD = [
-  'uniform vec2 avatarFade;',
-  'uniform vec4 avatarBand;',
-  'uniform vec4 avatarBoard;',
-  'uniform vec3 avatarArms[8];',
-  'float avatarArm(vec3 p, int i, float w) {',
-  '  if (w <= 0.0) return 1.0;',
-  '  vec3 a = avatarArms[i + 1];',
-  '  vec3 d = avatarArms[i + 2] - a;',
-  '  float h = dot(p - a, d) / max(dot(d, d), 1e-4);',
-  '  float fore = h < 0.0 ? 1.0 : max(smoothstep(w * 0.55, w, length(p - a - d * clamp(h, 0.0, 1.0))), 1.0 - smoothstep(0.0, 0.45, h));',
-  '  vec3 b = avatarArms[i + 3] - avatarArms[i + 2];',
-  '  float hand = smoothstep(w * 0.55, w, length(p - avatarArms[i + 2] - b * clamp(dot(p - avatarArms[i + 2], b) / max(dot(b, b), 1e-4), 0.0, 1.0)));',
-  '  return min(fore, hand);',
-  '}',
-  'void main() {',
-].join('\n')
-
-const FADE_GLSL = [
-  '#include <clipping_planes_fragment>',
-  '  vec3 avatarW = cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition);',
-  '  float avatarBody = min(avatarArm(avatarW, 0, avatarBand.w), avatarArm(avatarW, 4, avatarBand.w));',
-  '  if (avatarBand.z > 0.5 && !gl_FrontFacing) discard;',
-  '  float avatarK = min(smoothstep(avatarFade.x, avatarFade.y, length(vViewPosition)), 1.0 - avatarBand.z * avatarBody);',
-  '  float avatarOver = step(avatarBoard.x, avatarW.x) * step(avatarW.x, avatarBoard.y) * step(avatarBoard.z, avatarW.z) * step(avatarW.z, avatarBoard.w);',
-  '  avatarK = min(avatarK, 1.0 - avatarBand.x * avatarOver * smoothstep(avatarBand.y, avatarBand.y + 1.5, avatarW.y));',
-  '  if (avatarK < 0.999 && avatarK <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;',
-].join('\n')
-
-function patchFade(material: THREE.Material, uniforms: Fade) {
-  if (material.userData.avatarFade) return
-  material.userData.avatarFade = uniforms
-  const base = material.onBeforeCompile.bind(material)
-  material.onBeforeCompile = (shader, renderer) => {
-    base(shader, renderer)
-    shader.uniforms.avatarFade = uniforms.fade
-    shader.uniforms.avatarBand = uniforms.band
-    shader.uniforms.avatarBoard = uniforms.board
-    shader.uniforms.avatarArms = uniforms.arms
-    const outline = (material as { isOutline?: boolean }).isOutline ? '\n  if (avatarBand.z > 0.5) discard;' : ''
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', FADE_HEAD).replace('#include <clipping_planes_fragment>', FADE_GLSL + outline)
-  }
-  const key = material.customProgramCacheKey.bind(material)
-  material.customProgramCacheKey = () => `${key()}|avatarFadeProximity`
-}
-
-function decodeEmbeddedImages(parser: GLTFParser) {
-  const load = parser.loadImageSource.bind(parser)
-  const decoded = new Map<number, Promise<THREE.Texture>>()
-  parser.loadImageSource = (index, loader) => {
-    const source = parser.json.images[index]
-    if (!(loader instanceof THREE.ImageBitmapLoader) || source.bufferView === undefined) return load(index, loader)
-    const known = decoded.get(index)
-    if (known) return known.then((texture) => texture.clone())
-    const image = (parser.getDependency('bufferView', source.bufferView) as Promise<ArrayBuffer>)
-      .then((buffer) => createImageBitmap(new Blob([buffer], { type: source.mimeType }), { ...loader.options, colorSpaceConversion: 'none' }))
-      .then((bitmap) => {
-        const texture = uploadOnce(new THREE.Texture(bitmap))
-        texture.needsUpdate = true
-        Object.assign(texture.userData, source.extras, { mimeType: source.mimeType })
-        return texture
-      })
-    decoded.set(index, image)
-    return image
-  }
-  return { name: 'decode_embedded_images' }
-}
-
-async function loadVrm(loader: GLTFLoader, url: string, uniforms: Fade) {
-  const gltf = await loader.loadAsync(url)
-  const vrm = gltf.userData.vrm as VRM
-  VRMUtils.removeUnnecessaryVertices(gltf.scene)
-  VRMUtils.combineSkeletons(gltf.scene)
-  vrm.scene.traverse((o) => {
-    o.frustumCulled = false
-    o.castShadow = (o as THREE.Mesh).isMesh === true
-    o.receiveShadow = false
-    const m = (o as THREE.Mesh).material
-    if (m) for (const mat of Array.isArray(m) ? m : [m]) patchFade(mat, uniforms)
-  })
-  return vrm
 }
 
 function seats(options: AvatarOptions): Record<Color, Seat> {
@@ -212,12 +61,35 @@ function seats(options: AvatarOptions): Record<Color, Seat> {
   if (environment === 'casual') {
     const floor = -dims.thick - TABLE_H
     const z = mm(400) + mm(220) - 2 + 0.6
-    const seat = (sign: number): Seat => ({ x: 0, z: sign * z, floor: floor + mm(440) + 0.75, style: 'chair', tableY: -dims.thick, tableEdge: mm(400) })
+    const seat = (sign: number): Seat => ({
+      places: sign > 0 ? AT_TABLE.she : AT_TABLE.he,
+      x: 0,
+      z: sign * z,
+      floor: floor + mm(440) + 0.75,
+      style: 'chair',
+      tableY: -dims.thick,
+      tableEdge: mm(400),
+    })
     return { [Color.BLACK]: seat(1), [Color.WHITE]: seat(-1) }
   }
   const floor = -dims.thick - dims.leg + 1.2
-  const seat = (sign: number): Seat => ({ x: 0, z: sign * (dims.halfD + 12.5), floor, style: 'seiza', tableY: 0, tableEdge: dims.halfD })
+  const seat = (sign: number): Seat => ({
+    places: sign > 0 ? PLACES.she : PLACES.he,
+    x: 0,
+    z: sign * (dims.halfD + 12.5),
+    floor,
+    style: 'seiza',
+    tableY: 0,
+    tableEdge: dims.halfD,
+  })
   return { [Color.BLACK]: seat(1), [Color.WHITE]: seat(-1) }
+}
+
+/** The first picture already shows the resting pose, with the hair hanging still. */
+function settleIn(char: Character) {
+  char.update(1)
+  char.settle()
+  for (let i = 0; i < 8; i++) char.update(1 / 20)
 }
 
 export async function createAvatars(options: AvatarOptions): Promise<AvatarController> {
@@ -249,274 +121,228 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
         .map((material) => ({ material, visible: material.visible })),
       bounds: animatedBounds(char.vrm.scene),
       uniforms: uniforms[i],
+      cut: false,
+      near: -1,
       still: 0,
       rested: 0,
       sight: 'unknown',
-      thinking: false,
+      posture: createPosture(m.color, random),
       action: null,
-      out: 1,
-      glance: 0,
-      nextGlance: 3 + random() * 5,
-      focus: null,
-      focusFor: 0,
+      hand: newHand(),
+      tip: new THREE.Vector3(),
+      sway: new THREE.Vector3(),
+      focus: new THREE.Vector3(),
       nod: 0,
-      bow: 0,
-      happyFor: 0,
     }
   })
   for (const a of actors) {
     a.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
-    a.char.update(1 / 60)
-    a.char.settle()
+    settleIn(a.char)
     a.bounds.update()
   }
-  let cues: AvatarCues = { thinking: null, resigned: null, bowKey: '', nodKey: '', nodColor: null }
+  let cues: AvatarCues = { turn: null, resigned: null, bowKey: '', nodKey: '', nodColor: null, moodKey: '', moods: [] }
   const actorOf = (color: Color) => actors.find((a) => a.color === color)!
   const world = (p: THREE.Vector3) => root.localToWorld(p.clone())
 
-  const knock = (action: Action) => {
-    if (action.sound) playSound(action.sound)
-    action.land?.()
-    action.sound = null
-    action.land = null
-  }
+  const flatWay = new THREE.Vector3()
+  const goalAt = new THREE.Vector3()
+  const moved = new THREE.Vector3()
+  const c1 = new THREE.Vector3()
+  const c2 = new THREE.Vector3()
+  const lap = new THREE.Vector3()
+  const reach: Reach = { at: new THREE.Vector3(), shape: 'rest', next: 'rest', blend: 0, cock: 0, roll: 0, wide: 0, held: 0, taken: false }
 
-  const finish = (step: Step) => {
-    step.mesh.position.copy(step.to)
-    step.mesh.visible = true
-    step.mesh.rotation.z = 0
-    if (step.toQ) step.mesh.quaternion.copy(step.toQ)
-    if (step.flip) {
-      step.flip.removeFromParent()
-      disposePiece(step.flip)
-      step.flip = null
-    }
-    step.done()
-  }
-
-  const release = (action: Action) => {
-    for (const step of action.steps.slice(action.index)) finish(step)
-    action.index = action.steps.length
-    action.sound = null
-    action.land = null
-  }
-
-  const gripAt = (actor: Actor, p: THREE.Vector3) => world(p).addScaledVector(UP, GRIP_Y).addScaledVector(actor.char.forward(), 0.12)
-
-  const aim = (actor: Actor, at: THREE.Vector3, hand: HandPose | null) => {
+  const aim = (actor: Actor, at: THREE.Vector3, dt: number) => {
     const g = actor.char.state.reach
-    const f = at.clone().sub(actor.char.vrm.humanoid.getNormalizedBoneNode('rightUpperArm')!.getWorldPosition(new THREE.Vector3())).setY(0)
-    if (f.lengthSq() < 1e-8) f.copy(actor.char.forward())
-    f.normalize()
-    const r = actor.char.right()
+    const forward = actor.char.forward()
+    const right = actor.char.right()
+    actor.char.shoulder(flatWay).sub(at).negate().setY(0)
+    const near = 1 - THREE.MathUtils.smoothstep(flatWay.dot(forward), 2, 7)
+    flatWay.normalize().lerp(forward, Math.max(0.2, near)).normalize()
+    if (dt > 0) actor.sway.lerp(moved.subVectors(at, actor.tip).divideScalar(dt).clampLength(0, 26), 1 - Math.exp(-dt * 14))
+    actor.tip.copy(at)
     g.at.copy(at)
-    g.finger.copy(f).addScaledVector(UP, -0.42).addScaledVector(r, -0.1).normalize()
-    g.palm.copy(UP).negate().addScaledVector(f, -0.15).normalize()
+    g.finger
+      .copy(flatWay)
+      .addScaledVector(UP, -0.2 + 0.2 * reach.cock)
+      .addScaledVector(actor.sway, -0.008)
+      .normalize()
+    g.palm
+      .copy(UP)
+      .negate()
+      .addScaledVector(flatWay, -0.12)
+      .addScaledVector(right, 0.05 + 0.5 * reach.roll)
+      .normalize()
     g.curl = 0.3
     g.grip = true
-    g.hand = hand
+    g.hand = poseFingers(actor.hand, reach)
   }
 
-  const arc = (u: number) => ease(Math.min(1, u / 0.3, (1 - u) / 0.3))
+  /** Without a body the hand comes and goes through the lower edge of the picture. */
+  const homeOf = (actor: Actor) => {
+    actor.char.lap(lap)
+    if (!actor.cut) return lap
+    const side = actor.color === Color.BLACK ? 1 : -1
+    root.worldToLocal(lap)
+    const near = lap.z * side
+    const eye = root.worldToLocal(goalAt.copy(camera.position))
+    const ray = root.worldToLocal(moved.set(0.3, -1.3, 0.5).applyMatrix4(camera.projectionMatrixInverse).applyMatrix4(camera.matrixWorld)).sub(eye)
+    if (ray.y > -1e-3) return root.localToWorld(lap)
+    const { x, z } = eye.addScaledVector(ray, (DOOR_Y - eye.y) / ray.y)
+    lap.set(THREE.MathUtils.clamp(x, -DOOR_X, DOOR_X), DOOR_Y, side * THREE.MathUtils.clamp(z * side, near - 2, near + 4))
+    return root.localToWorld(lap)
+  }
+
+  const go = (actor: Actor, next: Action | null) => {
+    actor.action = next
+    if (!next) return
+    const resting = actor.char.state.reachW < 0.02
+    if (resting) actor.sway.set(0, 0, 0)
+    next.from.copy(resting && actor.cut ? homeOf(actor) : actor.char.pinch())
+    if (actor.cut) actor.char.state.reachW = 1
+    actor.tip.copy(next.from)
+    if (next.kind === 'home') next.lasts = HOME + HOME_PER_UNIT * Math.max(0, next.from.distanceTo(homeOf(actor)) - 8)
+    if (next.kind === 'stroke') next.stroke.start.copy(root.worldToLocal(next.from))
+  }
+
+  const swing = (actor: Actor, from: THREE.Vector3, to: THREE.Vector3, u: number, out: number) => {
+    const right = actor.char.right()
+    const high = Math.max(from.y, to.y) + 1.5
+    c1.copy(from).setY(high).addScaledVector(right, out)
+    c2.copy(to)
+      .setY(high)
+      .addScaledVector(right, out * 0.6)
+      .addScaledVector(actor.char.forward(), -1.4)
+    bezier(reach.at, from, c1, c2, to, u)
+  }
 
   const stepAction = (actor: Actor, dt: number) => {
-    const action = actor.action
-    const st = actor.char.state
+    const { action, char } = actor
+    const st = char.state
+    st.plan = null
+    st.follows = 1
+    st.leaves = action?.kind === 'home'
     if (!action) {
-      actor.out += dt
-      const u = Math.min(1, actor.out / WITHDRAW)
-      st.reachW = Math.min(st.reachW, 1 - ease(u))
-      if (st.reachW > 0.001) st.reach.at.addScaledVector(UP, (dt / WITHDRAW) * 1.6 * (1 - u))
+      st.reachW = 0
       return
     }
-    actor.out = 0
     action.t += dt
-    const t = action.t
-    if (action.placed) {
-      if (t >= REACH) knock(action)
-      const u = clamp01(t / REACH)
-      aim(actor, world(action.placed).addScaledVector(UP, GRIP_Y + 0.4 * (1 - ease(u))), motion('slide', 0.5 + u * 0.4, 'open', 'press', ease(u)))
-      st.reachW = ease(u)
-      actor.focus = world(action.placed)
-      if (t > REACH + 0.12) actor.action = null
+    if (action.kind === 'stroke') {
+      const { stroke } = action
+      if (stroke.live) action.t = stroke.now / 1000
+      const t = action.t * 1000
+      reachAt(stroke, t, reach)
+      st.plan = goalAt.copy(world(stroke.take && t < stroke.marks.laying ? stroke.take.at : t < stroke.marks.touch ? stroke.from : stroke.to))
+      st.reachW = Math.max(st.reachW, ease(t / (stroke.marks.grab * 0.4)))
+      actor.focus.copy(reach.at)
+      aim(actor, root.localToWorld(reach.at), dt)
+      st.follows = ease(t / (stroke.marks.grab * 0.62))
+      if (t >= stroke.marks.done) go(actor, { kind: 'home', lasts: HOME, from: new THREE.Vector3(), t: 0 })
       return
     }
-    const step = action.steps[action.index]
-    if (!step || (step.mesh.userData.held && !step.mesh.parent)) {
-      release(action)
+    reach.cock = reach.roll = reach.wide = reach.held = 0
+    if (action.kind === 'wait') {
+      const u = ease(action.t / WAIT)
+      swing(actor, action.from, goalAt.copy(world(action.to)), u, 0.3)
+      Object.assign(reach, { shape: 'rest', next: 'open', blend: u * 0.6 })
+      reach.at.y += 0.04 * Math.sin(clock * 1.7) * u
+      st.reachW = Math.max(st.reachW, ease(u * 2))
+      aim(actor, reach.at, dt)
+      return
+    }
+    const u = action.t / action.lasts
+    if (u >= 1) {
+      st.reachW = 0
       actor.action = null
       return
     }
-    const from = gripAt(actor, step.from)
-    const to = gripAt(actor, step.to)
-    const prog = (action.index + t / STEP) / action.steps.length
-    const carryU = clamp01((t - REACH - CLOSE) / CARRY)
-    const hand =
-      t < REACH
-        ? motion(action.kind, prog, 'open')
-        : t < REACH + CLOSE
-          ? motion(action.kind, prog, 'open', 'grip', ease((t - REACH) / CLOSE))
-          : t < REACH + CLOSE + CARRY
-            ? motion(action.kind, prog, 'grip', 'press', ease(clamp01((carryU - 0.7) / 0.3)))
-            : motion(action.kind, prog, 'press')
-    actor.focus = world(step.mesh.position)
-    if (t < REACH) {
-      const u = t / REACH
-      if (action.last)
-        aim(
-          actor,
-          action.last
-            .clone()
-            .lerp(from, ease(u))
-            .addScaledVector(UP, 0.6 * Math.sin(Math.PI * u)),
-          hand,
-        )
-      else {
-        aim(
-          actor,
-          from
-            .clone()
-            .addScaledVector(UP, 0.5 * (1 - ease(u)))
-            .addScaledVector(actor.char.forward(), -0.4 * (1 - ease(u))),
-          hand,
-        )
-        st.reachW = ease(u)
-      }
-      return
-    }
-    st.reachW = 1
-    if (t >= REACH + CLOSE && !action.lock && action.wait < 0.25 && actor.char.pinch().distanceTo(from) > 0.3) {
-      action.wait += dt
-      action.t = REACH + CLOSE - 1e-4
-      aim(actor, from, hand)
-      return
-    }
-    if (t < REACH + CLOSE) {
-      aim(actor, from.addScaledVector(UP, -0.03 * Math.sin((Math.PI * (t - REACH)) / CLOSE)), hand)
-      return
-    }
-    if (t < REACH + CLOSE + CARRY) {
-      const u = (t - REACH - CLOSE) / CARRY
-      aim(actor, from.lerp(to, ease(u)).addScaledVector(UP, LIFT[action.kind] * arc(u)), hand)
-      if (step.toQ) step.mesh.quaternion.slerpQuaternions(step.fromQ, step.toQ, ease(u))
-      if (step.flip) {
-        step.flip.visible = true
-        step.mesh.visible = false
-        step.flip.rotation.z = Math.PI * ease(u)
-        step.flip.userData.turn = ease(u)
-      }
-      return
-    }
-    if (t < STEP) {
-      aim(actor, to.addScaledVector(UP, -0.03 * Math.sin((Math.PI * (t - REACH - CLOSE - CARRY)) / DOWN)), hand)
-      return
-    }
-    finish(step)
-    action.index++
-    action.t = 0
-    action.wait = 0
-    action.lock = null
-    action.last = to
-    if (action.index < action.steps.length) return
-    knock(action)
-    actor.action = null
+    swing(actor, action.from, homeOf(actor), ease(u), actor.cut ? 0.6 : 2.2)
+    Object.assign(reach, { shape: 'strike', next: 'rest', blend: ease(u * 1.6) })
+    st.plan = lap
+    aim(actor, reach.at, dt)
+    if (!actor.cut) st.reachW = Math.min(st.reachW, 1 - ease((u - 0.45) / 0.55))
   }
 
-  const pinchAt = new THREE.Vector3()
-  const hold = new THREE.Vector3()
-  const attach = (actor: Actor, dt: number) => {
-    const action = actor.action
-    const step = action?.steps[action.index]
-    if (!action || !step || action.t < REACH + CLOSE) return
-    const reached = clamp01(1.5 - actor.char.pinch().distanceTo(actor.char.state.reach.at) / 0.6)
-    const pinch = root.worldToLocal(pinchAt.copy(actor.char.state.reach.at).lerp(actor.char.pinch(), reached))
-    action.lock ??= step.mesh.position.clone().sub(pinch)
-    action.lock.lerp(hold.set(0, -topOf(step.mesh) - PAD_DEPTH, 0), 1 - Math.exp(-dt * 30))
-    step.mesh.position.copy(pinch).add(action.lock)
-    step.flip?.position.copy(step.mesh.position)
-    if (step.flip) step.flip.position.y += topOf(step.flip) * (step.flip.userData.turn ?? 0)
+  const stray = new THREE.Vector3()
+  const stick = (actor: Actor) => {
+    const { action } = actor
+    if (action?.kind !== 'stroke' || !reach.held) return
+    const { stroke } = action
+    const mesh = reach.taken ? stroke.takenMesh : stroke.mesh
+    if (!mesh?.parent || !stroke.live) return
+    root.worldToLocal(stray.copy(actor.char.pinch())).sub(root.worldToLocal(goalAt.copy(actor.tip)))
+    if (stray.length() < 2.4) mesh.position.addScaledVector(stray, reach.held)
   }
 
-  const playMove = (move: AvatarMove) => {
-    const actor = actorOf(move.color)
-    if (actor.action) release(actor.action)
-    for (const other of actors)
-      if (other.action?.steps.some((step) => step.mesh === move.mesh)) {
-        release(other.action)
-        other.action = null
-      }
-    const action: Action = {
-      kind: move.kind,
-      steps: [],
-      index: 0,
-      t: 0,
-      wait: 0,
-      lock: null,
-      last: null,
-      sound: move.sound ?? null,
-      land: move.land ?? null,
-      placed: move.placed ? move.to.clone() : null,
-    }
-    if (!move.placed) {
-      const capture = move.capture
-      if (capture) {
-        const clone = capture.mesh
-        clone.position.copy(move.to)
-        root.add(clone)
-        if (capture.hide) capture.hide.visible = false
-        action.steps.push({
-          mesh: clone,
-          from: move.to.clone(),
-          to: capture.hide?.position.clone() ?? capture.to.clone(),
-          fromQ: clone.quaternion.clone(),
-          toQ: capture.hide?.quaternion.clone() ?? null,
-          flip: null,
-          done: () => {
-            clone.removeFromParent()
-            disposePiece(clone)
-            if (capture.hide) capture.hide.visible = true
-            playSound('komadai')
-          },
-        })
-      }
-      move.mesh.userData.held = true
-      move.mesh.userData.heldAt = performance.now()
-      move.mesh.position.copy(move.from)
-      const flip = move.flip ?? null
-      if (flip) {
-        flip.position.copy(move.from)
-        flip.visible = true
-        move.mesh.visible = false
-        root.add(flip)
-      }
-      action.steps.push({
-        mesh: move.mesh,
-        from: move.from.clone(),
-        to: move.to.clone(),
-        fromQ: move.mesh.quaternion.clone(),
-        toQ: null,
-        flip,
-        done: () => {
-          move.mesh.userData.held = false
-        },
-      })
-    }
-    actor.action = action
-    const other = actors.find((a) => a !== actor)
-    if (other) {
-      other.focus = world(move.to)
-      other.focusFor = 1.6
+  const playMove = (stroke: Stroke) => {
+    const actor = actorOf(stroke.color)
+    go(actor, { kind: 'stroke', stroke, from: new THREE.Vector3(), t: 0 })
+    for (const one of actors) {
+      one.posture.sees(stroke.to)
+      one.posture.hurry()
+      if (one !== actor && stroke.take?.big) one.posture.feel('loss')
     }
   }
 
+  const rest = () => {
+    for (const actor of actors) if (actor.action && actor.action.kind !== 'home') go(actor, { kind: 'home', lasts: HOME, from: new THREE.Vector3(), t: 0 })
+  }
+
+  let waiting: THREE.Object3D | null = null
+  const wait = (piece: THREE.Object3D | null) => {
+    if (piece === waiting) return
+    waiting = piece
+    if (piece) for (const actor of actors) actor.posture.hurry()
+    for (const actor of actors) {
+      if (actor.action?.kind === 'stroke') continue
+      if (piece && piece.userData.color === actor.color) {
+        const near = actor.color === Color.BLACK ? 1 : -1
+        const to = new THREE.Vector3(piece.position.x * 0.45 + near * 2.4, 0.9, near * (options.dims.halfD + 0.7))
+        go(actor, { kind: 'wait', to, from: new THREE.Vector3(), t: 0 })
+      } else if (actor.action?.kind === 'wait') go(actor, { kind: 'home', lasts: HOME, from: new THREE.Vector3(), t: 0 })
+    }
+  }
+
+  let body: OwnBody = 'full'
+  let across: Across | null = null
+  const ownBody = (mode: OwnBody, next: Across | null = null) => {
+    body = mode
+    across = next
+  }
+
+  const ready = (color: Color) => {
+    const { action } = actorOf(color)
+    return action?.kind === 'wait' && action.t > WAIT * 0.5
+  }
+
+  let bowIn = 0
+  let bowed = ''
   const cue = (next: AvatarCues) => {
-    if (next.bowKey && next.bowKey !== cues.bowKey) for (const a of actors) a.bow = 1.8
+    if (next.bowKey && next.bowKey !== bowed) {
+      bowed = next.bowKey
+      if (!calm()) bowIn = next.moods.length > 1 ? 0.01 : BOW_AFTER
+    }
+    if (!next.bowKey) bowIn = 0
     if (next.nodKey && next.nodKey !== cues.nodKey && next.nodColor !== null) {
       const a = actorOf(next.nodColor)
       a.nod = 0.9
-      a.happyFor = 1.6
+      a.posture.smiles()
     }
+    if (next.moodKey && next.moodKey !== cues.moodKey) for (const [color, mood] of next.moods) actorOf(color).posture.feel(mood)
     cues = next
+  }
+
+  const hurry = () => {
+    for (const actor of actors) actor.posture.hurry()
+  }
+  document.addEventListener('pointerdown', hurry, { capture: true, passive: true })
+  document.addEventListener('keydown', hurry, { capture: true, passive: true })
+
+  /** What the other one is doing: the moving hand, or the piece that was chosen. */
+  const watched = (actor: Actor) => {
+    const other = actors.find((a) => a !== actor)
+    if (other?.action?.kind === 'stroke') return other.focus
+    return other?.action?.kind === 'wait' && waiting ? waiting.position : null
   }
 
   const target = new THREE.Vector3()
@@ -536,12 +362,11 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     if (prepared && preparedFrames < 2) preparedFrames++
     const mayRest = preparedFrames > 1 && !staged && !flinch
     clock += dt
-    if (flinch)
-      for (const actor of actors)
-        if (actor.action) {
-          release(actor.action)
-          actor.action = null
-        }
+    if (bowIn && actors.every(({ action }) => !action) && (bowIn -= dt) <= 0) {
+      bowIn = 0
+      for (const actor of actors) actor.posture.bow()
+    }
+    if (flinch) for (const actor of actors) actor.action = null
     root.updateWorldMatrix(true, false)
     root.getWorldPosition(rootAt)
     camera.updateMatrixWorld()
@@ -554,8 +379,14 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       const side = actor.color === Color.BLACK ? 1 : -1
       actor.char.headPosition(target)
       const proximity = 1 - THREE.MathUtils.smoothstep(camera.position.distanceTo(target), 0.4 * UNITS_PER_M, 1.2 * UNITS_PER_M)
-      const facing = THREE.MathUtils.smoothstep((cam.z * side) / Math.max(1e-3, cam.length()), 0, 0.012)
-      const near = orbit ? proximity : Math.max(proximity, facing)
+      /** Looked at from the side both players are there. Only a body between the camera and the board goes. */
+      const facing = orbit
+        ? THREE.MathUtils.smoothstep((cam.z * side) / Math.max(1e-3, Math.hypot(cam.x, cam.z)), 0.45, 0.6)
+        : THREE.MathUtils.smoothstep((cam.z * side) / Math.max(1e-3, cam.length()), 0, 0.012)
+      actor.cut = (orbit && body === 'full' ? proximity : Math.max(proximity, facing)) > (actor.cut ? 0.35 : 0.65)
+      const goal = actor.cut ? 1 : 0
+      actor.near = actor.near < 0 ? goal : actor.near + THREE.MathUtils.clamp(goal - actor.near, -dt / FADE, dt / FADE)
+      const { near } = actor
       for (const { material, visible } of actor.outlines) material.visible = visible && near <= 0.5
       actor.uniforms.fade.value.set(distance * 0.22, distance * 0.34)
       const top = orbit ? 0 : THREE.MathUtils.smoothstep(cam.y / Math.max(1e-3, cam.length()), 0.78, 0.9)
@@ -564,53 +395,55 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       const shadows = near < 0.5 && top < 0.5
       if (actor.casters[0]?.castShadow !== shadows) for (const m of actor.casters) m.castShadow = shadows
       const st = actor.char.state
-      const thinking = cues.thinking === actor.color
-      if (!mayRest || actor.action || thinking !== actor.thinking) wake(actor)
-      actor.thinking = thinking
+      const { posture } = actor
+      if (!mayRest || actor.action || posture.restless()) wake(actor)
       st.flinchTarget = flinch ? ((actor.color === Color.BLACK) === flip > 0 ? 0.4 : 1) : 0
       stepAction(actor, dt)
-      const busy = !!actor.action
-      st.thinkTarget = thinking && !busy && st.reachW < 0.3 ? 1 : 0
-      st.slump = damp(st.slump, cues.resigned === actor.color ? 1 : 0, 3, dt)
-      st.sad = damp(st.sad, cues.resigned === actor.color ? 1 : 0, 3, dt)
-      actor.happyFor = Math.max(0, actor.happyFor - dt)
-      st.happy = damp(st.happy, actor.happyFor > 0 ? 1 : 0, 6, dt)
-      if (actor.bow > 0) {
-        actor.bow = Math.max(0, actor.bow - dt)
-        const u = 1 - actor.bow / 1.8
-        st.bow = Math.sin(Math.PI * clamp01(u * 1.1)) ** 2
-      } else st.bow = 0
+      const busy = !!actor.action && actor.action.kind !== 'home'
+      const bearing = posture.step(dt, {
+        turn: cues.turn === null ? null : cues.turn === actor.color ? 'mine' : 'theirs',
+        busy,
+        chair: options.environment === 'casual',
+        still: calm(),
+        watched: watched(actor),
+      })
+      const bent = actor.cut || flinch ? null : across
+      const most = THREE.MathUtils.degToRad(Math.min(bent?.lean ?? LEAN, DEEPEST[actor.color].lean))
+      st.poise = damp(st.poise, bent ? most * THREE.MathUtils.lerp(WAITING, 1, bearing.lean) : most * bearing.lean, 6, dt)
+      st.close = damp(st.close, bent?.close ?? 0, 6, dt)
+      st.low = damp(st.low, busy ? 0 : Math.min(bent?.low ?? 0, DEEPEST[actor.color].low), busy ? 10 : 3, dt)
+      const resigned = cues.resigned === actor.color ? 0.7 : 0
+      Object.assign(st, { roll: bearing.roll, turn: bearing.turn, tilt: bearing.tilt, settle: bearing.settle, bow: bearing.bow, breathes: !calm() })
+      st.rests.right = bearing.right
+      st.rests.left = bearing.left
+      st.slump = damp(st.slump, Math.max(resigned, bearing.slump), 3, dt)
+      st.sad = damp(st.sad, Math.max(resigned, bearing.slump), 3, dt)
+      st.happy = bearing.smile
       if (actor.nod > 0) {
         actor.nod = Math.max(0, actor.nod - dt)
         const u = 1 - actor.nod / 0.9
         st.nod = Math.max(0, Math.sin(u * Math.PI * 2)) * (1 - u * 0.5)
       } else st.nod = 0
-      actor.focusFor = Math.max(0, actor.focusFor - dt)
-      actor.nextGlance -= dt
-      if (actor.nextGlance < 0 && !busy && st.thinkTarget === 0) {
-        actor.glance = 1.3
-        actor.nextGlance = 4 + random() * 6
-      }
-      actor.glance = Math.max(0, actor.glance - dt)
       const opponent = actors.find((a) => a !== actor)
-      if (busy && actor.focus) target.copy(actor.focus)
-      else if (actor.focusFor > 0 && actor.focus) target.copy(actor.focus)
-      else if (actor.glance > 0 && opponent && cues.resigned === null) opponent.char.headPosition(target)
-      else {
-        const wander = Math.sin(clock / 2.3 + actor.color.length) * 1.6
-        target.copy(root.localToWorld(new THREE.Vector3(wander, 0, actor.color === Color.BLACK ? 1.2 : -1.2)))
+      if (busy) target.copy(world(actor.focus))
+      else if (bearing.meets && opponent && !resigned) {
+        if (opponent.cut) target.copy(camera.position)
+        else opponent.char.headPosition(target)
+      } else {
+        target.copy(bearing.gaze)
+        if (bent) target.z = THREE.MathUtils.lerp(target.z, -side * bent.gaze, 0.5)
+        root.localToWorld(target)
       }
       st.lookAt.lerp(target, 1 - Math.exp(-dt * 8))
       const { scene } = actor.char.vrm
-      const calm = mayRest && !actor.action && st.reachW < 0.001 && !shadows
-      const slumped = cues.resigned === actor.color ? 1 : 0
-      const posing = actor.bow > 0 || actor.nod > 0 || Math.abs(st.slump - slumped) > 0.001 || Math.abs(st.think - st.thinkTarget) > 0.001
+      const quiet = mayRest && !actor.action && st.reachW < 0.001 && !shadows
+      const posing = actor.nod > 0 || posture.restless()
       if (viewMoved || posing) {
         actor.sight = 'unknown'
         actor.bounds.restart()
       }
-      if (calm && near < 1 && actor.sight === 'unknown') actor.sight = actor.bounds.search(view)
-      actor.still = calm ? actor.still + dt : 0
+      if (quiet && near < 1 && actor.sight === 'unknown') actor.sight = actor.bounds.search(view)
+      actor.still = quiet ? actor.still + dt : 0
       scene.visible = !(actor.still > SETTLE && (near === 1 || actor.sight === 'outside'))
       if (!scene.visible) {
         actor.rested += dt
@@ -620,14 +453,15 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       actor.char.update(dt)
       actor.bounds.update()
       actor.char.arms(actor.uniforms.arms.value)
+      stick(actor)
       for (const v of actor.uniforms.arms.value.slice(4)) v.setScalar(1e6)
-      attach(actor, dt)
     }
   }
 
   const dispose = () => {
+    document.removeEventListener('pointerdown', hurry, { capture: true })
+    document.removeEventListener('keydown', hurry, { capture: true })
     for (const actor of actors) {
-      if (actor.action) release(actor.action)
       actor.char.dispose()
       VRMUtils.deepDispose(actor.char.vrm.scene)
     }
@@ -636,85 +470,29 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   const reset = () => {
     clock = 0
     for (const actor of actors) {
-      if (actor.action) release(actor.action)
-      for (const step of actor.action?.steps ?? []) for (const o of [step.flip, step.mesh]) if (o?.parent === root) o.removeFromParent()
       actor.bounds.restart()
       Object.assign(actor, {
         still: 0,
         rested: 0,
         sight: 'unknown',
         action: null,
-        out: 1,
-        glance: 0,
-        nextGlance: 3 + random() * 5,
-        focus: null,
-        focusFor: 0,
         nod: 0,
-        bow: 0,
-        happyFor: 0,
+        posture: createPosture(actor.color, random),
       })
       actor.char.reset()
       actor.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
-      actor.char.update(1 / 60)
-      actor.char.settle()
+      settleIn(actor.char)
       actor.bounds.update()
     }
   }
 
-  const phase = (actor: Actor): AvatarPhase => {
-    const action = actor.action
-    if (!action) return actor.char.state.reachW > 0.01 ? 'withdraw' : 'idle'
-    const t = action.t
-    return t < REACH ? 'reach' : t < REACH + CLOSE ? 'grip' : t < REACH + CLOSE + CARRY * 0.85 ? 'carry' : t < REACH + CLOSE + CARRY ? 'place' : 'press'
-  }
-
-  const inspect = (): AvatarInspect[] =>
-    actors.map((actor) => {
-      const action = actor.action
-      const step = action?.steps[action.index]
-      const st = actor.char.state
-      const hand = actor.char.vrm.humanoid.getNormalizedBoneNode('rightHand')!
-      const applied = Object.fromEntries(
-        ['Index', 'Middle', 'Ring', 'Little'].flatMap((f) =>
-          ['Proximal', 'Intermediate', 'Distal'].map((j) => [
-            `Right${f}${j}`,
-            new THREE.Euler()
-              .setFromQuaternion(actor.char.vrm.humanoid.getNormalizedBoneNode(`right${f}${j}` as never)!.quaternion)
-              .toArray()
-              .slice(0, 3) as number[],
-          ]),
-        ),
-      )
-      return {
-        color: actor.color,
-        phase: phase(actor),
-        kind: action?.kind ?? null,
-        t: action?.t ?? 0,
-        sample: action ? ((action.index + action.t / STEP) / action.steps.length) * (MOTIONS[action.kind].samples.length - 1) : -1,
-        target: st.reach.at.clone(),
-        pole: st.pole.clone(),
-        pinch: actor.char.pinch().clone(),
-        piece: step ? world(step.mesh.position) : null,
-        hand,
-        pose: st.reach.hand,
-        applied,
-      }
-    })
+  const inspect = () => actors.map((actor) => inspectActor(actor, world))
 
   const walls = () => actors.map((a) => a.char.wall(a.color === Color.WHITE ? 1 : 0.4))
 
   const swap = (from: THREE.Object3D, to: THREE.Object3D) => {
-    for (const actor of actors)
-      for (const step of actor.action?.steps ?? [])
-        if (step.mesh === from) {
-          step.mesh = to
-          to.userData.held = true
-          to.userData.heldAt = performance.now()
-          to.position.copy(from.position)
-          to.quaternion.copy(from.quaternion)
-          to.visible = from.visible
-        }
+    for (const { action } of actors) if (action?.kind === 'stroke' && action.stroke.mesh === from) action.stroke.mesh = to
   }
 
-  return { playMove, cue, update, walls, swap, reset, inspect, dispose }
+  return { ownBody, playMove, rest, wait, ready, cue, update, walls, swap, reset, inspect, dispose }
 }

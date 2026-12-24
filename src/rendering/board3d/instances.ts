@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 import { instanceTextureKey, instanceTextures, textureProperties } from './instanceTextures'
+import { pieceBatch } from './pieceBatch'
+import { PieceMaterial } from './pieceMaterial'
 
 type Entry = { piece: THREE.Object3D; mesh: THREE.Mesh; key: string }
 type Batch = {
@@ -8,12 +10,15 @@ type Batch = {
   dirty: boolean
   structural: boolean
   textureRefs: unknown[]
-  textures?: ReturnType<typeof instanceTextures>
+  textures?: ReturnType<typeof instanceTextures> | ReturnType<typeof pieceBatch>
 }
 
 const identities = new WeakMap<object, number>()
 const materialKeys = new WeakMap<THREE.Material, { version: number; key: string }>()
 let nextIdentity = 0
+
+const NOT_SHARED = ['id', 'uuid', 'version', '_listeners']
+const PER_PIECE = [...NOT_SHARED, 'cut', 'glyph', 'ink', 'inkUnder']
 
 const identity = (value: object) => {
   let id = identities.get(value)
@@ -43,7 +48,7 @@ function materialKey(material: THREE.Material, variants = false) {
     Object.fromEntries(
       Object.keys(material)
         .sort()
-        .filter((key) => !['id', 'uuid', 'version', '_listeners'].includes(key))
+        .filter((key) => !(variants ? PER_PIECE : NOT_SHARED).includes(key))
         .map((key) => {
           const value = (material as unknown as Record<string, unknown>)[key]
           return [
@@ -91,7 +96,7 @@ export class PieceInstances {
         if (
           material.transparent ||
           (material instanceof THREE.MeshPhysicalMaterial && material.transmission > 0) ||
-          material.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile
+          (material.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile && !(this.textureVariants && material instanceof PieceMaterial))
         )
           ordinary = true
     })
@@ -161,7 +166,8 @@ export class PieceInstances {
         if (!batch.mesh || batch.mesh.instanceMatrix.count < batch.entries.size || (batch.textures && !meshes.every(batch.textures.covers))) {
           this.release(batch)
           const capacity = Math.max(4, 2 ** Math.ceil(Math.log2(batch.entries.size)))
-          if (this.textureVariants) batch.textures = instanceTextures(meshes, capacity, this.retained)
+          if (this.textureVariants)
+            batch.textures = source.material instanceof PieceMaterial ? pieceBatch(source, capacity) : instanceTextures(meshes, capacity, this.retained)
           const material = batch.textures?.material ?? (Array.isArray(source.material) ? source.material.map((item) => item.clone()) : source.material.clone())
           batch.mesh = new THREE.InstancedMesh(batch.textures?.geometry ?? source.geometry, batch.textures?.material ?? material, capacity)
           batch.mesh.castShadow = source.castShadow

@@ -1,27 +1,22 @@
 import type * as THREE from 'three'
 import { Color } from 'tsshogi'
 import { whenSettled } from '@/utils/settled'
+import type { Mood } from './posture'
+import type { Stroke } from './stroke'
 import { isRoom } from '@/appearance/rooms'
 import { getSettings, subscribeSettings, type Environment } from '@/appearance/settings'
 
-export type Knock = 'move' | 'capture'
-
-export type MotionKind = 'slide' | 'carry' | 'drop' | 'capture' | 'promote'
-
-export type AvatarMove = {
-  kind: MotionKind
-  flip?: THREE.Object3D
-  sound?: Knock | null
-  color: Color
-  mesh: THREE.Object3D
-  from: THREE.Vector3
-  to: THREE.Vector3
-  placed?: boolean
-  land?: (() => void) | null
-  capture?: { mesh: THREE.Object3D; to: THREE.Vector3; hide?: THREE.Object3D }
+export type AvatarCues = {
+  /** Whose move it is in a running game. */
+  turn: Color | null
+  resigned: Color | null
+  /** A new key makes both bow. */
+  bowKey: string
+  nodKey: string
+  nodColor: Color | null
+  moodKey: string
+  moods: [Color, Mood][]
 }
-
-export type AvatarCues = { thinking: Color | null; resigned: Color | null; bowKey: string; nodKey: string; nodColor: Color | null }
 
 export type Wall = { minX: number; maxX: number; minZ: number; maxZ: number; minY?: number; maxY?: number }
 
@@ -30,9 +25,7 @@ export type AvatarPhase = 'reach' | 'grip' | 'carry' | 'place' | 'press' | 'with
 export type AvatarInspect = {
   color: Color
   phase: AvatarPhase
-  kind: MotionKind | null
   t: number
-  sample: number
   target: THREE.Vector3
   pole: THREE.Vector3
   pinch: THREE.Vector3
@@ -42,8 +35,20 @@ export type AvatarInspect = {
   applied: Record<string, number[]>
 }
 
+/** 'hand' draws only the hand and forearm of the player on the side of the camera, for a view through the player's own eyes. */
+export type OwnBody = 'full' | 'hand'
+
+/** How the opponent sits across from your own eyes: bent forward (degrees), closer to the board, looking at which row and sitting how much lower while at rest (board units). */
+export type Across = { lean: number; close: number; gaze: number; low?: number }
+
 export type AvatarController = {
-  playMove: (move: AvatarMove) => void
+  ownBody: (mode: OwnBody, across?: Across | null) => void
+  playMove: (stroke: Stroke) => void
+  /** Both hands go home. */
+  rest: () => void
+  /** The owner of a chosen piece brings the hand to the edge of the board. */
+  wait: (piece: THREE.Object3D | null) => void
+  ready: (color: Color) => boolean
   cue: (cues: AvatarCues) => void
   update: (dt: number, flip: number, orbit: boolean, prepared?: boolean, staged?: boolean) => void
   walls: () => Wall[]
@@ -80,6 +85,7 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
   let wanted = false
   let disposed = false
   let cues: AvatarCues | null = null
+  let body: [OwnBody, (Across | null)?] = ['full']
   const enabled = () => !!environment && getSettings().characters && !disposed
   const drop = () => {
     controller?.dispose()
@@ -93,6 +99,7 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
         loading = false
         if (!enabled()) return c.dispose()
         controller = c
+        c.ownBody(...body)
         if (cues) c.cue(cues)
       })
       .catch((error) => {
@@ -117,11 +124,14 @@ export function avatarSlot(options: Omit<AvatarOptions, 'environment' | 'base'>)
     walls: () => controller?.walls() ?? [],
     inspect: () => controller?.inspect() ?? [],
     swap: (from: THREE.Object3D, to: THREE.Object3D) => controller?.swap(from, to),
-    playMove: (move: AvatarMove) => {
-      if (!controller) return false
-      controller.playMove(move)
-      return true
+    playMove: (stroke: Stroke) => controller?.playMove(stroke),
+    rest: () => controller?.rest(),
+    wait: (piece: THREE.Object3D | null) => controller?.wait(piece),
+    ownBody: (...next: [OwnBody, (Across | null)?]) => {
+      body = next
+      controller?.ownBody(...next)
     },
+    waits: (color: Color) => !!controller?.ready(color),
     cue: (next: AvatarCues) => {
       cues = next
       controller?.cue(next)
@@ -142,25 +152,40 @@ const GOOD = new Set(['!!', '!', '★', '◎'])
 
 export type CueInput = {
   playing: boolean
-  aiTurn: boolean
+  /** A game between two players, which begins and ends with a bow. */
+  formal: boolean
+  /** The last position is shown and the game goes on. */
+  live: boolean
+  winner: Color | 'drawn' | null
   resigned: boolean
+  checked: boolean
   userColor: Color
   toMove: Color
-  fresh: boolean
   gameKey: string
   lastMove?: string
   ply: number
   stamp?: { square: string; text: string } | null
 }
 
-export function avatarCues({ playing, aiTurn, resigned, userColor, toMove, fresh, gameKey, lastMove, ply, stamp }: CueInput): AvatarCues {
-  const opponent = userColor === Color.BLACK ? Color.WHITE : Color.BLACK
+const across = (color: Color) => (color === Color.BLACK ? Color.WHITE : Color.BLACK)
+
+export function avatarCues({ playing, formal, live, winner, resigned, checked, userColor, toMove, gameKey, lastMove, ply, stamp }: CueInput): AvatarCues {
   const good = playing && !!lastMove && !!stamp && GOOD.has(stamp.text) && stamp.square === lastMove.slice(2, 4) && toMove !== userColor
+  const ended = formal && winner !== null
+  const decided = ended && winner !== 'drawn' ? winner : null
   return {
-    thinking: playing && aiTurn ? toMove : null,
+    turn: playing && live && !ended ? toMove : null,
     resigned: playing && resigned ? userColor : null,
-    bowKey: playing && fresh ? gameKey : '',
+    bowKey: ended ? `${gameKey}|end` : formal && !ply ? gameKey : '',
     nodKey: good ? `${ply}|${lastMove}` : '',
-    nodColor: good ? opponent : null,
+    nodColor: good ? across(userColor) : null,
+    moodKey: decided !== null ? `${gameKey}|${decided}` : playing && checked ? `${ply}|check` : '',
+    moods:
+      decided !== null
+        ? [
+            [decided, 'won'],
+            [across(decided), 'lost'],
+          ]
+        : [[toMove, 'check']],
   }
 }

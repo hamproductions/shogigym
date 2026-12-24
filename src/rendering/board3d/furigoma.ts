@@ -5,8 +5,12 @@ import { preparePieceEnvironment } from './materials'
 import { playSound } from '@/appearance/settings'
 import type { SceneState } from './types'
 
-export function createFurigoma3D(state: SceneState, onDone: (faces: boolean[]) => void) {
+const LANDS = 0.9
+const LIES = 1.1
+
+export function createFurigoma3D(state: SceneState, faces: boolean[], onDone: () => void) {
   const group = new THREE.Group()
+  group.userData.board = true
   state.root.add(group)
   playSound('clatter')
   const hidden = state.pieces.children.filter(
@@ -16,7 +20,6 @@ export function createFurigoma3D(state: SceneState, onDone: (faces: boolean[]) =
     mesh.visible = false
   })
   let completed = false
-  const faces = Array.from({ length: 5 }, () => Math.random() < 0.5)
   const bodies: {
     mesh: THREE.Mesh
     velocity: THREE.Vector3
@@ -47,15 +50,27 @@ export function createFurigoma3D(state: SceneState, onDone: (faces: boolean[]) =
   }
   const point = new THREE.Vector3()
   const lowest = (body: (typeof bodies)[number]) => Math.min(...body.corners.map((corner) => point.copy(corner).applyQuaternion(body.mesh.quaternion).y))
+  let clock = 0
+  const lay = (body: (typeof bodies)[number]) => {
+    body.mesh.quaternion.copy(body.target)
+    body.mesh.position.y = -lowest(body)
+    body.settled = true
+  }
   const stepPhysics = (delta: number) => {
     const dt = Math.min(0.05, delta)
+    clock += delta
+    for (const body of bodies) {
+      if (body.settled || clock < LANDS) continue
+      if (clock > LIES) lay(body)
+      else body.mesh.quaternion.slerp(body.target, 1 - Math.exp(-dt * 26))
+    }
     const steps = Math.max(1, Math.ceil(dt * 120))
     const step = dt / steps
     for (let n = 0; n < steps; n++) {
       for (const body of bodies) {
         if (body.settled) continue
         const { mesh, velocity, spin } = body
-        velocity.y -= 12 * step
+        velocity.y -= (clock > LANDS ? 40 : 18) * step
         mesh.position.addScaledVector(velocity, step)
         mesh.rotateX(spin.x * step)
         mesh.rotateY(spin.y * step)
@@ -74,9 +89,7 @@ export function createFurigoma3D(state: SceneState, onDone: (faces: boolean[]) =
             mesh.position.y = -lowest(body)
             velocity.y = 0
             if (mesh.quaternion.angleTo(body.target) < 0.015 && Math.hypot(velocity.x, velocity.z) < 0.03) {
-              mesh.quaternion.copy(body.target)
-              mesh.position.y = -lowest(body)
-              body.settled = true
+              lay(body)
             }
           }
         }
@@ -106,7 +119,7 @@ export function createFurigoma3D(state: SceneState, onDone: (faces: boolean[]) =
     }
     if (!completed && bodies.every((body) => body.settled)) {
       completed = true
-      onDone(faces)
+      onDone()
     }
   }
   return {

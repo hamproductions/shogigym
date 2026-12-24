@@ -1,11 +1,10 @@
 import * as THREE from 'three'
 import { Color } from 'tsshogi'
 import { SNAPSHOT_NAME } from '@/utils/events'
-import { CASUAL_ROOM, ROOM_H, TABLE, TABLE_H, TRADITIONAL_ROOM, ZABUTON, mm } from '@/utils/roomMetrics'
 import { playSound } from '@/appearance/settings'
+import { arena, surface } from './arena'
 import { CASUAL, HALF_D, HALF_W, LEG, THICK } from './dimensions'
 import { layout } from './layout'
-import type { Wall } from '@/rendering/avatars'
 import type { Arena, Body, Dust, SceneState, TableFlip } from './types'
 
 const GRAVITY = 34
@@ -17,48 +16,6 @@ const tmpQ = new THREE.Quaternion()
 const tmpV = new THREE.Vector3()
 const basis = new THREE.Matrix4()
 const axes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]
-
-const block = (x: number, z: number, hx: number, hz: number, top: number) => ({ minX: x - hx, maxX: x + hx, minZ: z - hz, maxZ: z + hz, top })
-
-function arena(): Arena {
-  if (CASUAL) {
-    const top = -THICK
-    const floor = top - TABLE_H
-    const seat = mm(440)
-    const chairs = [1, -1].flatMap((side) => {
-      const cz = side * (TABLE.halfD + seat / 2 - 2)
-      return [block(0, cz, seat / 2, seat / 2, floor + seat + 0.8), block(0, cz + side * (seat / 2 - 0.7), seat / 2, 0.5, floor + seat + mm(420))]
-    })
-    const things = [
-      block(12.2, 8.6, 1.8, 1.8, top + 2.85),
-      block(-12.2, -8.6, 1.8, 1.8, top + 2.85),
-      block(12.4, -7.6, 3.6, 3.6, top + 0.5),
-      block(-12.4, 7.6, 3.9, 3.9, top + 3.4),
-    ]
-    const lamp: Wall = { minX: -mm(200), maxX: mm(200), minZ: -mm(200), maxZ: mm(200), minY: top + mm(560), maxY: floor + ROOM_H }
-    return { floor, boxes: [block(0, 0, TABLE.halfW, TABLE.halfD, top), ...chairs, ...things], ...CASUAL_ROOM, ceil: floor + ROOM_H, walls: [lamp] }
-  }
-  const floor = -THICK - LEG
-  const seats = [1, -1].flatMap((sign) => {
-    const z = sign * (HALF_D + ZABUTON.gap)
-    const tray = { x: sign * 15.5, z: sign * (HALF_D + 10) }
-    return [
-      block(0, z, ZABUTON.w / 2, ZABUTON.d / 2, floor + ZABUTON.h),
-      block(-sign * 13.5, z + sign, 1.7, mm(225), floor + mm(300)),
-      block(tray.x, tray.z, 4.55, 4.55, floor + 0.75),
-      block(tray.x - sign * 1.6, tray.z - sign * 1.2, 2.2, 2.2, floor + 4.1),
-      block(tray.x + sign * 1.8, tray.z + sign * 1.6, 1.15, 1.15, floor + 3.1),
-    ]
-  })
-  const clock = block(-mm(600), 0, mm(150), mm(108), floor + mm(172))
-  return { floor, boxes: [...seats, clock], ...TRADITIONAL_ROOM, ceil: floor + ROOM_H, walls: [] }
-}
-
-function surface(a: Arena, x: number, z: number) {
-  let top = a.floor
-  for (const b of a.boxes) if (x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ) top = Math.max(top, b.top)
-  return top
-}
 
 function footprintSurface(a: Arena, c: THREE.Vector3, e: THREE.Vector3) {
   return Math.max(surface(a, c.x - e.x, c.z - e.z), surface(a, c.x + e.x, c.z - e.z), surface(a, c.x - e.x, c.z + e.z), surface(a, c.x + e.x, c.z + e.z))
@@ -186,11 +143,11 @@ function stepBody(b: Body, f: TableFlip, dt: number, board: { m: THREE.Matrix4; 
   const boardContact = pushOutOfBoard(b, board.m, board.kick, a)
   let { center: c, extent: e } = orient(b)
   for (const k of ['x', 'z'] as const) {
-    const limit = k === 'x' ? a.halfX : a.halfZ
-    const over = Math.abs(c[k]) + e[k] - limit
-    if (over > 0) {
-      b.obj.position[k] -= Math.sign(c[k]) * over
-      b.v[k] = -Math.sign(c[k]) * Math.abs(b.v[k]) * 0.5
+    const [low, high] = k === 'x' ? [a.room.minX, a.room.maxX] : [a.room.minZ, a.room.maxZ]
+    const push = Math.max(0, low - c[k] + e[k]) - Math.max(0, c[k] + e[k] - high)
+    if (push) {
+      b.obj.position[k] += push
+      b.v[k] = Math.sign(push) * Math.abs(b.v[k]) * 0.5
     }
   }
   for (const wall of a.walls) {
@@ -270,10 +227,12 @@ export function startTableFlip(s: SceneState, by: Color = Color.BLACK) {
   const bodies = [...launchPieces(s, way), ...launchStands(s, way)]
   s.pieces.visible = false
   s.marks.visible = false
+  const place = arena()
+  s.check.leave()
   s.flip = {
     start: performance.now(),
     bodies,
-    arena: { ...arena(), walls: s.avatars?.walls() ?? [] },
+    arena: { ...place, walls: [...place.walls, ...(s.avatars?.walls() ?? [])] },
     rig,
     dust,
     slammed: false,
@@ -395,7 +354,7 @@ export function flipCameraOffset(s: SceneState, time: number) {
   const t = (time - f.start) / 1000
   const shake = Math.max(0, 1 - t / 1.1) * 1.3 + (t > SLAM ? 1.1 * Math.exp(-(t - SLAM) * 7) : 0)
   const punch = 0.2 * Math.sin(Math.PI * Math.min(1, t / 0.5)) * (t < 0.5 ? 1 : 0) + (t > SLAM ? 0.12 * Math.exp(-(t - SLAM) * 9) : 0)
-  const target = s.controls ? s.controls.target : new THREE.Vector3()
+  const target = new THREE.Vector3(s.around.now.x, 0, s.around.now.z)
   return target
     .clone()
     .sub(s.camera.position)
@@ -403,10 +362,21 @@ export function flipCameraOffset(s: SceneState, time: number) {
     .add(new THREE.Vector3(random(shake), random(shake), random(shake)))
 }
 
+/** The board's own place, also when the picture fills the whole app. */
+function stagePicture({ renderer: { domElement: whole }, frame }: SceneState) {
+  if (!frame || (frame.w === frame.width && frame.h === frame.height)) return whole
+  const scale = whole.width / frame.width
+  const top = Math.max(0, frame.top - frame.above)
+  const [x, y, w, h] = [frame.left, top, frame.w, frame.top + frame.h + frame.below - top].map((n) => Math.round(n * scale))
+  const picture = Object.assign(document.createElement('canvas'), { width: w, height: h })
+  picture.getContext('2d')!.drawImage(whole, x, y, w, h, 0, 0, w, h)
+  return picture
+}
+
 export function saveSnapshot(s: SceneState, name: string) {
   s.instances.render(s.pieces, () => s.renderer.render(s.scene, s.camera))
   const a = document.createElement('a')
-  a.href = s.renderer.domElement.toDataURL('image/png')
+  a.href = stagePicture(s).toDataURL('image/png')
   a.download = `${name || SNAPSHOT_NAME}.png`
   a.click()
 }

@@ -1,14 +1,15 @@
 import { Color } from 'tsshogi'
 import { STAND_TOP, framing, setStripDepth, standsFor, stripDepth, tableNow } from './dimensions'
 import { NARROW, standSpot, type Stands } from './framing'
+import { SEAT_STAND } from './seatView'
 
-export const layout = { portrait: false, narrow: false, vertical: false }
+export const layout = { portrait: false, narrow: false, vertical: false, seated: false }
 
-export function arrangeStands(w: number, h: number, empty = false) {
-  const { stands, depth } = standsFor(w, h, empty)
-  const next = { portrait: stands !== 'sides', vertical: stands === 'columns', narrow: w < NARROW }
-  const changed =
-    next.portrait !== layout.portrait || next.vertical !== layout.vertical || next.narrow !== layout.narrow || Math.abs(depth - stripDepth()) > 0.005
+/** From the seat the stands are beside the board on every screen. */
+export function arrangeStands(w: number, h: number, { empty = false, seated = false } = {}) {
+  const { stands, depth } = seated ? { stands: 'columns' as const, depth: SEAT_STAND } : standsFor(w, h, empty)
+  const next = { portrait: stands !== 'sides', vertical: stands === 'columns', narrow: w < NARROW, seated }
+  const changed = (Object.keys(next) as (keyof typeof next)[]).some((key) => next[key] !== layout[key]) || Math.abs(depth - stripDepth()) > 0.005
   Object.assign(layout, next)
   setStripDepth(depth)
   return { stands, changed }

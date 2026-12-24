@@ -1,6 +1,4 @@
-import type * as THREE from 'three'
-
-type Resource = THREE.Texture | THREE.BufferGeometry
+export type Resource = { dispose: () => void }
 const ownership = new WeakMap<Resource, { users: number; cached: boolean }>()
 
 function entry(resource: Resource) {

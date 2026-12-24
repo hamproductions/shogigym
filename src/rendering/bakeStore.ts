@@ -1,3 +1,4 @@
+import { whenSettled } from '@/utils/settled'
 import type { Baked } from './sprites'
 
 type Entry = { baked: Baked; at: number }
@@ -25,6 +26,21 @@ async function withStore<T>(mode: IDBTransactionMode, action: (store: IDBObjectS
     db.close()
   }
 }
+
+async function dropOldBakes() {
+  try {
+    const latest = localStorage.getItem(LATEST)
+    if (!latest || latest.startsWith(`${__RENDER_VERSION__}|`)) return
+    await withStore('readwrite', async (store) => {
+      for (const known of await settled(store.getAllKeys())) if (!String(known).startsWith(`${__RENDER_VERSION__}|`)) store.delete(known)
+    })
+    if (localStorage.getItem(LATEST) === latest) localStorage.removeItem(LATEST)
+  } catch (error) {
+    console.warn('old pieces not removed', error)
+  }
+}
+
+if (enabled) whenSettled(() => void dropOldBakes())
 
 export function storedBake(key: string) {
   const id = versioned(key)

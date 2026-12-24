@@ -28,7 +28,7 @@ function loadPieces(file: string) {
       if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`)
       return response.json() as Promise<Record<string, string>>
     })
-    .then((images) => new Map(Object.entries(images)))
+    .then((images) => new Map(Object.entries(images).map(([key, image]) => [key, images[image] ?? image])))
     .catch((error: unknown) => {
       files.delete(file)
       throw error

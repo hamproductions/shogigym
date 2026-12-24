@@ -31,9 +31,11 @@ export function cameraFitFor(
 export function zoneReporter(s: SceneState, latest: Latest) {
   return projectedZoneReporter({
     renderer: s.renderer,
+    stage: s.stage,
     camera: s.camera,
+    lens: 9,
     onZones: () => latest.current.onZones,
-    ready: () => !s.flip && Math.abs((latest.current.flipped ? Math.PI : 0) - s.root.rotation.y) <= 0.002,
+    ready: () => !s.flip && !s.glide && !s.around.busy && Math.abs((latest.current.flipped ? Math.PI : 0) - s.root.rotation.y) <= 0.002,
     sideRoom: () => latest.current.sideRoom ?? 0,
     inputs: () => [...s.board.matrixWorld.elements, ...s.stands.flatMap(({ stand }) => stand.matrixWorld.elements)],
     fits: sideStandsFit,
@@ -52,7 +54,11 @@ export function zoneReporter(s: SceneState, latest: Latest) {
 
 type ZoneProjection = {
   renderer: THREE.WebGLRenderer
+  /** The board's own place, when the picture is larger than that. */
+  stage?: HTMLElement
   camera: THREE.PerspectiveCamera
+  /** The lens from above, when the camera has others. */
+  lens?: number
   onZones: () => ((zones: StandZones | null) => void) | undefined
   ready: () => boolean
   sideRoom: () => number
@@ -69,6 +75,7 @@ export function projectedZoneReporter(options: ZoneProjection) {
   let previous: number[] = []
   let previousCallback: ReturnType<ZoneProjection['onZones']>
   const camera = options.camera.clone()
+  camera.clearViewOffset()
   const box = (b: THREE.Box3, w: number, h: number) => {
     const xs: number[] = []
     const ys: number[] = []
@@ -90,13 +97,14 @@ export function projectedZoneReporter(options: ZoneProjection) {
     }
     if (!options.ready()) return
     const canvas = options.renderer.domElement
-    const shell = canvas.closest('.app-shell')
+    const stage = options.stage ?? canvas
+    const shell = stage.closest('.app-shell')
     const docked = shell && !shell.matches('[data-zoned], [data-panel-hidden], [data-fs]') ? shell.querySelector<HTMLElement>(':scope > .app-panel') : null
-    const w = canvas.clientWidth + (docked?.offsetWidth ?? 0)
-    const h = canvas.clientHeight
+    const w = stage.clientWidth + (docked?.offsetWidth ?? 0)
+    const h = stage.clientHeight
     if (!w || !h) return
-    const rect = canvas.getBoundingClientRect()
-    const scene = canvas.closest('.app-board-scene')
+    const rect = stage.getBoundingClientRect()
+    const scene = stage.closest('.app-board-scene')
     const captions = Array.from(scene?.querySelectorAll<HTMLElement>('.app-plate.top, .app-board-caption') ?? [])
       .map((element) => element.getBoundingClientRect())
       .filter((bounds) => bounds.width && bounds.height)
@@ -122,7 +130,7 @@ export function projectedZoneReporter(options: ZoneProjection) {
       return
     }
     camera.aspect = w / h
-    camera.fov = options.camera.fov
+    camera.fov = options.lens ?? options.camera.fov
     const distance = options.fit(camera.aspect, options.sideRoom(), w < 560) / (2 * Math.tan((camera.fov * Math.PI) / 360))
     camera.position.set(0, distance, distance * 0.02)
     camera.lookAt(0, 0, 0)
@@ -144,16 +152,17 @@ export function projectedZoneReporter(options: ZoneProjection) {
       over: { left: rect.left + bd.r + gap, top: rect.top + bottom.t - gap - H, width: W, height: H },
     }
     type Space = { left: number; right: number; top: number; bottom: number }
-    const freeSpaces = (projection: THREE.Camera, extra: Space[]): [Space | undefined, Space | undefined] => {
+    type Picture = { left: number; top: number; width: number; height: number }
+    const freeSpaces = (projection: THREE.Camera, picture: Picture, extra: Space[]): [Space | undefined, Space | undefined] => {
       const obstacles: Space[] = options.obstacles().map((bounds) => {
         const points = [bounds.min.x, bounds.max.x].flatMap((x) =>
           [bounds.min.y, bounds.max.y].flatMap((y) => [bounds.min.z, bounds.max.z].map((z) => new THREE.Vector3(x, y, z).project(projection))),
         )
         return {
-          left: rect.left + Math.min(...points.map((p) => ((p.x + 1) / 2) * w)),
-          right: rect.left + Math.max(...points.map((p) => ((p.x + 1) / 2) * w)),
-          top: rect.top + Math.min(...points.map((p) => ((1 - p.y) / 2) * h)),
-          bottom: rect.top + Math.max(...points.map((p) => ((1 - p.y) / 2) * h)),
+          left: picture.left + Math.min(...points.map((p) => ((p.x + 1) / 2) * picture.width)),
+          right: picture.left + Math.max(...points.map((p) => ((p.x + 1) / 2) * picture.width)),
+          top: picture.top + Math.min(...points.map((p) => ((1 - p.y) / 2) * picture.height)),
+          bottom: picture.top + Math.max(...points.map((p) => ((1 - p.y) / 2) * picture.height)),
         }
       })
       obstacles.push(...extra)
@@ -183,12 +192,13 @@ export function projectedZoneReporter(options: ZoneProjection) {
     }
     if (zones.floatingAvailable) {
       // Eligibility comes from the fixed top-down full-canvas projection so it reads the same docked or floating.
-      const fallback = freeSpaces(camera, [])
+      const fallback = freeSpaces(camera, { left: rect.left, top: rect.top, width: w, height: h }, [])
       zones.floatingAvailable = !!fallback[0] && !!fallback[1]
       if (zones.floatingAvailable && !docked) {
         // Placement follows the live camera and captions; fall back to the eligibility space if that leaves nothing.
         const placed = freeSpaces(
           options.camera,
+          canvas.getBoundingClientRect(),
           captions.map(({ left, right, top, bottom }) => ({ left, right, top, bottom })),
         )
         ;[zones.under, zones.over].forEach((zone, index) => {

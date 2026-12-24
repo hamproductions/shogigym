@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { Color, type ImmutablePosition, type PieceType } from 'tsshogi'
+import { isNamed } from '@/rendering/namedCheck'
 import { hasLegalMove } from '@/utils/shogi'
 import { playSound } from '@/appearance/settings'
 import { squareX, squareZ } from './dimensions'
@@ -13,11 +14,18 @@ export type PowerMove = {
   capture?: { type: PieceType; color: Color } | null
   check?: PowerSquare | null
   mate?: boolean
+  sfen?: string
   promoted?: boolean
   delay?: number
   carried?: boolean
 }
-export type PowerContext = { scene: THREE.Scene; root: THREE.Object3D; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer }
+export type PowerContext = {
+  scene: THREE.Scene
+  root: THREE.Object3D
+  camera: THREE.PerspectiveCamera
+  renderer: THREE.WebGLRenderer
+  lens?: { shift: number }
+}
 export type Power = {
   onMove: (move: PowerMove) => void
   update: (dt: number) => void
@@ -77,6 +85,7 @@ export function moveEvent(prev: ImmutablePosition, position: ImmutablePosition, 
     capture: victim ? { type: victim.type, color: victim.color } : null,
     check: king ?? null,
     mate: !!king && !hasLegalMove(position),
+    sfen: position.sfen,
     promoted: move.promote,
   }
 }
@@ -595,7 +604,7 @@ export function createPower(ctx: PowerContext): Power {
           material.opacity = 1 - clamp01((u - hold) / 0.45)
         }
         mesh.scale.set(h * 2 * s, h * s, 1)
-        mesh.position.set(0, tan * lift, -1)
+        mesh.position.set(0, tan * (lift + 2 * (ctx.lens?.shift ?? 0)), -1)
         mesh.rotation.z = tilt
       },
       { real: true, done: () => (hud.remove(mesh), material.dispose()) },
@@ -635,7 +644,7 @@ export function createPower(ctx: PowerContext): Power {
     playSound('thump')
   }
 
-  const checkFx = (from: THREE.Vector3, king: THREE.Vector3, quiet: boolean) => {
+  const checkFx = (from: THREE.Vector3, king: THREE.Vector3, quiet: boolean, named: boolean) => {
     const state = { stop: false }
     check = state
     const a = from.clone().setY(0.38)
@@ -680,7 +689,7 @@ export function createPower(ctx: PowerContext): Power {
       },
     )
     if (!quiet) {
-      stamp('王手', 1.1, 0.36, king)
+      if (!named) stamp('王手', 1.1, 0.36, king)
       shake(0.25)
       playSound('heartbeat')
     }
@@ -763,7 +772,7 @@ export function createPower(ctx: PowerContext): Power {
     if (move.capture) captureImpact(at, move)
     if (move.check) {
       const king = local(move.check)
-      checkFx(at, king, !!move.mate)
+      checkFx(at, king, !!move.mate, isNamed(move.sfen))
       if (move.mate) finale(king)
     }
   }
@@ -861,11 +870,14 @@ export function createPower(ctx: PowerContext): Power {
     camera.position.addScaledVector(right, s * (Math.sin(n * 1.1) + Math.sin(n * 2.3 + 1)) * 0.5)
     camera.position.addScaledVector(up, s * (Math.sin(n * 1.7 + 2) + Math.sin(n * 2.9)) * 0.5)
     camera.updateMatrixWorld()
-    const tan = Math.tan((camera.fov * Math.PI) / 360)
+    const { elements } = camera.projectionMatrix
     hud.position.copy(camera.position)
     hud.quaternion.copy(camera.quaternion)
     hud.scale.setScalar(Math.min(camera.near * 1.5 + 0.02, camera.far * 0.5))
-    for (const m of [vignette, flash, invert]) m.scale.set(tan * camera.aspect * 2.2, tan * 2.2, 1)
+    for (const m of [vignette, flash, invert]) {
+      m.position.set(elements[8] / elements[0], elements[9] / elements[5], -1)
+      m.scale.set(2.2 / elements[0], 2.2 / elements[5], 1)
+    }
     hud.updateMatrixWorld()
     return restore
   }

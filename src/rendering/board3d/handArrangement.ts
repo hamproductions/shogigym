@@ -236,7 +236,8 @@ export function handArrangement(position: ImmutablePosition, color: Color): { sp
   }
   if (layout.portrait) {
     const types = [...BIG, PieceType.PAWN].filter((t) => hand.count(t) > 0)
-    const along = (i: number) => sign * (stripLength() / 2 - 0.6 - i * 1.02)
+    const step = layout.seated ? (stripLength() - 1.2) / 6 : 1.02
+    const along = (i: number) => sign * (stripLength() / 2 - 0.6 - i * step)
     return {
       mode: 'strip',
       spots: types.map((type, i) => ({

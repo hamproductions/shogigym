@@ -5,9 +5,9 @@ export type CheckLine = { from: Square; steps: Square[]; leap: boolean }
 export type CheckScene = { king: Square; lines: CheckLine[] }
 export type Spot = { x: number; z: number }
 
-export const WORD = { halfW: 1.62, halfD: 0.62 }
+export const WORD = { halfW: 2.05, halfD: 0.72 }
 
-const LANES = [-2.8, -2, -1, 0, 1, 2, 2.8]
+const LANES = [-2.4, -1.5, -0.5, 0, 0.5, 1.5, 2.4]
 const ROWS = Array.from({ length: 17 }, (_, i) => (i - 8) / 2)
 
 function stepsBetween(from: Square, to: Square) {
