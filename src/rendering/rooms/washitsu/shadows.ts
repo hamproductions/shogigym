@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { STAND, STAND_SLAB } from '@/rendering/board3d/dimensions'
+import type { Footprint } from '@/rendering/board3d/furniture'
 import { UNIT } from '../kit'
 import type { Block } from '../material'
 
@@ -21,16 +21,15 @@ export function movingShadows(root: THREE.Group, floorY: number): Block[] {
   const blocks: Block[] = []
   for (const child of root.children) {
     if (!child.visible) continue
-    const mesh = child as THREE.Mesh<THREE.BoxGeometry>
-    const height = mesh.geometry?.parameters?.height
-    if (child.userData.armCollider && height !== undefined && Math.abs(height - STAND_SLAB) < 1e-4)
+    const footprint = child.userData.footprint as Footprint | undefined
+    if (footprint && child.scale.x)
       blocks.push({
-        at: [child.position.x / UNIT, (child.position.y - floorY) / UNIT, child.position.z / UNIT],
-        half: [(child.scale.x * STAND) / 2 / UNIT, (child.scale.y * STAND_SLAB) / 2 / UNIT, (child.scale.z * STAND) / 2 / UNIT],
+        at: [child.position.x / UNIT, (child.position.y + footprint.y - floorY) / UNIT, child.position.z / UNIT],
+        half: footprint.half.map((n) => (n * child.scale.x) / UNIT) as Footprint['half'],
         strength: 0.75,
       })
     else if (child.type === 'Group' && isCharacter(child))
-      blocks.push({ at: [child.position.x / UNIT, 0.24, child.position.z / UNIT], half: [0.16, 0.24, 0.19], round: 0.06, strength: 0.7 })
+      blocks.push({ at: [child.position.x / UNIT, 0.36, child.position.z / UNIT], half: [0.16, 0.36, 0.19], round: 0.06, strength: 0.85 })
   }
   return blocks
 }

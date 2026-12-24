@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { nightTable } from '@/rendering/board3d/furniture/nightTable'
+import { ON_TABLE, pieceBox } from '@/rendering/board3d/furniture/pieceBox'
 import { ramp, rise, type Kit, type P3 } from '../kit'
 import { CHAIR, H, LAMP, LAMP_R, LOOK, TABLE } from './looks'
 
@@ -13,55 +15,8 @@ export const THINGS = {
 export const CUP = 0.074
 
 export function table(kit: Kit) {
-  const { w, d, top, thick } = TABLE
-  const round = thick / 2
-  const boards = 3
-  const run = (2 * (d - round)) / boards
-  for (let k = 0; k < boards; k++) {
-    const z0 = -d + round + k * run
-    const shift: P3 = [k * 0.37 + 0.11, 0, k * 0.73 + 0.2]
-    kit.within(new THREE.Matrix4().makeTranslation(-shift[0], 0, -shift[2]), () =>
-      kit.box('table', LOOK.table, [-w + shift[0], top - thick, z0 + shift[2]], [w + shift[0], top, z0 + run + shift[2]], {
-        bevel: 0.0012,
-        shade: [1, 0.93, 1.05][k],
-      }),
-    )
-  }
-  for (const s of [-1, 1])
-    kit.add(
-      'table',
-      new THREE.CylinderGeometry(round, round, 2 * w, 10, 1, false, 0, Math.PI)
-        .rotateZ(Math.PI / 2)
-        .rotateX((s * Math.PI) / 2)
-        .translate(0, top - round, s * (d - round)),
-      LOOK.table,
-      { shade: s > 0 ? 1.05 : 1 },
-    )
-  const leg = 0.05
-  const inset = 0.06
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) {
-      const x = sx * (w - inset - leg / 2)
-      const z = sz * (d - inset - leg / 2)
-      kit.box('table', LOOK.tableLeg, [x - leg / 2, 0, z - leg / 2], [x + leg / 2, top - thick, z + leg / 2], {
-        bevel: 0.006,
-        grain: 'y',
-        ao: rise(0, 0.1, 0.7),
-      })
-    }
-  const drop = top - thick - 0.075
-  for (const sz of [-1, 1])
-    kit.box('table', LOOK.tableLeg, [-w + inset + leg, drop, sz * (d - inset - 0.012) - 0.01], [w - inset - leg, top - thick, sz * (d - inset - 0.012) + 0.01])
-  for (const sx of [-1, 1])
-    kit.box(
-      'table',
-      LOOK.tableLeg,
-      [sx * (w - inset - 0.012) - 0.01, drop, -d + inset + leg],
-      [sx * (w - inset - 0.012) + 0.01, top - thick, d - inset - leg],
-      {
-        grain: 'z',
-      },
-    )
+  nightTable(kit, TABLE, { top: LOOK.table, leg: LOOK.tableLeg })
+  pieceBox(kit, 'table', ON_TABLE, TABLE.top, 0.1)
 }
 
 export function chairs(kit: Kit) {
@@ -156,7 +111,7 @@ function yunomi(kit: Kit, x: number, z: number) {
   const y = TABLE.top
   kit.lathe(
     'table',
-    LOOK.lacquer,
+    { ...LOOK.lacquer, size: 0.7 },
     [
       [0.0001, 0],
       [0.045, 0],

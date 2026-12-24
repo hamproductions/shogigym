@@ -1,9 +1,10 @@
 import * as THREE from 'three'
+import { BOX_HALF, ON_TABLE } from '@/rendering/board3d/furniture/pieceBox'
 import type { RoomDims } from '@/rendering/roomFloor'
 import type { TileSet } from './assets'
 import { eachRender, liveBlocks, startRoom, type RoomHandle } from './build'
 import { clearOfBoard, cutaway } from './cutaway'
-import { UNIT, type P3 } from './kit'
+import { UNIT, type Kit, type P3 } from './kit'
 import type { Block, Lighting } from './material'
 import { movingShadows } from './washitsu/shadows'
 import { ceiling, doorway, floor, step, walls, windowWall } from './yoru/arch'
@@ -27,7 +28,7 @@ const block = (at: P3, half: P3, more: Partial<Block> = {}): Block => ({ at: tur
 const LIGHT: Lighting<NightTile> = {
   indoor: [0xb09a84, 0x80603f],
   outdoor: [0x5a78c8, 0x1c2848],
-  ambient: [0.1, 0.6],
+  ambient: [0.14, 0.6],
   room: [
     [-B, 0, -A],
     [B, H, A],
@@ -49,6 +50,7 @@ const LIGHT: Lighting<NightTile> = {
     ...THINGS.cups.map(([x, z]) => block([x, TABLE.top + 0.035, z], [0.028, 0.04, 0.028], { round: 0.026 })),
     block([THINGS.bowl[0], TABLE.top + 0.03, THINGS.bowl[1]], [0.05, 0.035, 0.05], { round: 0.045 }),
     block([THINGS.plate[0], TABLE.top + 0.006, THINGS.plate[1]], [0.07, 0.008, 0.045], { round: 0.006 }),
+    block([ON_TABLE[0], TABLE.top + BOX_HALF[1], ON_TABLE[1]], BOX_HALF),
     block([0, CHAIR.seat / 2, CHAIR.z], [0.2, CHAIR.seat / 2, 0.2], { strength: 0.55 }),
     block([0, CHAIR.seat / 2, -CHAIR.z], [0.2, CHAIR.seat / 2, 0.2], { strength: 0.55 }),
     block([(STEP.x - A) / 2, STEP.y / 2, (STEP.z - B) / 2], [(STEP.x + A) / 2, STEP.y / 2, (STEP.z + B) / 2]),
@@ -73,34 +75,32 @@ const LIGHT: Lighting<NightTile> = {
   sheen: { tatami: 0.3, cloth: 0.1, wood: 0.1, wood2: 0.1, oak: 0.14 },
 }
 
+const PARTS = [floor, step, walls, windowWall, doorway, ceiling, table, chairs, tableThings, pendant, tansu, andon, cat]
+
 export function buildRoom(root: THREE.Group, dims: RoomDims): RoomHandle {
   const floorY = -dims.thick - TABLE.top * UNIT
   const a = A * UNIT
   const b = B * UNIT
   const ceil = floorY + H * UNIT
   let frame: ReturnType<typeof shelfWall> | null = null
+  let sky: THREE.Mesh | null = null
+  let print: THREE.Mesh | null = null
+  const shelf = (kit: Kit) => {
+    frame = shelfWall(kit)
+  }
   return startRoom(
     root,
     floorY,
     LIGHT,
-    (kit) =>
-      kit.within(TURN, () => {
-        floor(kit)
-        step(kit)
-        walls(kit)
-        windowWall(kit)
-        doorway(kit)
-        ceiling(kit)
-        table(kit)
-        chairs(kit)
-        tableThings(kit)
-        pendant(kit)
-        tansu(kit)
-        andon(kit)
-        cat(kit)
-        frame = shelfWall(kit)
-        town(kit)
+    [
+      ...[...PARTS, shelf, ...town()].map((part) => (kit: Kit) => kit.within(TURN, () => part(kit))),
+      ...backdrop((mesh) => {
+        sky = mesh
       }),
+      () => {
+        if (frame) print = picture(frame.at, frame.wide, frame.tall)
+      },
+    ],
     ({ groups, holder, material, life }) => {
       holder.rotation.y = Math.PI / 2
       const hidden = [dims.floor, root.getObjectByName('casual-table')].filter((object): object is THREE.Object3D => !!object?.visible)
@@ -108,13 +108,12 @@ export function buildRoom(root: THREE.Group, dims: RoomDims): RoomHandle {
       liveBlocks(root, material, LIGHT.blocks.length, () =>
         movingShadows(root, floorY).map(({ at, half, ...rest }) => ({ at: turned(at), half: swapped(half), ...rest })),
       )
-      const sky = backdrop()
       const vapour = steam(
         THINGS.cups.map(([x, z]) => [x, TABLE.top + CUP - 0.012, z]),
         life,
       )
-      const print = frame ? picture(frame.at, frame.wide, frame.tall) : null
-      holder.add(sky, vapour)
+      holder.add(vapour)
+      if (sky) holder.add(sky)
       if (print) (groups.nx ?? holder).add(print)
       const sleeper = groups.cat
       const pivot = new THREE.Vector3(...turned([CAT[0], CAT[1] + 0.07, CAT[2]])).multiplyScalar(UNIT)

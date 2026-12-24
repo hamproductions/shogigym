@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { rise, type Kit, type Look } from '../kit'
+import { ramp, rise, type Kit, type Look } from '../kit'
 import { A, B, DECK, H, KAMOI, LOOK, POST, STEP, WINDOW } from './looks'
 
 const WALL = 0.06
@@ -136,9 +136,17 @@ export function ceiling(kit: Kit) {
 export function doorway(kit: Kit) {
   const g = 'pz'
   const { x0, x1 } = DOOR
-  kit.box(g, LOOK.dark, [x0 - 0.2, 0, B + 0.8], [x1 + 0.2, H, B + 0.82])
-  for (const x of [x0 - 0.02, x1]) kit.box(g, LOOK.dark, [x, 0, B + WALL], [x + 0.02, H, B + 0.8])
-  kit.box(g, LOOK.floor, [x0, -0.02, B], [x1, 0, B + 0.8], { grain: 'z', shade: 0.6 })
+  const lit = (p: THREE.Vector3, _: THREE.Vector3, tint: THREE.Color) =>
+    tint.multiplyScalar(0.06 + 0.94 * Math.exp(-(((p.x - x0 - 0.1) / 0.55) ** 2) - ((p.y - 0.75) / 0.7) ** 2) * ramp(p.z, B, B + 0.8))
+  const back = new THREE.PlaneGeometry(x1 - x0 + 0.4, H, 14, 20).rotateY(Math.PI).translate((x0 + x1) / 2, H / 2, B + 0.8)
+  kit.add(g, back, LOOK.hall, { paint: lit })
+  kit.box(g, LOOK.post, [x0 - 0.2, 0, B + 0.785], [x1 + 0.2, 0.07, B + 0.8])
+  for (const [x, turn] of [
+    [x0, Math.PI / 2],
+    [x1, -Math.PI / 2],
+  ])
+    kit.add(g, new THREE.PlaneGeometry(0.8 - WALL, H, 8, 20).rotateY(turn).translate(x, H / 2, B + (0.8 + WALL) / 2), LOOK.hall, { paint: lit })
+  kit.box(g, { ...LOOK.floor, glow: 0.1 }, [x0, -0.02, B], [x1, 0, B + 0.8], { grain: 'z' })
   kit.box(g, LOOK.kamachi, [x0 - 0.04, 1.925, B - 0.035], [x1 + 0.04, 1.945, B - 0.015], { bevel: 0.006 })
   const strips = 3
   const w = (x1 - x0 - 0.04) / strips

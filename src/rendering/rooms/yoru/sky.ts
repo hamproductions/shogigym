@@ -44,7 +44,7 @@ function along(stops: [number, number, number, number][], at: number, out: numbe
   for (let c = 0; c < 3; c++) out[c] = a[c + 1] + (b[c + 1] - a[c + 1]) * s
 }
 
-function draw(size: number) {
+function painter(size: number) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d')!
@@ -55,7 +55,7 @@ function draw(size: number) {
   const warm = [0, 0, 0]
   let seed = 91
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  for (let y = 0; y < size; y++) {
+  const line = (y: number) => {
     const theta = (TOP + ((y + 0.5) / size) * SPAN) * DEG
     for (let x = 0; x < size; x++) {
       const phi = ((x + 0.5) / size) * 2 * Math.PI
@@ -77,11 +77,26 @@ function draw(size: number) {
       image.data[i + 3] = 255
     }
   }
-  ctx.putImageData(image, 0, 0)
-  return canvas
+  const band = (from: number, to: number) => {
+    for (let y = from; y < to; y++) line(y)
+    ctx.putImageData(image, 0, 0, 0, from, size, to - from)
+  }
+  return { canvas, band }
 }
 
-export function backdrop() {
+export function backdrop(done: (mesh: THREE.Mesh) => void, size = 512, bands = 4) {
+  const high = size / bands
+  let paint: ReturnType<typeof painter>
+  return [
+    () => {
+      paint = painter(size)
+    },
+    ...Array.from({ length: bands }, (_, k) => () => paint.band(k * high, (k + 1) * high)),
+    () => done(dome(paint.canvas)),
+  ]
+}
+
+function dome(canvas: HTMLCanvasElement) {
   const radius = SKY.r * UNIT
   const band = new THREE.SphereGeometry(radius, 64, 24, 0, 2 * Math.PI, TOP * DEG, SPAN * DEG)
   const caps = [
@@ -92,7 +107,7 @@ export function backdrop() {
     const uv = cap.getAttribute('uv') as THREE.BufferAttribute
     for (let i = 0; i < uv.count; i++) uv.setY(i, k ? 0.001 : 0.999)
   })
-  const map = new THREE.CanvasTexture(draw(512))
+  const map = new THREE.CanvasTexture(canvas)
   map.colorSpace = THREE.SRGBColorSpace
   map.wrapS = THREE.RepeatWrapping
   map.generateMipmaps = false

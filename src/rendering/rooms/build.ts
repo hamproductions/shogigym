@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { WOOD } from '@/rendering/board3d/furniture/wood'
 import { texturesOf } from '@/rendering/board3d/uploads'
 import { TILES, roomTextures, type TileSet } from './assets'
 import { Kit } from './kit'
@@ -35,9 +36,17 @@ export function liveBlocks(root: THREE.Group, material: THREE.ShaderMaterial, fi
   })
 }
 
+/** The room counts as complete when everything it waits for is there. */
+export function waitFor(root: THREE.Object3D, thing: Promise<unknown>) {
+  const { userData } = root
+  userData.waits = (userData.waits ?? 0) + 1
+  const done = () => void userData.waits--
+  thing.then(done, done)
+}
+
 const rest = () => new Promise<void>((resolve) => window.setTimeout(resolve, 0))
 
-const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
 
 function breathe(root: THREE.Group, life: { value: number }, awake = 9000) {
   const last = new THREE.Matrix4()
@@ -57,10 +66,34 @@ function breathe(root: THREE.Group, life: { value: number }, awake = 9000) {
     const dt = Math.min(0.1, (time - before) / 1000)
     if (dt < 0.045) return
     before = time
-    if (!flat && !document.hidden && time - moved < awake) life.value += dt
+    if (!flat && !motion?.matches && !document.hidden && time - moved < awake) life.value += dt
   }
-  if (!still()) frame = requestAnimationFrame(tick)
+  frame = requestAnimationFrame(tick)
   return () => cancelAnimationFrame(frame)
+}
+
+export type Mood = { tint: number; power: number }
+
+function setMood(root: THREE.Group, { tint, power }: Mood) {
+  const kept: [THREE.Light, THREE.Color, number][] = []
+  const shade = new THREE.Color(tint)
+  const wood = new Set<THREE.MeshPhysicalMaterial>()
+  ;(root.parent ?? root).traverse((object) => {
+    const { material } = object as THREE.Mesh
+    for (const one of [material ?? []].flat()) if (one.name === WOOD) wood.add(one as THREE.MeshPhysicalMaterial)
+    if (!(object instanceof THREE.Light)) return
+    kept.push([object, object.color.clone(), object.intensity])
+    object.color.multiply(shade)
+    object.intensity *= power
+  })
+  for (const material of wood) material.color.set(0xffffff).lerp(shade, 0.32)
+  return () => {
+    for (const [light, color, intensity] of kept) {
+      light.color.copy(color)
+      light.intensity = intensity
+    }
+    for (const material of wood) material.color.set(0xffffff)
+  }
 }
 
 function free(things: THREE.Object3D[]) {
@@ -82,57 +115,79 @@ export function startRoom(
   model: ((kit: Kit) => void) | ((kit: Kit) => void)[],
   ready: (built: Built) => (() => void) | void,
   tiles: TileSet = TILES,
+  mood?: Mood,
 ): RoomHandle {
   let disposed = false
   let release = () => {}
   const asked = performance.now()
   const names = [...tiles.fine, ...tiles.coarse]
   const kit = new Kit(Object.fromEntries(names.map((name, index) => [name, index])))
-  const modelled = (async () => {
+  const drawing = roomTextures(tiles)
+  const dispose = () => {
+    if (disposed) return
+    disposed = true
+    drawing.cancel()
+    release()
+  }
+  const modelled = async () => {
     for (const step of [model].flat()) {
       if (disposed) return
       step(kit)
       await rest()
     }
-  })()
-  Promise.all([roomTextures(tiles), modelled]).then(
-    async ([textures]) => {
-      if (disposed) return textures.dispose()
-      const drawn = performance.now()
-      const life = { value: 0 }
-      const holder = new THREE.Group()
-      holder.position.y = floorY
-      const material = roomMaterial(textures, lighting, life, names)
-      const groups = await kit.meshesInTurns(material, rest)
-      if (disposed) return textures.dispose()
-      const [first, ...later] = Object.values(groups)
-      const before = new Set(root.children)
-      holder.add(first)
-      root.add(holder)
-      const sleep = breathe(root, life)
+  }
+  const furnish = (groups: Record<string, THREE.Mesh>, textures: Awaited<typeof drawing.textures>, material: THREE.ShaderMaterial, life: { value: number }) => {
+    const holder = new THREE.Group()
+    holder.position.y = floorY
+    const [first, ...later] = Object.values(groups)
+    const before = root.children.map((child) => ({ child, shown: child.visible }))
+    const undo: (() => void)[] = []
+    release = () => undo.forEach((run) => run())
+    holder.add(first)
+    root.add(holder)
+    try {
+      undo.push(breathe(root, life))
       const leave = ready({ groups, holder, life, material })
-      const added = root.children.filter((child) => !before.has(child))
-      release = () => {
-        sleep()
-        leave?.()
+      if (leave) undo.push(leave)
+      if (mood) undo.push(setMood(root, mood))
+    } finally {
+      const added = root.children.filter((child) => !before.some((old) => old.child === child))
+      const hidden = before.filter(({ child, shown }) => shown && !child.visible)
+      undo.push(() => {
+        for (const { child } of hidden) child.visible = true
         free([...added, ...later])
         textures.dispose()
-      }
-      for (const mesh of later) {
-        await new Promise(requestAnimationFrame)
-        if (disposed) return
-        holder.add(mesh)
-      }
-      const triangles = Object.values(groups).reduce((sum, mesh) => sum + mesh.geometry.getAttribute('position').count / 3, 0)
-      performance.mark('room-ready', { detail: { tiles: drawn - asked, model: performance.now() - drawn, triangles, meshes: Object.keys(groups).length } })
-    },
-    (error) => console.warn('room not built', error),
-  )
-  const dispose = () => {
-    if (disposed) return
-    disposed = true
-    release()
+      })
+    }
+    return { holder, later }
   }
+  const build = async () => {
+    const [textures] = await Promise.all([drawing.textures, modelled()])
+    if (disposed) return textures.dispose()
+    release = () => textures.dispose()
+    const drawn = performance.now()
+    const life = { value: 0 }
+    const material = roomMaterial(textures, lighting, life, names)
+    const groups = await kit.meshesInTurns(material, rest)
+    if (disposed) return
+    const { holder, later } = furnish(groups, textures, material, life)
+    for (const mesh of later) {
+      await new Promise(requestAnimationFrame)
+      if (disposed) return
+      holder.add(mesh)
+    }
+    const triangles = Object.values(groups).reduce((sum, mesh) => sum + mesh.geometry.getAttribute('position').count / 3, 0)
+    performance.mark('room-ready', { detail: { tiles: drawn - asked, model: performance.now() - drawn, triangles, meshes: Object.keys(groups).length } })
+  }
+  waitFor(
+    root,
+    build().catch((error: unknown) => {
+      if (disposed) return
+      console.warn('room not built', error)
+      dispose()
+      root.userData.roomFailed?.()
+    }),
+  )
   root.addEventListener('removed', dispose)
   return { dispose }
 }

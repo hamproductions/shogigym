@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { armRest, clockTable } from '@/rendering/board3d/furniture/joinery'
+import { BESIDE_BOARD, pieceBox } from '@/rendering/board3d/furniture/pieceBox'
 import { ramp, rise, type Kit, type P3 } from '../kit'
 import { ikebana, scroll, shelfThings } from './alcoveThings'
 import { LOOK, SEAT } from './looks'
@@ -78,22 +80,6 @@ function zabuton(kit: Kit, sign: number) {
         const end = start.clone().addScaledVector(out, 0.038).add(sway).setY(0.002)
         kit.tube('items', LOOK.tassel, [start.toArray(), mid.toArray(), end.toArray()], 0.0022, { sides: 5, taper: 0.0012 })
       }
-}
-
-function kyosoku(kit: Kit, sign: number) {
-  const x = -sign * 0.475
-  const z = sign * 0.72
-  kit.box('items', LOOK.kyosoku, [x - 0.0625, 0.2475, z - 0.225], [x + 0.0625, 0.31, z + 0.225], { bevel: 0.022, grain: 'z' })
-  kit.box('items', LOOK.kyosokuWood, [x - 0.05, 0.236, z - 0.2], [x + 0.05, 0.25, z + 0.2], { bevel: 0.003, grain: 'z' })
-  for (const e of [-1, 1]) {
-    kit.box('items', LOOK.kyosokuWood, [x - 0.055, 0.001, z + e * 0.16 - 0.008], [x + 0.055, 0.236, z + e * 0.16 + 0.008], {
-      bevel: 0.003,
-      grain: 'y',
-      ao: rise(0, 0.08, 0.7),
-    })
-    kit.box('items', LOOK.kyosokuWood, [x - 0.075, 0, z + e * 0.16 - 0.015], [x + 0.075, 0.016, z + e * 0.16 + 0.015], { bevel: 0.004 })
-  }
-  kit.box('items', LOOK.kyosokuWood, [x - 0.01, 0.05, z - 0.16], [x + 0.01, 0.07, z + 0.16], { bevel: 0.003, grain: 'z' })
 }
 
 function tea(kit: Kit, sign: number) {
@@ -207,9 +193,7 @@ function tea(kit: Kit, sign: number) {
 
 function clock(kit: Kit) {
   const x = -0.6
-  kit.box('items', LOOK.keyaki, [x - 0.15, 0.07, -0.1], [x + 0.15, 0.082, 0.1], { bevel: 0.003 })
-  for (const s of [-1, 1])
-    kit.box('items', LOOK.keyaki, [x + s * 0.125 - 0.008, 0, -0.09], [x + s * 0.125 + 0.008, 0.07, 0.09], { bevel: 0.003, grain: 'z', ao: rise(0, 0.05, 0.7) })
+  clockTable(kit, x, 0.082)
   kit.box('items', LOOK.clock, [x - 0.0425, 0.082, -0.1075], [x + 0.0425, 0.16, 0.1075], { bevel: 0.008 })
   kit.box('items', LOOK.clockFace, [x + 0.0425, 0.1, -0.095], [x + 0.0435, 0.148, 0.095])
   for (const s of [-1, 1])
@@ -219,10 +203,11 @@ function clock(kit: Kit) {
 export function props(kit: Kit) {
   for (const sign of [1, -1]) {
     zabuton(kit, sign)
-    kyosoku(kit, sign)
+    armRest(kit, -sign * 0.475, sign * 0.72, LOOK.kyosoku)
     tea(kit, sign)
   }
   clock(kit)
+  pieceBox(kit, 'items', BESIDE_BOARD)
   ikebana(kit)
   shelfThings(kit)
   return scroll(kit)

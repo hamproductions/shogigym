@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { Kit, P3 } from '../kit'
 import { random } from '../tiles/tools'
 import { EYE, LOOK, MOON, onSky, type NightLook } from './looks'
+import { pine } from './pine'
 
 const G = 'far'
 const HAZE = new THREE.Color(0x3a4f8c)
@@ -126,7 +127,7 @@ function row(kit: Kit, next: () => number, z: number, angle: number, scale: numb
         new THREE.IcosahedronGeometry(1, 1)
           .scale(bush, bush * 0.9, bush * 0.8)
           .translate(x + (turn ? d : w) / 2 + bush * 0.9, eave - 1.2 * scale, at + d * 0.3),
-        faded(LOOK.pine, far, 0.6),
+        faded(LOOK.bush, far, 0.6),
       )
     }
   }
@@ -182,58 +183,7 @@ function crescent(kit: Kit) {
   }
 }
 
-function pine(kit: Kit) {
-  const g = 'out'
-  const at = 2.15
-  const deep = -4.5
-  const trunk: P3[] = [
-    [at + 0.15, -3.4, deep - 0.2],
-    [at + 0.05, -1.8, deep - 0.1],
-    [at - 0.1, -0.5, deep],
-    [at + 0.08, 0.6, deep - 0.08],
-    [at - 0.05, 1.5, deep],
-    [at + 0.02, 2.3, deep - 0.04],
-  ]
-  kit.tube(g, LOOK.bark, trunk, 0.085, { sides: 8, taper: 0.028 })
-  const boughs: [number, number, number, number][] = [
-    [-0.5, -0.55, 0.1, 0.5],
-    [0.5, -0.2, -0.12, 0.52],
-    [-0.45, 0.3, -0.08, 0.5],
-    [0.45, 0.8, 0.1, 0.46],
-    [-0.38, 1.25, 0, 0.42],
-    [0.32, 1.7, -0.05, 0.38],
-    [0, 2.3, 0, 0.32],
-  ]
-  for (const [dx, y, dz, r] of boughs) {
-    const cx = at + dx
-    const cz = deep + dz
-    kit.tube(
-      g,
-      LOOK.bark,
-      [
-        [at, y - 0.25, deep],
-        [at + dx * 0.5, y - 0.1, deep + dz * 0.5],
-        [cx, y - 0.04, cz],
-      ],
-      0.026,
-      { sides: 5, taper: 0.01 },
-    )
-    for (let k = 0; k < 4; k++) {
-      const turn = (k * 2 * Math.PI) / 4 + y * 3
-      kit.add(
-        g,
-        new THREE.IcosahedronGeometry(1, 2)
-          .scale(r * 0.55, r * 0.17, r * 0.5)
-          .translate(cx + Math.cos(turn) * r * 0.36, y + (k % 2) * 0.035, cz + Math.sin(turn) * r * 0.3),
-        LOOK.pine,
-        { shade: 0.75 + kit.random() * 0.45 },
-      )
-    }
-  }
-}
-
-export function town(kit: Kit) {
-  const next = random(77)
+function slopeAndNear(kit: Kit, next: () => number) {
   const profile: [number, number][] = [
     [-3.5, -2.4],
     [-5.1, -1.3],
@@ -260,11 +210,20 @@ export function town(kit: Kit) {
   ]
   for (const [x, z, angle, w, d, turn] of near)
     gable(kit, { x, z, ridge: level(z, angle), w, d, pitch: 0.47, scale: 0.25, far: 0.06, shade: 0.82 + next() * 0.3, turn }, faded(LOOK.house, 0.1, 0.7))
-  row(kit, next, -6.72, -14.1, 0.1, 0.3, 5.8, 0.75)
-  row(kit, next, -7.22, -13.1, 0.05, 0.5, 5.3, 0.6)
-  streetLamp(kit, 1.15, -6.36, -14.95, 0.1)
-  streetLamp(kit, -3.3, -6.3, -15.0, 0.1)
-  hills(kit, next)
-  crescent(kit)
-  pine(kit)
+}
+
+export function town() {
+  const next = random(77)
+  return [
+    (kit: Kit) => slopeAndNear(kit, next),
+    (kit: Kit) => row(kit, next, -6.72, -14.1, 0.1, 0.3, 5.8, 0.75),
+    (kit: Kit) => row(kit, next, -7.22, -13.1, 0.05, 0.5, 5.3, 0.6),
+    (kit: Kit) => {
+      streetLamp(kit, 1.15, -6.36, -14.95, 0.1)
+      streetLamp(kit, -3.3, -6.3, -15.0, 0.1)
+      hills(kit, next)
+      crescent(kit)
+    },
+    pine,
+  ]
 }

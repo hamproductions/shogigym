@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { BESIDE_BOARD, BOX_HALF } from '@/rendering/board3d/furniture/pieceBox'
 import type { RoomDims } from '@/rendering/roomFloor'
 import { skyTexture } from './assets'
 import { liveBlocks, startRoom, type RoomHandle } from './build'
@@ -68,6 +69,7 @@ const SEATED: Block[] = [
   { at: [0.546, 0.008, 0.544], half: [0.1, 0.01, 0.1], round: 0.055 },
   { at: [-0.546, 0.008, -0.544], half: [0.1, 0.01, 0.1], round: 0.055 },
   { at: [-0.6, 0.08, 0], half: [0.15, 0.08, 0.1] },
+  { at: [BESIDE_BOARD[0], BOX_HALF[1], BESIDE_BOARD[1]], half: BOX_HALF },
 ]
 
 export function buildRoom(root: THREE.Group, dims: RoomDims, onReady?: () => void): RoomHandle {

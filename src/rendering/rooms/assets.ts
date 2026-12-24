@@ -36,22 +36,29 @@ function soft(data: Uint8Array, size: number) {
   return texture
 }
 
-const draw = (set: TileSet) =>
-  new Promise<TileSheets>((resolve, reject) => {
-    const worker = set.worker()
-    worker.onmessage = (event: MessageEvent<TileSheets>) => {
-      worker.terminate()
+function draw(set: TileSet) {
+  let worker: Worker | undefined
+  const sheets = new Promise<TileSheets>((resolve, reject) => {
+    const drawing = (worker = set.worker())
+    drawing.onmessage = (event: MessageEvent<TileSheets>) => {
+      drawing.terminate()
       resolve(event.data)
     }
-    worker.onerror = (event) => {
-      worker.terminate()
+    drawing.onerror = (event) => {
+      drawing.terminate()
       reject(new Error(event.message))
     }
-    worker.postMessage(ORDER)
+    drawing.postMessage(ORDER)
   })
+  return { sheets, cancel: () => worker?.terminate() }
+}
 
-export async function roomTextures(set: TileSet = TILES): Promise<RoomTextures & { dispose: () => void }> {
-  const sheets = await draw(set)
+export function roomTextures(set: TileSet = TILES) {
+  const { sheets, cancel } = draw(set)
+  return { textures: sheets.then((drawn) => upload(drawn, set)), cancel }
+}
+
+function upload(sheets: TileSheets, set: TileSet): RoomTextures & { dispose: () => void } {
   const fine = stack(sheets.fine, ORDER.fine, set.fine.length)
   const coarse = stack(sheets.coarse, ORDER.coarse, set.coarse.length)
   const layer = soft(sheets.soft, ORDER.soft)
