@@ -1,307 +1,297 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
+import { useLatest } from '@/app/hooks/useLatest'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load } from '@/app/hooks/useModeSwitch'
+import { logPractice } from '@/app/daily'
+import { mateToday } from '@/app/path'
+import type { Level, Tab } from '@/app/types'
+import { playSound } from '@/appearance/settings'
+import { within } from '@/utils/within'
+import { exitHint, tsumeMarks } from './boardMarks'
+import { hintsLeft, hintStep } from './hints'
+import { foundToday, placesOf, ROUND } from './round'
+import { groupOf, isFinished, MATE_GROUPS } from './firstMates'
 import {
+  attackerMove,
   attackerOf,
-  defenderMove,
+  dueMates,
+  foundMates,
   judgeTsumeMove,
+  loadProblems,
   loadTsumeHistory,
-  loadTsumeStats,
+  markFoundNow,
   markTsume,
+  missedBefore,
   pickProblem,
   problemById,
   recordTsumeAttempt,
   scheduleTsume,
+  skipMate,
   type Problem,
   type TsumeResult,
-} from '@/app/practice'
-import { logPractice } from '@/app/daily'
-import { playSound } from '@/appearance/settings'
-import type { Tab } from '@/app/types'
-import { useLatest } from '@/app/hooks/useLatest'
-import { applyUsi, moveText } from '@/utils/shogi'
+  type TsumeSource,
+} from './problems'
+import { beforeMiss, isDone, isWatching, newState, type TsumeLength, type TsumeState } from './state'
+import { useAwayTime } from './useAwayTime'
+import { useTsumeBoard } from './useTsumeBoard'
+import { useTsumeKeys } from './useTsumeKeys'
+import { tellMissing } from '@/utils/missing'
+import { messageOf } from './words'
 
-export type TsumeLength = number | 'all'
-export type TsumeState = {
-  problem: Problem
-  onBook: boolean
-  status: 'playing' | 'checking' | 'solved' | 'wrong' | 'shown'
-  reason?: string
-  hint: number
-  length: TsumeLength
-  withEasier?: boolean
-  good: number
-  missed?: boolean
-  seen?: boolean
-  startedAt: number
-  endedAt?: number
-  recorded?: boolean
-  wrongUsi?: string
-  refute?: boolean
-  reply?: string
-  wrongPly?: number
-  wrongOnBook?: boolean
-  wrongGood?: number
-  pausedAt?: number
-}
+export type { TsumeLength, TsumeState } from './state'
 
-const HINT_YELLOW = '#d4a017'
-export function useTsume(
-  session: BoardSession,
-  { mistakes, load, setTab, hold }: { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; hold: () => boolean },
-) {
+const PATIENCE = 12000
+
+type Deps = { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; level: Level }
+export type TsumeTask = { text: string; action?: string; run?: () => void; quiet?: boolean }
+
+export function useTsume(session: BoardSession, { mistakes, load, setTab, level }: Deps) {
   const { t } = useTranslation()
-  const { mode, atEnd, cursor, toMove, userSide, game, liveSfen, sfen, play } = session
+  const { mode, atEnd, cursor, toMove, userSide, game, sfen, sfens, play } = session
   const [tsume, setTsume] = useState<TsumeState | null>(null)
+  const [round, setRound] = useState<TsumeResult[]>([])
   const [showEscape, setShowEscape] = useState(false)
   const [history, setHistory] = useState(loadTsumeHistory)
-  const attempt = useRef(0)
   const [paused, setPaused] = useState(false)
+  const [notJudged, setNotJudged] = useState(false)
+  const attempt = useRef(0)
   const playLatest = useLatest(play)
   const modeNow = useLatest(mode)
-  const finish = (current: TsumeState, result: TsumeResult): Partial<TsumeState> => {
+  const on = mode === 'tsume'
+  useEffect(() => {
+    if (!on) attempt.current++
+  }, [on])
+
+  const finish = ({ problem, recorded, pausedAt, startedAt }: TsumeState, result: TsumeResult, comesBack = true): Partial<TsumeState> => {
     const now = Date.now()
-    if (!current.recorded) scheduleTsume(current.problem.id, result === 'solved')
-    if (!current.recorded)
-      setHistory(recordTsumeAttempt({ id: current.problem.id, mate: current.problem.mate, result, ms: (current.pausedAt ?? now) - current.startedAt, at: now }))
+    if (!recorded) {
+      if (comesBack) scheduleTsume(problem.id, result === 'solved')
+      if (comesBack && !problem.group) setRound((results) => [...results, result])
+      setHistory(recordTsumeAttempt({ id: problem.id, mate: problem.mate, result, ms: (pausedAt ?? now) - startedAt, at: now }))
+    }
     return { recorded: true, endedAt: now }
   }
 
-  useEffect(() => {
-    if (mode !== 'tsume' || paused || !tsume || tsume.status !== 'playing' || !atEnd || cursor === 0 || toMove === userSide) return
-    let cancelled = false
-    const timer = setTimeout(async () => {
-      const usi = await defenderMove(tsume.problem, game.moves, liveSfen, tsume.onBook)
-      if (!cancelled && usi) play(usi)
-    }, 200)
-    return () => {
-      cancelled = true
-      clearTimeout(timer)
-    }
-  }, [mode, paused, tsume, atEnd, cursor, toMove, userSide, game.moves, liveSfen, play])
-
-  const begin = (problem: Problem, length: TsumeLength, withEasier = false) => {
+  const begin = (problem: Problem, length: TsumeLength, source: TsumeSource = 'easier') => {
     attempt.current++
     setPaused(false)
     load(problem.sfen, attackerOf(problem), 'tsume', null)
-    setTsume({ problem, onBook: true, status: 'playing', hint: 0, length, withEasier, good: 0, startedAt: Date.now() })
+    setNotJudged(false)
+    setTsume(newState(problem, length, source, missedBefore(problem.id)))
   }
 
-  const start = (length: TsumeLength, exclude?: string, withEasier = false) => {
+  const serve = (pick: () => Promise<Problem | undefined>, length: TsumeLength, source: TsumeSource) => {
     const token = ++attempt.current
     const requested = modeNow.current
-    pickProblem(length, exclude, withEasier).then(
+    pick().then(
       (problem) => {
-        if (token !== attempt.current || modeNow.current !== requested) return
-        begin(problem, length, withEasier)
+        if (!problem || token !== attempt.current || modeNow.current !== requested) return
+        begin(problem, length, source)
         setTab('coach')
       },
-      (error) => console.warn('tsume problems not loaded', error),
+      (error) => tellMissing('tsume problems', error),
     )
   }
-  const startDefault = () => start(tsume?.length ?? (loadTsumeStats().solved.length < 5 ? 1 : 3))
+  const pickFor = (length: TsumeLength, source: TsumeSource, exclude?: string) => serve(() => pickProblem(length, exclude, source), length, source)
+  const start = (length: TsumeLength, exclude?: string, withEasier = false) => {
+    setRound([])
+    pickFor(length, withEasier ? 'easier' : 'length', exclude)
+  }
+  const usual = () => tsume?.length ?? mateToday(history, level)
+  const openGroup = (id: string) => {
+    const group = MATE_GROUPS.find((entry) => entry.id === id)
+    if (!group) return
+    const found = foundMates()
+    const left = group.puzzles.find((puzzle) => !found.has(puzzle.id))
+    begin(left ?? group.puzzles[0], 1, left ? 'easier' : 'again')
+  }
+  const follow = (link: string) => {
+    if (Number(link)) return start(Number(link))
+    if (link === 'due') return pickFor(usual(), 'due')
+    if (MATE_GROUPS.some(({ id }) => id === link)) return openGroup(link)
+    serve(() => loadProblems().then(() => problemById(link)), usual(), 'easier')
+  }
+
+  const solve = (current: TsumeState) => {
+    const { problem, helped, missed, seen } = current
+    const group = groupOf(problem.id)
+    const had = !!group && isFinished(group, foundMates())
+    const clean = !helped && !missed && !seen
+    markTsume(problem.id, clean ? 'solved' : 'failed')
+    if (missed && !helped && !seen) {
+      markTsume(problem.id, 'found')
+      setHistory(markFoundNow(problem.id))
+      if (!problem.group) setRound((results) => [...results.slice(0, -1), 'solved'])
+    }
+    const earned = group && !had && isFinished(group, foundMates()) ? group.id : undefined
+    const done = finish(current, clean ? 'solved' : 'failed')
+    setTsume((prev) => prev && { ...prev, ...done, status: 'solved', earned, lastDue: current.source === 'due' && !dueMates(problem.id) })
+    logPractice('tsume', problem.id)
+    playSound('complete')
+  }
 
   const judge = async (current: TsumeState, usi: string) => {
     const token = attempt.current
-    setTsume({ ...current, status: 'checking', reason: undefined, refute: undefined, reply: undefined })
+    setNotJudged(false)
+    setTsume({ ...current, status: 'checking' })
     play(usi)
-    const verdict = await judgeTsumeMove(current.problem, game.moves.slice(0, cursor), sfen, usi, current.onBook)
+    const verdict = await within(PATIENCE, judgeTsumeMove(current.problem, game.moves.slice(0, cursor), sfen, usi, current.onBook))
     if (token !== attempt.current) return
-    if (verdict.kind === 'solved') {
-      const clean = !(current.hint >= 2 || current.missed)
-      markTsume(current.problem.id, clean ? 'solved' : 'failed')
-      const done = finish(current, clean ? 'solved' : 'failed')
-      setTsume((prev) => prev && { ...prev, status: 'solved', ...done })
-      logPractice('tsume', current.problem.id)
-      playSound('complete')
-    } else if (verdict.kind === 'wrong') {
-      markTsume(current.problem.id, 'failed')
-      playSound('wrong')
-      const ply = cursor
-      const recorded = finish(current, 'failed')
-      setTsume(
-        (prev) =>
-          prev && {
-            ...prev,
-            ...recorded,
-            endedAt: undefined,
-            status: 'wrong',
-            missed: true,
-            reason: verdict.reason,
-            wrongUsi: usi,
-            refute: verdict.refute,
-            reply: verdict.reply && moveText(applyUsi(sfen, usi) ?? sfen, verdict.reply),
-            wrongPly: ply,
-            wrongOnBook: current.onBook,
-            wrongGood: current.good,
-          },
+    if (!verdict) {
+      session.truncate(cursor)
+      setNotJudged(true)
+      return setTsume(current)
+    }
+    if (verdict.kind === 'solved') return solve(current)
+    if (verdict.kind === 'continue')
+      return setTsume(
+        (prev) => prev && { ...prev, status: 'playing', hint: 0, hintUsi: undefined, onBook: current.onBook && !verdict.offBook, good: current.good + 1 },
       )
-      if (verdict.reply) {
-        const reply = verdict.reply
-        setTimeout(() => token === attempt.current && playLatest.current(reply), 250)
-      }
-    } else setTsume((prev) => prev && { ...prev, status: 'playing', reason: undefined, onBook: current.onBook && !verdict.offBook, good: current.good + 1 })
+    const { miss, reply } = verdict
+    markTsume(current.problem.id, 'failed')
+    playSound('wrong')
+    const recorded = { ...finish(current, 'failed'), endedAt: undefined }
+    const before = { ply: cursor, onBook: current.onBook, good: current.good }
+    setTsume((prev) => prev && { ...prev, ...recorded, status: 'wrong', missed: true, miss, reply, before })
+    if (reply) setTimeout(() => token === attempt.current && playLatest.current(reply), 250)
   }
 
   const commit = (usi: string) => {
     if (!tsume || paused || tsume.status !== 'playing' || toMove !== userSide) return
     void judge(tsume, usi)
   }
-
-  const update = (patch: Partial<TsumeState>) => tsume && setTsume({ ...tsume, ...patch })
   const next = () => {
     if (!tsume) return
-    if (!tsume.recorded) {
-      markTsume(tsume.problem.id, 'failed')
-      finish(tsume, 'failed')
+    const { length, source, problem, recorded } = tsume
+    if (!recorded) {
+      skipMate(problem.id)
+      if (tsume.hint || tsume.good) finish(tsume, 'shown', false)
     }
-    start(tsume.length, tsume.problem.id, tsume.withEasier)
+    if (round.length >= ROUND) setRound([])
+    if (source === 'due' && !dueMates(problem.id)) return pickFor(mateToday(history, level), 'easier', problem.id)
+    pickFor(length, source, problem.id)
   }
   const retry = () => {
     if (!tsume) return
-    attempt.current++
-    load(tsume.problem.sfen, attackerOf(tsume.problem), 'tsume', null)
-    setTsume({
-      ...tsume,
-      status: 'playing',
-      onBook: true,
-      good: 0,
-      hint: tsume.status === 'shown' ? 0 : tsume.hint,
-      reason: undefined,
-      startedAt: Date.now(),
-      endedAt: undefined,
-      pausedAt: undefined,
-    })
-    setPaused(false)
+    begin(tsume.problem, tsume.length, tsume.source)
+    const { seen, helped, missed, recorded, returning } = tsume
+    setTsume((prev) => prev && { ...prev, seen, helped, missed, recorded, returning })
   }
-  const hint = () => update({ hint: (tsume?.hint ?? 0) + 1 })
+  const undoMiss = (state: TsumeState) => {
+    attempt.current++
+    session.truncate(state.before?.ply ?? 0)
+    return beforeMiss(state)
+  }
   const tryAgain = () => {
-    if (tsume?.status !== 'wrong' || tsume.wrongPly === undefined) return
-    attempt.current++
-    session.truncate(tsume.wrongPly)
-    setTsume({ ...tsume, status: 'playing', onBook: tsume.wrongOnBook ?? true, good: tsume.wrongGood ?? 0 })
+    if (tsume?.status === 'wrong') setTsume(undoMiss(tsume))
   }
-  const togglePause = () => {
-    if (!tsume) return
-    const now = Date.now()
-    if (paused)
-      setTsume({ ...tsume, startedAt: tsume.endedAt === undefined ? tsume.startedAt + (now - (tsume.pausedAt ?? now)) : tsume.startedAt, pausedAt: undefined })
-    else setTsume({ ...tsume, pausedAt: now })
-    setPaused(!paused)
+  const hint = () => {
+    if (!tsume || (tsume.status === 'playing' ? toMove !== userSide : tsume.status !== 'wrong')) return
+    const ply = tsume.status === 'wrong' ? (tsume.before?.ply ?? 0) : game.moves.length
+    const current = tsume.status === 'wrong' ? undoMiss(tsume) : tsume
+    session.setCursor(ply)
+    const deeper = { ...current, hint: current.hint + 1 }
+    const asked = { ...deeper, helped: current.helped || hintStep(deeper) === 'arrow' }
+    setTsume(asked)
+    if (current.hintUsi) return
+    const token = attempt.current
+    void within(PATIENCE, attackerMove(current.problem, game.moves.slice(0, ply), sfens[ply], current.onBook)).then((usi = '') => {
+      if (token === attempt.current) setTsume((prev) => (prev?.status === 'playing' && prev.good === asked.good ? { ...prev, hintUsi: usi } : prev))
+    })
   }
   const reveal = () => {
-    if (!tsume) return
+    if (!tsume || isDone(tsume)) return
     attempt.current++
+    setPaused(false)
     markTsume(tsume.problem.id, 'failed')
     logPractice('tsume', tsume.problem.id)
     mistakes.setMistake(null)
     session.setPreview(null)
+    session.setSelection(null)
     session.setGame({ start: tsume.problem.sfen, moves: tsume.problem.pv })
-    session.setCursor(tsume.problem.pv.length)
-    setTsume({ ...tsume, status: 'shown', hint: 2, seen: true, ...finish(tsume, 'shown') })
+    session.setCursor(0)
+    setTsume({ ...beforeMiss(tsume), ...finish(tsume, 'shown'), status: 'shown', seen: true, playback: 0 })
   }
-  const solvedText = (state: TsumeState) =>
-    `✓ ${t(state.seen ? 'tsume.mateSolvedAfterSeeingThe' : state.hint >= 2 ? 'tsume.mateSolvedAfterTheFirst' : state.missed ? 'tsume.mateSolvedOnASecond' : 'tsume.mateSolved')}`
-  const open = (id: string) => {
-    const problem = problemById(id)
-    if (problem) begin(problem, tsume?.length ?? problem.mate)
+  const togglePause = () => {
+    if (!tsume) return
+    const now = Date.now()
+    const rested = tsume.endedAt === undefined ? now - (tsume.pausedAt ?? now) : 0
+    setTsume(paused ? { ...tsume, startedAt: tsume.startedAt + rested, pausedAt: undefined } : { ...tsume, pausedAt: now })
+    setPaused(!paused)
   }
 
-  useEffect(() => {
-    if (mode !== 'tsume') return
-    let hiddenAt = 0
-    const on = () => {
-      if (document.hidden) hiddenAt = Date.now()
-      else if (hiddenAt) {
-        const away = Date.now() - hiddenAt
-        hiddenAt = 0
-        setTsume((current) =>
-          current && current.endedAt === undefined && current.pausedAt === undefined ? { ...current, startedAt: current.startedAt + away } : current,
-        )
-      }
-    }
-    document.addEventListener('visibilitychange', on)
-    return () => document.removeEventListener('visibilitychange', on)
-  }, [mode])
+  useAwayTime(on, setTsume)
+  useTsumeKeys(on, tsume, { next, retry, tryAgain, hint, reveal })
+  useTsumeBoard(session, tsume, {
+    paused,
+    takeBack: tryAgain,
+    stepped: (ply) => {
+      session.setCursor(ply)
+      setTsume((prev) => prev && { ...prev, playback: ply })
+    },
+  })
 
-  const takeBack = useLatest(tryAgain)
-  const replyShown = !tsume?.reply || (tsume.wrongPly !== undefined && cursor === tsume.wrongPly + 2 && session.landing === null)
-  const wrongKey =
-    mode === 'tsume' && !paused && tsume?.status === 'wrong' ? `${tsume.wrongUsi}|${!tsume.reply ? 'plain' : replyShown ? 'shown' : 'waiting'}` : null
-  useEffect(() => {
-    if (!wrongKey) return
-    const delay = wrongKey.endsWith('plain') ? 700 : wrongKey.endsWith('shown') ? 1500 : 3000
-    const timer = setTimeout(() => takeBack.current(), delay)
-    return () => clearTimeout(timer)
-  }, [wrongKey, takeBack])
-
-  const solvedKey = mode === 'tsume' && !paused && tsume?.status === 'solved' && session.landing === null ? tsume.problem.id : null
-  const advance = useLatest(next)
-  const holding = useLatest(hold)
-  useEffect(() => {
-    if (!solvedKey) return
-    const timer = setTimeout(() => holding.current() || advance.current(), 1200)
-    return () => clearTimeout(timer)
-  }, [solvedKey, advance, holding])
-
-  const keys = useLatest({ next, retry, tryAgain, hint, reveal, tsume })
-  useEffect(() => {
-    if (mode !== 'tsume') return
-    const on = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof Element && e.target.closest('input, textarea, select, button, a, [contenteditable]')))
-        return
-      const { tsume: current, next, retry, tryAgain, hint, reveal } = keys.current
-      if (!current) return
-      const key = e.key.toLowerCase()
-      const action =
-        key === 'n' || (key === 'enter' && (current.status === 'solved' || current.status === 'shown'))
-          ? next
-          : key === 'r'
-            ? current.status === 'wrong'
-              ? tryAgain
-              : retry
-            : key === 'i' && current.status === 'playing'
-              ? hint
-              : key === 's' && (current.status === 'playing' || current.status === 'wrong')
-                ? reveal
-                : null
-      if (!action) return
-      e.preventDefault()
-      action()
-    }
-    window.addEventListener('keydown', on)
-    return () => window.removeEventListener('keydown', on)
-  }, [mode, keys])
+  const marks = useMemo(
+    () => (on && tsume ? tsumeMarks(tsume, { sfen, sfens, cursor, atEnd, userSide }) : { arrows: [], heat: [] }),
+    [on, tsume, sfen, sfens, cursor, atEnd, userSide],
+  )
+  const roundOver = !!tsume && !tsume.problem.group && isDone(tsume) && round.length >= ROUND
+  const unsure = notJudged && tsume?.status === 'playing' && !tsume.hint
+  const text = unsure
+    ? t('robust.matesNotJudged')
+    : tsume
+      ? messageOf(tsume, { sfen, atEnd, exits: exitHint(tsume, sfen, userSide), today: roundOver ? foundToday(history) : undefined }, t)
+      : ''
+  const task = (): TsumeTask | null => {
+    if (!tsume) return null
+    if (paused) return { text: t('tsume.pausedNote'), action: t('tsume.resume'), run: togglePause }
+    if (tsume.status === 'checking' || tsume.status === 'solved') return { text }
+    if (tsume.status !== 'playing') return { text, action: t('tsume.tryAgain'), run: tsume.status === 'shown' ? retry : tryAgain }
+    return { text, quiet: true, ...(hintsLeft(tsume) ? { action: t('tsume.hint'), run: hint } : { action: t('tsume.showSolution'), run: reveal }) }
+  }
+  const group = tsume?.problem.group
 
   return {
     tsume,
-    restore: begin,
+    text,
+    task,
+    ...marks,
+    history,
+    roundOver,
+    places: tsume ? placesOf(tsume.problem, round, foundMates()) : [],
+    paused,
     showEscape,
     setShowEscape,
     toggleEscape: () => {
       session.setPeekFrom(null)
-      setShowEscape((v) => !v)
+      setShowEscape((shown) => !shown)
     },
-    hidesAnswer: mode === 'tsume' && tsume?.status !== 'solved' && tsume?.status !== 'shown',
-    arrows: (mode === 'tsume' && tsume && tsume.hint >= 2 && cursor === 0 ? [{ usi: tsume.problem.pv[0], color: HINT_YELLOW }] : []) as BoardArrow[],
-    title: tsume ? t('app.tsumeMateIn', { mate: tsume.problem.mate }) : null,
-    instruction: () => t('app.everyAttackingMoveMustGive'),
+    watching: on && isWatching(tsume, cursor),
+    hidesAnswer: on && !(tsume && isDone(tsume)),
+    title: tsume ? (group ? t(`mates.name.${group}`) : t('app.tsumeMateIn', { mate: tsume.problem.mate })) : null,
+    instruction: () => text,
+    restore: (problem: Problem, length: TsumeLength) => begin(problem, length),
     start,
-    startDefault,
+    startDefault: () => start(usual(), undefined, true),
+    rest: () => {
+      attempt.current++
+      setTsume(null)
+    },
+    follow,
+    openGroup,
+    open: (id: string) => {
+      const problem = problemById(id)
+      if (problem) begin(problem, tsume?.length ?? problem.mate)
+    },
     next,
     retry,
     hint,
     reveal,
     tryAgain,
-    paused,
     togglePause,
-    solvedText,
-    open,
-    history,
-    resume: () => mode === 'tsume' && update({ status: 'playing' }),
+    resume: () => on && tsume && setTsume({ ...tsume, status: 'playing' }),
     commit,
   }
 }

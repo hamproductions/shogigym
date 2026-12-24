@@ -1,35 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { Flex, styled, Wrap } from 'styled-system/jsx'
-import { pvText } from '@/utils/shogi'
-import { sideMark } from '@/utils/notation'
-import { attackerOf } from '@/app/practice'
-import { firstPieceHint } from './firstPiece'
+import { useSession } from '@/app/hooks/session'
+import { hintsLeft } from './hints'
+import { MateList } from './MateList'
+import { isDone } from './state'
+import { TsumeStatus } from './TsumeStatus'
 import type { Tsume, TsumeState } from './useTsume'
-import { TsumeClock } from './TsumeClock'
 import { seconds } from './seconds'
 import { Button } from '@/app/ui/Button'
 import { Checkbox } from '@/components/ui'
-import { Marks } from '@/app/ui/SideMark'
-
-const Status = styled('div', {
-  base: {
-    display: 'grid',
-    gridTemplateColumns: '1fr auto',
-    alignItems: 'center',
-    gap: '3',
-    mt: '2',
-    p: '{spacing.3} {spacing.3.5}',
-    borderRadius: 'md',
-    bg: 'surface.2',
-  },
-  variants: {
-    tone: {
-      idle: {},
-      right: { bg: 'success.soft', color: 'success' },
-      wrong: { bg: 'danger.soft', color: 'danger' },
-    },
-  },
-})
+import { MateRoundButton } from '@/features/is-it-mate/MateRoundOffer'
+import { AddToSheet } from '@/features/my-sheet/AddToSheet'
+import { mateCard } from '@/features/my-sheet/newCards'
 
 const Tile = styled('button', {
   base: {
@@ -47,93 +29,35 @@ const Tile = styled('button', {
 
 const MARK = { solved: '✓', failed: '✗', shown: '–' } as const
 
-function StatusLine({ trainer, tsume }: { trainer: Tsume; tsume: TsumeState }) {
-  const { t } = useTranslation()
-  const clock = (
-    <styled.span fontSize="2xl" fontWeight="bold" fontVariantNumeric="tabular-nums" aria-label={t('tsume.elapsed')}>
-      <TsumeClock tsume={tsume} />
-    </styled.span>
-  )
-  if (tsume.status === 'solved' || tsume.status === 'shown')
-    return (
-      <Status tone={tsume.status === 'solved' && !tsume.missed && !tsume.seen && tsume.hint < 2 ? 'right' : 'idle'} role="status">
-        <styled.div minW="0">
-          <styled.strong display="block" fontFamily="mincho" fontSize="lg">
-            {tsume.status === 'shown' ? t('tsume.solution') : trainer.solvedText(tsume)}
-          </styled.strong>
-          <styled.span color="fg.muted" fontSize="sm">
-            <Marks>{pvText(tsume.problem.sfen, tsume.problem.pv, tsume.problem.mate)}</Marks>
-          </styled.span>
-        </styled.div>
-        {clock}
-      </Status>
-    )
-  const wrong = tsume.status === 'wrong' || (!!tsume.missed && !!tsume.reason)
-  return (
-    <Status tone={wrong ? 'wrong' : 'idle'} role="status">
-      <styled.div minW="0">
-        <styled.strong display="block" fontFamily="mincho" fontSize="lg">
-          {wrong ? (
-            <Marks>{`✗ ${tsume.reason}${tsume.reply ? `：${tsume.reply}` : ''}`}</Marks>
-          ) : tsume.good > 0 ? (
-            t('tsume.checkAndStillMateIn')
-          ) : (
-            <Marks>{t('tsume.toPlayAndMateIn', { side: sideMark(attackerOf(tsume.problem)), mate: tsume.problem.mate })}</Marks>
-          )}
-        </styled.strong>
-        {trainer.paused && (
-          <styled.span display="block" color="fg.muted" fontSize="sm">
-            {t('tsume.pausedNote')}
-          </styled.span>
-        )}
-        {tsume.status === 'checking' && (
-          <styled.span color="fg.muted" fontSize="sm">
-            {t('tsume.checkingYourMove')}
-          </styled.span>
-        )}
-        {tsume.hint >= 1 && !wrong && (
-          <styled.span color="fg.muted" fontSize="sm">
-            {t('tsume.hintTheFirstMoveUses', { piece: firstPieceHint(tsume.problem) })}
-          </styled.span>
-        )}
-      </styled.div>
-      {clock}
-    </Status>
-  )
-}
-
 export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeState; banner: boolean; onBack: () => void }) {
   const { t } = useTranslation()
+  const { game } = useSession()
   const recent = trainer.history.slice(0, 24).reverse()
   const label = { solved: t('tsume.resultSolved'), failed: t('tsume.resultFailed'), shown: t('tsume.resultShown') }
-  const done = tsume.status === 'solved' || tsume.status === 'shown'
+  const { status, problem } = tsume
   return (
     <div>
-      <StatusLine trainer={trainer} tsume={tsume} />
+      <TsumeStatus trainer={trainer} tsume={tsume} moves={game.moves} />
       <Wrap gap="2" align="center" mt="3">
-        {tsume.status === 'wrong' && tsume.reply && (
-          <Button variant="primary" onClick={trainer.tryAgain} title="R">
+        {(status === 'wrong' || status === 'shown') && (
+          <Button variant="primary" minH="11" onClick={status === 'wrong' ? trainer.tryAgain : trainer.retry} title="R">
             {t('tsume.tryAgain')}
           </Button>
         )}
-        {!done && (
-          <>
-            {tsume.hint < 2 && (
-              <Button onClick={trainer.hint} title="I">
-                {t('tsume.hint')}
-              </Button>
-            )}
-            <Button onClick={trainer.reveal} title="S">
-              {t('tsume.showSolution')}
-            </Button>
-          </>
-        )}
-        {tsume.status === 'shown' && (
-          <Button onClick={trainer.retry} title="R">
-            {t('tsume.tryAgain')}
+        {!isDone(tsume) && hintsLeft(tsume) && (
+          <Button minH="11" onClick={trainer.hint} title="I">
+            {t('tsume.hint')}
           </Button>
         )}
+        {!isDone(tsume) && (
+          <Button minH="11" onClick={trainer.reveal} title="S">
+            {t('tsume.showSolution')}
+          </Button>
+        )}
+        {status === 'solved' && <AddToSheet key={problem.id} card={mateCard(problem)} />}
       </Wrap>
+      <MateRoundButton />
+      <MateList key={problem.group} current={problem.group} onOpen={trainer.openGroup} />
       {recent.length > 0 && (
         <Flex gap="1" wrap="wrap" mt="4" aria-label={t('tsume.history')}>
           {recent.map((attempt) => (
@@ -158,6 +82,7 @@ export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeStat
         color="fg.muted"
         fontSize="sm"
         cursor="pointer"
+        title="K"
         checked={trainer.showEscape}
         onCheckedChange={trainer.toggleEscape}
       >
@@ -166,7 +91,7 @@ export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeStat
           <Checkbox.Indicator />
         </Checkbox.Control>
         <Checkbox.Label fontWeight="regular" fontSize="sm" lineHeight="inherit">
-          {t('tsume.escapeSquaresShowWhereThe')}
+          {t('mates.exits')}
         </Checkbox.Label>
       </Checkbox.Root>
     </div>
