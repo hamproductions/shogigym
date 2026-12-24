@@ -1,4 +1,5 @@
 import type { Side } from '@/utils/shogi'
+import { savedList } from '@/utils/saved'
 
 const KEY = 'joseki-practice:my-names:v1'
 const LIMIT = 20
@@ -13,18 +14,15 @@ const plain = (name = '') =>
     .toLowerCase()
 
 function myNames(): string[] {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '[]')
-  } catch {
-    return []
-  }
+  return savedList(KEY)
 }
 
-export function rememberMe(name?: string) {
+/** Keeps the learner's name. The other player of the same game is not the learner. */
+export function rememberMe(name?: string, other?: string) {
   const mine = plain(name)
   if (!mine) return
   try {
-    localStorage.setItem(KEY, JSON.stringify([mine, ...myNames().filter((known) => known !== mine)].slice(0, LIMIT)))
+    localStorage.setItem(KEY, JSON.stringify([mine, ...myNames().filter((known) => known !== mine && known !== plain(other))].slice(0, LIMIT)))
   } catch (error) {
     console.warn('player name not saved', error)
   }

@@ -12,6 +12,8 @@ export const isBad = (label: Label) => BAD_LABELS.includes(label)
 
 export const mistakeIsBad = (m: Mistake) => m.known || (m.verdict ? isWeak(m.verdict.label) : (m.loss ?? 0) >= 8)
 
+export const unjudged = (m: Mistake) => !m.known && !m.verdict && m.loss === null
+
 export function mistakeSeal(m: Mistake) {
   const label = m.verdict?.label
   if (label === 'blunder') return i18n.t('mistake.blunder')
@@ -23,6 +25,7 @@ export function mistakeSeal(m: Mistake) {
 
 export function mistakeHeadline(move: string, m: Mistake) {
   if (m.reason) return i18n.t('mistake.failsBecause', { move, reason: m.reason })
+  if (unjudged(m)) return i18n.t('robust.notJudged', { move })
   if (m.verdict && !m.known) {
     const label = LABELS[m.verdict.label].text
     const loss = m.loss ? i18n.t('mistake.winChance', { loss: m.loss }) : ''

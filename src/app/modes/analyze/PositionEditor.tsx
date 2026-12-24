@@ -343,7 +343,7 @@ export function PositionEditorDialog({ games, onClose }: { games: AnalyzeGames; 
   const { t } = useTranslation()
   return (
     <Dialog label={t('positionEditor.title')} onBackdrop={onClose} maxW="800px">
-      <DialogHeader title={t('positionEditor.title')} closeLabel={t('settings.closeSettings')} onClose={onClose} />
+      <DialogHeader title={t('positionEditor.title')} closeLabel={t('robust.close')} onClose={onClose} />
       <PositionEditor games={games} onClose={onClose} />
     </Dialog>
   )

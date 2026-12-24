@@ -1,21 +1,21 @@
-import { dayBefore, dayLog, practiceDate, type DayLog, type StepKind } from '@/app/daily'
-import { loadTsumeHistory, type TsumeAttempt } from '@/app/practice'
+import { dayBefore, dayLog, practiceDate, practisedOn, type StepKind } from '@/app/daily'
+import { loadTsumeHistory, wasFound, type TsumeAttempt } from '@/app/practice'
 
 export type WeekDay = { date: Date; practised: boolean }
 export type Progress =
   | { kind: 'solveMore'; mate: number; now: number; nowOf: number; before: number; beforeOf: number }
   | { kind: 'solveFaster'; mate: number; now: number; before: number }
   | { kind: 'moreDays' | 'days'; now: number; before: number }
+  | { kind: 'start'; now: number }
   | { kind: 'first' }
-export type Week = { days: WeekDay[]; practised: number; mates: number; tactics: number; chapters: number; progress: Progress }
+export type Week = { days: WeekDay[]; practised: number; mates: string[]; tactics: number; chapters: number; progress: Progress }
 
 const LENGTH = 7
 const HISTORY_LIMIT = 500
+const LOOK_BACK = 400
 const ENOUGH = 5
 const CLEARLY_MORE = 0.1
 const CLEARLY_FASTER = 0.9
-
-const practisedOn = (log: DayLog) => !!log.games || Object.values(log.done).some(Boolean)
 
 const median = (values: number[]) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
 
@@ -56,12 +56,16 @@ export function readWeek(now = Date.now()): Week {
   const complete = history.length < HISTORY_LIMIT || daysAgo(history.at(-1)!.at) >= 2 * LENGTH
   const practised = logs.filter(practisedOn).length
   const before = logsBefore.filter(practisedOn).length
-  const progress: Progress =
-    (complete && mateProgress(thisWeek, lastWeek)) || (before ? { kind: practised > before ? 'moreDays' : 'days', now: practised, before } : { kind: 'first' })
+  const wholeWeekBefore = Array.from({ length: LOOK_BACK }, (_, index) => dayBefore(today, 2 * LENGTH - 1 + index)).some((date) => practisedOn(dayLog(date)))
+  const inDays = (): Progress => {
+    if (!wholeWeekBefore) return { kind: 'start', now: practised }
+    return before ? { kind: practised > before ? 'moreDays' : 'days', now: practised, before } : { kind: 'first' }
+  }
+  const progress = (complete && mateProgress(thisWeek, lastWeek)) || inDays()
   return {
     days: dates.map((date, index) => ({ date, practised: practisedOn(logs[index]) })),
     practised,
-    mates: new Set(solvedIn(thisWeek).map((attempt) => attempt.id)).size,
+    mates: [...new Set(thisWeek.filter(wasFound).map(({ id }) => id))],
     tactics: sum('tesuji'),
     chapters: sum('opening') + sum('lesson'),
     progress,

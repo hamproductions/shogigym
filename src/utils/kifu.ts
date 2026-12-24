@@ -14,10 +14,13 @@ import {
   importKIF,
 } from 'tsshogi'
 import { COURSES, courseLoaded, loadedBookNodes, loadedCourses, type Course, type JosekiNode } from './model'
-import { applyUsi } from './shogi'
+import { firstIllegalMove, unreadable, UnreadableGame, usiMoves } from './unreadableGame'
 import type { DetectionPreset, DetectionResult } from './formationTags'
 
 const START = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+const LINK = /https?:\/\//
+const USI_START = /^(?:position|sfen|startpos|moves)\b/
+const BARE_USI = /^(?:[1-9][a-i][1-9][a-i]\+?|[PLNSGBR]\*[1-9][a-i])(?:\s+(?:[1-9][a-i][1-9][a-i]\+?|[PLNSGBR]\*[1-9][a-i]))*$/
 
 export type Game = {
   title: string
@@ -36,9 +39,9 @@ export function decodeKifuFile(buffer: ArrayBuffer): string {
   return new TextDecoder('shift_jis').decode(buffer)
 }
 
-export function parseGame(text: string): Game | Error {
-  const data = text.trim()
-  if (!data) return new Error('Paste a kifu first.')
+export function parseGame(text: string): Game | UnreadableGame {
+  const data = BARE_USI.test(text.trim()) ? `position startpos moves ${text.trim()}` : text.trim()
+  if (!data) return new UnreadableGame('noMoves')
   const position = Position.newBySFEN(data.replace(/\s+/g, ' '))
   const format = position ? RecordFormatType.SFEN : detectRecordFormat(data)
   const record: Record | Error =
@@ -55,39 +58,21 @@ export function parseGame(text: string): Game | Error {
               : format === RecordFormatType.SFEN
                 ? Record.newByUSI(`sfen ${position?.sfen ?? data}`)
                 : Record.newByUSI(data)
-  if (record instanceof Error) {
-    const bad = /^Invalid move: (\S+)/.exec(record.message)?.[1]
-    const tokens = /\bmoves\b/.test(data)
-      ? data
-          .slice(data.search(/\bmoves\b/) + 5)
-          .trim()
-          .split(/\s+/)
-      : []
-    const sfenStart = /\bsfen\s+(\S+\s+[bw]\s+\S+\s+\d+)/.exec(data)?.[1] ?? START
-    let at = -1
-    let pos: string | null = sfenStart
-    for (let i = 0; i < tokens.length && pos; i++) {
-      pos = applyUsi(pos, tokens[i])
-      if (!pos) at = i
-    }
-    return new Error(bad ? `move ${at >= 0 ? at + 1 : '?'} (${at >= 0 ? tokens[at] : bad}) is not a legal move in that position` : record.message)
-  }
+  if (record instanceof Error) return unreadable(data, format, record)
   const moves = record.moves
     .map((node) => node.move)
     .filter((m): m is Move => m instanceof Move)
     .map((m) => m.usi)
-  if (moves.length === 0 && !position && format !== RecordFormatType.USI && record.initialPosition.sfen.startsWith(START.slice(0, -2)))
-    return new Error("that doesn't look like a game record (KIF, KI2, CSA, USI or SFEN)")
-  const usiTokens =
-    /\bmoves\b/.test(data) && (format === RecordFormatType.USI || !format)
-      ? data
-          .slice(data.search(/\bmoves\b/) + 5)
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean)
-      : null
-  if (usiTokens && usiTokens.length !== moves.length)
-    return new Error(`move ${moves.length + 1} (${usiTokens[moves.length]}) is not a legal move in that position`)
+  if (
+    moves.length === 0 &&
+    !position &&
+    (format !== RecordFormatType.USI || !USI_START.test(data)) &&
+    record.initialPosition.sfen.startsWith(START.slice(0, -2))
+  )
+    return new UnreadableGame(LINK.test(data) ? 'link' : 'noMoves')
+  const tokens = format === RecordFormatType.USI || !format ? usiMoves(data) : []
+  const illegal = tokens.length > moves.length ? moves.length + 1 : firstIllegalMove(record.initialPosition.sfen, moves)
+  if (illegal) return new UnreadableGame('illegal', illegal)
   const players = [record.metadata.getStandardMetadata(RecordMetadataKey.BLACK_NAME), record.metadata.getStandardMetadata(RecordMetadataKey.WHITE_NAME)].filter(
     Boolean,
   )
@@ -130,10 +115,16 @@ export function parseGame(text: string): Game | Error {
   const wins = [SpecialMoveType.FOUL_WIN, SpecialMoveType.WIN_BY_DEFAULT].some((value) => value === type)
   const detectionResult: DetectionResult | undefined =
     loses || wins
-      ? { winner: loses ? (actor === Color.BLACK ? Color.WHITE : Color.BLACK) : actor, checkmate: type === SpecialMoveType.MATE }
+      ? {
+          winner: loses ? (actor === Color.BLACK ? Color.WHITE : Color.BLACK) : actor,
+          checkmate: type === SpecialMoveType.MATE,
+          timeout: type === SpecialMoveType.TIMEOUT || undefined,
+        }
       : type === SpecialMoveType.IMPASS
-        ? { impasse: true }
-        : undefined
+        ? { impasse: true, drawn: true }
+        : type === SpecialMoveType.REPETITION_DRAW || type === SpecialMoveType.DRAW
+          ? { drawn: true }
+          : undefined
   return {
     detectionResult,
     detectionPreset,
@@ -151,6 +142,16 @@ const strip = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
 const bookIndex = new Map<string, { course: Course; node: JosekiNode }[]>()
 const indexed = new Set<string>()
 let bookVersion = -1
+
+function grouped<T>(items: T[], keyOf: (item: T) => string) {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const group = groups.get(keyOf(item))
+    if (group) group.push(item)
+    else groups.set(keyOf(item), [item])
+  }
+  return groups
+}
 
 export function bookLookup(sfen: string) {
   if (bookVersion !== loadedCourses()) {
@@ -170,14 +171,13 @@ export function bookLookup(sfen: string) {
   }
   const loaded = bookIndex.get(strip(sfen)) ?? []
   const pending = loadedBookNodes(sfen).filter((hit) => hit.book)
+  if (!loaded.length && !pending.length) return []
+  const ofCourse = grouped(loaded, (hit) => hit.course.id)
+  const ofFile = grouped(pending, (hit) => hit.baseId)
   return COURSES.flatMap((course) =>
-    courseLoaded(course)
-      ? loaded.filter((hit) => hit.course.id === course.id)
-      : pending.filter((hit) => hit.baseId === course.baseId).map(({ node }) => ({ course, node })),
+    courseLoaded(course) ? (ofCourse.get(course.id) ?? []) : (ofFile.get(course.baseId)?.map(({ node }) => ({ course, node })) ?? []),
   )
 }
-
-export const accuracyFromLoss = (lossPercent: number) => Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * lossPercent) - 3.1669))
 
 export function exportGame(start: string, lines: string[][], names: { sente?: string; gote?: string; title?: string } = {}): string {
   const record = Record.newByUSI(`sfen ${start}`)

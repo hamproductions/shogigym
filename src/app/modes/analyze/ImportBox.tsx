@@ -18,6 +18,11 @@ export function ImportBox({ onImport, open, bare }: { onImport: (text: string) =
       <Text tone="muted" size="sm" my="1em">
         {t('games.dropHint')}
       </Text>
+      {error && (
+        <Result tone="wrong" mb="3" role="alert">
+          {error}
+        </Result>
+      )}
       <styled.textarea
         className={input()}
         mt="1"
@@ -58,11 +63,6 @@ export function ImportBox({ onImport, open, bare }: { onImport: (text: string) =
           {t('games.openAFile')}
         </FilePicker>
       </Wrap>
-      {error && (
-        <Result tone="wrong" mb="3">
-          {error}
-        </Result>
-      )}
     </>
   )
   if (bare) return <Box mt="3">{content}</Box>

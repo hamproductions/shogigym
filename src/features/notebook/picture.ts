@@ -38,7 +38,8 @@ const boardOf = (sfen: string, side: Side, marks: Partial<SheetBoard>): SheetBoa
 
 export function shapePicture(start: string, sfen: string, moves: string[], side: Side): Picture {
   const before = positionOf(start).board
-  const after = positionOf(sfen).board
+  const { board: after, checked, color } = positionOf(sfen)
+  const inCheck = (checked && kingSquare(sfen, color)) || undefined
   const pieces = after.listNonEmptySquares()
   const few = pieces.length <= FEW_PIECES
   const own = side === 'sente' ? Color.BLACK : Color.WHITE
@@ -54,7 +55,7 @@ export function shapePicture(start: string, sfen: string, moves: string[], side:
       return [square, (few ? 1 : 0.1) + (moved ? 1 : 0) + (isRecent ? 2 : 0) + (guards ? 1 : 0) + (king?.equals(square) ? 3 : 0)]
     }),
   )
-  const crop = moves.length || few ? windowOf(weights, recent.slice(-1), side) : undefined
+  const crop = moves.length || few ? windowOf(weights, [...recent.slice(-1), ...(inCheck ? [inCheck] : [])], side) : undefined
   const whole = boardOf(sfen, side, {})
   return { sfen, side, whole, small: crop ? { ...whole, crop } : whole, theirs: [], yours: [] }
 }

@@ -19,7 +19,7 @@ export function WeekSummary({ week }: { week: Week }) {
   const { kind, ...numbers } = week.progress
   const figures = [
     { key: 'daysPractised', value: week.practised },
-    { key: 'matesSolved', value: week.mates },
+    { key: 'matesSolved', value: week.mates.length },
     { key: 'tacticsPractised', value: week.tactics },
     { key: 'chaptersFinished', value: week.chapters },
   ].filter(({ value }) => value > 0)

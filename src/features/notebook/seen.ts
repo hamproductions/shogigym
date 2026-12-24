@@ -1,11 +1,9 @@
+import { savedRecord } from '@/utils/saved'
+
 const KEY = 'joseki-practice:notebook-seen:v1'
 
 export function loadSeen(): Record<string, number> {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}')
-  } catch {
-    return {}
-  }
+  return savedRecord(KEY)
 }
 
 export function markSeen(id: string, now = Date.now()) {

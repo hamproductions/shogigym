@@ -3,6 +3,8 @@ import { styled } from 'styled-system/jsx'
 import { Button } from '@/app/ui/Button'
 import { Marks } from '@/app/ui/SideMark'
 import type { Text } from '@/data/strategies'
+import { AddToSheet } from '@/features/my-sheet/AddToSheet'
+import { learnedCard } from '@/features/my-sheet/newCards'
 import { titleOf, type Learned } from './entries'
 import { NoteCard } from './NoteCard'
 import { Line, Topic } from './notebook.styles'
@@ -64,6 +66,7 @@ export function LearnedCard({ entry, board, onOpenCourse }: { entry: Learned; bo
           {t('notebook.readAgain')}
         </Button>
       )}
+      {note && <AddToSheet card={learnedCard(entry, note)} />}
     </NoteCard>
   )
 }

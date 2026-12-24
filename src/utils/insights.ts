@@ -16,7 +16,7 @@ export type InsightGame = {
   moves: string[]
   side: Side
   savedAt: number
-  result?: 'win' | 'loss' | 'resigned' | 'time'
+  result?: 'win' | 'loss' | 'draw' | 'resigned' | 'time'
 }
 
 export type SkillKey = 'opening' | 'middle' | 'endgame' | 'convert' | 'tenacity' | 'punish' | 'steady'
@@ -68,6 +68,7 @@ const RECOVERED = 0.5
 const KEPT = 0.6
 const SOLID: Label[] = ['brilliant', 'great', 'best', 'excellent', 'good', 'book']
 const MIN_SAMPLE = 3
+const ENOUGH_MOVES = 10
 
 const strip = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
 const other = (side: Side): Side => (side === 'sente' ? 'gote' : 'sente')
@@ -278,9 +279,11 @@ export function buildInsights(games: InsightGame[], reviewOf: (sfen: string, usi
   if (topTag && topTag[1] >= 2) suggestions.push({ kind: 'weakness', weight: 80 + topTag[1], tag: topTag[0], params: { count: topTag[1] } })
   for (const key of ['convert', 'tenacity', 'punish', 'steady'] as const) {
     const s = skills.find((x) => x.key === key)!
-    if (s.value !== null && s.value < 60) suggestions.push({ kind: key, weight: 70 - s.value / 2, params: { percent: s.value, hits: s.hits, total: s.total } })
+    if (s.value === null || s.value >= 60) continue
+    const slipped = { percent: 100 - s.value, hits: s.total - s.hits, total: s.total }
+    suggestions.push({ kind: key, weight: 70 - s.value / 2, params: key === 'steady' ? slipped : { percent: s.value, hits: s.hits, total: s.total } })
   }
-  if (pieceStats[0] && pieceStats[0].rate >= 15)
+  if (pieceStats[0] && pieceStats[0].rate >= 15 && pieceStats[0].moves >= ENOUGH_MOVES)
     suggestions.push({ kind: 'piece', weight: 60, params: { piece: pieceStats[0].piece, percent: pieceStats[0].rate, moves: pieceStats[0].moves } })
   if (turningPly !== null && turning.length >= 3) suggestions.push({ kind: 'turn', weight: 50, params: { ply: turningPly } })
   suggestions.sort((a, b) => b.weight - a.weight)

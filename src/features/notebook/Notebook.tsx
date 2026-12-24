@@ -4,21 +4,32 @@ import { useSession } from '@/app/hooks/session'
 import { usePlanBoard } from '@/app/modes/lesson/usePlanBoard'
 import { PanelSkeleton } from '@/app/panels/PanelSkeleton'
 import { Button } from '@/app/ui/Button'
+import { CastleShelf } from '@/features/castles/CastleShelf'
+import { builtCastles } from '@/features/castles/stars'
+import { useReadPieces } from '@/features/read-pieces/progress'
+import { ReadShelf } from '@/features/read-pieces/ReadOffer'
+import { Trophies } from '@/features/small-games/Trophies'
+import { useTrophies } from '@/features/small-games/useTrophies'
+import { Album } from './Album'
 import { EmptyNotebook } from './EmptyNotebook'
+import { GameCards } from './GameCards'
 import { LearnedCard } from './LearnedCard'
 import { MistakeCard } from './MistakeCard'
 import { Heading } from './notebook.styles'
+import { OffBookNotes } from './OffBookNotes'
 import { Part } from './Part'
 import type { Picture } from './picture'
 import { Recall } from './Recall'
 import { useNotebook } from './useNotebook'
 import { useShown } from './useShown'
+import { WeekMates } from './WeekMates'
 import { WeekSummary } from './WeekSummary'
 import { YourSheets } from './YourSheets'
 
 type Props = {
   onOpenSheet: (id: string) => void
   onOpenCourse?: (courseId: string) => void
+  onOpenMate?: (id: string) => void
   onReviewMistake?: (id: string) => void
   onReviewAll?: () => void
 }
@@ -28,27 +39,30 @@ function OnBoard({ picture }: { picture: Picture }) {
   return null
 }
 
-export function Notebook({ onOpenSheet, onOpenCourse, onReviewMistake, onReviewAll }: Props) {
+export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistake, onReviewAll }: Props) {
   const { t } = useTranslation()
   const { mode } = useSession()
   const { ready, pending, empty, learned, sheetIds, pinned, groups, week } = useNotebook()
   const board = useShown()
+  const trophies = useTrophies()
+  const lit = useReadPieces().read.length > 0 && mode === 'lesson'
+  const built = mode === 'lesson' ? builtCastles() : []
   return (
     <styled.section aria-label={t('notebook.title')}>
-      <styled.h2 m="0" fontFamily="mincho" fontWeight="heavy" fontSize="xl" lineHeight="tight">
-        {t('notebook.title')}
-      </styled.h2>
       {board.bigBoard && board.shown && <OnBoard picture={board.shown.picture} />}
-      {empty ? (
+      {empty && !trophies.length && !built.length && !lit ? (
         <EmptyNotebook ready={ready} onOpenCourse={onOpenCourse} />
       ) : (
-        <Grid gap="6" mt="4">
+        <Grid gap="6">
           {pending && <PanelSkeleton />}
           {mode !== 'spar' && learned.length > 0 && <Recall entries={learned} board={board} />}
           <Part title={t('notebook.learned')} entries={learned}>
             {(entry) => <LearnedCard key={entry.id} entry={entry} board={board} onOpenCourse={onOpenCourse} />}
           </Part>
+          <OffBookNotes board={board} onOpenCourse={onOpenCourse} />
           {sheetIds.length > 0 && <YourSheets ids={sheetIds} pinned={pinned} onOpen={onOpenSheet} />}
+          <Album board={board} onAgain={onReviewMistake} />
+          <GameCards board={board} onReview={onReviewMistake} />
           <Part
             title={t('notebook.mistakes')}
             entries={groups}
@@ -62,6 +76,10 @@ export function Notebook({ onOpenSheet, onOpenCourse, onReviewMistake, onReviewA
           >
             {(group) => <MistakeCard key={group.id} group={group} board={board} onReview={onReviewMistake} />}
           </Part>
+          <Trophies trophies={trophies} board={board} />
+          <CastleShelf title={t('castles.yours')} castles={built} />
+          {mode === 'lesson' && <ReadShelf />}
+          {week.mates.length > 0 && <WeekMates ids={week.mates} onOpen={onOpenMate} />}
           {week.practised > 0 && (
             <styled.section aria-label={t('notebook.week')}>
               <Heading>{t('notebook.week')}</Heading>

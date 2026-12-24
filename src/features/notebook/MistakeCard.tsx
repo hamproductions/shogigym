@@ -5,6 +5,8 @@ import { Icon } from '@/app/icons'
 import { Button } from '@/app/ui/Button'
 import { FlipMarks } from '@/app/ui/SideMark'
 import { colorSide, moveText, positionOf } from '@/utils/shogi'
+import { AddToSheet } from '@/features/my-sheet/AddToSheet'
+import { mistakeCard } from '@/features/my-sheet/newCards'
 import { reasonIn, type MistakeGroup } from './mistakeGroups'
 import { NoteCard } from './NoteCard'
 import { Line, MoveTag } from './notebook.styles'
@@ -76,6 +78,7 @@ export function MistakeCard({ group, board, onReview }: { group: MistakeGroup; b
           </Button>
         )}
       </Flex>
+      <AddToSheet key={mistake.id} card={mistakeCard(mistake, { key: `notebook.mistake.${group.kind}` })} />
     </NoteCard>
   )
 }

@@ -1,17 +1,22 @@
-import { Suspense, lazy, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box, Wrap } from 'styled-system/jsx'
 import { loadGames } from '@/app/games'
+import type { AiStrength } from '@/appearance/settings'
 import { SavedGames } from './SavedGames'
 import type { AnalyzeGames } from './useAnalyzeGames'
 import { Button } from '@/app/ui/Button'
 import { Badge } from '@/components/ui'
 import { Muted } from '@/app/panels/panels.styles'
+import { WindowGuard } from '@/app/ui/WindowGuard'
+import { lazyWindow } from '@/app/ui/lazyWindow'
 
-const ImportBox = lazy(() => import('./ImportBox').then((m) => ({ default: m.ImportBox })))
-const PositionEditorDialog = lazy(() => import('./PositionEditor').then((m) => ({ default: m.PositionEditorDialog })))
+const ImportBox = lazyWindow(() => import('./ImportBox').then((m) => ({ default: m.ImportBox })))
+const PositionEditorDialog = lazyWindow(() => import('./PositionEditor').then((m) => ({ default: m.PositionEditorDialog })))
 
-export function GamesBox({ games, browse = true }: { games: AnalyzeGames; browse?: boolean }) {
+type GamesBoxProps = { games: AnalyzeGames; level: AiStrength; browse?: boolean }
+
+export function GamesBox({ games, level, browse = true }: GamesBoxProps) {
   const { t } = useTranslation()
   const [note, setNote] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
@@ -49,7 +54,7 @@ export function GamesBox({ games, browse = true }: { games: AnalyzeGames; browse
         <Button
           size="sm"
           onClick={() =>
-            navigator.clipboard.writeText(games.exportKif()).then(
+            navigator.clipboard.writeText(games.exportKif(level)).then(
               () => setNote(t('games.kifCopiedPasteItInto')),
               () => setNote(t('games.couldNotCopyToThe')),
             )
@@ -60,15 +65,15 @@ export function GamesBox({ games, browse = true }: { games: AnalyzeGames; browse
       </Wrap>
       {note && <Muted m="{spacing.2} 0 0">{note}</Muted>}
       {editing && (
-        <Suspense fallback={null}>
+        <WindowGuard onClose={() => setEditing(false)}>
           <PositionEditorDialog games={games} onClose={() => setEditing(false)} />
-        </Suspense>
+        </WindowGuard>
       )}
       {view === 'saved' && <SavedGames games={games} />}
       {view === 'load' && (
-        <Suspense fallback={null}>
+        <WindowGuard>
           <ImportBox onImport={games.importGame} open />
-        </Suspense>
+        </WindowGuard>
       )}
     </Box>
   )

@@ -40,14 +40,16 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
   const [query, setQuery] = useState('')
   const [strategy, setStrategy] = useState('')
   const [limit, setLimit] = useState(20)
-  const names = [...new Set(stored.flatMap((game) => summaryOf(game)?.names ?? []).filter((name) => name !== '居玉'))].sort((a, b) =>
-    formationName(a, i18n.language).localeCompare(formationName(b, i18n.language), i18n.language),
-  )
+  const shownName = (name: string) => (name === '居玉' ? null : formationName(name, i18n.language))
+  const names = [...new Set(stored.flatMap((game) => summaryOf(game)?.names ?? []))]
+    .map((name) => ({ name, shown: shownName(name) ?? '' }))
+    .filter(({ shown }) => shown)
+    .sort((a, b) => a.shown.localeCompare(b.shown, i18n.language))
   const dates = useMemo(() => {
     const formatter = new Intl.DateTimeFormat(i18n.language, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
     return new Map(stored.map((game) => [game.savedAt, formatter.format(new Date(game.savedAt))]))
   }, [stored, i18n.language])
-  const search = query.trim().toLocaleLowerCase()
+  const search = query.trim().normalize('NFKC').toLocaleLowerCase()
   const filtered = stored.filter((game) => {
     const summary = summaryOf(game)
     if (strategy && !summary?.names.includes(strategy)) return false
@@ -56,9 +58,10 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
       game.players?.sente,
       game.players?.gote,
       dates.get(game.savedAt),
-      ...(summary?.names.flatMap((name) => [name, formationName(name, 'en')]) ?? []),
+      ...(summary?.names.flatMap((name) => [name, formationName(name, 'en') ?? '']) ?? []),
     ]
       .join(' ')
+      .normalize('NFKC')
       .toLocaleLowerCase()
     return text.includes(search)
   })
@@ -98,9 +101,9 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
             borderRadius="md"
           >
             <option value="">{t('games.allFormations')}</option>
-            {names.map((name) => (
+            {names.map(({ name, shown }) => (
               <option key={name} value={name}>
-                {formationName(name, i18n.language)}
+                {shown}
               </option>
             ))}
           </styled.select>
@@ -146,11 +149,11 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
                       <styled.span color="fg.muted">{t('games.formationUnavailable')}</styled.span>
                     ) : (
                       (['sente', 'gote'] as const).map((side) => {
-                        const labels = [summary[side].strategy, summary[side].castle].filter((name): name is string => !!name && name !== '居玉')
+                        const labels = [summary[side].strategy, summary[side].castle].flatMap((name) => (name && shownName(name)) || [])
                         return (
                           labels.length > 0 && (
                             <styled.span key={side} px="1.5" py="0.5" borderRadius="sm" bg="surface.3">
-                              <Marks>{sideMark(side)}</Marks> {labels.map((name) => formationName(name, i18n.language)).join(' · ')}
+                              <Marks>{sideMark(side)}</Marks> {labels.join(' · ')}
                             </styled.span>
                           )
                         )
