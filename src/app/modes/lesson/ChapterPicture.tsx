@@ -1,13 +1,16 @@
 import { styled } from 'styled-system/jsx'
+import { finishedChapters } from '@/data/curriculum'
 import { MiniBoard } from '@/features/sheets/MiniBoard'
 import type { Course } from '@/utils/model'
 import { chapterBoard } from './chapterBoard'
+import { DoneSeal } from './finish/DoneSeal'
+
+const Place = styled('span', { base: { position: 'relative', display: 'block', flex: 'none' } })
 
 const Frame = styled('span', {
   base: {
     display: 'grid',
     placeItems: 'center',
-    flex: 'none',
     w: '88px',
     h: '96px',
     maxH: '96px',
@@ -17,7 +20,10 @@ const Frame = styled('span', {
   },
 })
 
-/** A small picture beside a chapter's name. The space is kept while the chapter is still loading. */
+/** A small picture beside a chapter's name, with a seal once the chapter is finished. The space is kept while the chapter is still loading. */
 export const ChapterPicture = ({ course }: { course: Course | undefined }) => (
-  <Frame aria-hidden="true">{course && <MiniBoard board={chapterBoard(course)} label="" />}</Frame>
+  <Place>
+    <Frame aria-hidden="true">{course && <MiniBoard board={chapterBoard(course)} label="" />}</Frame>
+    {course && finishedChapters().has(course.id) && <DoneSeal on="picture" />}
+  </Place>
 )

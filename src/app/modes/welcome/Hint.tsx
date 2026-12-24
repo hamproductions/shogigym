@@ -5,13 +5,16 @@ import { Icon } from '@/app/icons'
 import { Button } from '@/app/ui/Button'
 import { useHint, type HintId } from './hints'
 
-export function Hint({ id, when = true, ...styles }: { id: HintId; when?: boolean } & HTMLStyledProps<'div'>) {
+type HintProps = { id: HintId; when?: boolean; act?: () => void } & HTMLStyledProps<'div'>
+
+export function Hint({ id, when = true, act, ...styles }: HintProps) {
   const { t } = useTranslation()
   const { shown, close } = useHint(id, when)
   if (!shown) return null
   return (
     <styled.div
       role="status"
+      data-hint=""
       display="flex"
       alignItems="center"
       gap="1"
@@ -31,6 +34,19 @@ export function Hint({ id, when = true, ...styles }: { id: HintId; when?: boolea
       <styled.span flex="1" minW="0">
         {t(`welcome.hints.${id}`)}
       </styled.span>
+      {act && (
+        <Button
+          variant="primary"
+          minH="11"
+          flex="none"
+          onClick={() => {
+            close()
+            act()
+          }}
+        >
+          {t(`welcome.hintAct.${id}`)}
+        </Button>
+      )}
       <Button variant="icon" size="sm" flex="none" onClick={close} aria-label={t('welcome.hintClose')} title={t('welcome.hintClose')}>
         <Icon name="close" size={16} />
       </Button>

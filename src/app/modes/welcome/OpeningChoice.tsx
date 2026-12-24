@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Box, Flex } from 'styled-system/jsx'
 import { Button } from '@/app/ui/Button'
 import { Select } from '@/app/ui/Select'
-import { setSettings, useSettings } from '@/appearance/settings'
+import { useSettings } from '@/appearance/settings'
 import { mainStrategies, strategyById, type Wing } from '@/data/strategies'
+import { chooseOpening } from '@/features/path/openingChoice'
 import { MiniBoard } from '@/features/sheets/MiniBoard'
 import { OpeningButton, OpeningGrid, OpeningName, OpeningText, Recommended, touchSize } from './card.styles'
 import { OPENING_PICKS, RECOMMENDED } from './openings'
@@ -14,7 +15,7 @@ const WINGS: { wing: Wing; label: 'ranging' | 'static' }[] = [
   { wing: 'ibisha', label: 'static' },
 ]
 
-export function OpeningChoice({ onPick }: { onPick: () => void }) {
+export function OpeningChoice({ onPick }: { onPick: (main: string) => void }) {
   const { t } = useTranslation()
   const { lang } = useSettings()
   const [other, setOther] = useState('')
@@ -23,8 +24,8 @@ export function OpeningChoice({ onPick }: { onPick: () => void }) {
     return strategy ? (lang === 'ja' ? strategy.ja : strategy.en) : id
   }
   const pick = (id: string) => {
-    setSettings({ mainStrategy: id })
-    onPick()
+    chooseOpening(id)
+    onPick(id)
   }
   const placeholder = t('welcome.other')
   const options = useMemo(() => [{ value: '', label: placeholder }], [placeholder])

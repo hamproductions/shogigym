@@ -28,7 +28,7 @@ export function setupNames(ja: boolean) {
     const stage = stageOf(setup)
     if (stage) return { view: `stage:${stage.id}`, label: text(stage.name) }
     const page = pageOf(setup)
-    return page ? { view: `strategy:${page.id}`, label: text(page.name) } : { view: null, label: ja ? '将棋を学ぶ' : 'Learn shogi' }
+    return page ? { view: `strategy:${page.id}`, label: text(page.name) } : { view: null, label: ja ? '学びの道' : 'Your path' }
   }
   return { name, fullName, homeOf }
 }

@@ -1,4 +1,4 @@
-import { mainBranch, setupOf, strip } from '@/utils/book'
+import { mainBranch, setupOf, strip, timesSeen } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { sideToMove, type Course, type JosekiNode } from '@/utils/model'
 import { positionOf } from '@/utils/shogi'
@@ -49,15 +49,15 @@ export function achievementOf(course: Course, lesson: Lesson, moves: string[]): 
 }
 
 export function otherReplies(course: Course, moves: string[]) {
-  const replies: { id: string; sfen: string; usi: string }[] = []
+  const replies: { id: string; ply: number; sfen: string; usi: string; seen: boolean }[] = []
   let node: JosekiNode | null | undefined = course.root
-  for (const usi of moves) {
+  for (const [ply, usi] of moves.entries()) {
     if (!node) break
     if (sideToMove(node) !== course.userSide)
       for (const branch of node.branches)
         if (branch.usi !== usi && branch.kind !== 'deviation' && branch.child && mainBranch(branch.child))
-          replies.push({ id: branch.child.id, sfen: node.sfen, usi: branch.usi })
+          replies.push({ id: branch.child.id, ply: ply + 1, sfen: node.sfen, usi: branch.usi, seen: timesSeen(course, node, branch.usi) > 0 })
     node = node.branches.find((branch) => branch.usi === usi)?.child
   }
-  return replies.reverse()
+  return [...replies.filter(({ seen }) => !seen), ...replies.filter(({ seen }) => seen)]
 }

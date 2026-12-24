@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from 'react'
+import { store as remember, stored as remembered } from './reading'
 
 export type LearnTab = 'lessons' | 'sheets' | 'notebook'
-export type LearnView = { tab: LearnTab; sheet: string | null }
+export type LearnView = { tab: LearnTab; sheet: string | null; castle: string | null; reading: boolean }
 
 const KEY = 'joseki-practice:learn-view:v1'
-const START: LearnView = { tab: 'lessons', sheet: null }
+const LIBRARY_KEY = 'joseki-practice:library-view:v2'
+const START: LearnView = { tab: 'lessons', sheet: null, castle: null, reading: false }
 
 function stored(): LearnView {
   try {
@@ -14,17 +16,43 @@ function stored(): LearnView {
   }
 }
 
-let view = typeof window === 'undefined' ? START : stored()
+const server = typeof window === 'undefined'
+let view = server ? START : stored()
+let library = server ? null : remembered(LIBRARY_KEY)
 const listeners = new Set<() => void>()
+const changed = () => listeners.forEach((listener) => listener())
 
-export function openLearn(tab: LearnTab, sheet: string | null = null) {
-  view = { tab, sheet }
+function show(next: LearnView) {
+  view = next
   try {
     sessionStorage.setItem(KEY, JSON.stringify(view))
   } catch (error) {
     console.warn('learn page not remembered', error)
   }
-  listeners.forEach((listener) => listener())
+  changed()
+}
+
+export const openLearn = (tab: LearnTab, sheet: string | null = null) => show({ tab, sheet, castle: null, reading: false })
+
+export const openCastle = (castle: string) => show({ ...view, castle, reading: false })
+
+export const clearLearnBoard = () => (view.castle || view.reading) && show({ ...view, castle: null, reading: false })
+
+export const closeCastle = () => show({ ...view, castle: null })
+
+/** The round "Which piece is this?". */
+export const openReading = () => show({ ...view, castle: null, reading: true })
+
+export const closeReading = () => show({ ...view, reading: false })
+
+export function seedLibrary(next: string | null) {
+  library = next
+  remember(LIBRARY_KEY, next)
+}
+
+export function openLibrary(next: string | null) {
+  seedLibrary(next)
+  changed()
 }
 
 const subscribe = (listener: () => void) => {
@@ -39,4 +67,11 @@ export const useLearnView = () =>
     subscribe,
     () => view,
     () => START,
+  )
+
+export const useLibraryView = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => library,
+    () => null,
   )

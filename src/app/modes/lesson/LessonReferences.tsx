@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { styled } from 'styled-system/jsx'
 import type { JsxStyleProps } from 'styled-system/types'
 import type { LessonReference } from '@/utils/catalog'
@@ -20,3 +21,10 @@ export function LessonReferences({ references, ja, ...styles }: JsxStyleProps & 
     </styled.p>
   )
 }
+
+export const FoldedReferences = ({ references, ja }: Pick<ComponentProps<typeof LessonReferences>, 'references' | 'ja'>) => (
+  <styled.details mt="3" color="fg.muted" fontSize="xs">
+    <styled.summary cursor="pointer">{ja ? '参考資料' : 'References'}</styled.summary>
+    <LessonReferences references={references} ja={ja} mt="2" />
+  </styled.details>
+)

@@ -7,18 +7,22 @@ import { PositionView } from '@/rendering/PositionView'
 import { moveText, type Side } from '@/utils/shogi'
 import type { GameSummary } from './gameSummary'
 
-type TurningPointProps = { summary: GameSummary; rating: boolean; side: Side; onRetry: (ply: number) => void }
+const WHOLE_GAME = 20
 
-export function TurningPoint({ summary, rating, side, onRetry }: TurningPointProps) {
+type TurningPointProps = { summary: GameSummary; rating: boolean; stopped: boolean; side: Side; onRetry: (ply: number) => void }
+
+export function TurningPoint({ summary, rating, stopped, side, onRetry }: TurningPointProps) {
   const { t } = useTranslation()
-  const { firstBad, own, reviewed } = summary
-  if (!firstBad)
+  const { worst, moves, own, reviewed } = summary
+  if (!worst)
     return (
       <styled.p m="0" maxW="34ch" fontSize="sm" lineHeight="normal" role="status">
-        {t(reviewed >= own ? 'finish.turn.none' : rating ? 'finish.turn.looking' : 'finish.turn.unrated')}
+        {stopped && moves < WHOLE_GAME
+          ? t('shell.stoppedEarly', { count: moves })
+          : t(reviewed >= own ? 'finish.turn.none' : rating ? 'finish.turn.looking' : 'finish.turn.unrated')}
       </styled.p>
     )
-  const { ply, sfen, usi } = firstBad
+  const { ply, sfen, usi } = worst
   const move = moveText(sfen, usi)
   const reason = cachedReview(sfen, usi)?.reasons[0]
   return (

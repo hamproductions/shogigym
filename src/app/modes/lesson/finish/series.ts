@@ -2,7 +2,10 @@ import { SETUPS, type Course } from '@/utils/model'
 import { coursesOf, setupOf } from '@/utils/book'
 import { courseProgress } from '@/app/practice'
 import type { LessonMode } from '@/app/types'
-import { nextUnitAfter } from '@/data/curriculum'
+import { savedLevel } from '@/app/hooks/useLevel'
+import { nextTopicAfter } from '@/app/path'
+import { finishedChapters } from '@/data/curriculum'
+import { openLearn, openLibrary } from '../learnView'
 import { RANDOM_KEY, store, stored } from '../reading'
 import type { Lesson } from '../useLesson'
 
@@ -26,6 +29,13 @@ function writeTally(tally: Tally | null) {
   }
 }
 
+/** Without the lines for a side the learner has not started yet: the turned board is a lesson of its own. */
+export function onKnownSide(courses: Course[], side = courses[0]?.userSide) {
+  const finished = finishedChapters()
+  const known = new Set([side, ...courses.filter((c) => finished.has(c.id) || courseProgress(c).learned > 0).map((c) => c.userSide)])
+  return courses.filter((c) => known.has(c.userSide))
+}
+
 export type LessonSeries = ReturnType<typeof seriesOf>
 
 export function seriesOf(course: Course, lesson: Lesson) {
@@ -35,9 +45,7 @@ export function seriesOf(course: Course, lesson: Lesson) {
   const at = siblings.findIndex((c) => c.baseId === course.baseId)
   const random = stored(RANDOM_KEY) === setup.id
   const quizzable = siblings.filter((c) => courseProgress(c).total > 0)
-  const unit = setup.id.startsWith('lesson-') ? setup.id.slice('lesson-'.length) : null
-  const nextUnit = unit ? nextUnitAfter(unit) : undefined
-  const nextSetup = nextUnit ? SETUPS.find((s) => s.id === `lesson-${nextUnit}`) : undefined
+  const following = setup.path && at === siblings.length - 1 ? nextTopicAfter(course, savedLevel()) : undefined
   const go = (next: Course | undefined, mode: LessonMode, shuffled = random) => {
     if (!next) return
     if (shuffled && random) {
@@ -48,14 +56,19 @@ export function seriesOf(course: Course, lesson: Lesson) {
     lesson.open(next, mode)
   }
   const pick = () => {
-    const others = quizzable.filter((c) => c.baseId !== course.baseId)
-    return others[Math.floor(Math.random() * others.length)] ?? quizzable[0]
+    const others = onKnownSide(quizzable, course.userSide).filter((c) => c.baseId !== course.baseId)
+    return others[Math.floor(Math.random() * others.length)] ?? course
   }
-  const leaveTo = (id: string) => {
+  const leaveTo = (id: string | null) => {
     store(RANDOM_KEY, null)
     writeTally(null)
+    openLearn('lessons')
     lesson.leave()
     lesson.setPickerSetup(id)
+  }
+  const goOn = () => {
+    if (following?.kind === 'choose') openLibrary('choose')
+    leaveTo(following?.kind === 'unit' ? following.setup.id : null)
   }
   return {
     at,
@@ -66,7 +79,8 @@ export function seriesOf(course: Course, lesson: Lesson) {
     next: random ? (mode: LessonMode) => go(pick(), mode) : at < siblings.length - 1 ? (mode: LessonMode) => go(siblings[at + 1], mode) : null,
     shuffle: quizzable.length > 1 ? () => go(pick(), 'quiz', true) : null,
     back: () => leaveTo(setup.id),
-    nextTopic: nextSetup && (() => leaveTo(nextSetup.id)),
+    nextTopic: following && goOn,
+    topicLabel: following?.kind === 'choose' ? 'path.choose.title' : 'lesson.nextArticle',
   }
 }
 
@@ -75,7 +89,7 @@ export function chapterAfter(course: Course, lesson: Lesson) {
   if (!series) return null
   const next = coursesOf(setupOf(course)!.courseIds)[series.at + 1]
   if (next) return { label: 'lesson.nextSequence', run: () => (store(RANDOM_KEY, null), void lesson.open(next, 'study')) }
-  return series.nextTopic ? { label: 'lesson.nextArticle', run: series.nextTopic } : { label: 'lesson.backToArticle', run: series.back }
+  return series.nextTopic ? { label: series.topicLabel, run: series.nextTopic } : { label: 'lesson.backToArticle', run: series.back }
 }
 
 export function nextCourseAfter(course: Course) {

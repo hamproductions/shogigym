@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Square, type PieceType } from 'tsshogi'
 import type { BoardSession, SourceMarks } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
+import { rememberTask } from '@/app/modes/drill/taps'
+import { noteMiss, noteSolved } from '@/features/piece-help/progress'
 import { playSound } from '@/appearance/settings'
 import { finishedChapters } from '@/data/curriculum'
 import type { LessonTask } from '@/utils/curriculum'
@@ -28,7 +30,6 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   const { liveSfen, userSide, selection, setSelection, promotion, setPromotion, setTrial } = session
   const [records, setRecords] = useState(taskRecords)
   const [attempt, setAttempt] = useState<Attempt | null>(null)
-  const [pointer, setPointer] = useState<Square | null>(null)
   const id = slot?.id ?? null
   const task = slot?.task ?? null
   const color = sideColor(userSide)
@@ -47,12 +48,19 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   const passed = useMemo(() => !!slot && finishedChapters().has(slot.courseId), [slot])
   const at = useMemo(() => (task?.kind === 'collect' ? Square.newByUSI(moves?.at(-1)?.slice(2, 4) ?? task.piece) : null), [task, moves])
   const found = useMemo(
-    () => (task?.kind === 'collect' ? task.squares.filter((usi) => moves?.some((move) => move.slice(2, 4) === usi)) : (current?.found ?? [])),
-    [task, moves, current?.found],
+    () =>
+      task?.kind === 'collect'
+        ? task.squares.filter((usi) => moves?.some((move) => move.slice(2, 4) === usi))
+        : phase === 'closed'
+          ? (task?.squares ?? [])
+          : (current?.found ?? []),
+    [task, moves, phase, current?.found],
   )
 
   const finish = (done: Attempt, stars: number) => {
     setRecords(recordTask(done.id, stars))
+    if (task) rememberTask(done.id, task, done.sfens[0], stars > 0)
+    noteSolved(done.id, stars > 0)
     setAttempt({ ...done, phase: 'solved', miss: null, stars })
     if (stars) playSound('right')
   }
@@ -70,6 +78,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     if (!current || !task) return
     const position = positionOf(current.sfens.at(-1)!)
     setAttempt({ ...current, miss: { square: square.usi, text: missText(t, i18n.language, task, position, square, color) } })
+    noteMiss(current.id)
     playSound('wrong')
     shake('.app-board-scene')
   }
@@ -96,11 +105,23 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     step(current, options[0].usi)
   }
   const pressNow = useLatest(press)
+  const describeNow = useLatest(({ usi }: Square) => {
+    if (!task?.squares.includes(usi)) return undefined
+    if (task.kind === 'collect') return found.includes(usi) ? undefined : t('tasks.padStar')
+    return found.includes(usi) ? t('tasks.padFound') : undefined
+  })
 
   useLayoutEffect(() => {
     if (!visible || !sfens || !moves) return setTrial(null)
-    setTrial({ base: liveSfen, sfens, moves, onSquare: (square, from) => pressNow.current(square, from) })
-  }, [visible, liveSfen, sfens, moves, setTrial, pressNow])
+    setTrial({
+      base: liveSfen,
+      sfens,
+      moves,
+      onSquare: (square, from) => pressNow.current(square, from),
+      describe: (square) => describeNow.current(square),
+      takes: () => phase === 'open',
+    })
+  }, [visible, phase, liveSfen, sfens, moves, setTrial, pressNow, describeNow])
 
   useEffect(() => {
     if (!visible || promotion) return
@@ -139,9 +160,8 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   const sfen = sfens?.at(-1) ?? liveSfen
   const missSquare = current?.miss?.square ?? null
   const decorate = useCallback(
-    (reading: SourceMarks) =>
-      task ? taskMarks(task, { sfen, found, moved: !!moves?.length, miss: missSquare, pointer: open ? (pointer?.usi ?? null) : null }, reading) : reading,
-    [task, sfen, found, moves, missSquare, pointer, open],
+    (reading: SourceMarks) => (task ? taskMarks(task, { sfen, found, moved: !!moves?.length, miss: missSquare }, reading) : reading),
+    [task, sfen, found, moves, missSquare],
   )
 
   const localText = (kind: 'prompt' | 'done') => (!task ? '' : i18n.language === 'ja' ? task[kind].ja : localizeSquares(task[kind].en))
@@ -155,6 +175,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     task,
     open,
     visible,
+    marked: visible || task?.kind === 'tap',
     blocking: open && !recorded && !passed,
     showing: phase === 'showing',
     prompt: localText('prompt'),
@@ -168,8 +189,6 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     fresh: current?.stars != null,
     decorate,
     sfen,
-    pointer,
-    setPointer,
     press,
     commit: (usi: string) => {
       setPromotion(null)

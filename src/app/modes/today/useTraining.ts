@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { dayLog, logGame, setGoals, stepDone, stepsOf, suggestedMate, useDaily, planGoals, type StepKind } from '@/app/daily'
-import { knowsMate, nextChapter, nextOpening } from '@/app/path'
+import { LONG_BREAK, dayLog, daysAway, logGame, setGoals, stepDone, stepsOf, useDaily, planGoals, type StepKind } from '@/app/daily'
+import { chaptersToday, knowsMate, mateToday, mustChooseOpening, nextChapter, nextOpening, type Next } from '@/app/path'
 import { countDue } from '@/app/practice'
 import type { Level, Mode } from '@/app/types'
 import type { Drill } from '@/app/modes/drill/useDrill'
+import { openLearn, openLibrary } from '@/app/modes/lesson/learnView'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { TesujiTrainer } from '@/app/modes/tesuji/useTesuji'
 import type { Tsume } from '@/app/modes/tsume/useTsume'
@@ -36,21 +37,24 @@ type Trainers = {
   tesuji: TesujiTrainer
   enter: (mode: Mode, begin?: () => void) => void
   openChapter: (id: string) => boolean
+  onReturn: () => void
 }
 
-export function useTraining({ mode, level, welcome, atRoot, restored, busy, lesson, drill, tsume, tesuji, enter, openChapter }: Trainers) {
+export function useTraining({ mode, level, welcome, atRoot, restored, busy, lesson, drill, tsume, tesuji, enter, openChapter, onReturn }: Trainers) {
   useDaily()
   useCourseVersion()
   const { mainStrategy } = useSettings()
   const [step, setStepState] = useState<StepKind | null>(storedStep)
   const [requested, setRequested] = useState(atRoot)
   const [started, setStarted] = useState(false)
+  const [summary, setSummary] = useState(false)
   const asked = useRef(false)
   const log = dayLog()
   const steps = stepsOf(log.goals)
   const ready = catalogLoaded()
   const planned = !!log.goals
   const worked = planned && Object.values(log.done).some(Boolean)
+  const mate = mateToday(tsume.history, level)
 
   const setStep = (value: StepKind | null) => {
     setStepState(value)
@@ -68,35 +72,61 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     countDue().then(
       (due) =>
         live &&
-        setGoals(planGoals({ level, due, knowsMate: knowsMate(level), hasLesson: !!nextChapter(level), hasOpening: !!nextOpening(level, mainStrategy) })),
+        setGoals(
+          planGoals({
+            level,
+            mate,
+            due,
+            knowsMate: knowsMate(level),
+            chapters: chaptersToday(level),
+            hasOpening: mustChooseOpening(level) || !!nextOpening(level, mainStrategy),
+            away: daysAway(),
+          }),
+        ),
       (error) => console.warn('daily plan not ready', error),
     )
     return () => {
       live = false
     }
-  }, [planned, worked, welcome, ready, level, mainStrategy])
+  }, [planned, worked, welcome, ready, level, mate, mainStrategy])
 
   const active = step && mode === STEP_MODE[step] && steps.includes(step) ? step : null
   const open = steps.filter((kind) => !stepDone(log, kind))
   const after = (kind: StepKind) => open.find((other) => steps.indexOf(other) > steps.indexOf(kind)) ?? open.find((other) => other !== kind)
 
-  const start = (kind: StepKind | undefined = open[0] ?? steps[0]) => {
-    if (!kind) return
-    setStep(kind)
-    setStarted(true)
-    if (kind === 'tsume') enter('tsume', () => tsume.start(suggestedMate(tsume.history, level), undefined, true))
-    if (kind === 'review') enter('drill', () => void drill.start('today'))
-    if (kind === 'tesuji') enter('tesuji', () => tesuji.startToday())
-    const next = kind === 'lesson' ? nextChapter(level) : kind === 'opening' ? nextOpening(level, mainStrategy) : undefined
+  const chooseFirst = () => {
+    openLearn('lessons')
+    openLibrary('choose')
+    lesson.leave()
+  }
+  const study = (next: Next | undefined = nextChapter(level)) => {
     if (next && !openChapter(next.course.id)) enter('lesson', () => void lesson.open(next.course, 'study'))
   }
+  const oneMore = () => {
+    setStep('lesson')
+    study()
+  }
+
+  const start = (kind: StepKind | undefined = open[0] ?? steps[0]) => {
+    if (!kind) return
+    if (kind !== 'review' && !worked && !started && daysAway() >= LONG_BREAK) onReturn()
+    setStep(kind)
+    setStarted(true)
+    if (kind === 'tsume') enter('tsume', () => tsume.start(mate, undefined, true))
+    if (kind === 'review') enter('drill', () => void drill.start('today'))
+    if (kind === 'tesuji') enter('tesuji', () => tesuji.startToday())
+    if (kind === 'lesson') study()
+    if (kind !== 'opening') return
+    if (mustChooseOpening(level)) enter('lesson', chooseFirst)
+    else study(nextOpening(level, mainStrategy))
+  }
+  const onePuzzle = () => {
+    setStep(null)
+    enter('tsume', () => tsume.start(mate, undefined, true))
+  }
   const begin = useLatest(() => {
-    if (open.length) {
-      if (asked.current || !busy) start()
-    } else if (asked.current) {
-      setStep(null)
-      enter('tsume', () => tsume.start(suggestedMate(tsume.history, level), undefined, true))
-    }
+    if (!open.length) setSummary(asked.current)
+    else if (asked.current || !busy) start()
   })
   useEffect(() => {
     if (!requested || !restored || !planned || !ready || welcome) return
@@ -105,7 +135,6 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   }, [requested, restored, planned, ready, welcome, begin])
   const done = !!active && (stepDone(log, active) || (active === 'review' && !!drill.drill && !drill.item))
   const upcoming = active ? after(active) : undefined
-  const sum = (count: (kind: StepKind) => number) => steps.reduce((total, kind) => total + count(kind), 0)
   const goalOf = (kind: StepKind) => log.goals?.[kind] ?? 0
 
   return {
@@ -113,17 +142,25 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     history: tsume.history,
     log,
     steps,
-    total: { done: sum((kind) => Math.min(goalOf(kind), log.done[kind] ?? 0)), goal: sum(goalOf) },
+    total: { done: steps.length - open.length, goal: steps.length },
+    now: active && { place: steps.indexOf(active) + 1, done: Math.min(goalOf(active), log.done[active] ?? 0), goal: goalOf(active) },
     active,
     done,
     upcoming,
     finished: done && !upcoming,
+    resting: mode === 'drill' ? !drill.item : mode !== 'lesson' || lesson.done,
     request: () => {
       asked.current = true
       setRequested(true)
     },
+    dismiss: () => setRequested(false),
+    chooseOpening: () => enter('lesson', chooseFirst),
     end: () => setStep(null),
     advance: () => (upcoming ? start(upcoming) : setStep(null)),
+    oneMore,
+    onePuzzle: knowsMate(level) ? onePuzzle : undefined,
+    summary,
+    setSummary,
     waiting: (requested && !welcome) || (started && !!step && mode !== STEP_MODE[step]),
     gameFinished: logGame,
   }

@@ -2,27 +2,31 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { coursesOf, setupOf } from '@/utils/book'
 import { courseById, findPath, sideToMove, type Course, type JosekiMove } from '@/utils/model'
-import { moveText } from '@/utils/shogi'
 import { sideMark } from '@/utils/notation'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
-import type { ShownMistake } from '@/utils/mistake'
+import type { ShownMistake as Mistake } from '@/utils/mistake'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import { useSession } from '@/app/hooks/session'
-import { FlipMarks } from '@/app/ui/SideMark'
 import { Button } from '@/app/ui/Button'
-import { Box, Grid, styled } from 'styled-system/jsx'
-import { BackLink } from '@/app/panels/panels.styles'
+import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { useFinish } from './finish/finishContext'
 import { actionLabel } from './guide/actionLabel'
 import { GuideHeader } from './guide/GuideHeader'
 import { isBeginnerUnit } from './finish/beginner'
+import { GuideNav } from './guide/GuideNav'
+import { GuideOptions } from './guide/GuideOptions'
 import { GuideReview } from './guide/GuideReview'
 import { GuideText } from './guide/GuideText'
+import { readsNotation } from './guide/notation'
 import { firstFigure, same, scriptOf } from './guide/script'
+import { ShownMistake } from './guide/ShownMistake'
+import { textHere } from './guide/textHere'
+import { useArrowKeys } from './guide/useArrowKeys'
 import { QuestionCard } from './QuestionCard'
+import { SquareText } from './SquareText'
 import { TaskCard } from './tasks/TaskCard'
 import type { Lesson } from './useLesson'
-import { LessonReferences } from './LessonReferences'
+import { FoldedReferences } from './LessonReferences'
 
 type Series = {
   shuffle: (() => void) | null
@@ -33,13 +37,13 @@ type Series = {
 const PLAY_MS = 650
 const positions = new Map<string, number>()
 
-type Props = { course: Course; lesson: Lesson; series: Series | null; mistake: ShownMistake | null }
+type Props = { course: Course; lesson: Lesson; series: Series | null; mistake: Mistake | null; shown: Mistake | null; onRetry: () => void }
 
-export function LessonGuide({ course, lesson, series, mistake }: Props) {
+export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }: Props) {
   const { t, i18n } = useTranslation()
   const ja = i18n.language === 'ja'
   const brief = useFinish().level === 'new'
-  const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, flipped, lastMove, prevSfen } = useSession()
+  const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, lastMove, prevSfen } = useSession()
   const setup = setupOf(course)
   const key = setup?.id ?? course.id
   const chapters = setup ? coursesOf(setup.courseIds) : [course]
@@ -60,6 +64,7 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
   const { task } = lesson
   const synced = !!here && here.course === course.id && same(here.path, played)
   const firstSteps = isBeginnerUnit(course)
+  const notation = readsNotation(course)
   const straightOn = firstSteps && lesson.answered
   const nextIndex = script.findIndex((entry, i) => i > index && entry.pause && !(straightOn && (entry.variation || entry.anchor)))
   const previousIndex = script.findLastIndex((entry, i) => i < index && entry.pause)
@@ -69,7 +74,9 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
   const words = useRef<HTMLDivElement>(null)
   useEffect(() => {
     scrollPanelTop()
-    const frame = requestAnimationFrame(() => words.current?.scrollIntoView({ block: 'nearest' }))
+    const frame = requestAnimationFrame(() =>
+      (words.current ?? document.querySelector('[data-task-card][data-open], [data-question-card]'))?.scrollIntoView({ block: 'nearest' }),
+    )
     return () => cancelAnimationFrame(frame)
   }, [course.id, liveSfen, lesson.readingIndex])
 
@@ -132,48 +139,11 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
     return () => clearTimeout(id)
   })
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-      if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [role="tab"], [contenteditable="true"], [data-board-pad]'))
-        return
-      event.preventDefault()
-      event.stopImmediatePropagation()
-      if (event.key === 'ArrowRight') forward()
-      else back()
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  })
+  useArrowKeys(!shown, forward, back)
 
   const upcoming = node.figures?.length ? undefined : firstFigure(node)
-  const figure = node.comment || node.commentEn ? node : undefined
-  const lastNote = path.at(-1) && (ja ? path.at(-1)!.note : (path.at(-1)!.noteEn ?? path.at(-1)!.note))
   const chapterName = (ja ? course.title : (course.titleEn ?? course.title)).replace(`${ja ? setup?.ja : setup?.name}: `, '')
-  const text = here?.anchor
-    ? here.anchor === 'branch'
-      ? ja
-        ? `${cursor}手目に戻りました。ここから、別の手を見ます。`
-        : `Back after move ${cursor}. Now look at another move.`
-      : ja
-        ? cursor === 0
-          ? 'この章の最初の局面に戻りました。'
-          : `レッスンの続きに戻りました（${cursor}手目）。`
-        : cursor === 0
-          ? 'Back at the start of this chapter.'
-          : `Back to the lesson, after move ${cursor}.`
-    : figure
-      ? ja
-        ? figure.comment
-        : (figure.commentEn ?? figure.comment)
-      : lesson.question && lastMove && prevSfen
-        ? t('lesson.theyPlayed', { move: moveText(prevSfen, lastMove) })
-        : (lastNote ??
-          (lesson.question
-            ? ''
-            : ja
-              ? '次の解説図まで、一手ずつ進めて駒の動きを確かめましょう。'
-              : 'Follow each move on the board until the next explanation.'))
+  const text = textHere(t, ja, { course, entry: here, node, last: path.at(-1), ply: cursor, asked: !!lesson.question, lastMove, prevSfen })
   const body = (text ?? '').split('\n').filter(Boolean)
   const showTask = !!task.task && (!here?.anchor || task.open)
   const asked = !lesson.question && readingIndex === body.length ? node.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined
@@ -192,6 +162,7 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
     stepMove,
     theirTurn,
     sfen: liveSfen,
+    notation,
     nextTopic: !!series?.nextTopic,
   })
   const nextLabel = `${action} ›`
@@ -199,14 +170,13 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
   const hint = here?.variation
     ? t('guide.viewingVariation')
     : yours
-      ? t('guide.arrowHint', { side: sideMark(course.userSide), action })
+      ? t(notation ? 'guide.arrowHint' : 'guide.arrowTurn', { side: sideMark(course.userSide), action })
       : upcoming && !brief
-        ? ja
-          ? '手順を進めて、駒の動きを確かめましょう。'
-          : 'Step through the moves and follow the pieces.'
+        ? t('guide.stepOn')
         : ''
   const chapterEnd = readingComplete && (!next || next.course !== course.id)
   const told = chapterEnd && firstSteps ? line?.replace(/\s*(?:覚え(?:ておこう|よう|ること)[：:]|Remember:).*$/, '') : line
+  const shownText = !(showTask && lesson.untold) && !(chapterEnd && /^(覚え|Remember)/.test(told ?? '')) ? told : undefined
   const finishCard = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (chapterEnd && firstSteps) finishCard.current?.scrollIntoView({ block: 'nearest' })
@@ -230,15 +200,55 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
       {t('guide.oneMove')}
     </Button>
   )
-  const references = setup?.references && (
-    <styled.details mt="3" color="fg.muted" fontSize="xs">
-      <styled.summary cursor="pointer">{ja ? '参考資料' : 'References'}</styled.summary>
-      <LessonReferences references={setup.references} ja={ja} mt="2" />
-    </styled.details>
+  const references = setup?.references && <FoldedReferences references={setup.references} ja={ja} />
+
+  const page = (
+    <>
+      {!brief && setupLine}
+      {parts > 1 && !brief && (
+        <styled.p m="0 0 {spacing.2}" fontSize="xs" color="fg.muted">
+          {t('guide.part', { at: readingIndex + 1, total: parts })}
+        </styled.p>
+      )}
+      {lesson.foundLine && !lesson.question && !task.open && (lesson.foundOther || (!showTask && !chapterEnd)) && (
+        <styled.p m="0 0 {spacing.2}" color="success" fontSize="sm" fontWeight="bold" role="status">
+          {lesson.foundLine}
+        </styled.p>
+      )}
+      <Grid gap="3">
+        {shownText && (
+          <Grid
+            ref={showTask || lesson.question || chapterEnd ? undefined : words}
+            gap="3"
+            scrollMarginTop="4"
+            scrollMarginBottom="28"
+            _narrow={task.open ? { display: 'none' } : undefined}
+          >
+            <GuideText key={shownText} text={shownText} context={lesson.annotationText} brief={brief} />
+          </Grid>
+        )}
+        {showTask && (
+          <TaskCard
+            key={task.id}
+            run={task}
+            rule={shownText && <SquareText text={shownText} context={lesson.annotationText} />}
+            onBack={task.blocking && !atStart ? back : undefined}
+          />
+        )}
+      </Grid>
+
+      {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={atStart ? undefined : back} />}
+      {chapterEnd && (
+        <Box ref={finishCard} scrollMarginTop="6">
+          <GuideReview course={course} lesson={lesson} check={setup?.check} shuffle={series?.shuffle} end={end} />
+        </Box>
+      )}
+      {!brief && references}
+    </>
   )
 
   return (
-    <Grid gridTemplateColumns="minmax(0, 1fr)" gap="2" _narrow={{ display: 'flex', flexDirection: 'column' }}>
+    <Flex direction="column" gap="2" minW="0">
       <GuideHeader
         ja={ja}
         script={script}
@@ -246,7 +256,8 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
         chapters={chapters}
         chapter={chapter}
         ply={cursor}
-        below={!!lesson.question || task.open}
+        below={!!shown || !!lesson.question || task.open}
+        complete={chapterEnd}
         plain={firstSteps}
         onBack={series?.back ?? lesson.leave}
         onJump={(at) => {
@@ -255,85 +266,32 @@ export function LessonGuide({ course, lesson, series, mistake }: Props) {
           go(at)
         }}
       />
-      <Box minHeight="0">
-        <styled.h3 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug">
+      <Box flex="1 0 auto">
+        <styled.h3 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={task.open ? { display: 'none' } : undefined}>
           {lesson.visibleTitle(chapterName, ja ? `第${chapter + 1}章` : `Chapter ${chapter + 1}`)}
         </styled.h3>
-        {!brief && setupLine}
-        {parts > 1 && !brief && (
-          <styled.p m="0 0 {spacing.2}" fontSize="xs" color="fg.muted">
-            {t('guide.part', { at: readingIndex + 1, total: parts })}
-          </styled.p>
-        )}
-        {lesson.foundLine && !lesson.question && !task.open && (
-          <styled.p m="0 0 {spacing.2}" color="success" fontSize="sm" fontWeight="bold" role="status">
-            {lesson.foundLine}
-          </styled.p>
-        )}
-        <Grid gap="3">
-          {told && !(showTask && lesson.untold) && !(chapterEnd && /^(覚え|Remember)/.test(told)) && (
-            <Grid ref={showTask || lesson.question || chapterEnd ? undefined : words} gap="3" scrollMarginTop="4" scrollMarginBottom="28">
-              <GuideText key={told} text={told} context={lesson.annotationText} brief={brief} />
-            </Grid>
-          )}
-          {showTask && <TaskCard key={task.id} run={task} onBack={task.blocking && !atStart ? back : undefined} />}
-        </Grid>
-
-        {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={atStart ? undefined : back} />}
-        {chapterEnd && (
-          <Box ref={finishCard}>
-            <GuideReview course={course} lesson={lesson} check={setup?.check} shuffle={series?.shuffle} end={end} />
-          </Box>
-        )}
-        {!brief && references}
+        {shown ? <ShownMistake course={course} node={lesson.node} mistake={shown} onBack={onRetry} /> : page}
       </Box>
-      {!lesson.question && !task.blocking && (
-        <Grid
-          position={chapterEnd && firstSteps ? 'static' : 'sticky'}
-          bottom="0"
-          zIndex="hud"
-          gap="1.5"
-          py="2"
-          bg="panel"
-          borderTop="1px solid {colors.border}"
-          _compact={{ bottom: '-6' }}
+      {!shown && !lesson.question && !task.blocking && (
+        <GuideNav
+          hint={hint}
+          label={nextLabel}
+          aside={entering && readingComplete}
+          weight={!chapterEnd ? 'primary' : firstSteps ? 'none' : 'secondary'}
+          atStart={atStart}
+          onBack={back}
+          onNext={end ? finish : forward}
         >
-          {hint && (
-            <styled.p minHeight="1.5em" m="0" overflow="hidden" color="fg.muted" fontSize="xs" role="status">
-              <FlipMarks flipped={flipped}>{hint}</FlipMarks>
-            </styled.p>
-          )}
-          <styled.nav display="grid" gridTemplateColumns="1fr 2fr" gap="2" mt="2" aria-label={ja ? '手順の移動' : 'Moves'}>
-            <Button minH="11" disabled={atStart} onClick={back} aria-keyshortcuts="ArrowLeft">
-              ‹ {ja ? '戻る' : 'Back'}
-            </Button>
-            {entering && readingComplete ? (
-              <BackLink minH="11" onClick={forward} aria-keyshortcuts="ArrowRight">
-                {nextLabel}
-              </BackLink>
-            ) : (
-              !(chapterEnd && firstSteps) && (
-                <Button minH="11" variant={chapterEnd ? 'secondary' : 'primary'} onClick={end ? finish : forward} aria-keyshortcuts="ArrowRight">
-                  <FlipMarks flipped={flipped}>{nextLabel}</FlipMarks>
-                </Button>
-              )
-            )}
-            {!brief && oneMove}
-          </styled.nav>
-        </Grid>
+          {!brief && oneMove}
+        </GuideNav>
       )}
-      {brief && (setupLine || oneMove || references) && (
-        <styled.details color="fg.muted" fontSize="sm">
-          <styled.summary cursor="pointer" minH="11" alignContent="center">
-            {t('guide.options')}
-          </styled.summary>
-          <Grid gap="2">
-            {setupLine}
-            {oneMove}
-            {references}
-          </Grid>
-        </styled.details>
+      {!shown && brief && (setupLine || oneMove || references) && (
+        <GuideOptions>
+          {setupLine}
+          {oneMove}
+          {references}
+        </GuideOptions>
       )}
-    </Grid>
+    </Flex>
   )
 }

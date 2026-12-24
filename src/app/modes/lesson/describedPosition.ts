@@ -26,7 +26,7 @@ const PIECES: Record<string, PieceType> = {
   龍: PieceType.DRAGON,
   竜: PieceType.DRAGON,
 }
-const MENTION = /([1-9１-９])([一二三四五六七八九])(成銀|成桂|成香|歩|香|桂|銀|金|角|飛|玉|王|と|馬|龍|竜)/g
+const MENTION = /([1-9１-９])([一二三四五六七八九])の?(成銀|成桂|成香|歩|香|桂|銀|金|角|飛|玉|王|と|馬|龍|竜)/g
 
 export function describedPosition(courses: Course[], text: string): string | null {
   const wanted = [...text.matchAll(MENTION)].flatMap(([, file, rank, piece]) => {

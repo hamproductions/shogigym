@@ -9,9 +9,14 @@ const YOURS = '#4f8a2a'
 const NONE: string[] = []
 const PLAIN: SourceMarks['heat'] = []
 
+type Before = { game: Game; cursor: number; flipped: boolean }
+
+/** What was on the board before a picture, also when one picture follows another. */
+const before = new WeakMap<Game, Before>()
+
 export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours = NONE, heat = PLAIN) {
   const { mode, course, game, cursor, flipped, setGame, setCursor, setFlipped, setSourceMarks } = useSession()
-  const [opened] = useState({ game, cursor, flipped })
+  const [opened] = useState<Before>(() => before.get(game) ?? { game, cursor, flipped })
   const board = useRef<Game | null>(null)
   const free = mode === 'lesson' && !course
   useEffect(() => {
@@ -23,12 +28,13 @@ export function usePlanBoard({ sfen, side }: PlanPosition, theirs = NONE, yours 
       arrows: [...theirs.map((usi) => ({ usi, color: THEIRS, dashed: true })), ...yours.map((usi) => ({ usi, color: YOURS }))],
     }
     board.current = shown
+    before.set(shown, opened)
     setGame(shown)
     setCursor(0)
     setFlipped(side === 'gote')
     setSourceMarks(marks)
     return () => setSourceMarks((current) => (current === marks ? null : current))
-  }, [free, sfen, side, theirs, yours, heat, setGame, setCursor, setFlipped, setSourceMarks])
+  }, [free, sfen, side, theirs, yours, heat, opened, setGame, setCursor, setFlipped, setSourceMarks])
   useEffect(
     () => () => {
       let shown = false

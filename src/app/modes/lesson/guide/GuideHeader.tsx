@@ -11,13 +11,17 @@ type Props = {
   chapter: number
   ply: number
   below: boolean
+  complete: boolean
   plain: boolean
   onBack: () => void
   onJump: (at: number) => void
 }
 
-export function GuideHeader({ ja, script, at, chapters, chapter, ply, below, plain, onBack, onJump }: Props) {
+export function GuideHeader({ ja, script, at, chapters, chapter, ply, below, complete, plain, onBack, onJump }: Props) {
   const checkpoints = checkpointsOf(script)
+  const first = script.findIndex((entry) => entry.course === chapters[chapter]?.id)
+  const last = script.findLastIndex((entry) => entry.course === chapters[chapter]?.id)
+  const share = complete ? 1 : Math.max(0, at - first) / (last - first + 1)
   return (
     <Grid gridTemplateColumns="minmax(0, 1fr)" gap="2" _narrow={below ? { order: '1', mt: '4' } : undefined}>
       <Flex alignItems="center" justifyContent="space-between">
@@ -67,7 +71,7 @@ export function GuideHeader({ ja, script, at, chapters, chapter, ply, below, pla
         )}
       </Flex>
       <Box h="3px" borderRadius="2px" bg="surface.2" overflow="hidden" aria-hidden="true">
-        <styled.i display="block" h="100%" bg="accent" style={{ width: `${script.length > 1 ? (at / (script.length - 1)) * 100 : 100}%` }} />
+        <styled.i display="block" h="100%" bg="accent" transition="width {durations.normal}" style={{ width: `${share * 100}%` }} />
       </Box>
     </Grid>
   )

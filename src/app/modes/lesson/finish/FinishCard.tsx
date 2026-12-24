@@ -6,7 +6,7 @@ import { BeginnerFinish } from './BeginnerFinish'
 import { isBeginnerUnit } from './beginner'
 import { LineFinish } from './LineFinish'
 
-export type FinishAction = { label: string; run: () => void }
+export type FinishAction = { label: string; hint?: string; run: () => void }
 
 export type FinishCardProps = {
   course: Course

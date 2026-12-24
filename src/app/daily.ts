@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { Level } from '@/app/types'
 import type { TsumeAttempt } from '@/app/practice'
 import type { Text } from '@/data/strategies'
+import { sharedStore } from '@/utils/sharedStore'
 import type { Side } from '@/utils/shogi'
 
 export type StepKind = 'tsume' | 'review' | 'opening' | 'lesson' | 'tesuji'
@@ -10,84 +11,70 @@ export type DayIdea = { course: string; title: Text; text?: Text; sfen: string; 
 export type DayLog = { done: Counts; goals?: Counts; games?: number; idea?: DayIdea & { kept?: boolean } }
 type Daily = { days: Record<string, DayLog>; seen: { day: string; keys: string[] } }
 
-export const STEP_ORDER: StepKind[] = ['tsume', 'review', 'opening', 'lesson', 'tesuji']
+export const STEP_ORDER: StepKind[] = ['review', 'opening', 'lesson', 'tesuji', 'tsume']
 
 const KEY = 'joseki-practice:daily:v1'
 const HOUR = 3600_000
 const DAY_STARTS_AT = 4 * HOUR
 const EMPTY: DayLog = { done: {} }
 export const REVIEW_LIMIT = 10
+export const LONG_BREAK = 7
+const REVIEW_AFTER_BREAK = 5
 
 const pad = (value: number) => String(value).padStart(2, '0')
 const keyOf = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 
 export const practiceDate = (now = Date.now()) => new Date(now - DAY_STARTS_AT)
 
+export const practiceDay = (now = Date.now()) => keyOf(practiceDate(now))
+
+export function endOfPracticeDay(now = Date.now()) {
+  const day = practiceDate(now)
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime() + DAY_STARTS_AT
+}
+
 export function dayBefore(date: Date, days: number) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() - days, 12)
 }
 
-function load(): Daily {
-  const empty: Daily = { days: {}, seen: { day: '', keys: [] } }
-  try {
-    return { ...empty, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-  } catch {
-    return empty
-  }
+const store = sharedStore<Daily>(KEY, ({ days, seen }) => ({
+  days: Object.fromEntries(Object.entries({ ...(days as Daily['days']) }).filter(([, log]) => !!log?.done)),
+  seen: Array.isArray((seen as Daily['seen'])?.keys) ? (seen as Daily['seen']) : { day: '', keys: [] },
+}))
+
+export const useDaily = () => useSyncExternalStore(store.subscribe, store.get, store.get)
+
+export const dayLog = (date = practiceDate()) => store.get().days[keyOf(date)] ?? EMPTY
+
+function update(edit: (log: DayLog) => DayLog) {
+  const day = practiceDay()
+  store.change((daily) => {
+    const log = daily.days[day] ?? EMPTY
+    const next = edit(log)
+    return next === log ? daily : { ...daily, days: { ...daily.days, [day]: next } }
+  })
 }
-
-let daily = load()
-const listeners = new Set<() => void>()
-
-function save(next: Daily) {
-  daily = next
-  try {
-    localStorage.setItem(KEY, JSON.stringify(daily))
-  } catch (error) {
-    console.warn('daily log not persisted', error)
-  }
-  listeners.forEach((listener) => listener())
-}
-
-const subscribe = (listener: () => void) => {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
-const snapshot = () => daily
-export const useDaily = () => useSyncExternalStore(subscribe, snapshot, snapshot)
-
-export const dayLog = (date = practiceDate()) => daily.days[keyOf(date)] ?? EMPTY
-
-const update = (log: DayLog) => save({ ...daily, days: { ...daily.days, [keyOf(practiceDate())]: log } })
 
 function firstToday(key: string) {
-  const day = keyOf(practiceDate())
-  const keys = daily.seen.day === day ? daily.seen.keys : []
-  if (keys.includes(key)) return false
-  daily = { ...daily, seen: { day, keys: [...keys, key] } }
-  return true
+  const day = practiceDay()
+  let first = false
+  store.change((daily) => {
+    const keys = daily.seen.day === day ? daily.seen.keys : []
+    first = !keys.includes(key)
+    return first ? { ...daily, seen: { day, keys: [...keys, key] } } : daily
+  })
+  return first
 }
 
 export function logPractice(kind: StepKind, id: string) {
-  if (!firstToday(`${kind}#${id}`)) return
-  const log = dayLog()
-  update({ ...log, done: { ...log.done, [kind]: (log.done[kind] ?? 0) + 1 } })
+  if (firstToday(`${kind}#${id}`)) update((log) => ({ ...log, done: { ...log.done, [kind]: (log.done[kind] ?? 0) + 1 } }))
 }
 
 export function logGame(id: string) {
-  if (!firstToday(`game#${id}`)) return
-  const log = dayLog()
-  update({ ...log, games: (log.games ?? 0) + 1 })
+  if (firstToday(`game#${id}`)) update((log) => ({ ...log, games: (log.games ?? 0) + 1 }))
 }
 
-export function noteIdea(idea: DayIdea, kept: boolean) {
-  const log = dayLog()
-  if (!kept && log.idea?.kept) return
-  update({ ...log, idea: kept ? { ...idea, kept } : idea })
-}
+export const noteIdea = (idea: DayIdea, kept: boolean) => update((log) => (!kept && log.idea?.kept ? log : { ...log, idea: kept ? { ...idea, kept } : idea }))
 
 export const stepsOf = (goals: Counts = {}) => STEP_ORDER.filter((kind) => (goals[kind] ?? 0) > 0)
 
@@ -95,41 +82,58 @@ export const stepDone = (log: DayLog, kind: StepKind) => (log.done[kind] ?? 0) >
 
 export type DayState = 'none' | 'some' | 'full'
 
+export const practisedOn = (log: DayLog) => !!log.games || Object.values(log.done).some(Boolean)
+
 export function dayState(log: DayLog): DayState {
   const steps = stepsOf(log.goals)
   const finished = steps.filter((kind) => stepDone(log, kind))
   if (steps.length && finished.length === steps.length) return 'full'
-  return finished.length || log.games ? 'some' : 'none'
+  return practisedOn(log) ? 'some' : 'none'
 }
 
 export function planGoals({
   level,
+  mate,
   due,
   knowsMate,
-  hasLesson,
+  chapters,
   hasOpening,
+  away = 0,
 }: {
   level: Level
+  mate?: number
   due: number
   knowsMate: boolean
-  hasLesson: boolean
+  chapters: number
   hasOpening: boolean
+  away?: number
 }): Counts {
+  if (away >= LONG_BREAK && due + chapters > 0) return { review: Math.min(REVIEW_AFTER_BREAK, due), lesson: Math.min(1, chapters) }
   const beginner = level === 'new' && !knowsMate
   return {
-    tsume: beginner ? 0 : level === 'new' ? 3 : 5,
+    tsume: beginner ? 0 : level === 'new' || mate === 1 ? 3 : 5,
     review: Math.min(REVIEW_LIMIT, due),
     opening: hasOpening ? 1 : 0,
-    lesson: hasLesson ? (beginner ? 2 : 1) : 0,
+    lesson: chapters,
     tesuji: beginner ? 0 : 3,
   }
 }
 
-export function setGoals(goals: Counts) {
-  const log = dayLog()
-  if (log.goals && Object.values(log.done).some(Boolean)) return
-  if (STEP_ORDER.every((kind) => (log.goals?.[kind] ?? 0) === (goals[kind] ?? 0)) && log.goals) return
-  update({ ...log, goals })
+export const setGoals = (goals: Counts) =>
+  update((log) => {
+    if (log.goals && Object.values(log.done).some(Boolean)) return log
+    if (STEP_ORDER.every((kind) => (log.goals?.[kind] ?? 0) === (goals[kind] ?? 0)) && log.goals) return log
+    return { ...log, goals }
+  })
+
+export function daysAway(now = Date.now()) {
+  const today = practiceDay(now)
+  const { days } = store.get()
+  const last = Object.keys(days)
+    .filter((day) => day < today && practisedOn(days[day]))
+    .sort()
+    .at(-1)
+  return last ? Math.round((Date.parse(today) - Date.parse(last)) / (24 * HOUR)) : 0
 }
 
 export function streak(now = Date.now()) {
@@ -141,11 +145,35 @@ export function streak(now = Date.now()) {
 
 const MATES = [1, 3, 5, 7]
 const RECENT = 10
+const RIGHT_TO_CLIMB = 8
+const FIRST_TRIES = 3
+const LAST_TRIES = 5
+const EASY_BEFORE_THREE = 24
 
 export function suggestedMate(history: TsumeAttempt[], level: Level) {
-  for (const mate of level === 'new' ? MATES : MATES.slice(1)) {
-    const recent = history.filter((attempt) => attempt.mate === mate).slice(0, RECENT)
-    if (recent.length < RECENT || recent.filter((attempt) => attempt.result === 'solved').length < 8) return mate
+  const tries: boolean[][] = MATES.map(() => [])
+  const easy = new Set<string>()
+  let at = 0
+  let fell = false
+  for (const { id, mate, result } of [...history].reverse()) {
+    const length = MATES.indexOf(mate)
+    if (length < at) continue
+    if (!length && result === 'solved') easy.add(id)
+    tries[length] = [...tries[length], result === 'solved'].slice(-RECENT)
+    const last = tries[length].slice(-LAST_TRIES)
+    const lastRight = last.filter(Boolean).length
+    if (length > at && lastRight >= FIRST_TRIES) at = length
+    if (length !== at) continue
+    const right = tries[at].filter(Boolean).length
+    const quick = level === 'rules' && !fell && tries[at].length === FIRST_TRIES && right === FIRST_TRIES
+    const steady = right >= RIGHT_TO_CLIMB && (at > 0 || level === 'rules' || easy.size >= EASY_BEFORE_THREE)
+    if (quick || steady) at = Math.min(at + 1, MATES.length - 1)
+    else if (at > 0 && last.length === LAST_TRIES && lastRight <= 1) {
+      tries[at] = []
+      at--
+      tries[at] = []
+      fell = true
+    }
   }
-  return MATES[MATES.length - 1]
+  return MATES[at]
 }

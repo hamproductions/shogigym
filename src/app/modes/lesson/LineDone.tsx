@@ -1,12 +1,17 @@
 import i18n from '@/utils/i18n'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { Note } from '@/app/panels/panels.styles'
 import type { Score } from '@/app/types'
+import { useSession } from '@/app/hooks/session'
 import { lessonText, setupOf } from '@/utils/book'
 import type { Course } from '@/utils/model'
 import { FinishCard, type FinishAction } from './finish/FinishCard'
+import { achievementOf } from './finish/achievement'
 import type { LessonSeries } from './finish/series'
+import { surprisesOf } from './offbook/round'
+import { startRound } from './offbook/startRound'
 import { SquareText } from './SquareText'
 import type { Lesson } from './useLesson'
 
@@ -22,22 +27,28 @@ function quizSummary({ right, wrong, shown = 0, retried = 0 }: Score) {
   return i18n.t('lesson.quizAgainUntilClean', { parts: parts.join(i18n.t('lesson.listSeparator')) })
 }
 
+const SOLVED = 2
+
 type Props = { lesson: Lesson; course: Course; series: LessonSeries; nextCourse: Course | null | undefined; className?: string }
 
 export function LineDone({ lesson, course, series, nextCourse, className }: Props) {
   const { t } = useTranslation()
   const { lessonMode, score, jumped } = lesson
+  const { game } = useSession()
   const quiz = lessonMode === 'quiz'
+  const surprises = useMemo(() => surprisesOf(course).length, [course])
+  const surprise = quiz && !series?.random && surprises > 0 && achievementOf(course, lesson, game.moves).stars >= SOLVED
   const endComment = lessonText(lesson.node?.comment, lesson.node?.commentEn, i18n.language, course)
-  const summary = quiz ? quizSummary(score) : jumped ? t('lesson.endOfThisBranchYou') : null
+  const summary = quiz ? quizSummary(score) : jumped === 'map' ? t('lesson.endOfThisBranchYou') : null
   const choices: (FinishAction | false | null | undefined)[] = [
+    surprise && { label: t('offBook.round.start'), hint: t('offBook.round.hint'), run: () => void startRound(lesson, course) },
     !quiz && { label: t('lesson.quizThisLine'), run: () => void lesson.open(course, 'quiz') },
     series?.next && {
       label: series.random ? t('lesson.nextQuestion') : t('lesson.nextSequence'),
       run: () => series.next!(series.random ? 'quiz' : lessonMode),
     },
     nextCourse && { label: t('lesson.nextLesson'), run: () => void lesson.open(nextCourse, lessonMode) },
-    series && !series.next && !series.random && series.nextTopic && { label: t('lesson.nextArticle'), run: series.nextTopic },
+    series && !series.next && !series.random && series.nextTopic && { label: t(series.topicLabel), run: series.nextTopic },
     { label: t('lesson.startAgain'), run: () => void lesson.open(course, lessonMode) },
     { label: series ? t('lesson.backToArticle') : t('lesson.otherLessons'), run: series ? series.back : lesson.leave },
   ]

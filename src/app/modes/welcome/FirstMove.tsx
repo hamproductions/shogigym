@@ -61,13 +61,14 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
   }
 
   return (
-    <Flex gap="3" align="center">
+    <Flex gap="3" align="center" _short={{ gap: '2' }}>
       <Box
         role="group"
         aria-label={t('welcome.move.board')}
         position="relative"
         flex="none"
         w="136px"
+        _short={{ w: '96px' }}
         borderRadius="md"
         overflow="hidden"
         boxShadow="0 0 0 1px {colors.border.strong}"

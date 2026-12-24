@@ -34,6 +34,8 @@ export const SetupButton = styled('button', {
     mt: '2',
     p: '{spacing.2.5} {spacing.3} {spacing.3} {spacing.4}',
     overflow: 'hidden',
+    contentVisibility: 'auto',
+    containIntrinsicHeight: 'auto 80px',
     textAlign: 'left',
     transition: 'background {durations.fast}',
     _hover: { bg: 'card.hover' },
@@ -132,7 +134,7 @@ export const Tag = styled('em', {
 })
 
 export const StageNumber = styled('span', {
-  base: { color: 'accent', fontFamily: 'mincho', fontWeight: 'heavy', mr: '2' },
+  base: { color: 'accent.text', fontFamily: 'mincho', fontWeight: 'heavy', mr: '2' },
 })
 
 export const NextCard = styled('button', {

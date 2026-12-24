@@ -1,12 +1,16 @@
 import { useEffect, useSyncExternalStore } from 'react'
 
-export type HintId = 'tapPiece' | 'hand' | 'promote' | 'takeBack' | 'sheets'
+export type HintId = 'teachMe' | 'tapPiece' | 'hand' | 'promote' | 'takeBack' | 'sheets'
+
+const FIRST: HintId[] = ['promote', 'takeBack']
+const UNREAD_MS = 3000
 
 const KEY = 'joseki-practice:hints:v1'
 
 let seen: Set<string> | null = null
 let active: HintId | null = null
-let leaving: HintId | null = null
+const leaving = new Set<HintId>()
+let since = 0
 const listeners = new Set<() => void>()
 
 function stored() {
@@ -21,17 +25,29 @@ function stored() {
 const emit = () => listeners.forEach((listener) => listener())
 
 function offer(id: HintId) {
-  if (leaving === id) leaving = null
+  leaving.delete(id)
   seen ??= stored()
-  if (active || seen.has(id)) return
+  if (seen.has(id) || (active && (!FIRST.includes(id) || FIRST.includes(active)))) return
+  forgetUnread()
   active = id
+  since = Date.now()
   seen.add(id)
+  remember()
+  emit()
+}
+
+function remember() {
   try {
-    localStorage.setItem(KEY, JSON.stringify([...seen]))
+    localStorage.setItem(KEY, JSON.stringify([...(seen ?? [])]))
   } catch (error) {
     console.warn('hint not remembered', error)
   }
-  emit()
+}
+
+function forgetUnread() {
+  if (!active || Date.now() - since > UNREAD_MS) return
+  seen?.delete(active)
+  remember()
 }
 
 export function closeHint(id?: HintId) {
@@ -41,10 +57,10 @@ export function closeHint(id?: HintId) {
 }
 
 function release(id: HintId) {
-  leaving = id
+  leaving.add(id)
   queueMicrotask(() => {
-    if (leaving !== id) return
-    leaving = null
+    if (!leaving.delete(id)) return
+    if (active === id) forgetUnread()
     closeHint(id)
   })
 }
@@ -59,8 +75,10 @@ const subscribe = (listener: () => void) => {
 const current = () => active
 const none = () => null
 
+export const useActiveHint = () => useSyncExternalStore(subscribe, current, none)
+
 export function useHint(id: HintId, when = true) {
-  const now = useSyncExternalStore(subscribe, current, none)
+  const now = useActiveHint()
   const free = now === null
   useEffect(() => {
     if (!when) return

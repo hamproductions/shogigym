@@ -2,45 +2,56 @@ import { LESSON_SHEET } from '@/app/hooks/useLayout'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN, Square } from 'tsshogi'
-import { usiPosition } from '@/utils/analysis'
-import { analyze, engineSupported } from '@/utils/engine'
 import { courseTitle, findPath, loadCourse, sideToMove, type Course, type JosekiNode } from '@/utils/model'
-import { alsoMates, applyUsi, engineReady, isMate, moveText, positionOf } from '@/utils/shogi'
+import { applyUsi, moveText, positionOf } from '@/utils/shogi'
 import { positionKey, record } from '@/utils/srs'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { courseNodeAt, goodBranches, lessonText, lineOf, setupOf, strip } from '@/utils/book'
-import { isWeak } from '@/utils/mistake'
-import { sideMark, squareName } from '@/utils/notation'
+import { sfenAfter, sideMark, squareName } from '@/utils/notation'
 import { markOpened } from '@/app/practice'
-import { playSound } from '@/appearance/settings'
 import { freshScore, type LessonMode, type Score, type Tab } from '@/app/types'
 import { moveGloss } from '@/app/pieces'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import { isBeginnerUnit } from './finish/beginner'
 import { figureMarks, type MentionMove } from './figureMarks'
+import { readsNotation } from './guide/notation'
+import { roundQuestion, setRound, useRound } from './offbook/round'
 import { withoutAnswers } from './tasks/marks'
+import { castleById } from '@/features/castles/castles'
+import { clearLearnBoard, useLearnView } from './learnView'
 import { useTask } from './tasks/useTask'
+import { useAnswer, type Found } from './useAnswer'
+import { tellMissing } from '@/utils/missing'
+import { useTrail, withTrail } from './useTrail'
 
 const LESSON_GREEN = '#4f8a2a'
+const LAST_TEXT = 999
 
 type LessonDeps = { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; setSheetOpen: (open: boolean, height?: number) => void; compact: boolean }
 
 export function useLesson(session: BoardSession, { mistakes, load, setTab, setSheetOpen, compact }: LessonDeps) {
   const { t, i18n } = useTranslation()
-  const { mode, course, nodes, liveSfen, cursor, game, preview, toMove, userSide, atEnd, play } = session
+  const { mode, course, nodes, liveSfen, cursor, game, preview, toMove, userSide, atEnd } = session
   const [lessonMode, setLessonMode] = useState<LessonMode>('study')
   const [answerAt, setAnswerAt] = useState<string | null>(null)
   const [score, setScore] = useState<Score>(freshScore)
-  const [jumped, setJumped] = useState(false)
+  const [jumped, setJumped] = useState<'map' | 'back' | null>(null)
   const [justRight, setJustRight] = useState(false)
-  const [checking, setChecking] = useState(false)
   const [pickerSetup, setPickerSetup] = useState<string | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
+  const learnView = useLearnView()
+  const castle = castleById(learnView.castle)
+  const building = castle
+    ? t('castles.phone', { name: i18n.language === 'ja' ? castle.name.ja : castle.name.en })
+    : learnView.reading
+      ? t('readPieces.title')
+      : undefined
   const [reading, setReading] = useState({ position: '', index: 0 })
   const [asks, setAsks] = useState<Record<string, 'found' | 'helped'>>({})
-  const [found, setFound] = useState<{ at: number; lessonMate?: string } | null>(null)
+  const [found, setFound] = useState<Found | null>(null)
   const missedHere = useRef(new Set<string>())
   const answeredHere = useRef(new Set<string>())
   const shownHere = useRef(new Set<string>())
@@ -59,6 +70,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   const active = mode === 'lesson' && !!course
   const played = useMemo(() => game.moves.slice(0, cursor), [game.moves, cursor])
+  const round = useRound(active && lessonMode === 'quiz' ? course : null, played)
   const node = useMemo(
     () => (active && course ? courseNodeAt(course, played, liveSfen, i18n.language) : undefined),
     [active, course, played, liveSfen, i18n.language],
@@ -85,6 +97,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const asking = active && !preview && toMove === userSide && good.length > 0
   const offBook = active && !preview && !node
   const done = active && atEnd && !preview && !!node && node.branches.filter((b) => b.kind !== 'deviation').length === 0
+  const openLine = useRef('')
+  useEffect(() => {
+    if (active && course && atEnd && !(done && readingComplete) && !preview) openLine.current = course.id
+  }, [active, course, atEnd, done, readingComplete, preview])
+  const finishedNow = useCallback(() => !!course && openLine.current === course.id, [course])
   const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !done && !preview && !mistakes.mistake
   const question = asking && askedBranch && !asks[answerKey] ? (i18n.language === 'ja' ? askedBranch.ask : (askedBranch.askEn ?? askedBranch.ask)) : undefined
   const questionOpen = !!question
@@ -111,7 +128,15 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   ]
     .filter(Boolean)
     .join('\n')
-  const { visible: taskShown, decorate } = task
+  const { visible: taskShown, marked: taskMarked, decorate } = task
+  const ended = guided && done && readingComplete && !taskShown && node.id === lineOf(course, []).end.id
+  const trail = useTrail(ended, {
+    id: courseId ?? '',
+    sfens: session.sfens,
+    moves: played,
+    from: course ? lessonLeadIn(course.root).length : 0,
+    side: userSide,
+  })
   useEffect(() => {
     if (!active) return
     if (hidesAnswer || (done && !guided)) return setSourceMarks(null)
@@ -129,7 +154,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     const visible = secretUsi ? figures?.map((figure) => withoutAnswers(figure, [secretUsi.slice(2, 4)])) : figures
     const selected = guided && visible && visible.length === readingParts.length ? visible.slice(readingIndex, readingIndex + 1) : visible
     const marks = selected || annotationText ? figureMarks(selected ?? [], liveSfen, cursor === 0, annotationText, moves) : null
-    setSourceMarks(marks && taskShown ? decorate(marks) : marks)
+    setSourceMarks(withTrail(marks && taskMarked ? decorate(marks) : marks, trail, liveSfen))
   }, [
     active,
     figures,
@@ -147,8 +172,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     hidesAnswer,
     done,
     secretUsi,
-    taskShown,
+    taskMarked,
     decorate,
+    trail,
   ])
   const quizTask = (() => {
     if (course?.quizPrompt) return i18n.language === 'ja' ? course.quizPrompt.ja : course.quizPrompt.en
@@ -172,6 +198,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   }
 
   const reset = () => {
+    setRound(null)
     setJustRight(false)
     setReading({ position: '', index: 0 })
     setAnswerAt(null)
@@ -179,7 +206,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     missedHere.current = new Set()
     answeredHere.current = new Set()
     shownHere.current = new Set()
-    setJumped(false)
+    setJumped(null)
     setAsks({})
     setFound(null)
   }
@@ -195,7 +222,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       at = next
     }
     const key = `${snapshot.cursor}:${strip(at)}`
-    setAnswerAt(shownHere.current.has(key) ? key : null)
+    setAnswerAt(!snapshot.round && shownHere.current.has(key) ? key : null)
     if (!snapshot.lessonAttempts && snapshot.course) {
       let sfen = snapshot.game.start
       for (const [ply, usi] of snapshot.game.moves.entries()) {
@@ -209,10 +236,15 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     }
     setLessonMode(snapshot.lessonMode)
     setScore(snapshot.score)
+    setJumped(snapshot.jumped ?? null)
+    if (snapshot.reading) setReading(snapshot.reading)
+    setRound(snapshot.round && snapshot.course ? { courseId: snapshot.course.id, path: snapshot.round } : null)
   }
 
-  const open = async (target: Course, sub: LessonMode = 'study', path?: string[]) => {
-    const c = await loadCourse(target)
+  const open = async (target: Course, sub: LessonMode = 'study', path?: string[], finished = false) => {
+    const c = await loadCourse(target).catch((error: unknown) => tellMissing('lesson', error))
+    if (!c) return
+    clearLearnBoard()
     markOpened(c.id)
     load(c.root.sfen, c.userSide, 'lesson', c)
     const leadIn = path ?? (setupOf(c)?.path ? lessonLeadIn(c.root) : [])
@@ -220,10 +252,21 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       session.setGame({ start: c.root.sfen, moves: leadIn })
       session.setCursor(leadIn.length)
     }
+    if (finished) {
+      setJumped('back')
+      setReading({ position: `${c.id}:${leadIn.join(' ')}:${sfenAfter(c.root.sfen, leadIn)}`, index: LAST_TEXT })
+    }
     setLessonMode(sub)
     setPickerSetup(setupOf(c)?.id ?? null)
     setTab('coach')
     setSheetOpen(compact, compact ? LESSON_SHEET : undefined)
+  }
+
+  const openAtEnd = async (target: Course) => {
+    const full = await loadCourse(target).catch(() => undefined)
+    if (!full) return open(target)
+    const moves = lineOf(full, []).steps.map(({ usi }) => usi)
+    return open(full, 'study', moves, true)
   }
 
   const leave = () => {
@@ -246,12 +289,13 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   const jumpTo = (nodeId: string) => {
     if (!course) return
+    openLine.current = ''
     session.setPreview(null)
     if (lessonMode === 'quiz') setLessonMode('study')
     const path = findPath(course.root, nodeId) ?? []
     mistakes.setMistake(null)
     setScore(freshScore())
-    setJumped(true)
+    setJumped('map')
     if (game.start !== course.root.sfen || !path.every((branch, i) => game.moves[i] === branch.usi))
       session.setGame({ start: course.root.sfen, moves: path.map((b) => b.usi) })
     session.setCursor(path.length)
@@ -277,72 +321,31 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     setTab('coach')
   }
 
-  const previewTheirMove = async (usi: string) => {
-    const after = applyUsi(liveSfen, usi)
-    const line =
-      after && engineSupported() && engineReady(after)
-        ? ((await analyze(usiPosition(after), { multipv: 1, movetime: 700 })).candidates[0]?.pv.slice(0, 5) ?? [])
-        : []
-    session.setSelection(null)
-    mistakes.setMistake(null)
-    session.startPreview([usi, ...line], t('app.ifTheyPlay', { move: moveText(liveSfen, usi) }), 1)
-  }
-
-  const commit = (usi: string) => {
-    if (!active || preview) return false
-    if (task.visible) {
-      task.commit(usi)
-      return true
-    }
-    if (toMove !== userSide) {
-      if (node?.branches.some((b) => b.usi === usi && b.kind !== 'deviation')) play(usi)
-      else void previewTheirMove(usi)
-      return true
-    }
-    const goodMoves = good.map((b) => b.usi)
-    if (!node || !goodMoves.length) return false
-    const key = `${cursor}:${strip(liveSfen)}`
-    const otherMate = alsoMates(liveSfen, goodMoves, usi)
-    const ok = otherMate || goodMoves.includes(usi)
-    const next = otherMate ? goodMoves.find((move) => isMate(liveSfen, move))! : usi
-    const answered = answeredHere.current.has(key)
-    const shown = showAnswer || shownHere.current.has(key)
-    const assisted = shown || missedHere.current.has(key)
-    if ((lessonMode === 'quiz' || secretUsi) && !answered && !(ok && assisted)) record(positionKey(liveSfen), ok, course?.id)
-    if (unread && !ok) setReading({ position: readingPosition, index: readingCount - 1 })
-    if (secretUsi && ok) setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
-    if (otherMate || (secretUsi && ok)) setFound({ at: cursor + 1, lessonMate: otherMate ? moveGloss(liveSfen, next) : undefined })
-    if (!ok) missedHere.current.add(key)
-    setJustRight(ok && !answered && !assisted && lessonMode === 'quiz')
-    if (ok && !answered) {
-      answeredHere.current.add(key)
-      setScore((sc) => (shown ? { ...sc, shown: (sc.shown ?? 0) + 1 } : assisted ? { ...sc, retried: (sc.retried ?? 0) + 1 } : { ...sc, right: sc.right + 1 }))
-    }
-    setAnswerAt(null)
-    playSound(ok ? 'right' : 'wrong')
-    if (ok) {
-      mistakes.setMistake(null)
-      play(next)
-      return true
-    }
-    setChecking(true)
-    void mistakes
-      .show(
-        usi,
-        goodMoves[0],
-        node.branches.find((b) => b.usi === usi),
-      )
-      .finally(() => setChecking(false))
-      .then((verdict) => {
-        if (!answered && (!verdict || isWeak(verdict.label) || node.branches.some((b) => b.usi === usi && b.kind === 'deviation')))
-          setScore((sc) => ({ ...sc, wrong: sc.wrong + 1 }))
-      })
-    return true
-  }
+  const { commit, checking, aside } = useAnswer(session, {
+    mistakes,
+    active,
+    task,
+    node,
+    good,
+    lessonMode,
+    answerKey,
+    showAnswer,
+    unread,
+    secretUsi,
+    tried: { answered: answeredHere, missed: missedHere, shown: shownHere },
+    readToQuestion: () => setReading({ position: readingPosition, index: readingCount - 1 }),
+    setAsks,
+    setFound,
+    setScore,
+    setJustRight,
+    hideAnswer: () => setAnswerAt(null),
+  })
 
   const instruction = () => {
-    if (!course) return t('app.pickATechniqueOrAn')
+    if (!course) return building ?? t('app.pickATechniqueOrAn')
     if (offBook) return t('app.offTheLessonLineGo')
+    if (round?.over) return t('offBook.round.over')
+    if (round?.left && round.asking && !showAnswer) return t(roundQuestion(round.left))
     if (done && !task.task) return t('app.lineComplete')
     if (task.open) return task.miss ?? `${task.prompt} ${t('tasks.found', { found: task.found, total: task.task!.squares.length })}`
     if (questionOpen) return question!
@@ -350,7 +353,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     if (unread) return readingParts[readingIndex] ?? t('app.studyYourMove', { side: sideMark(userSide) })
     if (asking)
       return lessonMode === 'study'
-        ? good[0]?.note
+        ? good[0]?.note && readsNotation(course)
           ? t('app.studyPlayWhy', { move: moveText(liveSfen, good[0].usi), note: good[0].note })
           : t('app.studyYourMove', { side: sideMark(userSide) })
         : showAnswer
@@ -367,12 +370,21 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   return {
     lessonMode,
+    /** The panel tells a wrong move by itself, without the banner and the replay buttons. */
+    guided: !!course && !!setupOf(course)?.path && isBeginnerUnit(course),
+    round,
     score,
     attempts,
     showAnswer,
     revealAnswer: () => {
       shownHere.current.add(answerKey)
       setAnswerAt(answerKey)
+    },
+    hintAnswer: () => {
+      const move = good[0] && positionOf(liveSfen).createMoveByUSI(good[0].usi)
+      if (!move) return
+      shownHere.current.add(answerKey)
+      session.setSelection({ from: move.from, color: move.color })
     },
     visibleTitle,
     question,
@@ -383,6 +395,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     asks: Object.values(asks),
     answered: !!asks[answerKey],
     foundLine,
+    foundOther: !!found?.lessonMate,
     hintQuestion: () => {
       const usi = askedBranch?.usi
       const move = usi && positionOf(liveSfen).createMoveByUSI(usi)
@@ -405,6 +418,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     showBoard,
     mapOpen,
     setMapOpen,
+    reading,
     readingIndex,
     readingCount,
     readingComplete,
@@ -415,18 +429,23 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     asking,
     offBook,
     done,
+    finishedNow,
     waitingForReply,
     hidesAnswer,
     quizTask,
     annotationText,
     arrows,
     title: course
-      ? `${lessonMode === 'study' ? t('app.study') : t('app.quiz')}: ${guided ? setupTitle(course) : visibleTitle(courseTitle(course, i18n.language), setupTitle(course))}`
-      : t('app.openingsPickALesson'),
+      ? guided
+        ? setupTitle(course)
+        : `${round ? t('offBook.round.start') : lessonMode === 'study' ? t('app.study') : t('app.quiz')}: ${visibleTitle(courseTitle(course, i18n.language), setupTitle(course))}`
+      : (building ?? t('app.openingsPickALesson')),
     instruction,
+    aside,
     reset,
     restore,
     open,
+    openAtEnd,
     leave,
     switchLessonMode,
     jumpTo,

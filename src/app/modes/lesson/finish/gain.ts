@@ -1,5 +1,5 @@
 import { PieceType, unpromotedPieceType, type Color, type Position, type Square } from 'tsshogi'
-import { exchangeGain, opponentOf } from '@/utils/coach/exchange'
+import { exchangeGain } from '@/utils/coach/exchange'
 import { formationOf, QUIET_NAMES } from '@/utils/formation'
 import { PIECE_VALUE } from '@/utils/pieceValues'
 import { applyUsi, hasLegalMove, positionOf, sideColor, type Side } from '@/utils/shogi'
@@ -52,14 +52,15 @@ export function gainOf(start: string, moves: string[], side: Side): Gain {
   const before = positionOf(start)
   if (end.color !== color && end.checked && !hasLegalMove(end))
     return { kind: 'mate', squares: own(end, end.color, PieceType.KING).map((square) => square.usi) }
-  const taken = (square: Square) => end.color === opponentOf(color) && exchangeGain(end, square) > 0
+  const loss = (square: Square) => (end.color === color ? 0 : exchangeGain(end, square) / 2)
+  const safe = (square: Square) => loss(square) === 0
   const { gained, given } = unpaid(captures.mine, captures.theirs)
-  const settled = !end.board.listSquaresByColor(color).some(taken)
+  const ahead = total(captures.mine) - total(captures.theirs) - Math.max(...end.board.listSquaresByColor(color).map(loss))
   for (const [kind, type] of PROMOTED.slice(0, 2)) {
     const pieces = own(end, color, type)
-    if (pieces.length > own(before, color, type).length && settled) return { kind, squares: pieces.map((square) => square.usi) }
+    if (pieces.length > own(before, color, type).length && pieces.every(safe)) return { kind, squares: pieces.map((square) => square.usi) }
   }
-  if (gained.length && settled && total(captures.mine) - total(captures.theirs) >= WORTH_TELLING) {
+  if (gained.length && ahead >= WORTH_TELLING) {
     const [first, second] = gained
     const squares = [first.at.usi]
     if (!given.length || PIECE_VALUE[given[0].type] < WORTH_TELLING) return { kind: 'won', piece: first.type, squares }
@@ -69,6 +70,6 @@ export function gainOf(start: string, moves: string[], side: Side): Gain {
   const { castle, squares } = formationOf(end, color, { sfens, moves, cursor: sfens.length - 1 })
   if (castle && squares.length && !QUIET_NAMES.includes(castle)) return { kind: 'castle', name: castle, squares: squares.map((square) => square.usi) }
   const tokins = own(end, color, PieceType.PROM_PAWN)
-  if (tokins.length > own(before, color, PieceType.PROM_PAWN).length && settled) return { kind: 'tokin', squares: tokins.map((square) => square.usi) }
+  if (tokins.length > own(before, color, PieceType.PROM_PAWN).length && tokins.some(safe)) return { kind: 'tokin', squares: tokins.map((square) => square.usi) }
   return { kind: 'shape', squares: last ? [last.usi] : [] }
 }

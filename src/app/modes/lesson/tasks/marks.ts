@@ -5,9 +5,8 @@ import type { LessonFigure, LessonTask } from '@/utils/curriculum'
 const FOUND = { color: 0x2f7d4f, badge: '#2f7d4f', opacity: 0.5 }
 const MISSED = { color: 0xb33a26, badge: '#b33a26', opacity: 0.45 }
 const STAR = { color: 0xe0a23a, badge: '#a86b10', opacity: 0.4 }
-const POINTER = { color: 0x2b6cb0, opacity: 0.7 }
 
-export type TaskView = { sfen: string; found: string[]; moved: boolean; miss: string | null; pointer: string | null }
+export type TaskView = { sfen: string; found: string[]; moved: boolean; miss: string | null }
 
 export function withoutAnswers(figure: LessonFigure, squares: string[]): LessonFigure {
   const { marks } = figure
@@ -26,7 +25,7 @@ export function withoutAnswers(figure: LessonFigure, squares: string[]): LessonF
   }
 }
 
-export function taskMarks(task: LessonTask, { sfen, found, moved, miss, pointer }: TaskView, reading: SourceMarks): SourceMarks {
+export function taskMarks(task: LessonTask, { sfen, found, moved, miss }: TaskView, reading: SourceMarks): SourceMarks {
   const at = (usi: string | null, look: { color: number; opacity: number; badge?: string }, label?: string) => {
     const square = usi && Square.newByUSI(usi)
     return square ? [{ square, label, ...look }] : []
@@ -41,7 +40,6 @@ export function taskMarks(task: LessonTask, { sfen, found, moved, miss, pointer 
         ? found.flatMap((usi) => at(usi, FOUND, '✓'))
         : task.squares.filter((usi) => !found.includes(usi)).flatMap((usi) => at(usi, STAR, '★'))),
       ...at(miss, MISSED, '✕'),
-      ...at(pointer, POINTER),
     ],
   }
 }

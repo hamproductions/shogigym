@@ -13,6 +13,7 @@ export const CardRoot = styled(
           maxH: 'min(72dvh, 100% - {spacing.12})',
           m: '{spacing.3} {spacing.3} {spacing.1}',
           p: '2.5',
+          _short: { gap: '1.5', maxH: 'calc(100% - {spacing.4})', m: '2' },
         },
         sheet: {
           position: 'fixed',
@@ -35,9 +36,11 @@ export const CardRoot = styled(
 
 export const CardRow = styled('div', { base: { display: 'flex', alignItems: 'center', gap: '2' } })
 
-export const CardLine = styled('p', { base: { flex: '1', minW: '0', m: '0', fontFamily: 'mincho', fontSize: 'md', fontWeight: 'heavy', lineHeight: 'snug' } })
+export const CardLine = styled('p', {
+  base: { flex: '1', minW: '0', m: '0', fontFamily: 'mincho', fontSize: 'md', fontWeight: 'heavy', lineHeight: 'snug', _short: { fontSize: 'sm' } },
+})
 
-export const Ways = styled('div', { base: { display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: '2' } })
+export const Ways = styled('div', { base: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '2' } })
 
 export const touchSize = css({ _coarse: { '& [data-part=item], & [data-part=trigger]': { minH: '11' } } })
 

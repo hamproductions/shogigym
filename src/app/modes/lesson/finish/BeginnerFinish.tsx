@@ -1,17 +1,20 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
-import { Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
+import { finishedChapters } from '@/data/curriculum'
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { useEngineSupported } from '@/utils/engine'
+import { canPlayAgainst } from '@/utils/opponentMove'
 import { courseTitle } from '@/utils/model'
 import { lineToRemember } from './beginner'
 import { CheckQuestion } from './CheckQuestion'
 import type { FinishCardProps } from './FinishCard'
+import { DoneSeal } from './DoneSeal'
 import { useFinish } from './finishContext'
 import { FinishHeader } from './FinishHeader'
+import { OtherActions } from './OtherActions'
 import { EASIEST } from './playOut'
 import { RememberLine } from './RememberLine'
 import { SmallGameCard } from './SmallGameCard'
@@ -28,7 +31,7 @@ export function BeginnerFinish({ course, lesson, actions, unitEnd, check, classN
   const moves = useMemo(() => game.moves.slice(0, cursor), [game.moves, cursor])
   const line = lineToRemember(course, moves)
   useFinishNote(course, lesson, line, NO_SQUARES)
-  const offered = unitEnd && supported && !!onPlayOut
+  const offered = unitEnd && canPlayAgainst(EASIEST, supported) && !!onPlayOut
   const smallGame = offered ? smallGameAfter(course) : undefined
   const play = (sfen: string) =>
     onPlayOut?.(
@@ -50,7 +53,8 @@ export function BeginnerFinish({ course, lesson, actions, unitEnd, check, classN
   ]
   const gameCard = smallGame && record && <SmallGameCard smallGame={smallGame} {...record} onPlay={() => play(smallGame.picture.sfen)} />
   return (
-    <Card tone="good" className={className}>
+    <Card tone="good" className={className} position="relative">
+      {(!lesson.jumped || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
       <FinishHeader course={course} lesson={lesson} moves={moves} />
       {line && <RememberLine line={line} />}
       {fresh && gameCard}
@@ -59,15 +63,7 @@ export function BeginnerFinish({ course, lesson, actions, unitEnd, check, classN
           {main.label}
         </Button>
       )}
-      {others.length > 0 && (
-        <Wrap gap="2" mt="3">
-          {others.map(({ label, run }) => (
-            <Button key={label} minH="11" onClick={run}>
-              {label}
-            </Button>
-          ))}
-        </Wrap>
-      )}
+      <OtherActions actions={others} />
       {!fresh && gameCard}
       {check && <CheckQuestion key={course.id} {...check} />}
       {children}

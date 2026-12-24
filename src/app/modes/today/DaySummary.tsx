@@ -8,6 +8,8 @@ import { Button } from '@/app/ui/Button'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { Marks } from '@/app/ui/SideMark'
 import { getSettings } from '@/appearance/settings'
+import { DayEnd } from '@/features/path/DayEnd'
+import type { PathGame } from '@/features/path/games'
 import { MiniBoard } from '@/features/sheets/MiniBoard'
 import { pictureOfToday, type DayPicture } from './dayPicture'
 import { suggestTomorrow, type Suggestion } from './tomorrow'
@@ -40,7 +42,9 @@ function Picture({ picture }: { picture: DayPicture }) {
   )
 }
 
-export function DaySummary({ training, onPlay, onClose }: { training: Training; onPlay: () => void; onClose: () => void }) {
+type DaySummaryProps = { training: Training; game?: PathGame; onPlay: () => void; onClose: () => void }
+
+export function DaySummary({ training, game, onPlay, onClose }: DaySummaryProps) {
   const { t, i18n } = useTranslation()
   const { log, steps, level, history } = training
   const [picture, setPicture] = useState<DayPicture | null>(null)
@@ -71,9 +75,11 @@ export function DaySummary({ training, onPlay, onClose }: { training: Training; 
     tomorrow &&
     (tomorrow.kind === 'review'
       ? t('finish.day.tomorrowReview', { count: tomorrow.count })
-      : tomorrow.kind === 'lesson'
-        ? t('finish.day.tomorrowLesson', { title: i18n.language === 'ja' ? tomorrow.title.ja : tomorrow.title.en })
-        : t('finish.day.tomorrowTsume', { mate: tomorrow.mate }))
+      : tomorrow.kind === 'choose'
+        ? t('path.day.choose')
+        : tomorrow.kind === 'lesson'
+          ? t('finish.day.tomorrowLesson', { title: i18n.language === 'ja' ? tomorrow.title.ja : tomorrow.title.en })
+          : t('finish.day.tomorrowTsume', { mate: tomorrow.mate }))
 
   return createPortal(
     <Dialog label={t('finish.day.title')} w="min(520px, 100%)" onBackdrop={onClose}>
@@ -115,6 +121,7 @@ export function DaySummary({ training, onPlay, onClose }: { training: Training; 
             <Picture picture={picture} />
           </Grid>
         )}
+        <DayEnd training={training} game={game} onPlay={onPlay} onClose={onClose} />
         <Box minH="12" role="status">
           <Heading>{t('finish.day.tomorrow')}</Heading>
           {suggestion && (
@@ -124,16 +131,18 @@ export function DaySummary({ training, onPlay, onClose }: { training: Training; 
           )}
         </Box>
         <Wrap gap="2" justify="flex-end">
-          <Button
-            minH="11"
-            onClick={() => {
-              onClose()
-              onPlay()
-            }}
-          >
-            {t('today.play')}
-          </Button>
-          <Button minH="11" variant="primary" onClick={onClose}>
+          {!game && (
+            <Button
+              minH="11"
+              onClick={() => {
+                onClose()
+                onPlay()
+              }}
+            >
+              {t('today.play')}
+            </Button>
+          )}
+          <Button minH="11" variant={game ? 'secondary' : 'primary'} onClick={onClose}>
             {t('finish.day.enough')}
           </Button>
         </Wrap>
