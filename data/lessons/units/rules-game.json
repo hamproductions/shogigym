@@ -78,7 +78,7 @@
             "en": "Now you have an opponent. Push the same pawn (歩) one square."
           },
           "text": {
-            "ja": "あなたの一手が終わり、相手の番です。先に指す人を先手、あとの人を後手と呼びます。",
+            "ja": "あなたの一手が終わり、相手の番です。先に指す人を先手（せんて）、あとの人を後手（ごて）と呼びます。",
             "en": "Your move is done, so it is your opponent’s turn. The player who starts is called Sente, the other one Gote."
           },
           "marks": {
@@ -107,7 +107,7 @@
         {
           "text": {
             "ja": "向こう側の駒は、とがった先があなたのほうを向いています。",
-            "en": "The pieces on the far side point towards you."
+            "en": "The pieces on the far side point toward you."
           },
           "task": {
             "kind": "tap",
@@ -158,6 +158,20 @@
             "done": {
               "ja": "歩が取れるのは、すぐ前の駒だけです。",
               "en": "A pawn takes only the piece right in front of it."
+            },
+            "misses": {
+              "5d": {
+                "ja": "歩は斜めの駒を取れません。取れるのは、すぐ前だけです。",
+                "en": "A pawn does not take diagonally. It takes only straight ahead."
+              },
+              "3d": {
+                "ja": "歩は斜めの駒を取れません。取れるのは、すぐ前だけです。",
+                "en": "A pawn does not take diagonally. It takes only straight ahead."
+              },
+              "7d": {
+                "ja": "まだ一マス離れています。取れるのは、すぐ前の駒だけです。",
+                "en": "That one is still a square away. A pawn takes only the piece right in front of it."
+              }
             }
           }
         },
@@ -189,7 +203,7 @@
             }
           },
           "text": {
-            "ja": "これで二枚目です。取った駒は「持ち駒」と呼びます。覚えておこう：取った駒は、自分の駒になる。",
+            "ja": "これで二枚目です。取った駒は「持ち駒（もちごま）」と呼びます。覚えておこう：取った駒は、自分の駒になる。",
             "en": "That makes two. Pieces you have taken are called your pieces in hand. Remember: a piece you take becomes yours."
           },
           "marks": {
@@ -247,6 +261,20 @@
             "done": {
               "ja": "すぐ手前なら、次の番に取れます。",
               "en": "Right below it, the pawn is ready to take it next turn."
+            },
+            "misses": {
+              "1f": {
+                "ja": "一マス遠すぎます。歩が取れるのは、すぐ前の駒だけです。",
+                "en": "One square too far away. A pawn takes only the piece right in front of it."
+              },
+              "1c": {
+                "ja": "歩は前へしか進めません。「桂」より手前に置きましょう。",
+                "en": "Pawns only go forward. Put it on your side of the 桂."
+              },
+              "2e": {
+                "ja": "歩は斜めの駒を取れません。「桂」の真下に置きましょう。",
+                "en": "A pawn does not take diagonally. Put it right below the 桂."
+              }
             }
           }
         },
@@ -283,6 +311,18 @@
           },
           "marks": {
             "last": "2f"
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*1f"
+          ],
+          "text": {
+            "ja": "一マス遠すぎます。歩が取れるのは、すぐ前の駒だけです。",
+            "en": "The pawn is one square too far away. It takes only the piece right in front of it."
           }
         }
       ]
@@ -352,7 +392,7 @@
             "en": "You have one more gold on your stand. Drop it near the king and close every escape."
           },
           "text": {
-            "ja": "王はもう、どこへ行っても取られます。これが「詰み」で、あなたの勝ちです。",
+            "ja": "王はもう、どこへ行っても取られます。これが「詰み（つみ）」で、あなたの勝ちです。",
             "en": "Wherever the king goes, it would be taken. That is checkmate, and you win."
           },
           "marks": {
@@ -376,6 +416,12 @@
             "done": {
               "ja": "王が金を取ると、この歩に取られてしまいます。",
               "en": "If the king took the gold, this pawn would take the king."
+            },
+            "misses": {
+              "7f": {
+                "ja": "この金は遠すぎます。打った金のすぐ近くを見ましょう。",
+                "en": "That gold is too far away. Look right next to the gold you dropped."
+              }
             }
           }
         },
@@ -393,7 +439,7 @@
             "G*2b"
           ],
           "text": {
-            "ja": "王をねらっています。でも、この金を守る味方はいません。",
+            "ja": "王を狙っています。でも、この金を守る味方はいません。",
             "en": "It threatens the king. But no piece of yours protects this gold."
           },
           "steps": [

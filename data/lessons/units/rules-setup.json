@@ -119,7 +119,7 @@
             "L*1a"
           ],
           "ask": {
-            "ja": "残った一枚で、すみをうめよう。",
+            "ja": "残った一枚で、隅をうめよう。",
             "en": "Fill the corner with the last piece."
           },
           "text": {
@@ -155,7 +155,7 @@
             "N*9i"
           ],
           "text": {
-            "ja": "桂をすみに打ちました。右側のすみには、別の駒がいます。",
+            "ja": "桂を隅に打ちました。右側の隅には、別の駒がいます。",
             "en": "The knight went into the corner. On the right side another piece stands there."
           }
         }
@@ -263,8 +263,8 @@
       "steps": [
         {
           "text": {
-            "ja": "列は右から１〜９、段は上から一〜九と数えます。色のついたマスは、右から７列目、上から六段目。名前は「７六」です。",
-            "en": "Count the columns 1 to 9 from the right and the rows 一 to 九 (1 to 9) from the top. The coloured square is in column 7, row 六. Its name is 7f."
+            "ja": "縦の列を「筋（すじ）」といい、右から１〜９。横の列を「段（だん）」といい、上から一〜九。色のついたマスは７筋の六段目なので、名前は「７六」です。",
+            "en": "Columns are called files and count 1 to 9 from the right. Rows are called ranks and count 一 to 九 (1 to 9) from the top. The colored square is on file 7, rank 六. Its name is 7f."
           },
           "task": {
             "kind": "tap",
@@ -298,6 +298,12 @@
             "done": {
               "ja": "あなたの飛車です。左から数えると、角のマスになってしまいます。",
               "en": "Your rook. Count from the left and you end up on your bishop."
+            },
+            "misses": {
+              "8h": {
+                "ja": "左から数えています。筋は右から数えます。",
+                "en": "You counted from the left. Files are counted from the right."
+              }
             }
           }
         },
@@ -325,8 +331,8 @@
             "3g3f"
           ],
           "text": {
-            "ja": "左から数えると、ここが七列目になります。列は右から数えます。",
-            "en": "Counted from the left, this is column seven. Columns are counted from the right."
+            "ja": "左から数えると、ここが七つ目の筋になります。筋は右から数えます。",
+            "en": "Counted from the left, this is the seventh file. Files are counted from the right."
           }
         }
       ]
@@ -359,6 +365,16 @@
             "done": {
               "ja": "歩が三枚、「と」が二枚です。",
               "en": "Three show 歩 and two show と."
+            },
+            "misses": {
+              "7e": {
+                "ja": "これは「と」の面です。「歩」の面を探しましょう。",
+                "en": "This one shows と. Look for the ones that show 歩."
+              },
+              "4e": {
+                "ja": "これは「と」の面です。「歩」の面を探しましょう。",
+                "en": "This one shows と. Look for the ones that show 歩."
+              }
             }
           }
         },
@@ -379,6 +395,12 @@
             "done": {
               "ja": "歩が多いので、手前の人が先手です。",
               "en": "More 歩 than と, so the near player is Sente."
+            },
+            "misses": {
+              "5a": {
+                "ja": "その人が先に指すのは、「と」が多いときです。",
+                "en": "That player goes first when there are more と."
+              }
             }
           }
         },
@@ -416,6 +438,16 @@
             "done": {
               "ja": "さっき名前で指した歩です。角の前をふさいでいました。",
               "en": "It is the pawn you moved by name a moment ago. It was standing in the bishop’s way."
+            },
+            "misses": {
+              "9g": {
+                "ja": "その歩では、角の動けるマスが一つ増えるだけです。",
+                "en": "That pawn gives the bishop only one more square."
+              },
+              "2g": {
+                "ja": "それは飛車の前の歩です。左側の角を見ましょう。",
+                "en": "That pawn stands in front of your rook. Look at the bishop on the left."
+              }
             }
           }
         },

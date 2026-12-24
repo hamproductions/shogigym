@@ -15,7 +15,7 @@
   },
   "check": {
     "question": {
-      "ja": "自分の「と金」がいる縦の列に、歩を打てますか？",
+      "ja": "自分の「と金」がいる筋に、歩を打てますか？",
       "en": "Your own tokin stands on a file. May you drop a pawn on that file?"
     },
     "answer": {
@@ -63,6 +63,12 @@
             "done": {
               "ja": "この桂は盾です。動かすと反則になります。",
               "en": "This knight is a shield. Moving it would be a foul."
+            },
+            "misses": {
+              "7g": {
+                "ja": "その銀は、飛車と玉の間にいません。動いても平気です。",
+                "en": "That silver is not between a rook and your king. It is free to move."
+              }
             }
           }
         },
@@ -89,7 +95,7 @@
     },
     {
       "title": {
-        "ja": "二歩：歩は一列に一枚",
+        "ja": "二歩：歩は一つの筋に一枚",
         "en": "Two pawns on one file"
       },
       "side": "sente",
@@ -98,21 +104,31 @@
       "steps": [
         {
           "text": {
-            "ja": "成っていない自分の歩が、縦の列に二枚あると「二歩」という反則です。",
+            "ja": "成っていない自分の歩が、同じ筋に二枚あると「二歩」という反則です。",
             "en": "Two unpromoted pawns of your own on one file are a foul called nifu."
           },
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "盤の歩と「と」は三枚。同じ列にもう歩を打てないのは、どの駒のせい？",
+              "ja": "盤の歩と「と」は三枚。同じ筋にもう歩を打てないのは、どの駒のせい？",
               "en": "Three pawn pieces are on the board. Which one stops you from dropping a pawn on its file?"
             },
             "squares": [
               "6g"
             ],
             "done": {
-              "ja": "と金と相手の歩は数えません。だめなのは、成っていない自分の歩がいる列です。",
+              "ja": "と金と相手の歩は数えません。だめなのは、成っていない自分の歩がいる筋です。",
               "en": "A tokin or an enemy pawn does not count. Only your own unpromoted pawn closes its file."
+            },
+            "misses": {
+              "4f": {
+                "ja": "「と」は、二歩には数えません。",
+                "en": "A tokin does not count for this rule."
+              },
+              "2f": {
+                "ja": "それは相手の歩です。数えるのは自分の歩だけです。",
+                "en": "That pawn is theirs. Only your own pawns count."
+              }
             }
           }
         },
@@ -121,11 +137,11 @@
             "P*8e"
           ],
           "ask": {
-            "ja": "反則にならない列に歩を打って、桂をねらおう。",
+            "ja": "反則にならない筋に歩を打って、桂を狙おう。",
             "en": "Drop the pawn on an allowed file and threaten the knight."
           },
           "text": {
-            "ja": "この列に自分の歩はいないので、安心して打てます。覚えておこう：歩を打つ前に、縦の列を上から下まで見る。",
+            "ja": "この筋に自分の歩はいないので、安心して打てます。覚えておこう：歩を打つ前に、その筋を上から下まで見る。",
             "en": "You have no other pawn on this file, so the drop is fine. Remember: before dropping a pawn, look along the whole file."
           },
           "marks": {
@@ -244,7 +260,7 @@
             "en": "Push the pawn on the board one step without promoting."
           },
           "text": {
-            "ja": "詰みです。盤の歩を進める詰みは「突き歩詰め」といい、反則ではありません。覚えておこう：打つ歩で詰ませるのは反則、進める歩なら勝ち。",
+            "ja": "詰みです。盤の歩を進める詰みは「突き歩詰め（つきふづめ）」といい、反則ではありません。覚えておこう：打つ歩で詰ませるのは反則、進める歩なら勝ち。",
             "en": "Checkmate. Pushing a pawn that is already on the board is perfectly legal. Remember: mate with a dropped pawn is a foul, mate with a pushed pawn wins."
           },
           "marks": {
@@ -282,8 +298,14 @@
               "1b"
             ],
             "done": {
-              "ja": "飛車の向こうにいる歩も、同じ縦の列の一枚です。",
+              "ja": "飛車の向こうにいる歩も、同じ筋の一枚です。",
               "en": "It stands beyond the rook, but it is still on the same file."
+            },
+            "misses": {
+              "2h": {
+                "ja": "その歩は別の筋にいます。王手を止める筋を見ましょう。",
+                "en": "That pawn is on another file. Look at the file where you have to block."
+              }
             }
           }
         },

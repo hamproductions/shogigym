@@ -10,7 +10,7 @@
     "en": "Gokigen Central Rook: fight from the middle"
   },
   "intro": {
-    "ja": "中飛車（なかびしゃ）は、飛車を盤の真ん中の列へ動かす戦法です。この講座では、あとから指す側（後手）で、角の道を開けたまま戦う「ゴキゲン中飛車」を覚えます。まず、あわてて攻めてきた相手から銀を取ります。",
+    "ja": "中飛車（なかびしゃ）は、飛車を盤の真ん中の筋へ動かす戦法です。このレッスンでは、あとから指す側（後手）で、角の道を開けたまま戦う「ゴキゲン中飛車」を覚えます。まず、あわてて攻めてきた相手から銀を取ります。",
     "en": "Central Rook (中飛車, nakabisha) puts the rook on the middle file. Here you move second and keep your bishop’s line open, a style called Gokigen, “cheerful”. First you win a silver from an opponent who attacks too soon."
   },
   "check": {
@@ -55,7 +55,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "あなたの玉から、まっすぐ前を見よう。最初に当たる歩をタップしよう。",
+              "ja": "あなたの玉から、まっすぐ前を見て、最初に当たる歩をタップしてください。",
               "en": "Look straight ahead from your king. Tap the first pawn you meet."
             },
             "squares": [
@@ -155,7 +155,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "相手の飛車と銀のうち、守る駒がいないものを二枚タップしよう。",
+              "ja": "相手の飛車と銀のうち、守る駒がいないものを二枚タップしてください。",
               "en": "Look at their rook and silvers. Tap the two that have no protector."
             },
             "squares": [
@@ -244,6 +244,48 @@
             "ja": "飛車が桂を取って龍になっても、あわてません。銀を取って馬を作れば、あなたも負けていません。",
             "en": "If the rook grabs a knight and becomes a dragon, stay calm. Take the silver, make a horse, and you are doing fine."
           }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "7i6h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が、飛車の前の歩ではなく銀を上げたら？ 角のまわりをよく見ましょう。",
+            "en": "What if they move a silver instead of the rook pawn? Look closely around their bishop."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b8h+"
+              ],
+              "ask": {
+                "ja": "相手がいつもと違う手を指しました。取れる駒はありますか。",
+                "en": "They played something else. Is there a piece you can take?"
+              },
+              "text": {
+                "ja": "角をただで取りました。銀が離れて、角を守る駒がいなくなっていたのです。",
+                "en": "A bishop for free. The silver had moved away, and nothing guarded the bishop any more."
+              }
+            },
+            {
+              "moves": [
+                "6h7g",
+                "8h9i"
+              ],
+              "asks": {
+                "1": {
+                  "ja": "銀が馬を取りに来ました。隅にいる、守りのない駒を取りながら逃げてください。",
+                  "en": "Their silver attacks your horse. Escape into the corner, and take the piece there that has no guard."
+                }
+              },
+              "text": {
+                "ja": "香も取れました。覚えよう：相手の銀が動いたら、となりの角に守りがいるか見る。",
+                "en": "You took a lance too. Remember: when their silver moves, check whether the bishop beside it still has a guard."
+              }
+            }
+          ]
         }
       ]
     },
@@ -306,7 +348,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "相手の歩が、次に進みたいマスをタップしよう。",
+              "ja": "相手の歩が、次に進みたいマスをタップしてください。",
               "en": "Tap the square their pawn wants to step on next."
             },
             "squares": [
@@ -326,7 +368,7 @@
           "asks": {
             "1": {
               "ja": "かまわずぶつけてきました。まず歩で取ってください。",
-              "en": "They push all the same. Take with your pawn first."
+              "en": "They push anyway. Take with your pawn first."
             }
           },
           "text": {
@@ -394,7 +436,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "この角が次に取れる、あなたの駒を二枚タップしよう。",
+              "ja": "この角が次に取れる、あなたの駒を二枚タップしてください。",
               "en": "Tap the two pieces of yours this bishop could take next."
             },
             "squares": [
@@ -483,7 +525,7 @@
           "task": {
             "kind": "collect",
             "prompt": {
-              "ja": "玉を、飛車がいたマス（★）まで歩かせよう。",
+              "ja": "玉を、飛車がいたマス（★）まで歩かせてください。",
               "en": "Walk your king to the star, the square your rook left."
             },
             "piece": "5a",
@@ -532,7 +574,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "相手の真ん中の歩を守っている駒は、もう一枚だけです。タップしよう。",
+              "ja": "相手の真ん中の歩を守っている駒は、もう一枚だけです。タップしてください。",
               "en": "Only one piece still protects their middle pawn. Tap it."
             },
             "squares": [

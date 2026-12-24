@@ -10,7 +10,7 @@
     "en": "Fourth File Rook: a bishop on watch, a king at home"
   },
   "intro": {
-    "ja": "四間飛車（しけんびしゃ）は、飛車を左から四つ目の列へ動かす戦法です。飛車は左で戦い、玉は右の家（囲い）で休みます。まず、あわてて攻めてきた飛車をつかまえましょう。そのあと家を建てて、反撃します。",
+    "ja": "四間飛車（しけんびしゃ）は、飛車を左から四つ目の筋へ動かす戦法です。飛車は左で戦い、玉は右の家（囲い）で休みます。まず、あわてて攻めてきた飛車をつかまえましょう。そのあと家を建てて、反撃します。",
     "en": "Fourth File Rook (四間飛車, shikenbisha) moves the rook to the fourth file from the left. The rook fights on the left while the king rests in its house, the castle, on the right. First you catch a rook that attacks too soon. Then you build the king’s house and strike back."
   },
   "check": {
@@ -55,7 +55,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "左上の相手の飛車から、まっすぐ下を見よう。最初に当たるあなたの駒は？",
+              "ja": "左上の相手の飛車から、まっすぐ下を見てください。最初に当たるあなたの駒は？",
               "en": "Look straight down from their rook at the upper left. Which of your pieces does it meet first?"
             },
             "squares": [
@@ -87,12 +87,12 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手は飛車の前を進めました。あなたの飛車は、左から四つ目の列へ動かしましょう。",
+              "ja": "相手は飛車の前を進めました。あなたの飛車は、左から四つ目の筋へ動かしましょう。",
               "en": "They push in front of their rook. Move your rook sideways to the fourth file from the left."
             }
           },
           "text": {
-            "ja": "左から四つ目の列の飛車。だから「四間飛車」です。",
+            "ja": "左から四つ目の筋の飛車。だから「四間飛車」です。",
             "en": "A rook on the fourth file from the left. That gives the opening its name."
           }
         },
@@ -122,7 +122,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "相手の歩が、次に進みたいマスをタップしよう。",
+              "ja": "相手の歩が、次に進みたいマスをタップしてください。",
               "en": "Tap the square their pawn wants to step on next."
             },
             "squares": [
@@ -142,7 +142,7 @@
           "asks": {
             "1": {
               "ja": "それでもぶつけてきました。まず歩で取ってください。",
-              "en": "They push all the same. Take with your pawn first."
+              "en": "They push anyway. Take with your pawn first."
             }
           },
           "text": {
@@ -181,6 +181,70 @@
             "ja": "見張りを立てなかったので、飛車が目の前まで出てきました。歩を打って止めようにも、支える駒がいません。",
             "en": "You put nobody on watch, so the rook came right up to your camp. You could drop a pawn, but nothing would support it."
           }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "3c3d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が８筋を急がず、角の道を開けたら？ 角と角が向かい合いました。",
+            "en": "What if they open their bishop’s line first? Now the bishops face each other."
+          },
+          "steps": [
+            {
+              "moves": [
+                "6g6f"
+              ],
+              "ask": {
+                "ja": "間に歩を一枚はさんで、角の交換を止めてください。",
+                "en": "Put a pawn between the bishops and stop the trade."
+              },
+              "text": {
+                "ja": "歩が壁になって、角の交換を止めました。後ろの飛車が、この歩を支えています。",
+                "en": "The pawn is a wall and stops a bishop trade. The rook behind it supports it."
+              }
+            },
+            {
+              "moves": [
+                "8d8e",
+                "8h7g"
+              ],
+              "asks": {
+                "1": {
+                  "ja": "８筋の歩が伸びてきました。次に来るマスに、見張りを立ててください。",
+                  "en": "The eighth-file pawn is coming. Put a piece on watch over its next square."
+                }
+              },
+              "text": {
+                "ja": "いつもの見張りの形に戻りました。",
+                "en": "You are back in the usual shape, with your bishop on watch."
+              }
+            },
+            {
+              "moves": [
+                "8e8f",
+                "8g8f",
+                "8b8f",
+                "7g8f"
+              ],
+              "asks": {
+                "1": {
+                  "ja": "歩をぶつけてきました。まず歩で取ってください。",
+                  "en": "They push anyway. Take with your pawn first."
+                },
+                "3": {
+                  "ja": "飛車が来ました。見張っていた駒の出番です。",
+                  "en": "Here comes the rook. The piece on watch goes to work."
+                }
+              },
+              "text": {
+                "ja": "ここでも飛車が取れました。覚えよう：角の道が開いたら歩で閉じ、それから見張る。",
+                "en": "You caught the rook here too. Remember: close the line with a pawn first, then put the bishop on watch."
+              }
+            }
+          ]
         }
       ]
     },
@@ -211,7 +275,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "同じ斜めの道で向かい合っている、二枚の角をタップしよう。",
+              "ja": "同じ斜めの道で向かい合っている、二枚の角をタップしてください。",
               "en": "Two bishops face each other on one diagonal. Tap both."
             },
             "squares": [
@@ -241,7 +305,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "壁の歩を守っている味方を、二枚タップしよう。",
+              "ja": "壁の歩を守っている味方を、二枚タップしてください。",
               "en": "Tap the two pieces of yours that protect the wall."
             },
             "squares": [
@@ -326,7 +390,7 @@
           "task": {
             "kind": "collect",
             "prompt": {
-              "ja": "玉を、飛車がいたマス（★）まで歩かせよう。",
+              "ja": "玉を、飛車がいたマス（★）まで歩かせてください。",
               "en": "Walk your king to the star, the square your rook left."
             },
             "piece": "5i",
@@ -414,7 +478,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉を守っている銀と金を、三枚タップしよう。",
+              "ja": "玉を守っている銀と金を、三枚タップしてください。",
               "en": "Tap the silver and the two golds that guard your king."
             },
             "squares": [
@@ -479,7 +543,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "この銀を取れる、あなたの駒をタップしよう。",
+              "ja": "この銀を取れる、あなたの駒をタップしてください。",
               "en": "Tap your piece that can take this silver."
             },
             "squares": [
@@ -560,7 +624,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "あなたの飛車の正面で、守る駒がいなくなった相手の歩をタップしよう。",
+              "ja": "あなたの飛車の正面で、守る駒がいなくなった相手の歩をタップしてください。",
               "en": "In front of your rook, one enemy pawn has lost its protector. Tap it."
             },
             "squares": [
@@ -621,7 +685,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "飛車が次に一歩入って、龍に成れるマスをタップしよう。",
+              "ja": "飛車が次に一歩入って、龍に成れるマスをタップしてください。",
               "en": "Tap the square where your rook can step in next and become a dragon."
             },
             "squares": [
@@ -647,6 +711,173 @@
           "text": {
             "ja": "龍ができて、金を狙っています。覚えよう：攻めてきた駒の後ろは、空いている。",
             "en": "A dragon, and it attacks a gold. Remember: every attacker leaves a gap behind it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "後手でも、同じ形と同じ家",
+        "en": "The same shape when you move second"
+      },
+      "side": "gote",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は後手です。盤が回って、あなたの駒はいつものように手前にあります。",
+            "en": "Now you move second. The board turns, so your pieces are at the bottom as always."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車の行き先は、左から四つ目の筋。どのマス？",
+              "en": "Your rook goes to the fourth file from the left. Which square is it?"
+            },
+            "squares": [
+              "4b"
+            ],
+            "done": {
+              "ja": "筋の番号は逆から数えますが、見た目の場所は先手のときと同じです。",
+              "en": "The file numbers run the other way, but the place looks the same as before."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7g7f",
+            "3c3d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が先に指しました。角の右斜め前の歩を、一つ進めてください。",
+              "en": "They moved first. Push the pawn diagonally in front of your bishop, on its right."
+            }
+          },
+          "text": {
+            "ja": "角と角が向かい合いました。",
+            "en": "The two bishops face each other."
+          }
+        },
+        {
+          "moves": [
+            "2g2f",
+            "4c4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "その歩の右隣の歩も進めて、角の道に壁を作ってください。",
+              "en": "Push the pawn to the right of it too, and build a wall on the bishop’s line."
+            }
+          },
+          "text": {
+            "ja": "これで、角を交換されません。",
+            "en": "Now they cannot trade bishops."
+          }
+        },
+        {
+          "moves": [
+            "2f2e"
+          ],
+          "text": {
+            "ja": "相手の歩が、角の近くまで伸びてきました。",
+            "en": "Their pawn runs up close to your bishop."
+          }
+        },
+        {
+          "moves": [
+            "2b3c"
+          ],
+          "ask": {
+            "ja": "角を一つ斜め前へ上げて、見張りに立てましょう。",
+            "en": "Move your bishop one step diagonally forward, on watch."
+          },
+          "text": {
+            "ja": "角が見張りに立ちました。飛車は安心して動けます。",
+            "en": "Your bishop is on watch. The rook is free to move."
+          }
+        },
+        {
+          "moves": [
+            "3i4h",
+            "8b4b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "さあ、飛車の番です。最初にタップしたマスへ動かしてください。",
+              "en": "Now the rook. Move it to the square you tapped at the start."
+            }
+          },
+          "text": {
+            "ja": "左から四つ目の筋。後手の四間飛車です。",
+            "en": "The fourth file from the left. That is Fourth File Rook as second player."
+          }
+        },
+        {
+          "moves": [
+            "5i6h",
+            "5a6b",
+            "6h7h",
+            "6b7b",
+            "5g5f",
+            "7b8b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "今度は玉。飛車がいたマスまで三歩です。一歩目を、右斜め前へ。",
+              "en": "Now the king. Three steps to the square your rook left. The first goes diagonally up to the right."
+            },
+            "3": {
+              "ja": "右へ、もう一歩。",
+              "en": "One more step to the right."
+            },
+            "5": {
+              "ja": "あと一歩で、飛車がいたマスです。",
+              "en": "One more step to the rook’s old square."
+            }
+          },
+          "text": {
+            "ja": "玉が、戦いの場所からいちばん遠い部屋に着きました。",
+            "en": "The king is in the room farthest from the fight."
+          }
+        },
+        {
+          "moves": [
+            "3g3f",
+            "7a7b",
+            "4i5h",
+            "4a5b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉の左隣へ、銀をまっすぐ上げてください。",
+              "en": "Move the silver straight up, to the king’s left side."
+            },
+            "3": {
+              "ja": "左に残った金を、玉のほうへ斜めに上げてください。",
+              "en": "Bring the gold left behind diagonally up toward the king."
+            }
+          },
+          "text": {
+            "ja": "美濃囲いの完成です。覚えよう：後手でも、左から四つ目の筋。",
+            "en": "The Mino castle is finished. Remember: as second player too, it is the fourth file from the left."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 3,
+          "moves": [
+            "8b4b",
+            "2e2d",
+            "2c2d",
+            "2h2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "角が見張りに立つ前に飛車を動かしたので、相手の飛車がここまで出てきました。次は龍になります。",
+            "en": "You moved the rook before the bishop was on watch, so their rook came all the way here. Next it becomes a dragon."
           }
         }
       ]

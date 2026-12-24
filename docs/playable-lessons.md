@@ -10,6 +10,9 @@ What a lesson unit, a joseki course and a cheat sheet need beyond the formats in
 4. One or two tempting wrong moves per chapter (`kind: "deviation"`) that show on the board what goes wrong. Their text says what "you" did and never starts with "Try". The app shows it when the learner plays that move.
 5. Every chapter ends with one line: `覚えよう：…` / `Remember: …`. The result card and the notebook read it from the last text or the `done` of the last task.
 6. The chapter ends at something the learner can see: a piece won, a promotion, a finished castle, a mate.
+7. A tap task may carry `misses`: what the app says about one wrong square (`"8h": { "ja", "en" }`). Write one wherever a learner has a good reason to tap there, such as counting from the left. Other wrong taps get a general answer.
+
+`rules-game`, `rules-moves` and `rules-setup` come before the learner can read a move, so the app names no moves there (`src/app/modes/lesson/guide/notation.ts`).
 
 Flow charts and cheat sheets point at chapters and move numbers. Before renumbering, search `data/plans`, `data/sheets` and `src` for `lesson-<unit>-`.
 
@@ -28,6 +31,20 @@ Units whose id matches `UNITS` in `src/app/modes/lesson/finish/beginner.ts` get 
 
 `data/sheets/<id>.json`, types in `src/features/sheets/types.ts`, built by `scripts/lessons/build-sheets.ts` (part of `bun run lessons`), which also checks the limits. Pictures come before text: 3 to 9 cards per block, at most 4 blocks, one line to remember. `answer` on a board makes it a recall question, so it must be legal and clearly the best move. `crop` is `[left file, top rank, right file, bottom rank]`; keep every piece that the text or a claim needs inside it.
 
+- `ask` on a card replaces the general question of the recall, `also` on a board lists moves that are as good as `answer`, `look` puts a ring around the pieces that give a position away.
+- An end of a flow chart can carry `link` (`sheet`, `lesson`, `course`, `tesuji` or `tsume`). Next to a game only links to sheets are shown.
+- `pocket` in `data/plans/<id>.json` makes the sheet `pocket-<id>` in the group of opening plans: the shape and its setup from the plan, and three branches with short words. Build the plans before the sheets. Each step in `build.steps` names one kind of piece first: it stands under the picture of that piece, and a pocket sheet picture without a step stops the build.
+
+The sheet `mine` is not a file: it holds up to six pictures the learner chose (`src/features/my-sheet`), and `loadSheet` returns it like the others. `karuta/pairs.ts` lists sheets that never meet in one question of the picture match; add a new sheet there when its picture also fits the line of another one.
+
+A branch in `data/plans` can carry `learn` (the lesson chapter that explains it, shown first while it is unread) and `rival` (the strategy id the opponent plays in "Play a game against this"; it needs a plan in `src/features/opponents/plans.ts`). `build-plans.ts` adds `run`: the last eight moves of a real line before the learner plays the first of the `yours` (a later one only when no line plays the first), if possible while the sign is on the board. `answer` is read after that move, so it has to fit that moment too. "Which one is coming?" (`src/features/which-one`) asks for the branch and that move. Set `"quiz": false` when the engine puts the move more than 200 behind the best one at that moment.
+
+In `data/plans`, `look` names the squares of the sign (`"camp"` shows the whole enemy camp). `build-plans.ts` replays all arrows and stops when a sign names a piece that its picture does not show.
+
+## "Is it mate?"
+
+`data/is-it-mate.json` names the positions as a start (an id of `tsume-first.json` or a SFEN) and the checking move; `bun scripts/build-is-it-mate.ts` (part of `bun run lessons`) replays them, adds positions from real games and stops when a mate only holds because the hand is empty or when more than two moves save the king. The answer is always computed from the rules in the app.
+
 ## Mistakes that passed every automatic check
 
 A second person has to read each unit and course twice: once as the learner in both languages, once as the expert who replays the claims. The readers found these again and again:
@@ -41,7 +58,7 @@ A second person has to read each unit and course twice: once as the learner in b
 - "Protected", "only", "cannot move", "free", "every reply is mate": replay each one.
 - Left and right swapped in courses the learner plays as Gote.
 
-Words: マス (never 升, except the name 升田), 龍 (never 竜, except 一間竜), and the piece names of the app.
+Words: [words.md](words.md) has the one name for each castle, opening, tactic and term, with its reading and the forms not to use. `node scripts/check-words.mjs` finds those forms in all texts. In the rules units the learner is asked with 〜しよう, everywhere else with 〜してください, never both in one chapter.
 
 ## Playing them through
 

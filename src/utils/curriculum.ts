@@ -48,7 +48,8 @@ export type SourceDiagram = {
   pieces?: { items: [string, number, string][] }
 }
 
-export type TapTask = { kind: 'tap'; prompt: Text; squares: string[]; done: Text }
+/** `misses`: what to say when the learner taps exactly this wrong square. */
+export type TapTask = { kind: 'tap'; prompt: Text; squares: string[]; done: Text; misses?: Record<string, Text> }
 export type CollectTask = { kind: 'collect'; prompt: Text; piece: string; squares: string[]; best: number; done: Text; line?: string[] }
 export type LessonTask = TapTask | CollectTask
 

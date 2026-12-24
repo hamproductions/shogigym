@@ -7,16 +7,16 @@
   ],
   "title": {
     "ja": "詰将棋の遊び方",
-    "en": "How to solve a mate puzzle"
+    "en": "How to solve a checkmate puzzle"
   },
   "intro": {
-    "ja": "詰将棋は、王手を続けて王を詰ませるパズルです。一手、三手と進み、最後は相手が間に駒を打って守ってきます。",
-    "en": "A tsume problem is a puzzle: keep giving check until the king is mated. Start with a mate in one, go on to a mate in three, and end with a defender who drops a piece in between."
+    "ja": "詰将棋（つめしょうぎ）は、王手を続けて王を詰ませるパズルです。一手、三手と進み、最後は相手が間に駒を打って守ってきます。",
+    "en": "A checkmate puzzle (詰将棋, tsume) works like this: keep giving check until the king is mated. Start with a mate in one, go on to a mate in three, and end with a defender who drops a piece in between."
   },
   "check": {
     "question": {
       "ja": "詰将棋で、王手ではない手を指してもいいですか？",
-      "en": "In a tsume problem, may you play a move that is not check?"
+      "en": "In a checkmate puzzle, may you play a move that is not check?"
     },
     "answer": {
       "ja": "いけません。攻める側の手は、最初から最後まで全部王手です。",
@@ -179,6 +179,16 @@
             "done": {
               "ja": "候補は三つ。金は最後にとっておきます。",
               "en": "Three candidates. Save the gold for the end."
+            },
+            "misses": {
+              "4a": {
+                "ja": "銀は真横へ動けないので、王手になりません。",
+                "en": "A silver does not reach sideways, so this is not check."
+              },
+              "2a": {
+                "ja": "銀は真横へ動けないので、王手になりません。",
+                "en": "A silver does not reach sideways, so this is not check."
+              }
             }
           }
         },
@@ -201,7 +211,7 @@
         {
           "text": {
             "ja": "相手の番です。相手は、できるだけ長くがんばる手を選びます。",
-            "en": "It is their turn. The defender always picks the longest defence."
+            "en": "It is their turn. The defender always picks the longest defense."
           },
           "task": {
             "kind": "tap",

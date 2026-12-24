@@ -15,8 +15,8 @@
   },
   "check": {
     "question": {
-      "ja": "自分の歩がいる縦の列に、もう一枚歩を打てますか？",
-      "en": "Your pawn already stands on a file, one of the columns of the board. May you drop another pawn there?"
+      "ja": "自分の歩がいる筋に、もう一枚歩を打てますか？",
+      "en": "Your pawn already stands on a file. May you drop another pawn on that file?"
     },
     "answer": {
       "ja": "打てません。「二歩（にふ）」という反則です。",
@@ -34,7 +34,7 @@
   "chapters": [
     {
       "title": {
-        "ja": "打って二枚をねらう",
+        "ja": "打って二枚を狙う",
         "en": "One drop, two targets"
       },
       "side": "sente",
@@ -49,7 +49,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "離れた二枚の金を、角で同時にねらえる安全な場所は？",
+              "ja": "離れた二枚の金を、角で同時に狙える安全な場所は？",
               "en": "Where can the bishop safely threaten both golds at once?"
             },
             "squares": [
@@ -58,6 +58,12 @@
             "done": {
               "ja": "左右の斜めが、どちらの金にも届きます。",
               "en": "Its two diagonals reach both golds."
+            },
+            "misses": {
+              "5b": {
+                "ja": "金は二枚とも狙えますが、王に取られてしまいます。",
+                "en": "It threatens both golds there, but the king would take it."
+              }
             }
           }
         },
@@ -70,7 +76,7 @@
             "en": "Drop the bishop there."
           },
           "text": {
-            "ja": "一手で二枚をねらいました。相手は一度に一枚しか動かせません。",
+            "ja": "一手で二枚を狙いました。相手は一度に一枚しか動かせません。",
             "en": "One move, two threats. Your opponent can move only one gold."
           },
           "marks": {
@@ -92,7 +98,7 @@
             }
           },
           "text": {
-            "ja": "金を一枚取りました。これも次から、あなたの持ち駒です。覚えておこう：打つ前に、二枚同時にねらえる場所を探す。",
+            "ja": "金を一枚取りました。これも次から、あなたの持ち駒です。覚えておこう：打つ前に、二枚同時に狙える場所を探す。",
             "en": "You took a gold, and now that is yours to drop as well. Remember: before you drop, look for a square that threatens two pieces."
           },
           "marks": {
@@ -107,7 +113,7 @@
             "B*5b"
           ],
           "text": {
-            "ja": "ここからも、金を二枚ねらえます。でも、王のすぐ前です。",
+            "ja": "ここからも、金を二枚狙えます。でも、王のすぐ前です。",
             "en": "From here the bishop threatens both golds too. But it stands right in front of the king."
           },
           "steps": [
@@ -116,7 +122,7 @@
                 "5a5b"
               ],
               "text": {
-                "ja": "王に取られました。ねらう前に、取られない場所かどうかを見ましょう。",
+                "ja": "王に取られました。狙う前に、取られない場所かどうかを見ましょう。",
                 "en": "The king took it. Before you threaten something, check that your own piece is safe."
               }
             }
@@ -150,6 +156,12 @@
             "done": {
               "ja": "斜め前の「と」です。",
               "en": "The tokin, diagonally in front."
+            },
+            "misses": {
+              "6c": {
+                "ja": "その桂は、角の斜めの道の上にいません。",
+                "en": "That knight does not stand on the bishop’s diagonals."
+              }
             }
           }
         },
@@ -201,7 +213,7 @@
       "steps": [
         {
           "text": {
-            "ja": "相手の飛車が、まっすぐあなたの玉をねらっています。",
+            "ja": "相手の飛車が、まっすぐあなたの玉を狙っています。",
             "en": "The enemy rook is aiming straight at your king."
           },
           "marks": {
@@ -223,6 +235,20 @@
             "done": {
               "ja": "間の三マスなら、どこでも止まります。",
               "en": "Any of the three squares in between will stop it."
+            },
+            "misses": {
+              "5d": {
+                "ja": "そこは飛車の向こう側です。飛車と玉の間に打ちましょう。",
+                "en": "That is on the far side of the rook. Drop it between the rook and your king."
+              },
+              "5c": {
+                "ja": "そこは飛車の向こう側です。飛車と玉の間に打ちましょう。",
+                "en": "That is on the far side of the rook. Drop it between the rook and your king."
+              },
+              "5b": {
+                "ja": "そこは飛車の向こう側です。飛車と玉の間に打ちましょう。",
+                "en": "That is on the far side of the rook. Drop it between the rook and your king."
+              }
             }
           }
         },
@@ -305,8 +331,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "左上の飛車と金の間の、縦の列を見よう。桂を打てる一番奥のマスは？",
-              "en": "Look at the column between the rook and gold, top left. What is the farthest square for a knight drop?"
+              "ja": "左上の飛車と金の間の、空いた筋を見よう。桂を打てる一番奥のマスは？",
+              "en": "Look at the empty file between the rook and gold, top left. What is the farthest square for a knight drop?"
             },
             "squares": [
               "7c"
@@ -314,6 +340,20 @@
             "done": {
               "ja": "その先の二段では、桂の跳び先がなくなります。",
               "en": "On the two ranks beyond, a knight would have nowhere to jump."
+            },
+            "misses": {
+              "7a": {
+                "ja": "ここからは桂が跳べません。もっと手前です。",
+                "en": "From here a knight has nowhere to jump. Go lower."
+              },
+              "7b": {
+                "ja": "ここからは桂が跳べません。もっと手前です。",
+                "en": "From here a knight has nowhere to jump. Go lower."
+              },
+              "7d": {
+                "ja": "そこにも打てます。でも、もう一マス奥にも打てます。",
+                "en": "You may drop it there, but one square farther works too."
+              }
             }
           }
         },
@@ -325,8 +365,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "同じ縦の列で、香を打てる一番奥のマスは？",
-              "en": "In the same column, what is the farthest square where you may drop a lance?"
+              "ja": "同じ筋で、香を打てる一番奥のマスは？",
+              "en": "On the same file, what is the farthest square where you may drop a lance?"
             },
             "squares": [
               "7b"
@@ -334,26 +374,42 @@
             "done": {
               "ja": "一番奥だけがだめ。歩も同じです。",
               "en": "Only the last rank is closed. The same goes for a pawn."
+            },
+            "misses": {
+              "7a": {
+                "ja": "一番奥では、香はもう動けません。",
+                "en": "On the last rank a lance can never move."
+              },
+              "7c": {
+                "ja": "そこにも打てます。でも、もう一マス奥にも打てます。",
+                "en": "You may drop it there, but one square farther works too."
+              }
             }
           }
         },
         {
           "text": {
-            "ja": "歩にはもう一つ決まりがあります。自分の歩がいる縦の列には、二枚目を打てません。",
-            "en": "Pawns have one more rule. You may not drop a second pawn on a file (a column) where you already have one."
+            "ja": "歩にはもう一つ決まりがあります。自分の歩がいる筋には、二枚目を打てません。",
+            "en": "Pawns have one more rule. You may not drop a second pawn on a file where you already have one."
           },
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "歩を打って、すぐ手前からねらえる相手の桂はどっち？",
+              "ja": "歩を打って、すぐ手前から狙える相手の桂はどっち？",
               "en": "Which enemy knight can you threaten by dropping a pawn right below it?"
             },
             "squares": [
               "2d"
             ],
             "done": {
-              "ja": "もう片方の列には、あなたの歩がいます。二枚目は「二歩」という反則です。",
+              "ja": "もう片方の筋には、あなたの歩がいます。二枚目は「二歩」という反則です。",
               "en": "Your pawn is on the other knight’s file. A second one there is the foul called nifu."
+            },
+            "misses": {
+              "4d": {
+                "ja": "その筋には、もう自分の歩がいます。二枚目は打てません。",
+                "en": "You already have a pawn on that file. A second one is not allowed."
+              }
             }
           }
         },
@@ -362,7 +418,7 @@
             "N*7c"
           ],
           "ask": {
-            "ja": "最後は攻めです。桂を打って、飛車と金を同時にねらおう。",
+            "ja": "最後は攻めです。桂を打って、飛車と金を同時に狙おう。",
             "en": "Now attack: drop the knight so that it threatens the rook and the gold together."
           },
           "text": {

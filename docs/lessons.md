@@ -9,6 +9,7 @@ bun run lessons                                   # data/lessons/units/*.json ->
 bun scripts/lessons/check-unit.ts <id> [--engine] [--branches] # structure, legality, originality and opening-line checks for one unit
 bun scripts/lessons/check-course.ts <stem> [--engine] [--branches] # 定跡原稿の検証
 bun scripts/lessons/check-originality.ts         # originality check over every unit and course
+node scripts/coach/play.mjs .cache/coach/games 45 9 && node scripts/coach/check-coach.mjs .cache/coach/games --engine # weak games, then every sentence of the coach against rules and engine (the first command goes on where it stopped)
 ```
 
 ## Copyright rules
@@ -98,6 +99,8 @@ GPLv3 は商用利用も認める。対象著作物を配布する場合は、�
 ### Questions in opening courses
 
 In `scripts/courses/<stem>.mjs` a segment may have `asks` and `asksEn`, keyed by the move index in the segment like `notes` and `notesEn`. In study mode the arrow stays hidden and the question is shown until the learner plays the move or asks for it; the move's note is shown afterwards. The move must be the learner's own `main` move, and both languages are required. Ask at decisions that define the plan, not on every move. A note explains why the move is played (what it prepares, prevents, protects or threatens) and does not only describe where the piece went.
+
+`slip: true` on a segment marks its first move as a mistake of the opponent; `slip: [0, 4]` marks moves inside the segment by index. Quiz, map and surprise round still play a marked move, but Analyze never lists it as a book move and no AI plan chooses it. Mark every reply that a note calls a mistake and every reply that loses 500 or more.
 
 A course spec has `ideas`, 2 to 4 `{ ja, en }` entries shown when the line is finished. Each is a rule the learner can reuse in other games: what they see, what they do, and why. Shared English notes name Sente and Gote; only `ideas`, `asks` and `asksEn` say "you", because the same line can be studied from both sides.
 

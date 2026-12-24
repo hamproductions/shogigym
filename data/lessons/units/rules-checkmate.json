@@ -10,7 +10,7 @@
     "en": "Check and checkmate"
   },
   "intro": {
-    "ja": "王をねらう、王手から逃れる、逃げ道をなくす。勝ち負けを決める三つのことを、両方の立場で試します。",
+    "ja": "王を狙う、王手から逃れる、逃げ道をなくす。勝ち負けを決める三つのことを、両方の立場で試します。",
     "en": "Threaten the king, escape a threat, close every way out. Try the three things that decide a game, from both sides of the board."
   },
   "check": {
@@ -19,7 +19,7 @@
       "en": "You are in check. Can you name the three ways to save your king?"
     },
     "answer": {
-      "ja": "逃げる、ねらっている駒を取る、間に駒を入れる。どれもできなければ詰みです。",
+      "ja": "逃げる、狙っている駒を取る、間に駒を入れる。どれもできなければ詰みです。",
       "en": "Move away, take the attacker, or put a piece in between. If none of them works, it is checkmate."
     }
   },
@@ -55,21 +55,31 @@
       "steps": [
         {
           "text": {
-            "ja": "次に王を取れる形にする手を「王手」といいます。",
+            "ja": "次に王を取れる形にする手を「王手（おうて）」といいます。",
             "en": "A move that threatens to take the king next is called check."
           },
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "飛車がどこへ動けば、まっすぐ王をねらえる？",
+              "ja": "飛車がどこへ動けば、まっすぐ王を狙える？",
               "en": "Where can the rook go to aim straight at the king?"
             },
             "squares": [
               "5h"
             ],
             "done": {
-              "ja": "王と同じ縦の列です。間に駒がないので届きます。",
-              "en": "The king’s own file, or column. Nothing stands in between."
+              "ja": "王と同じ筋です。間に駒がないので届きます。",
+              "en": "The king’s own file. Nothing stands in between."
+            },
+            "misses": {
+              "8a": {
+                "ja": "自分の歩が道をふさいでいて、そこへは行けません。",
+                "en": "Your own pawn is in the way, so the rook cannot get there."
+              },
+              "8b": {
+                "ja": "自分の歩が道をふさいでいて、そこへは行けません。",
+                "en": "Your own pawn is in the way, so the rook cannot get there."
+              }
             }
           }
         },
@@ -96,7 +106,7 @@
             "5a4a"
           ],
           "text": {
-            "ja": "王が隣の列へ逃げました。",
+            "ja": "王が隣の筋へ逃げました。",
             "en": "The king stepped aside onto the next file."
           }
         },
@@ -177,7 +187,7 @@
               "6i"
             ],
             "done": {
-              "ja": "飛車がねらう縦の列から外れれば安全です。",
+              "ja": "飛車が狙う筋から外れれば安全です。",
               "en": "Any square off the rook’s file is safe."
             }
           }
@@ -206,6 +216,16 @@
             "done": {
               "ja": "飛車は駒を飛び越えられないので、ここで止まります。",
               "en": "A rook cannot jump, so the pawn stops it."
+            },
+            "misses": {
+              "5c": {
+                "ja": "そこは飛車の向こう側です。飛車と玉の間に打ちましょう。",
+                "en": "That is on the far side of the rook. Drop it between the rook and your king."
+              },
+              "5b": {
+                "ja": "そこは飛車の向こう側です。飛車と玉の間に打ちましょう。",
+                "en": "That is on the far side of the rook. Drop it between the rook and your king."
+              }
             }
           }
         },
@@ -330,7 +350,7 @@
             "2a1a"
           ],
           "text": {
-            "ja": "王がすみへ逃げました。",
+            "ja": "王が隅へ逃げました。",
             "en": "The king ran into the corner."
           }
         },
@@ -563,6 +583,28 @@
             "done": {
               "ja": "王の真ん前。桂に守られ、左右の逃げ道もふさぎます。",
               "en": "Right in front of the king: the knight protects it, and both sides are covered."
+            },
+            "misses": {
+              "8b": {
+                "ja": "そこは桂の支えがないので、王に取られます。",
+                "en": "Your knight does not guard that square, so the king takes the gold."
+              },
+              "6b": {
+                "ja": "そこは桂の支えがないので、王に取られます。",
+                "en": "Your knight does not guard that square, so the king takes the gold."
+              },
+              "8a": {
+                "ja": "そこは桂の支えがないので、王に取られます。",
+                "en": "Your knight does not guard that square, so the king takes the gold."
+              },
+              "6a": {
+                "ja": "そこは桂の支えがないので、王に取られます。",
+                "en": "Your knight does not guard that square, so the king takes the gold."
+              },
+              "7c": {
+                "ja": "そこからでは、金は王に届きません。",
+                "en": "From there the gold does not reach the king."
+              }
             }
           }
         },

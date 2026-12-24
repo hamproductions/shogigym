@@ -16,7 +16,15 @@ export type Step = {
   illustration?: { crop?: unknown; pieces?: unknown }
 }
 export type Variation = { from: number; moves: string[]; kind?: MoveKind; text: Text; steps?: Step[] }
-export type Chapter = { title: Text; side: 'sente' | 'gote'; kind?: 'opening' | 'position'; start: string; steps: Step[]; variations?: Variation[] }
+export type Chapter = {
+  no?: number
+  title: Text
+  side: 'sente' | 'gote'
+  kind?: 'opening' | 'position'
+  start: string
+  steps: Step[]
+  variations?: Variation[]
+}
 export type Reference = { title: string; url: string; license: string; adapted?: boolean }
 export type Unit = {
   id: string
@@ -94,7 +102,8 @@ export function buildUnit(unit: Unit) {
     return current
   }
   return unit.chapters.map((chapter, index) => {
-    const where = `${unit.id}#${index + 1}`
+    const no = chapter.no ?? index + 1
+    const where = `${unit.id}#${no}`
     const start = Position.newBySFEN(chapter.start === 'startpos' ? STARTPOS : chapter.start)
     if (!start) throw new Error(`Invalid start ${where}`)
     const root = node(start.sfen)
@@ -111,21 +120,21 @@ export function buildUnit(unit: Unit) {
         branch.ask = question.ja
         branch.askEn = question.en
       }
-      annotate(tip, step, `${index + 1}-${n + 1}`)
+      annotate(tip, step, `${no}-${n + 1}`)
       tips.push(tip)
     })
     chapter.variations?.forEach((variation, v) => {
       const from = tips[variation.from]
       if (!from) throw new Error(`Variation without anchor ${where} v${v}`)
       let at = play(from, variation.moves, variation.kind ?? 'deviation', `${where} v${v}`)
-      annotate(at, { text: variation.text }, `${index + 1}-v${v + 1}`)
+      annotate(at, { text: variation.text }, `${no}-v${v + 1}`)
       variation.steps?.forEach((step, n) => {
         at = step.moves?.length ? play(at, step.moves, step.kind ?? 'main', `${where} v${v}.${n}`) : at
-        annotate(at, step, `${index + 1}-v${v + 1}-${n + 1}`)
+        annotate(at, step, `${no}-v${v + 1}-${n + 1}`)
       })
     })
     return {
-      id: `lesson-${unit.id}-${index + 1}`,
+      id: `lesson-${unit.id}-${no}`,
       title: `${unit.title.ja}: ${chapter.title.ja}`,
       titleEn: `${unit.title.en}: ${chapter.title.en}`,
       myStrategy: 'lesson',

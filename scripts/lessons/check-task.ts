@@ -6,8 +6,23 @@ import type { Figure, Node, Step } from './unit'
 
 const LIMIT = { ja: 45, en: 110 }
 const MANY_TAPS = 12
-const FIELDS = { tap: ['kind', 'prompt', 'squares', 'done'], collect: ['kind', 'prompt', 'piece', 'squares', 'best', 'done'] }
+const FIELDS = { tap: ['kind', 'prompt', 'squares', 'done', 'misses'], collect: ['kind', 'prompt', 'piece', 'squares', 'best', 'done'] }
 const SQUARE = /^[1-9][a-i]$/
+
+function checkText(text: unknown, lang: 'ja' | 'en', what: string, errors: string[]) {
+  if (typeof text !== 'string' || !text.trim()) errors.push(`${what} is missing`)
+  else if ([...text].length > LIMIT[lang]) errors.push(`${what} has ${[...text].length} characters, the limit is ${LIMIT[lang]}`)
+  else if (text.includes('\n')) errors.push(`${what} must be one line`)
+}
+
+function checkMisses({ misses = {}, squares }: TapTask, where: string, errors: string[]) {
+  for (const [usi, text] of Object.entries(misses)) {
+    const what = `${where}: task.misses.${usi}`
+    if (!SQUARE.test(usi)) errors.push(`${what}: write squares as "5e" (file 1-9, rank a-i)`)
+    if (squares.includes(usi)) errors.push(`${what} is one of the answers`)
+    for (const lang of ['ja', 'en'] as const) checkText(text?.[lang], lang, `${what}.${lang}`, errors)
+  }
+}
 
 const markSquares = ({ marks }: Pick<Step, 'marks'>) => [
   ...(marks?.boxes ?? []),
@@ -22,18 +37,13 @@ function checkShape(task: LessonTask, where: string, errors: string[]) {
   for (const key of Object.keys(task))
     if (!fields.includes(key)) errors.push(`${where}: unknown field task.${key} (a ${task.kind} task has ${fields.join(', ')})`)
   for (const field of ['prompt', 'done'] as const)
-    for (const lang of ['ja', 'en'] as const) {
-      const text = task[field]?.[lang]
-      if (typeof text !== 'string' || !text.trim()) errors.push(`${where}: task.${field}.${lang} is missing`)
-      else if ([...text].length > LIMIT[lang]) errors.push(`${where}: task.${field}.${lang} has ${[...text].length} characters, the limit is ${LIMIT[lang]}`)
-      else if (text.includes('\n')) errors.push(`${where}: task.${field}.${lang} must be one line`)
-    }
+    for (const lang of ['ja', 'en'] as const) checkText(task[field]?.[lang], lang, `${where}: task.${field}.${lang}`, errors)
   if (!Array.isArray(task.squares) || !task.squares.length) return errors.push(`${where}: task.squares needs at least one square`)
   const wrong = task.squares.filter((usi) => !SQUARE.test(usi))
   if (wrong.length) errors.push(`${where}: task.squares has ${wrong.map((usi) => `"${usi}"`).join(', ')}; write squares as "5e" (file 1-9, rank a-i)`)
   const twice = task.squares.filter((usi, i) => task.squares.indexOf(usi) !== i)
   if (twice.length) errors.push(`${where}: task.squares lists ${twice.join(', ')} twice`)
-  if (task.kind !== 'collect') return
+  if (task.kind === 'tap') return checkMisses(task, where, errors)
   if (!SQUARE.test(task.piece ?? '')) errors.push(`${where}: task.piece must be the square of the piece to move, like "5e"`)
   if (!Number.isInteger(task.best) || task.best < 1) errors.push(`${where}: task.best must be a whole number of moves, 1 or more`)
 }

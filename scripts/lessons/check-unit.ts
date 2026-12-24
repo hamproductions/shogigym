@@ -15,6 +15,7 @@ const files = ids.length
   ? ids.map((id) => `data/lessons/units/${id.replace(/\.json$/, '')}.json`)
   : readdirSync('data/lessons/units').map((f) => `data/lessons/units/${f}`)
 
+const REMEMBER = { ja: /覚え(ておこう|よう|ること)[：:]/, en: /\bremember:/i }
 const old = oldPositions()
 let failures = 0
 for (const file of files) {
@@ -42,6 +43,8 @@ for (const file of files) {
       checkTaskStep(step, `chapter ${c + 1} step ${s + 1}`, errors, notes)
       for (const [at, question] of questionsOf(step)) text(question, `chapter ${c + 1} step ${s + 1} question on move ${at}`)
     })
+    const steps = JSON.stringify(chapter.steps)
+    if (!REMEMBER.ja.test(steps) || !REMEMBER.en.test(steps)) errors.push(`chapter ${c + 1} has no line to remember (覚えよう：… / Remember: …)`)
     chapter.variations?.forEach((variation, v) => {
       text(variation.text, `chapter ${c + 1} variation ${v + 1}`)
       variation.steps?.forEach((step, s) => {

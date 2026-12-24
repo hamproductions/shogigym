@@ -43,7 +43,7 @@
       "steps": [
         {
           "text": {
-            "ja": "奥の三段は相手の陣地で、「敵陣」といいます。そこへ入る駒は裏返れます。",
+            "ja": "奥の三段は相手の陣地で、「敵陣（てきじん）」といいます。そこへ入る駒は裏返れます。",
             "en": "The three far rows, called ranks, are the enemy camp. A piece that enters them may flip over."
           },
           "task": {
@@ -60,6 +60,12 @@
             "done": {
               "ja": "奥の三段なら、どこで止まっても裏返れます。",
               "en": "Any of the three far ranks will do."
+            },
+            "misses": {
+              "2d": {
+                "ja": "そこはまだ敵陣の手前です。敵陣は奥の三段です。",
+                "en": "That is still outside the enemy camp. The camp is the three far rows."
+              }
             }
           }
         },
@@ -72,7 +78,7 @@
             "en": "Stop on the nearest rank of the enemy camp and flip over."
           },
           "text": {
-            "ja": "飛車が龍になりました。裏返ることを「成る」といいます。",
+            "ja": "飛車が龍になりました。裏返ることを「成る（なる）」といいます。",
             "en": "The rook is now a dragon. Flipping over is called promoting."
           },
           "marks": {
@@ -139,6 +145,24 @@
             "done": {
               "ja": "角はもう敵陣の中、銀はあと一歩で敵陣です。",
               "en": "The bishop is already in the camp, and the silver is one step away."
+            },
+            "misses": {
+              "7d": {
+                "ja": "金は成れない駒です。",
+                "en": "A gold never promotes."
+              },
+              "5i": {
+                "ja": "玉は成れない駒です。",
+                "en": "A king never promotes."
+              },
+              "2f": {
+                "ja": "桂が次に跳ぶのは四段目です。敵陣には、まだ届きません。",
+                "en": "The knight jumps to the fourth row from the top. That is just outside the camp."
+              },
+              "1f": {
+                "ja": "一歩進んでも、まだ敵陣の外です。",
+                "en": "One step forward is still outside the camp."
+              }
             }
           }
         },
@@ -176,6 +200,16 @@
             "done": {
               "ja": "金と玉には裏がありません。",
               "en": "The gold and the king never promote."
+            },
+            "misses": {
+              "4f": {
+                "ja": "これは、もう成っている駒です。",
+                "en": "This one has already promoted."
+              },
+              "4d": {
+                "ja": "銀は成れます。裏に何も書かれていない駒を探しましょう。",
+                "en": "A silver can promote. Look for pieces with nothing on the back."
+              }
             }
           }
         },
@@ -216,7 +250,7 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "銀のまま動いて、次に桂を二枚ともねらえるマスはどこ？",
+              "ja": "銀のまま動いて、次に桂を二枚とも狙えるマスはどこ？",
               "en": "Move the silver once without promoting. Where does it threaten both knights at once?"
             },
             "squares": [
@@ -225,6 +259,24 @@
             "done": {
               "ja": "一歩前からなら、斜め後ろの二枚に届きます。",
               "en": "One step ahead, both knights are diagonally behind it."
+            },
+            "misses": {
+              "4e": {
+                "ja": "そこからは、桂を一枚しか狙えません。",
+                "en": "From there it threatens only one knight."
+              },
+              "2e": {
+                "ja": "そこからは、桂を一枚しか狙えません。",
+                "en": "From there it threatens only one knight."
+              },
+              "4c": {
+                "ja": "銀は真後ろへ動けません。そこからは、どちらの桂も狙えません。",
+                "en": "A silver cannot step straight back. From there it threatens neither knight."
+              },
+              "2c": {
+                "ja": "銀は真後ろへ動けません。そこからは、どちらの桂も狙えません。",
+                "en": "A silver cannot step straight back. From there it threatens neither knight."
+              }
             }
           }
         },
@@ -233,7 +285,7 @@
             "3d3c"
           ],
           "ask": {
-            "ja": "二枚を同時にねらおう。成る？ 成らない？",
+            "ja": "二枚を同時に狙おう。成る？ 成らない？",
             "en": "Go and threaten both. Promote, or not?"
           },
           "text": {
@@ -304,6 +356,16 @@
             "done": {
               "ja": "歩は次が一番奥。桂はどちらへ跳んでも奥の二段目です。",
               "en": "The pawn is about to reach the last rank, and the knight lands on the second from last."
+            },
+            "misses": {
+              "8c": {
+                "ja": "香は一マスだけ進んで止まれます。成らなくてもかまいません。",
+                "en": "The lance can stop after one step. Then it does not have to promote."
+              },
+              "3c": {
+                "ja": "銀は斜め後ろへ戻れるので、いつも成らずにいられます。",
+                "en": "A silver can step back, so it never has to promote."
+              }
             }
           }
         },
@@ -370,6 +432,16 @@
             "done": {
               "ja": "一歩手前に打てば、次に進んで成れます。",
               "en": "One step short of that square, so it can move up and promote."
+            },
+            "misses": {
+              "2b": {
+                "ja": "そこは成るマスです。打つのは、その一つ手前です。",
+                "en": "That is where it should promote. Drop it one square before."
+              },
+              "2d": {
+                "ja": "そこからでは二手かかります。もう一マス奥に打ちましょう。",
+                "en": "From there it takes two moves. Drop it one square farther."
+              }
             }
           }
         },
@@ -401,7 +473,7 @@
             }
           },
           "text": {
-            "ja": "と金になり、桂をねらっています。",
+            "ja": "と金になり、桂を狙っています。",
             "en": "It is a tokin now, and it threatens the knight."
           },
           "marks": {
@@ -415,7 +487,7 @@
           ],
           "asks": {
             "1": {
-              "ja": "ねらっていた駒を取ろう。",
+              "ja": "狙っていた駒を取ろう。",
               "en": "Take the piece you were after."
             }
           },
@@ -436,7 +508,7 @@
           ],
           "text": {
             "ja": "桂のすぐ手前に打っても、歩は表向きです。今は、一歩動いてから成る練習をしましょう。",
-            "en": "Even right below the knight, a dropped pawn lands unpromoted. Here, practise moving one step and then promoting."
+            "en": "Even right below the knight, a dropped pawn lands unpromoted. Here, practice moving one step and then promoting."
           }
         }
       ]
