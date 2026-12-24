@@ -1,6 +1,18 @@
-# Current task: a novice learns shogi by playing
+# Current task: audit of the whole app, then fix and improve it
 
-Status: **done** on 2026-12-24 (started 2026-12-23), ten releases, all live. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` from `origin/main` c1adee0. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched.
+Status: **first release of this round out, rooms, hands, brush stroke and furniture in work** (started 2026-12-24 15:07). Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main` 048ba5c at the start. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched. The first swarm (2026-12-23 and 24, ten releases) is finished; its results are described below under State.
+
+## This round
+
+1. **Audit (done):** 23 auditors, one part each: order of learning, mates, tactics, coach, opponents, sheets and charts, replies outside the joseki, English, Japanese, state bugs, engine and board bugs, ideas; first phone session, week two, games, one strategy, practice, own games, access, design; speed and memory, first session on a computer, menus and settings. 236 findings and ideas. List: `node .cache/swarm/audit/merge.mjs`.
+2. **Fix and improve (done):** 21 parts with one owner each, then used in the running app by someone who did not write them (192 more defects), then closed by the owner. Tasks and reports: `.cache/swarm/audit/fix/<part>.{task.md,more.md,json}`; every report lists what stays open.
+3. **Independent code reading (done):** two rounds over the whole change (`.cache/swarm/audit/r1/`), the second one without anything that stops or loses something.
+4. **Rooms:** tatami room (summer morning) and night room (winter evening) are in the release, modelled in three.js code without any external modelling or rendering program (`src/rendering/rooms/`, `docs/rooms.md`). Two more are in work and not offered in the settings yet: `sakura` (pavilion under cherry trees, spring) and `momiji` (farmhouse with hearth, autumn).
+5. **In work for the next release:** the characters' hands, the brush stroke behind names and 王手, komadai, carved board legs and tables, a leak of textures when leaving the night room, the first picture of the board baked again (`bun run look`, sharper board picture prepared in `bake.ts`), then the split of `Application.tsx` and `settings.ts` (both over 500 lines).
+
+Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt`.
+
+The Mac is the limit: 16 GB shared with other projects, one kernel panic on 2026-12-24 at 17:39 when the swap ran full. Since then every build, check, engine job and test browser runs on two rented 8-core machines through `.cache/swarm/{slot,heavy,audit/staging,audit/browser}`; only editing and pictures with real graphics happen here.
 
 ## Goal
 
@@ -38,7 +50,7 @@ Someone who barely knows the rules opens the app and learns by doing. Every day 
 - Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
 - Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
 
-## State (2026-12-24 07:55)
+## State after the first swarm (2026-12-24 07:55)
 
 Ten releases are live. The ninth carries wave two (104 lessons), the tenth the last four joseki courses. The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
 
@@ -62,7 +74,7 @@ How the work is organised:
 
 ## Next action
 
-Nothing is open. New work starts from `main` in `~/code/shogigym-swarm`; the steps for a release are in `.cache/swarm/RELEASE.md` there. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both were left alone.
+Bring in the five things in work above, each with a look by the owner, then the second release and a look at the live site. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
 
 Done on 2026-12-24:
 

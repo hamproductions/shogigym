@@ -30,5 +30,5 @@ What cost the time, largest first: every optional file was downloaded for offlin
 
 - Request blocking in the browser tool does not see requests that go through the service worker. Block them in the test server.
 - The characters look unused in the top view, but their hands move the pieces there. They load after the AI engine and must stay.
-- The engine keeps several hundred MB until its page stops it. `src/utils/engine.ts` shuts it down on `pagehide`; without that, quick reloads reached 4.2 GB.
+- The engine keeps several hundred MB until its page stops it. How it is freed: `memory-and-taps.md`.
 - `BoardFlat`, `Board3D` and the first picture must agree on the box they draw in. Compare `getBoundingClientRect()` of `#boot-look svg` and `[data-board-host]`; they agreed within 0.5 px at five sizes. The bar heights for phones are constants in `src/boot/look.ts` and have to follow layout changes.
