@@ -1,18 +1,13 @@
-import * as THREE from 'three'
 import { Color, PieceType } from 'tsshogi'
-import { getSettings, loadPieceFont } from '@/appearance/settings'
+import { PIECE_GRAINS, getSettings, loadPieceFont, pieceFinishOptions, type PieceGrain, type Settings } from '@/appearance/settings'
 import { loadPieceSet } from '@/appearance/pieceSets'
-import { bakeFlat } from '@/rendering/board3d/bake'
-import { createCapture } from '@/rendering/board3d/capture'
-import { HALF_W, setBoardDims, setStripDepth } from '@/rendering/board3d/dimensions'
+import { bakeFlat, bakePreviews } from '@/rendering/board3d/bake'
+import { HALF_W, pieceScale, setBoardDims } from '@/rendering/board3d/dimensions'
 import { SQ_D, marginFor } from '@/rendering/board3d/framing'
-import { cameraFit, layout } from '@/rendering/board3d/standLayout'
-import { buildScene, createRenderer, disposeRenderer, disposeScene } from '@/rendering/board3d/scene'
 import { LOOK_PIECE } from '@/rendering/look'
-import { START_VIEW, TABLE_VIEW } from '@/rendering/lookFiles'
+import { START_VIEW } from '@/rendering/lookFiles'
 import { SPRITE_BOX, spriteKey } from '@/rendering/sprites'
 
-const DENSITY = 100
 const START_DENSITY = 128
 
 const loadImage = async (src: string) => {
@@ -29,31 +24,6 @@ async function webp(src: string, quality: number) {
   canvas.height = image.naturalHeight
   canvas.getContext('2d')!.drawImage(image, 0, 0)
   return canvas.toDataURL('image/webp', quality)
-}
-
-async function table(stands: keyof typeof TABLE_VIEW, depth: number) {
-  setBoardDims()
-  Object.assign(layout, { portrait: stands !== 'sides', vertical: stands === 'columns', narrow: false })
-  setStripDepth(depth)
-  const renderer = createRenderer()
-  const state = buildScene(renderer)
-  const view = TABLE_VIEW[stands]
-  const target = createCapture(view.width * DENSITY, view.height * DENSITY)
-  const fit = cameraFit(1.4, 0, 0)
-  const distance = fit / (2 * Math.tan(Math.PI / 12))
-  const camera = new THREE.PerspectiveCamera((2 * Math.atan(view.height / 2 / distance) * 180) / Math.PI, view.width / view.height, 1, 200)
-  camera.position.set(0, Math.cos(0.02) * distance, Math.sin(0.02) * distance)
-  camera.lookAt(0, 0, 0)
-  try {
-    await target.compile(renderer, state.scene, camera)
-    target.render(renderer, state.scene, camera)
-    return target.render(renderer, state.scene, camera).toDataURL('image/webp', 0.72)
-  } finally {
-    target.dispose()
-    state.instances.dispose()
-    disposeScene(state.scene)
-    disposeRenderer(renderer)
-  }
 }
 
 async function start(pieces: Map<string, string>) {
@@ -94,8 +64,31 @@ async function start(pieces: Map<string, string>) {
   return canvas.toDataURL('image/webp', 0.8)
 }
 
-const pictures = async (pieces: Map<string, string>) =>
-  JSON.stringify(Object.fromEntries(await Promise.all([...pieces].map(async ([key, url]) => [key, await webp(url, 0.86)] as const))))
+async function pictures(pieces: Map<string, string>) {
+  const first = new Map<string, string>()
+  const entries = [...pieces].map(async ([key, url]) => {
+    const same = first.get(url)
+    if (same) return [key, same] as const
+    first.set(url, key)
+    return [key, await webp(url, 0.86)] as const
+  })
+  return JSON.stringify(Object.fromEntries(await Promise.all(entries)))
+}
+
+const BARE = { text: '', promoted: false, code: 'OU', scale: pieceScale(PieceType.KING) }
+
+async function cards(settings: Settings) {
+  const finishes = pieceFinishOptions(settings.pieceMaterial).map((pieceFinish) => ({ ...settings, card: true, key: `finish-${pieceFinish}`, pieceFinish }))
+  const grains = (Object.keys(PIECE_GRAINS) as PieceGrain[]).map((pieceGrain) => ({
+    ...settings,
+    card: true,
+    key: `grain-${pieceGrain}`,
+    pieceGrain,
+    face: BARE,
+  }))
+  const images = await bakePreviews([...finishes, ...grains], new AbortController().signal, [PieceType.KING])
+  return Promise.all([...images].map(async ([key, [image]]) => [`../previews/pieces/${key}.webp`, await webp(image, 0.86)] as const))
+}
 
 export async function buildLook() {
   const settings = getSettings()
@@ -117,8 +110,6 @@ export async function buildLook() {
     'pieces-lines.json': await pictures(guided.pieces),
     'pieces-one.json': await pictures(single.pieces),
     'start.webp': await start(baked.pieces),
-    'table-sides.webp': await table('sides', 1.15),
-    'table-columns.webp': await table('columns', 1),
-    'table-strips.webp': await table('strips', 1.1),
+    ...Object.fromEntries(await cards(settings)),
   }
 }

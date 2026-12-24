@@ -1,19 +1,20 @@
 import * as THREE from 'three'
 import { PieceType } from 'tsshogi'
-import { PIECE_FONTS, boardFontLoaded, pieceTone, getSettings, type BoardStyle, type PieceAppearance } from '@/appearance/settings'
+import { PIECE_FONTS, boardFontLoaded, isFamilyKnown, getSettings, type BoardStyle, type PieceAppearance, type PieceGuide } from '@/appearance/settings'
 import { loadedGuide, twoCharacterGlyph, type LoadedPiece } from '@/appearance/pieceSets'
-import { grainTexture, rng } from '@/rendering/roomFloor'
+import { grainTexture } from '@/rendering/roomFloor'
 import { CASUAL, HALF_D, HALF_W, MARGIN, komaWidth, pieceScale } from './dimensions'
 import { BOARD_STYLES, loadedBoard } from '@/appearance/boardStyles'
 import { BOARD_TONE, piecePolygon } from '@/rendering/koma'
 import { releaseDerived } from './relief'
+import { clearGlyphLayers, releaseVariantLayers } from './glyphPages'
 import { cacheResource, evictResource } from './resources'
 
 // The table is the largest thing on screen in the locked camera, so it gets the texels. Touch devices keep the
 // smaller size to stay inside their GPU memory.
 const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 const FACE = 256
-const FACE_SCALE = 1
+const MARK_ON_DARK = '#b8862e'
 export const BOARD_SCALE = COARSE ? 1.5 : 3
 
 export function srgbTexture(canvas: HTMLCanvasElement, anisotropy = 1) {
@@ -41,10 +42,12 @@ export function boardSurface(style: BoardStyle, width: number, height: number) {
   if (!BOARD_STYLES[style].source) {
     // Grain strokes are fixed-width in pixels, so draw them at the base density and let the lines/marks stay sharp.
     const base = Math.min(width, 1024)
-    const grain = grainTexture(base, Math.round((height * base) / width), BOARD_TONE[style].board, 260, 7)
-    if (base === width) return grain
+    const grain = grainTexture(Math.round((height * base) / width), base, BOARD_TONE[style].board, 260, 7)
     const { canvas, ctx } = canvas2d(width, height)
-    ctx.drawImage(grain, 0, 0, width, height)
+    ctx.translate(width, 0)
+    ctx.rotate(Math.PI / 2)
+    ctx.drawImage(grain, 0, 0, height, width)
+    ctx.resetTransform()
     return canvas
   }
   const image = loadedBoard(style)
@@ -69,8 +72,8 @@ export function boardTexture(style: BoardStyle, scale = BOARD_SCALE) {
     ctx.lineWidth = 1.5
     for (const f of [0.27, 0.52, 0.76]) {
       ctx.beginPath()
-      ctx.moveTo(0, sizeH * f)
-      ctx.lineTo(sizeW, sizeH * f)
+      ctx.moveTo(sizeW * f, 0)
+      ctx.lineTo(sizeW * f, sizeH)
       ctx.stroke()
     }
   }
@@ -100,15 +103,26 @@ export function boardTexture(style: BoardStyle, scale = BOARD_SCALE) {
   return srgbTexture(canvas, 8)
 }
 
-let TEXTURE_LIMIT = 96
-let GLYPH_LIMIT = 96
+const USUAL_LIMIT = 96
+let TEXTURE_LIMIT = USUAL_LIMIT
+let GLYPH_LIMIT = USUAL_LIMIT
 
 /** Boards with hundreds of distinct tiles raise the face caches so tiles are not rebuilt while in play. */
+export const faceCacheLimit = () => TEXTURE_LIMIT
+
 export const setFaceCacheLimit = (n: number) => {
   TEXTURE_LIMIT = GLYPH_LIMIT = n
 }
-const faceCache = new Map<string, THREE.Texture>()
-const artCache = new Map<string, THREE.Texture>()
+
+export const releaseIdleVariants = () => {
+  if (TEXTURE_LIMIT === USUAL_LIMIT) releaseVariantLayers()
+}
+
+export function releaseVariantFaces() {
+  setFaceCacheLimit(USUAL_LIMIT)
+  while (glyphCache.size > GLYPH_LIMIT) glyphCache.delete(glyphCache.keys().next().value!)
+  releaseVariantLayers()
+}
 const clearHooks = new Set<() => void>()
 export let faceTextureRevision = 0
 
@@ -118,12 +132,6 @@ export const onFaceTexturesCleared = (hook: () => void) => {
 
 export function releaseTexture(texture: THREE.Texture) {
   releaseDerived(texture)
-  const ink = texture.userData.inkCanvas as HTMLCanvasElement | undefined
-  if (ink) {
-    const glyph = glyphTextures.get(ink)
-    if (glyph) evictResource(glyph)
-    glyphTextures.delete(ink)
-  }
   evictResource(texture)
 }
 
@@ -148,72 +156,39 @@ export function remember<K, T extends THREE.Texture>(cache: Map<K, T>, key: K, t
 }
 
 export const clearFaceTextures = () => {
-  for (const texture of [...faceCache.values(), ...artCache.values()]) releaseTexture(texture)
-  faceCache.clear()
-  artCache.clear()
+  glassCache.forEach(releaseTexture)
+  glassCache.clear()
   glyphCache.clear()
+  clearGlyphLayers()
   for (const hook of clearHooks) hook()
   faceTextureRevision++
 }
 
-export function pieceSurface(seed: number, appearance?: PieceAppearance) {
-  const { pieceMaterial, pieceGrain, pieceColor } = { ...getSettings(), ...appearance }
-  const tone = pieceTone(pieceMaterial, pieceColor)
-  const { canvas, ctx } = canvas2d(FACE)
-  ctx.scale(FACE_SCALE, FACE_SCALE)
-  ctx.fillStyle = `rgb(${tone.join(',')})`
-  ctx.fillRect(0, 0, 256, 256)
-  if (pieceMaterial === 'plastic' || pieceMaterial === 'glass' || pieceMaterial === 'frostedGlass') return canvas
-  const random = rng((Math.abs(seed) % 2147483646) + 1)
-  const warmth = random() * 4 - 2
-  ctx.fillStyle = `rgba(${warmth > 0 ? '255,225,165' : '125,85,35'},0.035)`
-  ctx.fillRect(0, 0, 256, 256)
-  const phase = random() * Math.PI * 2
-  const bend = 0.012 + random() * 0.012
-  const amplitude = 0.7 + random() * 0.8
-  const knotX = 40 + random() * 176
-  const knotY = 40 + random() * 176
-  let base = -40 + random() * 8
-  while (base < 300) {
-    base += 4 + random() * 7
-    const drift = random() * 2 - 1
-    ctx.strokeStyle = random() < 0.7 ? `rgba(120,78,30,${0.1 + random() * 0.15})` : `rgba(255,245,210,${0.18 + random() * 0.16})`
-    ctx.lineWidth = 0.9 + random() * 1.5
-    ctx.beginPath()
-    for (let y = 0; y <= 256; y += 3) {
-      const flow = Math.sin(y * bend + phase + base * 0.004)
-      const offset =
-        pieceGrain === 'masame'
-          ? flow * 2.5 * amplitude + drift * y * 0.009
-          : pieceGrain === 'itame'
-            ? flow * (14 + Math.abs(base - 128) * 0.09) * amplitude
-            : pieceGrain === 'root'
-              ? Math.atan2(y - knotY, base - knotX) * 13 * amplitude + flow * 10
-              : pieceGrain === 'tiger'
-                ? Math.sin(y * (0.045 + bend) + phase) * (8 + flow * 4) * amplitude
-                : Math.asin(Math.sin(y * bend * 1.7 + phase)) * 18 * amplitude + flow * 5
-      ctx.lineTo(base + offset, y)
-    }
-    ctx.stroke()
-  }
-  return canvas
-}
-
-function guideInk(guide: HTMLCanvasElement | undefined, ink: HTMLCanvasElement) {
-  if (!guide) return guide
-  const pixels = ink.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, ink.width, ink.height).data
-  let index = 0
-  for (let i = 4; i < pixels.length; i += 4) if (pixels[i + 3] > pixels[index + 3]) index = i
+function tinted(guide: HTMLCanvasElement, color: string) {
   const { canvas, ctx } = canvas2d(guide.width, guide.height, true)
   ctx.drawImage(guide, 0, 0)
   ctx.globalCompositeOperation = 'source-in'
-  ctx.fillStyle = `rgb(${pixels[index]},${pixels[index + 1]},${pixels[index + 2]})`
+  ctx.fillStyle = color
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   return canvas
 }
 
-function composeGlyph(ink: HTMLCanvasElement, guide?: HTMLCanvasElement, two = false, marks = false, readback = false) {
-  const { canvas, ctx } = canvas2d(ink.width, ink.width, readback)
+function inkColor(ink: HTMLCanvasElement) {
+  const pixels = ink.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, ink.width, ink.height).data
+  let index = 0
+  for (let i = 4; i < pixels.length; i += 4) if (pixels[i + 3] > pixels[index + 3]) index = i
+  return `rgb(${pixels[index]},${pixels[index + 1]},${pixels[index + 2]})`
+}
+
+function guideFor(code: string, style: PieceGuide, ink: HTMLCanvasElement, lightInk: boolean) {
+  const guide = style === 'none' ? undefined : loadedGuide(code, style)
+  if (!guide) return guide
+  if (style === 'movement') return lightInk ? tinted(guide, MARK_ON_DARK) : guide
+  return style === 'lines' || lightInk ? tinted(guide, inkColor(ink)) : guide
+}
+
+function composeGlyph(ink: HTMLCanvasElement, guide?: HTMLCanvasElement, two = false, marks = false) {
+  const { canvas, ctx } = canvas2d(ink.width, ink.width, true)
   const scale = pieceScale(PieceType.KING)
   const width = komaWidth(scale)
   const [x, y] = piecePolygon(scale)[2]
@@ -240,16 +215,17 @@ function composeGlyph(ink: HTMLCanvasElement, guide?: HTMLCanvasElement, two = f
   return canvas
 }
 
-export function artTexture(art: LoadedPiece, key: string, seed = 1, appearance?: PieceAppearance) {
+const lightInkFor = ({ pieceColor }: PieceAppearance) => pieceColor === 'dark' || pieceColor === 'mahogany'
+
+export type FaceGlyph = { key: string; canvas: () => HTMLCanvasElement }
+
+export function artGlyph(art: LoadedPiece, key: string, appearance?: PieceAppearance): FaceGlyph {
   const settings = { ...getSettings(), ...appearance }
-  const lightInk = settings.pieceColor === 'dark' || settings.pieceColor === 'mahogany'
+  const lightInk = lightInkFor(settings)
   const glyphKey = `art|${key}|${settings.pieceStyle}|${settings.pieceGuide}|${lightInk}`
-  key += `|${settings.pieceStyle}|${settings.pieceGuide}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${seed}`
-  const cached = recall(artCache, key)
-  if (cached) return cached
-  const canvas = pieceSurface(seed, appearance)
-  let glyph = glyphCache.get(glyphKey)
-  if (!glyph) {
+  const canvas = () => {
+    const known = recall(glyphCache, glyphKey)
+    if (known) return known
     const ink = canvas2d(FACE, FACE, true)
     ink.ctx.drawImage(art.canvas, 0, 0, FACE, FACE)
     if (lightInk) {
@@ -263,17 +239,11 @@ export function artTexture(art: LoadedPiece, key: string, seed = 1, appearance?:
       }
       ink.ctx.putImageData(image, 0, 0)
     }
-    const sourceGuide = settings.pieceGuide === 'none' ? undefined : loadedGuide(art.code, settings.pieceGuide)
-    const guide = settings.pieceGuide === 'lines' ? guideInk(sourceGuide, ink.canvas) : sourceGuide
-    glyph = composeGlyph(ink.canvas, guide, twoCharacterGlyph(settings.pieceSet), settings.pieceGuide === 'movement')
-    rememberGlyph(glyphKey, glyph)
+    const guide = guideFor(art.code, settings.pieceGuide, ink.canvas, lightInk)
+    const two = twoCharacterGlyph(settings.pieceSet)
+    return rememberGlyph(glyphKey, composeGlyph(legibleInk(ink.canvas, two ? LEGIBLE.two : LEGIBLE.one), guide, two, settings.pieceGuide === 'movement'))
   }
-  canvas.getContext('2d')!.drawImage(glyph, 0, 0)
-  const texture = srgbTexture(canvas, 8)
-  texture.userData.lightInk = lightInk
-  texture.userData.glyphCanvas = glyph
-  texture.userData.inkCanvas = glyph
-  return remember(artCache, key, texture)
+  return { key: glyphKey, canvas }
 }
 
 const glyphCache = new Map<string, HTMLCanvasElement>()
@@ -281,53 +251,78 @@ const glyphCache = new Map<string, HTMLCanvasElement>()
 function rememberGlyph(key: string, glyph: HTMLCanvasElement) {
   glyphCache.set(key, glyph)
   if (glyphCache.size > GLYPH_LIMIT) glyphCache.delete(glyphCache.keys().next().value!)
+  return glyph
 }
 
-function normalizeInk(source: HTMLCanvasElement, readback = false) {
-  const pixels = source.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, source.width, source.height).data
-  let left = source.width
-  let top = source.height
+function measureInk(source: HTMLCanvasElement) {
+  const { width, height } = source
+  const pixels = source.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, width, height).data
+  const solid = (x: number, y: number) => pixels[(y * width + x) * 4 + 3] > 127
+  let left = width
+  let top = height
   let right = 0
   let bottom = 0
-  for (let y = 0, alpha = 3; y < source.height; y++)
-    for (let x = 0; x < source.width; x++, alpha += 4)
-      if (pixels[alpha]) {
-        if (x < left) left = x
-        if (y < top) top = y
-        if (x >= right) right = x + 1
-        if (y >= bottom) bottom = y + 1
-      }
-  const { canvas, ctx } = canvas2d(source.width, source.width, readback)
-  if (right <= left || bottom <= top) return canvas
-  const factor = Math.min(canvas.width / (right - left), canvas.height / (bottom - top))
-  const width = (right - left) * factor
-  const height = (bottom - top) * factor
-  ctx.drawImage(source, left, top, right - left, bottom - top, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height)
+  let area = 0
+  let edge = 0
+  for (let y = 0, alpha = 3; y < height; y++)
+    for (let x = 0; x < width; x++, alpha += 4) {
+      if (!pixels[alpha]) continue
+      if (x < left) left = x
+      if (y < top) top = y
+      if (x >= right) right = x + 1
+      if (y >= bottom) bottom = y + 1
+      if (pixels[alpha] <= 127) continue
+      area++
+      if (!x || !y || x === width - 1 || y === height - 1 || !solid(x - 1, y) || !solid(x + 1, y) || !solid(x, y - 1) || !solid(x, y + 1)) edge++
+    }
+  return { left, top, width: right - left, height: bottom - top, stroke: (2 * area) / Math.max(1, edge) }
+}
+
+function normalizeInk(source: HTMLCanvasElement) {
+  const ink = measureInk(source)
+  const { canvas, ctx } = canvas2d(source.width)
+  if (ink.width <= 0 || ink.height <= 0) return canvas
+  const factor = Math.min(canvas.width / ink.width, canvas.height / ink.height)
+  const width = ink.width * factor
+  const height = ink.height * factor
+  ctx.drawImage(source, ink.left, ink.top, ink.width, ink.height, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height)
   return canvas
 }
 
-// `readback` keeps the glyph canvas CPU-backed for boards that derive relief maps from hundreds of distinct glyphs.
-export function faceTexture(char: string, promoted: boolean, seed = 1, appearance?: PieceAppearance, code = 'FU', readback = false) {
-  const set = appearance?.pieceSet ?? getSettings().pieceSet
-  const broadcast = set === 'broadcast'
-  const font = PIECE_FONTS[appearance?.pieceFont ?? getSettings().pieceFont] ?? PIECE_FONTS.mincho
+const LEGIBLE = { one: { width: 232, height: 232, stroke: 19 }, two: { width: 212, height: 252, stroke: 11.5 } }
+
+function legibleInk(source: HTMLCanvasElement, least: (typeof LEGIBLE)['one']) {
+  const ink = measureInk(source)
+  if (ink.width <= 0 || ink.height <= 0) return source
+  const factor = Math.min(1.32, Math.max(1, Math.min(least.width / ink.width, least.height / ink.height)))
+  const bolder = Math.min(2, Math.max(0, (least.stroke - ink.stroke * factor) / 2))
+  if (factor < 1.04 && bolder < 0.3) return source
+  const { canvas, ctx } = canvas2d(source.width, source.height, true)
+  ctx.translate(canvas.width / 2, canvas.height / 2)
+  ctx.scale(factor, factor)
+  ctx.translate(-ink.left - ink.width / 2, -ink.top - ink.height / 2)
+  const turns = bolder < 0.3 ? 0 : 8
+  for (let i = 0; i < turns; i++) ctx.drawImage(source, (Math.cos((i * Math.PI) / 4) * bolder) / factor, (Math.sin((i * Math.PI) / 4) * bolder) / factor)
+  ctx.drawImage(source, 0, 0)
+  return canvas
+}
+
+let unready = 0
+
+export function letterGlyph(char: string, promoted: boolean, appearance?: PieceAppearance, code = 'FU'): FaceGlyph {
   const settings = { ...getSettings(), ...appearance }
-  const key = `${char}${promoted}${font.family}${broadcast}|${set}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.pieceGuide}|${code}|${seed}`
-  const cached = recall(faceCache, key)
-  if (cached) return cached
-  // Until the font has loaded the canvas silently draws the fallback face; never cache that.
-  const fontReady = document.fonts.check(`${font.weight} 100px "${font.family}"`, char)
-  const canvas = pieceSurface(seed, appearance)
-  const lightInk = settings.pieceColor === 'dark' || settings.pieceColor === 'mahogany'
+  const broadcast = settings.pieceSet === 'broadcast'
+  const font = PIECE_FONTS[settings.pieceFont] ?? PIECE_FONTS.mincho
+  const lightInk = lightInkFor(settings)
   const glyphKey = `${char}|${promoted}|${font.family}|${broadcast}|${lightInk}|${settings.pieceStyle}|${settings.pieceGuide}|${code}`
-  let glyph = glyphCache.get(glyphKey)
-  if (!glyph) {
-    glyph = canvas2d(FACE, FACE, true).canvas
-    const ctx = glyph.getContext('2d')!
-    ctx.scale(FACE_SCALE, FACE_SCALE)
+  const fontReady = isFamilyKnown(font.family) && document.fonts.check(`${font.weight} 100px "${font.family}"`, char)
+  const canvas = () => {
+    const known = fontReady ? recall(glyphCache, glyphKey) : undefined
+    if (known) return known
+    const { canvas: letters, ctx } = canvas2d(FACE, FACE, true)
     ctx.fillStyle = lightInk ? (promoted ? '#ffa0a4' : '#faf6eb') : promoted ? '#9c1c12' : '#0e0804'
     ctx.strokeStyle = ctx.fillStyle
-    ctx.lineWidth = font.weight >= 700 ? 3 : 7
+    ctx.lineWidth = font.weight >= 700 ? 4 : 7
     ctx.lineJoin = 'round'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
@@ -339,30 +334,22 @@ export function faceTexture(char: string, promoted: boolean, seed = 1, appearanc
       ctx.fillText(c, 128, y)
       if (!broadcast) ctx.strokeText(c, 128, y)
     })
-    const sourceGuide = settings.pieceGuide === 'none' ? undefined : loadedGuide(code, settings.pieceGuide)
-    const guide = settings.pieceGuide === 'lines' ? guideInk(sourceGuide, glyph) : sourceGuide
+    const guide = guideFor(code, settings.pieceGuide, letters, lightInk)
     if (settings.pieceGuide !== 'none' && !guide) throw new Error(`Guide not loaded: ${code}/${settings.pieceGuide}`)
-    glyph = composeGlyph(normalizeInk(glyph, readback), guide, settings.pieceStyle === 'two' || chars.length > 2, settings.pieceGuide === 'movement', readback)
-    if (fontReady) rememberGlyph(glyphKey, glyph)
+    const glyph = composeGlyph(normalizeInk(letters), guide, settings.pieceStyle === 'two' || chars.length > 2, settings.pieceGuide === 'movement')
+    return fontReady ? rememberGlyph(glyphKey, glyph) : glyph
   }
-  canvas.getContext('2d')!.drawImage(glyph, 0, 0)
-  const texture = srgbTexture(canvas, 8)
-  texture.userData.lightInk = lightInk
-  texture.userData.glyphCanvas = glyph
-  texture.userData.inkCanvas = glyph
-  return fontReady ? remember(faceCache, key, texture) : texture
+  return { key: fontReady ? glyphKey : `${glyphKey}|${unready++}`, canvas }
 }
 
-const glyphTextures = new WeakMap<HTMLCanvasElement, THREE.Texture>()
+const glassCache = new Map<HTMLCanvasElement, THREE.Texture>()
 
-export function glyphTexture(map: THREE.Texture) {
-  const canvas = map.userData.inkCanvas as HTMLCanvasElement
-  let texture = glyphTextures.get(canvas)
-  if (!texture) {
-    texture = cacheResource(srgbTexture(canvas, 8))
-    glyphTextures.set(canvas, texture)
-  }
-  return texture
+export function glyphTexture(canvas: HTMLCanvasElement) {
+  const known = recall(glassCache, canvas)
+  if (known) return known
+  const texture = srgbTexture(canvas, 8)
+  texture.userData.glyphCanvas = canvas
+  return remember(glassCache, canvas, texture)
 }
 
 const coordCache = new Map<string, THREE.Texture>()

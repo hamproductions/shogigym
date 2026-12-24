@@ -1,9 +1,10 @@
 import * as THREE from 'three'
 import { Color, Position } from 'tsshogi'
-import { STAND, STAND_SLAB, STAND_TOP, setBoardDims } from './dimensions'
+import { STAND, STAND_TOP, setBoardDims } from './dimensions'
+import { standGeometry, standSlab, standSurface } from './furniture'
 import { handArrangement, handPieceMesh, type HandMode } from './hand'
 import { layout, standCenter } from './layout'
-import { preparePieceEnvironment, standMaterial } from './materials'
+import { preparePieceEnvironment } from './materials'
 import { disposePiece } from './piece'
 import { createRenderer, disposeRenderer } from './scene'
 import { createCapture } from './capture'
@@ -17,7 +18,8 @@ export function handSnapshots(sfens: string[], px: number): HandSnapshot[] {
   const renderer = createRenderer(false)
   const target = createCapture(px)
   const environment = preparePieceEnvironment(renderer, false)
-  const material = standMaterial(environment)
+  const material = standSurface(environment)
+  const shape = { width: STAND, depth: STAND, low: false }
   const out: HandSnapshot[] = []
   try {
     layout.portrait = false
@@ -33,8 +35,8 @@ export function handSnapshots(sfens: string[], px: number): HandSnapshot[] {
       scene.add(sun)
       const { spots, mode } = handArrangement(position, Color.BLACK)
       const c = standCenter(Color.BLACK)
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(STAND, STAND_SLAB, STAND), material)
-      stand.position.set(c.x, STAND_TOP - STAND_SLAB / 2, c.z)
+      const stand = new THREE.Mesh(standGeometry(shape), material)
+      stand.position.set(c.x, STAND_TOP - standSlab(shape) / 2, c.z)
       scene.add(stand)
       const pieces = spots.map((spot) => handPieceMesh(spot, Color.BLACK, 1, environment))
       scene.add(...pieces)

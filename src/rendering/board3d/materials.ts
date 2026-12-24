@@ -41,5 +41,3 @@ export function woodMaterial(base: [number, number, number], seed: number, envMa
     envMapIntensity: 0.35,
   })
 }
-
-export const standMaterial = (envMap = pieceEnv) => woodMaterial([180, 128, 66], 21, envMap)
