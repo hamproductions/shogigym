@@ -393,11 +393,6 @@ export function detectMotion(
         score(color) > score(opposite),
     )
   }
-  if (soldier.type === PieceType.KNIGHT && newMove && event.from)
-    add(
-      'パンティを脱ぐ',
-      event.joban && row(at) === 6 && edge(at) === 2 && edge(event.from) === 1 && is([file(event.from) < 5 ? 1 : -1, 0], PieceType.KING, color, event.from),
-    )
   if ([PieceType.SILVER, PieceType.GOLD].includes(soldier.type)) {
     const label = base === PieceType.SILVER ? '銀' : '金'
     add(

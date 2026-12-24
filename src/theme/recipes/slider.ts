@@ -14,6 +14,7 @@ export const slider = defineSlotRecipe({
       isolation: 'isolate',
       touchAction: 'none',
       width: 'full',
+      _disabled: { layerStyle: 'disabled' },
     },
     label: {
       fontWeight: 'medium',
@@ -55,15 +56,9 @@ export const slider = defineSlotRecipe({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      outline: 0,
       zIndex: '2',
       borderRadius: 'full',
-      _focusVisible: {
-        ring: '2px',
-        ringColor: 'focus',
-        ringOffset: '2px',
-        ringOffsetColor: 'panel',
-      },
+      focusVisibleRing: 'outside',
     },
   },
   defaultVariants: {

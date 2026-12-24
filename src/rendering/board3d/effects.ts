@@ -50,7 +50,8 @@ function arena(): Arena {
       block(tray.x + sign * 1.8, tray.z + sign * 1.6, 1.15, 1.15, floor + 3.1),
     ]
   })
-  return { floor, boxes: seats, ...TRADITIONAL_ROOM, ceil: floor + ROOM_H, walls: [] }
+  const clock = block(-mm(600), 0, mm(150), mm(108), floor + mm(172))
+  return { floor, boxes: [...seats, clock], ...TRADITIONAL_ROOM, ceil: floor + ROOM_H, walls: [] }
 }
 
 function surface(a: Arena, x: number, z: number) {

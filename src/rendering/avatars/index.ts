@@ -1,6 +1,7 @@
 import type * as THREE from 'three'
 import { Color } from 'tsshogi'
 import { whenSettled } from '@/utils/settled'
+import { isRoom } from '@/appearance/rooms'
 import { getSettings, subscribeSettings, type Environment } from '@/appearance/settings'
 
 export type Knock = 'move' | 'capture'
@@ -66,7 +67,7 @@ export const AVATAR_MODELS = [
   { color: Color.WHITE, file: 'avatars/sakurada-fumiriya.vrm', height: 1.74 },
 ] as const
 
-export const avatarRoom = (environment: Environment) => (environment === 'traditional' || environment === 'casual' ? environment : null)
+export const avatarRoom = (environment: Environment) => (environment === 'casual' ? 'casual' : isRoom(environment) ? 'traditional' : null)
 
 export const loadAvatars = (options: AvatarOptions) => import('./controller').then((m) => m.createAvatars(options))
 

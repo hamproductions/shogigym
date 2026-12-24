@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Record } from 'tsshogi'
+import { InitialPositionSFEN } from 'tsshogi'
 import { analyze, engineSupported, useEngineStatus } from '@/utils/engine'
-import { applyUsi, colorSide, enginePositionIssue, otherSide, positionOf } from '@/utils/shogi'
+import { applyUsi, colorSide, enginePositionIssue, otherSide } from '@/utils/shogi'
 import { STRENGTH, useSettings, type AiStrength } from '@/appearance/settings'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Load } from '@/app/hooks/useModeSwitch'
 import type { Game } from '@/app/types'
-import { aiStrategyId, resolveAiStrategy, strategyReply } from '@/utils/book'
+import { openingMove } from '@/features/opponents/openingMove'
+import { aiStrategyId, resolveAiStrategy } from '@/utils/book'
 import { chooseOpponentMove } from '@/utils/opponentMove'
+import { repetitionOf } from '@/utils/repetition'
 
 export function useWatch(session: BoardSession, load: Load, reviewReady: boolean, tossing: boolean) {
   const { t } = useTranslation()
@@ -40,15 +42,9 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
   }, [mode, epoch])
   const repetition = useMemo(() => {
     if (mode !== 'view') return null
-    const record = new Record(positionOf(game.start))
-    for (const usi of game.moves) {
-      const move = record.position.createMoveByUSI(usi)
-      if (!move || !record.append(move)) return null
-    }
-    if (!record.repetition) return null
-    return record.perpetualCheck === null
-      ? t('watch.repetition')
-      : t('watch.perpetualCheck', { side: t(`common.${otherSide(colorSide(record.perpetualCheck))}`) })
+    const repeated = repetitionOf(game.start, game.moves)
+    if (!repeated) return null
+    return repeated.checkedBy ? t('watch.perpetualCheck', { side: t(`common.${otherSide(repeated.checkedBy)}`) }) : t('watch.repetition')
   }, [mode, game, t])
   const ending = state?.game === game ? state.ending : undefined
   const error = state?.game === game ? state.error : undefined
@@ -67,7 +63,16 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
     const level = STRENGTH[strength]
     const command = `position sfen ${game.start}${game.moves.length ? ` moves ${game.moves.join(' ')}` : ''}`
     const analysis = (async () => {
-      const planned = strategy && game.moves.length < level.bookPlies ? await strategyReply(strategy, session.toMove, sfen, game.moves.length) : undefined
+      const planned = strategy
+        ? await openingMove({
+            strategy,
+            sfen,
+            history: game.moves,
+            bookPlies: level.bookPlies,
+            planned: game.start === InitialPositionSFEN.STANDARD,
+            evaluate: (at, movetime) => analyze(`position sfen ${at}`, { multipv: 1, movetime, purpose: 'playing' }),
+          })
+        : undefined
       if (cancelled) return { bestmove: '', candidates: [] }
       return planned
         ? { bestmove: planned.usi, candidates: [] }
@@ -90,7 +95,10 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
         }, 900)
       })
       .catch((cause: unknown) => {
-        if (!cancelled) setState({ game, error: cause instanceof Error ? cause.message : String(cause) })
+        if (cancelled) return
+        console.warn('watched game stopped', cause)
+        const wrongMove = t('watch.invalidMove')
+        setState({ game, error: cause instanceof Error && cause.message === wrongMove ? wrongMove : t('robust.engine.failed') })
       })
     return () => {
       cancelled = true
@@ -128,7 +136,7 @@ export function useWatch(session: BoardSession, load: Load, reviewReady: boolean
     title: t('watch.title'),
     instruction: () =>
       !ai
-        ? t(!engineSupported() ? 'engine.theAiNeedsACross' : `engine.positionUnavailable.${enginePositionIssue(sfen) ?? 'invalid'}`)
+        ? t(!engineSupported() ? 'robust.engine.unsupported' : `engine.positionUnavailable.${enginePositionIssue(sfen) ?? 'invalid'}`)
         : (error ?? result ?? (tossing ? t('watch.tossing') : running ? t('watch.playing') : t('watch.paused'))),
   }
 }

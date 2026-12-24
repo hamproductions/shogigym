@@ -13,27 +13,12 @@ import type { Lesson } from '@/app/modes/lesson/useLesson'
 import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import { STRENGTH, TIME_CONTROLS, setSettings, useSettings } from '@/appearance/settings'
 import { MODES, isGameMode, type LessonMode, type Mode } from '@/app/types'
-import {
-  BarButton,
-  ControlIcon,
-  ControlLabel,
-  Controls,
-  Evaluation,
-  HelpToggle,
-  MiniNav,
-  MiniNavButton,
-  MiniStep,
-  MiniWideLabel,
-  PanelToggle,
-  ModeBarHeader,
-  PhoneBack,
-  TakeBack,
-  Tools,
-  barIcon,
-} from './mode-bar.styles'
+import { BarButton, ControlIcon, ControlLabel, Controls, Evaluation, HelpToggle, ModeBarHeader, PhoneBack, TakeBack, Tools, barIcon } from './mode-bar.styles'
 import { EvalChip, ModeBarHeading } from './ModeBarHeading'
 import { SectionTabs } from './SectionTabs'
-import { restartEngine, useEngineStatus, useEngineSupported } from '@/utils/engine'
+import { StepControls } from './StepControls'
+import type { Trouble } from '@/app/hooks/useEngineTrouble'
+import { useEngineStatus } from '@/utils/engine'
 
 export type BarTraining = { steps: ReactNode; controls: ReactNode; stepDone: boolean; finished: boolean }
 
@@ -41,11 +26,13 @@ type ModeBarProps = {
   inPanel?: boolean
   onMode: (mode: Mode) => void
   onLessonBack?: () => void
+  onPlaces?: () => void
   onTrends: () => void
   training?: BarTraining
   onFlip: () => void
   title: string
   instruction: string
+  trouble: Trouble | null
   lessonMode: LessonMode
   sheetUp: boolean
   panelHidden: boolean
@@ -55,11 +42,13 @@ type ModeBarProps = {
   onWatchSetup: () => void
   evalRate: number | null
   barShown: boolean
+  evalBlank?: boolean
   onStartOver: () => void
   onOpenGame: () => void
   tsume: Tsume
   tesuji: Tesuji
   recalling: boolean
+  checking: boolean
   lesson: Lesson
   drill: Drill
 }
@@ -68,11 +57,13 @@ export function ModeBar({
   inPanel,
   onMode,
   onLessonBack,
+  onPlaces,
   onTrends,
   training,
   onFlip,
   title,
   instruction,
+  trouble,
   lessonMode,
   sheetUp,
   panelHidden,
@@ -82,20 +73,21 @@ export function ModeBar({
   onWatchSetup,
   evalRate,
   barShown,
+  evalBlank,
   onStartOver,
   onOpenGame,
   tsume,
   tesuji,
   recalling,
+  checking,
   lesson,
   drill,
 }: ModeBarProps) {
   const { t } = useTranslation()
   const settings = useSettings()
   const engine = useEngineStatus()
-  const unavailable = !useEngineSupported()
   const ja = settings.lang === 'ja'
-  const { mode, course, lastMove, prevSfen, plyBase, preview, cursor, toMove, nav, gameOver, game, flipped } = useSession()
+  const { mode, course, lastMove, prevSfen, plyBase, preview, cursor, toMove, game, flipped, atEnd, sfen } = useSession()
   const selectedEngine = (mode === 'spar' || mode === 'view' ? settings.enginePlaying : settings.engineAnalysis) ?? settings.engine
   const matchingEngine = engine.kind === selectedEngine
   const loading = matchingEngine && engine.loading && mode !== 'lesson'
@@ -108,6 +100,13 @@ export function ModeBar({
   ) : (
     t(`modes.${mode}.name`)
   )
+  const tabs = !training && !recalling && !(mode === 'spar' && spar.origin)
+  const ply =
+    lastMove && prevSfen
+      ? t('app.move', { value: plyBase + (preview ? preview.base + preview.step : cursor) })
+      : plyBase > 0
+        ? t('app.afterMove', { plyBase })
+        : t('app.startPosition')
   return (
     <ModeBarHeader
       className="app-modebar"
@@ -115,38 +114,34 @@ export function ModeBar({
       data-sheet-up={sheetUp || undefined}
       data-in-panel={inPanel || undefined}
     >
-      {!training && !recalling && <SectionTabs onMode={onMode} />}
+      {tabs && <SectionTabs onMode={onMode} />}
       <ModeBarHeading
         seal={seal}
         title={title}
         instruction={
-          unavailable
-            ? t('engine.theAiNeedsACross')
-            : matchingEngine && engine.error
-              ? engine.error
-              : loading
-                ? t('engine.loadingEngine')
-                : inPanel && (mode === 'lesson' || recalling)
-                  ? ''
-                  : instruction
+          trouble
+            ? trouble.text
+            : loading
+              ? t('engine.loadingEngine')
+              : inPanel && (mode === 'lesson' || (mode === 'tesuji' && !panelHidden) || mode === 'tsume' || recalling)
+                ? ''
+                : instruction
         }
-        note={unavailable || loading || (matchingEngine && engine.error) ? undefined : training?.steps}
+        note={trouble || loading ? undefined : training?.steps}
+        whole={!!trouble || !!spar.repeated || (mode === 'tesuji' && panelHidden)}
         busy={loading}
-        ply={
-          lastMove && prevSfen
-            ? t('app.move', { value: plyBase + (preview ? preview.base + preview.step : cursor) })
-            : plyBase > 0
-              ? t('app.afterMove', { plyBase })
-              : t('app.startPosition')
-        }
+        ply={ply}
         lastMove={lastMove && prevSfen && !firstSteps ? moveText(prevSfen, lastMove) : undefined}
         turn={toMove}
+        turnWords={mode === 'spar' ? spar.turnWords() : mode === 'view' && !lastMove ? { text: ply, bright: false } : null}
+        tabsBeside={tabs && (mode === 'view' || (mode === 'spar' && !game.moves.length))}
+        aim={mode === 'analyze' || (mode === 'spar' && !!spar.origin)}
         flipped={flipped}
         taskBelow={mode === 'tsume' || mode === 'tesuji' || (mode === 'drill' && !!drill.item)}
         turnCompactOnly={mode !== 'analyze' && mode !== 'view'}
       />
       {evalRate !== null && (
-        <Evaluation>
+        <Evaluation data-blank={evalBlank || undefined}>
           <EvalChip rate={evalRate} barShown={barShown} flipped={flipped} />
         </Evaluation>
       )}
@@ -156,17 +151,16 @@ export function ModeBar({
             <Icon name="back" size={18} className={barIcon} />
           </PhoneBack>
         )}
+        {onPlaces && (
+          <PhoneBack size="sm" variant="ghost" onClick={onPlaces} title={t('shell.places')} aria-label={t('shell.places')}>
+            <Icon name="menu" size={18} className={barIcon} />
+          </PhoneBack>
+        )}
         <Tools>
           {training?.controls}
-          {matchingEngine && engine.error && (isGameMode(mode) || mode === 'view') && (
-            <BarButton
-              size="sm"
-              onClick={() => {
-                restartEngine()
-                if (mode === 'view') watch.toggle()
-              }}
-            >
-              {t('tsume.tryAgain')}
+          {inPanel && trouble?.run && (
+            <BarButton size="sm" w="auto" onClick={trouble.run}>
+              {trouble.action}
             </BarButton>
           )}
           {mode === 'view' && (
@@ -189,7 +183,7 @@ export function ModeBar({
               </BarButton>
             </>
           )}
-          {(isGameMode(mode) || mode === 'view') && (
+          {(isGameMode(mode) || mode === 'view') && !(mode === 'spar' && spar.unjudged) && (
             <HelpToggle
               size="sm"
               variant="ghost"
@@ -204,7 +198,7 @@ export function ModeBar({
               <ControlLabel>{helpOn ? t('app.coachOn') : t('app.coachOff')}</ControlLabel>
             </HelpToggle>
           )}
-          {mode === 'spar' && game.moves.length > 0 && !gameOver && !spar.resigned && !spar.aiEnded && (
+          {mode === 'spar' && game.moves.length > 0 && !spar.over && (
             <>
               <TakeBack
                 size="sm"
@@ -227,10 +221,15 @@ export function ModeBar({
               </BarButton>
             </>
           )}
+          {mode === 'spar' && game.moves.length > 0 && spar.over && (!atEnd || !!preview || spar.endHidden === sfen) && (
+            <BarButton size="sm" variant="primary" _compact={{ order: '2', w: 'auto', px: '3' }} onClick={spar.showEnd} title={t('playing.resultHelp')}>
+              {t('playing.result')}
+            </BarButton>
+          )}
           {mode === 'lesson' && course && (lessonMode === 'quiz' || !firstSteps) && <LessonControls lesson={lesson} />}
           {mode === 'drill' && (!training || training.finished) && <ReviewControls drill={drill} />}
-          {mode === 'tsume' && <TsumeControls trainer={tsume} training={training} />}
-          {mode === 'tesuji' && !recalling && <TesujiControls trainer={tesuji} training={training} />}
+          {mode === 'tsume' && <TsumeControls trainer={tsume} training={training} checking={checking} />}
+          {mode === 'tesuji' && !recalling && <TesujiControls trainer={tesuji} training={training} panelHidden={panelHidden} />}
           {mode === 'analyze' && (
             <BarButton size="sm" onClick={onOpenGame} title={t('rail.openTitle')} aria-label={t('rail.open')}>
               <ControlIcon>
@@ -270,35 +269,7 @@ export function ModeBar({
             <Icon name="flip" size={16} className={barIcon} />
           </BarButton>
         </Tools>
-        <MiniNav data-panel-open={!panelHidden || undefined}>
-          <MiniStep size="sm" onClick={nav.back} disabled={!nav.canBack} title={t('app.back')} aria-label={t('app.back2')}>
-            <Icon name="prev" size={16} className={barIcon} />
-          </MiniStep>
-          <MiniStep size="sm" onClick={nav.forward} disabled={!nav.canForward} title={t('app.forward')} aria-label={t('app.forward2')}>
-            <Icon name="next" size={16} className={barIcon} />
-          </MiniStep>
-          {mode === 'spar' && !preview && cursor < game.moves.length && !spar.over && (
-            <MiniNavButton
-              size="sm"
-              variant="primary"
-              _compact={{ display: 'none' }}
-              onClick={nav.last}
-              title={t('app.toLivePosition')}
-              aria-label={t('app.toLivePosition')}
-            >
-              <Icon name="last" size={16} className={barIcon} />
-            </MiniNavButton>
-          )}
-          <PanelToggle
-            size="sm"
-            onClick={() => onPanel(!panelHidden)}
-            title={t(panelHidden ? 'app.showThePanelP' : 'app.boardOnlyHideThePanel')}
-            aria-label={t(panelHidden ? 'app.showThePanel' : 'app.hideThePanel')}
-          >
-            <Icon name="panel" size={16} className={barIcon} />
-            <MiniWideLabel>{t(panelHidden ? 'app.panel' : 'app.hidePanel')}</MiniWideLabel>
-          </PanelToggle>
-        </MiniNav>
+        <StepControls spar={spar} panelHidden={panelHidden} onPanel={onPanel} />
       </Controls>
     </ModeBarHeader>
   )

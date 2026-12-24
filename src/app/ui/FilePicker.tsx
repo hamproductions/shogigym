@@ -18,7 +18,7 @@ export function FilePicker({ accept, disabled, size = 'md', onFile, children }: 
   return (
     <FileUpload.RootProvider value={upload}>
       <FileUpload.Trigger asChild>
-        <Button variant="subtle" size={size}>
+        <Button variant="subtle" size={size} minH={size === 'md' ? '11' : undefined}>
           {children}
         </Button>
       </FileUpload.Trigger>

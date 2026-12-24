@@ -12,6 +12,7 @@ import { drawMarks, flushMarks } from './marks'
 import { disposePiece, pieceMesh } from './piece'
 import { retainResource } from './resources'
 import { badgeSprite, faceTextureRevision } from './textures'
+import { guideKey } from '@/appearance/pieceHelp'
 import { getSettings, playSound } from '@/appearance/settings'
 import type { Board3DProps, SceneState } from './types'
 
@@ -169,7 +170,7 @@ export function rebuild(s: SceneState, props: Board3DProps, animate: boolean, pr
     settings.pieceSet,
     settings.pieceFont,
     settings.pieceStyle,
-    settings.pieceGuide,
+    guideKey(settings),
     settings.pieceMaterial,
     settings.pieceColor,
     settings.pieceGrain,

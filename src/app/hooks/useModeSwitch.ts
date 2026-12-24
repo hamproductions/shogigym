@@ -10,11 +10,13 @@ import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { Drill } from '@/app/modes/drill/useDrill'
 import type { Mistake } from '@/utils/mistakes'
 import { ORIGIN_KEY, store } from '@/app/modes/lesson/reading'
+import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
 import type { Tsume } from '@/app/modes/tsume/useTsume'
 import type { TesujiTrainer } from '@/app/modes/tesuji/useTesuji'
 import type { AiEnd, Spar } from '@/app/modes/spar/useSpar'
 import type { AnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
-import type { SparGame } from '@/appearance/settings'
+import type { ClockState } from '@/app/modes/spar/useGameClock'
+import { waitingGame, type SparConfig } from '@/app/modes/spar/game'
 import { LESSON_SHEET, type Layout } from './useLayout'
 
 export type Load = (start: string, side: Side, mode: Mode, course: Course | null) => void
@@ -26,11 +28,16 @@ export type Snapshot = {
   course: Course | null
   lessonMode: LessonMode
   score: Score
+  reading?: Lesson['reading']
+  round?: string[]
   lessonAttempts?: { answered: string[]; missed: string[]; shown?: string[] }
+  jumped?: 'map' | 'back'
   tree?: Tree
   resigned?: boolean
   aiEnded?: AiEnd
-  sparGame?: SparGame
+  sparGame?: SparConfig
+  clock?: ClockState
+  gameId?: string
 }
 type Snapshots = Partial<Record<Mode, Snapshot>>
 
@@ -39,15 +46,18 @@ const RESUMABLE: Mode[] = ['spar', 'analyze', 'lesson']
 export function useModeSlots() {
   const loader = useRef<Load>(() => undefined)
   const snapshots = useRef<Snapshots>({})
+  const onBoard = useRef<{ mode: Mode; take: () => Snapshot } | null>(null)
   const load = useCallback<Load>((start, side, mode, course) => loader.current(start, side, mode, course), [])
-  const setLoader = useCallback((impl: Load) => {
+  const setLoader = useCallback((impl: Load, mode: Mode, take: () => Snapshot) => {
     loader.current = impl
+    onBoard.current = { mode, take }
   }, [])
   const stash = useCallback((mode: Mode, snapshot: Snapshot) => {
     snapshots.current[mode] = snapshot
   }, [])
   const stashed = useCallback((mode: Mode) => snapshots.current[mode], [])
-  return { load, setLoader, stash, stashed }
+  const current = useCallback((mode: Mode) => (onBoard.current?.mode === mode ? onBoard.current.take() : snapshots.current[mode]), [])
+  return { load, setLoader, stash, stashed, current }
 }
 
 export type ModeSlots = ReturnType<typeof useModeSlots>
@@ -58,6 +68,7 @@ type Modes = {
   drill: Drill
   tsume: Tsume
   tesuji: TesujiTrainer
+  recall: SheetRecaller
   spar: Spar
   analyze: AnalyzeGames
   mistakes: Mistakes
@@ -67,7 +78,7 @@ type Modes = {
 
 export function useModeSwitch(
   { load, setLoader, stash, stashed }: ModeSlots,
-  { session, lesson, drill, tsume, tesuji, spar, analyze, mistakes, layout, setTab }: Modes,
+  { session, lesson, drill, tsume, tesuji, recall, spar, analyze, mistakes, layout, setTab }: Modes,
 ) {
   const { mode, game, cursor, userSide, flipped, course, tree, preview } = session
 
@@ -80,21 +91,32 @@ export function useModeSwitch(
     lessonMode: lesson.lessonMode,
     score: lesson.score,
     lessonAttempts: lesson.attempts(),
+    jumped: lesson.jumped ?? undefined,
+    reading: lesson.reading,
+    round: lesson.round?.path,
     tree,
     resigned: spar.resigned,
     aiEnded: spar.aiEnded ?? undefined,
     sparGame: mode === 'spar' ? spar.config : undefined,
+    clock: mode === 'spar' ? spar.clockState : undefined,
+    gameId: mode === 'analyze' ? (analyze.slotId ?? undefined) : undefined,
   })
 
+  const leave = () => stash(mode, mode === 'spar' ? waitingGame(snapshot()) : snapshot())
+
   useLayoutEffect(() => {
-    setLoader((start, side, nextMode, nextCourse) => {
-      if (nextMode !== mode && RESUMABLE.includes(mode)) stash(mode, snapshot())
-      session.reset(start, side, nextMode, nextCourse)
-      analyze.forgetSlot()
-      spar.reset()
-      lesson.reset()
-      mistakes.setMistake(null)
-    })
+    setLoader(
+      (start, side, nextMode, nextCourse) => {
+        if (nextMode !== mode && RESUMABLE.includes(mode)) leave()
+        session.reset(start, side, nextMode, nextCourse)
+        analyze.forgetSlot()
+        spar.reset()
+        lesson.reset()
+        mistakes.setMistake(null)
+      },
+      mode,
+      snapshot,
+    )
   })
 
   const resume = (m: Mode, back: Snapshot) => {
@@ -104,7 +126,8 @@ export function useModeSwitch(
     session.setFlipped(back.flipped)
     lesson.restore(back)
     if (back.tree) session.setTree(back.tree)
-    if (m === 'spar' && back.sparGame) spar.restoreConfig(back.sparGame)
+    if (m === 'analyze') analyze.reopen(back)
+    if (m === 'spar') spar.restore(back)
   }
 
   const enterMode = (m: Mode, practice?: Mistake[], begin?: () => void) => {
@@ -112,7 +135,7 @@ export function useModeSwitch(
     if (m === mode && begin) return begin()
     if (m === mode && m === 'lesson' && course && !preview) return lesson.leave()
     if (m === mode && !practice) return
-    if (mode !== 'view' && m !== mode) stash(mode, snapshot())
+    if (mode !== 'view' && m !== mode) leave()
     tsume.setShowEscape(false)
     session.setPeekFrom(null)
     setTab('coach')
@@ -121,11 +144,9 @@ export function useModeSwitch(
     const back = stashed(m)
     if (back && (m === 'spar' || m === 'analyze' || (m === 'lesson' && back.course))) {
       resume(m, back)
-      if (back.resigned) spar.restoreResigned()
-      if (back.aiEnded) spar.endByAi(back.aiEnded)
       return
     }
-    if (m === 'tesuji') return tesuji.startDefault()
+    if (m === 'tesuji') return recall.resume() ? undefined : tesuji.startDefault()
     if (m === 'tsume') return tsume.startDefault()
     if (m === 'drill') return practice ? drill.practice(practice, mode) : drill.startDefault()
     if (m === 'lesson') return lesson.leave()

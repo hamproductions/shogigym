@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useRef, type CSSProperties, type MouseEvent } from 'react'
+import { useRef, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
 import { Color, promotedPieceType, type Move } from 'tsshogi'
 import type { PromotionAtlas } from '@/rendering/sprites'
 import type { Announcement } from '@/app/hooks/useAnnouncements'
@@ -85,6 +85,16 @@ export function AnnounceBadge({ announce }: { announce: Announcement }) {
   )
 }
 
+const NEXT: Record<string, 'nextElementSibling' | 'previousElementSibling'> = { ArrowRight: 'nextElementSibling', ArrowLeft: 'previousElementSibling' }
+
+function stepThrough(event: KeyboardEvent) {
+  const way = NEXT[event.key]
+  if (!way) return
+  event.stopPropagation()
+  const next = document.activeElement?.[way]
+  if (next instanceof HTMLElement) next.focus()
+}
+
 export function PromotionPicker({
   options,
   faces,
@@ -122,6 +132,9 @@ export function PromotionPicker({
       boxShadow="inset 0 0 0 1px {colors.border}, {shadows.lg}"
       role="dialog"
       aria-label={t('app.promote')}
+      data-promotion
+      data-board-pad
+      onKeyDown={stepThrough}
     >
       {options.map((m) => (
         <button key={m.usi} className={promoteChoice({ kind: m.promote ? 'yes' : 'no' })} onClick={(event) => choose(event, () => onPick(m.usi))}>

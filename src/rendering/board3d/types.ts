@@ -7,7 +7,7 @@ import type { PieceInstances } from './instances'
 import type { BoardLoadingState } from '@/rendering/BoardLoading'
 import type { BattlefieldEffects } from '@/rendering/historical/effects'
 
-export type BoardArrow = { usi: string; color: string; dashed?: boolean; label?: string }
+export type BoardArrow = { usi: string; color: string; dashed?: boolean; label?: string; by?: Color }
 
 export type ZoneRect = { left: number; top: number; width: number; height: number }
 export type StandZones = { under: ZoneRect; over: ZoneRect; board: ZoneRect; floatingAvailable?: boolean }
@@ -23,6 +23,7 @@ export type Board3DProps = {
   onFurigoma?: (faces: boolean[]) => void
   onMoveLanded?: (sfen: string) => void
   onReady?: (ready: boolean) => void
+  onFailed?: () => void
   flipped: boolean
   tilted: boolean
   orbit?: boolean
@@ -35,6 +36,7 @@ export type Board3DProps = {
   peek?: Square[]
   heat?: { square: Square; color: number; opacity: number; label?: string; badge?: string }[]
   checkSquare?: Square | null
+  pointer?: Square | null
   snapKey?: string
   peekFrom?: Square | null
   stamp?: { square: string; text: string; color: string } | null

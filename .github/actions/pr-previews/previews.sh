@@ -53,7 +53,8 @@ build)
   ;;
 
 assemble)
-  dest="$SITE_DIR/$PREFIX"
+  dest="$SITE_DIR/${PREFIX:?}"
+  rm -rf "$dest" "$SITE_DIR/_shared"
   mkdir -p "$dest"
   if [ -d "$STATE/_assets" ]; then
     mkdir -p "$SITE_DIR/_shared"

@@ -27,6 +27,7 @@ export const ModeBarHeader = styled('header', {
       borderBottom: '1px solid {colors.border}',
       boxShadow: 'none',
       justifyContent: 'flex-start',
+      _short: { gap: '{spacing.1.5} {spacing.1}', p: '1.5' },
     },
     '.app-stage > &&': {
       position: 'absolute',
@@ -63,7 +64,14 @@ export const ModeBarHeader = styled('header', {
 export const Evaluation = styled('div', {
   base: {
     display: 'contents',
-    _compact: { order: '9', flex: 'none', display: 'flex', m: '0 var(--stage-gutter) {spacing.1}', '[data-sheet-up] > &': { m: '0' } },
+    _compact: {
+      order: '9',
+      flex: 'none',
+      display: 'flex',
+      m: '0 var(--stage-gutter) {spacing.1}',
+      '[data-sheet-up] > &': { m: '0' },
+      '&[data-blank]': { visibility: 'hidden' },
+    },
   },
 })
 
@@ -83,6 +91,7 @@ export const Controls = styled('div', {
       borderRadius: 'lg',
       bg: 'overlay',
       boxShadow: 'inset 0 0 0 1px {colors.border}',
+      '.app-shell[data-covered] &': { visibility: 'hidden' },
       '@media (max-width: 360px)': { m: '0 {spacing.0.5} var(--stage-gutter)' },
       '.app-shell[data-focus] &': {
         position: 'fixed',
@@ -107,7 +116,7 @@ export const BarButton = styled(Button, {
     flex: 'none',
     whiteSpace: 'nowrap',
     _compact: { w: '40px', minW: '40px', h: '40px', minH: '40px', p: '0', justifyContent: 'center', fontSize: 'xs' },
-    _short: { py: '1' },
+    _short: { justifyContent: 'center', minW: '38px', minH: '38px', px: '2', py: '1' },
   },
 })
 
@@ -135,9 +144,9 @@ export const Tools = styled('div', {
   },
 })
 
-export const ControlIcon = styled('span', { base: { display: 'none', _compact: { display: 'inline-flex' } } })
+export const ControlIcon = styled('span', { base: { display: 'none', _compact: { display: 'inline-flex' }, _short: { display: 'inline-flex' } } })
 
-export const ControlLabel = styled('span', { base: { _compact: { display: 'none' } } })
+export const ControlLabel = styled('span', { base: { _compact: { display: 'none' }, _short: { display: 'none' } } })
 
 export const HelpToggle = styled(BarButton, {
   base: { _on: { bg: 'success.soft', color: 'success', boxShadow: 'none' }, _compact: { order: '5', ml: 'auto' } },
@@ -160,6 +169,6 @@ export const MiniStep = styled(MiniNavButton, {
 
 export const MiniWideLabel = styled('span', { base: { display: 'none' } })
 
-export const barSelect = css({ w: 'auto', flex: 'none', '& [data-part=trigger]': { maxW: '11em', fontSize: 'sm' } })
+export const barSelect = css({ w: 'auto', flex: 'none', '& [data-part=trigger]': { maxW: '14em', fontSize: 'sm', _compact: { maxW: '11em', minH: '38px' } } })
 
 export const watchSelect = css({ w: 'auto', '& [data-scope=select][data-part=trigger]': { maxW: '200px', fontSize: 'xs' } })

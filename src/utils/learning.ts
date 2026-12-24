@@ -49,7 +49,6 @@ export const phaseOf = (ply: number, bounds: PhaseBounds = FIXED_BOUNDS): Phase 
   ply <= bounds.openingEnd ? 'opening' : ply <= bounds.middleEnd ? 'middle' : 'endgame'
 
 export type Weakness = 'missedMate' | 'allowedMate' | 'hangs' | 'allowedTactic' | 'slippedWin' | 'openingSlip' | 'other'
-export const WEAKNESSES: Weakness[] = ['missedMate', 'allowedMate', 'hangs', 'allowedTactic', 'slippedWin', 'openingSlip', 'other']
 
 const mateFor = (score: Score | undefined) => (score && 'mate' in score ? score.mate : 0)
 const reasonPrefix = (key: string) =>
@@ -112,6 +111,7 @@ export type Report = {
 }
 
 const MIN_SCORE = 3
+const gains = ({ sfen, usi }: MoveRef) => usi.endsWith('+') || !!positionOf(sfen).createMoveByUSI(usi)?.capturedPieceType
 const PRAISE: Partial<Record<Label, number>> = { brilliant: 3, great: 2, best: 1 }
 const SOLID: Label[] = ['brilliant', 'great', 'best', 'excellent', 'good', 'book']
 
@@ -158,8 +158,8 @@ export function buildReport(game: GameLike, side: Side, reviewOf: (sfen: string,
     problems,
     patterns: [...tally.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count),
     praise: rated
-      .filter((m) => PRAISE[m.review.label])
-      .sort((a, b) => PRAISE[b.review.label]! - PRAISE[a.review.label]! || b.ply - a.ply)
+      .filter((m) => PRAISE[m.review.label] && !positionOf(m.sfen).checked)
+      .sort((a, b) => PRAISE[b.review.label]! - PRAISE[a.review.label]! || Number(gains(b)) - Number(gains(a)) || b.ply - a.ply)
       .slice(0, 3),
   }
 }

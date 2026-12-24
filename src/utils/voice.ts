@@ -8,21 +8,32 @@ let playingUntil = 0
 let sequence: GainNode | null = null
 let turn = 0
 
+const fetched = async (file: string) => {
+  const response = await fetch(`${BASE}${file}`, { signal: AbortSignal.timeout(4000) })
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`)
+  return response
+}
+
+const loadManifest = () =>
+  (manifest ??= fetched('manifest.json')
+    .then((response) => response.json() as Promise<Record<string, string>>)
+    .catch((error: unknown) => {
+      manifest = null
+      throw error
+    }))
+
 const load = (text: string) => {
   let clip = clips.get(text)
   if (!clip) {
-    manifest ??= fetch(`${BASE}manifest.json`, { signal: AbortSignal.timeout(4000) }).then(
-      (r) => (r.ok ? r.json() : {}),
-      () => ({}),
-    )
-    clip = manifest
-      .then(async (m) => {
-        const file = m[text]
-        if (!file) return null
-        const data = await (await fetch(`${BASE}${file}`, { signal: AbortSignal.timeout(4000) })).arrayBuffer()
-        return audioContext().decodeAudioData(data)
+    clip = loadManifest()
+      .then(async (files) => {
+        const file = files[text]
+        return file ? audioContext().decodeAudioData(await (await fetched(file)).arrayBuffer()) : null
       })
-      .catch(() => null)
+      .catch(() => {
+        clips.delete(text)
+        return null
+      })
     clips.set(text, clip)
   }
   return clip

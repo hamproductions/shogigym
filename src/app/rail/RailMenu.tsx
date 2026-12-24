@@ -1,12 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { styled } from 'styled-system/jsx'
 
 const GAP = 8
+const STEPS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 }
 
 function useDismiss(close: () => void) {
   useEffect(() => {
-    const key = (event: KeyboardEvent) => {
+    const key = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape') return
       event.stopPropagation()
       close()
@@ -34,14 +35,27 @@ export function RailMenu({ anchor, above, close, children }: { anchor: HTMLEleme
       menu.style.top = `${Math.max(GAP, Math.min(top, window.innerHeight - menu.offsetHeight - GAP))}px`
     }
     place()
+    menu.querySelector('button')?.focus({ preventScroll: true })
     const observer = new ResizeObserver(place)
     observer.observe(menu)
     window.addEventListener('resize', place)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', place)
+      const at = document.activeElement
+      if (!at || at === document.body || menu.contains(at)) anchor.focus({ preventScroll: true })
     }
   }, [anchor, above])
+  const step = (event: KeyboardEvent) => {
+    if (event.key === 'Tab') return close()
+    const way = STEPS[event.key]
+    if (!way) return
+    event.preventDefault()
+    event.stopPropagation()
+    const buttons = [...ref.current!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
+    const at = buttons.indexOf(document.activeElement as HTMLButtonElement)
+    buttons.at((at + way) % buttons.length)?.focus()
+  }
   return createPortal(
     <styled.div
       ref={ref}
@@ -63,6 +77,7 @@ export function RailMenu({ anchor, above, close, children }: { anchor: HTMLEleme
       boxShadow="inset 0 0 0 1px {colors.border}, {shadows.md}"
       onPointerDown={(event) => event.stopPropagation()}
       onClick={close}
+      onKeyDown={step}
     >
       {children}
     </styled.div>,

@@ -5,7 +5,7 @@ import { Color, PieceType } from 'tsshogi'
 import { preparePieceEnvironment } from '@/rendering/board3d/materials'
 import { disposePiece, pieceMesh } from '@/rendering/board3d/piece'
 import { createRenderer, disposeRenderer } from '@/rendering/board3d/scene'
-import { PIECE_FINISHES, loadPieceFont, setSettings, useSettings, type PieceFinish } from '@/appearance/settings'
+import { PIECE_FINISHES, loadPieceFont, pieceFinishOptions, setSettings, useSettings, type PieceFinish } from '@/appearance/settings'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { useTranslation } from 'react-i18next'
 import { css } from 'styled-system/css'
@@ -127,7 +127,7 @@ export function PieceViewer({ onClose, page }: { onClose: () => void; page?: boo
 
   useEffect(() => {
     if (ready === `${st.pieceFont}|${st.pieceSet}|${st.pieceGuide}`) scene.current?.setPiece(type)
-  }, [type, st.pieceFinish, st.pieceFont, st.pieceSet, st.pieceGuide, ready])
+  }, [type, st.pieceFinish, st.pieceFont, st.pieceSet, st.pieceGuide, st.plainPieces, ready])
   useEffect(() => {
     scene.current?.setLight(light)
   }, [light])
@@ -152,7 +152,7 @@ export function PieceViewer({ onClose, page }: { onClose: () => void; page?: boo
         size="small"
         className={segmentGap}
         value={st.pieceFinish}
-        options={(Object.keys(PIECE_FINISHES) as PieceFinish[]).map((f) => ({ v: f, t: PIECE_FINISHES[f].label }))}
+        options={pieceFinishOptions(st.pieceMaterial).map((f) => ({ v: f, t: PIECE_FINISHES[f].label }))}
         onChange={(f) => setSettings({ pieceFinish: f })}
       />
       <Text tone="muted" size="sm" mb="4">

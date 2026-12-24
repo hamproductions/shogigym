@@ -12,8 +12,10 @@ function storedLevel() {
   }
 }
 
+export const savedLevel = (): Level => (storedLevel() === 'rules' ? 'rules' : 'new')
+
 export function useLevel() {
-  const [level, setLevelState] = useState<Level>(() => (storedLevel() === 'rules' ? 'rules' : 'new'))
+  const [level, setLevelState] = useState<Level>(savedLevel)
   const [undecided, setUndecided] = useState(() => storedLevel() === null)
   const [guide, setGuide] = useState(false)
   const hydrated = useHydrated()

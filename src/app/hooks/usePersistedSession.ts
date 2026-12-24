@@ -2,34 +2,50 @@ import { useEffect, useRef, useState } from 'react'
 import { Position } from 'tsshogi'
 import { COURSES, loadCatalog, loadCourse } from '@/utils/model'
 import type { Course } from '@/utils/model'
-import { applyUsi, type Side } from '@/utils/shogi'
+import { applyUsi } from '@/utils/shogi'
 import { setupOf } from '@/utils/book'
-import { freeAnalysisCache } from '@/app/memory'
 import type { Drill } from '@/app/modes/drill/useDrill'
-import type { AiEnd, Spar } from '@/app/modes/spar/useSpar'
+import { waitingGame } from '@/app/modes/spar/game'
+import { changedElsewhere, knowSpar, mayWrite, restoredSpar, savedSpar, snapshotOf, type SavedGame } from '@/app/modes/spar/savedGame'
+import type { Spar } from '@/app/modes/spar/useSpar'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { Tsume, TsumeLength } from '@/app/modes/tsume/useTsume'
+import { mergeCopies } from '@/app/games'
 import { loadProblems, problemById, type ReviewQueue } from '@/app/practice'
-import type { Tree } from '@/app/tree'
 import type { LessonMode, Mode, Score } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
-import type { SparGame } from '@/appearance/settings'
+import { loadChecks } from '@/features/is-it-mate/positions'
+import type { MateRound, SavedRound } from '@/features/is-it-mate/useMateRound'
+import type { ReviewPlace } from '@/app/modes/analyze/reviewPlace'
+import type { GameReviewFlow } from '@/app/modes/analyze/useReview'
+import { saveText } from '@/utils/saving'
 import type { ModeSlots, Snapshot } from './useModeSwitch'
 import { useLatest } from './useLatest'
 
 const SESSION_KEY = 'joseki-practice:session:v2'
 
-type SavedGame = { start: string; moves: string[]; cursor: number; userSide: Side; tree?: Tree; resigned?: boolean; aiEnded?: AiEnd; sparGame?: SparGame }
 type SavedSession = {
   mode: Mode
-  lesson?: { courseId: string; lessonMode: LessonMode; moves: string[]; score?: Score; attempts?: Snapshot['lessonAttempts'] }
+  lesson?: {
+    courseId: string
+    lessonMode: LessonMode
+    moves: string[]
+    score?: Score
+    attempts?: Snapshot['lessonAttempts']
+    jumped?: Snapshot['jumped']
+    reading?: Snapshot['reading']
+    round?: Snapshot['round']
+  }
   spar?: SavedGame
-  analyze?: SavedGame
+  analyze?: SavedGame & { review?: ReviewPlace }
   tsume?: { problemId: string; length: TsumeLength }
-  drill?: { queue: ReviewQueue }
+  mateRound?: SavedRound
+  drill?: { queue: ReviewQueue; plan?: string }
 }
 
 const readSession = () => JSON.parse(localStorage.getItem(SESSION_KEY) ?? 'null') as SavedSession | null
+
+export const otherTabAhead = () => !document.hasFocus() && changedElsewhere(readSession()?.spar)
 
 function replays(start: string, moves: string[]) {
   let at: string | null = Position.newBySFEN(start) ? start : null
@@ -41,13 +57,16 @@ type Persisted = {
   session: BoardSession
   lesson: Lesson
   tsume: Tsume
+  mateRound: MateRound
   drill: Drill
   spar: Spar
   slots: ModeSlots
   resume: (mode: Mode, snapshot: Snapshot) => void
+  review: GameReviewFlow
+  gameId?: string
 }
 
-export function usePersistedSession({ session, lesson, tsume, drill, spar, slots, resume }: Persisted) {
+export function usePersistedSession({ session, lesson, tsume, mateRound, drill, spar, slots, resume, review, gameId }: Persisted) {
   const { mode, course, game, cursor, userSide, tree } = session
   const restored = useRef(false)
   const [ready, setReady] = useState(false)
@@ -57,6 +76,7 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
   useEffect(() => {
     if (restored.current) return
     restored.current = true
+    mergeCopies()
     const data = (() => {
       try {
         return readSession()
@@ -66,6 +86,7 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
       }
     })()
     if (!data) return setReady(true)
+    knowSpar(data.spar)
     const requested = modeNow.current
     const apply = (lessonCourse: Course | undefined) => {
       const here = modeNow.current === requested
@@ -74,21 +95,9 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
         const saved: Partial<Record<Mode, Snapshot>> = {}
         for (const m of ['spar', 'analyze'] as const) {
           const g = data[m]
-          if (g && replays(g.start, g.moves))
-            saved[m] = {
-              game: { start: g.start, moves: g.moves },
-              cursor: g.cursor,
-              userSide: g.userSide,
-              flipped: g.userSide === 'gote',
-              course: null,
-              lessonMode: 'study',
-              score: { right: 0, wrong: 0 },
-              tree: g.tree,
-              resigned: g.resigned,
-              aiEnded: g.aiEnded,
-              sparGame: g.sparGame,
-            }
+          if (g && replays(g.start, g.moves)) saved[m] = m === 'spar' ? restoredSpar(g) : snapshotOf(g)
         }
+        if (saved.analyze) review.restore(data.analyze?.review ?? null)
         const saw = data.lesson
         const lessonSnapshot = (c: Course | undefined): Snapshot | undefined =>
           c && saw && replays(c.root.sfen, saw.moves)
@@ -101,24 +110,27 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
                 lessonMode: saw.lessonMode,
                 score: saw.score ?? { right: 0, wrong: 0 },
                 lessonAttempts: saw.attempts,
+                jumped: saw.jumped,
+                reading: saw.reading,
+                round: Array.isArray(saw.round) ? saw.round : undefined,
               }
             : undefined
         const lessonNow = lessonSnapshot(lessonCourse)
         if (lessonNow) saved.lesson = lessonNow
         const into = data.mode === 'spar' || data.mode === 'analyze' || data.mode === 'lesson' ? data.mode : 'spar'
-        const back = saved[into]
+        if (saved.spar && data.mode !== 'spar') saved.spar = waitingGame(saved.spar)
+        const back = saved[into] ?? saved.spar
         if (back && here) {
-          resume(into, back)
-          if (back.resigned) spar.restoreResigned()
-          if (back.aiEnded) spar.endByAi(back.aiEnded)
+          resume(saved[into] ? into : 'spar', back)
           placeholder.current = false
           if (back.course) lesson.setPickerSetup(setupOf(back.course)?.id ?? null)
         }
-        const problem = here && data.mode === 'tsume' && data.tsume ? problemById(data.tsume.problemId) : undefined
-        const drillQueue = here && data.mode === 'drill' ? data.drill?.queue : undefined
+        const inRound = here && data.mode === 'tsume' && !!data.mateRound && mateRound.restore(data.mateRound)
+        const problem = here && !inRound && data.mode === 'tsume' && data.tsume ? problemById(data.tsume.problemId) : undefined
+        const cards = here && data.mode === 'drill' ? data.drill : undefined
         if (problem) tsume.restore(problem, data.tsume!.length)
-        if (drillQueue) pending = drill.start(drillQueue)
-        if (problem || drillQueue) placeholder.current = false
+        if (cards) pending = cards.plan ? drill.chart(cards.plan) : drill.start(cards.queue === 'chart' ? 'due' : cards.queue)
+        if (problem || cards || inRound) placeholder.current = false
         for (const [m, snapshot] of Object.entries(saved)) slots.stash(m as Mode, snapshot)
       } catch (error) {
         console.warn('session not restored', error)
@@ -126,7 +138,7 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
       if (pending) void pending.finally(() => setReady(true))
       else setReady(true)
     }
-    const problems = data.mode === 'tsume' && data.tsume ? loadProblems() : null
+    const problems = data.mode !== 'tsume' ? null : data.mateRound ? loadChecks() : data.tsume ? loadProblems() : null
     const savedId = data.lesson?.courseId
     if (!savedId && !problems) return apply(undefined)
     const savedCourse = savedId
@@ -142,40 +154,97 @@ export function usePersistedSession({ session, lesson, tsume, drill, spar, slots
         apply(undefined)
       },
     )
-  }, [lesson, tsume, drill, spar, slots, resume, modeNow])
+  }, [lesson, tsume, mateRound, drill, slots, resume, review, modeNow])
 
-  const { lessonMode, score, showAnswer, attempts } = lesson
+  const { lessonMode, score, showAnswer, attempts, reading } = lesson
+  const jumped = lesson.jumped ?? undefined
+  const round = lesson.round?.path
   const problem = tsume.tsume
   const drillState = drill.drill
-  const { resigned, aiEnded, config: sparGame } = spar
+  const { resigned, aiEnded, config: sparGame, flagged } = spar
+  const { place } = review
+  const save = useLatest(() => {
+    try {
+      const before = readSession()
+      const next: SavedSession = { ...before, mode: mode === 'view' ? (before?.mode ?? 'spar') : mode }
+      const waiting = slots.current('spar')
+      const mine = waiting && savedSpar(waiting)
+      const changed = !!mine && mayWrite(before?.spar, mine)
+      if (changed) next.spar = mine
+      if (mode === 'lesson') {
+        if (course) next.lesson = { courseId: course.id, lessonMode, moves: game.moves.slice(0, cursor), score, attempts: attempts(), jumped, reading, round }
+        else delete next.lesson
+      }
+      if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, review: place }
+      if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length }
+      if (mode === 'tsume') next.mateRound = mateRound.saved
+      if (mode === 'drill' && drillState) next.drill = { queue: drillState.queue, plan: drill.plan?.id }
+      if (saveText(SESSION_KEY, JSON.stringify(next)) && changed) knowSpar(mine)
+    } catch (error) {
+      console.warn('session not saved', error)
+    }
+  })
   useEffect(() => {
-    if (!ready || mode === 'view') return
+    if (!ready) return
     if (placeholder.current) {
       placeholder.current = false
       return
     }
+    save.current()
+  }, [
+    ready,
+    save,
+    mode,
+    course,
+    lessonMode,
+    game,
+    cursor,
+    userSide,
+    score,
+    showAnswer,
+    attempts,
+    jumped,
+    reading,
+    round,
+    tree,
+    problem,
+    mateRound.saved,
+    drillState,
+    resigned,
+    aiEnded,
+    sparGame,
+    flagged,
+    gameId,
+    place,
+  ])
+  const takeOver = useLatest(() => {
     try {
-      const next: SavedSession = { ...(readSession() ?? {}), mode }
-      if (mode === 'lesson') {
-        if (course) next.lesson = { courseId: course.id, lessonMode, moves: game.moves.slice(0, cursor), score, attempts: attempts() }
-        else delete next.lesson
-      }
-      if (mode === 'spar')
-        next.spar = { start: game.start, moves: game.moves, cursor, userSide, tree, resigned: resigned || undefined, aiEnded: aiEnded ?? undefined, sparGame }
-      if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree }
-      if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length }
-      if (mode === 'drill' && drillState) next.drill = { queue: drillState.queue }
-      const text = JSON.stringify(next)
-      try {
-        localStorage.setItem(SESSION_KEY, text)
-      } catch {
-        freeAnalysisCache()
-        localStorage.setItem(SESSION_KEY, text)
-      }
+      const newer = readSession()?.spar
+      if (!newer || !changedElsewhere(newer) || !replays(newer.start, newer.moves)) return
+      knowSpar(newer)
+      const game = restoredSpar(newer)
+      if (mode === 'spar') resume('spar', game)
+      else slots.stash('spar', waitingGame(game))
     } catch (error) {
-      console.warn('session not saved', error)
+      console.warn('game of the other tab not read', error)
     }
-  }, [ready, mode, course, lessonMode, game, cursor, userSide, score, showAnswer, attempts, tree, problem, drillState, resigned, aiEnded, sparGame])
+  })
+  useEffect(() => {
+    if (!ready) return
+    const keep = () => {
+      if (!placeholder.current) save.current()
+    }
+    const seen = () => (document.visibilityState === 'hidden' ? keep() : takeOver.current())
+    const focus = () => takeOver.current()
+    window.addEventListener('pagehide', keep)
+    window.addEventListener('focus', focus)
+    document.addEventListener('visibilitychange', seen)
+    return () => {
+      window.removeEventListener('pagehide', keep)
+      window.removeEventListener('focus', focus)
+      document.removeEventListener('visibilitychange', seen)
+    }
+  }, [ready, save, takeOver])
 
   return ready
 }

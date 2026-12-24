@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import type { BoardSession } from './useBoardSession'
 import type { View } from './useView'
 import { getSettings, setSettings } from '@/appearance/settings'
+import { focusBoard } from '@/features/board-keys/BoardKeys'
+
+const TYPING = 'input, textarea, select, [contenteditable="true"], [role="combobox"], [role="listbox"], [role="menu"]'
 
 type Shortcuts = {
   session: BoardSession
@@ -58,6 +61,8 @@ export function useShortcuts({
         if (hideUi) return setHideUi(false)
       }
       const target = event.target instanceof HTMLElement ? event.target : null
+      const letter = event.metaKey || event.ctrlKey || event.altKey ? '' : event.key.toLowerCase()
+      if (letter === 'b' && !palette && !dialogOpen && !target?.closest(TYPING)) return focusBoard()
       if (
         palette ||
         target?.closest('input, textarea, select, [contenteditable="true"], [role="tab"]') ||
@@ -91,15 +96,15 @@ export function useShortcuts({
       else if (event.key === 'ArrowRight') (lineAhead ?? nav).forward()
       else if (event.key === 'Home') nav.first()
       else if (event.key === 'End') (lineAhead ?? nav).last()
-      else if (event.key === 'f') setFlipped((v) => !v)
-      else if (event.key === 'p') togglePanel()
-      else if (event.key === 'm' && !event.metaKey && !event.ctrlKey) {
+      else if (letter === 'f') setFlipped((v) => !v)
+      else if (letter === 'p') togglePanel()
+      else if (letter === 'm') {
         const { sound, volume } = getSettings()
         setSettings(sound && volume > 0 ? { sound: false } : { sound: true, volume: volume || 0.6 })
         return
-      } else if (event.key === 't' && !flatView) setTilted((v) => !v)
-      else if (event.key === 'c' && !event.metaKey && !event.ctrlKey) setShowControl((v) => !v)
-      else if (event.key === 'k' && modeRef.current === 'tsume') toggleEscape()
+      } else if (letter === 't' && !flatView) setTilted((v) => !v)
+      else if (letter === 'c') setShowControl((v) => !v)
+      else if (letter === 'k' && modeRef.current === 'tsume') toggleEscape()
       else if (event.key === 'Escape') {
         setSelection(null)
         setPeekFrom(null)

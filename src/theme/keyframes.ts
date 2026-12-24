@@ -26,6 +26,10 @@ export const keyframes = defineKeyframes({
     '12%, 78%': { opacity: '1', transform: 'translate(-50%, -50%) scale(1)' },
     '100%': { opacity: '0', transform: 'translate(-54%, -50%) scale(0.99)' },
   },
+  'app-end-card': {
+    from: { opacity: '0', visibility: 'hidden' },
+    to: { opacity: '1', visibility: 'visible' },
+  },
   'skeleton-pulse': {
     '0%, 100%': { opacity: '0.55' },
     '50%': { opacity: '1' },

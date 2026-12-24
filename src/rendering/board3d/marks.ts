@@ -6,6 +6,7 @@ import { handSpot, handSurface } from './hand'
 import { standCenter, standSize } from './layout'
 import { arrowTag, badgeSprite, coordPlane, coordSprite, faceTextureRevision, labelSprite } from './textures'
 import { layout } from './layout'
+import { shortArrows } from '../shortArrows'
 import type { Board3DProps, BoardArrow, SceneState } from './types'
 
 const DROP_TYPE: Record<string, PieceType> = {
@@ -67,7 +68,7 @@ function boardMarker(sprite: THREE.Sprite, width: number, height: number, flippe
 }
 
 export function arrowMesh(arrow: BoardArrow, position: ImmutablePosition, stack = 0, flipped = false) {
-  const mover = position.color
+  const mover = arrow.by ?? position.color
   const to = Square.newByUSI(arrow.usi.slice(2, 4))
   if (!to || !/^([1-9][a-i]|[PLNSGBR]\*)[1-9][a-i]\+?$/.test(arrow.usi)) return new THREE.Group()
   const end = new THREE.Vector3(squareX(to.file), 0.05, squareZ(to.rank))
@@ -223,6 +224,7 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     arrows,
     flipped,
     props.checkSquare,
+    props.pointer,
     props.peek,
     props.peekFrom,
     props.heat,
@@ -272,6 +274,12 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
     s.marks.add(ring)
   }
   for (const target of targets) s.marks.add(flatOnBoard(moveTarget(), target, 0.006))
+  for (const { from, to, color } of shortArrows(arrows, position)) {
+    const paint = new THREE.Color(color).getHex()
+    tile(from, paint, 0.3)
+    tile(to, paint, 0.5)
+    s.marks.add(flatOnBoard(squareFrame(0.6, new THREE.MeshBasicMaterial({ color: paint, depthWrite: false })), to, 0.006))
+  }
   s.tags = []
   const stacked = new Map<string, number>()
   for (const arrow of arrows) {
@@ -316,6 +324,12 @@ export function drawMarks(s: SceneState, props: Board3DProps) {
   for (const castle of props.castles ?? []) s.marks.add(castleBox(castle, !!flipped))
   if (props.checkSquare)
     s.marks.add(flatOnBoard(squareFrame(0.6, new THREE.MeshBasicMaterial({ color: 0xc62a1a, depthWrite: false })), props.checkSquare, 0.007))
+  if (props.pointer)
+    for (const [inner, color, lift] of [
+      [0.5, 0xffffff, 0.008],
+      [0.57, 0x1746b8, 0.009],
+    ])
+      s.marks.add(flatOnBoard(squareFrame(inner, new THREE.MeshBasicMaterial({ color, depthWrite: false })), props.pointer, lift))
   const stamp = props.stamp && Square.newByUSI(props.stamp.square)
   if (props.stamp && stamp) {
     const badge = boardMarker(badgeSprite(props.stamp.text, props.stamp.color), 0.5, 0.5, !!flipped)

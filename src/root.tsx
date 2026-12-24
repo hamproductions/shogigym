@@ -2,11 +2,10 @@ import { LocaleProvider } from '@ark-ui/react/locale'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError } from 'react-router'
 import '@/styles/panda.css'
-import { styled } from 'styled-system/jsx'
+import { noteStarted, rescueScript } from '@/boot/rescue'
 import { APP_SETTLED } from '@/utils/events'
 import { NotFound } from './routes/not-found'
-import { StatusPage } from './routes/StatusPage'
-import { StatusDetails, StatusSummary, StatusText, statusAction, useDocumentEnglish } from './routes/status'
+import { Recovery } from './routes/Recovery'
 
 import minchoFonts from '@fontsource/shippori-mincho-b1/800.css?url'
 import gothicFonts from '@fontsource/zen-kaku-gothic-new/400.css?url'
@@ -22,11 +21,13 @@ const fontScript = `for (const href of ${JSON.stringify([minchoFonts, gothicFont
 
 const themeScript = `(() => {
   let theme = 'system'
+  let lang = navigator.language?.toLowerCase().startsWith('ja') ? 'ja' : 'en'
   try {
     const settings = JSON.parse(localStorage.getItem('joseki-practice:settings:v1') || '{}')
     theme = settings.theme || 'system'
-    document.documentElement.lang = settings.lang === 'en' ? 'en' : 'ja'
+    if (settings.lang === 'en' || settings.lang === 'ja') lang = settings.lang
   } catch {}
+  document.documentElement.lang = lang
   if (theme !== 'light' && theme !== 'dark') theme = 'system'
   document.documentElement.dataset.theme = theme
   const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
@@ -36,13 +37,21 @@ const themeScript = `(() => {
 
 const isolationScript = `if (window.isSecureContext && 'serviceWorker' in navigator) {
   const reloadKey = 'coi-controlled-reload-v2:${base}'
-  if (window.crossOriginIsolated) sessionStorage.removeItem(reloadKey)
+  const session = (use) => {
+    try {
+      return use(sessionStorage)
+    } catch {
+      return 'blocked'
+    }
+  }
+  const reloaded = () => session((storage) => storage.getItem(reloadKey))
+  if (window.crossOriginIsolated) session((storage) => storage.removeItem(reloadKey))
   let start = () => {}
-  if (!window.crossOriginIsolated && !sessionStorage.getItem(reloadKey)) window.__isolating = new Promise((resolve) => (start = resolve))
+  if (!window.crossOriginIsolated && !reloaded()) window.__isolating = new Promise((resolve) => (start = resolve))
   setTimeout(() => start(), 2500)
   const reloadWhenControlled = () => {
-    if (!window.crossOriginIsolated && navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
-      sessionStorage.setItem(reloadKey, '1')
+    if (!window.crossOriginIsolated && navigator.serviceWorker.controller && !reloaded()) {
+      session((storage) => storage.setItem(reloadKey, '1'))
       location.reload()
     }
   }
@@ -52,11 +61,13 @@ const isolationScript = `if (window.isSecureContext && 'serviceWorker' in naviga
   const keep = (message) => navigator.serviceWorker.ready.then((registration) => registration.active?.postMessage(message))
   const whenIdle = (run) => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 10000 }) : setTimeout(run, 5000))
   let kept = false
+  const keepNow = () => whenIdle(() => keep(installed() ? 'keep-all' : 'keep-app'))
   const keepFiles = () => {
     if (kept) return
     kept = true
-    whenIdle(() => keep(installed() ? 'keep-all' : 'keep-app'))
+    keepNow()
   }
+  navigator.serviceWorker.addEventListener('controllerchange', () => kept && keepNow())
   addEventListener('${APP_SETTLED}', keepFiles)
   addEventListener('load', () => setTimeout(keepFiles, 30000))
   addEventListener('appinstalled', () => keep('keep-all'))
@@ -76,6 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: rescueScript }} />
         <script dangerouslySetInnerHTML={{ __html: isolationScript }} />
         <script dangerouslySetInnerHTML={{ __html: fontScript }} />
         <Meta />
@@ -92,6 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function Root() {
   const [locale, setLocale] = useState('ja')
+  useEffect(noteStarted, [])
   useEffect(() => {
     let cancelled = false
     let unsubscribe: (() => void) | undefined
@@ -125,40 +138,8 @@ export default function Root() {
 
 export function ErrorBoundary() {
   const error = useRouteError()
-  const en = useDocumentEnglish()
+  useEffect(noteStarted, [])
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />
   const message = isRouteErrorResponse(error) ? `${error.status} ${error.statusText}` : error instanceof Error ? error.message : String(error)
-  const reset = () => {
-    try {
-      localStorage.removeItem('joseki-practice:session:v2')
-    } catch (problem) {
-      console.warn('session not cleared', problem)
-    }
-    location.reload()
-  }
-  return (
-    <StatusPage title={en ? 'The game was interrupted' : '対局が中断されました'}>
-      <StatusText>{en ? 'Reload to return to your saved game.' : '再読み込みして、保存された対局に戻れます。'}</StatusText>
-      <styled.button {...statusAction} bg="accent" color="accent.contrast" onClick={() => location.reload()}>
-        {en ? 'Reload' : '再読み込み'}
-      </styled.button>
-      <StatusDetails>
-        <StatusSummary>{en ? 'Recovery options' : '復旧オプション'}</StatusSummary>
-        <StatusText mt="3">
-          {en
-            ? 'If reloading does not help, reset the open game. Your settings and saved records remain.'
-            : '再読み込みで復旧しない場合は、開いている対局をリセットできます。設定と保存済みの棋譜は残ります。'}
-        </StatusText>
-        <styled.button {...statusAction} bg="surface.2" color="fg.muted" onClick={reset}>
-          {en ? 'Reset the open game' : '開いている対局をリセット'}
-        </styled.button>
-      </StatusDetails>
-      <StatusDetails>
-        <StatusSummary>{en ? 'Error details' : 'エラーの詳細'}</StatusSummary>
-        <styled.pre mt="3" whiteSpace="pre-wrap" overflowWrap="anywhere" fontSize="xs">
-          {message}
-        </styled.pre>
-      </StatusDetails>
-    </StatusPage>
-  )
+  return <Recovery message={message} />
 }

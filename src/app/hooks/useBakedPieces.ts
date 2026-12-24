@@ -5,6 +5,7 @@ import { spriteKey, type Baked, type PromotionAtlas } from '@/rendering/sprites'
 import { forgetStoredBake, likelyStored, storeBake, storedBake } from '@/rendering/bakeStore'
 import { hasLook, loadLook } from '@/rendering/look'
 import { loadBoardStyle } from '@/appearance/boardStyles'
+import { guideKey } from '@/appearance/pieceHelp'
 import { loadPieceSet } from '@/appearance/pieceSets'
 import { getSettings, loadPieceFont, PIECE_FONTS, useSettings, type PieceFont, type Settings } from '@/appearance/settings'
 import { useLatest } from './useLatest'
@@ -38,7 +39,7 @@ export function usePromotionFaces(enabled: boolean, canBake = true) {
   useEffect(() => {
     latest.current = settings
   }, [settings])
-  const key = `${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.environment}`
+  const key = `${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${guideKey(settings)}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.environment}`
   const [ready, setReady] = useState<{ key: string; faces: PromotionAtlas } | null>(null)
   const [failure, setFailure] = useState<{ key: string; message: string } | null>(null)
   const [progress, setProgress] = useState<{ key: string; done: number; total: number } | null>(null)
@@ -121,7 +122,7 @@ async function bakeBoard(key: string, settings: Settings, scope: 'board' | 'furi
 
 export async function preloadBakedPieces() {
   const settings = getSettings()
-  if (hasLook(settings)) return void (await loadLook())
+  if (hasLook(settings)) return void (await loadLook(settings))
   const key = bakeKey(settings)
   if (!likelyStored(key)) void loadBake().catch(() => undefined)
   if (await storedBake(key)) return
@@ -132,7 +133,7 @@ export async function preloadBakedPieces() {
 
 const readyMade = (key: string, settings: Settings) =>
   hasLook(settings)
-    ? loadLook().catch((error: unknown) => {
+    ? loadLook(settings).catch((error: unknown) => {
         console.warn('ready-made pieces unavailable', error)
         return storedBake(key)
       })
@@ -151,7 +152,14 @@ function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma
     promise: readyMade(key, settings)
       .then((baked) => {
         controller.signal.throwIfAborted()
-        return baked ?? bakeBoard(key, settings, scope, controller.signal)
+        return (
+          baked ??
+          bakeBoard(key, settings, scope, controller.signal).catch((error: unknown) => {
+            controller.signal.throwIfAborted()
+            console.warn('chosen pieces not drawn, showing the ready-made ones', error)
+            return loadLook(settings)
+          })
+        )
       })
       .then((baked) => {
         controller.signal.throwIfAborted()
@@ -169,7 +177,7 @@ function acquireBake(key: string, settings: Settings, scope: 'board' | 'furigoma
 }
 
 const bakeKey = (settings: Settings) =>
-  `appearance-v18|${compactRendering()}|${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`
+  `appearance-v18|${compactRendering()}|${settings.pieceStyle}|${settings.pieceFinish}|${settings.pieceFont}|${settings.pieceSet}|${guideKey(settings)}|${settings.pieceMaterial}|${settings.pieceColor}|${settings.pieceGrain}|${settings.boardStyle}|${settings.coordinateMode}|${settings.environment}`
 
 export function useBakedPieces(enabled = true, scope: 'board' | 'furigoma' = 'board') {
   const settings = useSettings()

@@ -48,7 +48,7 @@ export function MistakeDetail({ sfen, played, best, tag, loss, reason, showPlaye
               {stop}
             </>
           )}
-          <styled.em color="accent" fontStyle="normal" fontWeight="bold" fontSize="xs">
+          <styled.em color="accent.text" fontStyle="normal" fontWeight="bold" fontSize="xs">
             {t(`report.weak.${tag}.name`)}
             {stop}
           </styled.em>

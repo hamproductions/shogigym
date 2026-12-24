@@ -7,9 +7,18 @@ import jaIdeas from '@/locales/ideas.ja.json'
 type Part = Record<'ja' | 'en', Record<string, unknown>>
 
 const parts = Object.values(import.meta.glob<Part>('../locales/parts/*.json', { eager: true, import: 'default' }))
-const partsIn = (lang: keyof Part): Record<string, unknown> => Object.assign({}, ...parts.map((part) => part[lang]))
+type Groups = Record<string, unknown>
 
-const ja = { ...jaText, ...jaIdeas, ...partsIn('ja') }
+function merged(...texts: Groups[]) {
+  const all: Groups = {}
+  for (const text of texts)
+    for (const [name, group] of Object.entries(text)) all[name] = typeof group === 'object' ? { ...(all[name] as object), ...group } : group
+  return all
+}
+
+const partsIn = (lang: keyof Part) => parts.map((part) => part[lang])
+
+const ja = merged(jaText, jaIdeas, ...partsIn('ja')) as Record<string, ResourceKey>
 
 export const SETTINGS_KEY = 'joseki-practice:settings:v1'
 
@@ -35,11 +44,9 @@ export const clientLang = (): Lang => savedLang() ?? navigatorLang()
 let english: Promise<ResourceKey> | null = null
 const loadEnglish = () => {
   if (!english) {
-    english = Promise.all([import('@/locales/en.json'), import('@/locales/ideas.en.json')]).then(([text, ideas]) => ({
-      ...text.default,
-      ...ideas.default,
-      ...partsIn('en'),
-    }))
+    english = Promise.all([import('@/locales/en.json'), import('@/locales/ideas.en.json')]).then(
+      ([text, ideas]) => merged(text.default, ideas.default, ...partsIn('en')) as Record<string, ResourceKey>,
+    )
     english.catch(() => (english = null))
   }
   return english

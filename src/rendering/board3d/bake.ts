@@ -3,7 +3,7 @@ import { createCapture } from './capture'
 import { Color, PieceType } from 'tsshogi'
 import { getSettings, type PieceAppearance, type BoardStyle, type Settings } from '@/appearance/settings'
 import { grainTexture } from '@/rendering/roomFloor'
-import { HALF_D, HALF_W, setBoardDims } from './dimensions'
+import { HALF_D, HALF_W, compactRendering, setBoardDims } from './dimensions'
 import { preparePieceEnvironment } from './materials'
 import { disposePiece, pieceMesh } from './piece'
 import { addLights, boardTopMaterial, createRenderer, disposeRenderer } from './scene'
@@ -59,6 +59,8 @@ export function bakeFlat(
   return withBakeRenderer((renderer, environment) => bakeFlatWith(renderer, environment, px, signal, settings, types, colors))
 }
 
+const boardScale = (px: number) => (px < 256 ? 1 : compactRendering() ? 1.25 : 1.5)
+
 async function bakeFlatWith(
   renderer: THREE.WebGLRenderer,
   environment: THREE.Texture,
@@ -92,7 +94,7 @@ async function bakeFlatWith(
   camera.lookAt(0, 0, 0)
   const encoder = createSpriteEncoder()
   const surfaceUrl = encoder.image(boardSurface(settings.boardStyle, 1024, 1120), 'image/png')
-  const boardMap = boardTexture(settings.boardStyle, 1)
+  const boardMap = boardTexture(settings.boardStyle, boardScale(px))
   const boardUrl = encoder.image(boardMap.image as HTMLCanvasElement, 'image/jpeg', 0.92)
   const standUrl = encoder.image(grainTexture(512, 512, [180, 128, 66], 120, 21), 'image/jpeg', 0.9)
   const sheets: Promise<string[]>[] = []

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { sideToMove, verdictFor, type Course, type JosekiMove, type JosekiNode, type Verdict } from '@/utils/model'
-import { lessonText } from '@/utils/book'
+import { lessonText, strip } from '@/utils/book'
 import { moveText } from '@/utils/shogi'
 import { spellMarks } from '@/utils/notation'
 import { Marks } from '@/app/ui/SideMark'
@@ -46,18 +46,20 @@ const TAG: Record<Verdict | 'start', () => string> = {
   'opponent-mistake': () => i18n.t('lessonMap.theirMistakePunishIt'),
 }
 
-function buildStage(course: Course, parent: JosekiNode, first: JosekiMove, ply: number, fork: Stage['fork']): Stage {
+function buildStage(course: Course, parent: JosekiNode, first: JosekiMove, ply: number, fork: Stage['fork'], drawn: Set<string>): Stage {
   const steps: Step[] = [{ move: first, from: parent, ply }]
   let node = first.child
   let n = ply
   while (
     node &&
+    !drawn.has(strip(node.sfen)) &&
     node.branches.length === 1 &&
     node.branches[0].child &&
     steps.length < MAX_STEPS &&
     !(node.comment && steps.length >= MIN_STEPS_BEFORE_MILESTONE)
   ) {
     n++
+    drawn.add(strip(node.sfen))
     steps.push({ move: node.branches[0], from: node, ply: n })
     node = node.branches[0].child
   }
@@ -72,14 +74,17 @@ function buildStage(course: Course, parent: JosekiNode, first: JosekiMove, ply: 
     x: 0,
     depth: 0,
   }
-  if (first.child) stage.children = childrenOf(course, end, n + 1)
+  if (first.child && !drawn.has(strip(end.sfen))) {
+    drawn.add(strip(end.sfen))
+    stage.children = childrenOf(course, end, n + 1, drawn)
+  }
   return stage
 }
 
-function childrenOf(course: Course, node: JosekiNode, ply: number): Stage[] {
+function childrenOf(course: Course, node: JosekiNode, ply: number, drawn = new Set<string>()): Stage[] {
   const ordered = [...node.branches].sort((a, b) => ['main', 'alt', 'deviation'].indexOf(a.kind) - ['main', 'alt', 'deviation'].indexOf(b.kind))
   const fork = ordered.length > 1 ? (sideToMove(node) === course.userSide ? 'yours' : 'theirs') : null
-  return ordered.map((b) => buildStage(course, node, b, ply, fork))
+  return ordered.map((b) => buildStage(course, node, b, ply, fork, drawn))
 }
 
 function layout(root: Stage) {

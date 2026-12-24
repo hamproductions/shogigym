@@ -246,7 +246,7 @@ function detect(position: ImmutablePosition, color: Color, state: State, event?:
 }
 
 export type DetectionPreset = { hirateLike?: boolean; generalPreset?: boolean; kingHands?: [number, number] }
-export type DetectionResult = { winner?: Color; checkmate?: boolean; impasse?: boolean } & DetectionPreset
+export type DetectionResult = { winner?: Color; checkmate?: boolean; impasse?: boolean; timeout?: boolean; drawn?: boolean } & DetectionPreset
 
 let cache: { preset?: string; sfens: string[]; moves: string[]; states: State[] } = { sfens: [], moves: [], states: [] }
 

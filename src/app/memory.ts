@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { MoveReview } from '@/utils/analysis'
+import { onStorageFull } from '@/utils/saving'
 
 const LEGACY_REVIEWS = 'joseki-practice:reviews:v1'
 const REVIEW = 'joseki-practice:review:'
@@ -10,7 +11,7 @@ const strip = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
 
 function load<T>(key: string): Record<string, T> {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? '{}')
+    return JSON.parse(localStorage.getItem(key) ?? '{}') ?? {}
   } catch {
     return {}
   }
@@ -34,6 +35,14 @@ function storeReview(key: string, review: MoveReview) {
 }
 
 function trimReviews(keep: number) {
+  try {
+    dropReviews(keep)
+  } catch (error) {
+    console.warn('move ratings not trimmed', error)
+  }
+}
+
+function dropReviews(keep: number) {
   const keys: string[] = []
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i)
@@ -55,6 +64,8 @@ export function freeAnalysisCache() {
     console.warn('analysis cache not cleared', error)
   }
 }
+
+onStorageFull(freeAnalysisCache)
 
 function migrateReviews() {
   try {

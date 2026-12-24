@@ -1,7 +1,7 @@
 export const mm = (n: number) => n / 35.2
 
-export const TATAMI_W = mm(910)
-export const TATAMI_L = mm(1820)
+export const TATAMI_W = mm(880)
+export const TATAMI_L = mm(1760)
 export const TABLE_H = mm(740)
 export const ROOM_H = mm(2400)
 

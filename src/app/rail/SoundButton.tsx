@@ -1,11 +1,13 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/app/icons'
 import { setSettings, useSettings } from '@/appearance/settings'
 import { styled } from 'styled-system/jsx'
 import { RailButton, RailLabel, RailSlot } from './rail.styles'
+import { WindowGuard } from '@/app/ui/WindowGuard'
+import { lazyWindow } from '@/app/ui/lazyWindow'
 
-const VolumeSlider = lazy(() => import('./VolumeSlider').then((m) => ({ default: m.VolumeSlider })))
+const VolumeSlider = lazyWindow(() => import('./VolumeSlider').then((m) => ({ default: m.VolumeSlider })))
 
 export function SoundButton({ compact }: { compact: boolean }) {
   const { t } = useTranslation()
@@ -84,9 +86,9 @@ export function SoundButton({ compact }: { compact: boolean }) {
         }
       >
         {open && (
-          <Suspense fallback={<styled.div w="140px" h="5" />}>
+          <WindowGuard fallback={<styled.div w="140px" h="5" />}>
             <VolumeSlider value={muted ? 0 : volume} />
-          </Suspense>
+          </WindowGuard>
         )}
       </styled.div>
     </RailSlot>

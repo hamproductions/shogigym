@@ -4,6 +4,7 @@ import { cachedReview, useReviewVersion } from '@/app/memory'
 import { isGameMode } from '@/app/types'
 import { insightAt, type Insight } from '@/utils/coach/insight'
 import { useFormationRules } from '@/utils/formationTags'
+import { useCourseVersion } from '@/utils/model'
 import type { BoardSession } from './useBoardSession'
 import { useThreat } from './useThreat'
 
@@ -12,6 +13,7 @@ export function useInsights(session: BoardSession, assist: boolean): Insight[] {
   const { i18n } = useTranslation()
   const version = useReviewVersion()
   const rules = useFormationRules()
+  const courses = useCourseVersion()
   const live = assist && !preview && cursor > 0 && (isGameMode(mode) || mode === 'view')
   const yoursLast = mode === 'spar' && (session.toMove === userSide) === false
   const candidate = useThreat(live && ai && !gameOver ? sfens[cursor] : null, yoursLast)
@@ -24,5 +26,5 @@ export function useInsights(session: BoardSession, assist: boolean): Insight[] {
       return insightAt(line, ply, userSide, { review, candidate: ply === cursor ? candidate : undefined }) ?? []
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live, sfens, game.moves, game.detectionPreset, cursor, userSide, candidate, version, rules, i18n.language])
+  }, [live, sfens, game.moves, game.detectionPreset, cursor, userSide, candidate, version, rules, courses, i18n.language])
 }

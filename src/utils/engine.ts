@@ -5,21 +5,16 @@ import { engineLabel, modelFor, readEngineModel } from './engineModels'
 import { readBookFile } from './openingBook'
 import { flipBookMove, flipBookPosition } from './bookPosition'
 import { InitialPositionSFEN, Position, Color } from 'tsshogi'
-import { download, loadScript, modelUrl, validatePosition } from './engineFiles'
-import { ENGINES, type UsiModule } from './engineKinds'
+import { download, modelUrl, validatePosition } from './engineFiles'
+import { HOST_SCRIPT, startEngine } from './engineHost'
+import { ENGINES, engineForPurpose, type EnginePurpose, type UsiModule } from './engineKinds'
 import { enough, forgetResults, judgedAtStart, knownDepth, parseInfo, recall, remember, type Analysis, type Candidate } from './engineResults'
+import { currentStatus, setStatus } from './engineStatus'
 import { getSettings, subscribeSettings, type EngineKind } from '@/appearance/settings'
 
+export { engineForPurpose, type EnginePurpose } from './engineKinds'
+export { useEngineStatus, type EngineStatus } from './engineStatus'
 export { formatScore, parseInfo, scoreToCp, type Analysis, type Candidate, type Score } from './engineResults'
-
-export type EnginePurpose = 'analysis' | 'playing'
-
-export function engineForPurpose(purpose: EnginePurpose = 'analysis'): EngineKind {
-  const settings = getSettings()
-  return (purpose === 'playing' ? settings.enginePlaying : settings.engineAnalysis) ?? settings.engine
-}
-
-export type EngineStatus = { kind: EngineKind; name: string; error: string; loading: boolean; epoch: number }
 
 const FALLBACK_ENGINE: EngineKind = 'yaneuraou'
 const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
@@ -30,28 +25,26 @@ let active: { key: string; engine: Promise<UsiModule> } | null = null
 let current: UsiModule | null = null
 let nativeBook: Promise<boolean> | null = null
 let session = 0
+let stopHost: (() => void) | null = null
 let listener: ((line: string) => void) | null = null
 let pending: (() => void) | null = null
 let searching = false
 let backgroundGeneration = 0
-let status: EngineStatus = { kind: engineForPurpose(), name: '', error: '', loading: false, epoch: 0 }
-const statusListeners = new Set<() => void>()
+let failuresInARow = 0
+let failure = ''
 
-function setStatus(patch: Partial<EngineStatus>) {
-  status = { ...status, ...patch }
-  statusListeners.forEach((l) => l())
+function failed(error: unknown) {
+  shutdown()
+  failure = error instanceof Error ? error.message : String(error)
+  if (++failuresInARow === 1) setStatus({ loading: false, epoch: currentStatus().epoch + 1 })
+  else setStatus({ error: failure, loading: false })
 }
 
-function subscribeStatus(listener: () => void) {
-  statusListeners.add(listener)
-  return () => {
-    statusListeners.delete(listener)
-  }
+function worked() {
+  failuresInARow = 0
+  if (failure && currentStatus().error === failure) setStatus({ error: '' })
+  failure = ''
 }
-
-const currentStatus = () => status
-
-export const useEngineStatus = () => useSyncExternalStore(subscribeStatus, currentStatus, currentStatus)
 
 function engineKey(kind = getSettings().engine) {
   return kind === 'nnue' ? `${kind}:${getSettings().fvScale}` : kind
@@ -97,8 +90,8 @@ export function engineSupported(): boolean {
 }
 
 export async function prepareEngine(kind = engineForPurpose()) {
-  const { script, factory, files = [] } = ENGINES[kind]
-  await Promise.all([loadScript(script, factory), download(script.replace(/\.js$/, '.wasm')), ...files.map((file) => download(modelUrl(kind, file)))])
+  const { script, files = [] } = ENGINES[kind]
+  await Promise.all([HOST_SCRIPT, script, script.replace(/\.js$/, '.wasm'), ...files.map((file) => modelUrl(kind, file))].map(download))
 }
 
 let held: Promise<void> | null = null
@@ -123,24 +116,22 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
   const evalFile = kind === 'nnue' ? await readEvalFile() : null
   if (kind === 'nnue' && !evalFile) throw new Error(i18n.t('engine.noEvalFile'))
   const model = modelFor(kind)
-  const [, files, network] = await Promise.all([
-    loadScript(spec.script, spec.factory),
+  const [files, network] = await Promise.all([
     Promise.all((spec.files ?? []).map(async (name) => ({ name, bytes: await download(modelUrl(kind, name)) }))),
     model ? readEngineModel(model) : null,
   ])
   await held
   if (id !== session) throw new Error('engine switched')
-  const starting = spec.factory()!()
-  void starting
-    .then((engine) => {
-      if (id !== session) engine.terminate()
-    })
-    .catch(() => undefined)
+  const starting = startEngine(spec)
+  stopHost = starting.stop
   let timer: ReturnType<typeof setTimeout> | undefined
   const engine = await Promise.race([
-    starting,
+    starting.engine,
     new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error('engine timed out starting')), 30000)
+      timer = setTimeout(() => {
+        reject(new Error('engine timed out starting'))
+        starting.stop()
+      }, 30000)
     }),
   ]).finally(() => clearTimeout(timer))
   if (id !== session) {
@@ -150,9 +141,9 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
   engine.addMessageListener((line) => {
     if (id === session) listener?.(line)
   })
-  if (evalFile) engine.FS!.writeFile('/nn.bin', evalFile.bytes)
-  for (const file of files) engine.FS!.writeFile(`/${file.name}`, file.bytes, { canOwn: true })
-  if (network) engine.FS!.writeFile('/nn.bin', network, { canOwn: true })
+  if (evalFile) engine.writeFile!('/nn.bin', evalFile.bytes)
+  for (const file of files) engine.writeFile!(`/${file.name}`, file.bytes, true)
+  if (network) engine.writeFile!('/nn.bin', network, true)
   let name = ''
   let defaultThreads = 0
   await waitFor(engine, 'usi', 'usiok', (line) => {
@@ -170,22 +161,22 @@ async function boot(kind: EngineKind): Promise<UsiModule> {
   const threads = Math.max(1, Math.min(MOST_THREADS, (navigator.hardwareConcurrency || 2) - 1))
   if (threads !== defaultThreads) engine.postMessage(`setoption name Threads value ${threads}`)
   spec.options().forEach((option) => engine.postMessage(`setoption name ${option}`))
-  let failure = ''
+  let problem = ''
   await waitFor(engine, 'isready', 'readyok', (line) => {
     if (!line.startsWith('Error')) return
-    failure = line
+    problem = line
     pending?.()
   }).catch((error) => {
     engine.terminate()
     throw error
   })
-  if (id !== session || failure) {
+  if (id !== session || problem) {
     engine.terminate()
-    throw new Error(failure || 'engine switched')
+    throw new Error(problem || 'engine switched')
   }
   current = engine
   const label = model || spec.files ? engineLabel(kind) : evalFile?.name
-  setStatus({ kind, name: label ? `${name} (${label})` : name, error: '', loading: false })
+  setStatus({ kind, name: label ? `${name} (${label})` : name, loading: false })
   return engine
 }
 
@@ -199,6 +190,8 @@ function shutdown(preserveResults = false) {
   pending?.()
   searching = false
   if (!preserveResults) forgetResults()
+  stopHost?.()
+  stopHost = null
   previous?.engine.then((engine) => engine.terminate()).catch(() => undefined)
 }
 
@@ -213,11 +206,9 @@ export function getEngine(requested?: EngineKind): Promise<UsiModule> {
       return boot(FALLBACK_ENGINE)
     })
     active = { key, engine }
-    setStatus({ kind, name: '', error: '', loading: true })
+    setStatus({ kind, name: '', loading: true, ...(failure ? {} : { error: '' }) })
     engine.catch((error: Error) => {
-      if (active?.engine !== engine) return
-      shutdown()
-      setStatus({ error: error.message, loading: false })
+      if (active?.engine === engine) failed(error)
     })
   }
   return active.engine
@@ -225,7 +216,9 @@ export function getEngine(requested?: EngineKind): Promise<UsiModule> {
 
 export function restartEngine() {
   shutdown()
-  setStatus({ name: '', error: '', loading: false, epoch: status.epoch + 1 })
+  failuresInARow = 0
+  failure = ''
+  setStatus({ name: '', error: '', loading: false, epoch: currentStatus().epoch + 1 })
 }
 
 const configurationKey = () => `${engineKey(engineForPurpose('analysis'))}|${engineKey(engineForPurpose('playing'))}`
@@ -244,6 +237,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) restartEngine()
   })
+  window.addEventListener('online', () => failure && restartEngine())
 }
 
 type Shared = {
@@ -347,8 +341,8 @@ async function prepareBook(engine: UsiModule) {
   const file = await readBookFile()
   if (!file) return false
   if (engine !== current) return false
-  if (!engine.FS) throw new Error('This engine cannot load opening books')
-  engine.FS.writeFile('/user_book1.db', file.bytes)
+  if (!engine.writeFile) throw new Error('This engine cannot load opening books')
+  engine.writeFile('/user_book1.db', file.bytes)
   for (const option of [
     'BookDir value /',
     'BookFile value user_book1.db',
@@ -481,16 +475,14 @@ function search({ key, kind, usiPosition, multipv, movetime, priority, book, onU
         movetime + 10000,
       )
     } catch (error) {
-      if (engine === current) {
-        shutdown()
-        setStatus({ error: error instanceof Error ? error.message : String(error) })
-      }
+      if (engine === current) failed(error)
       throw error
     } finally {
       signal?.removeEventListener('abort', stop)
       cancelAnimationFrame(frame)
       searching = false
     }
+    if (bestmove && engine === current) worked()
     const analysis = { bestmove, candidates: candidates() }
     const cut = job.stopped || signal?.aborted
     if (engine === current) remember(key, cut ? lines.size : multipv, cut ? spent : movetime, analysis)

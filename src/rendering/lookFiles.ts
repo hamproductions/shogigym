@@ -9,6 +9,8 @@ export const tableOf = (stands: Stands) => (stands === 'none' ? 'strips' : stand
 
 export const LOOK = {
   pieces: `${base}pieces.json`,
+  lines: `${base}pieces-lines.json`,
+  one: `${base}pieces-one.json`,
   start: `${base}start.webp`,
   stand: `${base}stand.webp`,
   surface: `${base}surface.webp`,

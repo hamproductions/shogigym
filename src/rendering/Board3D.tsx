@@ -25,13 +25,24 @@ import { SNAPSHOT_EVENT, TABLE_FLIP_EVENT } from '@/utils/events'
 import { getSettings, loadBoardFont, playSound, subscribeSettings } from '@/appearance/settings'
 import { PIECE_CHAR } from '@/utils/shogi'
 import { nextTask } from '@/utils/nextTask'
+import { boardLabel } from './boardLabel'
 
 export type { Board3DProps, BoardArrow, StandZones, ZoneRect } from '@/rendering/board3d/types'
+
+const MOST_LOSSES = 3
+const LOSSES_WITHIN = 60000
+let losses: number[] = []
 
 // A dead GL context (lock screen, memory pressure) cannot be repaired in place, so rebuild the scene on a fresh renderer.
 export function Board3D(props: Board3DProps) {
   const [epoch, setEpoch] = useState(0)
-  return <Board3DScene key={epoch} {...props} onContextLost={() => setEpoch((n) => n + 1)} />
+  const onContextLost = () => {
+    const now = performance.now()
+    losses = [...losses.filter((at) => now - at < LOSSES_WITHIN), now]
+    if (losses.length > MOST_LOSSES) props.onFailed?.()
+    else setEpoch((n) => n + 1)
+  }
+  return <Board3DScene key={epoch} {...props} onContextLost={onContextLost} />
 }
 
 function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
@@ -487,6 +498,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     props.peek,
     props.peekFrom,
     props.checkSquare,
+    props.pointer,
     props.heat,
   ])
 
@@ -506,6 +518,8 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       minH="0"
       css={{ '& canvas': { display: 'block', touchAction: 'none' }, '&[aria-busy=true] canvas': { visibility: 'hidden' } }}
       aria-busy={!ready}
+      role="img"
+      aria-label={boardLabel(props.position, props.lastMove)}
     ></styled.div>
   )
 }

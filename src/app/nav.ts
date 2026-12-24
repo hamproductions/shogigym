@@ -1,5 +1,6 @@
 import type { IconName } from './icons'
 import type { Mode } from './types'
+import { savedRecord } from '@/utils/saved'
 
 export type SectionId = 'play' | 'learn' | 'practice' | 'games'
 export type Section = { id: SectionId; icon: IconName; modes: Mode[] }
@@ -16,11 +17,7 @@ const KEY = 'joseki-practice:section-modes:v1'
 export const sectionOf = (mode: Mode) => SECTIONS.find((section) => section.modes.includes(mode))!
 
 function visited(): Partial<Record<SectionId, Mode>> {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}')
-  } catch {
-    return {}
-  }
+  return savedRecord(KEY)
 }
 
 export function rememberSection(mode: Mode) {

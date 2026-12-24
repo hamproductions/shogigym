@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { reviewMove } from '@/utils/analysis'
-import { engineSupported, scoreToCp } from '@/utils/engine'
+import { engineSupported, scoreToCp, useEngineStatus } from '@/utils/engine'
 import { isBookMove, strip } from '@/utils/book'
 import { SUSPECT } from '@/utils/coach/moments'
 import { toSente } from '@/utils/notation'
@@ -26,6 +26,7 @@ type Options = {
 /** Rates every unrated move of the current game in the background, whichever tab is open. */
 export function useAutoRate({ enabled, sfens, moves, allSides, userSide, cursor, onScore }: Options): RatingProgress | null {
   const [state, setState] = useState<{ key: string; progress: RatingProgress } | null>(null)
+  const { epoch } = useEngineStatus()
   const movesKey = moves.join(' ')
   const key = `${sfens[0]}|${movesKey}|${allSides}|${userSide}`
   useEffect(() => {
@@ -74,6 +75,6 @@ export function useAutoRate({ enabled, sfens, moves, allSides, userSide, cursor,
     }
     // sfens/onScore are derived from the same inputs as `key`
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, key, cursor])
+  }, [enabled, key, cursor, epoch])
   return enabled && state?.key === key ? state.progress : null
 }

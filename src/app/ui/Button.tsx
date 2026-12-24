@@ -16,6 +16,7 @@ export function Button({ variant = 'secondary', size, on, className, type = 'but
       aria-pressed={on}
       data-variant={variant}
       className={cx('app-btn', className)}
+      css={{ '.app-settings &, .app-camera &': { _phone: { minH: '11' } } }}
       {...rest}
     />
   )

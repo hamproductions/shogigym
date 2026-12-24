@@ -38,7 +38,7 @@ export function EngineSettings({ compact = false }: { compact?: boolean }) {
         </Button>
         {open && (
           <Dialog label={t('settings.aiSettings')} w="min(560px, 100%)" onBackdrop={() => setOpen(false)}>
-            <DialogHeader title={t('settings.aiSettings')} closeLabel={t('app.close')} onClose={() => setOpen(false)} />
+            <DialogHeader title={t('settings.aiSettings')} closeLabel={t('robust.close')} onClose={() => setOpen(false)} />
             <AnalysisSearchSettings />
             <EngineFileSettings />
           </Dialog>

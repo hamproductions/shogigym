@@ -4,6 +4,7 @@ import { dialog } from 'styled-system/recipes'
 import type { JsxStyleProps } from 'styled-system/types'
 import { CloseButton, Dialog as ParkDialog } from '@/components/ui'
 import { cx } from './cx'
+import { InDialog } from './inDialog'
 import { Marks } from './SideMark'
 
 type DialogProps = JsxStyleProps & {
@@ -26,7 +27,7 @@ export function Dialog({ label, className, positionerClassName, role = 'dialog',
         }}
       >
         <ParkDialog.Content className={cx('app-dialog', className)} aria-label={label} {...styles}>
-          {children}
+          <InDialog value={true}>{children}</InDialog>
         </ParkDialog.Content>
       </ParkDialog.Positioner>
     </ParkDialog.Root>

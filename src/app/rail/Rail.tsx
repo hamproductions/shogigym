@@ -16,11 +16,13 @@ import { RailMenu } from './RailMenu'
 import { RailSeal, type RailTraining } from './RailSeal'
 import { SoundButton } from './SoundButton'
 import { RailButton, RailLabel, RailNav, RailSlot } from './rail.styles'
+import { InstallHelp } from './InstallHelp'
 import { useInstallApp } from './useInstallApp'
-import { useRailTools, type RailTool } from './useRailTools'
+import { ToolButton } from './ToolButton'
+import { ToolGroups } from './ToolGroups'
+import { useRailTools, type RailTool, type ToolGroup } from './useRailTools'
 
 const PHONE_TOOLS = 2
-const SCREEN_TOOLS = ['settings', 'hide', 'fullscreen']
 
 const prefetchSection = ({ id }: Section) =>
   id === 'practice' && void Promise.all([loadProblems(), loadTesujiDrills()]).catch((error) => console.warn('practice not loaded', error))
@@ -37,31 +39,12 @@ type RailProps = {
   onReport?: () => void
   onTrends?: () => void
   camera?: { on: boolean; toggle: () => void }
+  onGuide?: () => void
   snapshotName: string
   tools?: RailTool[]
   navigation?: boolean
   onBack?: () => void
   backLabel?: string
-}
-
-export function ToolButton({ tool, kind }: { tool: RailTool; kind?: 'bar' | 'menu' }) {
-  return (
-    <RailButton
-      kind={kind}
-      className="app-rail-btn"
-      data-tool={tool.id}
-      data-on={tool.on || undefined}
-      onClick={tool.run}
-      disabled={tool.disabled}
-      title={tool.title ?? tool.label}
-      aria-pressed={tool.pressed}
-    >
-      <Icon name={tool.icon} size={22} />
-      <RailLabel kind={kind} className={tool.labelClass}>
-        {tool.label}
-      </RailLabel>
-    </RailButton>
-  )
 }
 
 export function Rail({
@@ -76,6 +59,7 @@ export function Rail({
   onReport,
   onTrends,
   camera,
+  onGuide,
   snapshotName,
   tools,
   navigation = true,
@@ -89,6 +73,7 @@ export function Rail({
   const [menuAt, setMenuAt] = useState<HTMLElement | null>(null)
   const closeMenu = useCallback(() => setMenuAt(null), [])
   const defaults = useRailTools({
+    compact,
     view,
     settingsOpen,
     onSettings,
@@ -100,23 +85,19 @@ export function Rail({
     onReport,
     onTrends,
     camera,
+    onGuide,
   })
-  const own = tools?.filter((tool) => !SCREEN_TOOLS.includes(tool.id)) ?? []
+  const own = tools ?? []
   const inline = compact ? own.slice(0, PHONE_TOOLS) : own
-  const { settings, sound } = defaults
+  const { settings, groups } = defaults
   const extras: RailTool[] = navigation
     ? [
         { id: 'watch', icon: 'orbit', label: t('nav.watch'), title: t('modes.view.hint'), on: mode === 'view', run: () => onMode('view') },
         { id: 'taikyoku', icon: 'spar', label: t('palette.taikyoku'), run: () => void navigate('/taikyoku') },
       ]
     : []
-  const menu = [
-    ...own.slice(inline.length),
-    ...defaults.menu,
-    ...(tools?.filter((tool) => ['hide', 'fullscreen'].includes(tool.id) && !defaults.menu.some((other) => other.id === tool.id)) ?? []),
-    ...extras,
-    ...(compact ? [sound, settings] : []),
-  ]
+  const added: Partial<Record<ToolGroup['id'], RailTool[]>> = { first: own.slice(inline.length), other: extras }
+  const menu = groups.map((group) => ({ ...group, tools: [...group.tools, ...(added[group.id] ?? [])] })).filter((group) => group.tools.length > 0)
   const current = sectionOf(mode)
   const open = (section: Section) => {
     const next = section.id === current.id ? mode : modeFor(section)
@@ -124,7 +105,7 @@ export function Rail({
     onMode(next)
   }
   return (
-    <RailNav className="app-rail" aria-label={t('app.mode')}>
+    <RailNav className="app-rail" aria-label={t('access.menu')}>
       <RailSeal training={training} />
       {onBack && (
         <RailButton className="app-rail-btn" onClick={onBack} title={backLabel} aria-label={backLabel}>
@@ -142,6 +123,7 @@ export function Rail({
             onFocus={() => prefetchSection(section)}
             onClick={() => open(section)}
             aria-current={current.id === section.id ? 'page' : undefined}
+            aria-label={t(`nav.${section.id}`)}
             title={t(`nav.hint.${section.id}`)}
           >
             <Icon name={section.icon} size={22} />
@@ -163,6 +145,8 @@ export function Rail({
             setMenuAt((at) => (at ? null : anchor))
           }}
           aria-expanded={!!menuAt}
+          aria-haspopup="true"
+          aria-label={t('rail.more')}
           title={t('rail.more')}
         >
           <Icon name="more" size={22} />
@@ -173,20 +157,16 @@ export function Rail({
       {!compact && <ToolButton tool={settings} />}
       {menuAt && (
         <RailMenu anchor={menuAt} above={compact} close={closeMenu}>
-          {menu.map((tool) => (
-            <ToolButton key={tool.id} tool={tool} kind="menu" />
-          ))}
+          <ToolGroups groups={menu} />
         </RailMenu>
       )}
       {installation.help &&
         createPortal(
           <Dialog label={t('rail.install')} onBackdrop={installation.closeHelp}>
-            <DialogHeader title={t('rail.install')} closeLabel={t('settings.closeSettings')} onClose={installation.closeHelp} />
-            <styled.p mt="0" mx="0" mb="4">
-              {t('rail.installHelp')}
-            </styled.p>
+            <DialogHeader title={t('rail.install')} closeLabel={t('robust.close')} onClose={installation.closeHelp} />
+            <InstallHelp compact={compact} />
           </Dialog>,
-          document.body,
+          document.querySelector('.app-shell') ?? document.body,
         )}
     </RailNav>
   )

@@ -1,4 +1,4 @@
-import { isDefaultLook } from '@/appearance/defaultLook'
+import { hasReadyPieces, showsLines } from '@/appearance/defaultLook'
 import { NARROW, flatGeometry, framing, plainTable, standsFor } from '@/rendering/board3d/framing'
 import { LOOK, START_VIEW, TABLE_VIEW, tableOf } from '@/rendering/lookFiles'
 import { FLAT_SCREEN, PHONE_SCREEN, SHORT_SCREEN, TOUCH_SCREEN } from '@/utils/screens'
@@ -34,7 +34,7 @@ function shell(evalBar: boolean) {
   const prefs = read('joseki-practice:panel:v1')
   const floating = prefs.side !== true && width >= 1100 && standsFor(width - 88, height - 16, plainTable(matches(TOUCH_SCREEN))).stands === 'sides'
   const wanted = prefs.width ?? Math.round(Math.min(400, Math.max(330, width * 0.26)))
-  const panel = floating || prefs.hidden ? 0 : short ? Math.min(wanted, width * 0.34) : wanted
+  const panel = floating || prefs.hidden ? 0 : short ? Math.min(wanted, Math.max(width * 0.34, Math.min(232, width * 0.4))) : wanted
   const left = rail + gutter + (evalBar ? EVAL_BAR : 0)
   return { nav: 0, rail, panel, box: [left, gutter, width - panel - gutter - left, height - 2 * gutter] satisfies Box }
 }
@@ -42,14 +42,13 @@ function shell(evalBar: boolean) {
 const image = (href: string, x: number, y: number, width: number, height: number) =>
   `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`
 
-function drawing([, , width, height]: Box, flat: boolean, start: boolean) {
+function drawing([, , width, height]: Box, flat: boolean, start: boolean, lines: boolean) {
   const compact = matches(TOUCH_SCREEN)
   const table = plainTable(compact)
   const { stands, depth } = standsFor(width, height, table, flat && start)
   const g = flatGeometry(stands, table, depth, U)
-  const pieces = start
-    ? image(LOOK.start, g.ox - (START_VIEW.width * U) / 2, g.oy - (START_VIEW.height * U) / 2, START_VIEW.width * U, START_VIEW.height * U)
-    : ''
+  const pieces =
+    start && !lines ? image(LOOK.start, g.ox - (START_VIEW.width * U) / 2, g.oy - (START_VIEW.height * U) / 2, START_VIEW.width * U, START_VIEW.height * U) : ''
   if (flat) {
     const pad = width < NARROW ? 3 : 8
     const strips = stands === 'none' ? [] : [g.stands.top, g.stands.bottom]
@@ -82,7 +81,7 @@ function draw() {
     (panel ? part(__BOOT_CLASSES__.panel, `width:${panel}px`) : '') +
     (nav ? part(__BOOT_CLASSES__.nav, `height:${nav}px`) : '')
   const flat = environment === 'flat'
-  if (!isDefaultLook(settings) || !(flat || environment === 'traditional')) {
+  if (!hasReadyPieces(settings) || !(flat || environment === 'traditional')) {
     target.innerHTML = frame
     return
   }
@@ -90,10 +89,10 @@ function draw() {
   const known = saved.screen === screenKey() && (!here || saved.path === here) ? saved.box : null
   const start = (first && (!here || here === '/play')) || (saved.start === true && saved.path === here)
   const box = known ?? guess
-  const { view, art } = drawing(box, flat, start)
+  const { view, art } = drawing(box, flat, start, showsLines(settings))
   target.innerHTML = `${frame}<svg viewBox="${view.join(' ')}" width="${box[2]}" height="${box[3]}" style="position:fixed;left:${box[0]}px;top:${box[1]}px;z-index:1;pointer-events:none">${art}</svg>`
   const preload = document.createElement('link')
-  Object.assign(preload, { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: LOOK.pieces })
+  Object.assign(preload, { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: showsLines(settings) ? LOOK.lines : LOOK.pieces })
   document.head.append(preload)
 }
 

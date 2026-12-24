@@ -4,8 +4,9 @@ import { useEngineSupported } from '@/utils/engine'
 import type { Course } from '@/utils/model'
 import { applyUsi, colorSide, engineReady, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
 import { courseNodes } from '@/utils/book'
+import { isRoom } from '@/appearance/rooms'
 import { audioContext, getSettings, useSettings } from '@/appearance/settings'
-import { addPath, emptyTree, isMainLine, mainContinuation, nodeAt, type Tree } from '@/app/tree'
+import { addPath, emptyTree, isMainLine, mainContinuation, nodeAt, promote, type Tree } from '@/app/tree'
 import { isGameMode, type Game, type Mode, type Preview } from '@/app/types'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { SourceDiagram } from '@/utils/curriculum'
@@ -16,10 +17,22 @@ export type SourceMarks = {
   at: string
   arrows: BoardArrow[]
   heat: { square: Square; color: number; opacity: number; label?: string; badge?: string }[]
+  castles?: { squares: Square[]; color: string; label: string }[]
   illustration?: Pick<SourceDiagram, 'crop' | 'pieces'>
 }
 
-export type Trial = { base: string; sfens: string[]; moves: string[]; onSquare: (square: Square, from?: Square | PieceType) => void }
+export type Trial = {
+  base: string
+  sfens: string[]
+  moves: string[]
+  onSquare: (square: Square, from?: Square | PieceType) => void
+  /** What the task says about a square, for people who do not see its marks. */
+  describe?: (square: Square) => string | undefined
+  /** False for a square where a press does nothing. */
+  takes?: (square: Square) => boolean
+  /** Pieces are picked up and let go as in a game. */
+  free?: boolean
+}
 
 export function useBoardSession() {
   const settings = useSettings()
@@ -51,7 +64,7 @@ export function useBoardSession() {
     return out
   }, [game])
   const previewSfens = useMemo(() => {
-    if (!preview) return null
+    if (!preview || !sfens[preview.base]) return null
     const out = [sfens[preview.base]]
     for (const usi of preview.moves) {
       const next = applyUsi(out.at(-1)!, usi)
@@ -68,7 +81,7 @@ export function useBoardSession() {
   const userSideRef = useLatest(userSide)
 
   const liveSfen = sfens[cursor]
-  const trial = mode === 'lesson' && !preview && trialSet?.base === liveSfen ? trialSet : null
+  const trial = (mode === 'lesson' || mode === 'tesuji' || mode === 'drill' || mode === 'spar') && !preview && trialSet?.base === liveSfen ? trialSet : null
   const tried = trial?.moves.length ? trial : null
   const sfen = trial ? trial.sfens.at(-1)! : preview && previewSfens ? previewSfens[Math.min(preview.step, previewSfens.length - 1)] : liveSfen
   const position = useMemo(() => positionOf(sfen), [sfen])
@@ -117,7 +130,8 @@ export function useBoardSession() {
   const [treeSource, setTreeSource] = useState({ game, mode })
   if (treeSource.game !== game || treeSource.mode !== mode) {
     setTreeSource({ game, mode })
-    if (isGameMode(mode) || mode === 'view') setTree((t) => addPath(t, game.moves))
+    if (mode === 'spar') setTree((t) => promote(addPath(t, game.moves), game.moves))
+    else if (isGameMode(mode) || mode === 'view') setTree((t) => addPath(t, game.moves))
   }
 
   useEffect(() => {
@@ -138,7 +152,7 @@ export function useBoardSession() {
         const environment = getSettings().environment
         setSelection((s) => (s && (!(s.from instanceof Square) || after.board.at(s.from)?.color === s.color) ? s : null))
         setPeekFrom((p) => (p && after.board.at(p) ? p : null))
-        if (from === cursor && (environment === 'traditional' || environment === 'casual')) setLanding(next)
+        if (from === cursor && isRoom(environment)) setLanding(next)
       } else {
         setSelection(null)
         setPeekFrom(null)
@@ -148,7 +162,7 @@ export function useBoardSession() {
         return
       }
       if (from === cursor && getSettings().environment === 'battlefield') setLanding(next)
-      if (from === cursor && modeRef.current === 'tsume' && ['traditional', 'casual'].includes(getSettings().environment)) setLanding(next)
+      if (from === cursor && modeRef.current === 'tsume' && isRoom(getSettings().environment)) setLanding(next)
       if (getSettings().sound && navigator.userActivation?.isActive !== false) {
         try {
           audioContext()

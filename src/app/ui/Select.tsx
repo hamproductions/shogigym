@@ -40,6 +40,7 @@ export function Select({ value, onChange, label, options = [], groups = [], clas
       positioning={{ strategy: 'fixed', sameWidth: false }}
       onValueChange={({ value: next }) => next[0] !== undefined && onChange(decode(next[0]))}
       className={className}
+      css={{ '.app-settings &, .app-camera &': { _phone: { '& [data-part=trigger]': { minH: '11' } } } }}
     >
       <ParkSelect.Control>
         <ParkSelect.Trigger aria-label={label}>

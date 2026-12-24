@@ -27,7 +27,7 @@ export function Palette({ commands, onClose }: { commands: (q: string) => Comman
       <Dialog.Backdrop />
       <Dialog.Positioner alignItems="flex-start" px="4" pb="4" pt="12vh" _tight={{ px: '3', pb: '3' }}>
         <Dialog.Content
-          aria-label={t('palette.commandPalette')}
+          aria-label={t('menus.search.title')}
           w="min(600px, 100%)"
           maxH="64vh"
           display="flex"
@@ -39,7 +39,8 @@ export function Palette({ commands, onClose }: { commands: (q: string) => Comman
           <styled.input
             ref={input}
             value={query}
-            placeholder={t('palette.searchLinesTypeAMove')}
+            aria-label={t('menus.search.placeholder')}
+            placeholder={t('menus.search.placeholder')}
             onChange={(e) => {
               setQuery(e.target.value)
               setIndex(0)
@@ -67,6 +68,7 @@ export function Palette({ commands, onClose }: { commands: (q: string) => Comman
                   display="flex"
                   justifyContent="space-between"
                   gap="4"
+                  _phone={{ flexDirection: 'column', gap: '0.5' }}
                   w="100%"
                   py="2.5"
                   px="3"
@@ -89,7 +91,7 @@ export function Palette({ commands, onClose }: { commands: (q: string) => Comman
             ))}
             {items.length === 0 && (
               <styled.li color="fg.muted" fontSize="sm" p="3">
-                {t('palette.noMatchTryALine')}
+                {t('menus.search.none')}
               </styled.li>
             )}
           </styled.ul>

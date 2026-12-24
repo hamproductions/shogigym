@@ -1,17 +1,25 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, PieceType, Square } from 'tsshogi'
 import { colorSide, legalTargets, promotionOptions } from '@/utils/shogi'
 import { sideMark } from '@/utils/notation'
-import { sees } from '@/app/pieces'
 import type { LessonMode } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
 import type { Mistakes } from './useMistake'
+import { whyNot } from './whyNot'
 
-type BoardInputDeps = { mistakes: Mistakes; commit: (usi: string) => void; lessonMode: LessonMode; halted: boolean; setNudge: (text: string) => void }
+type BoardInputDeps = {
+  mistakes: Mistakes
+  commit: (usi: string) => void
+  lessonMode: LessonMode
+  halted: boolean
+  counting: boolean
+  setNudge: (text: string | null) => void
+}
 
-export function useBoardInput(session: BoardSession, { mistakes, commit, lessonMode, halted, setNudge }: BoardInputDeps) {
-  const { t } = useTranslation()
+export function useBoardInput(session: BoardSession, { mistakes, commit, lessonMode, halted, counting, setNudge }: BoardInputDeps) {
+  const { t, i18n } = useTranslation()
+  const refused = useRef('')
   const {
     mode,
     course,
@@ -46,31 +54,45 @@ export function useBoardInput(session: BoardSession, { mistakes, commit, lessonM
     if (mistakes.mistake && !preview) mistakes.setMistake(null)
   }
 
+  /** Says why the piece cannot go there. In a lesson it stays in the hand, and the same square tapped twice lets go. */
+  const refuse = (from: Square | PieceType, to: Square) => {
+    refused.current = mode === 'lesson' ? to.usi : ''
+    if (mode !== 'lesson') setSelection(null)
+    setNudge(whyNot(t, i18n.language, position, sfen, from, to))
+  }
+
   const attempt = (from: Square | PieceType, to: Square) => {
     const options = promotionOptions(position, from, to)
-    if (options.length === 0) return setSelection(null)
+    if (options.length === 0) {
+      if (from instanceof Square && from.equals(to)) return setSelection(null)
+      return refuse(from, to)
+    }
     if (options.length === 1) return commit(options[0].usi)
     setPromotion(options)
+  }
+
+  /** With the control map on, a tap only counts a square. Dragging a piece still plays it. */
+  const count = (square: Square) => {
+    const reaches =
+      canMove && peekFrom && position.board.at(peekFrom)?.color === position.color && legalTargets(position, peekFrom).some((to) => to.equals(square))
+    if (reaches) setNudge(t('menus.closeToPlay'))
+    setSelection(null)
+    setPeekFrom(peekFrom?.equals(square) ? null : square)
   }
 
   const onSquare = (square: Square) => {
     if (visualMoving) return
     if (trial) return trial.onSquare(square)
     setPlaying(false)
+    setNudge(null)
     if (preview) return setPreview(null)
     if (!atEnd && (mode === 'tsume' || mode === 'drill')) return
+    if (counting) return count(square)
     if (selection && targets.some((sq) => sq.equals(square))) return attempt(selection.from, square)
     const piece = position.board.at(square)
-    if (
-      selection?.from instanceof Square &&
-      piece?.color !== selection.color &&
-      !waiting(selection.color) &&
-      sees(sfen, selection.from).some((sq) => sq.equals(square))
-    ) {
-      setSelection(null)
-      setNudge(position.board.at(selection.from)?.type === PieceType.KING ? t('app.yourKingCannotGoThere') : t('app.thatMoveWouldLeaveYour'))
-      return
-    }
+    const again = refused.current === square.usi
+    refused.current = ''
+    if (selection && canMove && !again && selection.color === position.color && piece?.color !== selection.color) return refuse(selection.from, square)
     if (picking) return setPeekFrom(piece && !(peekFrom && peekFrom.equals(square)) ? square : null)
     if (selection?.from instanceof Square && selection.from.equals(square)) return setSelection(null)
     if (piece && piece.color === position.color && canMove) {
@@ -91,6 +113,7 @@ export function useBoardInput(session: BoardSession, { mistakes, commit, lessonM
     if (visualMoving || trial) return
     if (preview) return setPreview(null)
     if (picking) return
+    if (counting) return setNudge(t('menus.closeToPlay'))
     if (waiting(color)) {
       setPlaying(false)
       if (atEnd && selection && !(selection.from instanceof Square) && selection.from === type) return setSelection(null)

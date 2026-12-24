@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box } from 'styled-system/jsx'
 import type { Level } from '@/app/types'
-import { setSettings, useSettings } from '@/appearance/settings'
+import { useSettings } from '@/appearance/settings'
 import { mainStrategies } from '@/data/strategies'
+import { chooseOpening } from '@/features/path/openingChoice'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { Segmented } from '@/app/ui/Segmented'
 import { Select } from '@/app/ui/Select'
@@ -60,7 +61,7 @@ export function WelcomeDialog({ level, onPreviewLevel, onTrain, onLearnRules, on
             label={t('welcome.yourOpening')}
             value={mainStrategy}
             options={mainStrategies().map((strategy) => ({ value: strategy.id, label: lang === 'ja' ? strategy.ja : strategy.en }))}
-            onChange={(id) => setSettings({ mainStrategy: id })}
+            onChange={chooseOpening}
           />
         </Box>
       )}

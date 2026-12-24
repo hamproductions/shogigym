@@ -10,7 +10,8 @@ import { useSvgBoard } from '@/app/hooks/useSvgBoard'
 import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { SPRITE_BOX, spriteKey } from './sprites'
 import { UnderMarks, OverMarks } from './flatMarks'
-import { BOARD_TONE } from './koma'
+import { boardLabel } from './boardLabel'
+import { BOARD_TONE, faceText } from './koma'
 import { SQ_D } from '@/rendering/board3d/dimensions'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
@@ -89,7 +90,6 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
   const cell = (sq: Square, fill: string, opacity: number, key: string) => (
     <rect key={key} x={x0 + col(sq.file) * t.cw} y={y0 + row(sq.rank) * t.ch} width={t.cw} height={t.ch} fill={fill} opacity={opacity} pointerEvents="none" />
   )
-  const glyph = (type: PieceType, color: Color) => (type === PieceType.KING ? (color === Color.BLACK ? '玉' : '王') : PIECE_CHAR[type])
   const onBoard = (event: React.MouseEvent<SVGRectElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()
     const c = Math.floor(((event.clientX - rect.left) / rect.width) * 9)
@@ -187,7 +187,6 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
   const previous = useRef<ImmutablePosition | null>(null)
   useLayoutEffect(() => {
     const svg = svgRef.current
-    svg?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     const prev = previous.current
     previous.current = position
     const stepped = prev && lastMove ? steppedMove(prev, position, lastMove) : null
@@ -279,7 +278,7 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
         viewBox={`0 0 ${width} ${height}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
-        aria-label={i18n.t('board.shogiBoard')}
+        aria-label={boardLabel(position, lastMove)}
       >
         <rect width={width} height={height} fill={t.bg} />
         {customBoard && baked && <image href={baked.surface} width={width} height={height} preserveAspectRatio="none" />}
@@ -330,7 +329,7 @@ export function Board2D({ style, ...props }: Board3DProps & { style: FlatStyle }
         {position.board.listNonEmptySquares().map((sq) => {
           const piece = position.board.at(sq)!
           const up = (piece.color === Color.BLACK) !== flipped
-          const text = glyph(piece.type, piece.color)
+          const text = faceText(piece.type, piece.color, 'one')
           return (
             <g key={sq.usi} transform={`translate(${cx(sq)} ${cy(sq)})${up ? '' : ' rotate(180)'}`} pointerEvents="none">
               <g data-sq={sq.usi}>

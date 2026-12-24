@@ -1,33 +1,43 @@
 import type { PieceSet } from './pieceSets'
 import { DEFAULT_LOOK } from './defaultLook'
+import { HELP_CODES, withPlain } from './pieceHelp'
+import { noteBoardFailure, shownEnvironment } from './boardFallback'
 import { FLAT_SCREEN } from '@/utils/screens'
 import { applyTheme, type Theme } from '@/utils/theme'
 import i18n, { navigatorLang, SETTINGS_KEY } from '@/utils/i18n'
 import { useSyncExternalStore } from 'react'
 import { playBattlefieldSound, type BattlefieldActor } from './battlefieldSound'
+import { whenSettled } from '@/utils/settled'
+import { ROOMS } from './rooms'
 
 export type PieceStyle = 'two' | 'one'
 export type PieceGuide = 'none' | 'movement' | 'dots' | 'lines'
+export type MoveHelp = 'new' | 'on' | 'never'
 export type PieceColor = 'natural' | 'light' | 'dark' | 'mahogany'
 export type PieceFont = 'mincho' | 'kaisho' | 'gyosho' | 'antique'
 export type PieceFinish = 'insatsu' | 'oshi' | 'molded' | 'kaki' | 'hori' | 'fukabori' | 'horiume' | 'moriage'
 export type PieceMaterial = 'satsuma' | 'mikura' | 'sham' | 'tsubaki' | 'maki' | 'maple' | 'plastic' | 'glass' | 'frostedGlass'
 export type PieceGrain = 'itame' | 'masame' | 'root' | 'tiger' | 'lightning'
-export type Environment = 'battlefield' | 'traditional' | 'casual' | 'flat' | 'diagram' | 'broadcast'
+const ENVIRONMENTS = ['battlefield', ...ROOMS, 'flat', 'diagram', 'broadcast'] as const
+export type Environment = (typeof ENVIRONMENTS)[number]
 export type BoardStyle = 'kaya' | 'shin-kaya' | 'dark' | 'sunfish-light' | 'sunfish-warm' | 'sunfish-resin' | 'sunfish-dark'
 export type TimeControl = 'none' | '10s' | '3m' | '10m' | '10m30s' | '30m60s' | '5m5s'
 const AI_STRENGTHS = ['first', 'novice', 'learner', 'beginner', 'club', 'strong', 'max'] as const
 export type AiStrength = (typeof AI_STRENGTHS)[number]
 export type SparCoach = 'live' | 'after'
 export type Lang = 'en' | 'ja'
-export type EngineKind = 'yaneuraou' | 'nnue' | 'fairy' | 'tsuyoura-mini' | 'tsuyoura-micro' | 'suisho5' | 'tanuki-hao' | 'tanuki-li' | 'aobannue'
+const ENGINE_KINDS = ['yaneuraou', 'nnue', 'fairy', 'tsuyoura-mini', 'tsuyoura-micro', 'suisho5', 'tanuki-hao', 'tanuki-li', 'aobannue'] as const
+export type EngineKind = (typeof ENGINE_KINDS)[number]
 
 export type Settings = {
   sound: boolean
   voice: boolean
+  readMoves: boolean
   volume: number
   pieceStyle: PieceStyle
   pieceGuide: PieceGuide
+  plainPieces: string
+  moveHelp: MoveHelp
   pieceFont: PieceFont
   pieceSet: PieceSet
   pieceFinish: PieceFinish
@@ -61,7 +71,7 @@ export type Settings = {
 }
 
 export type PieceAppearance = Partial<
-  Pick<Settings, 'pieceSet' | 'pieceFont' | 'pieceStyle' | 'pieceGuide' | 'pieceMaterial' | 'pieceGrain' | 'pieceFinish' | 'pieceColor'>
+  Pick<Settings, 'pieceSet' | 'pieceFont' | 'pieceStyle' | 'pieceGuide' | 'plainPieces' | 'pieceMaterial' | 'pieceGrain' | 'pieceFinish' | 'pieceColor'>
 >
 
 const KEY = SETTINGS_KEY
@@ -79,8 +89,11 @@ const ENGINE_REVISION = 11
 const DEFAULTS: Settings = {
   sound: true,
   voice: true,
+  readMoves: false,
   volume: 0.6,
   ...DEFAULT_LOOK,
+  plainPieces: '',
+  moveHelp: 'new',
   coordinateMode: 'auto',
   environment: defaultEnvironment(),
   thinkMs: 1500,
@@ -108,6 +121,14 @@ const DEFAULTS: Settings = {
 
 export const SERVER_SETTINGS: Settings = { ...DEFAULTS, lang: 'ja', environment: 'traditional' }
 
+const ENGINE_FIELDS = ['engine', 'engineAnalysis', 'enginePlaying', 'engineSente', 'engineGote'] as const
+
+function dropUnknown(saved: Record<string, unknown>) {
+  for (const [name, fallback] of Object.entries(DEFAULTS)) if (fallback !== null && typeof saved[name] !== typeof fallback) delete saved[name]
+  if (!ENVIRONMENTS.some((environment) => environment === saved.environment)) delete saved.environment
+  for (const name of ENGINE_FIELDS) if (!ENGINE_KINDS.some((kind) => kind === saved[name])) delete saved[name]
+}
+
 function read(): Settings {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}')
@@ -117,33 +138,56 @@ function read(): Settings {
     if (saved.pieceSet === 'sunfish_gothic_dark') Object.assign(saved, { pieceSet: 'sunfish_gothic', pieceColor: saved.pieceColor ?? 'dark' })
     if (saved.pieceFinish === 'insatsu') saved.pieceFinish = 'oshi'
     if (saved.pieceFinish === 'molded' || saved.pieceFinish === 'fukabori') saved.pieceFinish = 'hori'
-    if (saved.engineRevision !== ENGINE_REVISION)
-      for (const key of ['engine', 'engineAnalysis', 'enginePlaying', 'engineSente', 'engineGote']) if (saved[key] === 'yaneuraou') delete saved[key]
-    if (!AI_STRENGTHS.includes(saved.opponent)) saved.opponent = Object.keys(saved).length ? 'beginner' : DEFAULTS.opponent
+    if (saved.engineRevision !== ENGINE_REVISION) for (const key of ENGINE_FIELDS) if (saved[key] === 'yaneuraou') delete saved[key]
+    if (!AI_STRENGTHS.includes(saved.opponent)) saved.opponent = saved.opponent ? 'beginner' : DEFAULTS.opponent
+    dropUnknown(saved)
     return { ...DEFAULTS, ...saved, engineRevision: ENGINE_REVISION }
   } catch {
     return DEFAULTS
   }
 }
 
-let current = typeof window === 'undefined' ? SERVER_SETTINGS : read()
+let chosen = typeof window === 'undefined' ? SERVER_SETTINGS : read()
+let current = chosen
+let linesHidden = false
+const ALL_PLAIN = withPlain([...HELP_CODES])
+const shown = (): Settings => ({ ...chosen, environment: shownEnvironment(chosen), ...(linesHidden && { plainPieces: ALL_PLAIN }) })
 void i18n.changeLanguage(current.lang)
 applyTheme(current.theme)
 const listeners = new Set<() => void>()
 
 export function setSettings(patch: Partial<Settings>) {
-  current = { ...current, ...patch }
+  chosen = { ...chosen, ...patch }
+  current = shown()
   if (patch.lang && patch.lang !== i18n.language) void i18n.changeLanguage(patch.lang)
   if (patch.theme) applyTheme(patch.theme)
   try {
-    localStorage.setItem(KEY, JSON.stringify(current))
+    localStorage.setItem(KEY, JSON.stringify(chosen))
   } catch (error) {
     console.warn('settings not persisted', error)
   }
   listeners.forEach((l) => l())
 }
 
+export function boardFailed() {
+  noteBoardFailure(current.environment)
+  current = shown()
+  listeners.forEach((l) => l())
+}
+
+/** For questions about the moves of a piece: nothing is saved, the pieces are only drawn plain. */
+export function hideMoveLines(hidden: boolean) {
+  if (linesHidden === hidden) return
+  linesHidden = hidden
+  if (chosen.pieceGuide === 'none') return
+  current = shown()
+  listeners.forEach((l) => l())
+}
+
 export const getSettings = () => current
+
+/** What the learner chose, also while a question hides the lines. */
+export const chosenSettings = () => chosen
 
 export const sideEngine = (side: 'sente' | 'gote', settings = current) => (side === 'sente' ? settings.engineSente : settings.engineGote) ?? settings.engine
 
@@ -164,6 +208,8 @@ export function useSettings() {
     () => SERVER_SETTINGS,
   )
 }
+
+export const useChosenSettings = () => useSyncExternalStore(subscribeSettings, chosenSettings, () => SERVER_SETTINGS)
 
 export type SparGame = Pick<Settings, 'opponent' | 'timeControl' | 'aiStrategy'> & { coach: SparCoach }
 
@@ -261,7 +307,15 @@ export function audioContext() {
 let clack: typeof import('./clack') | null = null
 let clackLoad: Promise<void> | null = null
 
+function wakeAudioProcess() {
+  if (!audio && current.sound) void navigator.mediaDevices?.enumerateDevices().catch(() => undefined)
+}
+
 export function loadSounds() {
+  if (!clackLoad) {
+    whenSettled(wakeAudioProcess)
+    document.addEventListener('pointerdown', wakeAudioProcess, { once: true, capture: true })
+  }
   clackLoad ??= import('./clack').then(
     (module) => {
       clack = module

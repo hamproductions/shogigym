@@ -2,14 +2,20 @@ import { useTranslation } from 'react-i18next'
 import { LABELS } from '@/utils/analysis'
 import { moveText } from '@/utils/shogi'
 import { useSession } from '@/app/hooks/session'
+import { cx } from '@/app/ui/cx'
 import { FlipMarks, Marks } from '@/app/ui/SideMark'
 import { mistakeHeadline, mistakeIsBad, mistakeSeal, type ShownMistake } from '@/utils/mistake'
 import { mainLine, promote } from '@/app/tree'
 import { isGameMode, type Preview } from '@/app/types'
+import { css } from 'styled-system/css'
 import { styled } from 'styled-system/jsx'
 import { BannerAction, banner, bannerSeal, bannerText } from './stage.styles'
 
 const BranchTip = styled('strong', { base: { fontWeight: 'bold', color: 'highlight', _narrow: { display: 'none' } } })
+
+const besideOpenPanel = css({ _compact: { '.app-shell[data-focus] &': { display: 'none' } } })
+
+const endsSentence = (text: string) => /[.。!?！？]$/.test(text.trim())
 
 function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; preview: Preview; onBack: () => void }) {
   const { t } = useTranslation()
@@ -19,9 +25,11 @@ function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; pr
     if (preview.step >= preview.moves.length) setPreview({ ...preview, step: 1 })
     setPlaying(true)
   }
+  const headline = mistakeHeadline(moveText(sfens[mistake.base], mistake.usi), mistake)
+  const tactic = mode === 'tesuji'
   return (
-    <div className={banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' })} data-banner="" role="status">
-      <span className={bannerSeal({ tone: 'mistake' })}>{mistakeSeal(mistake)}</span>
+    <div className={cx(banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' }), tactic && besideOpenPanel)} data-banner="" role="status">
+      {mode !== 'drill' && <span className={bannerSeal({ tone: 'mistake' })}>{tactic ? t('tactics.notQuite') : mistakeSeal(mistake)}</span>}
       {mode === 'drill' && (
         <span className={bannerText({ fit: 'short' })}>
           {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
@@ -31,8 +39,8 @@ function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; pr
       {mode === 'tsume' && <span className={bannerText({ fit: 'short' })}>{t('app.notMate')}</span>}
       {mode === 'lesson' && <span className={bannerText({ fit: 'short' })}>{mistake.verdict ? LABELS[mistake.verdict.label].text : t('app.mistake')}</span>}
       <span className={bannerText({ fit: 'hide' })}>
-        <FlipMarks flipped={flipped}>{mistakeHeadline(moveText(sfens[mistake.base], mistake.usi), mistake)}</FlipMarks>
-        {t('app.headlineEnd')}
+        <FlipMarks flipped={flipped}>{headline}</FlipMarks>
+        {endsSentence(headline) ? ' ' : t('app.headlineEnd')}
         {playing ? t('app.watchWhatFollows') : preview.step < preview.moves.length ? t('app.paused') : t('app.thatIsHowItContinues')}
       </span>
       <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={replay}>
@@ -102,6 +110,25 @@ function BranchBanner() {
   )
 }
 
+const inBand = css(banner.raw(), { _compact: { top: '0.5', py: '0' }, _narrow: { py: '0', overflowX: 'visible' } })
+
+function EarlierMove({ playOn }: { playOn: boolean }) {
+  const { t } = useTranslation()
+  const { cursor, nav, userTurn } = useSession()
+  const place = cursor ? 'move' : 'start'
+  const text = playOn && userTurn ? place : playOn && cursor ? 'theirs' : `${place}Only`
+  return (
+    <div className={inBand} data-banner="" role="status">
+      <styled.span className={bannerText()} pl="1.5" css={{ _narrow: { whiteSpace: 'normal', lineHeight: 'tight', fontSize: 'xs' } }}>
+        {t(`playing.back.${text}`, { cursor })}
+      </styled.span>
+      <BannerAction size="sm" position="relative" _before={{ content: '""', position: 'absolute', inset: '-8px 0' }} onClick={nav.last}>
+        {t('app.goToTheLastMove')}
+      </BannerAction>
+    </div>
+  )
+}
+
 function ReviewBanner() {
   const { t } = useTranslation()
   const { mode, playing, setPlaying, cursor, game, setCursor } = useSession()
@@ -114,7 +141,7 @@ function ReviewBanner() {
         ) : (
           <>
             {t('app.moveOf2', { cursor, movesCount: game.moves.length })}{' '}
-            <BranchTip>{isGameMode(mode) || mode === 'view' ? t('app.playADifferentMoveTo') : t('app.aMoveHereReplacesWhat')}</BranchTip>
+            {mode !== 'tsume' && <BranchTip>{isGameMode(mode) || mode === 'view' ? t('app.playADifferentMoveTo') : t('app.aMoveHereReplacesWhat')}</BranchTip>}
           </>
         )}
       </span>
@@ -125,10 +152,11 @@ function ReviewBanner() {
   )
 }
 
-export function BoardBanners({ mistake, onBack }: { mistake: ShownMistake | null; onBack: () => void }) {
+export function BoardBanners({ mistake, onBack, playOn }: { mistake: ShownMistake | null; onBack: () => void; playOn: boolean }) {
   const { mode, preview, onVariation, playing, atEnd } = useSession()
   if (preview) return mistake ? <MistakeBanner mistake={mistake} preview={preview} onBack={onBack} /> : <PreviewBanner preview={preview} />
+  if (mode === 'spar') return atEnd ? null : <EarlierMove playOn={playOn} />
   if (onVariation) return <BranchBanner />
-  if (!atEnd || (playing && mode !== 'view' && mode !== 'spar')) return <ReviewBanner />
+  if (!atEnd || (playing && mode !== 'view')) return <ReviewBanner />
   return null
 }

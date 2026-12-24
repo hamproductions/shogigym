@@ -5,6 +5,7 @@ import { colorSide, legalTargets, PIECE_CHAR, positionOf, samePosition, type Sid
 import { orderCorners, type Point } from './geometry'
 import { PHONE_SOURCE, receivePhone, type PhoneLink } from './phone'
 import { classify, preloadClassifier } from './classifier'
+import { readStored, writeStored, type Stored } from './store'
 import {
   buildSampler,
   cellDiffs,
@@ -33,7 +34,6 @@ import {
   type Sampler,
 } from './vision'
 
-const KEY = 'joseki-practice:camera:v1'
 const WIDTH = 640
 const STILL = 2
 const CONFIRM = 2
@@ -111,25 +111,6 @@ export type CameraStatus =
   | { kind: 'searching' }
   | { kind: 'drop'; to: Square; types: PieceType[] }
 
-type Stored = { deviceId?: string; calibrations: Record<string, Calibration> }
-
-function readStored(): Stored {
-  try {
-    const value = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    return { deviceId: value.deviceId, calibrations: value.calibrations ?? {} }
-  } catch {
-    return { calibrations: {} }
-  }
-}
-
-function writeStored(value: Stored) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(value))
-  } catch {
-    return
-  }
-}
-
 const statusKey = (s: CameraStatus) => JSON.stringify(s, (_, v) => (v instanceof Square ? v.usi : v))
 
 type CameraDeps = {
@@ -203,16 +184,18 @@ export function useCamera(deps: CameraDeps) {
   }, [open])
 
   const [phone, setPhone] = useState<{ stream: MediaStream | null; link: PhoneLink }>({ stream: null, link: 'waiting' })
+  const wantsPhone = stored.deviceId === PHONE_SOURCE
   useEffect(() => {
-    if (!open || file) return
-    return receivePhone(
-      (media) => {
-        setPhone((p) => ({ ...p, stream: media }))
-        if (media) update((s) => (s.deviceId === PHONE_SOURCE ? s : { ...s, deviceId: PHONE_SOURCE }))
-      },
+    if (!open || file || !wantsPhone) return
+    const stop = receivePhone(
+      (media) => setPhone((p) => ({ ...p, stream: media })),
       (link) => setPhone((p) => ({ ...p, link })),
     )
-  }, [open, file, update])
+    return () => {
+      stop()
+      setPhone({ stream: null, link: 'waiting' })
+    }
+  }, [open, file, wantsPhone])
 
   useEffect(() => {
     if (!open || file || stored.deviceId !== PHONE_SOURCE) return

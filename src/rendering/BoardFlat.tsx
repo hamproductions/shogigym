@@ -9,6 +9,7 @@ import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { useDecoded } from '@/app/hooks/useDecoded'
 import { useSvgBoard } from '@/app/hooks/useSvgBoard'
 import { SPRITE_BOX, spriteKey } from './sprites'
+import { boardLabel } from './boardLabel'
 import { CH, KANJI_NUM, Koma, PAD, U } from './flatBoard'
 import { MARGIN, setBoardDims, sideStandsFit, stripDepth, tableNow } from '@/rendering/board3d/dimensions'
 import { flatGeometry } from '@/rendering/board3d/framing'
@@ -110,6 +111,10 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
   const loading = baking || !baked
   const { onReady } = props
   useEffect(() => onReady?.(!loading || !!error), [loading, error, onReady])
+  const failed = useLatest(props.onFailed)
+  useEffect(() => {
+    if (error) failed.current?.()
+  }, [error, failed])
   const gx = g.bx + margin
   const gy = g.by + margin
   const col = (file: number) => (flipped ? file - 1 : 9 - file)
@@ -158,7 +163,6 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
   }, [box.w, box.h, roomForPanels, g.portrait, !!props.onZones, !baked])
   const previous = useRef<ImmutablePosition | null>(null)
   useLayoutEffect(() => {
-    svgRef.current?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
     const prev = previous.current
     previous.current = position
     if (!prev || prev.sfen === position.sfen || !lastMove) return
@@ -340,7 +344,7 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
         viewBox={viewBox.join(' ')}
         preserveAspectRatio="xMidYMid meet"
         role="img"
-        aria-label={i18n.t('board.shogiBoard')}
+        aria-label={boardLabel(position, lastMove)}
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={() => setDrag(null)}

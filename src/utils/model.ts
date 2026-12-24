@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { buildCatalog, type LessonEntry, type Setup } from './catalog'
-import { positionOf, colorSide, type Side } from './shogi'
+import type { Side } from './shogi'
 import type { Text } from '@/data/strategies'
 import type { LessonFigure } from './curriculum'
 import { localizeEnglish } from './notation'
@@ -16,6 +16,7 @@ export type MoveDemo = { title: string; usi: string[]; text: string }
 export type JosekiMove = {
   usi: string
   kind: MoveKind
+  slip?: boolean
   note?: string
   noteEn?: string
   ask?: string
@@ -198,7 +199,6 @@ function loadFile(file: string): Promise<void> {
         for (const spec of DERIVED) if (spec.from === raw.id) fill(derive(raw, spec))
       }
       pendingFiles.delete(file)
-      changed()
     })
     loading.catch(() => fileLoads.delete(file))
     fileLoads.set(file, loading)
@@ -206,17 +206,20 @@ function loadFile(file: string): Promise<void> {
   return loading
 }
 
-export async function loadCourse(course: Course): Promise<Course> {
-  const file = fileOf(course)
-  if (!file || !pendingFiles.has(file)) return course
-  await loadFile(file)
-  return courseById(course.id) ?? course
+const filesToLoad = (courses: Course[]) => [...new Set(courses.flatMap((course) => fileOf(course) ?? []))].filter((file) => pendingFiles.has(file))
+
+const loadFiles = (wanted: string[]) => Promise.all(wanted.map(loadFile)).finally(changed)
+
+export async function loadCourses(courses: Course[]) {
+  const wanted = filesToLoad(courses)
+  if (wanted.length) await loadFiles(wanted)
 }
 
-export const loadAllJoseki = () =>
-  loadCatalog()
-    .then(() => Promise.all(JOSEKI.map((raw) => loadFile(raw.file!))))
-    .then(() => undefined)
+export async function loadCourse(course: Course): Promise<Course> {
+  const wanted = filesToLoad([course])
+  if (wanted.length) await loadFiles(wanted)
+  return courseById(course.id) ?? course
+}
 
 const bookNodes = new Map<string, { baseId: string; node: JosekiNode; book: boolean }[]>()
 let bookLoad: Promise<typeof import('virtual:opening-book')> | null = null
@@ -255,8 +258,7 @@ export async function loadBookFor(sfens: readonly string[]) {
   )
 }
 
-export const prefetchCourses = (courses: Course[]) =>
-  courses.forEach((course) => void loadCourse(course).catch((error) => console.warn('course not loaded', error)))
+export const prefetchCourses = (courses: Course[]) => void loadCourses(courses).catch((error) => console.warn('course not loaded', error))
 
 const subscribeCourses = (listener: () => void) => {
   courseListeners.add(listener)
@@ -275,15 +277,15 @@ export const useCourseVersion = () =>
 export function useLoadedCourses(courses: Course[]): Course[] | null {
   useCourseVersion()
   useEffect(() => void loadIntros(), [])
-  const pending = [...new Set(courses.flatMap((course) => fileOf(course) ?? []))].filter((file) => pendingFiles.has(file))
+  const pending = filesToLoad(courses)
   useEffect(() => {
-    pending.forEach((file) => void loadFile(file).catch((error) => console.warn('course not loaded', error)))
+    if (pending.length) void loadFiles(pending).catch((error) => console.warn('course not loaded', error))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending.join(' ')])
   return pending.length ? null : courses.map((course) => courseById(course.id) ?? course)
 }
 
-export const sideToMove = (node: JosekiNode): Side => colorSide(positionOf(node.sfen).color)
+export const sideToMove = (node: JosekiNode): Side => (node.sfen.split(' ')[1] === 'w' ? 'gote' : 'sente')
 
 export function findPath(root: JosekiNode, targetId: string): JosekiMove[] | null {
   for (const branch of root.branches) {

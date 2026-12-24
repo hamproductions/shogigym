@@ -6,6 +6,8 @@ export const sideColor = (side: Side) => (side === 'sente' ? Color.BLACK : Color
 export const otherSide = (side: Side): Side => (side === 'sente' ? 'gote' : 'sente')
 export const colorSide = (color: Color): Side => (color === Color.BLACK ? 'sente' : 'gote')
 
+export const turnSide = (sfen: string): Side => (sfen.split(' ')[1] === 'w' ? 'gote' : 'sente')
+
 export function positionOf(sfen: string): Position {
   const position = Position.newBySFEN(sfen)
   if (!position) throw new Error(`invalid sfen: ${sfen}`)

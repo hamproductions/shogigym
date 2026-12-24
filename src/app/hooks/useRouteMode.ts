@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { getSettings, setSettings } from '@/appearance/settings'
 import type { Mode } from '@/app/types'
 
 export const MODE_SLUG: Record<Mode, string> = {
@@ -21,17 +20,19 @@ export function useRouteMode(
   routeMode: string | undefined,
   routeMain: string | undefined,
   ready: boolean,
+  lessonOpen: boolean,
   openLessonPicker: () => void,
 ) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const target = useRef<Mode | null>(null)
   const pending = useRef<string | null>(null)
+  const written = useRef<string[]>([])
   const lessonRoute = useRef<string | null>(null)
 
   useEffect(() => {
-    if (routeMain && getSettings().mainStrategy !== routeMain) setSettings({ mainStrategy: routeMain })
-    target.current = routeMain ? 'lesson' : routeMode ? (SLUG_MODE[routeMode] ?? null) : null
+    const own = !!routeMode && written.current.includes(routeMode)
+    target.current = routeMain ? 'lesson' : routeMode && !own ? (SLUG_MODE[routeMode] ?? null) : null
   }, [pathname, routeMain, routeMode])
 
   useEffect(() => {
@@ -46,11 +47,14 @@ export function useRouteMode(
     const want = target.current
     if (want && want !== mode) return enterMode(want)
     target.current = null
-    if (routeMain && mode === 'lesson') return
+    if (routeMain && mode === 'lesson' && !lessonOpen) return
     const slug = MODE_SLUG[mode]
-    if (routeMode === slug) pending.current = null
-    else if (pending.current !== slug) {
+    if (routeMode === slug) {
+      pending.current = null
+      written.current = []
+    } else if (pending.current !== slug) {
       pending.current = slug
+      written.current.push(slug)
       navigate(`/${slug}`, { replace: !routeMode && !routeMain })
     }
   })

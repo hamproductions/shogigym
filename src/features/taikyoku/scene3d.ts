@@ -293,7 +293,7 @@ export class TaikyokuScene {
     floor.receiveShadow = true
     const dims = { thick: THICK, leg: LEG, halfW: HX + EDGE, halfD: HZ + EDGE, floor }
     furnishFloor(this.room, dims, false)
-    buildRoom(this.room, dims)
+    buildRoom(this.room, dims, () => (this.shadowDirty = this.dirty = true))
   }
 
   private addBoard() {

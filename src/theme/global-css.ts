@@ -20,6 +20,10 @@ export const globalCss = {
       background: 'surface.0',
       color: 'fg.default',
     },
+    'html:lang(ja) body': {
+      wordBreak: 'auto-phrase',
+      textWrap: 'pretty',
+    },
     '*, *::before, *::after': {
       boxSizing: 'border-box',
     },

@@ -16,10 +16,13 @@
 ## Product direction
 
 - No homepage. The app opens on the board with the first exercise of the day; an unfinished AI game comes first.
+- An unfinished game against the AI is never lost. What belongs to a game (id, rival, opening, clock, the unfinished game it replaced) is stored with the game (`src/app/modes/spar/game.ts`), never in global settings. The app asks before it really replaces a running game, and only then.
 - The board is the largest thing on every screen. Stands, bars and panels give way to it, and controls appear only when they do something.
 - Navigation has five places (`src/app/nav.ts`): Today, Play, Learn, Practice, My games. Tools are under More. On phones the places are a bar at the bottom.
 - Lessons teach ideas, not engine moves: what is coming, what to do and why, with a question before the answer and a flowchart a beginner can follow. Every joseki course ends with ideas that work in other games.
 - Look and speed go together: show the real board first and load the rest behind it. Never win time by dropping part of the look. Dialogs do not blur the board.
+- The board is one keyboard control (`src/features/board-keys`), mounted in `BoardStage` for every mode. New board tasks go through `trial.onSquare`/`input.onSquare` and describe their marks with `trial.describe`, name squares without effect with `trial.takes` and set `trial.free` when pieces are picked up and let go as in a game; they need no keyboard code of their own. Moves are announced only by `MoveStatus`.
+- One name for one thing: `docs/words.md` holds the agreed Japanese and English words; run `node scripts/check-words.mjs` after writing texts.
 
 ## 3D rendering
 

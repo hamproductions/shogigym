@@ -5,19 +5,32 @@ import { cx } from './cx'
 import { Marks } from './SideMark'
 
 type Option<T> = { v: T; t: ReactNode; title?: string }
-type SegmentedProps<T> = { value: T; options: Option<T>[]; onChange: (v: T) => void; label?: string; size?: 'small' | 'big'; className?: string }
+type SegmentedProps<T> = {
+  value: T
+  options: Option<T>[]
+  onChange: (v: T) => void
+  label?: string
+  size?: 'small' | 'big'
+  className?: string
+  disabled?: boolean
+}
 
 const sizes = { small: 'sm', big: 'lg' } as const
 
-export function Segmented<T extends string | number | boolean>({ value, options, onChange, label, size, className }: SegmentedProps<T>) {
+export function Segmented<T extends string | number | boolean>({ value, options, onChange, label, size, className, disabled }: SegmentedProps<T>) {
   return (
     <SegmentGroup.Root
       className={cx('app-seg', size, className)}
       css={{
-        '.app-settings [data-setting] > &': { justifyContent: 'flex-end', justifySelf: 'end', _phone: { justifyContent: 'flex-start', justifySelf: 'start' } },
+        '.app-settings [data-setting] > &': {
+          justifyContent: 'flex-end',
+          justifySelf: 'end',
+          _phone: { justifyContent: 'flex-start', justifySelf: 'start', '& [data-part=item]': { minH: '11' } },
+        },
       }}
       size={size ? sizes[size] : 'md'}
       aria-label={label}
+      disabled={disabled}
       value={String(value)}
       onValueChange={(details) => {
         const option = options.find((o) => String(o.v) === details.value)

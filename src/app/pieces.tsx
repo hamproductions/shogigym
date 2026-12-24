@@ -177,7 +177,7 @@ export const PIECE_INFO: Record<PieceType, { ja: string; reading: string; en: st
   },
 }
 
-function MoveDiagram({ steps, reversed }: { steps: Step[]; reversed: boolean }) {
+export function MoveDiagram({ steps, reversed }: { steps: Step[]; reversed: boolean }) {
   const cells = []
   for (let y = -2; y <= 2; y++)
     for (let x = -2; x <= 2; x++) {

@@ -52,7 +52,7 @@ export const AppShell = styled(ShellBase, {
     },
     _short: {
       '--rail-w': '52px',
-      gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr) min(var(--panel-w, 380px), 34vw)',
+      gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr) min(var(--panel-w, 380px), clamp(34vw, 232px, 40vw))',
     },
   },
 })

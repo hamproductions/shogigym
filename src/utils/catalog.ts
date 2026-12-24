@@ -1,4 +1,4 @@
-import { COURSE_SIDES, MATCHUPS, TECHNIQUES, strategyById, type Level, type Text } from '@/data/strategies'
+import { COURSE_SIDES, MATCHUPS, TECHNIQUES, strategyById, type Level, type Matchup, type Text } from '@/data/strategies'
 import { TITLES_EN } from '@/data/titlesEn'
 import type { Course, JosekiNode, RawCourse } from './model'
 
@@ -71,6 +71,8 @@ export function sideOf(raw: RawCourse, strategy: string): Side | null {
 
 export const strategiesAt = (baseId: string, side: Side) => COURSE_SIDES[baseId]?.[side === 'sente' ? 0 : 1] ?? []
 
+const isAboutThem = ({ title }: Matchup) => !title || /^(vs|Meeting) /.test(title.en)
+
 export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
   const byId = new Map(raws.map((r) => [r.id, r]))
   const courses = new Map<string, Course>()
@@ -81,13 +83,13 @@ export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
     const existing = courses.get(id)
     if (existing) return existing
     const mirrored = id !== raw.id
-    const strategy = main ? strategyById(main) : null
+    const titleEn = raw.titleEn ?? TITLES_EN[raw.id]
     const course: Course = {
       ...raw,
       id,
       baseId: raw.id,
-      title: mirrored && strategy ? `${raw.title} ― ${userSide === 'sente' ? '先手' : '後手'}・${strategy.ja}側` : raw.title,
-      titleEn: mirrored && strategy ? `${raw.titleEn ?? TITLES_EN[raw.id] ?? raw.title} (as ${strategy.en})` : (raw.titleEn ?? TITLES_EN[raw.id]),
+      title: mirrored ? `相手の作戦「${raw.title}」` : raw.title,
+      titleEn: mirrored ? `Their plan: “${titleEn ?? raw.title}”` : titleEn,
       userSide,
       notesFromOpponentView: userSide !== raw.mySide,
       setupId: ownerOf(raw, userSide)?.id ?? setupId,
@@ -125,7 +127,7 @@ export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
       // A matchup page is how to face the opponent's strategy, so say so instead of reusing its bare name.
       name: mu.title?.en ?? (vs ? (/\bvs\b/i.test(vs.en) ? vs.en : `vs ${vs.en}`) : mu.vs),
       ja: mu.title?.ja ?? (vs ? (vs.ja.includes('対') ? vs.ja : `対${vs.ja}`) : mu.vs),
-      intro: vs?.about ?? main?.about ?? { ja: '', en: '' },
+      intro: (isAboutThem(mu) ? (vs?.about ?? main?.about) : (main?.about ?? vs?.about)) ?? { ja: '', en: '' },
       plan: mu.plan,
       level: mu.level,
       sources: mu.sources ?? [],

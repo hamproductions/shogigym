@@ -4,6 +4,7 @@ import type { Board3DProps, BoardArrow } from './Board3D'
 import { SQ_D, squareX, squareZ } from '@/rendering/board3d/dimensions'
 import { handCenter } from '@/rendering/board3d/handArrangement'
 import { standPoint } from '@/rendering/board3d/standLayout'
+import { shortArrows } from './shortArrows'
 
 const DROP_TYPE: Record<string, PieceType> = {
   P: PieceType.PAWN,
@@ -21,11 +22,11 @@ export type HandPoint = (color: Color, type: PieceType) => { x: number; z: numbe
 
 const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`
 
-function Tile({ p, u, square, color, opacity }: { p: Project; u: number; square: Square; color: number; opacity: number }) {
+function Tile({ p, u, square, color, opacity }: { p: Project; u: number; square: Square; color: number | string; opacity: number }) {
   const [x, y] = p(squareX(square.file), squareZ(square.rank))
   const w = 0.98 * u
   const h = 0.98 * SQ_D * u
-  return <rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill={hex(color)} opacity={opacity} />
+  return <rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill={typeof color === 'string' ? color : hex(color)} opacity={opacity} />
 }
 
 function Frame({ p, u, square, inner, color, opacity = 1 }: { p: Project; u: number; square: Square; inner: number; color: string; opacity?: number }) {
@@ -83,8 +84,9 @@ function Arrow({ p, u, arrow, position, handPoint }: { p: Project; u: number; ar
   let sx: number
   let sz: number
   if (arrow.usi[1] === '*') {
-    const slot =
-      handPoint?.(position.color, DROP_TYPE[arrow.usi[0]]) ?? handCenter(position, position.color, DROP_TYPE[arrow.usi[0]]) ?? standPoint(position.color)
+    const owner = arrow.by ?? position.color
+    const type = DROP_TYPE[arrow.usi[0]]
+    const slot = handPoint?.(owner, type) ?? handCenter(position, owner, type) ?? standPoint(owner)
     sx = slot.x
     sz = slot.z
   } else {
@@ -212,6 +214,13 @@ export function UnderMarks({
           {(heat ?? []).map((h, i) => (
             <Tile key={`h${i}`} p={p} u={u} square={h.square} color={h.color} opacity={h.opacity} />
           ))}
+          {shortArrows(arrows, position).map(({ from, to, color }, i) => (
+            <g key={`s${i}`}>
+              <Tile p={p} u={u} square={from} color={color} opacity={0.3} />
+              <Tile p={p} u={u} square={to} color={color} opacity={0.5} />
+              <Frame p={p} u={u} square={to} inner={0.6} color={color} />
+            </g>
+          ))}
         </g>
       )}
       {arrows.map((arrow, i) => (
@@ -230,7 +239,7 @@ export function UnderMarks({
 }
 
 export function OverMarks({ props, p, u, coordFill, handPoint }: { props: Board3DProps; p: Project; u: number; coordFill: string; handPoint?: HandPoint }) {
-  const { position, selected, selectedColor, heat, castles, stamp } = props
+  const { position, selected, selectedColor, heat, castles, stamp, pointer } = props
   const flip = props.flipped ? -1 : 1
   const stamped = stamp && Square.newByUSI(stamp.square)
   const handSlot =
@@ -239,6 +248,12 @@ export function OverMarks({ props, p, u, coordFill, handPoint }: { props: Board3
       : null
   return (
     <g pointerEvents="none">
+      {pointer && (
+        <>
+          <Frame p={p} u={u} square={pointer} inner={0.5} color="#fff" />
+          <Frame p={p} u={u} square={pointer} inner={0.57} color="#1746b8" />
+        </>
+      )}
       {handSlot &&
         (() => {
           const [x, y] = p(handSlot.x, handSlot.z)

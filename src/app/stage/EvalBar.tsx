@@ -31,9 +31,12 @@ export function EvalBar({ rate, flipped }: { rate: number; flipped: boolean }) {
         <SideMark side={rate >= 0.5 ? 'sente' : 'gote'} flipped={flipped} />
         <br />
         {Math.round(Math.max(rate, 1 - rate) * 100)}
+        <styled.small display="block" fontSize="9px" lineHeight="1">
+          %
+        </styled.small>
       </span>
     </EvalTrack>
   )
 }
 
-export const EvalSlot = () => <EvalTrack aria-hidden="true" />
+export const EvalSlot = () => <EvalTrack visibility="hidden" aria-hidden="true" />

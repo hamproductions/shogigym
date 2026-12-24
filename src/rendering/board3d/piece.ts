@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { historicalPiece } from '@/rendering/historical/piece'
 import { Color, PieceType, promotedPieceType, unpromotedPieceType } from 'tsshogi'
 import { PIECE_FINISHES, pieceTone, getSettings, type PieceAppearance, pieceFinishOptions } from '@/appearance/settings'
+import { pieceLook } from '@/appearance/pieceHelp'
 import { loadedPiece, pieceCode } from '@/appearance/pieceSets'
 import { komaDepth, komaTaper, komaWidth, pieceScale } from './dimensions'
 import { PROMOTED, faceText, piecePolygon, type Poly } from '@/rendering/koma'
@@ -296,9 +297,10 @@ function faceMap(type: PieceType, color: Color, seed = 1, appearance?: PieceAppe
   seed = grainVariant(seed)
   const gote = color === Color.WHITE
   const set = appearance?.pieceSet ?? getSettings().pieceSet
+  const look = { ...appearance, ...pieceLook({ ...getSettings(), ...appearance }, pieceCode(type, color)) }
   const art = set && set !== 'letters' ? loadedPiece(set, pieceCode(type, gote && type === PieceType.KING ? Color.WHITE : Color.BLACK)) : undefined
-  if (art) return artTexture(art, `${set}/${pieceCode(type, color)}/${appearance?.pieceGuide ?? getSettings().pieceGuide}`, seed, appearance)
-  return faceTexture(faceText(type, color, appearance?.pieceStyle ?? getSettings().pieceStyle), PROMOTED.has(type), seed, appearance, pieceCode(type, color))
+  if (art) return artTexture(art, `${set}/${pieceCode(type, color)}/${look.pieceGuide}`, seed, look)
+  return faceTexture(faceText(type, color, look.pieceStyle), PROMOTED.has(type), seed, look, pieceCode(type, color))
 }
 
 /** A face that is not a shogi PieceType (variant boards): glyph text, promoted-ink flag, guide code and tile size. */

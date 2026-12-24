@@ -2,6 +2,8 @@ import { Color, InitialPositionSFEN, PieceType, Square, formatMove, type Move, t
 import { analyze, scoreToCp, type Analysis, type Candidate, type Score } from './engine'
 import { positionOf, type Side } from './shogi'
 import { PIECE_VALUE, pieceName } from './pieceValues'
+import { capturesOn, exchangeGain, passed, worth } from './coach/exchange'
+import { hasLegalMove } from './legalMoves'
 export { PIECE_VALUE } from './pieceValues'
 import i18n from './i18n'
 
@@ -80,6 +82,16 @@ export const LABELS: Record<Label, { text: string; symbol: string; color: string
   },
 }
 
+/** The label colour, dark enough for the white sign of the stamp on the board. */
+export const stampColor = (color: string) =>
+  `#${[1, 3, 5]
+    .map((at) =>
+      Math.round(parseInt(color.slice(at, at + 2), 16) * 0.56)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`
+
 const UNPROMOTED_VALUE: Record<PieceType, number> = {
   ...PIECE_VALUE,
   [PieceType.PROM_PAWN]: 1,
@@ -110,17 +122,17 @@ export type MoveReview = {
   bestReasons: string[]
 }
 
-function materialSwing(position: Position, pv: string[], perspective: Color, plies: number) {
+function materialSwing(position: Position, pv: string[], perspective: Color, plies: number, listed = plies) {
   const p = position.clone()
   let swing = 0
   const captured: { by: Color; type: PieceType }[] = []
-  for (const usi of pv.slice(0, plies)) {
+  for (const [i, usi] of pv.slice(0, plies).entries()) {
     const move = p.createMoveByUSI(usi)
     if (!move || !p.isValidMove(move)) break
     if (move.capturedPieceType) {
       const gain = PIECE_VALUE[move.capturedPieceType] + UNPROMOTED_VALUE[move.capturedPieceType]
       swing += move.color === perspective ? gain : -gain
-      captured.push({ by: move.color, type: move.capturedPieceType })
+      if (i < listed) captured.push({ by: move.color, type: move.capturedPieceType })
     }
     p.doMove(move)
   }
@@ -152,42 +164,25 @@ function capturesOf(position: Position, square: Square, color: Color): Move[] {
   })
 }
 
-function canLosePiece(position: Position, square: Square, color: Color, badTrade: boolean): boolean {
-  const piece = position.board.at(square)
-  if (!piece || piece.color !== color) return false
-  const enemy = color === Color.BLACK ? Color.WHITE : Color.BLACK
-  return capturesOf(position, square, enemy).some((capture) => {
-    if (badTrade && PIECE_VALUE[capture.pieceType] < PIECE_VALUE[piece.type]) return true
-    return !canRecapture(position, capture)
-  })
-}
+const GIVEN = 6
+const GIVEN_AWAY = 10
 
-function canRecapture(position: Position, capture: Move): boolean {
+const lossOn = (after: Position, move: Move) => exchangeGain(after, move.to, move.pieceType) - (move.capturedPieceType ? worth(move.capturedPieceType) : 0)
+
+function played(position: Position, move: Move) {
   const after = position.clone()
-  after.setColor(capture.color)
-  after.doMove(capture)
-  return capturesOf(after, capture.to, capture.color === Color.BLACK ? Color.WHITE : Color.BLACK).length > 0
+  after.doMove(move)
+  return after
 }
 
-function hangingPieces(position: Position, color: Color): Map<string, PieceType> {
-  const out = new Map<string, PieceType>()
-  for (const square of position.board.listNonEmptySquares()) {
-    const piece = position.board.at(square)!
-    if (piece.color !== color || piece.type === PieceType.KING || PIECE_VALUE[piece.type] < 4) continue
-    if (canLosePiece(position, square, color, true)) out.set(square.usi, piece.type)
-  }
-  return out
+function newlyHanging(position: Position, after: Position, move: Move) {
+  const early = passed(position)
+  return after.board
+    .listSquaresByColor(move.color)
+    .filter((square) => !square.equals(move.to) && exchangeGain(after, square) >= GIVEN && !(early && exchangeGain(early, square) >= GIVEN))
 }
 
 const squareName = (usi: string) => `${usi[0]}${'一二三四五六七八九'['abcdefghi'.indexOf(usi[1])]}`
-
-function isHanging(position: Position, move: Move): boolean {
-  const after = position.clone()
-  after.doMove(move)
-  return (
-    hangingPieces(after, move.color).has(move.to.usi) || (PIECE_VALUE[after.board.at(move.to)!.type] < 4 && canLosePiece(after, move.to, move.color, false))
-  )
-}
 
 export function describeMove(sfen: string, usi: string): string[] {
   const position = positionOf(sfen)
@@ -225,9 +220,8 @@ export function explainMistake(sfen: string, usi: string, best: Candidate, reply
   const reasons: string[] = []
   const after = position.clone()
   after.doMove(move)
-  const capturedValue = move.capturedPieceType ? PIECE_VALUE[move.capturedPieceType] + UNPROMOTED_VALUE[move.capturedPieceType] : 0
-  const movedType = after.board.at(move.to)!.type
-  const exchangeLoses = capturedValue < PIECE_VALUE[movedType] + UNPROMOTED_VALUE[movedType]
+  const capturedValue = move.capturedPieceType ? worth(move.capturedPieceType) : 0
+  const loss = lossOn(after, move)
   if ('mate' in best.score && best.score.mate > 0 && best.move !== usi)
     reasons.push(i18n.t('moveFacts.missedMate', { count: best.score.mate, line: lineText(sfen, best.pv, Math.min(best.score.mate, 6)) }))
   if (reply && 'mate' in reply.score && reply.score.mate > 0)
@@ -237,24 +231,16 @@ export function explainMistake(sfen: string, usi: string, best: Candidate, reply
         line: lineText(after.sfen, reply.pv, Math.min(reply.score.mate, 6)),
       }),
     )
-  const hangingBefore = hangingPieces(position, move.color)
-  for (const [square, type] of hangingPieces(after, move.color)) {
-    if (hangingBefore.has(square) || square === move.to.usi) continue
-    reasons.push(i18n.t('moveFacts.leavesHanging', { piece: pieceName(type), square: squareName(square) }))
-  }
+  for (const square of newlyHanging(position, after, move))
+    reasons.push(i18n.t('moveFacts.leavesHanging', { piece: pieceName(after.board.at(square)!.type), square: squareName(square.usi) }))
   if (reply) {
     const replyMove = after.createMoveByUSI(reply.move)
-    if (exchangeLoses && replyMove?.capturedPieceType && replyMove.to.equals(move.to) && after.isValidMove(replyMove) && !canRecapture(after, replyMove))
-      reasons.push(
-        i18n.t('moveFacts.canBeTaken', {
-          piece: pieceName(after.board.at(move.to)!.type),
-          square: squareName(move.to.usi),
-          move: formatMove(after, replyMove),
-        }),
-      )
-    else if (exchangeLoses && canLosePiece(after, move.to, move.color, false))
-      reasons.push(i18n.t('moveFacts.enPrise', { piece: pieceName(after.board.at(move.to)!.type), square: squareName(move.to.usi) }))
-    const { swing, captured } = materialSwing(after, reply.pv, move.color, 6)
+    const piece = { piece: pieceName(after.board.at(move.to)!.type), square: squareName(move.to.usi) }
+    const free = (capture: Move) => !capturesOn(played(after, capture), move.to).length
+    if (loss > 0 && replyMove?.to.equals(move.to) && after.isValidMove(replyMove) && free(replyMove))
+      reasons.push(i18n.t('moveFacts.canBeTaken', { ...piece, move: formatMove(after, replyMove) }))
+    else if (loss >= GIVEN && capturesOn(after, move.to).some(free)) reasons.push(i18n.t('moveFacts.enPrise', piece))
+    const { swing, captured } = materialSwing(after, reply.pv, move.color, 4, 3)
     const lost = captured.filter((c) => c.by !== move.color).map((c) => pieceName(c.type))
     if (swing + capturedValue <= -4 && lost.length)
       reasons.push(i18n.t('moveFacts.losesMaterial', { pieces: lost.join(i18n.t('moveFacts.sep')), line: lineText(after.sfen, reply.pv, 3) }))
@@ -285,20 +271,29 @@ export function bestMoveReasons(sfen: string, best: Candidate): string[] {
   return reasons
 }
 
-function isSacrifice(sfen: string, usi: string): boolean {
+function givenOn(sfen: string, usi: string) {
   const position = positionOf(sfen)
   const move = position.createMoveByUSI(usi)
-  if (!move) return false
-  const after = position.clone()
-  after.doMove(move)
-  const piece = after.board.at(move.to)
-  if (!piece || PIECE_VALUE[piece.type] < 4) return false
-  const given = PIECE_VALUE[piece.type] - (move.capturedPieceType ? PIECE_VALUE[move.capturedPieceType] : 0)
-  return given >= 3 && isHanging(position, move)
+  return move ? lossOn(played(position, move), move) : 0
+}
+
+function checkmates(sfen: string, usi: string) {
+  const position = positionOf(sfen)
+  const move = position.createMoveByUSI(usi)
+  const after = move && played(position, move)
+  return !!after?.checked && !hasLegalMove(after)
+}
+
+const isTaken = (usi: string, answer: string | undefined) => !!answer && answer.slice(2, 4) === usi.slice(2, 4)
+
+/** The answer takes the piece that just moved, and the engine agrees that this hurts. */
+export function givesAway(sfen: string, { usi, best, reply, after }: Pick<MoveReview, 'usi' | 'best' | 'reply' | 'after'>) {
+  return best.move !== usi && isTaken(usi, reply?.move) && scoreToCp(best.score) - scoreToCp(after) >= CLEAR_LOSS && givenOn(sfen, usi) >= GIVEN
 }
 
 const SWING = /^(2h[1-9]h|8b[1-9]b)$/
 const QUIET_HANDS = /^[bp\d-]+$/i
+const CLEAR_LOSS = 150
 const HOME = positionOf(InitialPositionSFEN.STANDARD).board
 const OPENING_MOVED = 16
 const SWING_LIMIT = 0.1
@@ -314,7 +309,7 @@ const movedPieces = ({ board }: Position) =>
 function openingChoice(sfen: string, usi: string) {
   const [, turn, hands] = sfen.split(' ')
   const position = positionOf(sfen)
-  if (!QUIET_HANDS.test(hands) || movedPieces(position) > OPENING_MOVED) return null
+  if (usi[1] === '*' || !QUIET_HANDS.test(hands) || movedPieces(position) > OPENING_MOVED || givenOn(sfen, usi) >= GIVEN_AWAY) return null
   const swings = SWING.test(usi) && position.board.at(Square.newByUSI(usi.slice(0, 2))!)?.type === PieceType.ROOK
   return swings && usi[1] === (turn === 'b' ? 'h' : 'b') ? 'strategy' : 'development'
 }
@@ -333,11 +328,12 @@ function strikes(sfen: string, usi: string, answer: string | undefined) {
 export function classify(params: { sfen: string; usi: string; before: Analysis; after: Analysis | null; inBook: boolean; previousLoss?: number }): MoveReview {
   const { sfen, usi, before, after, inBook } = params
   const best = before.candidates[0]
-  const reply = after?.candidates[0] ?? null
-  const afterScore = reply ? negate(reply.score) : best.score
+  const mates = checkmates(sfen, usi)
+  const reply = (!mates && after?.candidates[0]) || null
+  const afterScore = mates ? { mate: 1 } : reply ? negate(reply.score) : best.score
   const bestWp = scoreWinRate(best.score)
   const userWp = scoreWinRate(afterScore)
-  const loss = Math.max(0, best.move === usi ? 0 : bestWp - userWp)
+  const loss = Math.max(0, best.move === usi || mates ? 0 : bestWp - userWp)
   const second = before.candidates[1]
   const onlyMove = second ? bestWp - scoreWinRate(second.score) >= 0.1 : false
 
@@ -345,13 +341,17 @@ export function classify(params: { sfen: string; usi: string; before: Analysis; 
   const strategic = choice === 'strategy' && loss < (strikes(sfen, usi, reply?.move) ? PUNISHED_SWING_LIMIT : SWING_LIMIT)
   const slack = choice === 'development' ? 0.05 : 0
 
+  const given = givenOn(sfen, usi)
+  const costly = givesAway(sfen, { usi, best, reply, after: afterScore })
+
   let label: Label
-  if (strategic || (inBook && loss < 0.18)) label = 'book'
-  else if (loss <= 0.02 && isSacrifice(sfen, usi) && userWp >= 0.45 && bestWp < 0.95) label = 'brilliant'
+  if (costly && given >= GIVEN_AWAY && loss <= 0.2) label = 'mistake'
+  else if (strategic || (inBook && loss < 0.18)) label = 'book'
+  else if (best.move === usi && given >= GIVEN && userWp >= 0.45 && bestWp < 0.95) label = 'brilliant'
   else if (best.move === usi && onlyMove && bestWp >= 0.45) label = 'great'
-  else if (best.move === usi) label = 'best'
-  else if (loss <= 0.02) label = 'excellent'
-  else if (loss <= 0.05 + slack) label = 'good'
+  else if (best.move === usi || mates) label = 'best'
+  else if (loss <= 0.02 && !costly) label = 'excellent'
+  else if (loss <= 0.05 + slack && !costly) label = 'good'
   else if (loss <= 0.1 + slack) label = 'inaccuracy'
   else if (loss <= 0.2) label = (params.previousLoss ?? 0) >= 0.1 && bestWp >= 0.6 ? 'miss' : 'mistake'
   else label = (params.previousLoss ?? 0) >= 0.1 && bestWp >= 0.6 && userWp >= 0.4 ? 'miss' : 'blunder'
@@ -372,6 +372,8 @@ export function classify(params: { sfen: string; usi: string; before: Analysis; 
 export function usiPosition(sfen: string): string {
   return `position sfen ${sfen}`
 }
+
+export const usiGame = (start: string, moves: readonly string[]) => usiPosition(moves.length ? `${start} moves ${moves.join(' ')}` : start)
 
 export async function reviewMove(
   sfen: string,

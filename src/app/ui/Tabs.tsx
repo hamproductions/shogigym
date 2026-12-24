@@ -15,7 +15,10 @@ export function Tabs<T extends string>({ items, value, onChange, className, chil
   return (
     <ParkTabs.Root
       className={cx('app-tabs', className)}
-      css={{ '@container (max-width: 300px)': { flexWrap: 'wrap' } }}
+      css={{
+        '@container (max-width: 300px)': { flexWrap: 'wrap' },
+        '.app-settings &, .app-panel-body &': { _phone: { '& [data-part=trigger]': { minH: '11' } } },
+      }}
       {...styles}
       value={value}
       onValueChange={(details) => onChange(details.value as T)}

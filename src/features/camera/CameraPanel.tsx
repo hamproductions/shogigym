@@ -1,20 +1,22 @@
 import { useEffect, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { styled } from 'styled-system/jsx'
-import { Color, PieceType, Square } from 'tsshogi'
+import type { PieceType, Square } from 'tsshogi'
 import { Icon } from '@/app/icons'
 import { Button } from '@/app/ui/Button'
-import { Select } from '@/app/ui/Select'
 import { SvgPath } from '@/app/ui/Svg'
 import { Marks } from '@/app/ui/SideMark'
-import { moveText, PIECE_CHAR, positionOf, type Side } from '@/utils/shogi'
-import { sideMark } from '@/utils/notation'
+import { PIECE_CHAR, type Side } from '@/utils/shogi'
+import { CameraControls } from './CameraControls'
+import { CameraIntro } from './CameraIntro'
+import { Cell, Choices, DebugText, Dot, Handle, Header, Overlay, Panel, Rectified, Row, SideChip, Status, Title, Video, Viewport } from './camera.styles'
 import type { Point } from './geometry'
-import { useCamera, type CameraDebug, type CameraStatus } from './useCamera'
-import { encode } from 'uqr'
-import { deskId, PHONE_SOURCE, phoneUrl } from './phone'
-import { announce, moveParts, moveReading, squareName, squareParts } from './speech'
+import { PhoneCode } from './PhoneCode'
+import { readPlace, writePlace, type Place } from './place'
+import { announce } from './speech'
+import { beginCamera, cameraBegun } from './store'
+import { useCamera } from './useCamera'
 import { cellPolygon, gridLines } from './vision'
+import { debugText, spokenParts, spokenText, statusText } from './words'
 
 type CameraPanelProps = {
   live: string
@@ -36,340 +38,15 @@ type CameraPanelProps = {
   docked?: boolean
 }
 
-const Panel = styled('section', {
-  base: {
-    position: 'fixed',
-    right: '4',
-    top: 'calc(16px + env(safe-area-inset-top, 0px))',
-    zIndex: 'sticky',
-    width: 'min(360px, calc(100vw - 32px))',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '2',
-    p: '3',
-    borderRadius: 'xl',
-    bg: 'panel',
-    boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.lg}',
-    fontSize: 'sm',
-    color: 'fg.default',
-    '&[data-moved]': { right: 'auto' },
-    '&[data-docked]': {
-      position: 'static',
-      width: 'auto',
-      flexShrink: '0',
-      borderRadius: '0',
-      boxShadow: 'none',
-      borderBottom: '1px solid {colors.border}',
-    },
-  },
-})
-
-const Header = styled('header', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '2',
-    cursor: 'grab',
-    touchAction: 'none',
-    userSelect: 'none',
-    '&:active': { cursor: 'grabbing' },
-    '&[data-docked]': { cursor: 'default' },
-  },
-})
-
-const Title = styled('h2', { base: { flex: '1', m: '0', fontSize: 'md', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '2' } })
-
-const Viewport = styled('div', {
-  base: {
-    position: 'relative',
-    borderRadius: 'md',
-    overflow: 'hidden',
-    bg: 'black',
-    touchAction: 'none',
-    userSelect: 'none',
-    aspectRatio: 'var(--camera-aspect, 16 / 9)',
-    width: 'min(100%, calc(45dvh * var(--camera-ratio, 1.78)))',
-    '&[data-docked]': { width: 'min(100%, calc(30dvh * var(--camera-ratio, 1.78)))' },
-    mx: 'auto',
-    '&[data-collapsed]': { display: 'none' },
-  },
-})
-
-const Video = styled('video', { base: { display: 'block', width: '100%', height: '100%', objectFit: 'fill' } })
-
-const SideChip = styled('span', {
-  base: {
-    position: 'absolute',
-    transform: 'translate(-50%, -50%)',
-    px: '1.5',
-    py: '0.5',
-    borderRadius: 'sm',
-    bg: 'overlay',
-    color: 'fg.default',
-    fontSize: '2xs',
-    fontWeight: 'bold',
-    pointerEvents: 'none',
-    whiteSpace: 'nowrap',
-  },
-})
-
-const Choices = styled('div', {
-  base: { position: 'absolute', insetInline: '2', bottom: '2', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2' },
-})
-
-const Overlay = styled('svg', { base: { position: 'absolute', inset: '0', width: '100%', height: '100%', cursor: 'crosshair' } })
-
-const Row = styled('div', { base: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2', minH: '9' } })
-
-const Status = styled('p', {
-  base: {
-    flex: '1',
-    m: '0',
-    h: '72px',
-    overflow: 'hidden',
-    lineHeight: 'snug',
-    color: 'fg.default',
-    display: 'flex',
-    alignItems: 'center',
-    '&[data-tone=warn]': { color: 'danger' },
-    '&[data-collapsed]': { h: 'auto' },
-  },
-})
-
-const PLACE_KEY = 'joseki-practice:camera-panel:v1'
-
-type Place = { x?: number; y?: number; collapsed?: boolean; mute?: boolean; debug?: boolean }
-
-function readPlace(): Place {
-  try {
-    return JSON.parse(localStorage.getItem(PLACE_KEY) ?? '{}')
-  } catch {
-    return {}
-  }
-}
-
-function writePlace(place: Place) {
-  try {
-    localStorage.setItem(PLACE_KEY, JSON.stringify(place))
-  } catch {
-    return
-  }
-}
-
 const clamp = (value: number, max: number) => Math.min(Math.max(0, max), Math.max(0, value))
-
-const Rectified = styled('canvas', {
-  base: {
-    width: '72px',
-    height: '72px',
-    flexShrink: '0',
-    borderRadius: 'sm',
-    imageRendering: 'pixelated',
-    boxShadow: 'inset 0 0 0 1px {colors.border}',
-    '&[data-idle]': { visibility: 'hidden' },
-    '&[data-collapsed]': { display: 'none' },
-  },
-})
-
-const Handle = styled('ellipse', {}, { forwardProps: ['cx', 'cy', 'rx', 'ry'] as string[] })
-
-const Dot = styled(
-  'ellipse',
-  {
-    base: {
-      fill: 'white',
-      stroke: 'black',
-      strokeWidth: '1',
-      '&[data-state=added]': { fill: 'success' },
-      '&[data-state=removed]': { fill: 'none', stroke: 'danger', strokeWidth: '2' },
-    },
-  },
-  { forwardProps: ['cx', 'cy', 'rx', 'ry'] as string[] },
-)
-
-const DebugText = styled('pre', {
-  base: { m: '0', p: '2', borderRadius: 'sm', bg: 'black', color: 'white', fontSize: '2xs', lineHeight: '1.4', whiteSpace: 'pre-wrap', fontFamily: 'mono' },
-})
-
-const debugText = (d: CameraDebug) =>
-  [
-    `fps ${d.fps.toFixed(1)} · motion ${d.motion.toFixed(2)}/${d.threshold.toFixed(2)} · noise ${d.noise.toFixed(3)} · still ${d.still}`,
-    `grid ${d.locked.toFixed(1)} (settled ${d.lines.toFixed(1)}) · rot ${d.rotation} · lift ${d.lift.toFixed(2)}`,
-    `board ply ${d.physicalPly} / app ply ${d.livePly} · pieces seen ${d.occupied.filter(Boolean).length}`,
-    `decision ${d.decision || '-'} ×${d.streak}`,
-    ...d.readings.map(
-      (r) =>
-        `${squareName(r.square)}: ${r.empty > 0.5 ? `empty ${(r.empty * 100).toFixed(0)}%` : r.top.map((x) => `${x.type}${(x.p * 100).toFixed(0)}%`).join(' ')}`,
-    ),
-  ].join('\n')
-
-const QrBox = styled('div', {
-  base: {
-    position: 'absolute',
-    inset: '0',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '2',
-    p: '3',
-    bg: 'panel',
-  },
-})
-
-const QrUrl = styled('code', { base: { fontSize: '2xs', color: 'fg.muted', wordBreak: 'break-all', textAlign: 'center', userSelect: 'all' } })
-
-function PhoneCode() {
-  const [url] = useState(() => phoneUrl(deskId()))
-  const { data } = encode(url, { border: 1 })
-  const d = data.flatMap((row, y) => row.flatMap((on, x) => (on ? [`M${x} ${y}h1v1h-1z`] : []))).join('')
-  return (
-    <QrBox>
-      <styled.svg viewBox={`0 0 ${data.length} ${data.length}`} width="min(180px, 60%)" height="auto" bg="white" shapeRendering="crispEdges" aria-label={url}>
-        <SvgPath d={d} fill="black" />
-      </styled.svg>
-      <QrUrl>{phoneUrl()}</QrUrl>
-    </QrBox>
-  )
-}
-
-const Cell = styled(SvgPath, { base: { fill: 'accent', opacity: '0.45', '&[data-tone=warn]': { fill: 'danger' } } })
 
 const path = (points: Point[]) => points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('') + 'Z'
 
-function spokenParts(status: CameraStatus, live: string): string[] {
-  const sideKey = (side: Side) => (side === 'sente' ? '先手' : '後手')
-  switch (status.kind) {
-    case 'expect':
-      return status.move ? [...moveParts(moveText(status.move.sfen, status.move.usi, status.move.last)), 'cam:をさしてください'] : []
-    case 'unknown':
-      return status.covered ? ['cam:手が盤にかかっています'] : stepParts(status.cells, live)
-    case 'watching':
-      return status.ready ? ['cam:あなたの番です'] : []
-    case 'ahead':
-      return [`cam:いまは${sideKey(status.side)}の番です`, ...stepParts(status.cells, live)]
-    case 'mismatch':
-      return stepParts(status.cells, live)
-    case 'takeback':
-      return ['cam:待ったしました']
-    case 'drop':
-      return ['cam:どの駒を打ちましたか']
-    default:
-      return []
-  }
-}
-
-function spokenText(status: CameraStatus) {
-  switch (status.kind) {
-    case 'sent':
-      return moveReading(moveText(status.sfen, status.usi, status.last))
-    case 'expect':
-      return status.move ? `${moveReading(moveText(status.move.sfen, status.move.usi, status.move.last))}、をさしてください` : ''
-    case 'ahead':
-      return `いまは ${status.side === 'sente' ? 'せんて' : 'ごて'}の ばんです`
-    case 'drop':
-      return 'どの こまを うちましたか'
-    default:
-      return ''
-  }
-}
-
-const route = (usi: string) =>
-  usi[1] === '*' ? '' : `（${squareName(Square.newByUSI(usi.slice(0, 2))!.index)}→${squareName(Square.newByUSI(usi.slice(2, 4))!.index)}）`
-
-type Step = { from?: number; to?: number }
-
-function plan(cells: number[], live: string): Step[] {
-  const position = positionOf(live)
-  const missing = cells.filter((c) => position.board.at(Square.newByIndex(c)))
-  const left = cells.filter((c) => !position.board.at(Square.newByIndex(c)))
-  const distance = (a: number, b: number) => Math.max(Math.abs((a % 9) - (b % 9)), Math.abs(Math.floor(a / 9) - Math.floor(b / 9)))
-  const out: Step[] = missing.map((to) => ({ from: left.sort((a, b) => distance(a, to) - distance(b, to)).shift(), to }))
-  return [...out, ...left.map((from) => ({ from }))]
-}
-
-function steps(cells: number[], live: string, t: (key: string, options?: Record<string, unknown>) => string) {
-  const out = plan(cells, live).map(({ from, to }) =>
-    to === undefined
-      ? t('camera.stepRemove', { from: squareName(from!) })
-      : from === undefined
-        ? t('camera.stepPlace', { piece: squareContent(live, to, t), to: squareName(to) })
-        : t('camera.stepMove', { from: squareName(from), to: squareName(to), piece: squareContent(live, to, t) }),
-  )
-  return out.slice(0, 3).join(' ') + (out.length > 3 ? t('camera.more', { count: out.length - 3 }) : '')
-}
-
-function stepParts(cells: number[], live: string) {
-  const [first] = plan(cells, live)
-  if (!first) return []
-  const { from, to } = first
-  if (to === undefined) return [...squareParts(from!), 'cam:の駒をどけてください']
-  if (from === undefined) return [...squareParts(to), 'cam:に駒を置いてください']
-  return [...squareParts(from), 'cam:の駒を', ...squareParts(to), 'cam:へうごかしてください']
-}
-
-function squareContent(live: string, cell: number, t: (key: string) => string) {
-  const piece = positionOf(live).board.at(Square.newByIndex(cell))
-  return piece ? `${piece.color === Color.BLACK ? '☗' : '☖'}${PIECE_CHAR[piece.type]}` : t('camera.emptySquare')
-}
-
-function statusText(status: CameraStatus, t: (key: string, options?: Record<string, unknown>) => string, corners: number, live: string) {
-  switch (status.kind) {
-    case 'starting':
-      return t('camera.starting')
-    case 'phone':
-      return t(status.link === 'error' ? 'camera.phoneLinkError' : 'camera.phoneWaiting')
-    case 'ended':
-      return t('camera.ended')
-    case 'error':
-      return t(status.reason === 'denied' ? 'camera.denied' : 'camera.unavailable')
-    case 'calibrate':
-      return t('camera.calibrate', { count: corners })
-    case 'moving':
-      return t('camera.moving')
-    case 'watching':
-      return t(status.ready ? 'camera.ready' : 'camera.waiting')
-    case 'over':
-      return t('camera.over')
-    case 'partial':
-      return t('camera.partial', {
-        move: moveText(status.move.sfen, status.move.usi),
-        missing: status.missing.map(squareName).join('・') || '—',
-        extra: status.extra.length ? t('camera.partialExtra', { squares: status.extra.map(squareName).join('・') }) : '',
-      })
-    case 'unstable':
-      return t('camera.unstable', { squares: status.cells.slice(0, 3).map(squareName).join('・') })
-    case 'mismatch':
-      return steps(status.cells, live, t) || t('camera.mismatch', { count: status.cells.length })
-    case 'expect':
-      return status.move
-        ? t('camera.expect', { move: `${moveText(status.move.sfen, status.move.usi, status.move.last)}${route(status.move.usi)}` })
-        : status.cells.length <= 6
-          ? steps(status.cells, live, t)
-          : t('camera.setup', { count: status.cells.length })
-    case 'sent':
-      return t('camera.sent', { move: moveText(status.sfen, status.usi, status.last) })
-    case 'takeback':
-      return t('camera.takeback')
-    case 'ahead':
-      return t('camera.ahead', { side: sideMark(status.side), steps: steps(status.cells, live, t) })
-    case 'unknown':
-      return status.covered ? t('camera.covered') : steps(status.cells, live, t)
-    case 'shifted':
-      return t('camera.shifted')
-    case 'searching':
-      return t('camera.searching')
-    case 'drop':
-      return t('camera.drop')
-    default:
-      return ''
-  }
-}
-
-export function CameraPanel({ onClose, docked = false, onLive, ...deps }: CameraPanelProps) {
+function LiveCamera({ onClose, docked = false, onLive, ...deps }: CameraPanelProps) {
   const { t } = useTranslation()
   const [place, setPlace] = useState(readPlace)
-  const camera = useCamera({ open: true, ...deps, debug: !!place.debug })
+  const debugging = import.meta.env.DEV && !!place.debug
+  const camera = useCamera({ open: true, ...deps, debug: debugging })
   const { status, calibration, video, preview, debug } = camera
   const streaming = !['starting', 'phone', 'ended', 'error', 'calibrate', 'searching'].includes(status.kind)
   useEffect(() => {
@@ -380,6 +57,7 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
   const [drag, setDrag] = useState<number | null>(null)
   const [grab, setGrab] = useState<{ dx: number; dy: number } | null>(null)
   const collapsed = !!place.collapsed
+  const failed = status.kind === 'error'
   const [spoken, setSpoken] = useState({ key: '', at: 0 })
   useEffect(() => {
     if (place.mute) return
@@ -450,10 +128,6 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
     setDraft(null)
   }
 
-  const sources = [
-    ...camera.devices.map((d, i) => ({ value: d.deviceId, label: d.label || t('camera.deviceN', { n: i + 1 }) })),
-    { value: PHONE_SOURCE, label: t('camera.phone') },
-  ]
   const highlighted = 'cells' in status ? status.cells : status.kind === 'drop' ? [status.to.index] : []
   const warn = status.kind === 'error' || status.kind === 'unknown' || status.kind === 'ahead'
   const live = calibration && complete && !draft ? calibration : null
@@ -466,7 +140,7 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
   const cells = live ? highlighted.map((cell) => ({ cell, d: path(cellPolygon(live, cell)) })) : []
   const tone = warn ? 'warn' : undefined
   const dots =
-    place.debug && debug && live
+    debugging && debug && live
       ? debug.occupied.flatMap((on, cell) => {
           const was = debug.baseline?.[cell]
           if (!on && !was) return []
@@ -485,6 +159,7 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
 
   return (
     <Panel
+      className="app-camera"
       aria-label={t('camera.title')}
       data-docked={docked || undefined}
       data-moved={(!docked && place.x !== undefined) || undefined}
@@ -498,19 +173,20 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
         <Button
           variant="icon"
           size="sm"
+          _phone={{ minW: '11' }}
           onClick={() => savePlace({ ...place, collapsed: !collapsed })}
           aria-label={t(collapsed ? 'camera.expand' : 'camera.collapse')}
           aria-expanded={!collapsed}
         >
           <Icon name="chevronDown" size={18} />
         </Button>
-        <Button variant="icon" size="sm" onClick={onClose} aria-label={t('camera.close')}>
+        <Button variant="icon" size="sm" _phone={{ minW: '11' }} onClick={onClose} aria-label={t('camera.close')}>
           <Icon name="close" size={18} />
         </Button>
       </Header>
       <Viewport
         data-docked={docked || undefined}
-        data-collapsed={collapsed || undefined}
+        data-collapsed={collapsed || failed || undefined}
         style={{
           ['--camera-aspect' as string]: `${camera.size?.width ?? 16} / ${camera.size?.height ?? 9}`,
           ['--camera-ratio' as string]: camera.size ? camera.size.width / camera.size.height : 16 / 9,
@@ -538,7 +214,7 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
         {status.kind === 'drop' && (
           <Choices>
             {status.types.map((type: PieceType) => (
-              <Button key={type} size="sm" variant="primary" onClick={() => camera.chooseDrop(type)}>
+              <Button key={type} size="sm" _phone={{ minW: '11' }} variant="primary" onClick={() => camera.chooseDrop(type)}>
                 {PIECE_CHAR[type]}
               </Button>
             ))}
@@ -548,7 +224,7 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
       <Row>
         <Rectified
           ref={preview}
-          data-collapsed={collapsed || undefined}
+          data-collapsed={collapsed || failed || undefined}
           data-idle={!calibration || calibration.corners.length < 4 || undefined}
           aria-hidden="true"
         />
@@ -556,29 +232,23 @@ export function CameraPanel({ onClose, docked = false, onLive, ...deps }: Camera
           <Marks>{statusText(status, t, corners.length, deps.live)}</Marks>
         </Status>
       </Row>
-      {place.debug && debug && <DebugText>{debugText(debug)}</DebugText>}
-      {!collapsed && (
-        <Row>
-          {sources.length > 0 && <Select label={t('camera.device')} value={camera.deviceId} onChange={camera.selectDevice} options={sources} />}
-          <Button size="sm" on={!!place.debug} onClick={() => savePlace({ ...place, debug: !place.debug })}>
-            {t('camera.debug')}
-          </Button>
-          <Button size="sm" on={!place.mute} onClick={() => savePlace({ ...place, mute: !place.mute })}>
-            {t('camera.speak')}
-          </Button>
-          <Button size="sm" onClick={camera.rotate} disabled={!complete}>
-            {t('camera.rotate')}
-          </Button>
-          <Button size="sm" onClick={() => camera.setCorners([])}>
-            {t('camera.corners')}
-          </Button>
-          {status.kind === 'expect' && status.undo && (
-            <Button size="sm" variant="primary" onClick={deps.undo}>
-              {t('camera.undo')}
-            </Button>
-          )}
-        </Row>
-      )}
+      {debugging && debug && <DebugText>{debugText(debug)}</DebugText>}
+      {!collapsed && <CameraControls camera={camera} place={place} onPlace={savePlace} onUndo={deps.undo} />}
     </Panel>
+  )
+}
+
+export function CameraPanel(props: CameraPanelProps) {
+  const [begun, setBegun] = useState(cameraBegun)
+  if (begun) return <LiveCamera {...props} />
+  return (
+    <CameraIntro
+      docked={props.docked}
+      onClose={props.onClose}
+      onBegin={(source) => {
+        beginCamera(source)
+        setBegun(true)
+      }}
+    />
   )
 }

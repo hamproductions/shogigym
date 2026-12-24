@@ -2,7 +2,7 @@ import { cva } from 'styled-system/css'
 import { styled } from 'styled-system/jsx'
 import { Button } from '@/app/ui/Button'
 
-export const Stage = styled('section', {
+export const Stage = styled('main', {
   base: {
     '--stage-gutter': '{spacing.2}',
     position: 'relative',
@@ -11,6 +11,7 @@ export const Stage = styled('section', {
     minW: '0',
     minH: '0',
     background: 'radial-gradient(ellipse 65% 75% at 50% 48%, {colors.stage.glow}, transparent 70%)',
+    '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
       gridRow: '1',
       '--stage-gutter': '{spacing.1.5}',
@@ -67,7 +68,7 @@ export const BoardWrap = styled('div', {
     display: 'flex',
     minH: '0',
     p: 'var(--stage-gutter)',
-    '.app-stage:has(> .app-modebar, > .app-stage-tools) &': { pr: '260px', _compact: { pr: '0' } },
+    '.app-shell:not([data-fs]) .app-stage:has(> .app-modebar, > .app-stage-tools) &': { pr: '260px', _compact: { pr: '0' } },
     '.app-shell[data-fs] &': { p: '0' },
     _compact: {
       '--eval-bar-width': '20px',
@@ -242,7 +243,7 @@ export const evalBarNumber = cva({
     position: 'absolute',
     left: '0',
     right: '0',
-    fontSize: '12px',
+    fontSize: '11px',
     fontWeight: 'bold',
     lineHeight: '1.15',
     textAlign: 'center',
@@ -288,7 +289,7 @@ export const announce = cva({
     '--accent': '#f0bc97',
     position: 'absolute',
     left: '50%',
-    top: '42%',
+    top: '50%',
     zIndex: 'announce',
     w: 'min(92%, 660px)',
     aspectRatio: '3 / 1',
@@ -317,7 +318,7 @@ export const announce = cva({
       clipPath: 'polygon(0 48%, 100% 34%, 100% 48%, 0 58%)',
       animation: 'app-announce-impact 420ms ease-out both',
     },
-    _narrow: { top: '30%', w: 'calc(100% - 24px)' },
+    _narrow: { w: 'calc(100% - 24px)' },
     _motionReduce: { animation: 'none', _before: { animation: 'none' }, _after: { display: 'none' } },
   },
   variants: {

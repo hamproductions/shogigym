@@ -2,10 +2,15 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { reviewMove, type MoveReview } from '@/utils/analysis'
 import type { JosekiMove, JosekiNode } from '@/utils/model'
-import { moveText } from '@/utils/shogi'
+import { engineSupported } from '@/utils/engine'
+import { engineReady, moveText } from '@/utils/shogi'
 import { mistakeIsBad, type Mistake, type ShownMistake } from '@/utils/mistake'
+import { within } from '@/utils/within'
 import type { Tab } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
+import { useLatest } from './useLatest'
+
+const PATIENCE = 6000
 
 function refutationOf(deviation: JosekiMove | undefined) {
   const line: string[] = []
@@ -21,13 +26,19 @@ function refutationOf(deviation: JosekiMove | undefined) {
 export function useMistake(session: BoardSession, setTab: (tab: Tab) => void) {
   const { t } = useTranslation()
   const [mistake, setMistake] = useState<ShownMistake | null>(null)
+  const here = useLatest({ place: `${session.mode}|${session.course?.id ?? ''}`, sfen: session.liveSfen })
 
   async function show(usi: string, expected: string, deviation?: JosekiMove, reason?: string) {
     let refutation = refutationOf(deviation)
     let loss: number | null = null
     let verdict: MoveReview | undefined
-    if (session.ai) {
-      verdict = await reviewMove(session.liveSfen, usi, { movetime: 600 })
+    const { place, sfen } = here.current
+    if (session.ai || (!deviation?.child && engineSupported() && engineReady(sfen))) {
+      verdict = await within(PATIENCE, reviewMove(sfen, usi, { movetime: 600 }))
+      if (here.current.place !== place) return null
+      if (here.current.sfen !== sfen) return verdict
+    }
+    if (verdict) {
       if (!deviation?.child && verdict.reply) refutation = verdict.reply.pv.slice(0, session.modeRef.current === 'tsume' ? 1 : 5)
       loss = Math.max(0, Math.round(verdict.loss * 100))
     }

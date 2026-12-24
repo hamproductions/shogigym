@@ -30,10 +30,17 @@ function loadSheetHeight() {
   }
 }
 
+const panelBody = () => document.querySelector('.app-panel:not(.app-panel-left) .app-panel-body')
+
+let nextFrame = 0
+
 export function scrollPanelTop(smooth = false) {
-  const body = document.querySelector('.app-panel:not(.app-panel-left) .app-panel-body')
-  if (smooth) body?.scrollTo({ top: 0, behavior: 'smooth' })
-  else body?.scrollTo(0, 0)
+  if (nextFrame) return
+  if (smooth) return panelBody()?.scrollTo({ top: 0, behavior: 'smooth' })
+  nextFrame = requestAnimationFrame(() => {
+    nextFrame = 0
+    panelBody()?.scrollTo(0, 0)
+  })
 }
 
 export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taikyoku'; needsPicking: boolean; welcome: boolean }) {
@@ -66,6 +73,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
   const [openedFor, setOpenedFor] = useState('')
   if (openedFor !== pickKey) {
     setOpenedFor(pickKey)
+    if (compact && mode === 'spar') setDrawer(false)
     if (compact && !welcome && (needsPicking || mode === 'lesson')) {
       setDrawer(true)
       if (mode === 'lesson' && sheetH === null) {

@@ -15,6 +15,7 @@ export function buildLanes(sfen: string, nodes: CourseNodes | null, analysis: An
     : bookLookup(sfen).flatMap((h) => h.node.branches.map((b) => neutralBranch(b, h.course)))
   for (const b of branchesHere) {
     if (lanes.some((l) => l.first === b.usi)) continue
+    const wrong = b.kind === 'deviation' || (!nodes && !!b.slip)
     const moves = [b.usi]
     let n = b.child
     while (n && n.branches.length === 1 && n.branches[0].child && moves.length < 6) {
@@ -24,8 +25,8 @@ export function buildLanes(sfen: string, nodes: CourseNodes | null, analysis: An
     lanes.push({
       first: b.usi,
       moves,
-      tag: b.kind === 'deviation' ? 'mistake' : 'book',
-      note: b.kind === 'deviation' ? (b.punishNote ?? b.note) : b.note,
+      tag: wrong ? 'mistake' : 'book',
+      note: wrong ? (b.punishNote ?? b.note) : b.note,
       forks: n && n.branches.length > 1 ? n.branches.length : undefined,
     })
   }

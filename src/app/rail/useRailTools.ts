@@ -17,7 +17,10 @@ export type RailTool = {
   run: () => void
 }
 
+export type ToolGroup = { id: 'first' | 'games' | 'view' | 'other'; tools: RailTool[] }
+
 type ToolActions = {
+  compact: boolean
   view: View
   settingsOpen: boolean
   onSettings: () => void
@@ -29,9 +32,11 @@ type ToolActions = {
   onReport?: () => void
   onTrends?: () => void
   camera?: { on: boolean; toggle: () => void }
+  onGuide?: () => void
 }
 
 export function useRailTools({
+  compact,
   view,
   settingsOpen,
   onSettings,
@@ -43,6 +48,7 @@ export function useRailTools({
   onReport,
   onTrends,
   camera,
+  onGuide,
 }: ToolActions) {
   const { t, i18n } = useTranslation()
   const hydrated = useHydrated()
@@ -67,22 +73,10 @@ export function useRailTools({
         ]
       : []),
   ]
-  const boardTools: RailTool[] = [
-    ...(camera
-      ? [
-          {
-            id: 'camera',
-            icon: 'camera',
-            label: t('rail.camera'),
-            title: t('rail.cameraTitle'),
-            on: camera.on,
-            pressed: camera.on,
-            run: camera.toggle,
-          } satisfies RailTool,
-        ]
-      : []),
-    { id: 'image', icon: 'image', label: t('rail.exportImage'), run: () => onSaveImage(snapshotName) },
-  ]
+  const cameraTool: RailTool[] = camera
+    ? [{ id: 'camera', icon: 'camera', label: t('rail.camera'), title: t('rail.cameraTitle'), on: camera.on, pressed: camera.on, run: camera.toggle }]
+    : []
+  const boardTools: RailTool[] = [{ id: 'image', icon: 'image', label: t('rail.exportImage'), run: () => onSaveImage(snapshotName) }]
   const screenTools: RailTool[] = [
     { id: 'hide', icon: 'panel', label: t('app.hideUiShort'), title: `${t('app.hideUi')} (H)`, run: () => setHideUi(true) },
     ...(!hydrated || document.fullscreenEnabled
@@ -124,22 +118,32 @@ export function useRailTools({
     {
       id: 'control',
       icon: 'control',
-      label: t('rail.control'),
+      label: t('shell.control'),
       title: spellMarks(t('app.controlMapWhoControlsEach'), i18n.language),
       on: showControl,
       pressed: showControl,
       run: () => setShowControl((v) => !v),
     },
   ]
-  const menu: RailTool[] = [
-    ...review,
-    ...controlMap,
-    ...viewTools,
-    ...boardTools,
-    ...screenTools,
-    { id: 'palette', icon: 'command', label: t('rail.commands'), title: t('app.searchLinesAndCommandsK'), run: onPalette },
+  const guide: RailTool[] = onGuide ? [{ id: 'guide', icon: 'study', label: t('welcome.guideTitle'), run: onGuide }] : []
+  const other: RailTool[] = [
+    ...(compact ? [] : guide),
+    ...cameraTool,
+    {
+      id: 'palette',
+      icon: 'command',
+      label: t(compact ? 'shell.search' : 'rail.commands'),
+      title: t(compact ? 'shell.search' : 'app.searchLinesAndCommandsK'),
+      run: onPalette,
+    },
     ...(!flatView ? [{ id: 'tableflip', icon: 'tableflip', label: t('rail.tableFlip'), run: onFlipTable } satisfies RailTool] : []),
     ...(onInstall ? [{ id: 'install', icon: 'install', label: t('rail.install'), run: onInstall } satisfies RailTool] : []),
   ]
-  return { settings, sound, menu }
+  const groups: ToolGroup[] = [
+    { id: 'first', tools: compact ? [settings, sound, ...guide] : [] },
+    { id: 'games', tools: [...review, ...boardTools] },
+    { id: 'view', tools: [...controlMap, ...viewTools, ...screenTools] },
+    { id: 'other', tools: other },
+  ]
+  return { settings, groups }
 }

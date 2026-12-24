@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useLatest } from '@/app/hooks/useLatest'
+import { INSTALL_EVENT } from '@/utils/events'
 
 type InstallPrompt = Event & { prompt: () => Promise<{ outcome: 'accepted' | 'dismissed' }> }
 
@@ -13,6 +15,10 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', retainInstallPrompt)
   import.meta.hot?.dispose(() => window.removeEventListener('beforeinstallprompt', retainInstallPrompt))
 }
+
+const APP_WINDOW = '(display-mode: standalone), (display-mode: fullscreen)'
+
+export const runsInstalled = () => window.matchMedia(APP_WINDOW).matches || !!(navigator as Navigator & { standalone?: boolean }).standalone
 
 export function useInstallApp() {
   const [prompt, setPrompt] = useState<InstallPrompt | null>(() => globalInstallPrompt)
@@ -29,8 +35,8 @@ export function useInstallApp() {
     return () => window.removeEventListener('keydown', close, true)
   }, [help])
   useEffect(() => {
-    const media = window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)')
-    const sync = () => setInstalled(media.matches || !!(navigator as Navigator & { standalone?: boolean }).standalone)
+    const media = window.matchMedia(APP_WINDOW)
+    const sync = () => setInstalled(runsInstalled())
     const available = (event: Event) => {
       event.preventDefault()
       globalInstallPrompt = event as InstallPrompt
@@ -63,5 +69,11 @@ export function useInstallApp() {
       setHelp(true)
     }
   }
+  const installNow = useLatest(install)
+  useEffect(() => {
+    const asked = () => void installNow.current()
+    window.addEventListener(INSTALL_EVENT, asked)
+    return () => window.removeEventListener(INSTALL_EVENT, asked)
+  }, [installNow])
   return { installed, install, help, closeHelp: () => setHelp(false) }
 }

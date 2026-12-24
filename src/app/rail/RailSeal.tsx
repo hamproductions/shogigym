@@ -54,7 +54,7 @@ export function RailSeal({ training }: { training?: RailTraining }) {
       </styled.svg>
       {training && training.goal > 0 && (
         <RailLabel>
-          {t('today.short')} {training.done}/{training.goal}
+          {t('today.short')} {training.done < training.goal ? `${training.done}/${training.goal}` : '✓'}
         </RailLabel>
       )}
     </styled.button>

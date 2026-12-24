@@ -1,0 +1,95 @@
+import { styled } from 'styled-system/jsx'
+import { Marks } from '@/app/ui/SideMark'
+
+const STRIP_HEIGHT = 'calc(2em * {lineHeights.tight} + 2 * {spacing.2.5})'
+const STRIP_MARGIN = '{spacing.1.5} {spacing.2} {spacing.0.5}'
+
+export type Task = { text: string; action?: string; run?: () => void; quiet?: boolean }
+
+export const HintPlace = styled('div', {
+  base: {
+    display: 'none',
+    _compact: {
+      order: '4',
+      flex: 'none',
+      display: 'grid',
+      alignItems: 'center',
+      justifyItems: 'center',
+      minH: STRIP_HEIGHT,
+      m: STRIP_MARGIN,
+      fontSize: 'sm',
+      _empty: { display: 'none' },
+    },
+    '.app-shell[data-fs] &, .app-shell[data-drawer-open] &': { display: 'none' },
+    '.app-shell[data-covered] &': { visibility: 'hidden' },
+  },
+})
+
+export const CoachSpace = styled('div', {
+  base: {
+    display: 'none',
+    fontSize: 'sm',
+    _compact: { order: '4', flex: 'none', display: 'block', h: STRIP_HEIGHT, m: STRIP_MARGIN },
+    '.app-shell[data-fs] &, .app-shell[data-drawer-open] &, .app-hint-place:not(:empty) ~ &': { display: 'none' },
+  },
+})
+
+const Strip = styled('div', {
+  base: {
+    display: 'none',
+    '.app-shell[data-fs] &, .app-hint-place:not(:empty) ~ &': { display: 'none' },
+    '.app-shell[data-covered] &': { visibility: 'hidden' },
+    _compact: {
+      order: '4',
+      flex: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '2.5',
+      h: STRIP_HEIGHT,
+      m: STRIP_MARGIN,
+      p: '{spacing.2.5} {spacing.3}',
+      borderRadius: 'lg',
+      bg: 'overlay',
+      color: 'fg.default',
+      fontSize: 'sm',
+      lineHeight: 'tight',
+      textAlign: 'left',
+      boxShadow: 'inset 0 0 0 1px {colors.border}',
+    },
+  },
+})
+
+const Label = styled('b', {
+  base: { flex: 'none', p: '{spacing.1.5} {spacing.2.5}', borderRadius: 'md', fontSize: 'xs' },
+  variants: { quiet: { true: { bg: 'surface.3', color: 'fg.default' }, false: { bg: 'accent', color: 'accent.contrast' } } },
+})
+
+const HelpButton = styled('button', {
+  base: { alignSelf: 'stretch', flex: 'none', display: 'grid', placeItems: 'center', minW: '11', my: '-2.5', mr: '-3', pl: '1', pr: '3', lineHeight: 'tight' },
+})
+
+/** The one line under the board on a phone. A quiet task is only read: its help is a button of its own, so that a tap on the words gives nothing away. */
+export function PhoneTask({ task: { text, action, run, quiet = false } }: { task: Task }) {
+  const words = (
+    <styled.span flex="1" minW="0" maxH="calc(2em * {lineHeights.tight})" overflowY="auto">
+      <Marks>{text}</Marks>
+    </styled.span>
+  )
+  if (!quiet)
+    return (
+      <Strip as="button" className="app-phone-task" onClick={run}>
+        {words}
+        {action && <Label quiet={false}>{action} ›</Label>}
+      </Strip>
+    )
+  return (
+    <Strip className="app-phone-task">
+      {words}
+      {action && (
+        <HelpButton type="button" onClick={run}>
+          <Label quiet>{action} ›</Label>
+        </HelpButton>
+      )}
+    </Strip>
+  )
+}

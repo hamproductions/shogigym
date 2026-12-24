@@ -46,6 +46,7 @@ export const RailNav = styled('nav', {
       borderTop: '1px solid {colors.border}',
       overflow: 'hidden',
       '.app-shell[data-focus] > &': { display: 'none' },
+      '.app-shell[data-covered] > &': { visibility: 'hidden' },
     },
     _short: { gap: '2px', pt: '1' },
   },
@@ -98,7 +99,7 @@ export const RailLabel = styled('span', {
     kind: {
       bar: { fontSize: '2xs', _compact: { fontSize: '2xs', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } },
       sound: { fontSize: '2xs', _compact: { display: 'none' } },
-      menu: { fontSize: 'md' },
+      menu: { fontSize: 'md', _short: { display: 'inline' } },
     },
   },
   defaultVariants: { kind: 'bar' },

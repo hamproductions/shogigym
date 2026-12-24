@@ -21,6 +21,8 @@ import { localizeSquares } from './notation'
 import { positionHash } from './positionHash'
 import { getCard, positionKey } from './srs'
 import lessonNotesEn from '@/data/lesson-notes-en.json'
+import { savedRecord } from '@/utils/saved'
+import { saveText } from '@/utils/saving'
 
 export type CourseNodes = Map<string, JosekiNode>
 export type BookMove = { usi: string; note?: string; kind: string }
@@ -33,6 +35,8 @@ export const mainBranch = (node: JosekiNode | null | undefined) =>
 
 export const goodBranches = (node: JosekiNode | null | undefined) => node?.branches.filter((b) => b.kind !== 'deviation' && b.child) ?? []
 
+const recommended = (branch: Pick<JosekiMove, 'kind' | 'slip'>) => branch.kind !== 'deviation' && !branch.slip
+
 const REPLIES_KEY = 'joseki-practice:quiz-replies:v1'
 const UNSEEN_WEIGHT = 4
 const FAILED_WEIGHT = 2
@@ -40,11 +44,7 @@ const FAILED_WEIGHT = 2
 const replyKey = (node: JosekiNode, usi: string) => `${positionHash(node.sfen)}:${usi}`
 
 function seenReplies(): Record<string, Record<string, number>> {
-  try {
-    return JSON.parse(localStorage.getItem(REPLIES_KEY) ?? '{}')
-  } catch {
-    return {}
-  }
+  return savedRecord(REPLIES_KEY)
 }
 
 function failedAfter(course: Course, reply: JosekiMove) {
@@ -56,14 +56,17 @@ function failedAfter(course: Course, reply: JosekiMove) {
   return failed
 }
 
+export const timesSeen = (course: Course, node: JosekiNode, usi: string) => seenReplies()[course.id]?.[replyKey(node, usi)] ?? 0
+
+export function replyWeight(course: Course, node: JosekiNode, reply: JosekiMove) {
+  const times = timesSeen(course, node, reply.usi)
+  return (times ? 1 / times : UNSEEN_WEIGHT) + (failedAfter(course, reply) ? FAILED_WEIGHT : 0)
+}
+
 export function quizReply(course: Course, node: JosekiNode | undefined, random = Math.random): JosekiMove | undefined {
   const replies = goodBranches(node)
   if (!node || replies.length < 2) return mainBranch(node)
-  const seen = seenReplies()[course.id] ?? {}
-  const weights = replies.map((reply) => {
-    const times = seen[replyKey(node, reply.usi)] ?? 0
-    return (times ? 1 / times : UNSEEN_WEIGHT) + (failedAfter(course, reply) ? FAILED_WEIGHT : 0)
-  })
+  const weights = replies.map((reply) => replyWeight(course, node, reply))
   let at = random() * weights.reduce((sum, weight) => sum + weight, 0)
   return replies.find((_, i) => (at -= weights[i]) <= 0) ?? replies[0]
 }
@@ -73,11 +76,7 @@ export function rememberReply(course: Course, node: JosekiNode | undefined, usi:
   const all = seenReplies()
   const key = replyKey(node, usi)
   const seen = all[course.id] ?? {}
-  try {
-    localStorage.setItem(REPLIES_KEY, JSON.stringify({ ...all, [course.id]: { ...seen, [key]: (seen[key] ?? 0) + 1 } }))
-  } catch (error) {
-    console.warn('seen replies not persisted', error)
-  }
+  saveText(REPLIES_KEY, JSON.stringify({ ...all, [course.id]: { ...seen, [key]: (seen[key] ?? 0) + 1 } }))
 }
 
 export function lineOf(course: Course, moves: readonly string[]) {
@@ -165,7 +164,7 @@ function strategyNodes(strategyId: string, side: Side, sfen: string) {
 
 export function strategyMove(strategyId: string, side: Side, sfen: string) {
   const options = strategyNodes(strategyId, side, sfen).flatMap((node) => {
-    const pick = mainBranch(node)
+    const pick = mainBranch({ ...node, branches: node.branches.filter(recommended) })
     return pick ? [pick] : []
   })
   return options[Math.floor(Math.random() * options.length)]
@@ -174,14 +173,15 @@ export function strategyMove(strategyId: string, side: Side, sfen: string) {
 export async function strategyReply(strategyId: string, side: Side, sfen: string, ply: number) {
   if (!strategyId || ply >= 48) return undefined
   await loadBookFor([sfen])
-  const allowed = strategyNodes(strategyId, side, sfen).flatMap((node) => goodBranches(node))
+  const allowed = strategyNodes(strategyId, side, sfen).flatMap((node) => goodBranches(node).filter(recommended))
+  if (!allowed.length) return undefined
   let evaluated: Awaited<ReturnType<typeof openingMoves>> = []
   try {
     evaluated = await openingMoves(sfen)
   } catch (error) {
     console.warn('opening book unavailable; using engine fallback', error)
   }
-  const matching = allowed.length ? evaluated.filter((move) => allowed.some((branch) => branch.usi === move.usi)) : evaluated
+  const matching = evaluated.filter((move) => allowed.some((branch) => branch.usi === move.usi))
   if (matching.length) {
     const best = Math.max(...matching.map((move) => move.score))
     const pool = matching.filter((move) => move.score === best)
@@ -215,7 +215,7 @@ function uniqueBook(sfen: string): BookMove[] {
   const seen = new Map<string, BookMove>()
   for (const hit of lessonsFirst(sfen))
     for (const b of hit.node.branches) {
-      if (b.kind === 'deviation' || !b.child) continue
+      if (!recommended(b) || !b.child) continue
       const existing = seen.get(b.usi)
       const note = neutralNote(lessonText(b.note, b.noteEn, i18n.language, hit.course), hit.course)
       if (!existing) seen.set(b.usi, { usi: b.usi, note, kind: b.kind })
@@ -250,7 +250,7 @@ export function bookAtPly(sfens: string[], moves: string[], ply: number): BookHi
   return null
 }
 
-export const inBook = (sfen: string, usi: string) => bookLookup(sfen).some((h) => h.node.branches.some((b) => b.usi === usi && b.kind !== 'deviation'))
+export const inBook = (sfen: string, usi: string) => bookLookup(sfen).some((h) => h.node.branches.some((b) => b.usi === usi && recommended(b)))
 
 export const isBookMove = (sfen: string, usi: string) =>
   loadBookFor([sfen]).then(
@@ -265,7 +265,5 @@ export const setupOf = (course: Course, main?: string) =>
   SETUPS.find((s) => s.id === course.setupId && (!main || s.technique || s.main === main)) ??
   SETUPS.find((s) => s.courseIds.includes(course.id) && (!main || s.technique || s.main === main)) ??
   SETUPS.find((s) => s.courseIds.includes(course.id))
-
-export const setupsFor = (main: string) => SETUPS.filter((s) => s.main === main)
 
 export const coursesOf = (courseIds: string[]) => courseIds.flatMap((id) => courseById(id) ?? [])

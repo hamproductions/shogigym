@@ -150,7 +150,7 @@ export const select = defineSlotRecipe({
     size: {
       xs: {
         content: { p: '1', gap: '0.5', fontSize: 'sm' },
-        item: { px: '2', minH: '8', gap: '2', fontSize: 'sm' },
+        item: { px: '2', minH: '8', gap: '2', fontSize: 'sm', _coarse: { minH: '11' } },
         itemGroup: { gap: '0.5' },
         itemGroupLabel: { px: '2', height: '8' },
         trigger: { ps: '2.5', pe: '2', minH: 'control.sm', fontSize: 'sm', gap: '2', '@media (pointer: coarse)': { minH: '10' } },

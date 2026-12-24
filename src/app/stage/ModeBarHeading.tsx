@@ -4,6 +4,7 @@ import { styled } from 'styled-system/jsx'
 import { spellMarks } from '@/utils/notation'
 import { useGlide } from '@/app/hooks/useGlide'
 import { FlipMarks, SideMark } from '@/app/ui/SideMark'
+import type { TurnWords } from '@/app/modes/spar/outcome'
 
 export function ModeBarHeading({
   seal,
@@ -13,11 +14,15 @@ export function ModeBarHeading({
   ply,
   lastMove,
   turn,
+  turnWords,
+  aim,
   flipped,
   busy,
   wideMove,
   turnCompactOnly,
   taskBelow,
+  tabsBeside,
+  whole,
 }: {
   seal: ReactNode
   title: string
@@ -26,11 +31,15 @@ export function ModeBarHeading({
   ply: string
   lastMove?: string
   turn: 'sente' | 'gote'
+  turnWords?: TurnWords | null
+  aim?: boolean
   flipped?: boolean
   busy?: boolean
   wideMove?: boolean
   turnCompactOnly?: boolean
   taskBelow?: boolean
+  tabsBeside?: boolean
+  whole?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const [before, after] = t('app.toMove', { side: '\u0001' }).split('\u0001')
@@ -38,6 +47,7 @@ export function ModeBarHeading({
     <styled.div
       className="app-modebar-heading"
       data-task-below={taskBelow || undefined}
+      data-tabs={tabsBeside ? (lastMove ? 'move' : 'title') : undefined}
       display="contents"
       css={{ '[data-in-panel] > &': { w: '100%', minW: '0', display: 'flex', alignItems: 'center', gap: '2.5' } }}
       _compact={{
@@ -52,6 +62,7 @@ export function ModeBarHeading({
         boxShadow: 'inset 0 0 0 1px {colors.border}',
         '[data-sheet-up] &': { display: 'none' },
         '&[data-task-below]': { display: 'none' },
+        '&[data-tabs]': { pr: 'calc(min(52%, 240px) + {spacing.2})' },
       }}
     >
       <styled.span
@@ -69,13 +80,20 @@ export function ModeBarHeading({
         fontSize="lg"
         letterSpacing="seal"
         _compact={{ minW: '32px', h: '32px', fontSize: 'sm' }}
-        _short={{ minW: '30px', h: '30px', fontSize: 'sm' }}
+        _short={{ display: 'none' }}
         css={{ '[data-in-panel] &': { minW: '36px', h: '36px', fontSize: 'md' } }}
       >
         {seal}
       </styled.span>
-      <styled.span flex="1" minW="0" display="flex" flexDirection="column" _compact={{ flex: '1 1 0' }}>
-        <styled.strong
+      <styled.span
+        flex="1"
+        minW="0"
+        display="flex"
+        flexDirection="column"
+        _compact={{ flex: '1 1 0', '[data-tabs=move] > &': { position: 'absolute', w: '1px', h: '1px', overflow: 'hidden', clipPath: 'inset(50%)' } }}
+      >
+        <styled.h1
+          m="0"
           overflow="hidden"
           textOverflow="ellipsis"
           whiteSpace="nowrap"
@@ -83,12 +101,29 @@ export function ModeBarHeading({
           fontWeight="heavy"
           fontSize="lg"
           lineHeight="snug"
-          _compact={{ display: 'block', fontSize: 'sm' }}
+          _compact={{
+            display: 'block',
+            fontSize: 'sm',
+            '&[data-aim]': { display: '-webkit-box', fontSize: 'xs', lineHeight: 'tight', whiteSpace: 'normal', lineClamp: '2' },
+          }}
           _short={{ fontSize: 'md' }}
           css={{ '[data-in-panel] &': { fontSize: 'md', whiteSpace: 'normal', lineClamp: '2' } }}
+          data-aim={aim || undefined}
         >
           <FlipMarks flipped={flipped}>{title}</FlipMarks>
-        </styled.strong>
+        </styled.h1>
+        {turnWords && (
+          <styled.b
+            display="none"
+            fontSize="sm"
+            lineHeight="snug"
+            color={turnWords.bright ? 'highlight' : 'fg.muted'}
+            whiteSpace="nowrap"
+            _compact={{ display: 'block' }}
+          >
+            {turnWords.text}
+          </styled.b>
+        )}
         <styled.span
           overflow="hidden"
           textOverflow="ellipsis"
@@ -97,7 +132,14 @@ export function ModeBarHeading({
           fontSize="sm"
           _compact={{ display: 'none' }}
           _short={{ display: 'none' }}
-          role="status"
+          css={{
+            '&[data-told]': {
+              '[data-in-panel] &': { whiteSpace: 'normal', lineHeight: 'snug', lineClamp: '2', minH: 'calc(2em * {lineHeights.snug})', _short: { minH: '0' } },
+            },
+            '&[data-told][data-whole]': { '[data-in-panel] &': { lineClamp: '5' } },
+          }}
+          data-told={(!note && !!instruction) || undefined}
+          data-whole={whole || undefined}
           aria-busy={busy}
         >
           {note ?? <FlipMarks flipped={flipped}>{instruction}</FlipMarks>}
@@ -112,8 +154,15 @@ export function ModeBarHeading({
         flexDirection="column"
         alignItems="flex-end"
         lineHeight="tight"
-        _compact={{ gap: '0', w: wideMove ? 'max-content' : '8em', ml: 'auto' }}
-        css={{ '[data-in-panel] &': { w: 'auto', maxW: '45%' } }}
+        _compact={{
+          gap: '0',
+          w: wideMove ? 'max-content' : '8em',
+          ml: 'auto',
+          '[data-tabs=move] > &': { ml: '0', alignItems: 'flex-start' },
+          '[data-tabs=title] > &': { visibility: 'hidden', w: '0', ml: '0', overflow: 'hidden', whiteSpace: 'nowrap' },
+        }}
+        css={{ '[data-in-panel] &': { w: 'auto', maxW: '45%', '&[data-spare]': { display: 'none' } } }}
+        data-spare={(whole && taskBelow) || undefined}
       >
         <styled.span
           color="fg.muted"
@@ -145,7 +194,7 @@ export function ModeBarHeading({
           color="fg.muted"
           fontSize="xs"
           visibility={turnCompactOnly ? 'hidden' : undefined}
-          _compact={{ display: 'block', visibility: 'visible' }}
+          _compact={{ display: 'block', visibility: turnWords ? 'hidden' : 'visible' }}
           _short={{ display: 'none' }}
         >
           {before}
@@ -159,7 +208,8 @@ export function ModeBarHeading({
 
 export function EvalChip({ rate, barShown, flipped }: { rate: number; barShown: boolean; flipped?: boolean }) {
   const { t, i18n } = useTranslation()
-  const fill = useGlide<HTMLSpanElement>('width', rate * 100)
+  const share = flipped ? 1 - rate : rate
+  const fill = useGlide<HTMLSpanElement>('width', share * 100)
   return (
     <styled.span
       display="inline-flex"
@@ -195,10 +245,10 @@ export function EvalChip({ rate, barShown, flipped }: { rate: number; barShown: 
         overflow="hidden"
         _compact={{ flex: '1', w: 'auto', h: '12px', '[data-sheet-up] &': { h: '6px', borderRadius: '0' } }}
       >
-        <styled.span ref={fill} position="absolute" inset="0 auto 0 0" bg="meter.fill" style={{ width: `${rate * 100}%` }} />
+        <styled.span ref={fill} position="absolute" inset="0 auto 0 0" bg="meter.fill" style={{ width: `${share * 100}%` }} />
       </styled.span>
       <styled.b minW="56px" fontSize="md" fontVariantNumeric="tabular-nums" _compact={{ minW: '0' }}>
-        <SideMark side={rate >= 0.5 ? 'sente' : 'gote'} flipped={flipped} /> {Math.round(Math.max(rate, 1 - rate) * 100)}%
+        <SideMark side={flipped ? 'gote' : 'sente'} flipped={flipped} /> {Math.round(share * 100)}%
       </styled.b>
     </styled.span>
   )

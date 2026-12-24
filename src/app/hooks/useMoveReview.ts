@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { reviewMove, type MoveReview } from '@/utils/analysis'
-import { engineSupported } from '@/utils/engine'
+import { engineSupported, useEngineStatus } from '@/utils/engine'
 import { colorSide, engineReady, positionOf } from '@/utils/shogi'
 import { isBookMove } from '@/utils/book'
 import { cachedReview, rememberReview } from '@/app/memory'
@@ -8,6 +8,7 @@ import { isGameMode } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
 
 function useReview(sfens: string[], moves: string[], cursor: number, enabled: boolean) {
+  const { epoch } = useEngineStatus()
   const [state, setState] = useState<{ key: string; review: MoveReview } | null>(null)
   const key = cursor > 0 ? `${sfens[cursor - 1]}|${moves[cursor - 1]}` : ''
   useEffect(() => {
@@ -33,7 +34,7 @@ function useReview(sfens: string[], moves: string[], cursor: number, enabled: bo
       cancelled = true
       controller.abort()
     }
-  }, [key, enabled])
+  }, [key, enabled, epoch])
   return enabled && state?.key === key ? state.review : null
 }
 

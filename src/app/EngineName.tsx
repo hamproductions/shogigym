@@ -22,7 +22,9 @@ export function EngineName({ kind }: { kind?: EngineKind }) {
       </Text>
       {matching && status.error && (
         <div role="alert">
-          <Result tone="wrong">{status.error}</Result>
+          <Result tone="wrong" title={status.error}>
+            {status.error === t('engine.noEvalFile') ? status.error : t('robust.engine.failed')}
+          </Result>
           <Button size="sm" onClick={restartEngine}>
             {t('tsume.tryAgain')}
           </Button>

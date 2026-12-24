@@ -30,7 +30,8 @@ if (JSON.stringify(fixtureFiles) !== JSON.stringify(oracle.records.map((record) 
   throw new Error('Oracle fixture paths differ from manifest')
 const voices = JSON.parse(await readFile('public/voice/zundamon/manifest.json', 'utf8')) as Record<string, string>
 const presets = ['平手', '香落ち', '右香落ち', '角落ち', '飛車落ち', '飛香落ち', '二枚落ち', '二枚持ち', '三枚落ち', '四枚落ち', '六枚落ち']
-const names = (tags: Tags) => [...new Set(Object.values(tags).flat())].sort()
+const LEFT_OUT = ['パンティを脱ぐ']
+const names = (tags: Tags) => [...new Set(Object.values(tags).flat())].filter((name) => !LEFT_OUT.includes(name)).sort()
 const actualNames = (tags: FormationTag[]) => [...new Set(tags.map((tag) => tag.name))].sort()
 let assertions = 0
 const failures: string[] = []

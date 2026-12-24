@@ -4,13 +4,17 @@ import type { Score } from './engine'
 
 export const sideMark = (side: Side | Color) => (side === 'sente' || side === Color.BLACK ? '☗' : '☖')
 
+const NAMED_MARK = /[☗☖▲△]\s?(?=先手|後手|Sente|Gote)|(?<=先手|後手|Sente|Gote)\s?[☗☖▲△](?=$|[\s)）」、。,.])/g
+
 /** Native tooltips cannot turn a glyph with the board, so they name the sides in words. */
 export const spellMarks = (text: string, lang: string) =>
-  text.replace(
-    /([☗☖▲△])(\s?)/g,
-    (_, mark: string, space: string) =>
-      `${mark === '☗' || mark === '▲' ? (lang === 'ja' ? '先手' : 'Sente') : lang === 'ja' ? '後手' : 'Gote'}${space || (lang === 'ja' ? '' : ' ')}`,
-  )
+  text
+    .replace(NAMED_MARK, '')
+    .replace(
+      /([☗☖▲△])(\s?)/g,
+      (_, mark: string, space: string) =>
+        `${mark === '☗' || mark === '▲' ? (lang === 'ja' ? '先手' : 'Sente') : lang === 'ja' ? '後手' : 'Gote'}${space || (lang === 'ja' ? '' : ' ')}`,
+    )
 
 export const rankKanji = (rank: number): string => {
   const digits = '一二三四五六七八九'

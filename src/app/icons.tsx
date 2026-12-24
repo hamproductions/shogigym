@@ -13,6 +13,7 @@ const paths = {
   analyze: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21',
   engine: 'M4 18a8 8 0 1 1 16 0M12 18l4-6M8 18h8',
   coach: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+  think: 'M9 18h6M10 21h4M8 13.5a6 6 0 1 1 8 0c-.7.7-1 1.5-1 2.5H9c0-1-.3-1.8-1-2.5z',
   flow: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2',
   moves: 'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',
   library: 'M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z',
