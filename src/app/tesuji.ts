@@ -72,7 +72,7 @@ const T = {
       {
         when: ({ sfen, to, mine }) => [-1, 1].some((step) => coversGold(sfen, to, step, mine)),
         ja: '相手の大駒が自陣を攻めていて、金の下のマスが空いている',
-        en: 'An enemy major piece attacks your back ranks, and the square under your gold is empty.',
+        en: 'An enemy rook or bishop attacks your back ranks, and the square under your gold is empty.',
       },
       {
         ja: '自陣の一番下のマスが空いていて、その筋に自分の歩がない',
@@ -138,11 +138,11 @@ const T = {
       {
         when: ({ attackers }) => !attackers.length,
         ja: '敵陣の一つ手前に、相手の駒が利いていない空きマスがある',
-        en: 'An empty square just outside the promotion zone that no enemy piece guards.',
+        en: 'An empty square just outside the enemy camp that no enemy piece guards.',
       },
       {
         ja: '敵陣の一つ手前のマスが空いていて、その先のマスも空いている',
-        en: 'A square just outside the promotion zone is empty, and so is the square after it.',
+        en: 'A square just outside the enemy camp is empty, and so is the square after it.',
       },
     ],
   },
@@ -390,6 +390,8 @@ export function tesujiLook(kind: Tesuji, sfen: string, usi: string): Text {
 const BY_NAME = new Map<string, Tesuji>(Object.values(T).map((kind) => [kind.ja, kind]))
 
 export const tesujiLabel = (name: string, lang: Lang) => (lang === 'ja' ? name : `${tesujiByName(name).en} (${name})`)
+
+export const tesujiName = (name: string, lang: Lang) => (lang === 'ja' ? name : (BY_NAME.get(name)?.en ?? name))
 
 export const tesujiByName = (name: string) => BY_NAME.get(name)!
 

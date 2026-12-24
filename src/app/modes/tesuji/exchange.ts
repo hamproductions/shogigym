@@ -1,6 +1,6 @@
 type Turn = 0 | 1
 type Cells = (string | null)[]
-type Board = { cells: Cells; hands: [Record<string, number>, Record<string, number>]; turn: Turn }
+export type Board = { cells: Cells; hands: [Record<string, number>, Record<string, number>]; turn: Turn }
 type Step = { from: number; to: number; piece: string; promote: boolean }
 
 export const VALUE: Record<string, number> = {
@@ -64,13 +64,13 @@ const fileOf = (cell: number) => cell % 9
 const rankOf = (cell: number) => Math.floor(cell / 9)
 const inside = (x: number, y: number) => x >= 0 && x < 9 && y >= 0 && y < 9
 const squareOf = (cell: number) => `${9 - fileOf(cell)}${'abcdefghi'[rankOf(cell)]}`
-const usiOf = ({ from, to, piece, promote }: Step) => `${from < 0 ? `${piece}*` : squareOf(from)}${squareOf(to)}${promote ? '+' : ''}`
+export const usiOf = ({ from, to, piece, promote }: Step) => `${from < 0 ? `${piece}*` : squareOf(from)}${squareOf(to)}${promote ? '+' : ''}`
 const typeOf = (piece: string) => piece.toUpperCase()
 const ownedBy = (piece: string, turn: Turn) => (piece === typeOf(piece)) === (turn === 0)
 const other = (turn: Turn): Turn => (turn === 0 ? 1 : 0)
 const depthInto = (rank: number, turn: Turn) => (turn === 0 ? rank : 8 - rank)
 
-function parse(sfen: string): Board {
+export function parse(sfen: string): Board {
   const [rows, turn, held] = sfen.split(' ')
   const cells: Cells = []
   for (const [token] of rows.replaceAll('/', '').matchAll(/\+?[A-Za-z]|\d/g)) {
@@ -97,7 +97,7 @@ function reach(cells: Cells, from: number, turn: Turn) {
 
 const stuck = (piece: string, rank: number) => (piece === 'N' ? rank < 2 : 'PL'.includes(piece) && rank < 1)
 
-function steps({ cells, hands, turn }: Board, loud: boolean): Step[] {
+export function steps({ cells, hands, turn }: Board, loud: boolean): Step[] {
   const out: Step[] = []
   cells.forEach((piece, from) => {
     if (!piece || !ownedBy(piece, turn)) return
@@ -123,7 +123,7 @@ function steps({ cells, hands, turn }: Board, loud: boolean): Step[] {
   return out
 }
 
-function play(board: Board, { from, to, piece, promote }: Step): [Board, number] {
+export function play(board: Board, { from, to, piece, promote }: Step): [Board, number] {
   const { turn } = board
   const cells = board.cells.slice()
   const hands: Board['hands'] = [{ ...board.hands[0] }, { ...board.hands[1] }]
@@ -157,9 +157,9 @@ function settle(board: Board, floor: number, ceiling: number, depth: number): nu
 const attacked = ({ cells }: Board, cell: number, by: Turn) =>
   cells.some((piece, from) => !!piece && ownedBy(piece, by) && reach(cells, from, by).includes(cell))
 
-const inCheck = (board: Board, turn: Turn) => attacked(board, board.cells.indexOf(turn === 0 ? 'K' : 'k'), other(turn))
+export const inCheck = (board: Board, turn: Turn) => attacked(board, board.cells.indexOf(turn === 0 ? 'K' : 'k'), other(turn))
 
-const legalSteps = (board: Board) => steps(board, false).filter((step) => !inCheck(play(board, step)[0], board.turn))
+export const legalSteps = (board: Board) => steps(board, false).filter((step) => !inCheck(play(board, step)[0], board.turn))
 
 function stepOf(board: Board, usi: string) {
   const all = steps(board, false)

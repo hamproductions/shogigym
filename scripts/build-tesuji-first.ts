@@ -6,11 +6,24 @@ import { movesThatMate } from './lessons/sheet-mate'
 
 type Text = { ja: string; en: string }
 type Item = { id?: string; drill?: string; sfen: string; answer: string; also?: string[]; marks?: string[]; crop?: number[]; gain: Text }
-type Trick = { id: string; order: number; tesuji?: string; name: Text; ask: Text; short: Text; idea: Text; picture: Item; tiny: Item[]; full: Item[] }
+type Trick = {
+  id: string
+  order: number
+  tesuji?: string
+  name: Text
+  ask: Text
+  short: Text
+  idea: Text
+  keep: Text
+  aim?: Text
+  picture: Item
+  tiny: Item[]
+  full: Item[]
+}
 
 const SOURCE = 'data/tesuji-first'
 const TARGET = 'src/data/tesuji-first.json'
-const LIMITS = { name: [14, 34], ask: [60, 130], short: [24, 45], idea: [64, 150], gain: [48, 110] }
+const LIMITS = { name: [14, 34], ask: [60, 130], short: [24, 45], idea: [64, 150], keep: [16, 40], aim: [48, 96], gain: [48, 110] }
 const MARGIN = 2
 const MIN_GAIN = 2
 
@@ -80,7 +93,8 @@ const tricks = readdirSync(SOURCE)
   .sort((a, b) => a.order - b.order)
 
 const built = tricks.map((trick) => {
-  for (const key of ['name', 'ask', 'short', 'idea'] as const) words(`${trick.id} ${key}`, trick[key], LIMITS[key])
+  for (const key of ['name', 'ask', 'short', 'idea', 'keep'] as const) words(`${trick.id} ${key}`, trick[key], LIMITS[key])
+  if (trick.aim) words(`${trick.id} aim`, trick.aim, LIMITS.aim)
   if (trick.tiny.length < 4 || trick.tiny.length > 6) problems.push(`${trick.id}: ${trick.tiny.length} tiny positions`)
   if (!trick.full.length) problems.push(`${trick.id}: no full board`)
   check(`${trick.id} picture`, trick.picture, false)

@@ -1,87 +1,20 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Box, styled, Wrap } from 'styled-system/jsx'
-import { moveText, positionOf } from '@/utils/shogi'
-import { sideMark } from '@/utils/notation'
+import { Wrap } from 'styled-system/jsx'
 import { ORIGIN_KEY, returnToGame, stored } from '@/app/modes/lesson/reading'
-import { useSettings } from '@/appearance/settings'
-import { tesujiByName, tesujiLabel, tesujiLook } from '@/app/tesuji'
 import { inTesujiFilter, tesujiDrills, tesujiStats } from '@/app/tesujiDrills'
 import { Button } from '@/app/ui/Button'
-import { Card } from '@/app/ui/Card'
-import { BackLink, Muted, NarrowColumn, Note, Result, TaskText } from '@/app/panels/panels.styles'
-import { Marks } from '@/app/ui/SideMark'
-import { gainText } from './marks'
-import { pieceHint } from './pieceHint'
-import type { TesujiState, TesujiTrainer } from './useTesuji'
-import { TrickList } from './TrickList'
+import { BackLink, Muted, NarrowColumn } from '@/app/panels/panels.styles'
+import { DrillTask } from './DrillTask'
+import { ROUND } from './pick'
+import { roundOpen } from './progress'
+import { RoundTask } from './RoundTask'
+import { canHint, isDone, isOpen } from './state'
+import { SwapTask } from './SwapTask'
+import { TrickCards } from './TrickCards'
 import { TrickTask } from './TrickTask'
-
-function DrillTask({ drill }: { drill: TesujiState }) {
-  const { t } = useTranslation()
-  const { lang } = useSettings()
-  const { sfen, answer, from, note, tesuji } = drill.item
-  const kind = tesujiByName(tesuji!)
-  const look = tesujiLook(kind, sfen, answer)[lang]
-  const named = drill.guided || drill.filter !== 'all' || drill.hint > 0 || drill.status !== 'asking'
-  const gain = gainText(drill.item, lang, t)
-  return (
-    <>
-      <TaskText css={{ '* + &': { mt: '3' } }}>
-        <Marks>{t('tesuji.toMoveFindThe', { side: sideMark(positionOf(sfen).color) })}</Marks>
-        {named ? <strong>{tesujiLabel(drill.filter === 'all' || drill.filter === 'mine' ? tesuji! : drill.filter, lang)}</strong> : t('tesuji.tesuji')}
-        {t('tesuji.findTheEnd')}
-      </TaskText>
-      {drill.status === 'asking' && drill.guided && (
-        <Note mt="3" mb="0">
-          {t('tactics.lookFor', { look })}
-        </Note>
-      )}
-      {drill.status === 'asking' && drill.wrong && (
-        <Result tone="wrong" mt="3">
-          <Marks>{t(drill.hint > 0 ? 'tesuji.isNotItLookAgain' : 'tesuji.isNotItLookAgain2', { move: moveText(sfen, drill.wrong) })}</Marks>
-        </Result>
-      )}
-      {drill.status === 'asking' && drill.hint > 0 && (
-        <Note as="div" mt="3">
-          {!drill.guided && (
-            <p>
-              <Marks>{t('tesuji.hintIdea', { tesuji: tesujiLabel(kind.ja, lang), look })}</Marks>
-            </p>
-          )}
-          {drill.hint > 1 && (
-            <p>
-              <Marks>{pieceHint(sfen, answer, t)}</Marks>
-            </p>
-          )}
-        </Note>
-      )}
-      {drill.status !== 'asking' && (
-        <Card tone={drill.status === 'right' ? 'good' : null} mt="3">
-          <strong>
-            {drill.status === 'right' ? '✓ ' : ''}
-            <Marks>{`${moveText(sfen, answer)}: ${tesujiLabel(kind.ja, lang)}`}</Marks>
-          </strong>
-          {gain && <p>{gain}</p>}
-          <p>
-            <Marks>{kind.explain[lang]}</Marks>
-          </p>
-          <Box my="3" p="3" borderRadius="lg" bg="warning.soft">
-            <styled.span display="block" color="highlight" fontSize="xs" fontWeight="bold">
-              {t('tesuji.look')}
-            </styled.span>
-            {look}
-          </Box>
-          {note && (
-            <Note>
-              <Marks>{note[lang]}</Marks>
-            </Note>
-          )}
-          {from && <Muted>{t('tesuji.from', { from: from[lang] })}</Muted>}
-        </Card>
-      )}
-    </>
-  )
-}
+import type { TesujiState, TesujiTrainer } from './useTesuji'
+import { nextLabel } from './words'
 
 function Score({ filter }: { filter: string }) {
   const { t } = useTranslation()
@@ -91,45 +24,74 @@ function Score({ filter }: { filter: string }) {
   return <Muted mt="3">{t('tesuji.solvedFirstTryOf', { value: pool.filter((drill) => solved.has(drill.id)).length, poolCount: pool.length })}</Muted>
 }
 
+function Task({ drill }: { drill: TesujiState }) {
+  if (drill.swap) return <SwapTask drill={drill} />
+  if (drill.round) return <RoundTask drill={drill} round={drill.round} />
+  return drill.place ? <TrickTask drill={drill} place={drill.place} /> : <DrillTask drill={drill} />
+}
+
+const Big = ({ primary, onClick, children }: { primary?: boolean; onClick: () => void; children: ReactNode }) => (
+  <Button variant={primary ? 'primary' : 'secondary'} minH="11" onClick={onClick}>
+    {children}
+  </Button>
+)
+
+function Answers({ trainer, drill }: { trainer: TesujiTrainer; drill: TesujiState }) {
+  const { t } = useTranslation()
+  if (drill.status === 'deciding')
+    return (
+      <>
+        <Big primary onClick={() => trainer.choose(true)}>
+          {t('tactics.swap.take')}
+        </Big>
+        <Big primary onClick={() => trainer.choose(false)}>
+          {t('tactics.swap.leave')}
+        </Big>
+      </>
+    )
+  return drill.round && drill.status === 'asking' ? (
+    <Big primary onClick={trainer.nothing}>
+      {t('tactics.spot.nothing')}
+    </Big>
+  ) : null
+}
+
+function Actions({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer; drill: TesujiState; replaying: boolean; onBack: () => void }) {
+  const { t } = useTranslation()
+  if (replaying)
+    return (
+      <Big primary onClick={onBack}>
+        {t('app.goBackAndTryAgain')}
+      </Big>
+    )
+  return (
+    <>
+      <Answers trainer={trainer} drill={drill} />
+      {canHint(drill) && <Big onClick={trainer.hint}>{t(drill.hint === 0 ? 'tesuji.hint' : 'review.moreHint')}</Big>}
+      {isOpen(drill) && !drill.swap && !drill.round && <Big onClick={trainer.reveal}>{t('tesuji.showAnswer')}</Big>}
+      {isDone(drill) && (
+        <Big primary onClick={trainer.next}>
+          {t(nextLabel(drill))}
+        </Big>
+      )}
+      {drill.earned && <Big onClick={() => trainer.start('mine')}>{t('tactics.mixMine')}</Big>}
+      {drill.earned && roundOpen() && <Big onClick={() => trainer.start(ROUND)}>{t('tactics.filter.spot')}</Big>}
+    </>
+  )
+}
+
 export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer; drill: TesujiState; replaying: boolean; onBack: () => void }) {
   const { t } = useTranslation()
-  const { place, status, hint } = drill
-  const onPath = !!place && !!place.total
+  const { place, swap, round, filter } = drill
   return (
     <NarrowColumn>
       {stored(ORIGIN_KEY) && <BackLink onClick={returnToGame}>‹ {t('review.backToGame')}</BackLink>}
-      {place ? <TrickTask drill={drill} place={place} /> : <DrillTask drill={drill} />}
-      <Wrap gap="2" align="center" mt="3" _narrow={{ order: '-1' }}>
-        {replaying ? (
-          <Button variant="primary" minH="11" onClick={onBack}>
-            {t('app.goBackAndTryAgain')}
-          </Button>
-        ) : status === 'asking' ? (
-          <>
-            {hint < 2 && (
-              <Button minH="11" onClick={trainer.hint}>
-                {t(hint === 0 ? 'tesuji.hint' : 'review.moreHint')}
-              </Button>
-            )}
-            <Button minH="11" onClick={trainer.reveal}>
-              {t('tesuji.showAnswer')}
-            </Button>
-          </>
-        ) : (
-          onPath && (
-            <Button variant="primary" minH="11" onClick={trainer.next}>
-              {t(drill.earned ? 'tactics.nextTrick' : place.step === 'picture' ? 'tactics.yourTurn' : 'tesuji.next')}
-            </Button>
-          )
-        )}
-        {drill.earned && (
-          <Button minH="11" onClick={() => trainer.start('mine')}>
-            {t('tactics.mixMine')}
-          </Button>
-        )}
+      <Task drill={drill} />
+      <Wrap gap="2" align="center" mt="3" _narrow={{ order: '-1' }} _empty={{ display: 'none' }}>
+        <Actions trainer={trainer} drill={drill} replaying={replaying} onBack={onBack} />
       </Wrap>
-      {!onPath && drill.filter !== 'mine' && <Score filter={drill.filter} />}
-      <TrickList key={onPath ? 'path' : 'mix'} current={place?.trick} open={onPath && place.step === 'picture'} onOpen={trainer.start} />
+      {!place && !swap && !round && filter !== 'mine' && <Score filter={filter} />}
+      <TrickCards current={filter} fresh={drill.earned ? place?.trick.id : undefined} onOpen={trainer.start} />
     </NarrowColumn>
   )
 }

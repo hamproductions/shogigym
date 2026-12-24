@@ -3,32 +3,37 @@
     "tactics": {
       "place": "{{name}} {{at}}／{{total}}問目",
       "placeFull": "{{name}} 実戦の盤 {{at}}／{{total}}問目",
+      "placeBack": "{{name}} もう一度",
       "newTrick": "新しい技：{{name}}",
-      "again": "覚えていますか：{{name}}",
+      "again": "どの技が使えますか。",
       "copy": "{{name}}の形です。緑の矢印のとおりに指してみましょう。",
       "followArrow": "緑の矢印のとおりに指してみましょう。",
       "yourTurn": "自分で解いてみる",
       "nextTrick": "次の技へ",
       "mixMine": "覚えた技を混ぜて解く",
-      "earned": "「{{name}}」を覚えました。",
+      "earned": "「{{name}}」を覚えました。技 {{owned}}⁠／⁠{{total}}",
       "comesAgain": "この問題は、あとでもう一度出ます。",
       "seePicture": "お手本の図をもう一度見る",
       "lookFor": "探すもの：{{look}}",
       "filter": {
         "first": "一つずつ覚える",
-        "mine": "覚えた技"
+        "mine": "覚えた技",
+        "take": "取る？ 取らない？",
+        "spot": "ここに技はある？"
       },
       "list": {
-        "title": "覚えた技 {{owned}}／{{total}}",
-        "owned": "覚えた",
-        "progress": "{{solved}}／{{total}}"
+        "title": "技のカード {{owned}}／{{total}}枚",
+        "progress": "{{solved}}／{{total}}",
+        "play": "もう一度やってみる",
+        "learn": "この技を覚える",
+        "best": "最高 {{right}}／10"
       },
       "gain": {
         "mate": "詰みです。玉はどこにも逃げられません。",
         "check": "王手です。相手は受けるしかありません。",
         "checkAnd": "王手をしながら、{{piece}}も狙っています。",
         "both": "{{a}}と{{b}}を同時に狙っています。助かるのは一枚だけです。",
-        "one": "次に{{piece}}を取ろうとしています。"
+        "one": "{{piece}}を狙う手です。相手は取るか、逃げるかを選びます。"
       },
       "spoil": {
         "taken": "{{piece}}を取られてしまいます。",
@@ -36,6 +41,50 @@
         "runs": "狙っていた{{piece}}に逃げられます。",
         "king": "玉に逃げられます。",
         "quiet": "相手に守る時間を与えてしまいます。"
+      },
+      "hint": {
+        "pieces": "色のついた駒を狙います。",
+        "square": "色のついたマスに注目しましょう。",
+        "near": "色のついたマスのどれかです。",
+        "trick": "「{{name}}」です。{{task}}",
+        "guards": "矢印は、このマスに届く駒です。あなたと相手の数を比べましょう。"
+      },
+      "aim": {
+        "left": "あと{{count}}枚",
+        "miss": "その駒ではありません。",
+        "now": "見つけました。では、その手を指しましょう。"
+      },
+      "fine": "{{move}}も良い手です。でも、ここにはもっと面白い技があります。",
+      "alsoRight": "{{move}}も正解です。「{{name}}」の手は{{asked}}でした。",
+      "notQuite": "おしい",
+      "swap": {
+        "place": "取る？ 取らない？ {{at}}／{{total}}問目",
+        "ask": "色のついた{{piece}}を取りますか。",
+        "count": "取る前に、そのマスに届く駒を数えます。",
+        "take": "取る",
+        "leave": "取らない",
+        "you": "あなたが取った駒",
+        "they": "相手が取った駒",
+        "none": "なし",
+        "short": "あなた：{{yours}}　相手：{{theirs}}",
+        "right": "正解です。",
+        "should": "取るのが正解でした。",
+        "shouldNot": "取らないのが正解でした。",
+        "free": "だれも守っていないので、ただで取れます。",
+        "gain": "{{theirs}}と{{yours}}の交換になって、得です。",
+        "loss": "取ると、{{theirs}}と{{yours}}の交換になって、損です。"
+      },
+      "spot": {
+        "place": "ここに技はある？ {{at}}／{{total}}",
+        "ask": "技があれば指しましょう。なければ「何もない」を押します。",
+        "nothing": "何もない",
+        "quiet": "技はありませんでした。{{move}}と指すと、{{spoiler}}",
+        "quietYes": "何もありません。{{move}}と指しても、{{spoiler}}",
+        "there": "「{{name}}」がありました。",
+        "found": "「{{name}}」です。",
+        "over": "{{total}}問のうち{{right}}問、正解でした。",
+        "score": "{{total}}問中{{right}}問正解。",
+        "again": "もう10問"
       }
     }
   },
@@ -43,32 +92,37 @@
     "tactics": {
       "place": "{{name}}: {{at}} of {{total}}",
       "placeFull": "{{name}}: full board {{at}} of {{total}}",
+      "placeBack": "{{name}}: once more",
       "newTrick": "New trick: {{name}}",
-      "again": "Do you remember? {{name}}",
+      "again": "Which trick works here?",
       "copy": "This is the trick called {{name}}. Play the green arrow.",
       "followArrow": "Play the move the green arrow shows.",
       "yourTurn": "Now try it yourself",
       "nextTrick": "Next trick",
       "mixMine": "Mix the tricks I know",
-      "earned": "You know this trick now: {{name}}.",
+      "earned": "You know this trick now: {{name}}. Card {{owned}} of {{total}}.",
       "comesAgain": "This one comes back later.",
       "seePicture": "See the example again",
       "lookFor": "Look for this: {{look}}",
       "filter": {
         "first": "One trick at a time",
-        "mine": "Tricks I know"
+        "mine": "Tricks I know",
+        "take": "Take it or leave it?",
+        "spot": "Is there a trick here?"
       },
       "list": {
-        "title": "Tricks you know: {{owned}} of {{total}}",
-        "owned": "Known",
-        "progress": "{{solved}} of {{total}}"
+        "title": "Trick cards: {{owned}} of {{total}}",
+        "progress": "{{solved}} of {{total}}",
+        "play": "Play it again",
+        "learn": "Learn this trick",
+        "best": "Best: {{right}} of 10"
       },
       "gain": {
         "mate": "Checkmate. The king has nowhere to go.",
         "check": "Check. They have to answer it.",
         "checkAnd": "Check, and the {{piece}} is attacked too.",
         "both": "The {{a}} and the {{b}} are both attacked. Only one can be saved.",
-        "one": "The {{piece}} is attacked and falls next."
+        "one": "This hits the {{piece}}. They can take your piece or move away."
       },
       "spoil": {
         "taken": "Your {{piece}} gets taken.",
@@ -76,6 +130,51 @@
         "runs": "The {{piece}} you wanted gets away.",
         "king": "The king gets away.",
         "quiet": "That gives them time to defend."
+      },
+      "hint": {
+        "pieces_one": "Aim at the colored piece.",
+        "pieces_other": "Aim at the colored pieces.",
+        "square": "Look at the colored square.",
+        "near": " It is one of the colored squares.",
+        "trick": "It is this trick: {{name}}. {{task}}",
+        "guards": "The arrows show every piece that reaches this square. Compare yours with theirs."
+      },
+      "aim": {
+        "left": "{{count}} to go",
+        "miss": "Not that one.",
+        "now": "Found them. Now play the move."
+      },
+      "fine": "{{move}} is a good move too. But there is a trick here. Look again.",
+      "alsoRight": "{{move}} is just as good. The trick here was {{asked}}: {{name}}.",
+      "notQuite": "Not quite",
+      "swap": {
+        "place": "Take it or leave it? {{at}} of {{total}}",
+        "ask": "Take the colored {{piece}}, or leave it?",
+        "count": "Before you take, count the pieces that reach that square.",
+        "take": "Take",
+        "leave": "Leave it",
+        "you": "You took",
+        "they": "They took",
+        "none": "nothing",
+        "short": "You: {{yours}} · They: {{theirs}}",
+        "right": "Right.",
+        "should": "Taking was right here.",
+        "shouldNot": "Leaving it was right here.",
+        "free": "Nothing guards it, so you get it for free.",
+        "gain": "You lose a {{theirs}} but win a {{yours}}.",
+        "loss": "Taking costs you a {{theirs}} for only a {{yours}}."
+      },
+      "spot": {
+        "place": "Is there a trick here? {{at}} of {{total}}",
+        "ask": "If you see a trick, play it. If not, tap “Nothing here”.",
+        "nothing": "Nothing here",
+        "quiet": "No trick here. After {{move}}: {{spoiler}}",
+        "quietYes": "Right, nothing here. After {{move}}: {{spoiler}}",
+        "there": "There was a trick: {{name}}.",
+        "found": "Yes: {{name}}.",
+        "over": "You read {{right}} of {{total}} boards right.",
+        "score": "Score: {{right}} of {{total}}.",
+        "again": "Ten more"
       }
     }
   }

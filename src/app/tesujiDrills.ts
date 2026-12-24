@@ -1,11 +1,14 @@
 import type { Text } from '@/data/strategies'
+import { localizeEnglish } from '@/utils/notation'
 import { cardKey, getCard, isDue, record } from '@/utils/srs'
+import { saveText } from '@/utils/saving'
 
 export type TesujiDrill = {
   id: string
   tesuji: string
   sfen: string
   answer: string
+  also?: string[]
   from: Text
   note?: Text
   level: number
@@ -18,7 +21,7 @@ let drillsLoad: Promise<TesujiDrill[]> | null = null
 export function loadTesujiDrills() {
   if (!drillsLoad) {
     drillsLoad = import('@/data/tesuji-drills.json').then((module) => {
-      drills = module.default as TesujiDrill[]
+      drills = localizeEnglish(module.default as TesujiDrill[])
       const count = (kind: string) => drills.filter((d) => d.tesuji === kind).length
       kinds = [...new Set(drills.map((d) => d.tesuji))].sort((a, b) => count(b) - count(a))
       return drills
@@ -50,11 +53,7 @@ export function markTesuji(id: string, firstTry: boolean) {
   if (!firstTry || getCard(tesujiKey(id))) record(tesujiKey(id), firstTry)
   const s = tesujiStats()
   const next = firstTry ? { ...s, solved: [...new Set([...s.solved, id])] } : { ...s, failed: [...new Set([...s.failed, id])] }
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next))
-  } catch (error) {
-    console.warn('tesuji stats not persisted', error)
-  }
+  saveText(KEY, JSON.stringify(next))
 }
 
 const GROUPS: Record<string, string[]> = { 両取り: ['両取り', 'ふんどしの桂', '王手飛車取り'] }
@@ -72,7 +71,7 @@ export function pickFrom<T extends Pickable>(items: T[], level: number, exclude?
   const fresh = pool.filter((item) => !solved.has(item.id) && !getCard(tesujiKey(item.id)))
   const from = fresh.length ? fresh : pool
   const away = (item: T) => {
-    const above = (item.level ?? 1) - level
+    const above = (item.level ?? level) - level
     return above > 0 ? above * 2 : -above
   }
   const nearest = Math.min(...from.map(away))

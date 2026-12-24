@@ -18,7 +18,9 @@ const WORTH_MARKING = new Set([
   PieceType.PROM_SILVER,
 ])
 
-const landing = (usi: string) => usi.slice(2, 4)
+const WINS = 2
+
+export const landing = (usi: string) => usi.slice(2, 4)
 
 function mates(sfen: string, usi: string) {
   const next = applyUsi(sfen, usi)
@@ -27,6 +29,9 @@ function mates(sfen: string, usi: string) {
 }
 
 export const isRight = ({ sfen, answer, also }: TesujiItem, usi: string) => usi === answer || !!also?.includes(usi) || (mates(sfen, answer) && mates(sfen, usi))
+
+/** Another move than the one of the trick. Where the trick has its own text, every accepted move is that trick. */
+export const isOther = ({ answer, gain }: TesujiItem, usi: string) => !gain && usi.slice(0, 4) !== answer.slice(0, 4)
 
 /** The pieces a played move attacks: the ones named by the trick, otherwise every valuable one it reaches. */
 export function gainMarks({ sfen, answer, marks, gain }: TesujiItem): string[] {
@@ -43,6 +48,14 @@ export function gainMarks({ sfen, answer, marks, gain }: TesujiItem): string[] {
     .map((square) => square.usi)
 }
 
+/** What a first hint points at: the pieces the trick is about, or the piece the answer takes. */
+export function lookSquares(item: TesujiItem): string[] {
+  const marks = gainMarks(item)
+  if (marks.length) return marks
+  const { board } = positionOf(item.sfen)
+  return board.at(Square.newByUSI(landing(item.answer))!) ? [landing(item.answer)] : []
+}
+
 export function gainText(item: TesujiItem, lang: Lang, t: TFunction): string {
   if (item.gain) return item.gain[lang]
   const next = applyUsi(item.sfen, item.answer)
@@ -51,8 +64,9 @@ export function gainText(item: TesujiItem, lang: Lang, t: TFunction): string {
   const position = positionOf(next)
   const hit = gainMarks(item).map((usi) => position.board.at(Square.newByUSI(usi)!)!.type)
   const others = hit.filter((type) => type !== PieceType.KING)
-  if (position.checked) return others.length ? t('tactics.gain.checkAnd', { piece: pieceName(others[0]) }) : t('tactics.gain.check')
-  if (others.length > 1) return t('tactics.gain.both', { a: pieceName(others[0]), b: pieceName(others[1]) })
+  const wins = others.length > 0 && (outcome(item.sfen, item.answer)?.gain ?? 0) >= WINS
+  if (position.checked) return wins ? t('tactics.gain.checkAnd', { piece: pieceName(others[0]) }) : t('tactics.gain.check')
+  if (others.length > 1 && wins) return t('tactics.gain.both', { a: pieceName(others[0]), b: pieceName(others[1]) })
   return others.length ? t('tactics.gain.one', { piece: pieceName(others[0]) }) : ''
 }
 
@@ -70,7 +84,8 @@ export function spoilerOf(item: TesujiItem, usi: string, t: TFunction): Spoiler 
       return move.to.usi === landing(usi) ? t('tactics.spoil.taken', { piece }) : t('tactics.spoil.loses', { piece })
     }
     if (move.pieceType === PieceType.KING) return t('tactics.spoil.king')
-    if (move.from instanceof Square && gainMarks(item).includes(move.from.usi)) return t('tactics.spoil.runs', { piece: pieceName(move.pieceType) })
+    if (move.from instanceof Square && [...gainMarks(item), landing(item.answer)].includes(move.from.usi))
+      return t('tactics.spoil.runs', { piece: pieceName(move.pieceType) })
     return t('tactics.spoil.quiet')
   }
   return { reply, text: text() }

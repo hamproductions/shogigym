@@ -66,7 +66,13 @@ for (const p of tsume) {
           '捨て駒の王手',
         ].includes(t.ja)
       )
-        add({ id: `tsume-${p.id}-${i}`, tesuji: t.ja, sfen, answer: usi, from: { ja: `詰将棋 ${p.mate}手詰 #${p.id}`, en: `Tsume in ${p.mate}, no. ${p.id}` } })
+        add({
+          id: `tsume-${p.id}-${i}`,
+          tesuji: t.ja,
+          sfen,
+          answer: usi,
+          from: { ja: `詰将棋 ${p.mate}手詰 #${p.id}`, en: `Checkmate puzzle, mate in ${p.mate}, no. ${p.id}` },
+        })
     }
     sfen = applyUsi(sfen, usi) ?? sfen
   })
@@ -87,3 +93,4 @@ writeFileSync('src/data/tesuji-drills.json', JSON.stringify(out))
 const counts: Record<string, number> = {}
 for (const d of out) counts[d.tesuji] = (counts[d.tesuji] ?? 0) + 1
 console.log(out.length, counts)
+console.log('Next: rank-tesuji.ts, then sift-tesuji.ts --write in shards, then build-tesuji-first.ts and build-tesuji-quiet.ts')

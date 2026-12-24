@@ -1,43 +1,32 @@
 import { Square } from 'tsshogi'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { applyUsi, colorSide, positionOf } from '@/utils/shogi'
-import type { JosekiMove } from '@/utils/model'
-import type { BoardArrow } from '@/rendering/Board3D'
+import { colorSide, moveText, positionOf } from '@/utils/shogi'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load } from '@/app/hooks/useModeSwitch'
-import { sideMark } from '@/utils/notation'
 import { getSettings, playSound } from '@/appearance/settings'
 import { tesujiLabel } from '@/app/tesuji'
 import { loadTesujiDrills, markTesuji, tesujiKinds } from '@/app/tesujiDrills'
 import { logPractice } from '@/app/daily'
 import { useLatest } from '@/app/hooks/useLatest'
+import { scrollPanelTop } from '@/app/hooks/useLayout'
 import type { Tab } from '@/app/types'
-import { gainMarks, gainText, isRight, spoilerOf, type Spoiler } from './marks'
-import { pickTactic, trickOf, type Place, type TesujiItem } from './pick'
-import { markClean, markSeen, noteDrill, suggestedFilter, tactics } from './progress'
+import { isWeak } from '@/utils/mistake'
+import { boardArrows, boardHeat } from './board'
+import { isOther, isRight, landing, lookSquares, spoilerOf, type Spoiler } from './marks'
+import { pickTactic, ROUND, SWAPS, trickOf, type Picked } from './pick'
+import { markClean, markSeen, markSwap, noteDrill, noteRound, roundOpen, suggestedFilter, swapsOpen, tactics } from './progress'
+import { boardOf, isLastBoard, nextBoard } from './round'
+import { canHint, isDone, isOpen, newState, type TesujiState } from './state'
+import { useAim } from './useAim'
+import { useSwapRun } from './useSwapRun'
+import { tellMissing } from '@/utils/missing'
+import { messageOf, nextLabel, placeText } from './words'
 
-export type TesujiState = {
-  item: TesujiItem
-  filter: string
-  status: 'picture' | 'asking' | 'right' | 'shown'
-  missed: boolean
-  hint: number
-  wrong?: string
-  place?: Place
-  guided: boolean
-  spoiler?: string
-  earned?: boolean
-}
+export type { TesujiState } from './state'
 
-const ANSWER_GREEN = '#4f8a2a'
-const FULL_HINT = 2
-
-const replyLine = (sfen: string, usi: string, { reply }: Spoiler): JosekiMove => {
-  const after = applyUsi(sfen, usi) ?? sfen
-  return { usi, kind: 'deviation', child: { id: `spoiler-${usi}`, sfen: after, branches: [{ usi: reply, kind: 'main', child: null }] } }
-}
+export type TesujiTask = { text: string; action?: string; run?: () => void; quiet?: boolean }
 
 export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void }) {
   const { t } = useTranslation()
@@ -47,6 +36,14 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
   const picking = useRef(0)
   const modeNow = useLatest(session.mode)
   const lang = getSettings().lang
+  const say = { t, lang }
+
+  const show = (picked: Picked & { filter: string }) => {
+    load(picked.item.sfen, colorSide(positionOf(picked.item.sfen).color), 'tesuji', null)
+    setDrill(newState(picked))
+    setTab('coach')
+    scrollPanelTop()
+  }
 
   const start = (filter: string, exclude?: string) => {
     const token = ++picking.current
@@ -54,119 +51,180 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     pickTactic(filter, exclude).then(
       (picked) => {
         if (!picked || token !== picking.current || modeNow.current !== requested) return
-        const { item, place, guided } = picked
-        load(item.sfen, colorSide(positionOf(item.sfen).color), 'tesuji', null)
-        setDrill({ item, place, guided, filter: picked.filter, status: place?.step === 'picture' ? 'picture' : 'asking', missed: false, hint: 0 })
-        setTab('coach')
+        show(picked)
         loadTesujiDrills().then(
           () => setKindsReady(true),
-          (error) => console.warn('tesuji drills not loaded', error),
+          (error) => tellMissing('tesuji drills', error),
         )
       },
-      (error) => console.warn('tactics not loaded', error),
+      (error) => tellMissing('tactics', error),
     )
   }
 
-  const settle = (current: TesujiState, firstTry: boolean) => {
-    const { item, place } = current
+  const settle = ({ item, place }: TesujiState, firstTry: boolean) => {
     markTesuji(item.id, firstTry)
     logPractice('tesuji', item.id)
     if (!place) noteDrill(firstTry)
     return !!place && firstTry && markClean(place.trick, item.id)
   }
 
+  const punish = (current: TesujiState, usi: string, spoiler: Spoiler) => {
+    mistakes.setMistake({ base: session.cursor, expected: current.item.answer, usi, loss: null, known: true, reason: spoiler.text, note: spoiler.text })
+    session.startPreview([usi, spoiler.reply], t('app.whyFails', { move: moveText(session.liveSfen, usi) }), 1)
+    setDrill({ ...current, missed: true, wrong: usi, spoiler: spoiler.text })
+  }
+
+  const refuse = async (current: TesujiState, usi: string) => {
+    const spoiler = current.place || !session.ai ? spoilerOf(current.item, usi, t) : null
+    if (spoiler) return punish(current, usi, spoiler)
+    setDrill({ ...current, missed: true, wrong: usi, spoiler: undefined })
+    const verdict = await mistakes.show(usi, current.item.answer)
+    if (!verdict || isWeak(verdict.label)) return
+    setDrill((now) => (now?.item === current.item && now.wrong === usi && now.status === 'asking' ? { ...now, missed: current.missed, fine: true } : now))
+  }
+
+  const settleRound = (current: TesujiState, ok: boolean) => {
+    const round = { ...current.round!, right: current.round!.right + (ok ? 1 : 0) }
+    logPractice('tesuji', current.item.id)
+    if (!ok && !boardOf(round).quiet) markTesuji(current.item.id, false)
+    if (isLastBoard(round)) noteRound(round.right)
+    playSound(!ok ? 'wrong' : isLastBoard(round) ? 'complete' : 'right')
+    setDrill({ ...current, round, status: ok ? 'right' : 'shown', missed: !ok })
+  }
+
+  const nothing = () => {
+    if (drill?.round && drill.status === 'asking') settleRound(drill, boardOf(drill.round).quiet)
+  }
+
+  const commitRound = (current: TesujiState, usi: string) => {
+    const ok = !boardOf(current.round!).quiet && isRight(current.item, usi)
+    session.setSelection(null)
+    if (!ok) return settleRound(current, false)
+    session.play(usi)
+    settleRound({ ...current, item: { ...current.item, answer: usi } }, true)
+  }
+
+  const choose = (take: boolean) => {
+    if (!drill?.swap || drill.status !== 'deciding') return
+    session.setSelection(null)
+    setDrill({ ...drill, status: 'running', missed: take !== drill.item.take })
+  }
+
   const commit = (usi: string) => {
-    if (!drill || (drill.status !== 'asking' && drill.status !== 'picture')) return
-    const { item, place, status } = drill
+    if (!drill || (drill.status !== 'asking' && drill.status !== 'picture' && drill.status !== 'deciding')) return
+    const { item, place, status, round } = drill
+    if (status === 'deciding') return landing(usi) === landing(item.answer) && usi[1] !== '*' ? choose(true) : session.setSelection(null)
+    if (round) return commitRound(drill, usi)
     if (isRight(item, usi)) {
       session.play(usi)
+      const solved = { ...drill, status: 'right' as const, ...(isOther(item, usi) ? { played: usi } : { item: { ...item, answer: usi } }) }
       if (status === 'picture') {
         playSound('right')
         if (place) markSeen(place.trick.id)
-        return setDrill({ ...drill, status: 'right', item: { ...item, answer: usi } })
+        return setDrill(solved)
       }
       const earned = settle(drill, !drill.missed)
       playSound(earned ? 'complete' : 'right')
-      return setDrill({ ...drill, status: 'right', earned, item: { ...item, answer: usi } })
+      return setDrill({ ...solved, earned })
     }
     playSound('wrong')
     session.setSelection(null)
     if (status === 'picture') return setDrill({ ...drill, wrong: usi })
-    const spoiler = place || !session.ai ? spoilerOf(item, usi, t) : null
-    setDrill({ ...drill, missed: true, wrong: usi, spoiler: spoiler?.text })
-    void mistakes.show(usi, item.answer, spoiler ? replyLine(item.sfen, usi, spoiler) : undefined, spoiler?.text ?? t('tesuji.missesIt'))
+    void refuse(drill, usi)
   }
+
+  useAim(session, drill, (square) => {
+    if (!drill || drill.found.includes(square)) return
+    if (!drill.targets.includes(square)) return setDrill({ ...drill, wrong: square })
+    const found = [...drill.found, square]
+    playSound('right')
+    const all = found.length === drill.targets.length
+    setDrill({ ...drill, found, wrong: undefined, hint: 0, status: all ? 'asking' : 'aiming' })
+  })
+
+  useSwapRun(session, drill, () => {
+    if (!drill) return
+    markTesuji(drill.item.id, !drill.missed)
+    logPractice('tesuji', drill.item.id)
+    if (!drill.missed) markSwap(drill.item.id)
+    playSound(drill.missed ? 'wrong' : 'right')
+    setDrill({ ...drill, status: 'right' })
+  })
 
   const next = () => {
     if (!drill) return
-    if (drill.status === 'picture' && drill.place) markSeen(drill.place.trick.id)
+    const following = drill.round && isDone(drill) ? nextBoard(drill.round) : null
+    if (following) return show({ ...following, filter: ROUND })
     start(drill.earned ? 'first' : drill.filter, drill.item.id)
   }
 
-  const arrows = (): BoardArrow[] => {
-    if (!active || !drill || session.preview) return []
-    const { item, status } = drill
-    if ((status === 'shown' || status === 'picture') && session.cursor === 0) return [{ usi: item.answer, color: ANSWER_GREEN }]
-    if (status === 'right' && session.cursor === 1) return gainMarks(item).map((mark) => ({ usi: `${item.answer.slice(2, 4)}${mark}`, color: ANSWER_GREEN }))
-    return []
+  const hint = () => {
+    if (!drill || !canHint(drill)) return
+    if (drill.status !== 'asking') return setDrill({ ...drill, hint: 1 })
+    const nothingToColour = drill.guided && !drill.place && !lookSquares(drill.item).length
+    const step = drill.targets.length || nothingToColour ? 2 : drill.hint + 1
+    setDrill({ ...drill, hint: step, wrong: undefined, missed: drill.missed || step > 1 })
+    const usi = drill.item.answer
+    if (step < 2 || usi[1] === '*') return
+    const from = Square.newByUSI(usi.slice(0, 2))
+    const piece = from && positionOf(drill.item.sfen).board.at(from)
+    if (from && piece) session.setSelection({ from, color: piece.color })
+  }
+
+  const reveal = () => {
+    if (!drill || drill.swap || !isOpen(drill)) return
+    session.setSelection(null)
+    if (drill.round) return settleRound(drill, false)
+    settle(drill, false)
+    setDrill({ ...drill, status: 'shown', missed: true })
+  }
+
+  const text = drill ? messageOf(drill, session.game.moves.length, say) : ''
+
+  const task = (): TesujiTask | null => {
+    if (!drill) return null
+    if (session.preview && mistakes.mistake) return { text: mistakes.mistake.reason ?? t('app.watchHowItGetsPunished') }
+    if (isDone(drill)) return { text, action: t(nextLabel(drill)), run: next }
+    if (!isOpen(drill) || drill.round) return { text }
+    if (canHint(drill)) return { text, quiet: true, action: t('tesuji.hint'), run: hint }
+    return drill.swap ? { text } : { text, quiet: true, action: t('tesuji.showAnswer'), run: reveal }
   }
 
   const heading = () => {
     if (!drill) return t('app.mixed')
     const { place, filter } = drill
-    if (place && filter !== 'all' && filter !== 'mine')
-      return place.step === 'picture'
-        ? place.trick.name[lang]
-        : t(place.step === 'tiny' ? 'tactics.place' : 'tactics.placeFull', { name: place.trick.name[lang], at: place.at, total: place.total })
+    if (drill.swap || drill.round || (place && filter !== 'all' && filter !== 'mine')) return placeText(drill, say)
     if (filter === 'mine') return t('tactics.filter.mine')
     return filter === 'all' ? t('app.mixed') : tesujiLabel(filter, lang)
-  }
-
-  const instruction = () => {
-    if (!drill) return t('app.findTheTesuji')
-    const { place, status, guided, item } = drill
-    if (status === 'picture') return t('tactics.copy', { name: place!.trick.name[lang] })
-    if (status === 'right') return gainText(item, lang, t) || t('app.nextDrillWhenYouAre')
-    if (status === 'shown') return t('app.nextDrillWhenYouAre')
-    if (place) return place.trick[guided ? 'ask' : 'short'][lang]
-    return t('app.toMoveFindTheTesuji', { side: sideMark(session.position.color) })
   }
 
   const filters = () => [
     { value: 'first', label: t('tactics.filter.first') },
     ...(tactics().owned.length ? [{ value: 'mine', label: t('tactics.filter.mine') }] : []),
+    ...(swapsOpen() ? [{ value: SWAPS, label: t('tactics.filter.take') }] : []),
+    ...(roundOpen() ? [{ value: ROUND, label: t('tactics.filter.spot') }] : []),
     { value: 'all', label: t('tesuji.mixed') },
     ...tesujiKinds().map((kind) => ({ value: kind, label: tesujiLabel(kind, lang) })),
   ]
 
   return {
     drill,
-    hidesAnswer: active && drill?.status === 'asking',
-    arrows: arrows(),
+    hidesAnswer: active && !!drill && !isDone(drill) && drill.status !== 'picture',
+    arrows: active && drill && !session.preview ? boardArrows(drill, session.cursor) : [],
+    heat: active && drill && !session.preview && session.game.start === drill.item.sfen ? boardHeat(drill) : [],
     title: `${t('app.tesuji')}: ${heading()}`,
-    instruction,
+    instruction: () => text || t('app.findTheTesuji'),
+    task,
     start,
     startDefault: () => start(drill?.filter ?? suggestedFilter()),
     startToday: () => start(suggestedFilter()),
     filters,
     filterValue: drill && trickOf(drill.filter) ? 'first' : (drill?.filter ?? 'all'),
     next,
-    hint: () => {
-      if (!drill) return
-      const hint = drill.guided ? FULL_HINT : drill.hint + 1
-      setDrill({ ...drill, hint, missed: true })
-      const usi = drill.item.answer
-      if (hint >= FULL_HINT && usi[1] !== '*') {
-        const from = Square.newByUSI(usi.slice(0, 2))
-        const piece = from && positionOf(drill.item.sfen).board.at(from)
-        if (from && piece) session.setSelection({ from, color: piece.color })
-      }
-    },
-    reveal: () => {
-      if (!drill) return
-      settle(drill, false)
-      setDrill({ ...drill, status: 'shown', missed: true })
-    },
+    hint,
+    reveal,
+    choose,
+    nothing,
     commit,
   }
 }

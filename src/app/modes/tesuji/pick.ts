@@ -1,12 +1,17 @@
 import { inTesujiFilter, loadTesujiDrills, pickFrom, tesujiDue, tesujiStats, type TesujiDrill } from '@/app/tesujiDrills'
-import { itemsOf, loadTricks, type Trick, type TrickItem } from './firstTricks'
-import { drillLevel, ownsKind, tactics } from './progress'
+import { allSwaps, itemsOf, loadTricks, type SwapItem, type Trick, type TrickItem } from './firstTricks'
+import { drillLevel, ownsKind, swapsOnPath, tactics } from './progress'
+import { firstBoard, type Round } from './round'
 
 export type Step = 'picture' | 'tiny' | 'full'
-export type Place = { trick: Trick; step: Step; at: number; total: number; again?: boolean }
-export type TesujiItem = Pick<TesujiDrill, 'id' | 'sfen' | 'answer'> & Partial<TesujiDrill> & Partial<TrickItem>
-export type Picked = { item: TesujiItem; place?: Place; guided: boolean }
+/** `again` hides which trick it is; `back` marks a board that returns because the learner missed it. */
+export type Place = { trick: Trick; step: Step; at: number; total: number; again?: boolean; back?: boolean }
+export type SwapPlace = { at: number; total: number; again?: boolean }
+export type TesujiItem = Pick<TesujiDrill, 'id' | 'sfen' | 'answer'> & Partial<TesujiDrill> & Partial<TrickItem> & Partial<Pick<SwapItem, 'take' | 'line'>>
+export type Picked = { item: TesujiItem; place?: Place; swap?: SwapPlace; round?: Round; guided: boolean }
 
+export const SWAPS = 'take'
+export const ROUND = 'spot'
 const TRICK = 'trick:'
 export const trickFilter = (id: string) => `${TRICK}${id}`
 export const trickOf = (filter: string) => (filter.startsWith(TRICK) ? filter.slice(TRICK.length) : null)
@@ -16,7 +21,9 @@ const pictureId = (trick: Trick) => `first-${trick.id}-picture`
 function placed(trick: Trick, item: TrickItem, again = false): Picked {
   const step = trick.tiny.includes(item) ? 'tiny' : 'full'
   const row = trick[step]
-  return { item, place: { trick, step, at: row.indexOf(item) + 1, total: row.length, again }, guided: !tactics().owned.includes(trick.id) }
+  const guided = !tactics().owned.includes(trick.id)
+  const back = guided && !tactics().clean.includes(item.id) && tesujiStats().failed.includes(item.id)
+  return { item, place: { trick, step, at: row.indexOf(item) + 1, total: row.length, again, back }, guided }
 }
 
 const picture = (trick: Trick): Picked => ({
@@ -25,57 +32,120 @@ const picture = (trick: Trick): Picked => ({
   guided: true,
 })
 
-const after = (items: TrickItem[], exclude?: string) => {
+const swapped = (swap: SwapItem, row: SwapItem[], again = false): Picked => ({
+  item: { ...swap, answer: swap.line[0] },
+  swap: { at: row.indexOf(swap) + 1, total: row.length, again },
+  guided: false,
+})
+
+function after<T extends { id: string }>(items: T[], exclude?: string) {
   const start = items.findIndex((item) => item.id === exclude) + 1
   return [...items.slice(start), ...items.slice(0, start)]
 }
+
+const anyOf = <T>(items: T[]): T | undefined => items[Math.floor(Math.random() * items.length)]
+
+/** A missed board never follows itself: one that is already solved comes first, so that the answer has to be found again. */
+const between = (trick: Trick, row: TrickItem[], missed: TrickItem) => (row.length > 1 ? after(row, missed.id)[0] : trick.tiny.at(-1)!)
 
 function pickInTrick(trick: Trick, exclude: string | undefined, showPicture: boolean): Picked | undefined {
   const { clean, owned } = tactics()
   const items = itemsOf(trick)
   const last = items.findIndex((item) => item.id === exclude)
   if (last < 0 && exclude !== pictureId(trick) && showPicture) return picture(trick)
-  const open = (row: TrickItem[]) => after(row, exclude).find((item) => !clean.includes(item.id))
+  const open = (row: TrickItem[]) => {
+    const found = after(row, exclude).find((item) => !clean.includes(item.id))
+    return found && found.id === exclude ? between(trick, row, found) : found
+  }
   const next = owned.includes(trick.id) ? items[last + 1] : (open(trick.tiny) ?? open(trick.full))
   return next && placed(trick, next)
 }
 
+function pickDue(tricks: Trick[], exclude?: string): Picked | undefined {
+  const due = ({ id }: { id: string }) => id !== exclude && tesujiDue(id)
+  for (const trick of tricks.filter(({ id }) => tactics().owned.includes(id))) {
+    const item = itemsOf(trick).find(due)
+    if (item) return placed(trick, item, true)
+  }
+  const swap = allSwaps().find(due)
+  return swap && swapped(swap, allSwaps(), true)
+}
+
+function pickSwap(row: SwapItem[], exclude?: string): Picked | undefined {
+  const { clean } = tactics()
+  const others = after(row, exclude).filter((swap) => swap.id !== exclude)
+  const next = others.find((swap) => tesujiDue(swap.id)) ?? others.find((swap) => !clean.includes(swap.id)) ?? anyOf(others)
+  return next && swapped(next, row)
+}
+
 function pickOnPath(tricks: Trick[], exclude?: string): Picked | undefined {
   const { owned, seen } = tactics()
-  for (const trick of tricks.filter((entry) => owned.includes(entry.id))) {
-    const due = itemsOf(trick).find((item) => item.id !== exclude && tesujiDue(item.id))
-    if (due) return placed(trick, due, true)
-  }
+  const swaps = swapsOnPath()
+  if (swaps.length) return pickSwap(swaps, exclude)
   const current = tricks.find((trick) => !owned.includes(trick.id))
   return current && pickInTrick(current, exclude, !seen.includes(current.id))
 }
 
+type Mixed = TesujiItem & { trick?: Trick }
+
+const FITS = 2
+const RARE = 3
+
+/** A problem that is due comes first. Otherwise the kind is drawn first and the problem second, so that a trick with few problems comes as often as one with many. */
+function pickByKind(items: Mixed[], kindOf: (item: Mixed) => string, exclude?: string) {
+  const due = items.find(({ id }) => id !== exclude && tesujiDue(id))
+  if (due) return due
+  const level = drillLevel()
+  const last = items.find((item) => item.id === exclude)
+  const kinds = new Map<string, Mixed[]>()
+  for (const item of items) kinds.set(kindOf(item), [...(kinds.get(kindOf(item)) ?? []), item])
+  if (last && kinds.size > 1) kinds.delete(kindOf(last))
+  const rare = [...kinds.values()].filter((group) => group.length < RARE)
+  const groups = [...[...kinds.values()].filter((group) => !rare.includes(group)), ...(rare.length ? [rare.flat()] : [])]
+  const fitting = groups.filter((group) => group.some((item) => !item.level || item.level - level < FITS))
+  return pickFrom(anyOf(fitting.length ? fitting : groups) ?? [], level, exclude)
+}
+
 async function pickMixed(filter: string, tricks: Trick[], exclude?: string): Promise<Picked | undefined> {
   const { owned } = tactics()
-  const mine = tricks.filter((trick) => owned.includes(trick.id))
   const drills = await loadTesujiDrills()
-  const wanted =
-    filter === 'mine' ? drills.filter((drill) => mine.some((trick) => trick.tesuji === drill.tesuji)) : drills.filter((drill) => inTesujiFilter(drill, filter))
+  const mine = tricks.filter((trick) => owned.includes(trick.id))
+  const known = (tesuji: string) => mine.some((trick) => trick.tesuji === tesuji)
+  const wanted = drills.filter((drill) => (filter === 'mine' ? known(drill.tesuji) : inTesujiFilter(drill, filter)))
   const boards = mine
-    .filter((trick) => filter === 'all' || filter === 'mine' || (trick.tesuji && inTesujiFilter({ tesuji: trick.tesuji }, filter)))
-    .flatMap((trick) => trick.full.filter((item) => !drills.some((drill) => drill.id === item.id)).map((item) => ({ ...item, trick })))
-  const item = pickFrom<TesujiItem & { trick?: Trick }>([...wanted, ...boards], drillLevel(), exclude)
+    .filter((trick) => filter === 'mine' || filter === 'all' || (trick.tesuji && inTesujiFilter({ tesuji: trick.tesuji }, filter)))
+    .flatMap((trick) => (filter === 'mine' ? itemsOf(trick) : trick.full).map((item) => ({ ...item, trick })))
+    .filter((item) => !drills.some((drill) => drill.id === item.id))
+  const kindOf = ({ trick, tesuji }: Mixed) => trick?.id ?? tricks.find((entry) => entry.tesuji === tesuji)?.id ?? tesuji!
+  const item = pickByKind([...wanted, ...boards], kindOf, exclude)
   if (!item) return undefined
-  if (item.trick) return { item, place: { trick: item.trick, step: 'full', at: 0, total: 0, again: true }, guided: false }
+  if (item.trick)
+    return {
+      item,
+      place: { trick: item.trick, step: item.trick.full.some(({ id }) => id === item.id) ? 'full' : 'tiny', at: 0, total: 0, again: true },
+      guided: false,
+    }
   const solved = new Set(tesujiStats().solved)
-  return { item, guided: !ownsKind(item.tesuji!, drills.filter((drill) => drill.tesuji === item.tesuji && solved.has(drill.id)).length) }
+  return { item, guided: filter !== 'mine' && !ownsKind(item.tesuji!, drills.filter((drill) => drill.tesuji === item.tesuji && solved.has(drill.id)).length) }
 }
 
 export async function pickTactic(filter: string, exclude?: string): Promise<(Picked & { filter: string }) | undefined> {
   const tricks = await loadTricks()
-  const wanted = tricks.find((trick) => trick.id === trickOf(filter))
-  const inTrick = wanted && pickInTrick(wanted, exclude, true)
-  if (inTrick) return { ...inTrick, filter }
-  if (filter === 'first' || wanted) {
-    const onPath = pickOnPath(tricks, exclude)
-    if (onPath) return { ...onPath, filter: 'first' }
+  if (filter === ROUND) return { ...firstBoard(tricks), filter }
+  if (filter === SWAPS) {
+    const swap = pickSwap(allSwaps(), exclude)
+    return swap && { ...swap, filter }
   }
-  const rest = filter === 'first' || wanted ? 'all' : filter
+  const { owned } = tactics()
+  const wanted = tricks.find((trick) => trick.id === trickOf(filter) || (trick.tesuji === filter && !owned.includes(trick.id)))
+  const inTrick = wanted && pickInTrick(wanted, exclude, true)
+  if (inTrick) return { ...inTrick, filter: trickFilter(wanted.id) }
+  const onPath = filter === 'first' || !!wanted
+  const due = (onPath || filter === 'mine' || filter === 'all') && pickDue(tricks, exclude)
+  if (due) return { ...due, filter: onPath ? 'first' : filter }
+  const next = onPath && pickOnPath(tricks, exclude)
+  if (next) return { ...next, filter: 'first' }
+  const rest = onPath ? 'mine' : filter
   const mixed = await pickMixed(rest, tricks, exclude)
   return mixed && { ...mixed, filter: rest }
 }
