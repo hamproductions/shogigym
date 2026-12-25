@@ -1,4 +1,6 @@
-import { COURSE_SIDES, MATCHUPS, TECHNIQUES, strategyById, type Level, type Matchup, type Text } from '@/data/strategies'
+import { COURSE_SIDES } from '@/data/courseSides'
+import { MATCHUPS } from '@/data/matchups'
+import { TECHNIQUES, strategyById, type Level, type Matchup, type Text } from '@/data/strategies'
 import { TITLES_EN } from '@/data/titlesEn'
 import type { Course, JosekiNode, RawCourse } from './model'
 

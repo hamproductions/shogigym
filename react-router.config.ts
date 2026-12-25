@@ -1,5 +1,5 @@
 import type { Config } from '@react-router/dev/config'
-import { mainStrategies } from './src/data/strategies.ts'
+import { mainStrategies } from './src/data/matchups.ts'
 import { MODE_SLUGS, NOT_FOUND_PATH } from './src/routes/paths.ts'
 
 // PRERENDER=full renders every route; min renders only '/'. Previews default to min, production to full.

@@ -48,7 +48,7 @@ const isStarted = ({ units }: StrategyPage, finished: Set<string>) => chaptersOf
 type Leg = { stage: Stage; units: string[] }
 
 const MOVED = ['handicap-8', 'endgame-mate3']
-const RELEASED_ORDER = ['rules', 'basics', 'first-strategy', 'tesuji', 'castles', 'endgame']
+const RELEASED_ORDER = ['rules', 'basics', 'first-strategy', 'tesuji', 'think', 'castles', 'endgame']
 
 const LEGS: Leg[] = STAGES.map((stage) => ({ stage, units: pathUnits(stage) }))
 const RELEASED_LEGS: Leg[] = RELEASED_ORDER.flatMap((id) => LEGS.filter(({ stage }) => stage.id === id)).map(({ stage, units }) => ({

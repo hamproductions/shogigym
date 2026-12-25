@@ -10,19 +10,19 @@ import { Rungs } from './Rungs'
 import { useLadder } from './useLadder'
 import { usePathGame } from './usePathGame'
 
-export function LadderView({ from, onUnit }: { from?: number; onUnit: (unit: string) => void }) {
+export function LadderView({ from, onUnit }: { from?: string; onUnit: (unit: string) => void }) {
   const { t } = useTranslation()
   const wins = useLadder()
   const playOf = usePathGame()
-  const [chosen, setChosen] = useState(from ?? nextRung(wins)?.pieces ?? 0)
-  const rung = LADDER.find(({ pieces }) => pieces === chosen) ?? LADDER[0]
-  const game = rungGame(rung, wins[rung.pieces])
+  const [chosen, setChosen] = useState(from ?? nextRung(wins)?.id ?? '0')
+  const rung = LADDER.find(({ id }) => id === chosen) ?? LADDER[0]
+  const game = rungGame(rung, wins[rung.id])
   return (
     <>
       <PickerTitle>{t('path.ladder.title')}</PickerTitle>
       <PickerIntro data-spaced>{t('path.ladder.about')}</PickerIntro>
       <Box my="3">
-        <Rungs wins={wins} chosen={rung.pieces} onChoose={setChosen} />
+        <Rungs wins={wins} chosen={rung.id} onChoose={setChosen} />
       </Box>
       <GameCard key={game.id} game={game} onPlay={playOf(game)} />
       <Button variant="ghost" w="100%" minH="11" mt="2" onClick={() => onUnit(rung.unit)}>

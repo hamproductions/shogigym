@@ -11,6 +11,8 @@ const PLACES = [
   'src/locales',
   'src/locales/parts',
   'src/data/strategies.ts',
+  'src/data/matchups.ts',
+  'src/data/tutorials.ts',
   'src/data/curriculum.ts',
   'src/data/opponents.ts',
   'src/data/formation-names-en.json',

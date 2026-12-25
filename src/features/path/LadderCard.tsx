@@ -4,7 +4,7 @@ import { Small, StationName } from './path.styles'
 import { Rungs } from './Rungs'
 import { useLadder } from './useLadder'
 
-export function LadderCard({ onOpen }: { onOpen: (pieces: number) => void }) {
+export function LadderCard({ onOpen }: { onOpen: (rung: string) => void }) {
   const { t } = useTranslation()
   const wins = useLadder()
   return (

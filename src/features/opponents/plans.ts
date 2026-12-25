@@ -6,6 +6,7 @@ const SIDE_PAWN = '3c3d 8c8d 8d8e 4a3b 8e8f 8b8f 2c2d 8f7f'
 const TRADE = '3c3d 8c8d 2b8h+|2b7g+|2b6f+ 3a2b 4a3b'
 const TOWARDS_YAGURA = '8c8d 3c3d 3a4b 5c5d 4a3b 4c4d 4b3c'
 
+/** Steps behind a `;` wait until every step before it was played. */
 const PLANS_AS_GOTE: Record<string, string> = {
   nakabisha: `5c5d 8b5b 3c3d 5d5e ${MINO} 3a4b 4b5c 5c4d`,
   gokigen: `3c3d 5c5d 8b5b 5d5e 2b3c ${MINO} 3a4b 4b5c 5c4d`,
@@ -50,6 +51,14 @@ const PLANS_AS_GOTE: Record<string, string> = {
   'ibisha-anaguma': '8c8d 3c3d 5c5d 2b3c 5a4b 4b3b 3b2b 1a1b 2b1a 3a2b 4a3a 7a6b 6a5b 5b4b',
   hidarimino: '3c3d 8c8d 5a4b 4b3b 2b3c 3b2b 3a3b 6a5b 7a6b 5c5d 4c4d 5b4c',
   millennium: '8c8d 3c3d 7a6b 5a4b 4b3b 5c5d 2b4d 3a2b 6a5b 2a3c 4a3a 3b2a',
+  'sakata-mukaibisha': '3c3d 4a3b 2b3c 3b3c 8b2b ; 3a4b 5a6b 6b7b 7b8b 7a7b 2c2d 3c2d 2d2e 2e2f',
+  kakutoufu: '3c3d 2c2d 2b8h+|2b7g+ 2a3c 4a3b 8b4b 5a6b 6b7b 7b8b 7a7b',
+  kanikani: '3c3d 8c8d 3a4b 4b3c 5c5d 7a6b 6b5c 5c6d 8d8e 8b5b 3c4d 1c1d 2b1c 2a3c 5d5e 4d5e|6d5e 3c4e',
+  murata: '8c8d 4a3b 7a6b 3a4b 5c5d 8d8e 6b5c 5a4a 7c7d 3c3d 5c6d 7d7e 8a7c 6a5b',
+  sodebisha: '3c3d 4a3b 3a4b 4b3c 7c7d 7a6b 6b7c 7c6d 8b7b 5a4b 7d7e 6d7e 7b7d 8a7c 6c6d',
+  hikikaku: '8c8d 3a3b 7a6b 5c5d 8d8e 2b3a 3a5c 6a5b 5a4b 4b3a 3a2b 7c7d 6b7c 7c6d 7d7e',
+  'sanken-32hi': '8b3b 5a6b 3c3d 6b7b 3d3e 7b8b 7a7b 3b3d 2a3c 9c9d 4a5b',
+  'yoryu-shikenbisha': '3c3d 4c4d 8b4b 5a6b 6b7b 6a6b 3a3b 2b3c 9c9d 9d9e 7c7d 3b4c 4c5d 8a7c 4a5b 7a8b 4d4e 8c8d 4b4a 9a9c 4a9a',
 }
 
 const SAME: Record<string, string> = {
@@ -60,4 +69,11 @@ const SAME: Record<string, string> = {
   'yoko-aiyoko': 'yokofudori',
 }
 
-export const openingPlan = (strategy: string) => (PLANS_AS_GOTE[SAME[strategy] ?? strategy] ?? '').split(' ').filter(Boolean)
+/** A plan that only holds after one first move of the other side; after any other first move the quieter plan is played. */
+const ONLY_AFTER: Record<string, { first: string; otherwise: string }> = { 'sanken-32hi': { first: '7g7f', otherwise: 'sankenbisha' } }
+
+export function openingPlan(strategy: string, firstMove?: string) {
+  const { first, otherwise } = ONLY_AFTER[strategy] ?? {}
+  const id = otherwise && firstMove && firstMove !== first ? otherwise : strategy
+  return (PLANS_AS_GOTE[SAME[id] ?? id] ?? '').split(' ').filter(Boolean)
+}

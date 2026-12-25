@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { Color, InitialPositionSFEN, PieceType, Position, Square } from 'tsshogi'
 import { STRATEGY_PAGES } from '../../src/data/curriculum'
-import { COURSE_SIDES } from '../../src/data/strategies'
+import { COURSE_SIDES } from '../../src/data/courseSides'
 import { strategiesAt } from '../../src/utils/catalog'
 import { looksLike } from '../../src/utils/planSigns'
 import type { Side } from '../../src/utils/shogi'

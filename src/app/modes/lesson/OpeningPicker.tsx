@@ -65,7 +65,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
     </>
   )
   const backToGame = !!stored(ORIGIN_KEY) && <BackLink onClick={returnToGame}>‹ {t('review.backToGame')}</BackLink>
-  const openLadder = (pieces: number) => openLibrary(`ladder:${pieces}`)
+  const openLadder = (rung: string) => openLibrary(`ladder:${rung}`)
 
   const entry = all.find(({ setup }) => setup.id === setupId)
   if (entry) {
@@ -129,7 +129,7 @@ export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: Pi
     return (
       <div>
         {back(null)}
-        <LadderView from={rung ? Number(rung) : undefined} onUnit={openUnit} />
+        <LadderView from={rung} onUnit={openUnit} />
       </div>
     )
   }

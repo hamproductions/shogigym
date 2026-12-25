@@ -34,13 +34,17 @@ function keepsEverything(position: Position, move: Move) {
 const winsSomething = (position: Position, move: Move) =>
   !!move.capturedPieceType && valueOf(move.capturedPieceType) > lossOn(after(position, move), move, move.color)
 
+const GATE = ';'
+
 function stillToPlay(plan: string[], played: string[]) {
   const left = [...played]
-  return plan.filter((step) => {
+  const open = plan.filter((step) => {
     const at = left.findIndex((usi) => step.split('|').includes(usi))
     if (at >= 0) left.splice(at, 1)
     return at < 0
   })
+  const gate = open.indexOf(GATE)
+  return gate > 0 ? open.slice(0, gate) : open.filter((step) => step !== GATE)
 }
 
 export function plannedMove(strategy: string, sfen: string, history: readonly string[]): string | undefined {
@@ -49,7 +53,7 @@ export function plannedMove(strategy: string, sfen: string, history: readonly st
   if (position.checked) return undefined
   const turned = (steps: string) => (position.color === Color.BLACK ? flipBookMove(steps) : steps)
   const own = history.filter((_, ply) => (history.length - ply) % 2 === 0)
-  const steps = stillToPlay(openingPlan(strategy).map(turned), own).flatMap((step) => step.split('|'))
+  const steps = stillToPlay(openingPlan(strategy, position.color === Color.WHITE ? history[0] : undefined).map(turned), own).flatMap((step) => step.split('|'))
   if (!steps.length) return undefined
   const moves = legalMoves(position)
   if (mateInOne(position, moves) || moves.some((move) => !steps.includes(move.usi) && winsSomething(position, move))) return undefined

@@ -5,7 +5,7 @@ import { useSettings } from '@/appearance/settings'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
 import { Muted } from '@/app/panels/panels.styles'
-import { mainStrategies } from '@/data/strategies'
+import { mainStrategies } from '@/data/matchups'
 import { LadderCard } from '@/features/path/LadderCard'
 import { chooseOpening, openingChosen } from '@/features/path/openingChoice'
 import type { Course } from '@/utils/model'
@@ -20,7 +20,7 @@ import { StrategyStart } from './strategy/StrategyStart'
 type Props = StrategyEntries & {
   onPractise: (course: string, lead?: string[]) => void
   onStudy: (course: Course) => void
-  onLadder: (pieces: number) => void
+  onLadder: (rung: string) => void
   onPlan: () => void
 }
 

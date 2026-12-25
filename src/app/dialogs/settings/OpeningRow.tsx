@@ -4,7 +4,8 @@ import { useSettings } from '@/appearance/settings'
 import type { Level } from '@/app/types'
 import { SettingRow } from '@/app/ui/Segmented'
 import { Select } from '@/app/ui/Select'
-import { mainStrategies, type Wing } from '@/data/strategies'
+import { mainStrategies } from '@/data/matchups'
+import { type Wing } from '@/data/strategies'
 import { chooseOpening, openingChosen } from '@/features/path/openingChoice'
 
 const WINGS: { wing: Wing; label: string }[] = [

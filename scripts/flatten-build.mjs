@@ -20,7 +20,7 @@ if (existsSync(join(notFound, 'index.html'))) {
 
 // Pages only serves the root 404.html, so a preview (prerendered at '/' only) needs a real SPA shell at every route for deep links.
 if (process.env.PREVIEW) {
-  const { mainStrategies } = await import('../src/data/strategies.ts')
+  const { mainStrategies } = await import('../src/data/matchups.ts')
   const routes = ['taikyoku', ...['play', 'view', 'analyze', 'openings', 'review', 'tsume', 'tesuji'], ...mainStrategies().map((s) => `openings/${s.id}`)]
   for (const route of routes) {
     const dir = join(out, route)

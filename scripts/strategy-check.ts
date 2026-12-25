@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { buildCatalog, sideOf, strategiesAt } from '../src/utils/catalog'
-import { COURSE_SIDES, MATCHUPS, SOURCE_URLS, STRATEGIES, TECHNIQUES, strategyById } from '../src/data/strategies'
+import { COURSE_SIDES, SOURCE_URLS } from '../src/data/courseSides'
+import { MATCHUPS } from '../src/data/matchups'
+import { STRATEGIES, TECHNIQUES, strategyById } from '../src/data/strategies'
 import type { RawCourse } from '../src/utils/model'
 
 const dirs = ['vendor/shiryu-joseki/src/data/joseki', 'src/data/joseki']

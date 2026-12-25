@@ -44,10 +44,10 @@ const FEWER: Text = {
   en: 'Chick starts with fewer pieces, and Chick moves first.',
 }
 
-export function rungGame({ pieces, sfen, name }: Rung, won?: string): PathGame {
+export function rungGame({ id, pieces, sfen, name }: Rung, won?: string): PathGame {
   if (!pieces) return { ...rivalGame(CHICK), won }
   return {
-    id: `ladder-${pieces}`,
+    id: `ladder-${id}`,
     name,
     about: FEWER,
     board: { sfen, crop: [9, 1, 1, 3] },

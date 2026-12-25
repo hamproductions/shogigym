@@ -28,7 +28,7 @@ type StageViewProps = {
   onSetup: (id: string) => void
   onPage: (id: string) => void
   onStage: (id: string) => void
-  onLadder: (pieces: number) => void
+  onLadder: (rung: string) => void
 }
 
 export function StageView({ library, stage, level, onOpen, onSetup, onPage, onStage, onLadder }: StageViewProps) {

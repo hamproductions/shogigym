@@ -1,7 +1,8 @@
 import i18n from '@/utils/i18n'
 import { bookLookup } from './kifu'
 import { strategiesAt } from './catalog'
-import { COURSE_SIDES, FAMILIES, LEGACY_AI_STRATEGY, STRATEGIES } from '@/data/strategies'
+import { COURSE_SIDES, LEGACY_AI_STRATEGY } from '@/data/courseSides'
+import { FAMILIES, STRATEGIES } from '@/data/strategies'
 import {
   COURSES,
   SETUPS,

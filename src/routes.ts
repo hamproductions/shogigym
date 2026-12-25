@@ -1,6 +1,6 @@
 import { index, layout, route, type RouteConfig } from '@react-router/dev/routes'
 import { env } from 'node:process'
-import { mainStrategies } from './data/strategies'
+import { mainStrategies } from './data/matchups'
 import { MODE_SLUGS } from './routes/paths'
 
 export default [

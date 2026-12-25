@@ -26,7 +26,7 @@ type PathHomeProps = {
   onSetup: (id: string) => void
   onPage: (id: string) => void
   onStage: (stage: Stage) => void
-  onLadder: (pieces: number) => void
+  onLadder: (rung: string) => void
   onChoose: () => void
 }
 

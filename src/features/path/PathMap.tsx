@@ -18,7 +18,7 @@ type PathMapProps = {
   beside?: ReactNode
   onContinue: () => void
   onStage: (stage: Stage) => void
-  onLadder: (pieces: number) => void
+  onLadder: (rung: string) => void
 }
 
 export function PathMap({ stations, main, lesson, beside, onContinue, onStage, onLadder }: PathMapProps) {

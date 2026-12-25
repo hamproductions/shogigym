@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { Grid, styled } from 'styled-system/jsx'
 import { Icon } from '@/app/icons'
+import { useText } from '@/features/sheets/useSheets'
 import { LADDER, nextRung, type LadderWins } from './ladder'
 import { useShortDate } from './useShortDate'
 
 const STEP_PX = 7
+const ROW = 4
 
 const Step = styled('button', {
   base: {
@@ -34,27 +36,28 @@ const Step = styled('button', {
 
 const Won = styled('span', { base: { display: 'inline-flex', alignItems: 'center', gap: '0.5', color: 'success', fontSize: '2xs', whiteSpace: 'nowrap' } })
 
-export function Rungs({ wins, chosen, onChoose }: { wins: LadderWins; chosen?: number; onChoose: (pieces: number) => void }) {
+export function Rungs({ wins, chosen, onChoose }: { wins: LadderWins; chosen?: string; onChoose: (rung: string) => void }) {
   const { t } = useTranslation()
+  const text = useText()
   const dated = useShortDate()
   const next = nextRung(wins)
   return (
-    <Grid gridTemplateColumns="repeat(5, minmax(0, 1fr))" gap="1.5" alignItems="stretch">
-      {LADDER.map(({ pieces }, index) => (
+    <Grid gridTemplateColumns="repeat(4, minmax(0, 1fr))" gap="1.5" alignItems="stretch">
+      {LADDER.map(({ id, pieces, extra }, index) => (
         <Step
-          key={pieces}
+          key={id}
           type="button"
-          style={{ marginTop: (LADDER.length - 1 - index) * STEP_PX }}
-          data-won={wins[pieces] ? '' : undefined}
-          data-next={chosen === undefined && next?.pieces === pieces ? '' : undefined}
-          aria-pressed={chosen === undefined ? undefined : chosen === pieces}
-          onClick={() => onChoose(pieces)}
+          style={{ marginTop: (ROW - 1 - (index % ROW)) * STEP_PX }}
+          data-won={wins[id] ? '' : undefined}
+          data-next={chosen === undefined && next?.id === id ? '' : undefined}
+          aria-pressed={chosen === undefined ? undefined : chosen === id}
+          onClick={() => onChoose(id)}
         >
-          <span>{pieces ? t('path.ladder.rung', { count: pieces }) : t('path.ladder.even')}</span>
-          {wins[pieces] && (
+          <span>{extra ? text(extra) : pieces ? t('path.ladder.rung', { count: pieces }) : t('path.ladder.even')}</span>
+          {wins[id] && (
             <Won>
               <Icon name="check" size={12} />
-              {dated(wins[pieces])}
+              {dated(wins[id])}
             </Won>
           )}
         </Step>
