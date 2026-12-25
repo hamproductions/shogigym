@@ -25,7 +25,7 @@ Checked in the running app: all 128 side questions answered, 139 chapters of the
 
 Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson. Picture and app agreed in 12 of 12 cases, two of them again on the live site.
 
-Fourth release: an opponent with the Pulled Bishop pulls the bishop back only against a swung rook. Every opening plan now gives way when a whole exchange on one square loses material (`wonOn` in `plannedMove.ts`); before, a pawn pushed to 2d was ignored and cost a gold.
+Fourth release: an opponent with the Pulled Bishop pulls the bishop back only against a swung rook. Every opening plan now gives way when a whole exchange on one square loses material (`wonOn` in `plannedMove.ts`); before, a pawn pushed to 2d was ignored and cost a gold. Details: `docs/opponents.md`.
 
 Open:
 

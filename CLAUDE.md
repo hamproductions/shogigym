@@ -22,6 +22,7 @@
 - Lessons teach ideas, not engine moves: what is coming, what to do and why, with a question before the answer and a flowchart a beginner can follow. Every joseki course ends with ideas that work in other games.
 - Look and speed go together: show the real board first and load the rest behind it. Never win time by dropping part of the look. Dialogs do not blur the board.
 - The board is one keyboard control (`src/features/board-keys`), mounted in `BoardStage` for every mode. New board tasks go through `trial.onSquare`/`input.onSquare` and describe their marks with `trial.describe`, name squares without effect with `trial.takes` and set `trial.free` when pieces are picked up and let go as in a game; they need no keyboard code of their own. Moves are announced only by `MoveStatus`.
+- Opponents: how they choose a move, and how to check a change to their opening plans, is in `docs/opponents.md`.
 - One name for one thing: `docs/words.md` holds the agreed Japanese and English words; run `node scripts/check-words.mjs` after writing texts.
 
 ## 3D rendering
