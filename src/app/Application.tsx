@@ -21,6 +21,7 @@ import { bookForMove, bookMovesAt } from '@/utils/book'
 import { SNAPSHOT_NAME } from '@/utils/events'
 import type { Side } from '@/utils/shogi'
 import { unfinishedGame, type SparConfig } from '@/app/modes/spar/game'
+import { resultRate } from '@/app/modes/spar/outcome'
 import { TodaySummary } from '@/app/modes/today/TrainingBar'
 import { ThinkButton } from '@/features/think-with-me/ThinkCard'
 import { SidePanels } from '@/app/panels/SidePanels'
@@ -184,7 +185,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const evalOn = board.ai && board.assist && (isGameMode(mode) || mode === 'view' || (mode === 'lesson' && !!course && lesson.lessonMode === 'study'))
   const steadyRate = useSteadyRate(evalOn && evaluation.evalSente ? evaluation.senteRate : null)
   const mateRate = session.toMove === 'sente' ? 0 : 1
-  const evalRate = evalOn ? (session.gameOver ? mateRate : (steadyRate ?? 0.5)) : null
+  const endRate = mode === 'spar' && spar.outcome && atEnd && !preview ? resultRate(spar.outcome, session.userSide) : null
+  const evalRate = evalOn ? (endRate ?? (session.gameOver ? mateRate : (steadyRate ?? 0.5))) : null
   const evalBar = evalRate !== null && !view.hideUi
   const evalBlank = evalBar && !game.moves.length && game.start === InitialPositionSFEN.STANDARD
   const startSpar = (side: Side, isRandom?: boolean, game?: SparConfig) => {

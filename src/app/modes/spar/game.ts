@@ -3,7 +3,7 @@ import { loadGames } from '@/app/games'
 import type { Snapshot } from '@/app/hooks/useModeSwitch'
 import type { PlayOrigin } from '@/app/modes/lesson/finish/playOut'
 import { savedLevel } from '@/app/hooks/useLevel'
-import { currentOpponent, waitingRival, type Opponent } from '@/data/opponents'
+import { currentOpponent, opponentAt, waitingRival, type Opponent } from '@/data/opponents'
 import { smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import { sfenAfter } from '@/utils/notation'
 import { repetitionOf } from '@/utils/repetition'
@@ -69,9 +69,10 @@ export function configOf({ sparGame, game }: Pick<Snapshot, 'sparGame' | 'game'>
   if (!sparGame) return { ...namelessGame(), gameId: storedSelf(game)?.id }
   const { origin: from, ...config }: OldConfig = sparGame
   const { parked = config.parked, ...origin } = from ?? {}
+  const usual = from && smallGameAt(from.sfen) ? opponentAt(config.opponent) : currentOpponent(config.opponent)
   return {
     ...config,
-    rival: 'rival' in config ? config.rival : currentOpponent(config.opponent)?.id,
+    rival: 'rival' in config ? config.rival : usual?.id,
     gameId: config.gameId ?? storedSelf(game)?.id,
     origin: from && (origin as PlayOrigin),
     parked,

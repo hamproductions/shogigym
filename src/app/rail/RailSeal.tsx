@@ -36,12 +36,12 @@ export function RailSeal({ training }: { training?: RailTraining }) {
         flex: '1',
         w: 'auto',
         minW: '0',
-        h: '44px',
+        minH: '44px',
         p: '0',
         m: '0',
         borderRadius: 'lg',
         alignContent: 'center',
-        '.app-shell[data-room] &': { h: '40px' },
+        '.app-shell[data-room] &': { minH: '40px' },
       }}
       _short={{ w: '44px', mb: '0' }}
       title={t(training ? 'today.title' : 'app.shogilab')}

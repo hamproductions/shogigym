@@ -1,15 +1,26 @@
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/app/hooks/session'
+import { smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import { Button } from '@/app/ui/Button'
 import type { AnalyzeGames } from '../useAnalyzeGames'
 import type { GameReviewFlow } from '../useReview'
-import { Card, Headline, Small } from './review.styles'
+import { Card, Headline, Small, Told } from './review.styles'
 
 /** A small game that ends by its own rule. Marks for normal shogi would be wrong here. */
 export function OwnRules({ flow, games }: { flow: GameReviewFlow; games: AnalyzeGames }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const small = smallGameAt(useSession().game.start)
+  const lang = i18n.language === 'ja' ? 'ja' : 'en'
   return (
     <Card>
       <Headline>{t(`myGames.ownRules.${games.result ?? 'open'}`)}</Headline>
+      {small && (
+        <Told>
+          <b>{small.name[lang]}</b>
+          <br />
+          {small.about[lang]}
+        </Told>
+      )}
       <Small mt="2">{t('myGames.ownRules.text')}</Small>
       <Button variant="primary" minH="11" mt="3" onClick={() => flow.line.show(1)}>
         {t('ideas.review.begin')}

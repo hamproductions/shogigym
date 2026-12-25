@@ -4,13 +4,13 @@ import { playSound } from '@/appearance/settings'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
 import type { Load } from '@/app/hooks/useModeSwitch'
-import { store, stored } from '@/app/modes/lesson/reading'
 import type { Tab } from '@/app/types'
 import type { Text } from '@/data/strategies'
 import type { BoardArrow } from '@/rendering/Board3D'
 import { colorSide, positionOf } from '@/utils/shogi'
 import { record } from '@/utils/srs'
 import { adoptOldKeys, isRight, sheetKey } from './recallReview'
+import { continuedRound, savedRound, saveRound, type SavedRound } from './recallRound'
 import { markKnown, sheetMarks } from './sheetMarks'
 import { hasSheet, loadSheet, recallCards, type RecallCard } from './useSheets'
 import { tellMissing } from '@/utils/missing'
@@ -33,7 +33,6 @@ export type RecallState = {
 }
 
 const ANSWER_GREEN = '#4f8a2a'
-const ROUND_KEY = 'joseki-practice:recall:v1'
 const ROUND_PAGE = /\/tesuji\/?$/
 
 export function useSheetRecall(session: BoardSession, { load, setTab }: { load: Load; setTab: (tab: Tab) => void }) {
@@ -44,33 +43,36 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
   const current = state?.queue[state.at]
   const board = current?.card.board
   const active = !!board && session.mode === 'tesuji' && session.game.start === board.sfen
-  const running = active && state?.status !== 'finished' ? state?.sheet.id : undefined
-  const left = useRef<string | null>(null)
+  const left = useRef<SavedRound | null>(null)
   useEffect(() => {
-    if (ROUND_PAGE.test(location.pathname)) left.current = stored(ROUND_KEY)
+    if (ROUND_PAGE.test(location.pathname)) left.current = savedRound()
   }, [])
   useEffect(() => {
-    if (state) store(ROUND_KEY, running ?? null)
-  }, [state, running])
+    if (state) saveRound(active ? state : null)
+  }, [state, active])
   const open = active && (state?.status === 'asking' || state?.status === 'wrong')
 
   const put = ({ card }: RecallCard) => load(card.board.sfen, colorSide(positionOf(card.board.sfen).color), 'tesuji', null)
 
-  const begin = (sheet: Sheet) => {
+  const begin = (sheet: Sheet, saved?: SavedRound) => {
     const queue = recallCards(sheet)
     left.current = null
     if (!queue.length) return
     adoptOldKeys(sheet)
-    put(queue[0])
-    setState({ sheet, queue, total: queue.length, at: 0, status: 'asking', missed: [], starred: sheet.id in sheetMarks().known, hint: false })
+    const starred = sheet.id in sheetMarks().known
+    const fresh: RecallState = { sheet, queue, total: queue.length, at: 0, status: 'asking', missed: [], starred, hint: false }
+    const round = (saved && continuedRound(sheet, saved)) ?? fresh
+    if (round.status === 'finished' && !round.missed.length && !starred) markKnown(sheet.id)
+    put(round.queue[round.at])
+    setState(round)
     setTab('coach')
   }
 
-  const start = (id: string) => {
+  const start = (id: string, saved?: SavedRound) => {
     const token = ++picking.current
     const requested = modeNow.current
     loadSheet(id).then(
-      (sheet) => token === picking.current && modeNow.current === requested && begin(sheet),
+      (sheet) => token === picking.current && modeNow.current === requested && begin(sheet, saved),
       (error) => {
         left.current = null
         tellMissing('cheat sheet', error)
@@ -78,11 +80,11 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     )
   }
 
-  /** After a reload the round starts again instead of a tactic. */
+  /** After a reload the round goes on instead of a tactic. */
   const resume = () => {
-    const id = left.current
-    if (!id || !hasSheet(id)) return false
-    start(id)
+    const saved = left.current
+    if (!saved || !hasSheet(saved.id)) return false
+    start(saved.id, saved)
     return true
   }
 
@@ -151,7 +153,7 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     stop: () => {
       picking.current++
       left.current = null
-      store(ROUND_KEY, null)
+      saveRound(null)
       setState(null)
     },
     hint: () => state && setState({ ...state, hint: true }),

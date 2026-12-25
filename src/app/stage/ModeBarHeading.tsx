@@ -54,11 +54,11 @@ export function ModeBarHeading({
         order: '-1',
         display: 'flex',
         alignItems: 'center',
-        gap: '2',
+        gap: '8px',
         m: 'var(--stage-gutter) var(--stage-gutter) 0',
-        minH: '56px',
-        py: '1',
-        px: '2',
+        minH: '3.5rem',
+        py: '4px',
+        px: '8px',
         borderRadius: 'xl',
         bg: 'overlay',
         boxShadow: 'inset 0 0 0 1px {colors.border}',
@@ -81,7 +81,7 @@ export function ModeBarHeading({
         fontWeight="heavy"
         fontSize="lg"
         letterSpacing="seal"
-        _compact={{ minW: '40px', h: '40px' }}
+        _compact={{ minW: '40px', h: '40px', p: '0 8px', fontSize: '17px' }}
         _short={{ display: 'none' }}
         css={{ '[data-in-panel] &': { minW: '36px', h: '36px', fontSize: 'md' } }}
       >
@@ -105,8 +105,14 @@ export function ModeBarHeading({
           lineHeight="snug"
           _compact={{
             display: 'block',
-            fontSize: 'sm',
-            '&[data-aim]': { display: '-webkit-box', fontSize: 'xs', lineHeight: 'tight', whiteSpace: 'normal', lineClamp: '2' },
+            fontSize: 'min({fontSizes.sm}, max(13px, 3.9vw))',
+            '&[data-aim]': {
+              display: '-webkit-box',
+              fontSize: 'min({fontSizes.xs}, max(12px, 3.6vw))',
+              lineHeight: 'tight',
+              whiteSpace: 'normal',
+              lineClamp: '2',
+            },
           }}
           _short={{ fontSize: 'md' }}
           css={{ '[data-in-panel] &': { fontSize: 'md', whiteSpace: 'normal', lineClamp: '2' } }}
@@ -117,11 +123,13 @@ export function ModeBarHeading({
         {turnWords && (
           <styled.b
             display="none"
-            fontSize="sm"
+            minW="120px"
+            fontSize="min({fontSizes.sm}, max(13px, 6vw))"
             lineHeight="snug"
             color={turnWords.bright ? 'highlight' : 'fg.muted'}
-            whiteSpace="nowrap"
-            _compact={{ display: 'block' }}
+            wordBreak="keep-all"
+            textWrap="balance"
+            _compact={{ display: 'block', '[data-tabs] &': { minW: '90px', wordBreak: 'normal' } }}
           >
             {turnWords.text}
           </styled.b>
@@ -158,7 +166,7 @@ export function ModeBarHeading({
         lineHeight="tight"
         _compact={{
           gap: '0',
-          w: wideMove ? 'max-content' : '8em',
+          w: wideMove ? 'max-content' : 'min(8em, max(128px, 30vw))',
           ml: 'auto',
           '[data-tabs=move] > &': { ml: '0', alignItems: 'flex-start' },
           '[data-tabs=title] > &': { visibility: 'hidden', w: '0', ml: '0', overflow: 'hidden', whiteSpace: 'nowrap' },
@@ -170,7 +178,7 @@ export function ModeBarHeading({
           color="fg.muted"
           fontSize="2xs"
           visibility={lastMove || !turnCompactOnly ? undefined : 'hidden'}
-          _compact={{ display: 'block' }}
+          _compact={{ display: 'block', fontSize: 'min({fontSizes.2xs}, max(11px, 3.6vw))' }}
           _short={{ display: 'none' }}
         >
           {ply}
@@ -186,7 +194,7 @@ export function ModeBarHeading({
           fontWeight="heavy"
           fontSize="xl"
           color="highlight"
-          _compact={{ fontSize: 'md' }}
+          _compact={{ fontSize: 'min({fontSizes.md}, max(15px, 5vw))' }}
           _short={{ fontSize: 'md' }}
           title={lastMove && spellMarks(lastMove, i18n.language)}
         >

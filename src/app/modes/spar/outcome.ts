@@ -28,6 +28,8 @@ export function outcomeOf({ mated, turn, userSide, repeated, aiEnded, resigned, 
   return null
 }
 
+export const resultRate = (outcome: Outcome, userSide: Side) => (outcome === 'drawn' ? 0.5 : Number((outcome === 'won') === (userSide === 'sente')))
+
 export function resultOf(ending: Ending): GameResult | null {
   const outcome = outcomeOf(ending)
   if (!outcome || outcome === 'won') return outcome && 'win'

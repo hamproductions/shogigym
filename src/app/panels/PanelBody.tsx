@@ -218,7 +218,7 @@ function CoachSection({ model }: { model: PanelModel }) {
           {think}
         </>
       )}
-      {isGameMode(mode) && <LookUp state={lookUp} plan={!small} />}
+      {isGameMode(mode) && <LookUp state={lookUp} plan={!small && !(mode === 'analyze' && analyze.ownRules)} />}
       {mode === 'spar' && assist && model.level !== 'new' && !small && !model.thinking.open && <ComingUp />}
       {isGameMode(mode) && assist && !model.thinking.open && <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />}
       {isGameMode(mode) && assist && <MoveCounts />}
