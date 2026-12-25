@@ -1,0 +1,118 @@
+{
+  "id": "their-threat",
+  "order": 132,
+  "group": "start",
+  "title": { "ja": "相手の狙いを見つける", "en": "What is their move up to?" },
+  "remember": { "ja": "何を狙う？何が開いた？何を置いていった？", "en": "What does it hit? What did it open? What did it leave?" },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": { "ja": "動いた駒を見て、三つ聞く", "en": "Look at the piece that moved and ask three questions" },
+      "cards": [
+        {
+          "title": { "ja": "何を狙っている？", "en": "What does it hit?" },
+          "text": { "ja": "歩が一つ進んで、銀を狙っている。取られないマスへ引く。", "en": "The pawn stepped up to your silver. Pull back to a safe square." },
+          "ask": { "ja": "相手の歩が進んできました。銀をどうする？", "en": "Their pawn stepped up. What do you do with your silver?" },
+          "board": {
+            "sfen": "6k2/9/3p1sp2/4p4/4S4/3P5/2P1P1P2/3G5/2K6 b - 1",
+            "crop": [7, 3, 3, 7],
+            "theirs": ["5d5e"],
+            "arrows": ["5e4f"],
+            "look": ["5d"],
+            "answer": "5e4f"
+          }
+        },
+        {
+          "title": { "ja": "何が開いた？", "en": "What did it open?" },
+          "text": {
+            "ja": "歩が進んで、後ろの角の道が開いた。飛車が狙われている。",
+            "en": "The pawn left the bishop’s line. Now the bishop looks straight at your rook."
+          },
+          "board": { "sfen": "9/7k1/6bp1/6p2/5p3/2P1P4/1P2SP3/1R3G1K1/L8 b P 1", "crop": [8, 3, 3, 8], "theirs": ["3c8h+"], "look": ["4e"] }
+        },
+        {
+          "title": { "ja": "何を置いていった？", "en": "What did it leave behind?" },
+          "text": {
+            "ja": "銀が前へ出て、角を守る駒がいない。ただで取れる。",
+            "en": "The silver stepped forward, and nothing guards the bishop now. Take it for free."
+          },
+          "ask": { "ja": "相手の銀が前へ出ました。何を置いていった？", "en": "Their silver stepped forward. What did it leave behind?" },
+          "board": {
+            "sfen": "3k5/3g5/3pspbp1/6p2/9/2P6/1PBP5/2G6/2K6 b - 1",
+            "crop": [7, 2, 2, 7],
+            "arrows": ["7g3c+"],
+            "look": ["5c"],
+            "good": ["3c"],
+            "answer": "7g3c+"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": { "ja": "見落としやすい所", "en": "Easy to miss" },
+      "cards": [
+        {
+          "title": { "ja": "桂は、次の二マス", "en": "Knight: its next two squares" },
+          "text": {
+            "ja": "跳んだ桂は、次に跳ぶ先も見る。ここでは金二枚の両取り。",
+            "en": "After a jump, look where it jumps next. Here it would fork your two golds."
+          },
+          "board": { "sfen": "4k4/9/4p4/5p3/5n3/4P4/2PP1PP2/9/3GKG3 b - 1", "crop": [7, 4, 2, 9], "theirs": ["4e5g"], "look": ["4e"], "bad": ["6i", "4i"] }
+        },
+        {
+          "title": { "ja": "飛車は、横も見る", "en": "Rook: look sideways too" },
+          "text": { "ja": "縦の道は歩が止めている。でも、横の先に銀がいる。", "en": "Your pawn stops it in front. But look sideways: it hits your silver." },
+          "board": { "sfen": "4k4/9/3p2p2/9/1r4S2/9/1PPP1P3/2GK5/9 b - 1", "crop": [8, 3, 3, 8], "theirs": ["8e3e"], "look": ["8e"], "bad": ["3e"] }
+        },
+        {
+          "title": { "ja": "玉のそばに来た銀", "en": "A silver next to your king" },
+          "text": {
+            "ja": "次に金を打たれると詰み。支えのない銀を、ただで取る。",
+            "en": "Next, a gold drop is mate. Nothing guards the silver, so take it for free."
+          },
+          "ask": { "ja": "玉のそばに銀が来ました。どうする？", "en": "A silver has come close to your king. What do you do?" },
+          "board": {
+            "sfen": "9/2kg5/2p6/9/9/4P4/5Gs1P/9/7KL b g 1",
+            "crop": [5, 5, 1, 9],
+            "theirs": ["G*2h"],
+            "arrows": ["4g3g"],
+            "look": ["3g"],
+            "answer": "4g3g"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": { "ja": "狙いのない手だったら", "en": "When their move wants nothing" },
+      "pairs": [
+        {
+          "good": {
+            "title": { "ja": "自分の攻めを続ける", "en": "Go on with your own attack" },
+            "text": { "ja": "歩は銀が支えている。心配ないから、飛車を成る。", "en": "The silver guards the pawn. No danger, so promote your rook." },
+            "tone": "good",
+            "ask": { "ja": "相手の飛車が真ん中に来ました。こわい手？", "en": "Their rook came to the middle. Is it a threat?" },
+            "board": {
+              "sfen": "2k6/3g5/2p1rpppp/9/4P4/4S4/2PP4P/2K2G1R1/9 b - 1",
+              "crop": [6, 3, 1, 8],
+              "theirs": ["5c5e"],
+              "arrows": ["2h2c+"],
+              "answer": "2h2c+"
+            }
+          },
+          "bad": {
+            "title": { "ja": "こわがって受ける", "en": "Defend out of fear" },
+            "text": { "ja": "足りている所に金を足した。攻める番を一回なくす。", "en": "You add a gold where one guard is enough, and lose a turn." },
+            "tone": "bad",
+            "board": { "sfen": "2k6/3g5/2p1rpppp/9/4P4/4S4/2PP4P/2K2G1R1/9 b - 1", "crop": [6, 3, 1, 8], "theirs": ["5c5e"], "arrows": ["4h5g"] }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "lesson", "id": "think-their-threat", "label": { "ja": "相手の手は、何をしたい？", "en": "What does their move want?" } },
+    { "kind": "sheet", "id": "save-my-piece", "label": { "ja": "駒を取られそうなとき", "en": "When a piece is attacked" } }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "attack-with-four",
+  "order": 384,
+  "group": "tactics",
+  "title": { "ja": "攻めは四枚で", "en": "Attack with four pieces" },
+  "remember": { "ja": "飛、角、銀、桂。まだ来ていない駒は？", "en": "Rook, bishop, silver, knight: who is not here yet?" },
+  "blocks": [
+    {
+      "kind": "pairs",
+      "title": { "ja": "四枚と三枚をくらべる", "en": "Four attackers or three" },
+      "pairs": [
+        {
+          "good": {
+            "title": { "ja": "四枚そろった", "en": "All four are here" },
+            "text": { "ja": "四枚が一つのマスを狙う。守りは三枚。数で破れる。", "en": "Four pieces aim at one square. Three guards are not enough." },
+            "tone": "good",
+            "ask": { "ja": "四枚がそろいました。攻め始めよう。", "en": "All four are ready. Start the attack." },
+            "board": {
+              "sfen": "7nl/6gk1/6ppp/6S2/5N3/3B2R2/1PP6/3G5/2K6 b - 1",
+              "crop": [6, 1, 1, 6],
+              "arrows": ["4e3c+"],
+              "look": ["6f", "3f", "3d", "4e"],
+              "answer": "4e3c+"
+            }
+          },
+          "bad": {
+            "title": { "ja": "角が寝ている", "en": "The bishop is asleep" },
+            "text": {
+              "ja": "自分の歩が角の前にいる。三枚では、取り返されて止まる。",
+              "en": "Your own pawn blocks the bishop. With three, they take back and you are stuck."
+            },
+            "tone": "bad",
+            "board": {
+              "sfen": "7nl/6gk1/6ppp/6S2/4PN3/3B2R2/1PP6/3G5/2K6 b - 1",
+              "crop": [6, 1, 1, 6],
+              "arrows": ["4e3c+"],
+              "theirs": ["2a3c"],
+              "look": ["6f"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": { "ja": "寝ている駒の起こし方", "en": "How to wake each piece" },
+      "cards": [
+        {
+          "title": { "ja": "飛車：前の歩をぶつける", "en": "Rook: strike with its pawn" },
+          "text": { "ja": "歩が交換になると、飛車の前の道が開く。", "en": "Once the pawns are traded, the road in front of the rook is open." },
+          "board": { "sfen": "3k5/3g5/5p1pp/6p2/7P1/6P2/5P2P/2KG3R1/9 b - 1", "crop": [5, 3, 1, 8], "arrows": ["2e2d"], "look": ["2h"] }
+        },
+        {
+          "title": { "ja": "角：道をふさぐ歩を突く", "en": "Bishop: push the blocking pawn" },
+          "text": { "ja": "歩が銀を狙い、開いた道から角が飛車を狙う。", "en": "The pawn hits the silver, and through the open line the bishop hits the rook." },
+          "ask": { "ja": "角を起こす一手は？", "en": "Which move wakes the bishop?" },
+          "board": {
+            "sfen": "9/2k6/2p1p1p2/3s1r3/9/3P5/1PB2P3/2GKG4/9 b - 1",
+            "crop": [8, 3, 3, 8],
+            "arrows": ["6f6e"],
+            "look": ["7g"],
+            "good": ["6d", "4d"],
+            "answer": "6f6e"
+          }
+        },
+        {
+          "title": { "ja": "銀：斜め前へ出る", "en": "Silver: step forward" },
+          "text": { "ja": "桂は後ろへ下がれない。銀が寄って狙えば取れる。", "en": "A knight cannot step back. Walk up with the silver and win it." },
+          "board": { "sfen": "9/3kg4/3ppp3/6n2/9/4S4/4PPPP1/3KG4/9 b - 1", "crop": [6, 3, 2, 7], "arrows": ["5f4e"], "look": ["5f"], "good": ["3d"] }
+        },
+        {
+          "title": { "ja": "桂：もう一回跳ぶ", "en": "Knight: jump once more" },
+          "text": {
+            "ja": "前の歩が進んでいれば、桂は二回跳べる。銀と金の両取り。",
+            "en": "With its pawn out of the way, the knight jumps twice. Silver and gold are forked."
+          },
+          "board": { "sfen": "5k3/9/3ps1gp1/9/9/6P2/5PNP1/3KG4/9 b - 1", "crop": [6, 3, 2, 7], "arrows": ["3g4e"], "look": ["3g"], "good": ["5c", "3c"] }
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "lesson", "id": "think-one-more-attacker", "label": { "ja": "あと一枚：攻めに仲間を呼ぶ", "en": "One more piece for the attack" } },
+    { "kind": "lesson", "id": "think-sleeping-pieces", "label": { "ja": "寝ている駒を起こす", "en": "Wake the sleeping piece" } }
+  ]
+}

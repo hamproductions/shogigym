@@ -9,15 +9,27 @@ const LINES = 3
 const MIXED_FROM = 3
 
 /** Their first picture does not show what the line says. */
-const NO_PICTURE = new Set(['my-turn', 'read-a-move', 'finish-the-game', 'piece-moves', 'chess-differences', 'not-allowed'])
+const NO_PICTURE = new Set([
+  'my-turn',
+  'read-a-move',
+  'finish-the-game',
+  'piece-moves',
+  'chess-differences',
+  'not-allowed',
+  'three-moves',
+  'ahead-or-behind',
+  'proverbs',
+])
 
 /** Sheets whose pictures or lines fit each other never meet in one question. */
 const ALIKE = [
   ['knight-tricks', 'forks', 'silver-tricks', 'bishop-tricks', 'rook-tricks'],
   ['gold-tricks', 'mate-with-gold', 'mate-shapes', 'mate-near-castles', 'break-mino'],
-  ['save-my-piece', 'is-it-mate', 'piece-values'],
+  ['save-my-piece', 'is-it-mate', 'piece-values', 'their-threat', 'trade-or-not'],
+  ['who-is-faster', 'pawn-tricks', 'promoted-pieces'],
   ['first-ten-moves', 'reading-the-board'],
-  ['mino', 'pocket-shikenbisha', 'castle-chooser'],
+  ['mino', 'high-mino', 'gold-mino', 'left-mino', 'right-anaguma', 'pocket-shikenbisha', 'castle-chooser'],
+  ['anaguma', 'right-anaguma'],
 ]
 
 const fitBoth = (a: Pair, b: Pair) => ALIKE.some((group) => group.includes(a.id) && group.includes(b.id))

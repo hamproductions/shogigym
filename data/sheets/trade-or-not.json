@@ -1,0 +1,93 @@
+{
+  "id": "trade-or-not",
+  "order": 382,
+  "group": "tactics",
+  "title": { "ja": "交換する？　しない？", "en": "Trade or not?" },
+  "remember": { "ja": "得か？先に打てるか？自分の陣地は安全か？", "en": "Do I gain? Do I drop first? Is my camp safe?" },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": { "ja": "交換してよいとき", "en": "When a trade is good" },
+      "cards": [
+        {
+          "title": { "ja": "一枚で二枚もらう", "en": "One piece for two" },
+          "text": {
+            "ja": "飛車で銀を取る。取り返した金も、後ろの香で取る。",
+            "en": "The rook takes the silver. The lance behind it takes the gold that took back."
+          },
+          "board": { "sfen": "9/6gk1/4pspp1/9/5R3/2P6/1PSP1L3/1KG6/9 b - 1", "crop": [6, 2, 2, 7], "arrows": ["4e4c+"], "theirs": ["3b4c"], "look": ["4g"] }
+        },
+        {
+          "title": { "ja": "自分が先に打てる", "en": "You drop first" },
+          "text": {
+            "ja": "飛車を取る。金が取り返すと、次は自分の番。先に飛車を打てる。",
+            "en": "Take the rook. The gold takes back, and now you are first to drop a rook."
+          },
+          "ask": { "ja": "飛車が向かい合いました。先に打つには？", "en": "The rooks face each other. How do you get to drop first?" },
+          "board": {
+            "sfen": "3k3nl/5gr2/3ppp1pp/9/9/6R2/2PP1PPP1/2KG5/9 b - 1",
+            "crop": [6, 1, 1, 6],
+            "arrows": ["3f3b+"],
+            "theirs": ["4b3b"],
+            "answer": "3f3b+"
+          }
+        },
+        {
+          "title": { "ja": "交換で角を手に入れる", "en": "The trade gives you a bishop" },
+          "text": {
+            "ja": "角で角を取る。銀が取り返すと、もらった角を打つ番が来る。",
+            "en": "Bishop takes bishop. The silver takes back, and now you have a bishop to drop."
+          },
+          "ask": { "ja": "角の交換のあと、両取りがあります。まず？", "en": "After a bishop trade there is a fork. What comes first?" },
+          "board": {
+            "sfen": "4k4/1r2gs3/3pppb2/1p4p2/9/2P6/2BP5/2GKG4/9 b - 1",
+            "crop": [8, 2, 3, 7],
+            "arrows": ["7g3c+"],
+            "theirs": ["4b3c"],
+            "answer": "7g3c+"
+          }
+        },
+        {
+          "title": { "ja": "そこで両取り", "en": "Then comes the fork" },
+          "text": { "ja": "もらった角をすぐ打つ。王手をしながら、飛車も狙う。", "en": "Drop the bishop you won. It gives check and hits the rook too." },
+          "ask": { "ja": "玉と飛車を一度に狙うマスは？", "en": "Which square hits king and rook at once?" },
+          "board": {
+            "sfen": "4k4/1r2g4/3ppps2/1p4p2/9/2P6/3P5/2GKG4/9 b Bb 1",
+            "crop": [8, 1, 3, 5],
+            "arrows": ["B*7c"],
+            "good": ["8b", "5a"],
+            "answer": "B*7c"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pairs",
+      "title": { "ja": "交換の前に、自分の陣地も見る", "en": "Before you trade, look at your own camp" },
+      "pairs": [
+        {
+          "good": {
+            "title": { "ja": "金が下を見ている", "en": "A gold watches the last row" },
+            "text": { "ja": "飛車を打たれても金で取れる。安心して交換できる。", "en": "They drop a rook, and your gold takes it. You can trade without fear." },
+            "tone": "good",
+            "ask": { "ja": "飛車を打たれました。どうする？", "en": "They dropped a rook in your camp. What do you do?" },
+            "board": { "sfen": "9/5gk2/6p2/9/9/9/PPPPP4/2G2K3/LNr6 b R 1", "crop": [9, 6, 4, 9], "arrows": ["7h7i"], "look": ["7i"], "answer": "7h7i" }
+          },
+          "bad": {
+            "title": { "ja": "下ががら空き", "en": "The last row is empty" },
+            "text": {
+              "ja": "同じ飛車に、桂と香を取られる。交換の前に金を寄せる。",
+              "en": "The same rook takes your knight and lance. Bring the gold over before you trade."
+            },
+            "tone": "bad",
+            "board": { "sfen": "9/5gk2/6p2/9/9/9/PPPPP4/3G1K3/LNr6 b R 1", "crop": [9, 6, 4, 9], "theirs": ["7i8i"], "look": ["7i"], "bad": ["8i", "9i"] }
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "lesson", "id": "think-trades", "label": { "ja": "いい交換、悪い交換", "en": "Good trades and bad trades" } },
+    { "kind": "sheet", "id": "piece-values", "label": { "ja": "駒の値段", "en": "What each piece is worth" } }
+  ]
+}

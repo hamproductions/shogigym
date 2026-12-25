@@ -1,0 +1,129 @@
+{
+  "id": "who-is-faster",
+  "order": 386,
+  "group": "tactics",
+  "title": { "ja": "どちらが速い？", "en": "Who is faster?" },
+  "remember": { "ja": "あと何手か数える。同じ数なら、先に指すほうが勝つ", "en": "Count both sides. Same number? The player to move wins." },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": { "ja": "あと何手？　金を一枚持っているとき", "en": "How many moves to go, with a gold in hand?" },
+      "cards": [
+        {
+          "title": { "ja": "あと三手", "en": "Three moves to go" },
+          "text": { "ja": "歩が進む、歩が成る、金を打つ。相手が何もしなければ三手。", "en": "Step, promote, drop the gold: three moves if they do nothing." },
+          "board": { "sfen": "7kl/9/9/9/7P1/9/P8/9/LK1G5 b G 1", "crop": [4, 1, 1, 5], "arrows": ["2e2d", "2d2c+"] }
+        },
+        {
+          "title": { "ja": "あと二手", "en": "Two moves to go" },
+          "text": { "ja": "まず歩を成る。次に金を打つ。", "en": "First promote the pawn. Then drop the gold." },
+          "ask": { "ja": "あと二手です。一手目は？", "en": "Two moves to go. What is the first?" },
+          "board": { "sfen": "7kl/9/9/7P1/9/9/P8/9/LK1G5 b G 1", "crop": [4, 1, 1, 5], "arrows": ["2d2c+"], "answer": "2d2c+" }
+        },
+        {
+          "title": { "ja": "あと一手", "en": "One move to go" },
+          "text": { "ja": "と金が支えるマスに金を打って、詰み。", "en": "Drop the gold where the tokin guards it: checkmate." },
+          "board": { "sfen": "7kl/9/7+P1/9/9/9/P8/9/LK1G5 b G 1", "crop": [4, 1, 1, 5], "arrows": ["G*2b"], "answer": "G*2b" }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": { "ja": "数えてから決める", "en": "Count, then decide" },
+      "start": "mine",
+      "nodes": [
+        {
+          "id": "mine",
+          "kind": "start",
+          "text": { "ja": "自分はあと何手で決まる？", "en": "How many moves do I need?" },
+          "board": { "sfen": "7kl/9/8p/7P1/9/1p7/P8/9/LK1G5 b Gg 1", "crop": [4, 1, 1, 4], "arrows": ["2d2c+", "G*2b"] },
+          "next": [{ "to": "theirs" }]
+        },
+        {
+          "id": "theirs",
+          "kind": "question",
+          "text": { "ja": "相手はあと何手いる？", "en": "How many moves do they need?" },
+          "board": { "sfen": "7kl/9/8p/7P1/9/1p7/P8/9/LK1G5 b Gg 1", "crop": [9, 6, 6, 9], "theirs": ["8f8g+", "G*8h"] },
+          "next": [
+            { "label": { "ja": "同じか、多い", "en": "The same or more" }, "to": "attack" },
+            { "label": { "ja": "自分より少ない", "en": "Fewer than me" }, "to": "checks" }
+          ]
+        },
+        {
+          "id": "attack",
+          "kind": "do",
+          "text": { "ja": "攻める。同じ数なら、先に指す自分が勝つ。", "en": "Attack. With the same number, you get there first." },
+          "link": { "kind": "lesson", "id": "endgame-tsumero" },
+          "next": []
+        },
+        {
+          "id": "checks",
+          "kind": "question",
+          "text": { "ja": "王手を続けて、そのまま勝てる？", "en": "Can I win with one check after another?" },
+          "next": [
+            { "label": { "ja": "はい", "en": "Yes" }, "to": "finish" },
+            { "label": { "ja": "いいえ・不明", "en": "No, or not sure" }, "to": "slow" }
+          ]
+        },
+        {
+          "id": "finish",
+          "kind": "do",
+          "text": { "ja": "休まず王手して決める。", "en": "Keep giving check and finish it." },
+          "link": { "kind": "tsume", "id": "3" },
+          "next": []
+        },
+        {
+          "id": "slow",
+          "kind": "question",
+          "text": { "ja": "守りの一手で、相手を遅くできる？", "en": "Can one move slow them down?" },
+          "board": { "sfen": "7kl/9/8p/7P1/9/9/Pp7/9/LK1G5 b Gg 1", "crop": [9, 6, 6, 9], "theirs": ["G*8h"], "arrows": ["6i7h"] },
+          "next": [
+            { "label": { "ja": "はい", "en": "Yes" }, "to": "guard" },
+            { "label": { "ja": "いいえ", "en": "No" }, "to": "run" }
+          ]
+        },
+        {
+          "id": "guard",
+          "kind": "do",
+          "text": { "ja": "守る。そして、もう一度数える。", "en": "Defend. Then count again." },
+          "link": { "kind": "lesson", "id": "endgame-defense" },
+          "next": []
+        },
+        {
+          "id": "run",
+          "kind": "do",
+          "text": { "ja": "攻めてくる駒を取るか、玉を広いほうへ逃がす。", "en": "Take an attacker, or run with the king to open space." },
+          "next": []
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": { "ja": "三つの競争", "en": "Three races" },
+      "cards": [
+        {
+          "title": { "ja": "二手と二手：攻める", "en": "Two against two: attack" },
+          "text": { "ja": "おたがいにあと二手。自分の番だから、先に着く。", "en": "Both need two moves. It is your turn, so you get there first." },
+          "ask": { "ja": "おたがいにあと二手。攻める？守る？", "en": "Both need two moves. Attack or defend?" },
+          "board": { "sfen": "7kl/9/8p/7P1/9/1p7/P8/9/LK1G5 b Gg 1", "arrows": ["2d2c+"], "theirs": ["8f8g+"], "answer": "2d2c+" }
+        },
+        {
+          "title": { "ja": "二手と一手：守る", "en": "Two against one: defend" },
+          "text": { "ja": "相手は次の手で決まる。一手遅いから、まず守る。", "en": "They can win next move. You are one move behind, so defend first." },
+          "ask": { "ja": "自分は二手、相手は一手。どうする？", "en": "You need two moves, they need one. What now?" },
+          "board": { "sfen": "7kl/9/8p/7P1/9/9/Pp7/9/LK1G5 b Gg 1", "arrows": ["6i7h"], "theirs": ["G*8h"], "answer": "6i7h", "also": ["8i7h"] }
+        },
+        {
+          "title": { "ja": "一手と一手：決める", "en": "One against one: finish" },
+          "text": { "ja": "おたがいにあと一手。先に指す自分が詰ませる。", "en": "Both need one move. You go first, so you mate." },
+          "ask": { "ja": "おたがいにあと一手。先に決めよう。", "en": "Both need one move. Finish it first." },
+          "board": { "sfen": "9/8l/6S1k/9/8P/9/Pp7/9/LK1G5 b Gg 1", "arrows": ["G*1d"], "theirs": ["G*8h"], "answer": "G*1d" }
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "lesson", "id": "endgame-tsumero", "label": { "ja": "詰めろと必至", "en": "Mate threats" } },
+    { "kind": "sheet", "id": "finish-the-game", "label": { "ja": "終盤で迷ったら", "en": "Lost in the endgame?" } }
+  ]
+}

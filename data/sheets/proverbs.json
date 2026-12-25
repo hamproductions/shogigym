@@ -1,0 +1,106 @@
+{
+  "id": "proverbs",
+  "order": 168,
+  "group": "start",
+  "title": { "ja": "絵で覚える格言", "en": "Proverbs in pictures" },
+  "remember": { "ja": "迷ったら、格言を一つ言ってみる", "en": "Not sure what to play? Say a proverb to yourself." },
+  "blocks": [
+    {
+      "kind": "cards",
+      "title": { "ja": "格言（かくげん）は、昔からの短い教え", "en": "Old shogi sayings, one picture each" },
+      "cards": [
+        {
+          "title": { "ja": "５五の角は天王山", "en": "The bishop on the hilltop" },
+          "text": {
+            "ja": "真ん中の角は、四方の隅を見る。飛車と銀の両取り。",
+            "en": "From the middle, a bishop looks at all four corners. It hits rook and silver."
+          },
+          "board": { "sfen": "4k4/4g4/2rpp4/1p7/9/9/1PPPP1s2/1KG6/9 b B 1", "crop": [7, 3, 3, 7], "arrows": ["B*5e"], "good": ["7c", "3g"] }
+        },
+        {
+          "title": { "ja": "角の頭は丸い", "en": "The bishop has a round head" },
+          "text": { "ja": "角は前へ動けない。頭に歩を打てば、歩で角が取れる。", "en": "A bishop cannot step forward. A pawn dropped on its head wins it." },
+          "ask": { "ja": "相手の角は動けません。歩をどこに打つ？", "en": "Their bishop cannot move. Where does your pawn go?" },
+          "board": { "sfen": "4kgsnl/7b1/4ppp1p/9/9/9/2PP4P/2KG5/9 b P 1", "crop": [5, 1, 1, 5], "arrows": ["P*2c"], "look": ["2b"], "answer": "P*2c" }
+        },
+        {
+          "title": { "ja": "角には角", "en": "Answer a bishop with a bishop" },
+          "text": {
+            "ja": "角で飛車を狙われた。こちらも角を打ち、道をふさいで狙い返す。",
+            "en": "Their bishop hits your rook. Your bishop blocks the line and hits back."
+          },
+          "board": { "sfen": "9/5gk2/3pppp2/9/4b4/3P5/2PG1PRP1/2K6/8L b B 1", "crop": [7, 3, 3, 7], "theirs": ["5e3g+"], "arrows": ["B*4f"] }
+        },
+        {
+          "title": { "ja": "馬の守りは金銀三枚", "en": "A horse is worth three guards" },
+          "text": {
+            "ja": "馬を玉のそばへ引く。玉の頭を守り、迫ってきた歩も狙う。",
+            "en": "Pull the horse home. It guards the square before your king and hits the pawn."
+          },
+          "ask": { "ja": "相手は金を持っています。馬をどこへ引く？", "en": "They hold a gold. Where does your horse go?" },
+          "board": {
+            "sfen": "9/5gk2/5pp2/5+B3/9/1pP6/P8/1K7/LNS6 b g 1",
+            "crop": [9, 4, 4, 9],
+            "theirs": ["G*8g"],
+            "arrows": ["4d7g"],
+            "look": ["4d"],
+            "answer": "4d7g"
+          }
+        },
+        {
+          "title": { "ja": "大駒は近づけて受けよ", "en": "Lure the big piece close" },
+          "text": {
+            "ja": "遠い龍を歩で呼ぶ。近くに来たら金を打ち、龍を狙いながら受ける。",
+            "en": "Call the far dragon with a pawn. When it comes, a gold blocks and hits it."
+          },
+          "board": { "sfen": "9/2kg5/9/9/9/9/5PPPP/2+r4K1/6GNL b GP 1", "crop": [7, 6, 2, 9], "arrows": ["P*5h"], "theirs": ["7h5h"], "good": ["4h"] }
+        },
+        {
+          "title": { "ja": "両取り逃げるべからず", "en": "Forked? Do not run" },
+          "text": { "ja": "逃げても一枚は取られる。先に、王手で桂を取る。", "en": "Run, and one piece still falls. First take the knight with check." },
+          "ask": { "ja": "銀の両取りです。逃げる前に、いい手は？", "en": "Their silver forks you. What can you do before you run?" },
+          "board": {
+            "sfen": "8l/6gk1/6npp/6P2/5R1G1/6s2/2PP5/2KG5/9 b - 1",
+            "crop": [6, 1, 1, 6],
+            "theirs": ["3f4e", "3f2e"],
+            "arrows": ["3d3c+"],
+            "look": ["3f"],
+            "answer": "3d3c+"
+          }
+        },
+        {
+          "title": { "ja": "王より飛車をかわいがり", "en": "Loving the rook more than the king" },
+          "text": {
+            "ja": "下手な人のくせ。飛車が危なくても先に玉を見る。ここは詰み。",
+            "en": "A weak player’s habit. Your rook is attacked, but look at their king: it is mate."
+          },
+          "ask": { "ja": "飛車が狙われています。逃げる？それとも？", "en": "Your rook is attacked. Do you run, or is there something better?" },
+          "board": { "sfen": "6knl/3R5/4b1ppp/9/9/9/2PP5/2KG5/9 b G 1", "crop": [7, 1, 2, 5], "theirs": ["5c6b"], "arrows": ["G*3b"], "answer": "G*3b" }
+        },
+        {
+          "title": { "ja": "王手は追う手", "en": "A check can chase the king away" },
+          "text": {
+            "ja": "すぐ王手すると逃げられる。先に、と金で逃げ道をふさぐ。",
+            "en": "Check now and the king runs. First close its way out with the tokin."
+          },
+          "ask": { "ja": "王手はまだ早い。先に指す手は？", "en": "It is too early for a check. What comes first?" },
+          "board": { "sfen": "7nl/7k1/4+P1p1p/7P1/9/9/9/1KG6/9 b G 1", "crop": [6, 1, 1, 5], "arrows": ["5c4b"], "good": ["3a", "3b"], "answer": "5c4b" }
+        },
+        {
+          "title": { "ja": "玉は下段に落とせ", "en": "Push the king to the last row" },
+          "text": {
+            "ja": "銀で上から押さえる。一番下の段は、逃げ道が少ない。",
+            "en": "The silver presses from above. On the last row the king has few ways out."
+          },
+          "ask": { "ja": "玉を一番下の段へ追い込もう。", "en": "Push the king down to the last row." },
+          "board": { "sfen": "9/6k2/5p1pp/6P2/9/9/9/2KG5/9 b GS 1", "crop": [6, 1, 1, 5], "arrows": ["S*3c"], "answer": "S*3c" }
+        }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "lesson", "id": "proverbs-famous", "label": { "ja": "指して覚える、有名な格言", "en": "Famous proverbs, played on the board" } },
+    { "kind": "lesson", "id": "proverb-gold-last", "label": { "ja": "金はとどめに残せ", "en": "Save the gold for the final blow" } },
+    { "kind": "lesson", "id": "proverb-three-pawns", "label": { "ja": "三歩あれば攻めになる", "en": "Three pawns make an attack" } }
+  ]
+}

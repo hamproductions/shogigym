@@ -1,0 +1,378 @@
+{
+  "id": "murata",
+  "goal": {
+    "ja": "角の道を閉じたまま銀を前へ運び、相手の角がどいたら道を開けて、銀と角で３筋を攻めます。",
+    "en": "Bring your silver forward with the bishop line closed. Open the line when their bishop has left it, and attack the third file with silver and bishop."
+  },
+  "insight": {
+    "ja": "相手の駒が動いたら、どいたあとのマスを見ます。ふさいでいた道が開けば、遠くの角が急に働きます。",
+    "en": "When their piece moves, look at the square it left. If it was blocking a line, your distant bishop suddenly comes to life."
+  },
+  "build": {
+    "at": {
+      "course": "murata-system--basic",
+      "ply": 21
+    },
+    "steps": [
+      {
+        "ja": "左の金を角の隣へ上げ、８筋を守る",
+        "en": "Raise the left gold beside the bishop to guard the eighth file"
+      },
+      {
+        "ja": "二枚の銀を、玉の両側の斜め前へ上げる",
+        "en": "Raise both silvers diagonally in front of the king, one on each side"
+      },
+      {
+        "ja": "真ん中の歩を進め、右の銀をその後ろへ",
+        "en": "Push the middle pawn and bring the right silver up behind it"
+      },
+      {
+        "ja": "相手の角がどいたら、角の前の道を開ける",
+        "en": "When their bishop steps aside, open your own bishop line"
+      },
+      {
+        "ja": "右の銀を４筋へ出し、３筋の歩で攻める",
+        "en": "Bring the right silver to the fourth file and strike on the third"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "yagura",
+      "see": {
+        "ja": "角が銀の後ろへ引き、銀が前へ上がった",
+        "en": "Their bishop dropped back and a silver came up"
+      },
+      "name": {
+        "ja": "矢倉の組み方",
+        "en": "Building a Yagura"
+      },
+      "coming": {
+        "ja": "ゆっくり囲うつもりです。銀が道をふさいでいますが、相手の角はもうその道にいません。",
+        "en": "They want to castle slowly. The silver blocks your line, but their bishop no longer stands on it."
+      },
+      "answer": {
+        "ja": "右の銀を４筋へ出し、３筋の歩をぶつけます。",
+        "en": "Bring the right silver to the fourth file, then strike with the third-file pawn."
+      },
+      "why": {
+        "ja": "道をふさぐ銀は、持ち場を離れられません。歩を取り返しに動けば、角が隅まで走ります。",
+        "en": "The silver blocking your line cannot leave its post. If it goes to take back a pawn, your bishop runs into the corner."
+      },
+      "at": {
+        "course": "murata-system--basic",
+        "ply": 20
+      },
+      "look": [
+        "4b",
+        "3c"
+      ],
+      "theirs": [
+        "4a3a"
+      ],
+      "yours": [
+        "5g4f",
+        "3f3e"
+      ],
+      "detect": [
+        "矢倉",
+        "金矢倉"
+      ],
+      "practise": "murata-system--basic",
+      "learn": "lesson-murata-basics-1",
+      "rival": "yagura"
+    },
+    {
+      "id": "rook",
+      "see": {
+        "ja": "飛車が８筋の歩を交換しに出てきた",
+        "en": "Their rook comes out and trades pawns on the eighth file"
+      },
+      "name": {
+        "ja": "飛車先の歩の交換",
+        "en": "Rook-pawn trade"
+      },
+      "coming": {
+        "ja": "角の頭から入るのが狙いです。受けたあとも、横の歩を取られることがあります。",
+        "en": "They want to break in above your bishop. Even after you defend, the rook may take a pawn beside it."
+      },
+      "answer": {
+        "ja": "金が支えるマスに歩を打って、入口を閉じます。すぐに３筋の攻めへ戻ります。",
+        "en": "Drop a pawn where the gold supports it and close the way in. Then return at once to your attack on the third file."
+      },
+      "why": {
+        "ja": "先に上げた金がいるので、守りは一手で済みます。残りの手を全部攻めに使えます。",
+        "en": "The gold you raised early makes one move enough for defense. The rest of your moves can go into the attack."
+      },
+      "at": {
+        "course": "murata-system--basic",
+        "ply": 24
+      },
+      "theirs": [],
+      "yours": [
+        "P*8g",
+        "3f3e"
+      ],
+      "detect": [
+        "相掛かり"
+      ],
+      "practise": "murata-system--basic",
+      "learn": "lesson-murata-basics-3",
+      "rival": "aigakari"
+    },
+    {
+      "id": "late-block",
+      "see": {
+        "ja": "角の道を開けた直後に、４筋の歩で止めた",
+        "en": "Right after you open the line, a fourth-file pawn blocks it"
+      },
+      "name": {
+        "ja": "遅い歩の受け",
+        "en": "A late block"
+      },
+      "coming": {
+        "ja": "角の道を閉じ、次は金でもその歩を支えるつもりです。",
+        "en": "They want to shut your bishop line. Next, a gold will protect the pawn as well."
+      },
+      "answer": {
+        "ja": "支えが増える前に３筋を攻めます。銀が追われたら、引かずに道を止めている歩を取ります。",
+        "en": "Attack the third file before more help arrives. When your silver is chased, do not retreat: take the pawn that blocks the line."
+      },
+      "why": {
+        "ja": "歩を取ると道が開き、遠くの角が銀を支えます。攻めと守りが一手で済みます。",
+        "en": "Taking the pawn opens the line, so the distant bishop guards the silver. One move attacks and defends."
+      },
+      "at": {
+        "course": "lesson-murata-basics-4",
+        "ply": 22
+      },
+      "theirs": [
+        "3d3e",
+        "3b4c"
+      ],
+      "yours": [
+        "3f3e",
+        "4f3e"
+      ],
+      "look": [
+        "4d"
+      ],
+      "detect": [],
+      "practise": "lesson-murata-basics-4",
+      "learn": "lesson-murata-basics-4",
+      "rival": "yagura"
+    },
+    {
+      "id": "solid",
+      "see": {
+        "ja": "４筋の歩を、金がしっかり支えている",
+        "en": "A gold firmly supports the fourth-file pawn"
+      },
+      "name": {
+        "ja": "堅い受け",
+        "en": "A solid wall"
+      },
+      "coming": {
+        "ja": "銀と角だけの攻めを止めて、囲いを完成させるつもりです。",
+        "en": "They plan to hold off silver and bishop and finish their castle."
+      },
+      "answer": {
+        "ja": "右の桂を跳ねておき、４筋の歩をぶつけます。取られたら、桂で取り返します。",
+        "en": "Bring out the right knight, then strike with the fourth-file pawn. If they take, take back with the knight."
+      },
+      "why": {
+        "ja": "歩を取らせると、道を止めていた歩が消えます。桂と角が、同じ銀を同時に狙います。",
+        "en": "When they take, the pawn on your line disappears. Knight and bishop then aim at the same silver."
+      },
+      "at": {
+        "course": "lesson-murata-basics-5",
+        "ply": 26
+      },
+      "look": [
+        "4d",
+        "4c"
+      ],
+      "theirs": [
+        "4d4e"
+      ],
+      "yours": [
+        "4f4e",
+        "3g4e"
+      ],
+      "detect": [],
+      "practise": "lesson-murata-basics-5",
+      "learn": "lesson-murata-basics-5",
+      "rival": "yagura"
+    },
+    {
+      "id": "rush",
+      "see": {
+        "ja": "銀が一枚、７筋へ急いで出てきた",
+        "en": "One silver hurries out to the seventh file"
+      },
+      "name": {
+        "ja": "急いで来る銀",
+        "en": "A silver in a hurry"
+      },
+      "coming": {
+        "ja": "角の近くまで銀を進め、８筋の飛車と一緒に攻めるつもりです。",
+        "en": "They want the silver close to your bishop, where it attacks together with the rook on the eighth file."
+      },
+      "answer": {
+        "ja": "ゆっくり組まずに、角の道を開けます。銀が近づいたら歩で取れます。",
+        "en": "Stop building and open the bishop line now. If the silver comes closer, your pawn takes it."
+      },
+      "why": {
+        "ja": "この戦法は組むのに手数がかかるので、速い攻めが苦手です。ここだけは早く開けて、互角に戦います。",
+        "en": "This opening takes time to build, so fast attacks trouble it most. Here you open early and keep the game even."
+      },
+      "at": {
+        "course": "lesson-murata-basics-2",
+        "ply": 12
+      },
+      "look": [
+        "7d"
+      ],
+      "theirs": [
+        "7d7e"
+      ],
+      "yours": [
+        "7g7f",
+        "7f7e"
+      ],
+      "detect": [
+        "早繰り銀",
+        "棒銀",
+        "原始棒銀"
+      ],
+      "practise": "lesson-murata-basics-2",
+      "learn": "lesson-murata-basics-2",
+      "rival": "bougin"
+    },
+    {
+      "id": "ranging",
+      "see": {
+        "ja": "飛車が左へ動き、玉が反対側へ歩いていく",
+        "en": "Their rook swings over and the king walks to the other side"
+      },
+      "name": {
+        "ja": "振り飛車",
+        "en": "Ranging Rook"
+      },
+      "coming": {
+        "ja": "玉をしっかり囲ってから、角の道を開けて反撃してきます。",
+        "en": "They will castle solidly first, then open their bishop line and hit back."
+      },
+      "answer": {
+        "ja": "玉を左へ寄せてから、同じ銀を４筋へ出し、３筋の歩をぶつけます。",
+        "en": "Move your king to the left first. Then bring the same silver to the fourth file and strike with the third-file pawn."
+      },
+      "why": {
+        "ja": "３筋には相手の角がいます。角は真ん前を守れないので、歩と銀の攻めが効きます。",
+        "en": "Their bishop stands on the third file. A bishop cannot guard straight ahead, so pawn and silver hit its weak side."
+      },
+      "at": {
+        "course": "ibisha-vs-shikenbisha--sente",
+        "ply": 26
+      },
+      "look": [
+        "4b",
+        "8b"
+      ],
+      "theirs": [
+        "4b3b"
+      ],
+      "yours": [
+        "3f3e"
+      ],
+      "detect": [
+        "四間飛車",
+        "三間飛車"
+      ],
+      "practise": "ibisha-vs-shikenbisha--sente",
+      "rival": "shikenbisha"
+    },
+    {
+      "id": "quiet",
+      "see": {
+        "ja": "どれでもない。角は動かず、攻めの銀もいない",
+        "en": "None of these. The bishop is at home and no silver is coming"
+      },
+      "name": {
+        "ja": "まだ形が決まらない",
+        "en": "Nothing decided yet"
+      },
+      "coming": {
+        "ja": "すぐの攻めはありません。あなたの組み方を見て、形を決めるつもりです。",
+        "en": "Nothing is coming at once. They are waiting to see how you build."
+      },
+      "answer": {
+        "ja": "飛車の前の歩を伸ばして、右の銀を真ん中へ出します。角の道は閉じたままにします。",
+        "en": "Push the pawn in front of your rook and bring the right silver to the center. Keep the bishop line closed."
+      },
+      "why": {
+        "ja": "歩を伸ばすと、相手は角を上げて守ることが多くなります。その角がどく時を待てます。",
+        "en": "When that pawn advances, they often raise the bishop to defend. Then you can wait for the moment it steps aside."
+      },
+      "at": {
+        "course": "lesson-murata-basics-1",
+        "ply": 9
+      },
+      "look": "camp",
+      "theirs": [
+        "4a3b"
+      ],
+      "yours": [
+        "2f2e",
+        "4h5g"
+      ],
+      "detect": [],
+      "practise": "murata-system--basic",
+      "learn": "lesson-murata-basics-1"
+    }
+  ],
+  "mistakes": [
+    {
+      "do": {
+        "ja": "銀を出す前に、飛車の前の歩をぶつける",
+        "en": "Striking on the rook’s file before the silver is out"
+      },
+      "instead": {
+        "ja": "右の銀を真ん中へ出し、相手の角がどくのを待つ",
+        "en": "Bring the right silver to the center and wait for their bishop to move"
+      },
+      "because": {
+        "ja": "相手の角が斜めから守っているので、飛車で取り返すと飛車を取られます。",
+        "en": "Their bishop guards that square along the diagonal. Take back with the rook and you lose it."
+      }
+    },
+    {
+      "do": {
+        "ja": "追われた銀を、すぐ後ろへ引く",
+        "en": "Pulling the silver back as soon as it is chased"
+      },
+      "instead": {
+        "ja": "角か飛車が支えるマスへ、前に逃げる",
+        "en": "Escape forward, to a square your bishop or rook protects"
+      },
+      "because": {
+        "ja": "引くと相手の守りが間に合い、攻めが止まります。進めば、逃げながら駒を取れます。",
+        "en": "If you retreat, their defense arrives in time. Going forward, you escape and capture in one move."
+      }
+    },
+    {
+      "do": {
+        "ja": "歩を使わずに、桂を先に跳ねる",
+        "en": "Jumping with the knight before using a pawn"
+      },
+      "instead": {
+        "ja": "４筋の歩をぶつけ、取られてから桂で取り返す",
+        "en": "Push the fourth-file pawn first and take back with the knight"
+      },
+      "because": {
+        "ja": "跳ねる先を歩が守っているので、桂を取られます。桂は後ろへ戻れません。",
+        "en": "A pawn guards the landing square, so you lose the knight. A knight cannot go back."
+      }
+    }
+  ]
+}
