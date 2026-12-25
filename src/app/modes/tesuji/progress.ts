@@ -54,7 +54,7 @@ export function markClean(trick: Trick, id: string) {
   return earned
 }
 
-export function markSwap(id: string) {
+export function markSolved(id: string) {
   const now = tactics()
   save({ ...now, clean: add(now.clean, id) })
 }
@@ -66,8 +66,8 @@ export function swapsOnPath() {
   return owned.includes(SWAPS_AFTER) && first.some(({ id }) => !clean.includes(id)) ? first : []
 }
 
-/** Solved mixed problems; the small boards and the captures do not show that somebody knows tactics. */
-const solvedMixed = () => tesujiStats().solved.filter((id) => !/^(first|take)-/.test(id)).length
+/** Solved mixed problems; the small boards, the captures and the mistakes from lessons do not show that somebody knows tactics. */
+const solvedMixed = () => tesujiStats().solved.filter((id) => !/^(first|take|switch)-/.test(id)).length
 
 const knowsTactics = () => solvedMixed() >= KNOWS_TACTICS
 

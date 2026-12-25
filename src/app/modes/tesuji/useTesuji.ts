@@ -9,14 +9,15 @@ import { getSettings, playSound } from '@/appearance/settings'
 import { tesujiLabel } from '@/app/tesuji'
 import { loadTesujiDrills, markTesuji, tesujiKinds } from '@/app/tesujiDrills'
 import { logPractice } from '@/app/daily'
+import { openSeats, SEATS } from '@/features/switch-seats/seats'
 import { useLatest } from '@/app/hooks/useLatest'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import type { Tab } from '@/app/types'
 import { isWeak } from '@/utils/mistake'
 import { boardArrows, boardHeat } from './board'
 import { isOther, isRight, landing, lookSquares, spoilerOf, type Spoiler } from './marks'
-import { pickTactic, ROUND, SWAPS, trickOf, type Picked } from './pick'
-import { markClean, markSeen, markSwap, noteDrill, noteRound, roundOpen, suggestedFilter, swapsOpen, tactics } from './progress'
+import { pickTactic, pickToday, ROUND, SWAPS, trickOf, type Choice, type Picked } from './pick'
+import { markClean, markSeen, markSolved, noteDrill, noteRound, roundOpen, suggestedFilter, swapsOpen, tactics } from './progress'
 import { boardOf, isLastBoard, nextBoard } from './round'
 import { canHint, isDone, isOpen, newState, type TesujiState } from './state'
 import { useAim } from './useAim'
@@ -45,10 +46,10 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     scrollPanelTop()
   }
 
-  const start = (filter: string, exclude?: string) => {
+  const open = (choice: () => Promise<Choice | undefined>) => {
     const token = ++picking.current
     const requested = modeNow.current
-    pickTactic(filter, exclude).then(
+    choice().then(
       (picked) => {
         if (!picked || token !== picking.current || modeNow.current !== requested) return
         show(picked)
@@ -60,11 +61,13 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
       (error) => tellMissing('tactics', error),
     )
   }
+  const start = (filter: string, exclude?: string) => open(() => pickTactic(filter, exclude))
 
-  const settle = ({ item, place }: TesujiState, firstTry: boolean) => {
+  const settle = ({ item, place, seat }: TesujiState, firstTry: boolean) => {
     markTesuji(item.id, firstTry)
     logPractice('tesuji', item.id)
-    if (!place) noteDrill(firstTry)
+    if (seat && firstTry) markSolved(item.id)
+    if (!place && !seat) noteDrill(firstTry)
     return !!place && firstTry && markClean(place.trick, item.id)
   }
 
@@ -125,7 +128,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
       }
       const earned = settle(drill, !drill.missed)
       playSound(earned ? 'complete' : 'right')
-      return setDrill({ ...solved, earned })
+      return setDrill({ ...solved, earned, ...(drill.seat && item.line!.length > 1 && usi === item.line![0] ? { status: 'running' as const } : {}) })
     }
     playSound('wrong')
     session.setSelection(null)
@@ -144,9 +147,10 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
 
   useSwapRun(session, drill, () => {
     if (!drill) return
+    if (drill.seat) return setDrill({ ...drill, status: drill.revealed ? 'shown' : 'right' })
     markTesuji(drill.item.id, !drill.missed)
     logPractice('tesuji', drill.item.id)
-    if (!drill.missed) markSwap(drill.item.id)
+    if (!drill.missed) markSolved(drill.item.id)
     playSound(drill.missed ? 'wrong' : 'right')
     setDrill({ ...drill, status: 'right' })
   })
@@ -161,7 +165,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
   const hint = () => {
     if (!drill || !canHint(drill)) return
     if (drill.status !== 'asking') return setDrill({ ...drill, hint: 1 })
-    const nothingToColour = drill.guided && !drill.place && !lookSquares(drill.item).length
+    const nothingToColour = (drill.guided || drill.seat) && !drill.place && !lookSquares(drill.item).length
     const step = drill.targets.length || nothingToColour ? 2 : drill.hint + 1
     setDrill({ ...drill, hint: step, wrong: undefined, missed: drill.missed || step > 1 })
     const usi = drill.item.answer
@@ -176,7 +180,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     session.setSelection(null)
     if (drill.round) return settleRound(drill, false)
     settle(drill, false)
-    setDrill({ ...drill, status: 'shown', missed: true })
+    setDrill({ ...drill, status: drill.seat ? 'running' : 'shown', missed: true, revealed: true })
   }
 
   const text = drill ? messageOf(drill, session.game.moves.length, say) : ''
@@ -193,7 +197,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
   const heading = () => {
     if (!drill) return t('app.mixed')
     const { place, filter } = drill
-    if (drill.swap || drill.round || (place && filter !== 'all' && filter !== 'mine')) return placeText(drill, say)
+    if (drill.swap || drill.round || drill.seat || (place && filter !== 'all' && filter !== 'mine')) return placeText(drill, say)
     if (filter === 'mine') return t('tactics.filter.mine')
     return filter === 'all' ? t('app.mixed') : tesujiLabel(filter, lang)
   }
@@ -202,6 +206,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     { value: 'first', label: t('tactics.filter.first') },
     ...(tactics().owned.length ? [{ value: 'mine', label: t('tactics.filter.mine') }] : []),
     ...(swapsOpen() ? [{ value: SWAPS, label: t('tactics.filter.take') }] : []),
+    ...(openSeats().length ? [{ value: SEATS, label: t('switchSeats.name') }] : []),
     ...(roundOpen() ? [{ value: ROUND, label: t('tactics.filter.spot') }] : []),
     { value: 'all', label: t('tesuji.mixed') },
     ...tesujiKinds().map((kind) => ({ value: kind, label: tesujiLabel(kind, lang) })),
@@ -217,7 +222,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     task,
     start,
     startDefault: () => start(drill?.filter ?? suggestedFilter()),
-    startToday: () => start(suggestedFilter()),
+    startToday: () => open(pickToday),
     filters,
     filterValue: drill && trickOf(drill.filter) ? 'first' : (drill?.filter ?? 'all'),
     next,

@@ -1,5 +1,6 @@
 import { reverseColor } from 'tsshogi'
 import { kingSquare, positionOf } from '@/utils/shogi'
+import type { SeatPlace } from '@/features/switch-seats/seats'
 import type { Picked, Place, SwapPlace, TesujiItem } from './pick'
 import { isLastBoard, type Round } from './round'
 
@@ -15,6 +16,7 @@ export type TesujiState = {
   place?: Place
   swap?: SwapPlace
   round?: Round
+  seat?: SeatPlace
   targets: string[]
   found: string[]
   wrong?: string
@@ -24,6 +26,8 @@ export type TesujiState = {
   /** The refused move was good too, it just was not the trick. */
   fine?: boolean
   earned?: boolean
+  /** The learner asked for the answer; the line that follows ends as `shown`. */
+  revealed?: boolean
 }
 
 export const MOST_HINTS = 2
@@ -43,7 +47,7 @@ export function newState(picked: Picked & { filter: string }): TesujiState {
 }
 
 export const isOpen = ({ status }: TesujiState) => status === 'aiming' || status === 'asking' || status === 'deciding'
-export const isDone = ({ status }: TesujiState) => status === 'right' || status === 'shown'
+export const isDone = ({ status }: Pick<TesujiState, 'status'>) => status === 'right' || status === 'shown'
 
 export const roundOver = (drill: TesujiState) => !!drill.round && isDone(drill) && isLastBoard(drill.round)
 

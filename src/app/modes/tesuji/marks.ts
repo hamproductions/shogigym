@@ -50,10 +50,11 @@ export function gainMarks({ sfen, answer, marks, gain }: TesujiItem): string[] {
 
 /** What a first hint points at: the pieces the trick is about, or the piece the answer takes. */
 export function lookSquares(item: TesujiItem): string[] {
-  const marks = gainMarks(item)
-  if (marks.length) return marks
   const { board } = positionOf(item.sfen)
-  return board.at(Square.newByUSI(landing(item.answer))!) ? [landing(item.answer)] : []
+  const taken = board.at(Square.newByUSI(landing(item.answer))!) ? [landing(item.answer)] : []
+  if (item.mistake && taken.length) return taken
+  const marks = gainMarks(item)
+  return marks.length ? marks : taken
 }
 
 export function gainText(item: TesujiItem, lang: Lang, t: TFunction): string {

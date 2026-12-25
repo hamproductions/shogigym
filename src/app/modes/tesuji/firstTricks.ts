@@ -1,5 +1,6 @@
 import type { Text } from '@/data/strategies'
 import type { SheetBoard } from '@/features/sheets/types'
+import { loadSeats } from '@/features/switch-seats/seats'
 
 export type TrickItem = { id: string; sfen: string; answer: string; also?: string[]; marks?: string[]; gain: Text }
 export type TrickPicture = Omit<TrickItem, 'id'> & { crop: NonNullable<SheetBoard['crop']> }
@@ -31,7 +32,8 @@ let tricksLoad: Promise<Trick[]> | null = null
 
 export function loadTricks() {
   if (!tricksLoad) {
-    tricksLoad = Promise.all([import('@/data/tesuji-first.json'), import('@/data/tesuji-take.json'), import('@/data/tesuji-quiet.json')]).then(
+    const seats = loadSeats().catch((error) => console.warn('switched seats not loaded', error))
+    tricksLoad = Promise.all([import('@/data/tesuji-first.json'), import('@/data/tesuji-take.json'), import('@/data/tesuji-quiet.json'), seats]).then(
       ([first, take, still]) => {
         swaps = take.default
         quiet = still.default

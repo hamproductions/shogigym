@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 import { Square, type PieceType } from 'tsshogi'
 import type { Lang } from '@/appearance/settings'
+import { seatPlace, seatQuestion, seatResult } from '@/features/switch-seats/words'
 import { tesujiByName, tesujiLabel } from '@/app/tesuji'
 import { sideMark } from '@/utils/notation'
 import { pieceName, PIECE_VALUE } from '@/utils/pieceValues'
@@ -21,7 +22,9 @@ const join = (lang: Lang, ...parts: (string | undefined | false)[]) => parts.fil
 /** The long question fits the small boards only; on a full board the shape it describes may stand somewhere else. */
 const trickTask = ({ guided, place }: TesujiState) => place!.trick[guided && place!.step === 'tiny' ? 'ask' : 'short']
 
-export function placeText({ place, swap, round }: TesujiState, { t, lang }: Say) {
+export function placeText(drill: TesujiState, { t, lang }: Say) {
+  const { place, swap, round } = drill
+  if (drill.seat) return seatPlace(drill, t)
   if (swap) return swap.again ? t('tactics.filter.take') : t('tactics.swap.place', { at: swap.at, total: swap.total })
   if (round) return t('tactics.spot.place', { at: round.at + 1, total: round.boards.length })
   if (!place) return ''
@@ -36,6 +39,7 @@ export function questionText(drill: TesujiState, { t, lang }: Say) {
   const { place, item, status, round } = drill
   if (drill.swap) return t('tactics.swap.ask', { piece: pieceName(positionOf(item.sfen).board.at(Square.newByUSI(landing(item.answer))!)!.type) })
   if (round) return t('tactics.spot.ask')
+  if (drill.seat) return seatQuestion(drill, { t, lang })
   if (!place) return t('app.toMoveFindTheTesuji', { side: sideMark(positionOf(item.sfen).color) })
   if (status === 'picture') return t('tactics.copy', { name: place.trick.name[lang] })
   if (status === 'aiming') return place.trick.aim![lang]
@@ -56,17 +60,18 @@ export function hintText(drill: TesujiState, { t, lang }: Say) {
   if (!hint) return ''
   if (swap) return t('tactics.hint.guards')
   if (hint > 1) return pieceHint(item.sfen, item.answer, t)
+  if (drill.seat) return colouredText(item, t)
   if (!place && drill.guided) return colouredText(item, t)
   if (!place) return t('tactics.hint.trick', { name: tesujiLabel(item.tesuji!, lang), task: '' }).trim()
   if (place.again) return t('tactics.hint.trick', { name: place.trick.name[lang], task: place.trick.short[lang] })
   return colouredText(item, t) || place.trick.idea[lang]
 }
 
-export function missText({ wrong, item, spoiler, fine, status }: TesujiState, { t, lang }: Say) {
+export function missText({ wrong, item, spoiler, fine, status, seat }: TesujiState, { t, lang }: Say) {
   if (status === 'aiming') return wrong ? t('tactics.aim.miss') : ''
   if (!wrong || status !== 'asking') return ''
   const move = moveText(item.sfen, wrong)
-  return fine ? t('tactics.fine', { move }) : join(lang, t('tesuji.isNotItLookAgain', { move }), spoiler)
+  return fine ? t(seat ? 'switchSeats.fine' : 'tactics.fine', { move }) : join(lang, t('tesuji.isNotItLookAgain', { move }), spoiler)
 }
 
 const listed = (types: PieceType[], { t, lang }: Say) =>
@@ -105,6 +110,7 @@ export const otherText = ({ item, played }: TesujiState, { t, lang }: Say) =>
 export function resultText(drill: TesujiState, { t, lang }: Say) {
   if (drill.swap) return swapText(drill, { t, lang })
   if (drill.round) return roundText(drill, { t, lang })
+  if (drill.seat) return seatResult(drill, { t, lang })
   if (drill.played) return otherText(drill, { t, lang })
   return gainText(drill.item, lang, t) || (drill.item.tesuji ? tesujiByName(drill.item.tesuji).explain[lang] : '')
 }
@@ -126,7 +132,7 @@ function doneText(drill: TesujiState, say: Say) {
 
 export function messageOf(drill: TesujiState, played: number, say: Say): string {
   const { status } = drill
-  if (status === 'running') return haulText(drill, played, say)
+  if (status === 'running') return drill.seat ? say.t('switchSeats.watch') : haulText(drill, played, say)
   if (status === 'right' || status === 'shown') return `${status === 'right' && !(drill.swap && drill.missed) ? '✓ ' : ''}${doneText(drill, say)}`
   const miss = missText(drill, say)
   const hint = hintText(drill, say)

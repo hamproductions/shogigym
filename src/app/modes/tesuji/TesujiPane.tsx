@@ -4,6 +4,7 @@ import { Wrap } from 'styled-system/jsx'
 import { ORIGIN_KEY, returnToGame, stored } from '@/app/modes/lesson/reading'
 import { inTesujiFilter, tesujiDrills, tesujiStats } from '@/app/tesujiDrills'
 import { Button } from '@/app/ui/Button'
+import { SeatTask } from '@/features/switch-seats/SeatTask'
 import { BackLink, Muted, NarrowColumn } from '@/app/panels/panels.styles'
 import { DrillTask } from './DrillTask'
 import { ROUND } from './pick'
@@ -26,6 +27,7 @@ function Score({ filter }: { filter: string }) {
 
 function Task({ drill }: { drill: TesujiState }) {
   if (drill.swap) return <SwapTask drill={drill} />
+  if (drill.seat) return <SeatTask drill={drill} />
   if (drill.round) return <RoundTask drill={drill} round={drill.round} />
   return drill.place ? <TrickTask drill={drill} place={drill.place} /> : <DrillTask drill={drill} />
 }
@@ -82,7 +84,7 @@ function Actions({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer
 
 export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer; drill: TesujiState; replaying: boolean; onBack: () => void }) {
   const { t } = useTranslation()
-  const { place, swap, round, filter } = drill
+  const { place, swap, round, seat, filter } = drill
   return (
     <NarrowColumn>
       {stored(ORIGIN_KEY) && <BackLink onClick={returnToGame}>‹ {t('review.backToGame')}</BackLink>}
@@ -90,7 +92,7 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
       <Wrap gap="2" align="center" mt="3" _narrow={{ order: '-1' }} _empty={{ display: 'none' }}>
         <Actions trainer={trainer} drill={drill} replaying={replaying} onBack={onBack} />
       </Wrap>
-      {!place && !swap && !round && filter !== 'mine' && <Score filter={filter} />}
+      {!place && !swap && !round && !seat && filter !== 'mine' && <Score filter={filter} />}
       <TrickCards current={filter} fresh={drill.earned ? place?.trick.id : undefined} onOpen={trainer.start} />
     </NarrowColumn>
   )

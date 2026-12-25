@@ -1,14 +1,19 @@
+import { openSeats, SEATS, type Seat, type SeatPlace } from '@/features/switch-seats/seats'
 import { inTesujiFilter, loadTesujiDrills, pickFrom, tesujiDue, tesujiStats, type TesujiDrill } from '@/app/tesujiDrills'
 import { allSwaps, itemsOf, loadTricks, type SwapItem, type Trick, type TrickItem } from './firstTricks'
-import { drillLevel, ownsKind, swapsOnPath, tactics } from './progress'
+import { drillLevel, ownsKind, suggestedFilter, swapsOnPath, tactics } from './progress'
 import { firstBoard, type Round } from './round'
 
 export type Step = 'picture' | 'tiny' | 'full'
 /** `again` hides which trick it is; `back` marks a board that returns because the learner missed it. */
 export type Place = { trick: Trick; step: Step; at: number; total: number; again?: boolean; back?: boolean }
 export type SwapPlace = { at: number; total: number; again?: boolean }
-export type TesujiItem = Pick<TesujiDrill, 'id' | 'sfen' | 'answer'> & Partial<TesujiDrill> & Partial<TrickItem> & Partial<Pick<SwapItem, 'take' | 'line'>>
-export type Picked = { item: TesujiItem; place?: Place; swap?: SwapPlace; round?: Round; guided: boolean }
+export type TesujiItem = Pick<TesujiDrill, 'id' | 'sfen' | 'answer'> &
+  Partial<TesujiDrill> &
+  Partial<TrickItem> &
+  Partial<Pick<SwapItem, 'take' | 'line'>> &
+  Partial<Pick<Seat, 'mistake' | 'unit'>>
+export type Picked = { item: TesujiItem; place?: Place; swap?: SwapPlace; round?: Round; seat?: SeatPlace; guided: boolean }
 
 export const SWAPS = 'take'
 export const ROUND = 'spot'
@@ -35,6 +40,12 @@ const picture = (trick: Trick): Picked => ({
 const swapped = (swap: SwapItem, row: SwapItem[], again = false): Picked => ({
   item: { ...swap, answer: swap.line[0] },
   swap: { at: row.indexOf(swap) + 1, total: row.length, again },
+  guided: false,
+})
+
+const seated = (seat: Seat, row: Seat[], again = false): Picked => ({
+  item: seat,
+  seat: { at: row.indexOf(seat) + 1, total: row.length, again },
   guided: false,
 })
 
@@ -71,11 +82,27 @@ function pickDue(tricks: Trick[], exclude?: string): Picked | undefined {
   return swap && swapped(swap, allSwaps(), true)
 }
 
-function pickSwap(row: SwapItem[], exclude?: string): Picked | undefined {
+function nextOf<T extends { id: string }>(row: T[], exclude?: string) {
   const { clean } = tactics()
-  const others = after(row, exclude).filter((swap) => swap.id !== exclude)
-  const next = others.find((swap) => tesujiDue(swap.id)) ?? others.find((swap) => !clean.includes(swap.id)) ?? anyOf(others)
+  const others = after(row, exclude).filter(({ id }) => id !== exclude)
+  return others.find(({ id }) => tesujiDue(id)) ?? others.find(({ id }) => !clean.includes(id)) ?? anyOf(others)
+}
+
+function pickSwap(row: SwapItem[], exclude?: string): Picked | undefined {
+  const next = nextOf(row, exclude)
   return next && swapped(next, row)
+}
+
+function pickSeat(row: Seat[], exclude?: string): Picked | undefined {
+  const next = nextOf(row, exclude)
+  return next && seated(next, row)
+}
+
+/** A missed mistake from a lesson comes back first in the tactics of the day, and otherwise only among its own kind. */
+function pickDueSeat(): Picked | undefined {
+  const row = openSeats()
+  const seat = row.find(({ id }) => tesujiDue(id))
+  return seat && seated(seat, row, true)
 }
 
 function pickOnPath(tricks: Trick[], exclude?: string): Picked | undefined {
@@ -129,12 +156,24 @@ async function pickMixed(filter: string, tricks: Trick[], exclude?: string): Pro
   return { item, guided: filter !== 'mine' && !ownsKind(item.tesuji!, drills.filter((drill) => drill.tesuji === item.tesuji && solved.has(drill.id)).length) }
 }
 
-export async function pickTactic(filter: string, exclude?: string): Promise<(Picked & { filter: string }) | undefined> {
+export type Choice = Picked & { filter: string }
+
+export async function pickToday(): Promise<Choice | undefined> {
+  await loadTricks()
+  const seat = pickDueSeat()
+  return seat ? { ...seat, filter: suggestedFilter() } : pickTactic(suggestedFilter())
+}
+
+export async function pickTactic(filter: string, exclude?: string): Promise<Choice | undefined> {
   const tricks = await loadTricks()
   if (filter === ROUND) return { ...firstBoard(tricks), filter }
   if (filter === SWAPS) {
     const swap = pickSwap(allSwaps(), exclude)
     return swap && { ...swap, filter }
+  }
+  if (filter === SEATS) {
+    const seat = pickSeat(openSeats(), exclude)
+    return seat ? { ...seat, filter } : pickTactic(suggestedFilter())
   }
   const { owned } = tactics()
   const wanted = tricks.find((trick) => trick.id === trickOf(filter) || (trick.tesuji === filter && !owned.includes(trick.id)))

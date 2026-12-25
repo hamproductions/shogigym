@@ -7,6 +7,7 @@ import { Card } from '@/app/ui/Card'
 import { AddToSheet } from '@/features/my-sheet/AddToSheet'
 import { trickCard } from '@/features/my-sheet/newCards'
 import { goodMoves } from '@/features/notebook/goodMoves'
+import { openSeats, SEATS } from '@/features/switch-seats/seats'
 import { allSwaps, allTricks, itemsOf, type Trick } from './firstTricks'
 import { FoldLine } from './fold.styles'
 import { ROUND, SWAPS, trickFilter } from './pick'
@@ -99,17 +100,21 @@ function Games({ onOpen }: { onOpen: (filter: string) => void }) {
   const { t } = useTranslation()
   const { clean, bestRound } = tactics()
   const swaps = allSwaps()
-  const solved = swaps.filter(({ id }) => clean.includes(id)).length
+  const seats = openSeats()
+  const progress = (row: { id: string }[]) => t('tactics.list.progress', { solved: row.filter(({ id }) => clean.includes(id)).length, total: row.length })
   const games = [
-    ...(swapsOpen() ? [{ filter: SWAPS, note: t('tactics.list.progress', { solved, total: swaps.length }) }] : []),
-    ...(roundOpen() ? [{ filter: ROUND, note: bestRound === undefined ? '' : t('tactics.list.best', { right: bestRound }) }] : []),
+    ...(swapsOpen() ? [{ filter: SWAPS, label: t('tactics.filter.take'), note: progress(swaps) }] : []),
+    ...(seats.length ? [{ filter: SEATS, label: t('switchSeats.name'), note: progress(seats) }] : []),
+    ...(roundOpen()
+      ? [{ filter: ROUND, label: t('tactics.filter.spot'), note: bestRound === undefined ? '' : t('tactics.list.best', { right: bestRound }) }]
+      : []),
   ]
   if (!games.length) return null
   return (
     <Stack gap="2" mt="4">
-      {games.map(({ filter, note }) => (
+      {games.map(({ filter, label, note }) => (
         <Button key={filter} minH="11" w="100%" justifyContent="space-between" onClick={() => onOpen(filter)}>
-          <span>{t(`tactics.filter.${filter}`)}</span>
+          <span>{label}</span>
           <styled.span color="fg.muted" fontSize="xs" fontWeight="regular" fontVariantNumeric="tabular-nums">
             {note}
           </styled.span>

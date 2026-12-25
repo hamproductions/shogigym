@@ -4,7 +4,7 @@ import { sees } from '@/app/pieces'
 import { positionOf } from '@/utils/shogi'
 import { gainMarks, landing, lookSquares } from './marks'
 import { boardOf } from './round'
-import type { TesujiState } from './state'
+import { isDone, type TesujiState } from './state'
 
 type Heat = { square: Square; color: number; opacity: number }
 
@@ -34,9 +34,10 @@ function reachArrows(sfen: string, usi: string): BoardArrow[] {
     .map((from) => ({ usi: `${from.usi}${usi}`, color: board.at(from)!.color === color ? BLUE : RED }))
 }
 
-export function boardArrows({ item, status, swap, hint, round, played }: TesujiState, cursor: number): BoardArrow[] {
+export function boardArrows({ item, status, swap, hint, round, seat, played }: TesujiState, cursor: number): BoardArrow[] {
   if (swap) return status === 'deciding' && hint ? reachArrows(item.sfen, landing(item.answer)) : []
   if (round && boardOf(round).quiet) return (status === 'shown' || status === 'right') && cursor === 0 ? [{ usi: item.answer, color: RED }] : []
+  if (seat) return [{ usi: item.mistake!, color: RED }, ...(isDone({ status }) && cursor === 0 ? [{ usi: item.answer, color: GREEN }] : [])]
   if ((status === 'shown' || status === 'picture') && cursor === 0) return [{ usi: item.answer, color: GREEN }]
   if (status === 'right' && cursor === 1) {
     const answer = played ?? item.answer
