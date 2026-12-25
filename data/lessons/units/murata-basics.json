@@ -1,0 +1,1197 @@
+{
+  "id": "murata-basics",
+  "order": 517,
+  "path": [
+    "戦法・定跡",
+    "村田システム"
+  ],
+  "title": {
+    "ja": "村田システム：角の道は最後に開ける",
+    "en": "Murata System: open the bishop line last"
+  },
+  "intro": {
+    "ja": "村田システム（むらたシステム）は、飛車を元の筋に置いて戦う「居飛車（いびしゃ）」の戦法です。プロ棋士の村田顕弘さんが研究してまとめました。角の道を閉じたまま金と銀を先に動かし、相手の角がどいてから開けます。同じ組み方を、多くの相手に使えます。必ず勝てる作戦ではありません。相手が正しく受ければ、互角の戦いになります。",
+    "en": "The Murata System (村田システム) is a Static Rook opening: your rook fights from its starting file. The professional Murata Akihiro worked it out. You keep your bishop line closed, move the golds and silvers first, and open the line once their bishop has stepped aside. The same setup works against many opponents. It does not win by force: against good answers the game is about even."
+  },
+  "check": {
+    "question": {
+      "ja": "角の道は、いつ開けますか？",
+      "en": "When do you open your bishop line?"
+    },
+    "answer": {
+      "ja": "相手の角が斜めの道からどいたときです。速い銀が来たときは、早めに開けて反撃します。",
+      "en": "When their bishop has left that diagonal. If a fast silver comes at you, open it earlier and hit back."
+    }
+  },
+  "references": [
+    {
+      "title": "【将棋講座】画期的新戦法 村田システムとは？(前編)",
+      "url": "https://news.mynavi.jp/article/20230314-2614751/",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "村田システム - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/村田システム",
+      "license": "CC BY-SA 4.0",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "とびらを閉じて組み、隅まで走る",
+        "en": "Build behind a closed door, then run to the corner"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "text": {
+            "ja": "左下の「角」が、あなたの角です。斜めに進みます。",
+            "en": "Your bishop is 角, at the lower left. It moves diagonally."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の陣地へ続く長い斜めの道を、ふさいでいる自分の歩は？",
+              "en": "Which of your pawns blocks its long diagonal into the enemy camp?"
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "この歩が「とびら」です。しばらく閉じておきます。",
+              "en": "This pawn is the door. Keep it closed for now."
+            },
+            "misses": {
+              "9g": {
+                "ja": "そちらは、すぐ端で行き止まりです。長いほうの道を見てください。",
+                "en": "That way ends at the edge at once. Look along the longer diagonal."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "2g2f"
+          ],
+          "ask": {
+            "ja": "飛車の前の歩を一つ進めてください。",
+            "en": "Push the pawn in front of your rook one square."
+          },
+          "text": {
+            "ja": "角ではなく、飛車から始めます。",
+            "en": "You start with the rook, not the bishop."
+          }
+        },
+        {
+          "moves": [
+            "8c8d",
+            "3i4h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "右の銀を、玉に近いほうの斜め前へ上げてください。",
+              "en": "Move your right silver diagonally forward, toward the king."
+            }
+          },
+          "text": {
+            "ja": "この銀が、あとで攻めの主役になります。",
+            "en": "This silver will lead the attack later."
+          }
+        },
+        {
+          "moves": [
+            "8d8e",
+            "6i7h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が８筋の歩を伸ばしました。左の金を角の隣へ上げて、角の前を守ってください。",
+              "en": "Their pawn runs down the eighth file. Bring your left gold up beside the bishop to guard the square in front of it."
+            }
+          },
+          "text": {
+            "ja": "角は真ん前を守れません。金がその代わりをします。",
+            "en": "A bishop cannot guard straight ahead. The gold does that job."
+          }
+        },
+        {
+          "moves": [
+            "7a7b",
+            "7i6h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "左の銀も、玉に近いほうの斜め前へ上げてください。",
+              "en": "Move your left silver diagonally forward too, toward the king."
+            }
+          },
+          "text": {
+            "ja": "二枚の銀が、玉の両側の斜め前に立ちました。",
+            "en": "Your two silvers now stand diagonally in front of the king, one on each side."
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
+            "5g5f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は角の道を開けました。こちらは開けません。真ん中の歩を一つ進めてください。",
+              "en": "They opened their bishop line. You keep yours closed. Push the middle pawn one square."
+            }
+          },
+          "text": {
+            "ja": "ここまでの五手が、村田システムの形です。とびらはまだ閉じています。",
+            "en": "These five moves are the Murata System. The door is still closed."
+          },
+          "marks": {
+            "boxes": [
+              "4h",
+              "6h",
+              "7h",
+              "5f",
+              "7g"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "4a3b",
+            "2f2e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車の前の歩を、もう一つ進めてください。",
+              "en": "Push the pawn in front of your rook once more."
+            }
+          },
+          "text": {
+            "ja": "次に歩をぶつけるぞ、と見せています。",
+            "en": "You threaten to strike with this pawn next."
+          }
+        },
+        {
+          "moves": [
+            "2b3c"
+          ],
+          "text": {
+            "ja": "相手は角を上げて、２筋を守りました。",
+            "en": "They raise the bishop to guard the second file."
+          },
+          "marks": {
+            "arrows": [
+              "3c2d"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "4h5g"
+          ],
+          "ask": {
+            "ja": "右の銀を、真ん中の歩のすぐ後ろへ進めてください。",
+            "en": "Bring your right silver right behind the middle pawn."
+          },
+          "text": {
+            "ja": "銀が一歩、前へ出ました。",
+            "en": "The silver is one step further."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "3g3f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀の通り道を作ります。右から三つ目の筋の歩を、一つ進めてください。",
+              "en": "Make a road for the silver. Push the pawn on the third file from the right."
+            }
+          },
+          "text": {
+            "ja": "相手の銀も出てきました。",
+            "en": "Their silver is coming out too."
+          }
+        },
+        {
+          "moves": [
+            "3c4b",
+            "7g7f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の角が、長い斜めの道からどきました。今です。とびらを開けてください。",
+              "en": "Their bishop has left the long diagonal. Now open the door."
+            }
+          },
+          "text": {
+            "ja": "角どうしは、もうぶつかりません。あなたの角だけが、この道を使えます。",
+            "en": "The bishops no longer meet. Only yours can use this diagonal."
+          }
+        },
+        {
+          "moves": [
+            "2b3c",
+            "5g4f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は銀で道をふさぎました。右の銀を、斜め右前へ進めてください。",
+              "en": "A silver blocks your line. Move your right silver diagonally forward, to the right."
+            }
+          },
+          "text": {
+            "ja": "銀と角が、相手の銀のまわりに集まります。",
+            "en": "Your silver and bishop gather around that enemy silver."
+          }
+        },
+        {
+          "moves": [
+            "5a4a",
+            "3f3e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀の前の筋で、歩を相手の歩にぶつけてください。",
+              "en": "Strike on the third file: push your pawn right in front of theirs."
+            }
+          },
+          "text": {
+            "ja": "戦いが始まりました。",
+            "en": "The fight begins."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "道をふさぐ相手の銀がどいたら、あなたの角はどこまで届く？ いちばん遠いマスをタップ。",
+              "en": "If the silver blocking your line leaves, how far does your bishop reach? Tap the farthest square."
+            },
+            "squares": [
+              "1a"
+            ],
+            "done": {
+              "ja": "隅の香まで届きます。",
+              "en": "All the way to the lance in the corner."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7c7d",
+            "3e3d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は、関係のない歩を進めました。ぶつけた歩で、相手の歩を取ってください。",
+              "en": "They pushed a pawn elsewhere. Take the pawn you were touching."
+            }
+          },
+          "text": {
+            "ja": "取り返したくなる歩です。",
+            "en": "They will want to take that pawn back."
+          }
+        },
+        {
+          "moves": [
+            "3c3d",
+            "8h1a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀が歩を取り返して、道が空きました。角を隅まで走らせて、成ってください。",
+              "en": "The silver took back and left your line. Run the bishop into the corner and promote."
+            }
+          },
+          "text": {
+            "ja": "香を取って、馬ができました。覚えよう：角の道は、相手の角がどいてから開ける。",
+            "en": "You won a lance and made a horse. Remember: open your bishop line after their bishop has stepped aside."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 7,
+          "moves": [
+            "2e2d",
+            "2c2d",
+            "2h2d",
+            "3c2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "急いで歩をぶつけ、飛車で取り返したので、斜めから守っていた角に飛車を取られました。",
+            "en": "You struck at once and took back with the rook. The bishop was guarding that square, and your rook is gone."
+          }
+        },
+        {
+          "from": 14,
+          "moves": [
+            "3c2b",
+            "5i6i"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀が下がれば、道はふさがったままです。それでも歩を一枚得しました。玉を戦いから離して、次の攻めを待ちます。",
+            "en": "If the silver steps back, the line stays blocked, but you have won a pawn. Move your king away from the fight before you go on."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "急いで来た銀に、角で反撃",
+        "en": "A silver in a hurry"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "2g2f",
+            "8c8d",
+            "3i4h",
+            "8d8e",
+            "6i7h",
+            "7a7b",
+            "7i6h",
+            "3c3d",
+            "5g5f"
+          ],
+          "text": {
+            "ja": "同じ形に組みました。今度の相手は、銀で急いで攻めてきます。",
+            "en": "You built the same shape. This opponent rushes at you with a silver."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角の真ん前の歩を守っている、自分の駒をタップしてください。",
+              "en": "Tap your piece that protects the pawn right in front of your bishop."
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "左の金です。早く上げたので、もう守りについています。",
+              "en": "The left gold. You moved it early, so it is already on guard."
+            },
+            "misses": {
+              "8h": {
+                "ja": "角は斜めにしか動けないので、真ん前は守れません。",
+                "en": "A bishop only moves diagonally, so it cannot guard straight ahead."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "7b8c",
+            "4h5g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "右の銀を、真ん中の歩のすぐ後ろへ進めてください。",
+              "en": "Bring your right silver right behind the middle pawn."
+            }
+          },
+          "text": {
+            "ja": "いつもの組み方を続けます。",
+            "en": "You go on with the usual setup."
+          }
+        },
+        {
+          "moves": [
+            "8c7d"
+          ],
+          "text": {
+            "ja": "相手の銀が７筋へ出ました。次は、あなたの角の近くまで来ます。",
+            "en": "Their silver has come out to the seventh file. Next it wants to get close to your bishop."
+          },
+          "marks": {
+            "arrows": [
+              "7d7e"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "7g7f"
+          ],
+          "ask": {
+            "ja": "待っていると銀に近づかれます。とびらを開けて、角どうしを向かい合わせてください。",
+            "en": "If you wait, the silver gets close. Open the door so that the two bishops face each other."
+          },
+          "text": {
+            "ja": "ゆっくり組める相手なら閉じておき、急いで来る相手には開けます。",
+            "en": "Against a slow opponent you keep it closed. Against a fast one you open it."
+          }
+        },
+        {
+          "moves": [
+            "7d7e",
+            "7f7e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の銀が、歩の前まで来てしまいました。歩で取ってください。",
+              "en": "Their silver stepped right in front of your pawn. Take it with the pawn."
+            }
+          },
+          "text": {
+            "ja": "銀を取りました。相手も黙ってはいません。",
+            "en": "You won a silver. They will not sit still, though."
+          }
+        },
+        {
+          "moves": [
+            "2b8h+",
+            "7h8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角を取ってきました。金で取り返してください。",
+              "en": "They took your bishop. Take back with the gold."
+            }
+          },
+          "text": {
+            "ja": "角は一枚ずつの交換です。銀は、あなたの得のまま。",
+            "en": "The bishops are traded evenly, and you are still a silver ahead."
+          }
+        },
+        {
+          "moves": [
+            "3a2b",
+            "7e7d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "７筋で前に出た歩を、相手の歩にぶつけてください。",
+              "en": "Your seventh-file pawn is far forward. Push it into the enemy pawn."
+            }
+          },
+          "text": {
+            "ja": "この歩を取ると、相手の飛車の斜め前が空きます。",
+            "en": "If they take it, the square diagonally in front of their rook becomes empty."
+          }
+        },
+        {
+          "moves": [
+            "7c7d",
+            "B*5e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "斜めの道が二本空きました。角を打って、飛車と銀を同時に狙ってください。",
+              "en": "Two diagonals are open. Drop your bishop where it attacks the rook and a silver at once."
+            }
+          },
+          "text": {
+            "ja": "飛車と銀の両取りです。覚えよう：相手が急いだら、角の道を開けて反撃する。",
+            "en": "A fork: rook and silver. Remember: when they rush, open the bishop line and hit back."
+          },
+          "marks": {
+            "arrows": [
+              "5e8b",
+              "5e2b"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 3,
+          "moves": [
+            "3g3f",
+            "7d7e",
+            "7g7f",
+            "2b8h+",
+            "7h8h",
+            "7e7f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "かまわず右の歩を進めたので、銀が先に近づきました。今から開けても、角を交換され、銀に歩を取られます。",
+            "en": "You pushed a pawn on the right and let the silver come close. Opening the door now is too late: bishops are traded and the silver takes your pawn."
+          }
+        },
+        {
+          "from": 4,
+          "moves": [
+            "2b8h+",
+            "7h8h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を進めず、先に角を交換してくるほうがよい指し方です。金で取り返せば、ほぼ互角です。次は左の銀を７七へ上げて、角の前を固めます。",
+            "en": "Trading bishops before the silver advances is the better plan for them. Take back with the gold and the game is about even. Next, move the left silver up to 7g to firm up that side."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "よい受けにも、銀を引かない",
+        "en": "Good defense, and the silver stays"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "2g2f",
+            "8c8d",
+            "3i4h",
+            "8d8e",
+            "6i7h",
+            "7a7b",
+            "7i6h",
+            "3c3d",
+            "5g5f",
+            "4a3b",
+            "2f2e",
+            "2b3c",
+            "4h5g",
+            "3a2b",
+            "5i6i",
+            "5a4a",
+            "3g3f",
+            "3c4b",
+            "7g7f",
+            "2b3c",
+            "5g4f"
+          ],
+          "text": {
+            "ja": "とびらを開けて、銀も前へ出ました。今度の相手は、最初の章のように銀で取り返してはくれません。",
+            "en": "The door is open and your silver is forward. This opponent will not take back carelessly as in the first chapter."
+          }
+        },
+        {
+          "moves": [
+            "8e8f",
+            "8g8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は先に８筋から来ました。歩で取ってください。",
+              "en": "They strike first, on the eighth file. Take with your pawn."
+            }
+          },
+          "text": {
+            "ja": "次に飛車が出てきます。",
+            "en": "Their rook comes next."
+          }
+        },
+        {
+          "moves": [
+            "8b8f",
+            "P*8g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が目の前です。金が支えるマスに歩を打って、角の前を守ってください。",
+              "en": "The rook is close. Drop a pawn that your gold supports and shield the bishop."
+            }
+          },
+          "text": {
+            "ja": "これで、すぐには破られません。",
+            "en": "They cannot break through at once."
+          }
+        },
+        {
+          "moves": [
+            "8f8b",
+            "3f3e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "飛車が帰りました。攻める番です。右から三つ目の筋で、歩をぶつけてください。",
+              "en": "The rook went home and it is your turn to attack. Strike with the pawn on the third file from the right."
+            }
+          },
+          "text": {
+            "ja": "銀の前を開けます。",
+            "en": "You open the road for your silver."
+          }
+        },
+        {
+          "moves": [
+            "3d3e",
+            "4f3e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀で取り返して、前へ出てください。",
+              "en": "Take back with the silver and step forward."
+            }
+          },
+          "text": {
+            "ja": "銀が相手の陣地のすぐ手前まで来ました。",
+            "en": "Your silver is right outside their camp."
+          }
+        },
+        {
+          "moves": [
+            "P*3d"
+          ],
+          "text": {
+            "ja": "相手は歩を打って、銀を追い返しにきました。よい受けです。",
+            "en": "They drop a pawn to chase your silver away. A good defense."
+          },
+          "marks": {
+            "arrows": [
+              "3d3e"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "2e2d"
+          ],
+          "ask": {
+            "ja": "銀を引かずに攻めます。飛車の前の歩をぶつけてください。",
+            "en": "Do not retreat. Push the pawn in front of your rook into theirs."
+          },
+          "text": {
+            "ja": "戦う場所を、もう一つ増やしました。",
+            "en": "Now there is a second place to fight."
+          }
+        },
+        {
+          "moves": [
+            "2c2d",
+            "3e2d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩を取られました。追われていた銀で取り返してください。",
+              "en": "They took. Take back with the silver they were chasing."
+            }
+          },
+          "text": {
+            "ja": "銀が逃げながら前へ進みました。後ろには飛車がいます。",
+            "en": "The silver escaped by going forward, with your rook behind it."
+          }
+        },
+        {
+          "moves": [
+            "3c2d"
+          ],
+          "text": {
+            "ja": "相手の銀が、あなたの銀を取りました。その銀は、さっきまで何をふさいでいましたか？",
+            "en": "Their silver took yours. What had that silver been blocking until now?"
+          }
+        },
+        {
+          "moves": [
+            "8h1a+"
+          ],
+          "ask": {
+            "ja": "長い斜めの道が空きました。隅まで走って、成ってください。",
+            "en": "The long diagonal is open. Run to the corner and promote."
+          },
+          "text": {
+            "ja": "香を取り、馬ができました。",
+            "en": "You took the lance and made a horse."
+          }
+        },
+        {
+          "moves": [
+            "4a3a",
+            "L*2f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は金を寄せました。取ったばかりの香を飛車の二つ前に打って、前へ出た銀を狙ってください。",
+              "en": "They move a gold closer. Drop the lance you just won two squares in front of your rook, aiming at the silver that came forward."
+            }
+          },
+          "text": {
+            "ja": "香の後ろに飛車がいます。渡した銀を取り返しにいけます。覚えよう：守りの駒が動いたら、その駒がふさいでいた道を見る。",
+            "en": "The rook stands behind the lance, and you go after the silver you gave. Remember: when a defender moves, look at the line it was blocking."
+          },
+          "marks": {
+            "arrows": [
+              "2f2d"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "8f7f",
+            "3f3e"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "横の歩を取ってくるほうが、相手のよい手です。守りに戻らず、飛車が玉から離れている間に３筋を攻めます。少し指しやすい戦いです。",
+            "en": "Taking the pawn beside it is the better move for them. Do not go back to defend: attack the third file while the rook is far from their king. The game is slightly in your favor."
+          }
+        },
+        {
+          "from": 5,
+          "moves": [
+            "3e2f",
+            "5c5d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "追われて銀を引いたので、相手に組み直す時間をあげました。歩を取り合っただけで、攻めが止まりました。",
+            "en": "You pulled the silver back and gave them time to regroup. A pawn trade is all you got, and the attack has stopped."
+          }
+        },
+        {
+          "from": 6,
+          "moves": [
+            "3d3e",
+            "2d2c+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を取ってきたら、歩で敵陣に入ります。と金が、相手の金に当たります。",
+            "en": "If they take the silver, your pawn breaks in. The tokin attacks their gold."
+          }
+        },
+        {
+          "from": 8,
+          "moves": [
+            "2h2d",
+            "4b2d"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車で銀を取り返したら、斜め後ろの角に飛車を取られました。",
+            "en": "You took the silver with your rook, and the bishop diagonally behind it took the rook."
+          }
+        },
+        {
+          "from": 9,
+          "moves": [
+            "4a3a",
+            "L*2g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "香を飛車のすぐ前に打っても、狙いは同じです。",
+            "en": "The lance also works right in front of the rook. The idea is the same."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "とびらの前の歩を、銀で取る",
+        "en": "A pawn blocks the door"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "2g2f",
+            "8c8d",
+            "3i4h",
+            "8d8e",
+            "6i7h",
+            "7a7b",
+            "7i6h",
+            "3c3d",
+            "5g5f",
+            "4a3b",
+            "2f2e",
+            "2b3c",
+            "4h5g",
+            "3a2b",
+            "5i6i",
+            "5a4a",
+            "3g3f",
+            "3c4b",
+            "7g7f",
+            "2b3c",
+            "5g4f"
+          ],
+          "text": {
+            "ja": "同じ形です。相手は、開いたばかりの角の道を歩で止めようとします。",
+            "en": "The same position. This time they try to stop your open line with a pawn."
+          }
+        },
+        {
+          "moves": [
+            "4c4d",
+            "3f3e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が道の途中に歩を置きました。かまわず、銀の前の歩をぶつけてください。",
+              "en": "They put a pawn on your line. Carry on: push the pawn in front of your silver into theirs."
+            }
+          },
+          "text": {
+            "ja": "その歩を守っているのは、まだ銀一枚だけです。",
+            "en": "Only one silver protects that pawn so far."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの角の道を、いちばん手前で止めている相手の駒は？",
+              "en": "Which enemy piece stops your bishop first?"
+            },
+            "squares": [
+              "4d"
+            ],
+            "done": {
+              "ja": "この歩です。取ってしまえば、道はまた開きます。",
+              "en": "This pawn. Take it and the line is open again."
+            },
+            "misses": {
+              "3c": {
+                "ja": "その銀も同じ道の上です。もっと手前に、もう一枚います。",
+                "en": "That silver is on the line too, but something stands closer."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "3d3e",
+            "4f3e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀で取り返してください。",
+              "en": "Take back with the silver."
+            }
+          },
+          "text": {
+            "ja": "銀が、道を止めている歩の斜め後ろに来ました。",
+            "en": "Your silver is now diagonally next to the pawn that blocks the line."
+          }
+        },
+        {
+          "moves": [
+            "P*3d"
+          ],
+          "text": {
+            "ja": "また歩で追ってきました。銀の行き先は二つあります。戻るか、進むか。",
+            "en": "A pawn chases you again. The silver can go back or go on."
+          }
+        },
+        {
+          "moves": [
+            "3e4d"
+          ],
+          "ask": {
+            "ja": "銀を引かずに、道を止めている歩を取ってください。",
+            "en": "Do not retreat. Take the pawn that blocks your bishop."
+          },
+          "text": {
+            "ja": "歩が一枚増えて、角の道も開きました。",
+            "en": "You won a pawn, and your bishop line is open."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この銀を取られたら、取り返せる自分の駒は？",
+              "en": "If they take this silver, which of your pieces can take back?"
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "遠くの角です。道が開いたので、銀を支えています。",
+              "en": "The bishop, from far away. The line is open, so it guards the silver."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3c4d",
+            "8h4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "銀で取ってきました。支えていた駒で取り返してください。",
+              "en": "They took with their silver. Take back with the piece that was guarding it."
+            }
+          },
+          "text": {
+            "ja": "銀は一枚ずつの交換で、歩は一枚の得です。角も盤の真ん中へ出ました。覚えよう：道をふさぐ歩は、守りが増える前に取る。",
+            "en": "The silvers are traded, you are a pawn up, and your bishop stands in the middle. Remember: take the pawn that blocks your line before more pieces guard it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 4,
+          "moves": [
+            "3e4f",
+            "3b4c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "銀を引いたので、相手は金でも歩を守りました。守りが二枚に増え、角の道は止まったままです。",
+            "en": "You went back, and a gold now protects the pawn as well. With two guards on it, your bishop line stays shut."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "4d4e",
+            "P*3d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩が進んで道を空けてきたら、歩を銀の前に打ちます。銀がこの歩を取ると、角が隅まで走れます。",
+            "en": "If that pawn moves on and leaves your line, drop a pawn in front of their silver. If the silver takes it, your bishop runs to the corner."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "堅い相手には、桂の力を足す",
+        "en": "Against a solid wall, add the knight"
+      },
+      "side": "sente",
+      "kind": "opening",
+      "start": "startpos",
+      "steps": [
+        {
+          "moves": [
+            "2g2f",
+            "8c8d",
+            "3i4h",
+            "8d8e",
+            "6i7h",
+            "7a7b",
+            "7i6h",
+            "3c3d",
+            "5g5f",
+            "4a3b",
+            "2f2e",
+            "2b3c",
+            "4h5g",
+            "3a2b",
+            "5i6i",
+            "5a4a",
+            "3g3f",
+            "4c4d"
+          ],
+          "text": {
+            "ja": "今度の相手は、早いうちに歩で道を止めました。金で守る時間もあります。すぐには破れません。",
+            "en": "This opponent puts the pawn on your line early, with time to protect it. You cannot break through at once."
+          }
+        },
+        {
+          "moves": [
+            "7g7f"
+          ],
+          "ask": {
+            "ja": "それでも角の力は必要です。とびらを開けてください。",
+            "en": "You will need the bishop anyway. Open the door."
+          },
+          "text": {
+            "ja": "角が、道を止めている歩をにらみます。",
+            "en": "The bishop now looks at the pawn that blocks it."
+          }
+        },
+        {
+          "moves": [
+            "6a5b",
+            "4g4f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "４筋で戦う準備です。右から四つ目の筋の歩を、一つ進めてください。",
+              "en": "Prepare to fight on the fourth file. Push the pawn on the fourth file from the right one square."
+            }
+          },
+          "text": {
+            "ja": "この歩が、桂の道を開ける役です。",
+            "en": "This pawn will open the way for your knight."
+          }
+        },
+        {
+          "moves": [
+            "5b4c",
+            "2i3g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は金で歩を守りました。右の桂を、真ん中に近いほうへ跳ねてください。",
+              "en": "A gold protects their pawn. Jump your right knight toward the center."
+            }
+          },
+          "text": {
+            "ja": "もう一度跳ねると、相手の陣地の駒に当たります。",
+            "en": "One more jump and it will hit the pieces in their camp."
+          }
+        },
+        {
+          "moves": [
+            "3c4b",
+            "4i5h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "攻める前に一手。右に残った金を、玉のほうへ寄せて上げてください。",
+              "en": "One move before the attack. Bring your right gold up toward the king."
+            }
+          },
+          "text": {
+            "ja": "角を打たれるすき間が減りました。",
+            "en": "There are fewer gaps where they could drop a bishop."
+          }
+        },
+        {
+          "moves": [
+            "2b3c"
+          ],
+          "text": {
+            "ja": "相手の角がどいて、銀が上がりました。最初の章と似ていますが、道の上に歩がいて、金がその歩を支えています。",
+            "en": "Their bishop stepped aside and the silver came up, much as in the first chapter. But here a pawn stands on your line, and a gold protects it."
+          }
+        },
+        {
+          "moves": [
+            "4f4e"
+          ],
+          "ask": {
+            "ja": "桂の前に、道を開けます。４筋の歩をぶつけてください。",
+            "en": "Open the way before the knight jumps. Push the fourth-file pawn into theirs."
+          },
+          "text": {
+            "ja": "相手が取れば、角の道も開きます。",
+            "en": "If they take, your bishop line opens as well."
+          }
+        },
+        {
+          "moves": [
+            "4d4e",
+            "3g4e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩で取ってきました。桂で取り返してください。",
+              "en": "They took. Take back with the knight."
+            }
+          },
+          "text": {
+            "ja": "桂が跳ねると同時に、角の道が通りました。",
+            "en": "The knight jumped in, and your bishop line is open."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この桂が次に取れる相手の駒を、二枚タップしてください。",
+              "en": "Tap the two enemy pieces this knight can take next."
+            },
+            "squares": [
+              "3c",
+              "5c"
+            ],
+            "done": {
+              "ja": "銀と歩です。銀は、あなたの角にも狙われています。",
+              "en": "A silver and a pawn. Your bishop aims at that silver too."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3c2b",
+            "P*4d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は銀を引きました。持ち駒の歩を、金のすぐ前に打ってください。",
+              "en": "The silver ran. Drop a pawn right in front of their gold."
+            }
+          },
+          "text": {
+            "ja": "歩の後ろで、角が支えています。",
+            "en": "Your bishop backs the pawn up from behind."
+          }
+        },
+        {
+          "moves": [
+            "4c5d",
+            "4d4c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "金が逃げました。歩を進めて、成ってください。",
+              "en": "The gold ran away. Push the pawn and promote."
+            }
+          },
+          "text": {
+            "ja": "と金が、角と金の両方を狙っています。覚えよう：桂を跳ねる前に、歩で道を開ける。",
+            "en": "Your tokin attacks the bishop and the other gold. Remember: open the way with a pawn before the knight jumps."
+          },
+          "marks": {
+            "arrows": [
+              "4c4b",
+              "4c3b"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 5,
+          "moves": [
+            "3g4e",
+            "4d4e",
+            "4f4e"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を使わず先に桂を跳ねたので、相手の歩に桂を取られました。返ってきたのは歩一枚です。",
+            "en": "You jumped first, without the pawn. Their pawn took the knight, and all you got back was a pawn."
+          }
+        },
+        {
+          "from": 8,
+          "moves": [
+            "3c4d",
+            "5g4f"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を前へ出すのが、いちばんよい受けです。一気には勝てません。こちらも銀を足して、攻めの駒を増やします。まだ少し指しやすい形です。",
+            "en": "Stepping forward with the silver is the best defense, and you cannot win at once. Bring your own silver to add an attacker. You are still slightly better."
+          }
+        },
+        {
+          "from": 10,
+          "moves": [
+            "3b4c",
+            "8h2b+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金でと金を取ってきたら、角が敵陣へ走ります。銀を取って、馬ができます。",
+            "en": "If the gold takes your tokin, the bishop runs into their camp, takes the silver and becomes a horse."
+          }
+        }
+      ]
+    }
+  ]
+}

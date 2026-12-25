@@ -1,0 +1,768 @@
+{
+  "id": "think-winning-ahead",
+  "order": 446,
+  "path": [
+    "上達のためのテクニック",
+    "考え方"
+  ],
+  "title": {
+    "ja": "勝っている将棋を落とさない",
+    "en": "You are ahead: do not let it slip"
+  },
+  "intro": {
+    "ja": "飛車や角を取って勝っているのに、気がつくと負けている。よくあることです。攻め駒と交換する、玉を守ってから取る、龍に仲間をつける。この三つで、勝ちを最後まで運びます。",
+    "en": "You won a rook or a bishop, and somehow you still lost. It happens to everyone. Trade off their attackers, guard your king before you take, and give your dragon a partner. These three habits carry a lead to the end."
+  },
+  "check": {
+    "question": {
+      "ja": "大きく勝っていて、ただで取れる歩があります。取る前に何を見ますか？",
+      "en": "You are far ahead and a pawn is free to take. What do you look at first?"
+    },
+    "answer": {
+      "ja": "自分の玉です。相手の次の一手で詰むなら、守るのが先です。攻めが終わってからでも、歩は取れます。",
+      "en": "Your own king. If their next move is checkmate, guard first. You can still take the pawn when their attack is over."
+    }
+  },
+  "references": [],
+  "chapters": [
+    {
+      "title": {
+        "ja": "攻めてくる駒と交換する",
+        "en": "Trade off the attacker"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "3kg4/6r2/3ppp3/9/6s2/5S3/4P2PP/6GK1/7NL b R 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "桂と香の分、あなたが駒得です。でも、相手は攻めてきました。",
+            "en": "You are ahead by a knight and a lance. But your opponent is attacking."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉のほうへ攻めてくる相手の駒を、二枚タップしてください。",
+              "en": "Tap the two enemy pieces that are attacking on your king’s side."
+            },
+            "squares": [
+              "3b",
+              "3e"
+            ],
+            "done": {
+              "ja": "飛車と銀です。攻めは、二枚そろうと続きます。",
+              "en": "The rook and the silver. An attack needs two pieces to keep going."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4f3e",
+            "3b3e"
+          ],
+          "ask": {
+            "ja": "攻めの先頭にいる駒を、いま消してください。取り返されてもかまいません。",
+            "en": "Remove the piece that leads the attack. It is fine if they take back."
+          },
+          "text": {
+            "ja": "銀と銀の交換です。駒得はそのまま残り、攻めだけが細くなりました。",
+            "en": "A silver for a silver. You are still ahead, and only the attack got thinner."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "いま攻めてきている相手の駒は、どれですか？",
+              "en": "Which enemy piece is still attacking?"
+            },
+            "squares": [
+              "3e"
+            ],
+            "done": {
+              "ja": "飛車だけです。金と玉で受けられます。今度はあなたの番です。",
+              "en": "Only the rook. Your gold and king can handle it. Now it is your turn."
+            }
+          }
+        },
+        {
+          "moves": [
+            "R*8a",
+            "6a5b"
+          ],
+          "ask": {
+            "ja": "持ち駒の飛車を打って、王手をかけながら、奥の金も狙ってください。",
+            "en": "Drop your rook. Give check and aim at the gold behind the king too."
+          },
+          "text": {
+            "ja": "相手は玉で金を守りました。",
+            "en": "The king stepped over to guard the gold."
+          }
+        },
+        {
+          "moves": [
+            "8a8b+",
+            "5b4a"
+          ],
+          "ask": {
+            "ja": "取られないマスへ飛車を動かし、成りながら、もう一度王手してください。",
+            "en": "Check again: move the rook to a square where it is safe, and promote."
+          },
+          "text": {
+            "ja": "龍（成った飛車）ができました。相手の攻めは飛車一枚だけです。覚えよう：勝っているときは、攻めてくる駒と交換する。",
+            "en": "You have a dragon, a promoted rook. They attack with one rook alone. Remember: when you are ahead, trade off the attacker."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2i3g",
+            "3e4f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "あなたは桂を跳ねて、守りに加えました。その間に、相手の銀があなたの銀をただで取りました。攻めは二枚のままです。",
+            "en": "You jumped with your knight to help the defense. Meanwhile their silver took yours for free, and both attackers are still there."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*9a",
+            "6a5b",
+            "9a9b+",
+            "5b4a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "一つ遠くから打っても、同じように龍ができます。",
+            "en": "One square further away works too. You get the same dragon."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "交換する（自分で）",
+        "en": "Trade it off, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "+B4g2l/4gsk2/p2p1p1pp/2p1p4/4+b2n1/2P3p2/P2PPPN1P/3R2S1K/LN3G2L b RSPgsp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車は二枚ともあなたのもの。ただ、相手の馬（成った角）が玉のほうを向いています。",
+            "en": "Both rooks are yours. But their horse, a promoted bishop, looks toward your king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の馬・桂・歩が、同じマスを狙っています。そのマスをタップしてください。",
+              "en": "Their horse, knight and pawn all aim at one square. Tap it."
+            },
+            "squares": [
+              "3g"
+            ],
+            "done": {
+              "ja": "あなたの桂のマスです。三枚で来られると、守りきれません。",
+              "en": "Your knight’s square. You cannot hold it against three pieces."
+            }
+          }
+        },
+        {
+          "moves": [
+            "9a5e",
+            "5d5e"
+          ],
+          "ask": {
+            "ja": "三枚のうち一番強い駒を、攻めから外してください。",
+            "en": "Take the strongest of the three out of the attack."
+          },
+          "text": {
+            "ja": "馬と馬の交換です。相手は角を持ちましたが、盤の上の攻めは桂と歩だけになりました。",
+            "en": "A horse for a horse. They hold a bishop now, but on the board only a knight and a pawn attack."
+          }
+        },
+        {
+          "moves": [
+            "3g2e"
+          ],
+          "ask": {
+            "ja": "馬の道が消えたので、守りの駒も動けます。攻め駒をもう一枚取ってください。",
+            "en": "The horse’s line is gone, so your guard may move. Take one more attacker."
+          },
+          "text": {
+            "ja": "桂をただで取りました。",
+            "en": "You won the knight for free."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉の近くに残っている相手の駒は、どれですか？",
+              "en": "Which enemy piece is left near your king?"
+            },
+            "squares": [
+              "3f"
+            ],
+            "done": {
+              "ja": "歩一枚だけです。覚えよう：一番強い攻め駒と交換する。",
+              "en": "One pawn. Remember: trade off their strongest attacker."
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3g2e",
+            "G*2h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "目の前の桂を先に取りました。桂がどいたので馬の道が玉の横まで通り、金を打たれて詰みです。",
+            "en": "You took the knight first. That opened the horse’s line right up to your king, and a gold drop is checkmate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "R*8a",
+            "3f3g+",
+            "3h3g",
+            "2e3g+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "あなたも攻めました。でも相手のほうが早く、守りの桂と銀が先に消えました。",
+            "en": "You attacked too. But they were faster: the knight and the silver that guarded your king are gone."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "勝っていた人が負けるまで",
+        "en": "How a won game gets lost"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3gsnl/1r1sb2k1/p1p2p2p/3pp1p2/1p7/2PP1PPPP/PPB1P4/2K1G1+r2/LNSG3N1 w Gs 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "この章だけ、あなたは負けている側です。",
+            "en": "In this chapter you are the one who is behind."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の龍と飛車をタップしてください。",
+              "en": "Tap their dragon and their rook."
+            },
+            "squares": [
+              "3h",
+              "8b"
+            ],
+            "done": {
+              "ja": "二枚とも相手のものです。では、相手の指し方を見ていてください。",
+              "en": "They own both. Now watch what they do with their lead."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3h3f",
+            "2f2e"
+          ],
+          "asks": {
+            "1": {
+              "ja": "龍が歩を取りました。あなたは、相手の玉の正面にいる歩を進めてください。",
+              "en": "The dragon took a pawn. Push your pawn that faces their king."
+            }
+          },
+          "text": {
+            "ja": "歩を一枚取られ、攻めが一歩近づきました。",
+            "en": "You lost a pawn, and your attack is one step closer."
+          }
+        },
+        {
+          "moves": [
+            "3f4f"
+          ],
+          "text": {
+            "ja": "相手は、また歩を取りました。",
+            "en": "They took another pawn."
+          }
+        },
+        {
+          "moves": [
+            "2e2d"
+          ],
+          "ask": {
+            "ja": "同じ歩を、もう一歩進めてください。",
+            "en": "Push the same pawn once more."
+          },
+          "text": {
+            "ja": "玉の二つ手前まで来ました。相手はまだ気にしていません。",
+            "en": "It stands two squares from the king. They still do not care."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたは金を持っています。歩が支えていて、打てば詰むマスはどこですか？",
+              "en": "You hold a gold. On which square, guarded by your pawn, is it checkmate?"
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "玉の頭です。相手がここを守れば、まだ詰みません。",
+              "en": "On the king’s head. If they guard it now, there is no mate yet."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4f1f",
+            "G*2c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は三枚目の歩を取りました。決めてください。",
+              "en": "They took a third pawn. Finish the game."
+            }
+          },
+          "text": {
+            "ja": "詰みです。飛車二枚と歩三枚の得は、玉を守ってくれませんでした。覚えよう：駒を取る前に、自分の玉を見る。",
+            "en": "Checkmate. Two rooks and three extra pawns did not guard the king. Remember: before you take a piece, look at your own king."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "G*2c",
+            "2b2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "金を急いで打ちました。歩がまだ支えていないので、玉に取られます。",
+            "en": "You dropped the gold too early. The pawn does not guard it yet, so the king takes it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "守ってから取る（自分で）",
+        "en": "Guard first, take later, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "1n3gsnl/4g1k2/4p1bpp/p2+R1pp2/7P1/1pP1PP3/P2P2P1P/1K2BS1R1/LNSG3NL b S2Pg 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "前の章の将棋を、今度は勝っている側で指します。",
+            "en": "The game from the last chapter, now from the winning side."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手は金を持っています。どこに打たれると詰みですか？",
+              "en": "They hold a gold. Where would it checkmate you?"
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "玉の頭です。歩が支えているので、玉では取れません。",
+              "en": "On your king’s head. Their pawn guards it, so your king cannot take."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7i7h"
+          ],
+          "ask": {
+            "ja": "左の歩が、ただで取れます。すぐ取りますか？ それとも、盤の上の銀か金で、そのマスを先に守りますか？",
+            "en": "The pawn on the left is free. Do you take it now, or first guard that square with a silver or gold from the board?"
+          },
+          "text": {
+            "ja": "銀が守りにつき、玉の逃げ道も一つできました。",
+            "en": "The silver guards the square, and your king has a way out as well."
+          }
+        },
+        {
+          "moves": [
+            "G*8g",
+            "7h8g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "それでも打ってきました。取ってください。",
+              "en": "They drop it anyway. Take it."
+            }
+          },
+          "text": {
+            "ja": "金をもらいました。",
+            "en": "You won the gold."
+          }
+        },
+        {
+          "moves": [
+            "8f8g+",
+            "8h8g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩が銀を取って、成りました。これも取ってください。",
+              "en": "The pawn took your silver and promoted. Take that too."
+            }
+          },
+          "text": {
+            "ja": "銀一枚を渡して、金と歩をもらいました。相手の攻めは残っていません。",
+            "en": "You gave a silver and got a gold and a pawn. Nothing is left of their attack."
+          }
+        },
+        {
+          "moves": [
+            "4a4b",
+            "6d9d"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉はもう安全です。さっきがまんした歩を、龍で取ってください。",
+              "en": "Your king is safe now. Take the pawn you left alone before."
+            }
+          },
+          "text": {
+            "ja": "同じ歩です。さっき取れば負け、いま取れば得。覚えよう：守ってから、取る。",
+            "en": "The same pawn. Before, taking it lost the game. Now it is a gain. Remember: guard first, then take."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6d9d",
+            "G*8g"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を取りました。金を打たれて詰みです。前の章の相手と、同じ負け方になりました。",
+            "en": "You took the pawn. The gold drop is checkmate. You lost exactly like the player in the last chapter."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "6d8d",
+            "G*8g"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍で歩を後ろから狙いました。間に合わず、金を打たれて詰みです。",
+            "en": "You aimed at the pawn from behind. That was too slow: the gold drop is checkmate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "6i7h",
+            "G*8g",
+            "7h8g",
+            "8f8g+",
+            "8h8g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金で守っても大丈夫です。金と金の交換になり、歩を一枚もらえました。",
+            "en": "Guarding with the gold works too. Gold for gold, and you win a pawn."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8h7h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が先によけるのも、よい守りです。打たれても、もう詰みません。",
+            "en": "Stepping aside with the king is a good defense too. The drop is no longer mate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "龍に仲間を一枚",
+        "en": "A partner for the dragon"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "+R6nl/5gk2/p1p2pppp/9/9/2P6/P4PPPP/6S2/LN3GKNL b SPbs 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "龍は強い駒ですが、一枚だけでは玉を詰ませられません。",
+            "en": "A dragon is strong, but it cannot checkmate alone."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉を守っている金をタップしてください。",
+              "en": "Tap the gold that guards their king."
+            },
+            "squares": [
+              "4b"
+            ],
+            "done": {
+              "ja": "守りはこの金だけです。二枚目の攻め駒を、ここへ向けます。",
+              "en": "This gold is the only guard. Point your second attacker at it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*3a",
+            "3c3d"
+          ],
+          "ask": {
+            "ja": "持ち駒の銀を、龍が支えるマスに打って、その金を狙ってください。",
+            "en": "Drop your silver on a square the dragon guards, and aim at that gold."
+          },
+          "text": {
+            "ja": "龍が遠くから支えているので、玉は銀を取れません。相手は歩を突いて、逃げ道を作りました。",
+            "en": "The dragon guards it from far away, so the king cannot take. They pushed a pawn to make a way out."
+          }
+        },
+        {
+          "moves": [
+            "3a4b+",
+            "3b2b"
+          ],
+          "ask": {
+            "ja": "狙っていた金を取って、成ってください。",
+            "en": "Take the gold you aimed at, and promote."
+          },
+          "text": {
+            "ja": "金が持ち駒になりました。相手は取り返さずに、隅のほうへ逃げました。",
+            "en": "The gold is in your hand. They did not take back. The king ran toward the corner."
+          }
+        },
+        {
+          "moves": [
+            "9a3a",
+            "2b1b"
+          ],
+          "ask": {
+            "ja": "龍を玉のすぐそばの、取られないマスへ動かして、王手してください。",
+            "en": "Give check: bring the dragon right next to the king, to a square where it is safe."
+          },
+          "text": {
+            "ja": "玉は端まで来ました。もう行き場がありません。",
+            "en": "The king is on the edge with nowhere left to go."
+          }
+        },
+        {
+          "moves": [
+            "G*2b"
+          ],
+          "ask": {
+            "ja": "取った金で決めてください。",
+            "en": "Finish with the gold you won."
+          },
+          "text": {
+            "ja": "詰みです。龍、銀、取った金の三枚で仕上げました。覚えよう：龍には、仲間を一枚。",
+            "en": "Checkmate, with the dragon, the silver and the gold you won. Remember: give your dragon a partner."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "9a9c",
+            "B*6f",
+            "3i2h",
+            "6f9c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "龍で端の歩を取りました。角を打たれ、王手と龍取りが同時にかかりました。龍をただで取られて、もう勝っていません。",
+            "en": "Your dragon took the edge pawn. A bishop drop gave check and hit the dragon at the same time. You lost the dragon for free, and the lead with it."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "S*5a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金の反対側から狙うのも、よい手です。やはり龍が支えています。",
+            "en": "Aiming from the other side of the gold is good too. The dragon guards this silver as well."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "G*3b",
+            "2b1b",
+            "9a2a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金を先に使っても詰みます。",
+            "en": "Using the gold first is checkmate too."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "落ち着いて最後まで（自分で）",
+        "en": "Calmly to the end, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln5nl/1+R4gk1/p1pp1p1pp/6p2/1p7/1sP6/P1SPPPP1P/2KG3R1/LN1G2SNL b 2BPg 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車も角も、全部あなたのものです。あとは、落とさないだけです。",
+            "en": "Every rook and bishop is yours. Now do not let it slip."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたの玉に一番近い攻め駒をタップしてください。",
+              "en": "Tap the attacker that is closest to your king."
+            },
+            "squares": [
+              "8f"
+            ],
+            "done": {
+              "ja": "この銀です。まず、ここから片づけます。",
+              "en": "This silver. Deal with it first."
+            }
+          }
+        },
+        {
+          "moves": [
+            "7g8f",
+            "8e8f"
+          ],
+          "ask": {
+            "ja": "その攻め駒と交換してください。",
+            "en": "Trade that attacker off."
+          },
+          "text": {
+            "ja": "銀と銀の交換です。相手の歩が、玉の近くまで来ました。",
+            "en": "A silver for a silver. Their pawn is close to your king now."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の持ち駒は金と銀です。歩が支える、危ないマスはどこですか？",
+              "en": "They hold a gold and a silver. Which square, guarded by the pawn, is dangerous?"
+            },
+            "squares": [
+              "8g"
+            ],
+            "done": {
+              "ja": "ここに金を打たれると、次の銀で詰みます。",
+              "en": "A gold here, then a silver, and you are checkmated."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*8h"
+          ],
+          "ask": {
+            "ja": "持ち駒の歩を一枚使って、そのマスを守ってください。",
+            "en": "Spend the pawn in your hand to guard that square."
+          },
+          "text": {
+            "ja": "歩一枚で、大事なマスを守れました。",
+            "en": "One pawn guards the square that matters."
+          }
+        },
+        {
+          "moves": [
+            "3d3e",
+            "S*4a"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は金を打つのをあきらめて、歩を進めました。龍がにらむ金を、銀でも狙ってください。取られないマスに打ちます。",
+              "en": "They gave up on the gold drop and pushed a pawn. Your dragon looks at their gold from the side. Drop your silver on a safe square and aim at it too."
+            }
+          },
+          "text": {
+            "ja": "王手ではありません。でも、次に金を取れば詰みです。",
+            "en": "This is not check. But if you take the gold next, it is checkmate."
+          }
+        },
+        {
+          "moves": [
+            "3e3f",
+            "8b3b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手はまた同じ歩を進めました。一手で詰ましてください。",
+              "en": "They pushed the same pawn again. Checkmate in one move."
+            }
+          },
+          "text": {
+            "ja": "詰みです。最後まで落とさずに勝ちました。覚えよう：攻めを消す、玉を守る、それから決める。",
+            "en": "Checkmate. You kept your lead to the end. Remember: stop their attack, guard your king, then finish."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "8b8a",
+            "G*8g",
+            "7h7i",
+            "S*8h"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "桂を取りました。その間に金と銀を続けて打たれて、詰みです。",
+            "en": "You took a knight. In the meantime they dropped the gold, then the silver. Checkmate."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "P*8g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "そのマスに先に歩を打つのも、よい守りです。",
+            "en": "Putting your pawn on the square itself is a good defense too."
+          }
+        }
+      ]
+    }
+  ]
+}
