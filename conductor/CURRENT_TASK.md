@@ -1,6 +1,6 @@
 # Current task: new strategies and lessons for any opening
 
-Status: **finished for 2026-12-25**, see "Open" below for what did not go in. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
+Status: **finished for 2026-12-25, both releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
 
 ## This round
 
@@ -19,10 +19,13 @@ Every package was written by one worker, searched position by position with the 
 
 Data files were split: `src/data/{strategies,matchups,courseSides,curriculum,tutorials}.ts`.
 
-Second release of the day: "Who is faster?" (`think-race`, six chapters, with its place on the path and a link from the sheet), questions in side lines reach the learner (`scripts/lessons/unit.ts` attaches them like those of the main line; 122 in 25 units), and `new-iijima-hikikaku` and `new-handicap-rook` have main lines of their own.
+Second release of the day: "Who is faster?" (`think-race`, six chapters, with its place on the path and a link from the sheet), questions in side lines reach the learner (`scripts/lessons/unit.ts` attaches them like those of the main line; 128), `new-iijima-hikikaku` and `new-handicap-rook` have main lines of their own, and with text at 200 percent on a phone the name plates no longer cover the board.
+
+Checked in the running app: all 128 side questions answered, 139 chapters of the 26 changed units played, both courses solved, a sheet quiz after a reload, the win chance after resigning, a small game opened in My games. At normal text size three screens are pixel for pixel as before.
 
 Open:
 
+- First picture at the plain start address: `src/boot/look.ts` picks the view by path, so `/` always reads the view kept for lessons (`study`). With a game open and "above" chosen in games only, the picture shows the seat view and the board then comes up from above. At `/play` it is right. Fix: at `/`, read the mode of the saved session (`spar` and `view` are games). Pictures: `.cache/swarm/r4/splash/`. Not fixed yet, waits for the owner.
 - `taifuri-iijima` chapter 3 still plays the published attack with the silver on 3g.
 - An opponent with the Pulled Bishop is only sound against Ranging Rook.
 - Nothing was tried on a real phone or with a screen reader.
@@ -46,7 +49,7 @@ How to search a package: `.cache/swarm/r4/evidence.zsh <unit or course id>...` (
 
 Not tested: real iPhone and Android phones (long press, home bar, graphics chips), a screen reader, music playing on a phone while a room sounds.
 
-Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt` (none at the moment).
+Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/audit/walk/side.mjs` (questions in side lines, which the other robots never enter), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt` (none at the moment).
 
 The Mac is the limit: 16 GB shared with other projects, one kernel panic on 2026-12-24 at 17:39 when the swap ran full. Builds, checks, engine jobs and lesson robots run on a rented 8-core machine, pictures of the 3D board on a second one with a Tesla T4 (`.cache/swarm/audit/browser` with `LOOK=real`); only editing happens here.
 
@@ -110,7 +113,7 @@ How the work is organised:
 
 ## Next action
 
-None for this round. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
+Ask the owner about the first picture at the start address (see Open). `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
 
 Done on 2026-12-24:
 

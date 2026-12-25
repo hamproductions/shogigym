@@ -76,4 +76,6 @@ Words: [words.md](words.md) has the one name for each castle, opening, tactic an
 - Play every chapter in a browser at 390 x 844 as well. An explanation must not be covered by the button bar before the end of a chapter.
 - Test a frozen copy of the project, not a checkout that others edit: hot reload loses the lesson state.
 - Restart the test browser every few chapters. One tab that loads the page again and again grew to 4 GB and more.
+- A walk along the main line never enters a side line. Open the lesson at the position itself (`joseki-practice:session:v2`, `lesson.courseId` and `lesson.moves`), answer the question there, and drop pieces from the stand by hand: "Show me the move" only draws the arrow.
+- A chapter can start with a square to tap before its question; a script has to finish that first.
 - Close-ups such as the last button of the last unit ("Back to the contents") and hand pieces on the turned board are where test scripts fail, not the app. Check by hand before reporting a defect.
