@@ -23,6 +23,7 @@ What cost the time, largest first: every optional file was downloaded for offlin
 - A picture is measured in lens lengths, not pixels (`src/rendering/stills.ts`), so one file fits every screen that uses the same eye. A change of `far`, `rise` or `look` in `VIEWS` needs new pictures; a change of `hold` or `at` does not.
 - `src/boot/look.ts` places it before any script of the app runs, then `RoomStill` keeps the same picture in the same place and counts taps on it. The live canvas first draws only the board over it and takes over once the room is whole, and the people too, for whom it waits at most twelve seconds more. Until then the camera stays where the picture was taken; what the player turned is made up for afterwards.
 - A game that is under way: `StillPieces` lays the ready piece pictures on the still with one perspective matrix (`planeMatrix`), at most 1.2 px from the live places.
+- The first view is from above (`FIRST_ANGLE` in `seatView.ts`), so most visits load one of the pictures from above. At the plain start address `look.ts` reads the mode of the saved session to know whether the view kept for games or the one kept for lessons counts.
 - No picture from the seat for a turned board or without characters: the live board comes first there. The view from above is the same picture turned by half a circle.
 - Check: `.cache/swarm/audit/seat/gap.sh` compares the first picture with the page's own. 0.0 px apart on `/play`, `/view`, `/tsume` and `/analyze` at 390 x 844 and 1440 x 900 on 2026-12-25.
 

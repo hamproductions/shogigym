@@ -23,9 +23,10 @@ Second release of the day: "Who is faster?" (`think-race`, six chapters, with it
 
 Checked in the running app: all 128 side questions answered, 139 chapters of the 26 changed units played, both courses solved, a sheet quiz after a reload, the win chance after resigning, a small game opened in My games. At normal text size three screens are pixel for pixel as before.
 
+Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson.
+
 Open:
 
-- First picture at the plain start address: `src/boot/look.ts` picks the view by path, so `/` always reads the view kept for lessons (`study`). With a game open and "above" chosen in games only, the picture shows the seat view and the board then comes up from above. At `/play` it is right. Fix: at `/`, read the mode of the saved session (`spar` and `view` are games). Pictures: `.cache/swarm/r4/splash/`. Not fixed yet, waits for the owner.
 - `taifuri-iijima` chapter 3 still plays the published attack with the silver on 3g.
 - An opponent with the Pulled Bishop is only sound against Ranging Rook.
 - Nothing was tried on a real phone or with a screen reader.
@@ -40,7 +41,7 @@ How to search a package: `.cache/swarm/r4/evidence.zsh <unit or course id>...` (
 4. **Rooms (done):** four, one per season, modelled in three.js code without any external modelling program (`src/rendering/rooms/`, `docs/rooms.md`): cherry pavilion `sakura` (spring), tatami room `traditional` (summer), farmhouse with hearth `momiji` (autumn), night room `casual` (winter). Picked by picture in the settings (`public/previews/rooms`). Mulberry stands, carved legs, real wood on board and night table (`board3d/furniture/`).
 5. **Players (done):** hands that pick up, carry and set down, taking back, promotion in the fingers; sitting postures (rest, thinking, hand at the chin, bow, chair), checked by numbers: hands and fingers never inside cloth. Open: in the night room White's fingertips touch the board edge for a moment when taking on 5b, and Black's hair dips up to 2.7 cm into the vest when reaching for the farthest row; hands rest 1.5 to 2.5 cm above the thighs. Resting hands and hair were measured frame by frame on a Mac: no more jumps (`touch.ts`, `springs.ts`).
 6. **Brush stroke (done):** black ink, brush letters, red seal for openings, castles, tactics and 王手 on every board (`src/app/stage/AnnounceBadge.tsx`).
-7. **In the room (done):** games open in the seat view with the opponent across, the room over the whole screen behind floating bars, no intro, ready still pictures as first picture, free camera without a mode; the seat is the first view everywhere a room is on. Room sound (`src/appearance/ambience/`) is off until switched on. On upright phones the board takes 78 % of the width in the floor rooms; board and both stands fill the screen.
+7. **In the room (done):** a seat view with the opponent across, the room over the whole screen behind floating bars, no intro, ready still pictures as first picture, free camera without a mode. The first view was the seat by mistake; since the third release of 2026-12-25 it is from above everywhere. Room sound (`src/appearance/ambience/`) is off until switched on. On upright phones the board takes 78 % of the width in the floor rooms; board and both stands fill the screen.
 8. **Pieces (done):** five clear grains cut from one block, five finishes, larger lettering; first 3D board 3.0 s instead of 3.6 s and 5.7 MB of piece textures instead of 27.8 MB on the same machine.
 9. **Marks and bars (done):** no one-sided coloured line on rounded boxes, even margins in all bars, new name plates.
 10. **Split (done, reviewed):** `Application.tsx` into `src/app/shell/`, `settings.ts` into `src/appearance/settings/`.
@@ -113,7 +114,7 @@ How the work is organised:
 
 ## Next action
 
-Ask the owner about the first picture at the start address (see Open). `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
+None. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
 
 Done on 2026-12-24:
 
