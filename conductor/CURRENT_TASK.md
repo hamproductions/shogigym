@@ -1,8 +1,35 @@
-# Current task: audit of the whole app, then fix and improve it
+# Current task: new strategies and lessons for any opening
 
-Status: **both releases of this round are out** (first: abe26c8) (started 2026-12-24 15:07). Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`. The owner's old checkout `~/code/joseki-practice` stays untouched. The first swarm (2026-12-23 and 24, ten releases) is finished; its results are described below under State.
+Status: **finished for 2026-12-25**, see "Open" below for what did not go in. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
 
 ## This round
+
+Every package was written by one worker, searched position by position with the engine, then read, replayed and corrected by another one. Brief for writers: `.cache/swarm/BRIEF-round4.md`, for reviewers: `.cache/swarm/BRIEF-review.md`. Notes: `.cache/swarm/r4/<name>/`, engine results: `.cache/swarm/r4/engine/<unit or course>.md`.
+
+| Part | Content |
+| --- | --- |
+| New strategies (13), lesson and course each | Right Fourth File and Gangi as own weapons, Sleeve Rook, Murata System, Sakata Opposing Rook, Yoryu Fourth File Rook, Third File Rook on move two, Iijima Pulled Bishop, Crab-Crab Silver, Bishop-Head Pawn, handicaps rook, bishop, lance |
+| Ideas for any opening (10 units) | their threat, three moves, sleeping piece, one more attacker, trades, calm defense, winning when ahead, fighting when behind, king into the enemy camp, famous proverbs |
+| Whole games in five stops (4 units) | `game-bougin`, `game-shiken`, `game-nakabisha`, `game-migishiken` |
+| Cheat sheets (11) and flow charts (2) | High, Gold and Left Mino, Ranging Rook Anaguma; seven sheets for the ideas; charts `sodebisha`, `murata` |
+| Older courses | all 69 replies that showed a general question have their own now (41 courses) |
+| Path and menus | stage `think` with Turtle, pages for Sleeve Rook and Murata System, eight new openings for the opponents, rook, bishop and lance in the handicap ladder (`extra` steps: the game of the day never waits for them) |
+| Practice | "Switch seats": punish the mistake you know (`src/features/switch-seats/`, data by `scripts/build-switch-seats.ts`, not part of `bun run lessons`) |
+| App | recall round survives a reload, result of the game in the win chance, 200 percent text on phones, own rules in My games |
+
+Data files were split: `src/data/{strategies,matchups,courseSides,curriculum,tutorials}.ts`.
+
+Open:
+
+- "Who is faster?" (`think-race`) was not written; notes in `.cache/swarm/r4/think-race/`.
+- Questions in side lines (`variations[].steps[].ask`) never reach the learner: `scripts/lessons/unit.ts` attaches questions to the main line only. 112 of them in 24 units.
+- The main lines of `new-iijima-hikikaku` (moves 24 to 33) and `new-handicap-rook` (11 moves) follow a published line, which their `source` names. Other main lines are proposed in the review reports.
+- An opponent with the Pulled Bishop is only sound against Ranging Rook.
+- Nothing was tried on a real phone or with a screen reader.
+
+How to search a package: `.cache/swarm/r4/evidence.zsh <unit or course id>...` (every position, four best moves, flags), single positions: `.cache/swarm/r4/positions.mjs`. Machines: engine jobs, type checks and robots run on a rented machine (`.cache/swarm/slot`, `.cache/swarm/heavy`, `.cache/swarm/colab/setup.zsh 3`); the queue never falls back to this Mac, and `.cache/swarm/colab/reconnect.pl` opens a broken tunnel again. Workers on the work account may not use scripts that open ssh: they get the engine results as files.
+
+## Earlier on 2026-12-24 and 25: audit of the whole app, both releases out
 
 1. **Audit (done):** 23 auditors, one part each: order of learning, mates, tactics, coach, opponents, sheets and charts, replies outside the joseki, English, Japanese, state bugs, engine and board bugs, ideas; first phone session, week two, games, one strategy, practice, own games, access, design; speed and memory, first session on a computer, menus and settings. 236 findings and ideas. List: `node .cache/swarm/audit/merge.mjs`.
 2. **Fix and improve (done):** 21 parts with one owner each, then used in the running app by someone who did not write them (192 more defects), then closed by the owner. Tasks and reports: `.cache/swarm/audit/fix/<part>.{task.md,more.md,json}`; every report lists what stays open.

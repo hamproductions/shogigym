@@ -113,44 +113,54 @@ One name for one thing, in every lesson, course, chart, sheet and button. `node 
 
 ## Openings
 
-| Japanese       | Reading                  | English                          | In plain words                                       | Not                                                                  |
-| -------------- | ------------------------ | -------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------- |
-| 居飛車         | いびしゃ                 | Static Rook                      | the rook stays on its starting file                  | Ibisha                                                               |
-| 振り飛車       | ふりびしゃ               | Ranging Rook                     | the rook moves to the left before the fight          | Furibisha, Swinging Rook                                             |
-| 四間飛車       | しけんびしゃ             | Fourth File Rook                 | the rook goes to the fourth file from the left       | Shiken-?bisha, Fourth-File Rook                                      |
-| 三間飛車       | さんけんびしゃ           | Third File Rook                  | the rook goes to the third file from the left        | Sanken-?bisha, Third-File Rook                                       |
-| 中飛車         | なかびしゃ               | Central Rook                     | the rook goes to the middle file                     | Naka-?bisha                                                          |
-| 向かい飛車     | むかいびしゃ             | Opposing Rook                    | the rook faces the other rook                        | 向飛車, Mukai-?bisha                                                 |
-| 右四間飛車     | みぎしけんびしゃ         | Right Fourth File Rook           | the rook goes to file 4 and attacks there            | Right-Hand Fourth                                                    |
-| 相振り飛車     | あいふりびしゃ           | Double Ranging Rook              | both players swing the rook                          |                                                                      |
-| 石田流         | いしだりゅう             | Ishida                           | the rook floats right behind its pawn                | Ishida[- ][Ss]tyle                                                   |
-| 石田流本組み   | いしだりゅうほんぐみ     | Full Ishida                      | the Ishida with knight and bishop in place           | Honkumi                                                              |
-| 早石田         | はやいしだ               | Quick Ishida                     | the Ishida that attacks before castling              | Haya-?Ishida, Early Ishida                                           |
-| 棒銀           | ぼうぎん                 | Climbing Silver                  | the right silver marches up before the rook          | Bougin, Bogin                                                        |
-| 棒金           | ぼうきん                 | Climbing Gold                    | a gold marches up before the rook                    |                                                                      |
-| 早繰り銀       | はやくりぎん             | Rapid Silver                     | the silver hurries out to 4f                         | Rapid Advancing Silver, Fast Silver                                  |
-| 腰掛け銀       | こしかけぎん             | Reclining Silver                 | the silver sits in the middle on 5f                  | Koshikake, seated silver                                             |
-| 超速           | ちょうそく               | Super-fast Silver                | the right silver runs at the Gokigen center          | Super Rapid, Superfast, Chou?-?soku, rapid silver rush, Rapid silver |
-| 角換わり       | かくがわり               | Bishop Exchange                  | both sides trade bishops early                       | Kaku-?gawari                                                         |
-| 一手損角換わり | いってぞんかくがわり     | Tempo-loss Bishop Exchange       | Gote trades bishops early and loses one move         | One-move-late, Tempo-Loss                                            |
-| 角交換四間飛車 | かくこうかんしけんびしゃ | Bishop-Exchange Fourth File Rook | swing the rook and trade bishops yourself            |                                                                      |
-| 相掛かり       | あいがかり               | Double Wing Attack               | both push the pawn before the rook                   | Aigakari                                                             |
-| 横歩取り       | よこふどり               | Side Pawn Capture                | the rook takes the pawn beside it                    | Side Pawn Picker                                                     |
-| 相横歩取り     | あいよこふどり           | Double Side Pawn                 | both rooks take a side pawn                          | Mutual Side Pawn                                                     |
-| 青野流         | あおのりゅう             | Aono style                       | the rook stays forward and the knight attacks        | Aono Style                                                           |
-| 勇気流         | ゆうきりゅう             | Yuuki style                      | the king guards the gold, then the knight attacks    | Yūki                                                                 |
-| 雀刺し         | すずめざし               | Sparrow Attack                   | four pieces aim at one edge square                   | Sparrow Strike                                                       |
-| 藤井システム   | ふじいシステム           | Fujii System                     | attack the corner before you castle                  |                                                                      |
-| ゴキゲン中飛車 | ゴキゲンなかびしゃ       | Gokigen Central Rook             | Central Rook with the bishop line open               | Cheerful Central                                                     |
-| 早仕掛け       | はやじかけ               | early attack                     | a pawn strikes before the castles are done           |                                                                      |
-| 鳥刺し         | とりさし                 | Bird Catcher                     | the bishop drops back, the left silver comes forward | Tori-?sashi                                                          |
-| 嬉野流         | うれしのりゅう           | Ureshino style                   | silver first, then the bishop drops back             | Ureshino-ryu, Ureshino Style                                         |
-| ポンポン桂     | ポンポンけい             | Pon-pon Knight                   | the right knight jumps forward twice, early          |                                                                      |
-| 鬼殺し         | おにごろし               | Oni-goroshi                      | an early knight jump that sets a trap                | Demon Slayer                                                         |
-| 筋違い角       | すじちがいかく           | Wrong-diagonal Bishop            | a bishop on diagonals it normally never reaches      | Off-diagonal, Wrong-Diagonal                                         |
-| アヒル戦法     | アヒルせんぽう           | Duck opening                     | an odd-looking set-up with a low, wide castle        |                                                                      |
-| 立石流         | たていしりゅう           | Tateishi style                   | the rook floats up and slides to the side            | Tateishi-ryu                                                         |
-| 駒落ち         | こまおち                 | handicap game                    | the stronger player starts with fewer pieces         |                                                                      |
+| Japanese         | Reading                  | English                          | In plain words                                              | Not                                                                  |
+| ---------------- | ------------------------ | -------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------- |
+| 居飛車           | いびしゃ                 | Static Rook                      | the rook stays on its starting file                         | Ibisha                                                               |
+| 振り飛車         | ふりびしゃ               | Ranging Rook                     | the rook moves to the left before the fight                 | Furibisha, Swinging Rook                                             |
+| 四間飛車         | しけんびしゃ             | Fourth File Rook                 | the rook goes to the fourth file from the left              | Shiken-?bisha, Fourth-File Rook                                      |
+| 三間飛車         | さんけんびしゃ           | Third File Rook                  | the rook goes to the third file from the left               | Sanken-?bisha, Third-File Rook                                       |
+| 中飛車           | なかびしゃ               | Central Rook                     | the rook goes to the middle file                            | Naka-?bisha                                                          |
+| 向かい飛車       | むかいびしゃ             | Opposing Rook                    | the rook faces the other rook                               | 向飛車, Mukai-?bisha                                                 |
+| 右四間飛車       | みぎしけんびしゃ         | Right Fourth File Rook           | the rook goes to file 4 and attacks there                   | Right-Hand Fourth                                                    |
+| 相振り飛車       | あいふりびしゃ           | Double Ranging Rook              | both players swing the rook                                 |                                                                      |
+| 石田流           | いしだりゅう             | Ishida                           | the rook floats right behind its pawn                       | Ishida[- ][Ss]tyle                                                   |
+| 石田流本組み     | いしだりゅうほんぐみ     | Full Ishida                      | the Ishida with knight and bishop in place                  | Honkumi                                                              |
+| 早石田           | はやいしだ               | Quick Ishida                     | the Ishida that attacks before castling                     | Haya-?Ishida, Early Ishida                                           |
+| 棒銀             | ぼうぎん                 | Climbing Silver                  | the right silver marches up before the rook                 | Bougin, Bogin                                                        |
+| 棒金             | ぼうきん                 | Climbing Gold                    | a gold marches up before the rook                           |                                                                      |
+| 早繰り銀         | はやくりぎん             | Rapid Silver                     | the silver hurries out to 4f                                | Rapid Advancing Silver, Fast Silver                                  |
+| 腰掛け銀         | こしかけぎん             | Reclining Silver                 | the silver sits in the middle on 5f                         | Koshikake, seated silver                                             |
+| 超速             | ちょうそく               | Super-fast Silver                | the right silver runs at the Gokigen center                 | Super Rapid, Superfast, Chou?-?soku, rapid silver rush, Rapid silver |
+| 角換わり         | かくがわり               | Bishop Exchange                  | both sides trade bishops early                              | Kaku-?gawari                                                         |
+| 一手損角換わり   | いってぞんかくがわり     | Tempo-loss Bishop Exchange       | Gote trades bishops early and loses one move                | One-move-late, Tempo-Loss                                            |
+| 角交換四間飛車   | かくこうかんしけんびしゃ | Bishop-Exchange Fourth File Rook | swing the rook and trade bishops yourself                   |                                                                      |
+| 相掛かり         | あいがかり               | Double Wing Attack               | both push the pawn before the rook                          | Aigakari                                                             |
+| 横歩取り         | よこふどり               | Side Pawn Capture                | the rook takes the pawn beside it                           | Side Pawn Picker                                                     |
+| 相横歩取り       | あいよこふどり           | Double Side Pawn                 | both rooks take a side pawn                                 | Mutual Side Pawn                                                     |
+| 青野流           | あおのりゅう             | Aono style                       | the rook stays forward and the knight attacks               | Aono Style                                                           |
+| 勇気流           | ゆうきりゅう             | Yuuki style                      | the king guards the gold, then the knight attacks           | Yūki                                                                 |
+| 雀刺し           | すずめざし               | Sparrow Attack                   | four pieces aim at one edge square                          | Sparrow Strike                                                       |
+| 藤井システム     | ふじいシステム           | Fujii System                     | attack the corner before you castle                         |                                                                      |
+| ゴキゲン中飛車   | ゴキゲンなかびしゃ       | Gokigen Central Rook             | Central Rook with the bishop line open                      | Cheerful Central                                                     |
+| 早仕掛け         | はやじかけ               | early attack                     | a pawn strikes before the castles are done                  |                                                                      |
+| 鳥刺し           | とりさし                 | Bird Catcher                     | the bishop drops back, the left silver comes forward        | Tori-?sashi                                                          |
+| 嬉野流           | うれしのりゅう           | Ureshino style                   | silver first, then the bishop drops back                    | Ureshino-ryu, Ureshino Style                                         |
+| ポンポン桂       | ポンポンけい             | Pon-pon Knight                   | the right knight jumps forward twice, early                 |                                                                      |
+| 鬼殺し           | おにごろし               | Oni-goroshi                      | an early knight jump that sets a trap                       | Demon Slayer                                                         |
+| 筋違い角         | すじちがいかく           | Wrong-diagonal Bishop            | a bishop on diagonals it normally never reaches             | Off-diagonal, Wrong-Diagonal                                         |
+| アヒル戦法       | アヒルせんぽう           | Duck opening                     | an odd-looking set-up with a low, wide castle               |                                                                      |
+| 立石流           | たていしりゅう           | Tateishi style                   | the rook floats up and slides to the side                   | Tateishi-ryu                                                         |
+| 駒落ち           | こまおち                 | handicap game                    | the stronger player starts with fewer pieces                |                                                                      |
+| 袖飛車           | そでびしゃ               | Sleeve Rook                      | the rook goes to file 3 and attacks there                   | Sode-?bisha                                                          |
+| 村田システム     | むらたシステム           | Murata System                    | the bishop line stays closed until their bishop steps aside |                                                                      |
+| カニカニ銀       | カニカニぎん             | Crab-Crab Silver                 | both silvers march through the middle                       | Kani-?kani                                                           |
+| 引き角           | ひきかく                 | Pulled Bishop                    | the bishop drops back and works on its other diagonal       | Hiki-?kaku                                                           |
+| 耀龍四間飛車     | ようりゅうしけんびしゃ   | Yoryu Fourth File Rook           | the king stops early and the golds stay low                 | Yōryū, Youryuu                                                       |
+| 阪田流向かい飛車 | さかたりゅうむかいびしゃ | Sakata-style Opposing Rook       | gold and rook push the second-file pawn back                |                                                                      |
+| 角頭歩戦法       | かくとうふせんぽう       | Bishop-Head Pawn                 | the pawn before the own bishop moves on move three          |                                                                      |
+| 飛車落ち         | ひしゃおち               | rook handicap                    | the stronger player starts without the rook                 |                                                                      |
+| 角落ち           | かくおち                 | bishop handicap                  | the stronger player starts without the bishop               |                                                                      |
+| 香落ち           | きょうおち               | lance handicap                   | the stronger player starts without the left lance           |                                                                      |
 
 ## Words of the app
 

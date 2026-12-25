@@ -45,6 +45,14 @@ In `data/plans`, `look` names the squares of the sign (`"camp"` shows the whole 
 
 `data/is-it-mate.json` names the positions as a start (an id of `tsume-first.json` or a SFEN) and the checking move; `bun scripts/build-is-it-mate.ts` (part of `bun run lessons`) replays them, adds positions from real games and stops when a mate only holds because the hand is empty or when more than two moves save the king. The answer is always computed from the rules in the app.
 
+## A whole game in five stops
+
+`game-bougin`, `game-shiken`, `game-nakabisha` and `game-migishiken` are one game each: chapter 1 starts from the start position, every other chapter has `kind: "position"` and starts with the exact SFEN on which the one before ended. The stops are the finished castle, the first strike, the first piece won, the king in the open and mate. Every deciding mistake of the opponent is named together with what they should have done, and each chapter makes sense when it is opened alone.
+
+## Switch seats
+
+`scripts/build-switch-seats.ts` takes shown mistakes from the finished units, keeps those with one clear punishment and writes `src/data/switch-seats.json`. It needs the engine and is not part of `bun run lessons`. Run it again after changing the shown mistakes of a unit.
+
 ## Mistakes that passed every automatic check
 
 A second person has to read each unit and course twice: once as the learner in both languages, once as the expert who replays the claims. The readers found these again and again:
@@ -57,6 +65,9 @@ A second person has to read each unit and course twice: once as the learner in b
 - A mate that only holds because the opponent's hand is empty. Say so inside the chapter; the intro is not visible there.
 - "Protected", "only", "cannot move", "free", "every reply is mate": replay each one.
 - Left and right swapped in courses the learner plays as Gote.
+- The same trick in most chapters of a unit, so the learner repeats it without thinking.
+- An answer that is only right in a short search. Below about 80 points at one second the order of two moves means nothing; search doubtful positions for five seconds.
+- `ask` on a step inside a variation: it is never shown, because `scripts/lessons/unit.ts` attaches questions to the main line only.
 
 Words: [words.md](words.md) has the one name for each castle, opening, tactic and term, with its reading and the forms not to use. `node scripts/check-words.mjs` finds those forms in all texts. In the rules units the learner is asked with 〜しよう, everywhere else with 〜してください, never both in one chapter.
 
