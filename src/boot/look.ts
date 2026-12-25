@@ -2,7 +2,7 @@ import { hasReadyPieces, showsLines } from '@/appearance/defaultLook'
 import { NARROW, flatGeometry, framing, plainTable, standsFor } from '@/rendering/board3d/framing'
 import { LOOK, START_VIEW } from '@/rendering/lookFiles'
 import { isRoom, type Room } from '@/appearance/rooms'
-import { abovePose, seatKind, seatPose } from '@/rendering/board3d/seatView'
+import { FIRST_ANGLE, abovePose, seatKind, seatPose } from '@/rendering/board3d/seatView'
 import { aboveStill, boardRegion, placeStill, stillFile, stillRegion, turned } from '@/rendering/stills'
 import { FLAT_SCREEN, PHONE_SCREEN, SHORT_SCREEN, TOUCH_SCREEN } from '@/utils/screens'
 import { BOOT_ID, BOOT_KEY, screenKey, type BootRecord } from './record'
@@ -22,6 +22,8 @@ const PHONE_BARS: Record<string, [top: number, bottom: number]> = {
   '/tesuji': [82, 207.5],
 }
 const WITH_EVAL_BAR = ['/play', '/view', '/analyze']
+const GAMES = ['/play', '/view']
+const STUDY_MODES = ['lesson', 'analyze', 'tsume', 'drill']
 const EVAL_BAR = 22
 const FIRST = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
 const FLOATING = 'border:0;border-radius:16px'
@@ -113,7 +115,8 @@ function draw() {
   const here = path.replace(/\/$/, '')
   const first = !localStorage.getItem('joseki-practice:level:v1')
   const room = isRoom(environment) ? environment : null
-  const game = here === '/play' || here === '/view' ? here : undefined
+  const { mode, spar } = read('joseki-practice:session:v2')
+  const place = GAMES.includes(here) || (!here && !STUDY_MODES.includes(mode)) ? 'games' : 'study'
   const { rail, panel, nav, box: guess, band } = shell(here, WITH_EVAL_BAR.includes(here) || (first && !here))
   const part = (name: string, style: string) => `<div class="${name}" style="${style}"></div>`
   const frame =
@@ -121,14 +124,13 @@ function draw() {
     (panel ? part(__BOOT_CLASSES__.panel, room ? `right:8px;top:8px;bottom:8px;width:${panel - 8}px;${FLOATING}` : `width:${panel}px`) : '') +
     (nav ? part(__BOOT_CLASSES__.nav, room ? `left:6px;right:6px;bottom:6px;height:${nav - 6}px;${FLOATING}` : `height:${nav}px`) : '')
   const flat = environment === 'flat'
-  const angle = room ? (read('joseki-practice:angle:v1')[game ? 'games' : 'study'] ?? 'seat') : 'above'
+  const angle = room ? (read('joseki-practice:angle:v1')[place] ?? FIRST_ANGLE) : 'above'
   if (!(flat || room) || angle === 'tilted' || (flat && !hasReadyPieces(settings))) {
     target.innerHTML = frame
     return
   }
   const saved: Partial<BootRecord> = read(BOOT_KEY)
   const known = saved.screen === screenKey() && (!here || saved.path === here) ? saved.box : null
-  const { spar } = read('joseki-practice:session:v2')
   const fresh = here === '/play' && (!spar || (!spar.moves?.length && (!spar.start || spar.start === FIRST)))
   const flipped = saved.turned === true && saved.path === here
   const start = fresh || (first && !here) || (saved.start === true && saved.path === here)

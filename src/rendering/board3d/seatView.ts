@@ -2,6 +2,8 @@ import { SQ_D, STRIP_GAP } from './framing'
 
 export type Angle = 'seat' | 'tilted' | 'above'
 
+export const FIRST_ANGLE: Angle = 'above'
+
 /** The board's own place, and the free room above and below it up to the next bar. */
 export type StageSize = { w: number; h: number; above: number; below: number }
 

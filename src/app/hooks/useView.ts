@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { isRoom } from '@/appearance/rooms'
 import { useSettings } from '@/appearance/settings'
 import type { Mode } from '@/app/types'
-import type { Angle } from '@/rendering/board3d/pose'
+import { FIRST_ANGLE, type Angle } from '@/rendering/board3d/seatView'
 import { savedRecord } from '@/utils/saved'
 import { useLatest } from './useLatest'
 
@@ -11,7 +11,6 @@ type Place = 'games' | 'study'
 const KEY = 'joseki-practice:angle:v1'
 const ANGLES: Angle[] = ['seat', 'tilted', 'above']
 const OUTSIDE: Angle[] = ['tilted']
-const DEFAULTS: Record<Place, Angle> = { games: 'seat', study: 'seat' }
 
 function rememberedAngles(): Partial<Record<Place, Angle>> {
   const saved = savedRecord<Partial<Record<Place, Angle>>>(KEY)
@@ -29,7 +28,7 @@ export function useView(mode?: Mode) {
   const flatView = environment === 'flat' || environment === 'diagram' || environment === 'broadcast'
   const place: Place = mode === 'spar' || mode === 'view' ? 'games' : 'study'
   const offered = isRoom(environment) ? ANGLES : OUTSIDE
-  const wanted = angles[place] ?? (isRoom(environment) ? DEFAULTS[place] : 'tilted')
+  const wanted = angles[place] ?? (isRoom(environment) ? FIRST_ANGLE : 'tilted')
   const angle: Angle = flatView ? 'above' : offered.includes(wanted) ? wanted : 'tilted'
   const turnable = !flatView && !!mode && offered.length > 1
   const now = useLatest({ angle, offered, place, angles })
