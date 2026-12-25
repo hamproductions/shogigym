@@ -96,7 +96,7 @@ export const BoardScene = styled('div', {
     },
     '.app-shell[data-room] &': { overflow: 'visible', boxShadow: 'none', _after: { position: 'fixed', zIndex: '-1', borderRadius: '0' } },
     _compact: {
-      '--band': '36px',
+      '--band': '2.25rem',
       py: 'var(--band)',
       borderRadius: '0',
       boxShadow: 'none',

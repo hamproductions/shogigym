@@ -30,6 +30,7 @@ const Row = styled('div', {
         maxW: '240px',
         m: '0',
       },
+      '&[data-in-heading] [data-part=item]': { minW: '0', px: 'min({spacing.2}, 8px)', fontSize: 'min({fontSizes.sm}, max(13px, 3.9vw))' },
       '[data-sheet-up] > &': { display: 'none' },
     },
   },
