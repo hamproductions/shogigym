@@ -317,9 +317,11 @@ export default {
                     slip: [2],
                     moves: '3c7g+ 8i7g 8b8f 8g8f',
                     asks: {
+                      1: '角を取られました。８筋を守っている駒は動かさずに取り返してください。',
                       3: '守りの角がいなくなり、飛車が飛び込んできました。この筋を守る駒は、もう残っていませんか？',
                     },
                     asksEn: {
+                      1: 'Your bishop was taken. Take back without moving the piece that guards the eighth file.',
                       3: 'The guarding bishop is gone, and the rook has jumped in. Does anything still protect this file?',
                     },
                     notes: {

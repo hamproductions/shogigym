@@ -704,11 +704,13 @@ export default {
               9: '▲7五角 attacks the rook on 8f and, in the other direction, looks at a promotion on 5c.',
             },
             asks: {
+              1: '歩がぶつかりました。攻め返す前に、角のすぐ前へ踏み込まれないように応じてください。',
               3: '後手の飛車が角に当たっています。でも、後手の角の頭には守りがいません。攻め合いで勝てる場所を探してください。',
               5: '後手の角の前が空きました。大きな駒を逃がさない、小さな一手を見つけてください。',
               9: '角を手に入れました。飛車に当てながら、敵陣への成り込みも狙える場所へ打ってください。',
             },
             asksEn: {
+              1: 'The pawns have met. Before you strike back, keep Gote from breaking in right in front of your bishop.',
               3: 'Gote’s rook attacks your bishop, but nothing guards the square in front of Gote’s bishop. Find the side where you win the race.',
               5: 'The square in front of Gote’s bishop is empty. Find the small move that traps the big piece.',
               9: 'You have a bishop in hand. Drop it where it attacks the rook and also threatens to promote.',

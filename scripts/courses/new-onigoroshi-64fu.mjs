@@ -287,10 +287,12 @@ export default {
               9: '△6五歩 fills the knight’s landing square with Gote’s own pawn.',
             },
             asks: {
+              1: '先手は６筋に力を集めています。あなたの飛車は動かさず、守りの駒をもう一枚その筋に並べてください。',
               5: '歩を取ると相手の駒が出てきます。取らずに、ぶつかった筋へ味方を増やしてください。',
               9: '手に入れた歩を使います。桂がずっと狙っていたマスをどうすれば使えなくできますか？',
             },
             asksEn: {
+              1: 'Sente is gathering force on the sixth file. Leave your rook at home and line up one more guard on that file.',
               5: 'Taking the pawn would help their pieces forward. Leave it and add a friend to the file where the pawns met.',
               9: 'Use the pawn you just won. How can you take away the square the knight has wanted all along?',
             },
@@ -329,8 +331,14 @@ export default {
               10: '▲5五角 attacks the rook on 8b and the knight on 3c.',
               11: '△3二銀 protects the knight on 3c. The silver on 7a already guards the rook, so taking it costs Sente the bishop.',
             },
-            asks: { 3: '飛車の前の歩が次に交換を狙っています。来るマスを角で守ってください。' },
-            asksEn: { 3: 'The pawn in front of the rook wants to trade next. Use your bishop to guard the square it will reach.' },
+            asks: {
+              1: '早く跳んだ桂は、後ろへは戻れません。その桂を正面から攻める準備をしてください。',
+              3: '飛車の前の歩が次に交換を狙っています。来るマスを角で守ってください。',
+            },
+            asksEn: {
+              1: 'The knight jumped early and cannot go back. Prepare to attack it from the front.',
+              3: 'The pawn in front of the rook wants to trade next. Use your bishop to guard the square it will reach.',
+            },
             comment: '後手は桂を一枚得したままです。角の線は残っているので、次に相手の角が動いたら必ず行き先を確かめ、歩で追い返します。',
             commentEn: 'Gote is still a knight ahead. The bishop’s diagonals are open, so check its targets each time it moves and push it back with pawns.',
           },

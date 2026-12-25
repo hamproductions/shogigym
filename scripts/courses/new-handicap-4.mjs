@@ -192,6 +192,12 @@ export default {
               3: '▲同歩 takes. Even if Gote takes back, rook and bishop both bear on that square.',
               4: '△同銀 takes back, but nothing guards the silver that stepped out.',
             },
+            asks: {
+              1: '相手は守りを固めただけです。飛車のいる筋で、あなたの場所を一歩広げてください。',
+            },
+            asksEn: {
+              1: 'They only firmed up their defense. Gain one more step of space on the file where your rook stands.',
+            },
             branches: [
               {
                 kind: 'main',
@@ -251,8 +257,14 @@ export default {
           6: '△6四歩 waits.',
           7: '▲1五歩. Gote has no lance, so the edge is weak as well.',
         },
-        asks: { 3: '前へ出てきた銀は良い目標です。いちばん安い駒で追ってください。' },
-        asksEn: { 3: 'A silver that came forward is a good target. Chase it with your cheapest piece.' },
+        asks: {
+          1: '銀が角の道を止めに出てきました。その銀を歩で追う前に、同じ筋へ強い駒を回してください。',
+          3: '前へ出てきた銀は良い目標です。いちばん安い駒で追ってください。',
+        },
+        asksEn: {
+          1: 'A silver came out to block your bishop. Before you chase it with a pawn, bring a strong piece to that file.',
+          3: 'A silver that came forward is a good target. Chase it with your cheapest piece.',
+        },
         comment: '上手の銀は往復しただけで、先手は４五まで歩を進められました。次は▲１四歩と▲４四歩を組み合わせ、二か所から攻めます。',
         commentEn: 'Gote’s silver went out and back while your pawn reached 4e. Next, combine ▲1四歩 with ▲4四歩 and attack in two places.',
       },

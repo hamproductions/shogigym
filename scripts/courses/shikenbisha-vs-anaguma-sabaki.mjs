@@ -351,10 +351,12 @@ export default {
               5: '▲7七角 comes back and blocks the line. Even if bishops are traded, Sente stays a rook ahead.',
             },
             asks: {
+              1: 'ぶつかったマスには、あなたの駒が二枚利いています。飛車が続いて来たときのために、強いほうを残して応じてください。',
               3: '後手の飛車が前へ出てきました。その場所に利いている駒はありませんか？',
               5: '歩を取った駒が、左の隅を狙っています。道をふさぎながら交換を迫る手はどれですか？',
             },
             asksEn: {
+              1: 'Two of your pieces cover the square where the pawns met. Answer, and keep the stronger one ready in case the rook follows.',
               3: 'Gote’s rook has come forward. Does one of your pieces cover the square it stands on?',
               5: 'Gote’s last move aims at your left corner. Which move blocks the line and offers a trade?',
             },

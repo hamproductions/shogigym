@@ -196,6 +196,12 @@ export default {
           1: '△同銀 recaptures. The silver has no protector yet.',
           2: '▲5五角 attacks the silver on 2b and also looks at 7c.',
         },
+        asks: {
+          1: '先手は次に両取りを狙っています。その心配は後にして、まず取られた分を取り返してください。',
+        },
+        asksEn: {
+          1: 'Sente has a fork in mind next. Deal with that later, and first win back what you just lost.',
+        },
         branches: [
           {
             kind: 'main',
@@ -251,6 +257,12 @@ export default {
           0: '▲4八玉 castles first instead of rushing.',
           1: '△4二玉 moves Gote’s king as well.',
           2: '▲3八玉. The push on the seventh file may come next.',
+        },
+        asks: {
+          1: '先手は玉を安全な側へ移し始めました。あなたも同じことを、７筋から離れる向きでしてください。',
+        },
+        asksEn: {
+          1: 'Sente has started moving the king to safety. Do the same, in the direction away from the seventh file.',
         },
         branches: [
           {

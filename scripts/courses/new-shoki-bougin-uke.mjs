@@ -216,8 +216,14 @@ export default {
               6: '▲3七銀 retreats.',
               7: '△3五飛 steps back out of the silver’s reach.',
             },
-            asks: { 5: '追われた駒が動けるのは、縦だけではありません。逃げながら得をする道を探してください。' },
-            asksEn: { 5: 'The piece being chased can do more than go up and down. Find the road that lets it escape with a profit.' },
+            asks: {
+              1: '角を捕まえる狙いは受けられました。それでも、飛車が前へ出る道は開けられます。どう始めますか？',
+              5: '追われた駒が動けるのは、縦だけではありません。逃げながら得をする道を探してください。',
+            },
+            asksEn: {
+              1: 'Sente has guarded against losing the bishop. You can still open a road for your rook. How do you start?',
+              5: 'The piece being chased can do more than go up and down. Find the road that lets it escape with a profit.',
+            },
             comment: '後手は歩を一枚得し、銀は３七まで下がりました。攻めが止まったので、次は玉を囲って飛車を８筋へ戻します。',
             commentEn: 'Gote has won a pawn and the silver is back on 3g. With the attack over, castle next and bring the rook back to the eighth file.',
           },
@@ -285,8 +291,14 @@ export default {
           4: '▲2四飛 rushes in, but',
           5: '△同角 takes the rook too. The bishop on 3c was watching this square from the start.',
         },
-        asks: { 3: '出てきた銀の後ろに味方はいますか？いなければ、一番安い駒で取ってください。' },
-        asksEn: { 3: 'Does anything protect the silver that just stepped out? If not, take it with your cheapest piece.' },
+        asks: {
+          1: '取れる駒は二枚あります。安いほうで取り、もう一枚にはそのマスを見張らせてください。',
+          3: '出てきた銀の後ろに味方はいますか？いなければ、一番安い駒で取ってください。',
+        },
+        asksEn: {
+          1: 'Two of your pieces can take. Use the cheaper one and let the other keep watching the square.',
+          3: 'Does anything protect the silver that just stepped out? If not, take it with your cheapest piece.',
+        },
         comment: '銀と飛車を続けて得しました。攻めの数が足りないまま突っ込むとこうなります。次は玉を囲ってから飛車を打ち込みます。',
         commentEn:
           'Gote has won a silver and a rook. This is what happens to an attack without enough pieces. Castle first, then drop the rook into Sente’s camp.',

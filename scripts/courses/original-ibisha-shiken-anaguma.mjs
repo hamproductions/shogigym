@@ -222,10 +222,12 @@ export default {
                   7: '▲2一飛成 enters the corner the knight left and makes a dragon.',
                 },
                 asks: {
+                  1: '角どうしが向かい合いました。あなたの玉は隅にいるので、交換は歓迎です。自分から仕掛けてください。',
                   3: '角の交換で、２筋を守る駒が減りました。右側の大駒を使うために、最初にどう突きますか？',
                   7: '一つ奥の守りは固められました。桂が跳ねた跡を見てください。どこまで進めますか？',
                 },
                 asksEn: {
+                  1: 'The bishops face each other. Your king sits in the corner, so a trade suits you. Start it yourself.',
                   3: 'The bishop trade removed a guard from the second file. What push brings your right-side big piece to life?',
                   7: 'The nearest square is guarded. Look at the spot the knight left behind. How far can you go?',
                 },

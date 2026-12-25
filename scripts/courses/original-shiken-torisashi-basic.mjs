@@ -249,6 +249,12 @@ export default {
           1: '△同歩 takes. Otherwise the pawn pushes even deeper.',
           2: '▲同飛. The rook is on the front line and wants to promote on 2c next.',
         },
+        asks: {
+          1: '歩がぶつかりました。あなたの角のすぐ前まで入り込まれないように応じてください。',
+        },
+        asksEn: {
+          1: 'The pawns have met. Answer so that Sente cannot push in right in front of your bishop.',
+        },
         branches: [
           {
             kind: 'main',

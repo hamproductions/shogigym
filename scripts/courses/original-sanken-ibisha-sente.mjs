@@ -187,10 +187,12 @@ const thirdFileRook = [
           6: '△7五飛. The rook takes the pawn and comes forward. It now shares a file with Sente’s rook, and only the bishop on 7g stands between them.',
         },
         asks: {
+          1: '７筋で戦いが始まりそうです。ぶつかる前に、いちばん大事な駒を飛車と反対の側へ離し始めてください。',
           3: '角の前の歩にぶつけてきました。次に角へ迫られないようにするには、どう応じますか？',
           5: '後手の飛車が７筋へ来ました。角が動ける道を作りながら、前にも力を出してください。',
         },
         asksEn: {
+          1: 'A fight is coming on the seventh file. Before the pawns meet, start moving your most precious piece to the side away from your rook.',
           3: 'Gote challenges the pawn in front of your bishop. How do you keep that pawn from marching on the bishop?',
           5: 'Gote’s rook has come to the seventh file. Make a way out for your bishop and add strength in front.',
         },

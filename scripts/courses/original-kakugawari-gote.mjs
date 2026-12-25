@@ -244,10 +244,12 @@ export default {
                   5: '△3七角成 takes the knight and makes a horse, a promoted bishop. It also attacks the rook on 2h.',
                 },
                 asks: {
+                  1: '取れる駒は二枚あります。玉の近くの歩の並びをくずさないほうで取ってください。',
                   3: '先手の銀が前へ出て、後ろの桂が一枚で残りました。歩を守るより大きな得がないか、持ち駒で探してください。',
                   5: '先手は桂を守りませんでした。取りながら、次の駒も狙ってください。',
                 },
                 asksEn: {
+                  1: 'Two of your pieces can take. Choose the one that leaves the row of pawns near your king unbroken.',
                   3: 'Sente’s silver has gone forward and left a knight alone. Look for something bigger than guarding a pawn, using your hand.',
                   5: 'Sente did not protect the knight. Take it and attack the next piece too.',
                 },
@@ -345,8 +347,14 @@ export default {
           2: '▲同飛. The silver is still on 2b, so this time Gote cannot take the rook.',
           3: '△3五角打 attacks the rook on 2d and the pawn on 5g along one diagonal. If the rook runs, the bishop promotes.',
         },
-        asks: { 3: '飛車が前へ出てきましたが、駒では取れません。持ち駒を使い、飛車と敵陣の両方を一手で狙ってください。' },
-        asksEn: { 3: 'The rook is out, but no piece can take it. Use your hand to aim at the rook and the enemy camp with one move.' },
+        asks: {
+          1: '歩がぶつかりました。成られるのを防ぎながら、先手の飛車を前へ誘い出してください。',
+          3: '飛車が前へ出てきましたが、駒では取れません。持ち駒を使い、飛車と敵陣の両方を一手で狙ってください。',
+        },
+        asksEn: {
+          1: 'The pawns have met. Stop the promotion, and at the same time let Sente’s rook be drawn forward.',
+          3: 'The rook is out, but no piece can take it. Use your hand to aim at the rook and the enemy camp with one move.',
+        },
         branches: [
           {
             kind: 'main',

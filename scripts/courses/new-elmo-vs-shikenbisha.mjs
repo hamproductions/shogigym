@@ -286,8 +286,14 @@ export default {
           4: '△4三金 supports the silver.',
           5: '▲4六銀 comes up, ready to press the silver from 3e.',
         },
-        asks: { 3: '守りの銀が前へ出てきました。強い駒を、その正面に置いてください。' },
-        asksEn: { 3: 'The defending silver has come forward. Put a strong piece right in front of it.' },
+        asks: {
+          1: '相手は守りを足しましたが、ぶつかった所はそのままです。今のうちに、持ち歩を一枚作ってください。',
+          3: '守りの銀が前へ出てきました。強い駒を、その正面に置いてください。',
+        },
+        asksEn: {
+          1: 'Gote added a guard but left the contact alone. Use the chance to get a pawn in hand.',
+          3: 'The defending silver has come forward. Put a strong piece right in front of it.',
+        },
         comment: '持ち歩が一枚でき、飛車と銀が３筋に集まりました。形勢は互角です。次は▲３五銀と出て、守りの銀に交換をせまります。',
         commentEn: 'Sente has a pawn in hand, with rook and silver on the third file. The game is even. Next, ▲3五銀 offers to trade the defending silver.',
       },

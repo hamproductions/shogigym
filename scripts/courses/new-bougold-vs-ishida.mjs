@@ -172,8 +172,14 @@ export default {
                               5: '△同金 takes the bishop. It costs a gold.',
                               7: '△9九香成 runs down the open edge, takes a lance and promotes.',
                             },
-                            asks: { 3: '飛車には逃げられました。まだ端に残っている大きな駒を見てください。' },
-                            asksEn: { 3: 'The rook got away. Look at the big piece still stuck near the edge.' },
+                            asks: {
+                              1: '歩が目の前まで来ました。攻めを続ける前に、成られないように応じてください。',
+                              3: '飛車には逃げられました。まだ端に残っている大きな駒を見てください。',
+                            },
+                            asksEn: {
+                              1: 'A pawn has come right up to your camp. Before you go on attacking, make sure it cannot promote.',
+                              3: 'The rook got away. Look at the big piece still stuck near the edge.',
+                            },
                             comment: '金と、角・香の交換で後手が得をしました。▲３四飛と王手されたら、取った香か角を玉の前に打って守ります。',
                             commentEn:
                               'Gote gained a bishop and a lance for a gold. If ▲3四飛 gives check, drop the captured lance or bishop in front of the king.',
@@ -268,8 +274,14 @@ export default {
                   6: '▲7四歩 tries to race.',
                   7: '△8七歩成 makes a promoted pawn that attacks the bishop on 8h.',
                 },
-                asks: { 5: '金が歩に当てられました。逃げる前に、もっと速い攻めがないか見てください。' },
-                asksEn: { 5: 'A pawn attacks your gold. Before it runs, see if you have a faster attack.' },
+                asks: {
+                  1: '先手は守りを固めました。あなたも攻める前に一度だけ、端に玉の逃げ道を作ってください。',
+                  5: '金が歩に当てられました。逃げる前に、もっと速い攻めがないか見てください。',
+                },
+                asksEn: {
+                  1: 'Sente is building a castle. Before you attack, spend one move on an escape path for your king at the edge.',
+                  5: 'A pawn attacks your gold. Before it runs, see if you have a faster attack.',
+                },
                 comment: 'と金が角と桂に迫り、後手が優勢です。金を取られても、角を取り返しながら８筋を破れます。',
                 commentEn: 'The promoted pawn threatens the bishop, and Gote is winning. Even if the gold falls, Gote takes the bishop and breaks through.',
               },
@@ -321,8 +333,14 @@ export default {
           2: '▲同飛 takes with the rook and overlooks the gold.',
           3: '△同金 takes the rook. The gold on 8c covers 7d, diagonally in front of it.',
         },
-        asks: { 3: '先手の飛車が目の前に来ました。そのマスに利いている駒はありませんか。' },
-        asksEn: { 3: 'Sente’s rook has come right up to you. Does one of your pieces cover that square?' },
+        asks: {
+          1: '取れる駒は二枚あります。安いほうで取り、もう一枚にはそのマスを見張らせてください。',
+          3: '先手の飛車が目の前に来ました。そのマスに利いている駒はありませんか。',
+        },
+        asksEn: {
+          1: 'Two of your pieces can take. Use the cheaper one and let the other keep watching the square.',
+          3: 'Sente’s rook has come right up to you. Does one of your pieces cover that square?',
+        },
         comment: '飛車をまるごと得しました。取った飛車を敵陣へ打ち込めば、すぐに攻められます。',
         commentEn: 'Gote has won a whole rook. Drop it into Sente’s camp and attack.',
       },

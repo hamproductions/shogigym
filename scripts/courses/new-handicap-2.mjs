@@ -163,8 +163,14 @@ export default {
                           5: '▲3三桂成 takes the silver, and',
                           6: '△同桂 recaptures. You traded a knight for a silver.',
                         },
-                        asks: { 3: '３三に銀を呼び寄せました。その銀に当てられる、跳ねる駒を使ってください。' },
-                        asksEn: { 3: 'You have drawn the silver to 3c. Use your jumping piece to hit it.' },
+                        asks: {
+                          1: '相手は３筋の守りを増やしました。安い駒を一枚渡して、守りの駒を前へ引き出してください。',
+                          3: '３三に銀を呼び寄せました。その銀に当てられる、跳ねる駒を使ってください。',
+                        },
+                        asksEn: {
+                          1: 'They added a guard on the third file. Give up something cheap to draw a guard forward.',
+                          3: 'You have drawn the silver to 3c. Use your jumping piece to hit it.',
+                        },
                         comment: '守りの銀を一枚はがしました。角の道は３三の桂で止まっていますが、次はその桂を飛車と持ち駒の銀で狙えます。',
                         commentEn: 'One defending silver is gone. A knight blocks your bishop on 3c for now, but rook and silver in hand can attack it next.',
                       },
@@ -211,8 +217,14 @@ export default {
                   4: '△3三歩 closes the file.',
                   5: '▲3六飛 retreats with a pawn in hand.',
                 },
-                asks: { 3: '隅は銀で守られました。今度はどの大駒で歩を取り返しますか？' },
-                asksEn: { 3: 'A silver covers the corner now. Which big piece should take the pawn back this time?' },
+                asks: {
+                  1: '隅は先に守られました。それでも、飛車の前の道は開けられます。どう始めますか？',
+                  3: '隅は銀で守られました。今度はどの大駒で歩を取り返しますか？',
+                },
+                asksEn: {
+                  1: 'The corner is already guarded. You can still open the road in front of your rook. How do you start?',
+                  3: 'A silver covers the corner now. Which big piece should take the pawn back this time?',
+                },
                 comment: '隅は破れなくても、歩が手に入り飛車も働いています。次は右の銀を４七へ進め、もう一枚加えて攻め直します。',
                 commentEn:
                   'The corner held, but you gained a pawn in hand and an active rook. Next, bring the right silver to 4g and attack again with one more piece.',

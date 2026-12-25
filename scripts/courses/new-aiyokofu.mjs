@@ -265,10 +265,12 @@ export default {
                           11: '▲4八銀 saves the silver from the promoted pawn. A silver for a knight is a gain.',
                         },
                         asks: {
+                          1: '後手は角を打って道を止めました。取り返す駒を、守りのない場所へ引き出してください。',
                           3: '８二へ出た銀には守りがありません。左の銀と、右の隅の香に、同時に当ててください。',
                           5: '飛車が、角と８九の桂を両方狙っています。受けながら、その飛車に当ててください。',
                         },
                         asksEn: {
+                          1: 'Gote blocked the line with a bishop. Draw the piece that takes back onto a square where nothing guards it.',
                           3: 'The silver on 8b has no protection. Attack it together with the lance in the right-hand corner.',
                           5: 'Their rook hits both your bishop and the knight on 8i. Defend with a move that attacks the rook.',
                         },
@@ -296,10 +298,12 @@ export default {
                           5: '▲6六銀 also escapes with a threat: it attacks the knight.',
                         },
                         asks: {
+                          1: '後手は空いたマスに角を打ちました。取り返す駒を前へ出させて、次の目標にしてください。',
                           3: '桂が跳ねて出てきました。その桂と、反対側の隅の香を、同時に狙える所はどこですか。',
                           5: '桂が銀に当たりました。逃げるなら、その桂に当て返せる所へ。',
                         },
                         asksEn: {
+                          1: 'Gote filled the gap with a bishop. Make the piece that takes back step forward and become your next target.',
                           3: 'The knight has come out. Where can you attack it together with the lance in the opposite corner?',
                           5: 'The knight attacks your silver. If you move away, move to where you attack the knight.',
                         },

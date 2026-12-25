@@ -386,10 +386,12 @@ export default {
               5: '▲同銀 recaptures, and Sente stays a full rook ahead.',
             },
             asks: {
+              1: '取れる駒は二枚あります。安いほうで取り、後手の飛車が続いて来たらどうなるかも読んでください。',
               3: '後手の飛車が飛び込んできました。そのマスに、あなたの駒がどこから利いているか見渡してください。',
               5: '大きく得をした直後です。油断せず、取られた駒を取り返してください。',
             },
             asksEn: {
+              1: 'Two of your pieces can take. Use the cheaper one, and picture what happens if Gote’s rook follows.',
               3: 'Gote’s rook has jumped in. Look around the board: which of your pieces reaches that square?',
               5: 'You have just won something big. Stay alert and take back what was taken.',
             },
@@ -421,11 +423,13 @@ export default {
               7: '▲5五角 attacks the rook on 8b and the lance on 1a together. The pawn given up earlier opened this line.',
             },
             asks: {
+              1: '角を取られました。取り返しながら、後手の飛車が狙う筋に守りを近づけてください。',
               3: '後手の角は二か所で成ろうとしています。困るのは玉に近い中央のほうです。８筋の守りも残したまま、そこを守ってください。',
               5: '後手が馬を作る間に、攻める番が来ました。後手の飛車へ続く斜めの道を開けてください。',
               7: '道が開きました。手に入れた駒を、二つの駒に当たる場所へ使ってください。',
             },
             asksEn: {
+              1: 'Your bishop was taken. Take back, and bring a guard closer to the file Gote’s rook is aiming at.',
               3: 'Gote’s bishop wants to promote in two places. The one near the center hurts more. Guard it, and keep the eighth file covered too.',
               5: 'Gote spent a move making a horse, so it is your turn to attack. Open a diagonal that leads to Gote’s rook.',
               7: 'The line is open. Use the piece you won where it hits two targets.',

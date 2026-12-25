@@ -271,10 +271,12 @@ export default {
                                           7: '▲8四飛 takes the pawn and brings the rook to the front. Next, ▲8二歩成 makes a tokin right beside the king.',
                                         },
                                         asks: {
+                                          1: '後手の飛車は引きました。今度はあなたの番です。飛車の前の攻めを一歩進めてください。',
                                           3: '後手の角が、あなたの歩を遠くから狙っています。その歩一枚と、玉のそばの攻め。どちらが大きいか比べてください。',
                                           5: '玉のすぐ近くに、守りのうすいマスができました。遠くにいる大駒が見張っているマスです。そこに攻めの足場を作ってください。',
                                         },
                                         asksEn: {
+                                          1: 'Gote’s rook has gone back. Now it is your turn. Take the attack in front of your own rook one step further.',
                                           3: 'Gote’s bishop aims at one of your pawns from far away. Compare that pawn with an attack next to the king. Which is bigger?',
                                           5: 'A thinly guarded square has opened close to the king, and one of your big pieces watches it from far away. Build a foothold there.',
                                         },

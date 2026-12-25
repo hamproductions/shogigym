@@ -298,11 +298,13 @@ export default {
           7: '△2三銀打 uses the captured silver for defense at once. One piece guards the pawn on 2d and the edge square 1b.',
         },
         asks: {
+          1: '端はもう歩と香で守られています。先手が端の準備をする間に、あなたの飛車の攻めを一歩進めてください。',
           3: '端で歩がぶつかりました。このあと銀も香も出てきます。最後まで数えて、得になるなら応じてください。',
           5: '銀が端まで来ました。取り返されても得になる取引をしてください。',
           7: '飛車の前が開き、端も狙われています。手に入れた駒で、二か所を一度に守ってください。',
         },
         asksEn: {
+          1: 'A pawn and a lance already guard the edge. While Sente prepares there, take your own rook’s attack one step further.',
           3: 'Pawns meet on the edge. The silver and the lances will join in. Count to the end, and accept if you come out ahead.',
           5: 'The silver has reached the edge. Make a trade that still pays off after they take back.',
           7: 'The rook’s file is open and the edge is a target too. Use the piece you have won to guard both places at once.',

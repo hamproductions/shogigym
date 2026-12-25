@@ -213,8 +213,14 @@ export default {
                       7: '▲同銀 keeps taking.',
                       9: '▲同飛 takes last, with check. Sente gave a bishop and a silver for a gold and two silvers.',
                     },
-                    asks: { 5: '４四に利いている駒を、両方とも数えてください。先手のほうが多ければ取れます。' },
-                    asksEn: { 5: 'Count the pieces of both sides that reach 4d. If you have more, you can take.' },
+                    asks: {
+                      1: '後手は４筋を放っておきました。ぶつかっている所で先に取り、壁に穴をあけてください。',
+                      5: '４四に利いている駒を、両方とも数えてください。先手のほうが多ければ取れます。',
+                    },
+                    asksEn: {
+                      1: 'Gote left the fourth file alone. Take first where the pawns meet, and make a hole in the wall.',
+                      5: 'Count the pieces of both sides that reach 4d. If you have more, you can take.',
+                    },
                     comment: '飛車で王手をかけ、持ち駒は金と銀二枚です。相手が受けたら、▲７一銀と打って後手の飛車も狙えます。',
                     commentEn: 'The rook gives check, and Sente has a gold and two silvers in hand. After Gote blocks, ▲7一銀 can go after the rook on 8b.',
                   },
@@ -257,8 +263,14 @@ export default {
               4: '△6二銀 brings out a supporting piece.',
               5: '▲4五歩 starts at once. Gote’s king has not moved, and the defense is short of moves.',
             },
-            asks: { 3: '相手が玉の頭を狙って歩を伸ばしました。４四への狙いを残したまま、８六を守ってください。' },
-            asksEn: { 3: 'Their pawn is coming at your king’s head. Guard 8f while keeping your aim at 4d.' },
+            asks: {
+              1: '後手は囲わずに攻めを急いでいます。金はそのまま残し、玉の横に守りの駒を足してください。',
+              3: '相手が玉の頭を狙って歩を伸ばしました。４四への狙いを残したまま、８六を守ってください。',
+            },
+            asksEn: {
+              1: 'Gote rushes to attack without castling. Leave your golds where they are and add a guard beside your king.',
+              3: 'Their pawn is coming at your king’s head. Guard 8f while keeping your aim at 4d.',
+            },
             comment: '８筋は角が受け、４筋は先手が先に攻めています。△同歩なら▲同銀と出ていきます。',
             commentEn: 'The bishop holds the eighth file, and Sente attacks first on the fourth. If △同歩, answer with ▲同銀.',
           },

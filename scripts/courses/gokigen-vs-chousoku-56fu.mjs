@@ -250,6 +250,12 @@ export default {
               6: '▲7七桂 blocks the check.',
               7: '△5六飛 returns to the center and attacks the silver on 4f and pawn on 9f along the rank. Unlike the main-line retreat, the rook stays in an attacking position.',
             },
+            asks: {
+              1: '取り返せる駒は二枚あります。２筋の守りにも役立つほうを選んでください。',
+            },
+            asksEn: {
+              1: 'Two of your pieces can take back. Choose the one that also helps guard the second file.',
+            },
             comment:
               '角交換が先でも、５六の歩を飛車で取り返し、横の利きで７六の歩を取る狙いは変わりません。違いは最後の飛車の位置で、５六では先手の駒に近いぶん、追われたときの逃げ道も確かめます。',
             commentEn:
@@ -285,11 +291,13 @@ export default {
           9: '△2四角 takes the rook. Even after ▲同角, Gote has given a bishop for a rook, which is a gain.',
         },
         asks: {
+          1: '歩がぶつかりました。反撃の前に、角のすぐ前を破られないように応じてください。',
           3: '先手の飛車が前へ出てきました。受けるより先に、先手玉のほうへ角の道を開く手はどれですか？',
           5: '道が開きました。二つの駒を同時に狙う「両取り」に使う駒を、先に手に入れるにはどうしますか？',
           7: '玉と飛車が、同じ斜めの線で結べます。二つに同時に当たる場所を探してください。',
         },
         asksEn: {
+          1: 'The pawns have met. Before you strike back, make sure Sente cannot break in right in front of your bishop.',
           3: 'Sente’s rook has come out. Instead of defending, which move opens a line toward Sente’s king?',
           5: 'The line is open. How do you get a piece in hand for a double attack?',
           7: 'The king and the rook can be reached along diagonals from one square. Find the drop that hits both.',

@@ -344,9 +344,11 @@ export default {
           4: '△6七角成 still takes the pawn and becomes a horse, a promoted bishop. Gote wants to pull the gold away from 7h.',
         },
         asks: {
+          1: '取り返せる駒は二枚あります。金は今の場所で守りを続けさせてください。',
           3: '二か所を同時に狙われました。もう一方を守っている駒を数えてから、どちらを動かすか決めてください。',
         },
         asksEn: {
+          1: 'Two of your pieces can take back. Let the gold go on guarding from where it is.',
           3: 'Two places are attacked at once. Count the defenders of the smaller target, then decide which piece needs to move.',
         },
         branches: [

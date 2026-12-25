@@ -373,11 +373,13 @@ export default {
                   9: '△同歩 recaptures with the pawn, and the horse beside the king is gone.',
                 },
                 asks: {
+                  1: '取り返せる駒は二枚あります。２筋の守りを弱くしないほうを選んでください。',
                   3: '二つの駒が、同時に角の当たりになりました。逃げる手で、打たれた角にも当て返してください。',
                   5: '先手の馬が玉の近くに来ました。居座られる前に、守りの駒で追ってください。',
                   7: '先手の馬はまだ近くにいます。持ち駒を使って、その強い駒を盤上から消しにいってください。',
                 },
                 asksEn: {
+                  1: 'Two of your pieces can take back. Choose the one that does not weaken the guard of the second file.',
                   3: 'A bishop hits two of your pieces at once. Escape with a move that attacks the bishop back.',
                   5: 'Sente’s horse has come near your king. Chase it with a defender before it settles.',
                   7: 'The horse is still close. Use what you hold in hand to take that strong piece off the board.',
@@ -412,10 +414,12 @@ export default {
               7: '△同桂 wins the bishop back and develops the knight.',
             },
             asks: {
+              1: '先手が急いで歩をぶつけてきました。角には見張りを続けさせ、もっと安い駒で応じてください。',
               3: '飛車が前へ出てきました。そのマスを誰が見張っていたかを思い出してください。',
               5: '先手の角が、隅の香まで続く道に立ちました。道をふさぎながら、得をしている側らしく交換を誘ってください。',
             },
             asksEn: {
+              1: 'Sente makes contact in a hurry. Let your bishop keep watch, and answer with something cheaper.',
               3: 'The rook has come forward. Remember who was watching that square.',
               5: 'Sente’s bishop stands on the road to your corner lance. Block it, and since you are ahead, invite a trade.',
             },

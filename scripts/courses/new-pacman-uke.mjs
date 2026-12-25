@@ -172,8 +172,14 @@ export default {
               6: '△5四歩 continues.',
               7: '▲4六歩 gets ready to challenge the pawn that already sits on 4d.',
             },
-            asks: { 7: '相手の歩が一枚、早く前へ出ています。その歩に近づくための一歩を選んでください。' },
-            asksEn: { 7: 'One of their pawns came forward early. Take a step toward it.' },
+            asks: {
+              1: '相手は角の道を開けました。右の桂と銀がどちらも前へ出られるように、道を作ってください。',
+              7: '相手の歩が一枚、早く前へ出ています。その歩に近づくための一歩を選んでください。',
+            },
+            asksEn: {
+              1: 'They opened their bishop’s line. Make a path that lets both your right knight and your right silver come forward.',
+              7: 'One of their pawns came forward early. Take a step toward it.',
+            },
             comment: '相手は普通の形に戻しました。４四の歩が早く前へ出ているので、次は▲３七桂と跳ね、▲４五歩から攻めます。',
             commentEn: 'The trap is gone. Their pawn on 4d is already forward, so jump the knight to 3g next and open with ▲4五歩.',
           },
@@ -199,6 +205,12 @@ export default {
               5: '▲同飛 rushes out.',
               6: '△3二金 hurries to defend.',
               7: '▲2八飛 returns home with a pawn in hand.',
+            },
+            asks: {
+              1: '相手は、差し出した歩を守りにいきました。その間に、あなたの飛車の攻めを一歩進めてください。',
+            },
+            asksEn: {
+              1: 'They went back to look after the pawn they offered. Meanwhile, take your rook’s attack one step further.',
             },
             comment: '歩を交換し、飛車の道も開きました。相手は２筋の守りに手をかける必要があります。次は銀を２七へ進めて、もう一度２筋を攻めます。',
             commentEn:

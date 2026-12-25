@@ -372,9 +372,11 @@ export default {
             slip: [0, 2],
             moves: '2e2d 2c2d 2h2d 3c2d',
             asks: {
+              1: '先手は準備をせずに攻めてきました。ぶつかったマスに利くあなたの駒を数え、安いほうで応じてください。',
               3: 'いちばん強い駒が飛び込んできました。先に守っておいた手が、ここで生きます。',
             },
             asksEn: {
+              1: 'Sente attacks without preparation. Count your pieces that cover the contact square, and answer with the cheaper one.',
               3: 'Sente’s strongest piece has jumped in. This is where the square you guarded in advance pays off.',
             },
             notes: {

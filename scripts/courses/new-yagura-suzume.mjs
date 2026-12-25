@@ -310,11 +310,13 @@ export default {
                       11: '▲1七飛 takes the promoted lance with the rook.',
                     },
                     asks: {
+                      1: '相手は低く受け、その前が空きました。持ち駒は残したまま、端の攻めを玉へ一歩近づけてください。',
                       3: '相手は低く歩を打って受けました。同じ値段の駒を、その前にぶつけてください。',
                       7: '香が前へ出て、１四の銀が進む道ができました。成って、玉のそばの金に当ててください。',
                       9: '飛車が成香に当てられました。逃げる前に、王手で得をする手がありませんか。',
                     },
                     asksEn: {
+                      1: 'They defended low and left the space in front open. Keep your pawn in hand and take the edge attack one step closer to the king.',
                       3: 'They defended low with a pawn. Challenge it with a piece of the same value.',
                       7: 'The lance has moved up. Let the silver on 1d go in, promote, and attack the gold beside the king.',
                       9: 'A promoted lance attacks your rook. Before you move it, is there a check that wins something?',
@@ -414,11 +416,13 @@ export default {
               9: '▲1八飛 returns to the edge plan. Defense came first, and the attack follows.',
             },
             asks: {
+              1: '相手は左から攻めてきます。端は後回しにして、右の金が左の銀の横へ来られる場所を空けてください。',
               3: '相手は左から攻めてきます。右に残っている守りの駒を、玉のほうへ近づけてください。',
               7: '相手の角が出てきました。近づけた金をもう一つ進めて、左の金銀とつなげてください。',
               9: '左の守りが固まりました。後回しにしていた端の準備に戻ってください。香の後ろがまだ空いています。',
             },
             asksEn: {
+              1: 'The attack comes on your left. Leave the edge for later and clear a space where your right gold can stand beside your left silver.',
               3: 'They are coming on your left. Bring the defender that is still on the right closer to your king.',
               7: 'Their bishop has come out. Take the gold you brought over one step further and link it with your gold and silver on the left.',
               9: 'Your left is solid. Go back to the edge plan you put off: the square behind your lance is still empty.',

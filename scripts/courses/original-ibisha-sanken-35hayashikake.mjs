@@ -225,11 +225,13 @@ export default {
               7: '▲3六歩. Before attacking, Sente supports the silver with the pawn just won, so the rook cannot break through on the third file.',
             },
             asks: {
+              1: '相手の歩が一枚、前へ誘い出されました。隣の飛車の筋でも、同じことをしてください。',
               3: '歩を二枚渡しました。その歩を取り返しながら進める駒を、前へ出してください。',
               5: '相手の前へ出た歩には、守りが届いていません。角に近づきながら取り返してください。',
               7: '２四の歩も取りたくなりますが、相手の飛車の前にいる銀が動くとどうなりますか？先に備えてください。',
             },
             asksEn: {
+              1: 'One of Gote’s pawns has been drawn forward. Do the same thing on the next file, where your rook stands.',
               3: 'You gave up two pawns. Bring up the piece that can win them back on its way forward.',
               5: 'Nothing guards Gote’s advanced pawn. Win it back while getting closer to the bishop.',
               7: 'The pawn on 2d looks tempting, but what happens on the rook’s file if your silver leaves? Prepare for that first.',

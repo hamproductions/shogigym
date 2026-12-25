@@ -300,10 +300,12 @@ export default {
           8: '▲同桂 recaptures.',
         },
         asks: {
+          1: '歩がぶつかりました。先手の飛車を前へ誘い出すつもりで、素直に応じてください。',
           3: '飛車が前に出て、先手の左の隅への斜めの道も空いています。二つに同時に当たる打ち場所はどこですか？',
           5: '片方は逃げられました。残ったもう片方をどうしますか？',
         },
         asksEn: {
+          1: 'The pawns have met. Answer in the simplest way and let Sente’s rook be drawn forward.',
           3: 'The rook has come forward, and a diagonal to Sente’s left corner is open. Where does one drop hit both?',
           5: 'One target got away. What do you do about the other?',
         },

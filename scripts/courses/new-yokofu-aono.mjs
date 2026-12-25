@@ -166,8 +166,14 @@ export default {
                           4: '△2七歩 tries to hit back.',
                           5: '▲2一歩成 takes the knight and makes a promoted pawn.',
                         },
-                        asks: { 3: '金が動いて、守られなくなった駒があります。安い駒で取りにいってください。' },
-                        asksEn: { 3: 'The gold has moved and left a piece without protection. Go after it with something cheap.' },
+                        asks: {
+                          1: '相手の飛車が、８筋からあなたの陣地をにらんでいます。攻める前に、安い持ち駒でその道を閉じてください。',
+                          3: '金が動いて、守られなくなった駒があります。安い駒で取りにいってください。',
+                        },
+                        asksEn: {
+                          1: 'Gote’s rook looks into your camp along the eighth file. Before you attack, close that road with something cheap from your hand.',
+                          3: 'The gold has moved and left a piece without protection. Go after it with something cheap.',
+                        },
                         comment: '桂を取り、と金が玉のすぐ近くにできました。先手がはっきり優勢です。３三の金を角で取る手もあります。',
                         commentEn:
                           'Sente won the knight and has a promoted pawn near the king, with a clear advantage. The bishop can also take the gold on 3c.',
@@ -192,6 +198,12 @@ export default {
                       3: '▲7七桂 brings out the other knight. It covers 8e, so the rook can go there.',
                       4: '△6四歩 prepares to develop.',
                       5: '▲8五飛 offers a rook trade, supported by the knight on 7g.',
+                    },
+                    asks: {
+                      1: '相手は玉を固めました。攻めに出る前に、前へ出ている飛車を安い持ち駒で追い返してください。',
+                    },
+                    asksEn: {
+                      1: 'Gote has firmed up the king. Before you attack, use something cheap from your hand to drive the advanced rook back.',
                     },
                     comment: '一歩得のまま、左右の桂が働く形になりました。飛車の交換を避けられたら、２筋へ戻って攻めを続けます。',
                     commentEn:

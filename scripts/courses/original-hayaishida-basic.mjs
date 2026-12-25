@@ -426,10 +426,12 @@ export default {
                   7: '▲2二角成 takes the silver and makes a horse. It also attacks the lance on 1a and the knight on 2a.',
                 },
                 asks: {
+                  1: '後手は攻め合いを選びました。あなたの攻めを続ける前に、自分の陣地で成られる手を消してください。',
                   3: '飛車があなたの強い駒を狙っています。逃げる代わりに、その駒でできる得な取引を考えてください。',
                   5: '前へ出た飛車にも、取り返した銀にも守りがありません。手に入れた駒で、両方に当ててください。',
                 },
                 asksEn: {
+                  1: 'Gote chose to race. Before you go on with your own attack, make sure nothing can promote in your camp.',
                   3: 'The rook attacks one of your strong pieces. Instead of running, find a useful trade for it.',
                   5: 'The advanced rook and the silver that recaptured are both unprotected. Use your new piece to hit both.',
                 },
@@ -500,10 +502,12 @@ export default {
           6: '△同歩 opens the line to Gote’s own king. Trading first with △8八角成 was safer.',
         },
         asks: {
+          1: '後手の攻めは、すぐに受けなくても間に合います。先に、いちばん大事な駒を飛車と反対の側へ動かし始めてください。',
           3: '歩がぶつかりました。放っておくと何が起きるかを考えて応じてください。',
           5: '後手の玉は最初の場所にいて、斜めの道は歩一枚でふさがれています。その歩を動かしてください。',
         },
         asksEn: {
+          1: 'You do not have to answer Gote’s attack yet. First start moving your most precious piece to the side away from your rook.',
           3: 'A pawn has run into yours. Think about what happens if you leave it, then answer.',
           5: 'Gote’s king is still at home, and one pawn blocks the diagonal to it. Make that pawn move.',
         },

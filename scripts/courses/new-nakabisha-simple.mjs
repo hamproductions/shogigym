@@ -142,8 +142,14 @@ const rookInTheCenter = [
               2: '△同銀 takes.',
               3: '▲2八玉 goes on with the castle. When the bishop cannot promote, there is no need to hurry.',
             },
-            asks: { 3: '角の道はふさがれました。急いで攻める手がないとき、どこに手をかけますか。' },
-            asksEn: { 3: 'The bishop’s road is closed. When there is no quick attack, where is a move well spent?' },
+            asks: {
+              1: '角の道はふさがれ、中央では次に後手から取られます。その前に、あなたから交換してください。',
+              3: '角の道はふさがれました。急いで攻める手がないとき、どこに手をかけますか。',
+            },
+            asksEn: {
+              1: 'Your bishop’s road is closed, and Gote is about to take in the center. Make the trade yourself first.',
+              3: 'The bishop’s road is closed. When there is no quick attack, where is a move well spent?',
+            },
             comment: '５筋の歩を交換し、形勢はほぼ互角です。玉を囲い終えたら、５六の銀を４五へ出して攻めを続けます。',
             commentEn: 'The center pawns are traded and the game is about even. Once the king is castled, bring the silver from 5f to 4e and keep attacking.',
           },
@@ -170,8 +176,14 @@ const rookInTheCenter = [
               6: '△2二角 offers a trade.',
               7: '▲同角成 trades with check. Sente is a pawn up, and the pawn on 5d stays at Gote’s door.',
             },
-            asks: { 5: '銀が追われて動きました。守られていない歩が残っています。' },
-            asksEn: { 5: 'The silver was chased away. A pawn has been left without protection.' },
+            asks: {
+              1: '角の道は止められましたが、中央はまだぶつかっています。先に敵陣へ踏み込んで、守りを崩してください。',
+              5: '銀が追われて動きました。守られていない歩が残っています。',
+            },
+            asksEn: {
+              1: 'Your bishop is blocked, but the center is still in contact. Step into the enemy camp first and break up the defense.',
+              5: 'The silver was chased away. A pawn has been left without protection.',
+            },
             comment: '一歩得で、５四の歩が後手の金と銀をじゃましています。飛車と銀で中央から攻め続けます。',
             commentEn: 'Sente is a pawn ahead, and the pawn on 5d cramps Gote’s golds and silvers. Keep attacking the center with rook and silver.',
           },
@@ -191,6 +203,12 @@ const rookInTheCenter = [
           1: '▲5七銀 moves into the center.',
           3: '▲5六銀 builds the usual shape.',
           4: '△3二金 firms up the king. The bishops still face each other.',
+        },
+        asks: {
+          1: '相手の角は斜めの道に残りました。中央を急がず、攻めに使う駒を歩の後ろへ近づけてください。',
+        },
+        asksEn: {
+          1: 'Gote’s bishop stays on the long diagonal. Do not rush the center. Bring an attacker up behind your pawn there.',
         },
         branches: [
           {
@@ -299,8 +317,14 @@ const centerPawn = [
       2: '△同飛 takes with the rook. Gote has missed something.',
       3: '▲同角 takes the rook for nothing.',
     },
-    asks: { 3: '相手の飛車が前へ出てきました。そのマスに利いている駒はありませんか。' },
-    asksEn: { 3: 'Their rook has come forward. Does one of your pieces cover that square?' },
+    asks: {
+      1: '取れる駒は二枚あります。後手の飛車が続いて来ても困らないように、安いほうで応じてください。',
+      3: '相手の飛車が前へ出てきました。そのマスに利いている駒はありませんか。',
+    },
+    asksEn: {
+      1: 'Two of your pieces can take. Use the cheaper one, so that you are ready if Gote’s rook follows.',
+      3: 'Their rook has come forward. Does one of your pieces cover that square?',
+    },
     comment: '飛車をまるごと得しました。７七に角を置いた効果です。玉を囲ってから、取った飛車を打ち込みます。',
     commentEn: 'Sente has won a whole rook, thanks to the bishop on 7g. Castle first, then drop the rook into Gote’s camp.',
   },

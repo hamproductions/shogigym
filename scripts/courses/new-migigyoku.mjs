@@ -241,8 +241,14 @@ export default {
           6: '▲3八金 chases the horse.',
           7: '△3六馬 takes a pawn on the way back. Gote has won a knight and made a horse.',
         },
-        asks: { 3: '先手の歩が動いて、空いたマスがあります。持ち駒を打って飛車を狙えませんか。' },
-        asksEn: { 3: 'A Sente pawn has moved and left a square empty. Can you drop something that aims at the rook?' },
+        asks: {
+          1: '先手の桂が、あなたの駒のすぐ前に跳んできました。何と何の交換になるかを数えて応じてください。',
+          3: '先手の歩が動いて、空いたマスがあります。持ち駒を打って飛車を狙えませんか。',
+        },
+        asksEn: {
+          1: 'Sente’s knight has landed right in front of one of your pieces. Count what would be traded for what, then answer.',
+          3: 'A Sente pawn has moved and left a square empty. Can you drop something that aims at the rook?',
+        },
         comment: '桂得で馬もできた後手がはっきり優勢です。馬を自陣の近くへ引いて守りにも使い、取った桂で反撃します。',
         commentEn:
           'A knight ahead with a horse, Gote is clearly winning. Bring the horse back near home, where it also defends, and use the captured knight to hit back.',
@@ -265,8 +271,14 @@ export default {
           3: '△4三金左 steps up with the gold farther from the king. It is on its way to protect the pawn Gote won.',
           5: '△3四金 supports the pawn on 3e. Gote is a pawn up, and the attack has stopped.',
         },
-        asks: { 3: '一歩もらいました。取り返されないように、守る駒を近づけてください。' },
-        asksEn: { 3: 'You are a pawn up. Bring a defender closer so it cannot be won back.' },
+        asks: {
+          1: '歩がぶつかりました。一歩得をしながら、その先にいる桂へ近づいてください。',
+          3: '一歩もらいました。取り返されないように、守る駒を近づけてください。',
+        },
+        asksEn: {
+          1: 'The pawns have met. Win one of them and step closer to the knight behind it.',
+          3: 'You are a pawn up. Bring a defender closer so it cannot be won back.',
+        },
         comment: '一歩得です。先手の桂が跳ねれば４四の歩で取れ、４七の銀が離れれば△３六歩で桂を取れます。端の歩を突いて待ちます。',
         commentEn: 'Gote is a pawn up. If the knight jumps, the pawn on 4d takes it. If the silver leaves 4g, △3六歩 wins the knight. Wait with an edge pawn.',
       },

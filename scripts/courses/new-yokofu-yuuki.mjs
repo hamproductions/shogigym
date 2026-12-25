@@ -373,8 +373,14 @@ export default {
                       2: '△同歩 takes back.',
                       3: '▲3八銀 leaves less room for a rook drop on 2h or 2i.',
                     },
-                    asks: { 3: 'おたがいに飛車を持っています。自分の陣地で、打ち込まれやすい側を先に締めてください。' },
-                    asksEn: { 3: 'Both sides hold a rook. Tighten the side of your camp where a drop would hurt.' },
+                    asks: {
+                      1: '飛車どうしが向かい合いました。逃げると攻めの形がくずれます。正面から応じてください。',
+                      3: 'おたがいに飛車を持っています。自分の陣地で、打ち込まれやすい側を先に締めてください。',
+                    },
+                    asksEn: {
+                      1: 'The rooks now face each other. Running away would spoil your attacking setup, so meet the challenge head on.',
+                      3: 'Both sides hold a rook. Tighten the side of your camp where a drop would hurt.',
+                    },
                     comment: '相手がうまく受けた形で、ほぼ互角です。右側の守りを確かめながら、桂の跳ねる機会を待ちます。',
                     commentEn: 'Gote has defended well, and the game is about even. Keep the right side safe and wait for the moment to jump with the knight.',
                   },
@@ -438,10 +444,12 @@ export default {
               17: '▲7五馬 steps back to a square where it both attacks and defends.',
             },
             asks: {
+              1: '後手は飛車を引いて落ち着きました。右の桂が攻めに加われるように、道を空けてください。',
               7: 'あなたの飛車が当てられました。逃げる前に、相手の飛車のほうを先に動かしてください。',
               13: '手に入れた角の出番です。飛車に当てながら、玉の前の歩も見えるマスを探してください。',
             },
             asksEn: {
+              1: 'Gote has calmly pulled the rook back. Clear a path so that your right knight can join the attack.',
               7: 'Your rook is attacked. Before it moves, make their rook move first.',
               13: 'Time for the piece you won in the trade. Find a square that attacks the rook and also sees the pawn in front of the king.',
             },
@@ -460,6 +468,12 @@ export default {
               0: '△8八角成 trades bishops right away.',
               1: '▲同銀 takes back.',
               2: '△2七角 is dropped on the thin right side. It looks through 3h at the gold on 4i.',
+            },
+            asks: {
+              1: '角を取られました。金には今の場所で守りを続けさせ、別の駒で取り返してください。',
+            },
+            asksEn: {
+              1: 'Your bishop was taken. Let the gold go on guarding from where it is, and take back with another piece.',
             },
             branches: [
               {

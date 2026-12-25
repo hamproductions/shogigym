@@ -231,6 +231,12 @@ export default {
                           1: '▲同歩 takes. Sente knows the knight will come to 6e next.',
                           2: '△同桂 jumps in and hits the silver on 7g. A knight can never step back.',
                         },
+                        asks: {
+                          1: '桂が跳んでくる狙いは見えています。それでも一歩もらって、桂を前へ呼び込んでください。',
+                        },
+                        asksEn: {
+                          1: 'You can see that the knight wants to jump in. Win a pawn anyway and invite the knight forward.',
+                        },
                         branches: [
                           {
                             kind: 'main',

@@ -299,9 +299,11 @@ export default {
                   8: '△同飛 takes the knight. Sente has gained a silver and Gote a knight, with pawns included in the exchange.',
                 },
                 asks: {
+                  1: '後手は歩を取らずに様子を見ています。まだ動いていない駒を一枚、４筋の取り合いに参加させてください。',
                   5: '銀が前に出てきました。桂の利きを頼りに、手に入れた歩でその銀に働きかけてください。',
                 },
                 asksEn: {
+                  1: 'Gote waits and does not take. Bring in a piece that has not moved yet, so that it can join the exchanges on the fourth file.',
                   5: 'The silver has come forward. Use the pawn you gained, backed by your knight, to challenge it.',
                 },
                 comment: '桂を渡して銀を手に入れました。後手の飛車が前へ出てきたので、次は２筋を攻める手と、自分の玉の守りを見比べて選びます。',
@@ -328,9 +330,11 @@ export default {
                   7: '▲2四飛 takes the pawn and attacks the knight on 2a. The earlier push lets the rook join in right after the trade.',
                 },
                 asks: {
+                  1: '後手は６筋で反撃を見せました。４筋で角が動く前に、あなたの飛車がすぐ前へ出られる準備をしてください。',
                   7: '角交換で、飛車の前を見張る駒がいなくなりました。先に突いておいた歩の効果を生かしてください。',
                 },
                 asksEn: {
+                  1: 'Gote hints at counterplay on the sixth file. Before the bishops move on the fourth file, get your rook’s road ready.',
                   7: 'After the bishop trade nothing guards the file in front of your rook. Make use of the pawn push you inserted earlier.',
                 },
                 comment:

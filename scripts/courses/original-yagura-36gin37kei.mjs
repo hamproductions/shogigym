@@ -204,6 +204,12 @@ export default {
                             notesEn: {
                               1: '▲2四歩 captures and gets a pawn back. Promotion on 2c is the next threat.',
                             },
+                            asks: {
+                              1: '後手は、ぶつけた歩を放っておきました。一歩取り戻しながら、敵陣の入口へ近づいてください。',
+                            },
+                            asksEn: {
+                              1: 'Gote left the contact alone. Win a pawn back and step up to the entrance of the enemy camp.',
+                            },
                           },
                         ],
                       },
@@ -242,6 +248,12 @@ export default {
                     notesEn: {
                       1: '▲2三歩成 takes a pawn with check. The tokin will fall, but it drags Gote’s gold up to 2c.',
                       2: '△同金 leaves the gold facing Sente’s rook. It has left 3b, so the king’s side is open.',
+                    },
+                    asks: {
+                      1: '後手は２筋に応じませんでした。王手をかけながら、玉の横にいる守りの駒を前へ誘い出してください。',
+                    },
+                    asksEn: {
+                      1: 'Gote did not answer on the second file. Give check, and draw the guard beside the king forward.',
                     },
                     comment: '歩を成り捨てて、玉の横にいた金を前へ引き出しました。次は▲７五歩と相手の攻めを止め、薄くなった２筋を攻める機会を待ちます。',
                     commentEn:
@@ -309,11 +321,13 @@ export default {
                   14: '▲同銀 takes the silver too, the second gain after the knight.',
                 },
                 asks: {
+                  0: 'あなたの角は、もう後手の歩を一枚にらんでいます。その歩に、もう一つ力を加えてください。',
                   6: '角を持ち合い、６筋の銀が前へ出ました。金に当てながら、反対側では成り込みも狙える打ち場所を探してください。',
                   10: '後手の銀が逃げたことで、守られなくなった駒があります。飛車にも当たる取り方で得をしてください。',
                   12: '前へ出てきた銀が、逃げ場をなくしています。持ち駒でその銀を捕まえてください。',
                 },
                 asksEn: {
+                  0: 'Your bishop already looks at one of Gote’s pawns. Put more pressure on that pawn.',
                   6: 'Both sides hold a bishop, and Gote’s silver has come forward. Find a drop that attacks a gold and also threatens to promote in the other direction.',
                   10: 'When Gote’s silver ran, it left something undefended. Win it in a way that also attacks the rook.',
                   12: 'Gote’s advanced silver has run out of safe squares. Use a piece in hand to catch it.',

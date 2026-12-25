@@ -312,10 +312,12 @@ export default {
               5: '▲9一馬 picks up the lance that could not run.',
             },
             asks: {
+              1: '７筋で歩がぶつかりました。角どうしはにらみ合ったままにして、まず一歩もらってください。',
               3: '後手の角が、にらみ合いをやめて動きました。ふさがれていた道の先に、何がいますか？',
               5: '一枚は逃げられました。もう一枚、動けない駒が近くに残っています。',
             },
             asksEn: {
+              1: 'The pawns have met on the seventh file. Leave the bishops facing each other and win a pawn first.',
               3: 'Gote’s bishop has walked away from the stare-down. What stands at the end of the line it was blocking?',
               5: 'One piece got away. Another one nearby cannot run.',
             },

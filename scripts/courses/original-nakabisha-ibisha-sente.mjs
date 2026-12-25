@@ -447,10 +447,12 @@ const closedDiagonal = [
       7: '▲同桂 wins the bishop back and develops the knight.',
     },
     asks: {
+      1: '後手は待ちきれずに攻めてきました。強い駒には見張りを続けさせ、いちばん安い駒で応じてください。',
       3: '飛車が前へ出てきました。そのマスを誰が見張っていたかを思い出してください。',
       5: '後手の角が中央へ出てきました。得をしている側なので、強い駒を減らしにいってください。',
     },
     asksEn: {
+      1: 'Gote could not wait and attacks. Let your strong piece keep watch, and answer with the cheapest one.',
       3: 'The rook has come forward. Remember who was watching that square.',
       5: 'Gote’s bishop has jumped into the center. You are ahead, so try to reduce the number of strong pieces.',
     },

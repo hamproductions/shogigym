@@ -228,8 +228,14 @@ export default {
               8: '△2二銀 retreats, so',
               9: '▲1三歩成 makes a promoted pawn.',
             },
-            asks: { 5: '狙われた駒は後ろへ戻れません。取られる前に、前へ出て何と交換できるか考えてください。' },
-            asksEn: { 5: 'The attacked piece cannot retreat. Before it is taken, see what it can gain by going forward.' },
+            asks: {
+              1: '相手は端を放っておきました。予定どおり、端の攻めを後ろから支える強い駒を回してください。',
+              5: '狙われた駒は後ろへ戻れません。取られる前に、前へ出て何と交換できるか考えてください。',
+            },
+            asksEn: {
+              1: 'They are ignoring the edge. Go on as planned and bring a strong piece behind your edge attack.',
+              5: 'The attacked piece cannot retreat. Before it is taken, see what it can gain by going forward.',
+            },
             comment: '桂を渡しましたが、と金と飛車が１筋を破っています。次はと金で銀を追い、飛車を成り込みます。',
             commentEn: 'You gave a knight, but a promoted pawn and the rook have broken the edge. Next, chase the silver and promote the rook.',
           },

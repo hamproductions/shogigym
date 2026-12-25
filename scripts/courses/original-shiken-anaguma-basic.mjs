@@ -198,10 +198,12 @@ export default {
                       7: '△同飛 recaptures. The rook reaches the middle of the board, and Gote has a silver in hand.',
                     },
                     asks: {
+                      1: 'あなたの飛車がいる筋で、歩がぶつかりました。その筋を開くには、どう応じますか？',
                       3: '４筋の歩がなくなりました。飛車の前を開けて、出てきた駒に当てるにはどうしますか？',
                       5: '飛車が後ろで支えています。その力を借りて、相手の守り駒に交換を迫ってください。',
                     },
                     asksEn: {
+                      1: 'The pawns have met on the file where your rook stands. How do you answer so that this file opens?',
                       3: 'The pawns on the fourth file are gone. How do you open the rook’s path so that it hits the piece that came forward?',
                       5: 'Your rook gives support from behind. Use it to force a trade with the defender.',
                     },
@@ -235,10 +237,12 @@ export default {
                       7: '△2六歩 slips past and moves on. △2七歩成 comes next.',
                     },
                     asks: {
+                      1: '先手が歩を捨てて攻めてきました。飛車で取り返されても困らないように、いちばん安い駒で応じてください。',
                       3: '先手は２筋から攻めてきました。角と力を合わせて、その筋で逆に攻める手はどれですか？',
                       5: '先手の飛車がよそへ移りました。空いた筋で何を進めますか？',
                     },
                     asksEn: {
+                      1: 'Sente gives up a pawn to attack. Answer with your cheapest piece, so that you need not fear the rook taking back.',
                       3: 'Sente attacked on the second file. Which move works with your bishop and turns the attack around on that same file?',
                       5: 'Sente’s rook has left the file. What can you advance there now?',
                     },
@@ -326,9 +330,11 @@ export default {
               3: '△同角 wins the rook. Sente has no piece that can take the bishop back.',
             },
             asks: {
+              1: '歩がぶつかりました。取れる駒は二枚あります。角の見張りを残すには、どちらで応じますか？',
               3: '先手の飛車が目の前まで出てきました。その場所に、あなたのどの駒が利いていますか？',
             },
             asksEn: {
+              1: 'The pawns have met, and two of your pieces can take. Which one leaves your bishop on watch?',
               3: 'Sente’s rook has come right up to you. Which of your pieces covers the square it stands on?',
             },
             comment: '飛車を一枚得しました。▲４四角と歩を取られたら△３三角とぶつけます。角を交換しても、持ち駒の飛車を打つ楽しみが残ります。',

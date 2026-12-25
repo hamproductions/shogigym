@@ -160,10 +160,12 @@ export default {
                       5: '△8八角成 takes the silver that was left behind and makes a horse.',
                     },
                     asks: {
+                      1: '角のいない筋を攻められました。先手の飛車を誘い出して反撃の目標にするには、どう応じますか？',
                       3: '先手の飛車と、離れた場所の銀には守りがありません。持ち駒一枚で両方を狙える斜めの線を探してください。',
                       5: '飛車は逃げました。もう一つの標的はどうなっていますか？',
                     },
                     asksEn: {
+                      1: 'Sente attacks the file your bishop has left. How do you answer so that the rook comes forward and becomes a target?',
                       3: 'Sente’s rook and a distant silver are both unguarded. Find one diagonal where a piece in hand attacks both.',
                       5: 'The rook ran away. What about the other target?',
                     },

@@ -256,8 +256,14 @@ export default {
               8: '△同金 takes, but',
               9: '▲3四歩 attacks the gold, with the rook supporting from behind.',
             },
-            asks: { 3: '角の線は歩で止められました。まだ使っていない攻め駒を足してください。' },
-            asksEn: { 3: 'A pawn has blocked the bishop. Add an attacker you have not used yet.' },
+            asks: {
+              1: '相手は３筋を厚く守るつもりです。ぶつける前に、その筋へ強い駒を回して力を集めてください。',
+              3: '角の線は歩で止められました。まだ使っていない攻め駒を足してください。',
+            },
+            asksEn: {
+              1: 'They want to thicken the third file. Before you make contact, bring a strong piece behind your attack there.',
+              3: 'A pawn has blocked the bishop. Add an attacker you have not used yet.',
+            },
             comment: '桂を渡しましたが、金を追いながらと金を作れます。３筋の歩が次に成れば、飛車も続いて入れます。',
             commentEn: 'You gave a knight, but now the pawn chases the gold and will promote. When it does, the rook follows it in.',
           },
