@@ -1,0 +1,680 @@
+{
+  "id": "think-race",
+  "order": 448,
+  "path": [
+    "上達のためのテクニック",
+    "考え方"
+  ],
+  "title": {
+    "ja": "どちらが速い？ 終盤は手数を数える",
+    "en": "Who is faster? Count the moves"
+  },
+  "intro": {
+    "ja": "終盤は、どちらが先に相手の玉を詰ますかの競争です。あと何手で詰むかを両方の側で数えれば、攻めるか受けるかが決まります。数え方と、一手で順番を入れかえる方法を練習します。",
+    "en": "The end of a game is a race to checkmate. Count for both sides how many moves are left, and you know whether to attack or defend. Practice counting, and learn how one move can turn the race around."
+  },
+  "check": {
+    "question": {
+      "ja": "あなたはあと二手、相手はあと一手で詰みます。あなたの番です。何を見ますか？",
+      "en": "You need two moves to mate, they need one, and it is your turn. What do you look for?"
+    },
+    "answer": {
+      "ja": "まず、王手だけで詰まないかを見ます。なければ、相手を遅らせる手を一つ指します。王手をしながら受けられれば、いちばん得です。",
+      "en": "First look for mate with checks only. If there is none, play one move that slows them down. Best of all is a move that defends and gives check."
+    }
+  },
+  "references": [],
+  "chapters": [
+    {
+      "title": {
+        "ja": "あと何手？ 自分の手を数える",
+        "en": "How many moves to go? Count yours"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/p7p/9/4P4/9/9/P7P/9/1K7 b G 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "歩が成って、次に金を打てば詰みです。歩が成るマスをタップしてください。",
+              "en": "Promote the pawn, then drop the gold: checkmate. Tap the square where the pawn promotes."
+            },
+            "squares": [
+              "5c"
+            ],
+            "done": {
+              "ja": "成るのに一手、金を打つのに一手。あと二手です。",
+              "en": "One move to promote, one to drop the gold. Two moves to go."
+            },
+            "misses": {
+              "5b": {
+                "ja": "ここは、二手目に金を打つマスです。",
+                "en": "That is where the gold goes, on your second move."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "5d5c+"
+          ],
+          "ask": {
+            "ja": "数えた二手の、一手目を指してください。",
+            "en": "Play the first of the two moves you counted."
+          },
+          "text": {
+            "ja": "二手のうち、一手が済みました。あと一手です。",
+            "en": "One of the two is done. One move to go."
+          }
+        },
+        {
+          "moves": [
+            "9b9c",
+            "G*5b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は端の歩を突いただけです。と金が支えるマスで、玉の正面に金を打ってください。",
+              "en": "They only pushed an edge pawn. Drop the gold right in front of the king, where your tokin guards it."
+            }
+          },
+          "text": {
+            "ja": "玉のすぐ前の金で、詰みです。覚えよう：攻める前に、あと何手で詰むかを数える。",
+            "en": "The gold right in front of the king is checkmate. Remember: before you attack, count how many moves you need."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "G*5b",
+            "5a5b"
+          ],
+          "text": {
+            "ja": "先に金を打ちました。支えがないので、玉に取られました。数えた順番も大切です。",
+            "en": "You dropped the gold first. Nothing guarded it, so the king took it. The order you counted matters too."
+          }
+        },
+        {
+          "from": 1,
+          "kind": "alt",
+          "moves": [
+            "5a4a"
+          ],
+          "text": {
+            "ja": "玉が一つ横へ逃げたら？ 数は変わりません。あと一手のままです。",
+            "en": "What if the king steps sideways? The count stays the same: one move to go."
+          },
+          "steps": [
+            {
+              "moves": [
+                "G*4b"
+              ],
+              "ask": {
+                "ja": "今度も、玉の正面に金を打ってください。",
+                "en": "Drop the gold right in front of the king again."
+              },
+              "text": {
+                "ja": "逃げた先でも、同じ形で詰みです。",
+                "en": "The same picture, one file over: checkmate."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "おたがいに二手：先に指すほうが勝つ",
+        "en": "Two moves each: the one to move wins"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/p7p/9/4P4/9/4p4/P7P/9/4K4 b 2Gg 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今度は相手も同じ攻めです。相手の歩が成るマスをタップしてください。",
+              "en": "Now they attack in the same way. Tap the square where their pawn promotes."
+            },
+            "squares": [
+              "5g"
+            ],
+            "done": {
+              "ja": "相手も、成って、金を打って、あと二手。数は同じです。",
+              "en": "Promote, then drop the gold: they need two moves as well. The count is even."
+            }
+          }
+        },
+        {
+          "moves": [
+            "5d5c+"
+          ],
+          "ask": {
+            "ja": "二手と二手で、指すのはあなたです。数えた二手の、一手目を指してください。",
+            "en": "Two moves each, and it is your turn. Play the first of the two you counted."
+          },
+          "text": {
+            "ja": "あなたはあと一手。相手はまだ二手です。",
+            "en": "You need one move now. They still need two."
+          }
+        },
+        {
+          "moves": [
+            "5f5g+",
+            "G*5b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も歩を成りました。でも、先に着くのはあなたです。決めてください。",
+              "en": "They promoted as well. But you get there first. Finish it."
+            }
+          },
+          "text": {
+            "ja": "一手の差で、あなたの勝ちです。覚えよう：同じ手数なら、先に指すほうが勝つ。",
+            "en": "You win by a single move. Remember: with the same count, the player to move wins."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "5i4i",
+            "5f5g+"
+          ],
+          "text": {
+            "ja": "玉を一つ横へ動かしました。相手は歩を成って、あと一手。あなたはまだ二手なので、今度は受けなければなりません。",
+            "en": "You stepped aside with the king. They promoted and need one move now. You still need two, so now you would have to defend."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5d5c+",
+                "G*4h"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "それでも攻めたので、先に詰まされました。数が同じときに、相手を遅らせない手を指すと、一手遅れます。",
+                "en": "You attacked anyway, and they mated first. With an even count, a move that does not slow them down puts you one move behind."
+              }
+            }
+          ]
+        },
+        {
+          "from": 1,
+          "kind": "alt",
+          "moves": [
+            "G*5b"
+          ],
+          "text": {
+            "ja": "相手が金を受けに使ったら？ 攻めに使うはずの金が、なくなりました。",
+            "en": "What if they use the gold to defend? Then the gold for their attack is gone."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5c5b",
+                "5a5b"
+              ],
+              "ask": {
+                "ja": "その金を、と金で取ってください。",
+                "en": "Take that gold with your tokin."
+              },
+              "text": {
+                "ja": "と金と金を交換しました。あなたの持ち駒は金が三枚、相手の攻めは止まっています。取らずに金を打つ長い詰みもありましたが、取るほうが分かりやすい手です。",
+                "en": "You traded the tokin for a gold. You hold three golds, and their attack has stopped. Dropping a gold instead would have started a long forced mate, but taking is the simple way."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "相手のほうが速い：先に一手だけ受ける",
+        "en": "They are faster: defend with one move"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "4k4/p7p/9/4P4/9/9/P6+pP/9/5G1K1 b GPg 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手はもう、と金を作りました。金を打たれると詰むマスをタップしてください。",
+              "en": "They have made their tokin already. Tap the square where their gold would be checkmate."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "あなたはあと二手、相手はあと一手。このまま攻めると負けます。",
+              "en": "You need two moves, they need one. If you attack now, you lose."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*2h"
+          ],
+          "ask": {
+            "ja": "相手が使いたいマスに、いちばん安い駒を先に打ってください。",
+            "en": "Put your cheapest piece on the square they need, before they do."
+          },
+          "text": {
+            "ja": "金を打つマスが、なくなりました。相手は数え直しです。",
+            "en": "The square for their gold is gone. They have to count again."
+          }
+        },
+        {
+          "moves": [
+            "2g2h",
+            "2i2h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "と金が歩を取ってきました。取り返してください。",
+              "en": "The tokin took your pawn. Take it back."
+            }
+          },
+          "text": {
+            "ja": "歩一枚で、攻めの中心だったと金が消えました。残った金一枚では、すぐには詰みません。",
+            "en": "One pawn removed the tokin, the heart of their attack. A single gold cannot mate you soon."
+          }
+        },
+        {
+          "moves": [
+            "9b9c",
+            "5d5c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は端の歩を突きました。もう一度数えて、最初の章と同じ一手目を指してください。",
+              "en": "They pushed an edge pawn. Count again, and play the same first move as in the first chapter."
+            }
+          },
+          "text": {
+            "ja": "今度はあなたがあと一手。相手は攻める駒が足りません。覚えよう：相手のほうが速いときは、先に一手だけ受ける。",
+            "en": "Now you are one move away, and they have too few attackers. Remember: when they are faster, defend first, with one cheap move."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "5d5c+",
+            "G*2h"
+          ],
+          "text": {
+            "ja": "数えずに攻めました。あなたもあと一手でしたが、相手が先に詰ませました。",
+            "en": "You attacked without counting. You were one move away, but they mated first."
+          }
+        },
+        {
+          "from": 1,
+          "kind": "alt",
+          "moves": [
+            "G*1h"
+          ],
+          "text": {
+            "ja": "相手が金を横から打って、王手してきたら？ 味方のいるほうへ逃げます。",
+            "en": "What if they drop the gold beside you, with check? Run toward your own piece."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2i3i"
+              ],
+              "ask": {
+                "ja": "と金から離れて、味方の金のとなりへ玉を動かしてください。",
+                "en": "Move your king away from the tokin, next to your own gold."
+              },
+              "text": {
+                "ja": "味方の金がそばにいるので、すぐには詰みません。",
+                "en": "Your own gold is close by, so there is no quick mate."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "受ける前に：王手だけで詰まないか",
+        "en": "Before you defend: is there mate with checks only?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "l1+P6/k8/pp6p/9/9/9/P6+pP/9/7K1 b GSg 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ここでも相手はあと一手です。あなたの玉が詰む、金の打ち場所をタップしてください。",
+              "en": "They are one move away again. Tap the square where their gold would mate your king."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "受ける前に、もう一つ見ます。王手だけで、先に詰ませられませんか？",
+              "en": "Before you defend, look at one more thing. Can you mate first, with checks only?"
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*8a"
+          ],
+          "ask": {
+            "ja": "王手をすれば、相手は攻めの手を指せません。玉の斜め後ろに、銀を打ってください。",
+            "en": "After a check they have no time to attack. Drop the silver diagonally behind their king."
+          },
+          "text": {
+            "ja": "王手です。銀はと金に支えられていて取れません。玉の行けるマスは一つだけです。",
+            "en": "Check. Your tokin guards the silver, so it cannot be taken. The king has only one square."
+          }
+        },
+        {
+          "moves": [
+            "9b8b",
+            "G*7b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "出てきた玉の横で、と金が支えるマスに金を打ってください。",
+              "en": "Drop the gold beside the king, on the square your tokin guards."
+            }
+          },
+          "text": {
+            "ja": "王手、王手で詰みです。相手の攻めは間に合いませんでした。覚えよう：受ける前に、王手だけで詰むかを見る。",
+            "en": "Check, check, checkmate. Their attack never got its move. Remember: before you defend, look for mate with checks only."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "G*8b",
+            "9b8b"
+          ],
+          "text": {
+            "ja": "金から打ったら、支えがなくて玉に取られました。残りは銀だけで、もう詰みません。",
+            "en": "You began with the gold. Nothing guarded it, so the king took it. With only the silver left, there is no mate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "一手で二つの仕事：王手しながら受ける",
+        "en": "One move, two jobs: defend with check"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "1k7/p7p/1p7/9/9/9/P6+pP/9/7K1 b Bg 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手はあと一手です。その攻めを支えている相手の駒をタップしてください。",
+              "en": "They need one move. Tap the enemy piece that supports their attack."
+            },
+            "squares": [
+              "2g"
+            ],
+            "done": {
+              "ja": "このと金がいなければ、金を打たれても詰みません。",
+              "en": "Without this tokin, their gold drop is not mate."
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*6c"
+          ],
+          "ask": {
+            "ja": "王手をしながら、そのと金も狙います。相手の玉から斜めに二つ離れたマスに、角を打ってください。",
+            "en": "Give check and attack that tokin with one move. Drop the bishop two diagonal steps from their king."
+          },
+          "text": {
+            "ja": "王手なので、相手は先に玉を守ります。と金を助ける暇がありません。",
+            "en": "It is check, so they have to save the king first. There is no time to save the tokin."
+          }
+        },
+        {
+          "moves": [
+            "8a8b",
+            "6c2g+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。と金を取って、成ってください。",
+              "en": "The king moved. Take the tokin, and promote."
+            }
+          },
+          "text": {
+            "ja": "相手の攻めが消えて、馬（成った角）もできました。覚えよう：王手をしながら受けると、一手得をする。",
+            "en": "Their attack is gone, and you have a horse, a promoted bishop. Remember: defend with check and you gain a move."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "2i3i",
+            "G*3h"
+          ],
+          "text": {
+            "ja": "玉を逃がしましたが、と金の支えで詰まされました。逃げる前に、攻めを支えている駒を見ます。",
+            "en": "You ran with the king, and the tokin still helped them mate. Before you run, look at the piece that supports the attack."
+          }
+        },
+        {
+          "from": 0,
+          "kind": "alt",
+          "moves": [
+            "B*5d",
+            "8a8b"
+          ],
+          "text": {
+            "ja": "このマスも同じ斜めの線の上です。王手をしながら、と金を狙えます。",
+            "en": "This square is on the same diagonal. It gives check and attacks the tokin too."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5d2g"
+              ],
+              "ask": {
+                "ja": "玉が逃げました。と金を取ってください。",
+                "en": "The king moved. Take the tokin."
+              },
+              "text": {
+                "ja": "と金が消えました。敵陣の中から動いた角なら、ここで成れました。",
+                "en": "The tokin is gone. A bishop that starts inside their camp could have promoted here."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "kind": "alt",
+          "moves": [
+            "B*4e",
+            "8a8b"
+          ],
+          "text": {
+            "ja": "このマスも同じ斜めの線の上です。王手をしながら、と金を狙えます。",
+            "en": "This square is on the same diagonal. It gives check and attacks the tokin too."
+          },
+          "steps": [
+            {
+              "moves": [
+                "4e2g"
+              ],
+              "ask": {
+                "ja": "玉が逃げました。と金を取ってください。",
+                "en": "The king moved. Take the tokin."
+              },
+              "text": {
+                "ja": "と金が消えました。敵陣の中から動いた角なら、ここで成れました。",
+                "en": "The tokin is gone. A bishop that starts inside their camp could have promoted here."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "kind": "alt",
+          "moves": [
+            "B*3f",
+            "8a8b"
+          ],
+          "text": {
+            "ja": "このマスも同じ斜めの線の上です。王手をしながら、と金を狙えます。",
+            "en": "This square is on the same diagonal. It gives check and attacks the tokin too."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3f2g"
+              ],
+              "ask": {
+                "ja": "玉が逃げました。と金を取ってください。",
+                "en": "The king moved. Take the tokin."
+              },
+              "text": {
+                "ja": "と金が消えました。敵陣の中から動いた角なら、ここで成れました。",
+                "en": "The tokin is gone. A bishop that starts inside their camp could have promoted here."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "数えて決める（自分で）",
+        "en": "Count, then decide, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1+R3nl/1k4g2/pp3p1pp/2p2sp2/4p4/2P1P3P/PP1P1P1+p1/4G4/LNS4KL b GSg 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "対局の終わりごろです。金を打たれると、あなたの玉が詰むマスを全部タップしてください。",
+              "en": "Near the end of a game. Tap every square where their gold would mate your king."
+            },
+            "squares": [
+              "2h",
+              "3h"
+            ],
+            "done": {
+              "ja": "相手はあと一手です。では、あなたはどうしますか？",
+              "en": "They need one move. So what will you do?"
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*7b"
+          ],
+          "ask": {
+            "ja": "受けますか、攻めますか？ 両方の手数を数えて、いちばんよい一手を指してください。",
+            "en": "Defend or attack? Count for both sides, then play the best move."
+          },
+          "text": {
+            "ja": "龍（成った飛車）が支える金なので、玉は取れません。端へ逃げるしかありません。",
+            "en": "Your dragon, a promoted rook, guards the gold, so the king cannot take it. It can only run to the edge."
+          }
+        },
+        {
+          "moves": [
+            "8b9b",
+            "6a8a"
+          ],
+          "asks": {
+            "1": {
+              "ja": "あと一手です。龍で桂を取って、決めてください。",
+              "en": "One move to go. Take the knight with your dragon and finish it."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：終盤は、自分の詰み、相手の詰み、それから攻めか受けの順に見る。",
+            "en": "Checkmate. Remember: near the end ask in this order. Can I mate? Can they mate? Only then attack or defend."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "6a6b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "龍からの王手でも詰みます。ただ、一手長くかかります。金から打てば、あと二手で終わります。",
+            "en": "Checking with the dragon first also mates, but it takes one move longer. With the gold first, you need only two."
+          }
+        },
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "S*7a",
+            "8b7c"
+          ],
+          "text": {
+            "ja": "銀から打つと、玉が前へ逃げました。王手だけでは詰まなくなり、相手はあと一手のままです。",
+            "en": "You began with the silver, and the king slipped out forward. Checks alone no longer mate, and they still need one move."
+          }
+        },
+        {
+          "from": 0,
+          "kind": "deviation",
+          "moves": [
+            "G*2h",
+            "2g2h"
+          ],
+          "text": {
+            "ja": "先に受けました。すぐには負けませんが、詰ませるための金を使ってしまいました。",
+            "en": "You defended first. You are not losing, but you used the gold you needed for the mate."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2i2h",
+                "G*7b"
+              ],
+              "text": {
+                "ja": "相手は、あなたが打ちたかったマスに金を打ちました。勝てる一手を逃しています。",
+                "en": "They put their gold on the very square you needed. You missed your winning move."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

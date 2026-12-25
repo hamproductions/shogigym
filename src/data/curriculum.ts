@@ -304,7 +304,7 @@ export const STAGES: Stage[] = [
     id: 'endgame',
     name: { ja: '寄せと詰み', en: 'Mating attacks' },
     goal: { ja: '5手詰を解き、詰めろと必至で相手の玉を追い詰め、自分の玉を守り切る。', en: 'Solve five-move mates, chase the king with mating threats, and keep your own king safe.' },
-    units: ['endgame-mate-tesuji', 'endgame-yose', 'endgame-tsumero', 'endgame-defense', 'endgame-mate5', 'endgame-tsume-study', 'judgment-four-factors', 'think-winning-ahead', 'think-behind', 'think-entering-king'],
+    units: ['endgame-mate-tesuji', 'endgame-yose', 'endgame-tsumero', 'endgame-defense', 'think-race', 'endgame-mate5', 'endgame-tsume-study', 'judgment-four-factors', 'think-winning-ahead', 'think-behind', 'think-entering-king'],
     curious: ['think-entering-king'],
     rivals: ['shino'],
   },

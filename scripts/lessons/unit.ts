@@ -110,19 +110,22 @@ export function buildUnit(unit: Unit) {
     const start = Position.newBySFEN(chapter.start === 'startpos' ? STARTPOS : chapter.start)
     if (!start) throw new Error(`Invalid start ${where}`)
     const root = node(start.sfen)
+    const attachQuestions = (from: Node, step: Step, place: string) => {
+      for (const [at, question] of questionsOf(step)) {
+        const asked = play(from, step.moves?.slice(0, Number(at)) ?? [], step.kind ?? 'main', place)
+        const branch = asked.branches.find((option) => option.usi === step.moves?.[Number(at)])
+        if (!branch || branch.kind !== 'main') throw new Error(`Question without a main move ${place} move ${at}`)
+        if ((asked.sfen.split(' ')[1] === 'b' ? 'sente' : 'gote') !== chapter.side) throw new Error(`Question on the opponent's move ${place} move ${at}`)
+        branch.ask ??= question.ja
+        branch.askEn ??= question.en
+      }
+    }
     const tips: Node[] = []
     let tip = root
     chapter.steps.forEach((step, n) => {
       const from = tip
       tip = step.moves?.length ? play(tip, step.moves, step.kind ?? 'main', `${where}.${n}`) : tip
-      for (const [at, question] of questionsOf(step)) {
-        const asked = play(from, step.moves?.slice(0, Number(at)) ?? [], step.kind ?? 'main', `${where}.${n}`)
-        const branch = asked.branches.find((option) => option.usi === step.moves?.[Number(at)])
-        if (!branch || branch.kind !== 'main') throw new Error(`Question without a main move ${where}.${n} move ${at}`)
-        if ((asked.sfen.split(' ')[1] === 'b' ? 'sente' : 'gote') !== chapter.side) throw new Error(`Question on the opponent's move ${where}.${n} move ${at}`)
-        branch.ask = question.ja
-        branch.askEn = question.en
-      }
+      attachQuestions(from, step, `${where}.${n}`)
       annotate(tip, step, `${no}-${n + 1}`)
       tips.push(tip)
     })
@@ -132,7 +135,9 @@ export function buildUnit(unit: Unit) {
       let at = play(from, variation.moves, variation.kind ?? 'deviation', `${where} v${v}`)
       annotate(at, { text: variation.text }, `${no}-v${v + 1}`)
       variation.steps?.forEach((step, n) => {
+        const before = at
         at = step.moves?.length ? play(at, step.moves, step.kind ?? 'main', `${where} v${v}.${n}`) : at
+        attachQuestions(before, step, `${where} v${v}.${n}`)
         annotate(at, step, `${no}-v${v + 1}-${n + 1}`)
       })
     })
