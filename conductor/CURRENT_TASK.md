@@ -1,6 +1,6 @@
 # Current task: new strategies and lessons for any opening
 
-Status: **finished for 2026-12-25, both releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
+Status: **finished for 2026-12-25, all three releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
 
 ## This round
 
@@ -23,7 +23,7 @@ Second release of the day: "Who is faster?" (`think-race`, six chapters, with it
 
 Checked in the running app: all 128 side questions answered, 139 chapters of the 26 changed units played, both courses solved, a sheet quiz after a reload, the win chance after resigning, a small game opened in My games. At normal text size three screens are pixel for pixel as before.
 
-Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson.
+Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson. Picture and app agreed in 12 of 12 cases, two of them again on the live site.
 
 Open:
 

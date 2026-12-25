@@ -25,7 +25,7 @@ What cost the time, largest first: every optional file was downloaded for offlin
 - A game that is under way: `StillPieces` lays the ready piece pictures on the still with one perspective matrix (`planeMatrix`), at most 1.2 px from the live places.
 - The first view is from above (`FIRST_ANGLE` in `seatView.ts`), so most visits load one of the pictures from above. At the plain start address `look.ts` reads the mode of the saved session to know whether the view kept for games or the one kept for lessons counts.
 - No picture from the seat for a turned board or without characters: the live board comes first there. The view from above is the same picture turned by half a circle.
-- Check: `.cache/swarm/audit/seat/gap.sh` compares the first picture with the page's own. 0.0 px apart on `/play`, `/view`, `/tsume` and `/analyze` at 390 x 844 and 1440 x 900 on 2026-12-25.
+- Check: `.cache/swarm/audit/seat/gap.sh` compares the first picture with the page's own. 0.0 px apart on `/play`, `/view`, `/tsume` and `/analyze` at 390 x 844 and 1440 x 900 on 2026-12-25. `.cache/swarm/audit/walk/first-picture.sh` shows the first picture without the app and names the view of both; run it after a change to `look.ts` or to how the view is remembered.
 
 ## Measuring
 
