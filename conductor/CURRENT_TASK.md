@@ -1,6 +1,6 @@
 # Current task: new strategies and lessons for any opening
 
-Status: **finished for 2026-12-25, all three releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
+Status: **finished for 2026-12-25, all four releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
 
 ## This round
 
@@ -25,10 +25,10 @@ Checked in the running app: all 128 side questions answered, 139 chapters of the
 
 Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson. Picture and app agreed in 12 of 12 cases, two of them again on the live site.
 
+Fourth release: an opponent with the Pulled Bishop pulls the bishop back only against a swung rook. Every opening plan now gives way when a whole exchange on one square loses material (`wonOn` in `plannedMove.ts`); before, a pawn pushed to 2d was ignored and cost a gold.
+
 Open:
 
-- `taifuri-iijima` chapter 3 still plays the published attack with the silver on 3g.
-- An opponent with the Pulled Bishop is only sound against Ranging Rook.
 - Nothing was tried on a real phone or with a screen reader.
 
 How to search a package: `.cache/swarm/r4/evidence.zsh <unit or course id>...` (every position, four best moves, flags), single positions: `.cache/swarm/r4/positions.mjs`. Machines: engine jobs, type checks and robots run on a rented machine (`.cache/swarm/slot`, `.cache/swarm/heavy`, `.cache/swarm/colab/setup.zsh 3`); the queue never falls back to this Mac, and `.cache/swarm/colab/reconnect.pl` opens a broken tunnel again. Workers on the work account may not use scripts that open ssh: they get the engine results as files.

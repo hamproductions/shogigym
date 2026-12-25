@@ -72,8 +72,15 @@ const SAME: Record<string, string> = {
 /** A plan that only holds after one first move of the other side; after any other first move the quieter plan is played. */
 const ONLY_AFTER: Record<string, { first: string; otherwise: string }> = { 'sanken-32hi': { first: '7g7f', otherwise: 'sankenbisha' } }
 
-export function openingPlan(strategy: string, firstMove?: string) {
+/** Plans against a swung rook. While the other rook waits, only moves that fit both plans are played; once it attacks from home, the quieter plan. */
+const AGAINST_SWUNG_ROOK: Record<string, { waiting: string; otherwise: string }> = { hikikaku: { waiting: '8c8d 7a6b 5c5d 8d8e', otherwise: 'ibisha' } }
+
+export type RookPlan = 'waiting' | 'home' | 'swung'
+
+export function openingPlan(strategy: string, { firstMove, rook }: { firstMove?: string; rook: RookPlan }) {
   const { first, otherwise } = ONLY_AFTER[strategy] ?? {}
-  const id = otherwise && firstMove && firstMove !== first ? otherwise : strategy
-  return (PLANS_AS_GOTE[SAME[id] ?? id] ?? '').split(' ').filter(Boolean)
+  const swing = AGAINST_SWUNG_ROOK[strategy]
+  const id = swing && rook === 'home' ? swing.otherwise : otherwise && firstMove && firstMove !== first ? otherwise : strategy
+  const plan = swing && rook === 'waiting' ? swing.waiting : PLANS_AS_GOTE[SAME[id] ?? id]
+  return (plan ?? '').split(' ').filter(Boolean)
 }
