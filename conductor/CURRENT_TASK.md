@@ -9,7 +9,7 @@ Every package was written by one worker, searched position by position with the 
 | Part | Content |
 | --- | --- |
 | New strategies (13), lesson and course each | Right Fourth File and Gangi as own weapons, Sleeve Rook, Murata System, Sakata Opposing Rook, Yoryu Fourth File Rook, Third File Rook on move two, Iijima Pulled Bishop, Crab-Crab Silver, Bishop-Head Pawn, handicaps rook, bishop, lance |
-| Ideas for any opening (10 units) | their threat, three moves, sleeping piece, one more attacker, trades, calm defense, winning when ahead, fighting when behind, king into the enemy camp, famous proverbs |
+| Ideas for any opening (11 units) | who is faster, their threat, three moves, sleeping piece, one more attacker, trades, calm defense, winning when ahead, fighting when behind, king into the enemy camp, famous proverbs |
 | Whole games in five stops (4 units) | `game-bougin`, `game-shiken`, `game-nakabisha`, `game-migishiken` |
 | Cheat sheets (11) and flow charts (2) | High, Gold and Left Mino, Ranging Rook Anaguma; seven sheets for the ideas; charts `sodebisha`, `murata` |
 | Older courses | all 69 replies that showed a general question have their own now (41 courses) |
@@ -19,11 +19,11 @@ Every package was written by one worker, searched position by position with the 
 
 Data files were split: `src/data/{strategies,matchups,courseSides,curriculum,tutorials}.ts`.
 
+Second release of the day: "Who is faster?" (`think-race`, six chapters, with its place on the path and a link from the sheet), questions in side lines reach the learner (`scripts/lessons/unit.ts` attaches them like those of the main line; 122 in 25 units), and `new-iijima-hikikaku` and `new-handicap-rook` have main lines of their own.
+
 Open:
 
-- "Who is faster?" (`think-race`) was not written; notes in `.cache/swarm/r4/think-race/`.
-- Questions in side lines (`variations[].steps[].ask`) never reach the learner: `scripts/lessons/unit.ts` attaches questions to the main line only. 112 of them in 24 units.
-- The main lines of `new-iijima-hikikaku` (moves 24 to 33) and `new-handicap-rook` (11 moves) follow a published line, which their `source` names. Other main lines are proposed in the review reports.
+- `taifuri-iijima` chapter 3 still plays the published attack with the silver on 3g.
 - An opponent with the Pulled Bishop is only sound against Ranging Rook.
 - Nothing was tried on a real phone or with a screen reader.
 

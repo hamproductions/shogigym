@@ -67,7 +67,7 @@ A second person has to read each unit and course twice: once as the learner in b
 - Left and right swapped in courses the learner plays as Gote.
 - The same trick in most chapters of a unit, so the learner repeats it without thinking.
 - An answer that is only right in a short search. Below about 80 points at one second the order of two moves means nothing; search doubtful positions for five seconds.
-- `ask` on a step inside a variation: it is never shown, because `scripts/lessons/unit.ts` attaches questions to the main line only.
+- An `ask` on a step inside a variation is asked like one on the main line. A question of the kind "drop a piece here" needs an instruction the learner can follow without having seen the side line before.
 
 Words: [words.md](words.md) has the one name for each castle, opening, tactic and term, with its reading and the forms not to use. `node scripts/check-words.mjs` finds those forms in all texts. In the rules units the learner is asked with 〜しよう, everywhere else with 〜してください, never both in one chapter.
 
