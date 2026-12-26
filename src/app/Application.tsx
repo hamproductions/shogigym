@@ -107,7 +107,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       ((mode === 'lesson' || mode === 'drill') && !!course?.setupId.startsWith('lesson-rules-')),
   )
   const flow = useFlowLanes(session, evaluation.analysis)
-  const upcoming = useAutoplay(session, evaluation.best?.move, drill.personal && mistakes.previewing ? 2 : undefined)
+  const upcoming = useAutoplay(session, evaluation.best?.move, drill.pauseAfterReply ? 2 : undefined)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const bookHere = useMemo(() => bookMovesAt(sfen, nodes), [sfen, nodes, courseVersion])
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -157,7 +157,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     review: spoilerFree || lesson.questionOpen ? null : coach.review,
     reviewAt: coach.reviewAt,
     reply: board.smallReview?.active ? null : opponent.reply,
-    upcoming: board.smallReview?.active || (drill.personal && mistakes.previewing && !playing) ? undefined : upcoming,
+    upcoming: board.smallReview?.active || (drill.pauseAfterReply && !playing) ? undefined : upcoming,
     hoverLane: spoilerFree || lesson.questionOpen ? null : flow.hoverLane,
     showControl: view.showControl,
     showEscape: tsume.showEscape,
@@ -197,6 +197,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const troubleInPanel = layout.compact && layout.drawer ? trouble : null
   const phoneTask = phoneTaskOf({ session, modes, trouble, strip, games: gamesPlace.count, picking, instruction, setTab, t })
   const toldHere = isGameMode(mode) || mode === 'view' || mode === 'drill' || (layout.compact && !layout.drawer)
+  const answer = revealedAnswer(session, modes, t)
+  const spoken = drill.explanation
+    ? [!preview && (answer ?? drill.verdict), drill.explanation].filter(Boolean).join(' ')
+    : (answer ?? (toldHere ? instruction : ''))
   const autoplayAllowed = !board.smallReview?.active && (isGameMode(mode) || !!preview)
   useGameEnd({ session, modes, pendingFurigoma, watchSetup })
   const evalOn = board.ai && board.assist && (isGameMode(mode) || mode === 'view' || (mode === 'lesson' && !!course && lesson.lessonMode === 'study'))
@@ -318,7 +322,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         {layout.compact && welcomeCard}
         <BoardPad skip />
         <MoveStatus
-          instruction={trouble?.text ?? revealedAnswer(session, modes, t) ?? (toldHere ? instruction : '')}
+          instruction={trouble?.text ?? spoken}
           question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
         />
         <Rail
@@ -344,7 +348,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         <Stage
           className="app-stage"
           data-small-review={board.smallReview?.active || undefined}
-          data-game-card={((drill.personal || drill.explanation) && !layout.drawer) || undefined}
+          data-game-card={((drill.personal || drill.positionCard) && !layout.drawer) || undefined}
+          data-position-card={(drill.positionCard && !layout.drawer) || undefined}
+          data-playing={(mode === 'spar' && !three && !layout.drawer && !view.hideUi && !board.smallReview?.active) || undefined}
           data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
         >
           {layout.compact && bar}

@@ -1,11 +1,13 @@
 import type { TFunction } from 'i18next'
 import { triedLine } from '@/app/modes/lesson/tasks/feedback'
 import type { Preview } from '@/app/types'
+import { moveGloss } from '@/app/pieces'
+import { explainMistake, type MoveReview } from '@/utils/analysis'
 import { lessonText, mainBranch } from '@/utils/book'
 import { isLessonAnswer } from '@/utils/lessonMoves'
 import { isMate, moveText } from '@/utils/shogi'
 import type { MoveItem } from './cards'
-import { replyText } from './gameAnswer'
+import { gameAnswer, replyText } from './gameAnswer'
 
 const firstLine = (text?: string) => text?.split('\n').find((line) => line.trim())
 
@@ -17,10 +19,15 @@ export function answerNote(item: MoveItem, usi: string, lang: string, t: TFuncti
   if (note) return note
   if (isMate(node.sfen, usi)) return t('cards.game.mate')
   const reply = mainBranch(next)
-  if (next && reply && !reply.slip) return t('cards.oneReply', { move: moveText(next.sfen, reply.usi) })
+  if (!next || !reply || reply.slip) return
+  const follow = mainBranch(reply.child)
+  const bestPv = [usi, reply.usi]
+  if (follow && isLessonAnswer(follow)) bestPv.push(follow.usi)
+  const idea = gameAnswer({ sfen: node.sfen, bestPv }, usi)
+  return [idea, t('cards.oneReply', { move: moveText(next.sfen, reply.usi) })].filter(Boolean).join(' ')
 }
 
-export function mistakeNote(item: MoveItem, preview: Preview, before: string, lang: string, t: TFunction) {
+export function mistakeNote(item: MoveItem, preview: Preview, before: string, lang: string, t: TFunction, review?: MoveReview) {
   const { step, moves } = preview
   if (step < 1 || step > moves.length) return
   const branch = item.node.branches.find((move) => move.usi === moves[0] && move.kind === 'deviation')
@@ -31,5 +38,14 @@ export function mistakeNote(item: MoveItem, preview: Preview, before: string, la
     if (punishment) return firstLine(punishment)
   }
   if (step === 1 && branch?.note) return firstLine(lessonText(branch.note, branch.noteEn, lang, item.course))
+  if (!branch && review?.usi === moves[0]) {
+    const usi = moves[step - 1]
+    if (step === 1) {
+      const [why] = explainMistake(item.node.sfen, usi, review.best, review.reply)
+      if (why) return why
+    }
+    const reply = step % 2 === 0 && replyText(before, usi, t, step === 2 ? { sfen: item.node.sfen, usi: moves[0] } : undefined)
+    return reply || moveGloss(before, usi)
+  }
   if (step % 2 === 0) return replyText(before, moves[step - 1], t)
 }

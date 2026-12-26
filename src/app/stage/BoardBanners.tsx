@@ -3,6 +3,7 @@ import { LABELS } from '@/utils/analysis'
 import { moveText } from '@/utils/shogi'
 import { useSession } from '@/app/hooks/session'
 import { cx } from '@/app/ui/cx'
+import { Icon } from '@/app/icons'
 import { FlipMarks, Marks } from '@/app/ui/SideMark'
 import { mistakeHeadline, mistakeIsBad, mistakeSeal, type ShownMistake } from '@/utils/mistake'
 import { mainLine, promote } from '@/app/tree'
@@ -27,6 +28,8 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeP
     if (preview.step >= preview.moves.length) setPreview({ ...preview, step: 1 })
     setPlaying(true)
   }
+  const more = preview.step < preview.moves.length
+  const playLabel = playing ? t('app.pause') : mode === 'drill' && more ? t('cards.game.resume') : t('app.replay')
   const headline = mistakeHeadline(moveText(sfens[mistake.base], mistake.usi), mistake)
   const tactic = mode === 'tesuji'
   const label = mistake.verdict && LABELS[mistake.verdict.label].text
@@ -41,7 +44,9 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeP
       )}
       {mode === 'drill' && !plainDrill && !retry && (
         <span className={bannerText({ fit: 'short' })}>
-          {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
+          <styled.span css={{ '@container replay (max-width: 15rem)': { srOnly: true } }}>
+            {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
+          </styled.span>
           <FlipMarks flipped={flipped}>{moveText(sfens[mistake.base], mistake.expected)}</FlipMarks>
         </span>
       )}
@@ -61,8 +66,11 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeP
           {t('cards.game.see')}
         </BannerAction>
       )}
-      <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={replay}>
-        {playing ? t('app.pause') : retry && preview.step < preview.moves.length ? t('cards.game.resume') : t('app.replay')}
+      <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={replay} aria-label={playLabel} title={playLabel}>
+        <styled.span css={{ '@container replay (max-width: 16rem)': { display: 'none' } }}>{playLabel}</styled.span>
+        <styled.span display="none" css={{ '@container replay (max-width: 16rem)': { display: 'flex' } }}>
+          <Icon name={playing ? 'pause' : more ? 'play' : 'reset'} size={18} />
+        </styled.span>
       </BannerAction>
       {(mode !== 'drill' || retry) && (
         <BannerAction size="sm" variant="primary" bg="gofun" color="var(--banner)" fontWeight="bold" onClick={retry ?? onBack}>

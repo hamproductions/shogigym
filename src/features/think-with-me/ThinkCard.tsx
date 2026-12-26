@@ -96,6 +96,7 @@ const Start = styled(Button, {
         bg: 'overlay',
         fontSize: 'xs',
         _before: { content: '""', position: 'absolute', inset: '-2px 0 -6px' },
+        '@container board (max-width: 20.5rem)': { w: '44px', h: '44px', px: '0', '& > span': { srOnly: true } },
         '.app-board-wrap[data-seated] &': { top: '11', bottom: 'auto' },
       },
     },
@@ -106,9 +107,9 @@ export function ThinkButton({ run, place = 'panel' }: { run: ThinkingRun; place?
   const { t } = useTranslation()
   if (!run.canStart) return null
   return (
-    <Start variant="ghost" place={place} onClick={run.start}>
+    <Start variant="ghost" place={place} onClick={run.start} aria-label={t('think.start')} title={t('think.start')}>
       <Icon name="think" size={18} />
-      {t('think.start')}
+      <span>{t('think.start')}</span>
     </Start>
   )
 }

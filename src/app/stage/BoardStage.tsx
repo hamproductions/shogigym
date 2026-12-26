@@ -226,7 +226,7 @@ export function BoardStage({
   const keys = useBoardKeys({ targets: input.targets, onSquare: input.onSquare, onHand: input.onHand, color: input.canMove ? position.color : premove })
   const emptyStands = useMemo(() => sfens.every((entry) => entry.split(' ')[2] === '-'), [sfens])
   const board = {
-    emptyStands,
+    emptyStands: emptyStands && !hasDrillCard && sfen.split(' ')[2] === '-',
     coordinates: coordinatesVisible(settings, hideCoordinates) || !!keys.pointer,
     pointer: keys.pointer,
     position,

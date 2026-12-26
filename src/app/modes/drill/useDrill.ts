@@ -6,6 +6,7 @@ import { PHONE_SCREEN } from '@/utils/screens'
 import { logPractice } from '@/app/daily'
 import { moveGloss } from '@/app/pieces'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
+import type { Task } from '@/app/stage/PhoneTask'
 import { useLatest } from '@/app/hooks/useLatest'
 import { figureMarks } from '@/app/modes/lesson/figureMarks'
 import { pawnCue, readsNotation } from '@/app/modes/lesson/guide/notation'
@@ -264,12 +265,14 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     return capture || reply || moveGloss(prevSfen, lastMove)
   }, [personal, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
   const atCard = !preview && cursor === drill?.base && !session.trial
+  const positionCard = (item?.kind === 'position' || item?.kind === 'win') && readsNotation(item.course)
+  const review = positionCard && mistakes.previewing && !mistakes.mistake?.known ? mistakes.mistake?.verdict : undefined
   const explanation = useMemo(() => {
-    if (!item || !drill?.result || (item.kind !== 'position' && item.kind !== 'win') || !readsNotation(item.course)) return
-    if (preview) return mistakes.previewing && prevSfen ? mistakeNote(item, preview, prevSfen, i18n.language, t) : undefined
+    if (!positionCard || !drill?.result) return
+    if (preview) return mistakes.previewing && prevSfen ? mistakeNote(item, preview, prevSfen, i18n.language, t, review) : undefined
     if (answered && lastMove) return answerNote(item, lastMove, i18n.language, t)
     if (atCard && drill.result === 'wrong' && !drill.fixed) return answerNote(item, item.accept[0], i18n.language, t)
-  }, [item, drill, preview, mistakes.previewing, prevSfen, answered, lastMove, atCard, i18n.language, t])
+  }, [item, drill, positionCard, review, preview, mistakes.previewing, prevSfen, answered, lastMove, atCard, i18n.language, t])
   const seen = { drill, item, learning, taps, check, which }
   const arrows = arrowsOf(seen, atCard)
   if (explanation && !atCard && lastMove && prevSfen)
@@ -287,7 +290,9 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     mistakes.previewing && mistakes.mistake && item?.kind === 'position' && !readsNotation(item.course)
       ? { course: item.course, node: item.node, mistake: mistakes.mistake, onBack: session.exitPreview }
       : null
-  const nextLabel = t(drill && following(drill).index < drill.items.length ? 'cards.next' : 'cards.finish')
+  const more = drill && following(drill).index < drill.items.length
+  const nextLabel = t(more ? 'cards.next' : 'cards.finish')
+  const shortAction = asking ? 'think' : more ? 'next' : 'report'
   const helpLabel = item?.kind === 'tap' ? 'tasks.showMe' : drill?.hint && item?.kind !== 'win' ? 'tesuji.showAnswer' : 'review.hint'
   const help =
     asking && item.kind !== 'check' && item.kind !== 'branch' && !learning && !drill?.checking && drill?.aside !== 'follow'
@@ -308,6 +313,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     selected,
     correction,
     personal,
+    positionCard,
+    pauseAfterReply: mistakes.previewing && !!(personal || review),
     gameText,
     explanation,
     alternative,
@@ -315,7 +322,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     title: item && drill?.again ? t('cards.onceMore') : item && drill ? t('app.reviewCardOf', cardNumber(drill)) : t('app.review'),
     instruction: () => stripOf(words),
     help,
-    task: () => {
+    task: (): Task => {
       if (correction && session.preview) {
         const tried = triedLine(correction.node, correction.mistake.usi, i18n.language, correction.course)
         const text = tried[session.preview.step - 1] || t('guide.notThatMove')
@@ -326,7 +333,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
         alternative,
         explanation,
         linked: !!gameText,
-        quiet: asking || !!gameText || !!explanation,
+        quiet: asking || positionCard || !!gameText || !!explanation,
+        shortAction: positionCard ? shortAction : undefined,
         ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })),
       }
     },

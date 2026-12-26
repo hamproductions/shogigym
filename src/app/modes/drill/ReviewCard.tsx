@@ -123,7 +123,7 @@ function Answer({ trainer, drill, item, mistakePreview, onSheet }: ReviewCardPro
         </Note>
       )}
       {trainer.explanation && (
-        <Note mt="3" role="status">
+        <Note mt="3">
           <SquareText text={trainer.explanation} />
         </Note>
       )}

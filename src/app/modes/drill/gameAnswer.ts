@@ -1,7 +1,7 @@
 import { Color, PieceType, Square, type Position } from 'tsshogi'
 import type { TFunction } from 'i18next'
 import { distance } from '@/utils/attackers'
-import { capturesOn, legalMove, passed, playMove } from '@/utils/coach/exchange'
+import { capturesOn, legalMove, passed, playMove, worth } from '@/utils/coach/exchange'
 import { ideaOf, ideaText, sceneOf } from '@/utils/coach/ideas'
 import { pieceWord } from '@/utils/coach/names'
 import type { Scene } from '@/utils/coach/scene'
@@ -39,12 +39,21 @@ export function lostDrop(sfen: string, usi: string, reply?: string) {
     : i18n.t('cards.game.kingTakes', values)
 }
 
-export function replyText(sfen: string, usi: string, t: TFunction) {
+export function replyText(sfen: string, usi: string, t: TFunction, attempt?: { sfen: string; usi: string }) {
   const scene = sceneOf(sfen, usi)
   if (!scene) return
   const { before, move, to } = scene
   const square = squareName(to)
-  if (move.capturedPieceType) return t('cards.game.capture', { piece: nameOf(move.pieceType), target: nameOf(move.capturedPieceType), square })
+  if (move.capturedPieceType) {
+    const values = { piece: nameOf(move.pieceType), target: nameOf(move.capturedPieceType), square }
+    if (attempt) {
+      if (!capturesOn(scene.after, to).length) return t('cards.game.noRecapture', values)
+      const tried = sceneOf(attempt.sfen, attempt.usi)
+      if (tried && !tried.move.capturedPieceType && !move.promote && worth(move.capturedPieceType) > worth(move.pieceType))
+        return t('cards.game.costlyTrade', values)
+    }
+    return t('cards.game.capture', values)
+  }
   if (move.pieceType === PieceType.KING && before.checked) return t('cards.game.escape', { square })
 }
 
@@ -95,7 +104,7 @@ function changedReach({ after, before, me, foe, to, from }: Scene) {
   }
 }
 
-export function gameAnswer({ sfen, bestPv }: Mistake, usi: string, line = bestPv) {
+export function gameAnswer({ sfen, bestPv }: Pick<Mistake, 'sfen' | 'bestPv'>, usi: string, line = bestPv) {
   const scene = sceneOf(sfen, usi)
   if (!scene) return ''
   const { after, before, move } = scene

@@ -22,6 +22,8 @@ const PlatePill = styled(Pill, {
     whiteSpace: 'nowrap',
     fontSize: 'sm',
     _compact: { display: 'block', fontSize: 'xs', '&[data-second]': { display: 'none' }, '.app-board-wrap[data-seated] &': { display: 'none' } },
+    '@container board (max-width: 23rem)': { '.app-plate[data-brief] &': { srOnly: true } },
+    '@container board (max-width: 17rem)': { srOnly: true },
     _short: { display: 'none' },
   },
 })
@@ -79,7 +81,7 @@ export function Plate({
       )}
       <SideKoma side={side} flipped={flipped} />
       {token && <KomaFace mark={token} size={18} />}
-      {who && <PlateName data-study={mode === 'drill' || mode === 'lesson' || undefined}>{who}</PlateName>}
+      {who && <PlateName data-keep-name={mode === 'drill' || mode === 'lesson' || (mode === 'spar' && !clock && !token) || undefined}>{who}</PlateName>}
       <PlateSide data-alone={!who || undefined}>{t(`plate.${side}`)}</PlateSide>
       {!crowded && children}
       {thinking && (
