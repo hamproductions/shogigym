@@ -10,7 +10,9 @@ const classes = {
   nav: css({ position: 'fixed', left: '0', right: '0', bottom: '0', bg: 'surface.1', borderTop: '1px solid {colors.border}' }),
 }
 
-const script = `(() => { const __BOOT_CLASSES__ = ${JSON.stringify(classes)}; ${bootScript} })()`
+const draw = `(() => { const __BOOT_CLASSES__ = ${JSON.stringify(classes)}; ${bootScript} })()`
+
+const script = `(() => { const start = () => { ${draw} }; if (window.__afterAccount) window.__startBoard = start; else start() })()`
 
 export function BootLook() {
   return (

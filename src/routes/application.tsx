@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { Outlet } from 'react-router'
-import { Application } from '@/app/Application'
+import { Application } from '@/personal/DeferredApplication'
 import { useRouteParams } from '@/app/hooks/useRouteParams'
 import { BootLook } from '@/boot/BootLook'
 

@@ -1,9 +1,8 @@
 import { endOfPracticeDay } from '@/app/daily'
+import { LADDER } from './reviewTimes'
 import { sharedStore } from './sharedStore'
 
-const HOUR = 3600_000
-const DAY = 24 * HOUR
-export const LADDER = [4 * HOUR, DAY, 3 * DAY, 7 * DAY, 14 * DAY, 30 * DAY, 90 * DAY, 180 * DAY]
+export { LADDER } from './reviewTimes'
 
 export type Card = {
   key: string
@@ -11,6 +10,7 @@ export type Card = {
   due: number
   mistakes: number
   reviews: number
+  reviewedAt?: number
   lastCorrect?: boolean
   course?: string
 }
@@ -44,6 +44,7 @@ export function record(key: string, correct: boolean, course?: string, now = Dat
         due: now + LADDER[level - 1],
         mistakes: card.mistakes + (correct ? 0 : 1),
         reviews: card.reviews + 1,
+        reviewedAt: now,
         lastCorrect: correct,
         course: course ?? card.course,
       },
@@ -56,7 +57,7 @@ export function putOff(key: string, course?: string, now = Date.now()) {
   store.change((cards) => {
     const card = cards[key] ?? { key, level: 1, due: now, mistakes: 0, reviews: 0, course }
     const due = Math.max(now + LADDER[0], card.level > 1 ? endOfPracticeDay(now) : 0)
-    return { ...cards, [key]: { ...card, due, reviews: card.reviews + 1 } }
+    return { ...cards, [key]: { ...card, due, reviewedAt: now, reviews: card.reviews + 1 } }
   })
 }
 

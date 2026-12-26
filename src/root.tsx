@@ -11,6 +11,7 @@ import minchoFonts from '@fontsource/shippori-mincho-b1/800.css?url'
 import gothicFonts from '@fontsource/zen-kaku-gothic-new/400.css?url'
 
 const base = import.meta.env.BASE_URL
+const personal = import.meta.env.VITE_PERSONAL === '1'
 
 const fontScript = `for (const href of ${JSON.stringify([minchoFonts, gothicFonts])}) {
   const link = document.createElement('link')
@@ -31,7 +32,8 @@ const themeScript = `(() => {
   if (theme !== 'light' && theme !== 'dark') theme = 'system'
   document.documentElement.dataset.theme = theme
   const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.classList.add(dark ? 'dark' : 'light')
+  document.documentElement.classList.toggle('light', !dark)
+  document.documentElement.classList.toggle('dark', dark)
   document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1c1814' : '#f4eee3')
 })()`
 
@@ -69,9 +71,25 @@ const isolationScript = `if (window.isSecureContext && 'serviceWorker' in naviga
   }
   navigator.serviceWorker.addEventListener('controllerchange', () => kept && keepNow())
   addEventListener('${APP_SETTLED}', keepFiles)
-  addEventListener('load', () => setTimeout(keepFiles, 30000))
+  const fallback = () => setTimeout(keepFiles, 30000)
+  if (document.readyState === 'complete') fallback()
+  else addEventListener('load', fallback)
   addEventListener('appinstalled', () => keep('keep-all'))
 }`
+
+const startScript = `(() => {
+  const applyTheme = () => { ${themeScript} }
+  const isolate = () => { ${personal ? '' : isolationScript} }
+  applyTheme()
+  const answer = new URLSearchParams(location.hash.slice(1))
+  let connected = false
+  try { connected = localStorage.getItem('personal-sync:shogigym') === 'on' } catch {}
+  if (${personal} || connected || new URLSearchParams(location.search).has('sync') || (answer.has('code') && answer.has('state'))) {
+    window.__afterAccount = () => { applyTheme(); isolate() }
+  } else {
+    isolate()
+  }
+})()`
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -86,9 +104,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {personal && <meta name="robots" content="noindex, nofollow" />}
+        <script dangerouslySetInnerHTML={{ __html: startScript }} />
         <script dangerouslySetInnerHTML={{ __html: rescueScript }} />
-        <script dangerouslySetInnerHTML={{ __html: isolationScript }} />
         <script dangerouslySetInnerHTML={{ __html: fontScript }} />
         <Meta />
         <Links />

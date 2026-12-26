@@ -1,5 +1,6 @@
 import manifest from './engineModels.json'
 import i18n from './i18n'
+import { publicCopy } from '@/personal/publicCopy'
 import type { EngineKind } from '@/appearance/settings'
 
 export type DownloadableEngine = 'suisho5' | 'tanuki-hao' | 'tanuki-li' | 'aobannue'
@@ -20,8 +21,9 @@ const names: Record<EngineKind, string> = {
 
 export const engineLabel = (kind: EngineKind) => i18n.t(names[kind])
 export const modelFor = (kind: EngineKind) => ENGINE_MODELS.find((model) => model.id === kind)
+const personal = import.meta.env?.VITE_PERSONAL === '1'
 const partUrl = (model: EngineModel, part: EngineModel['parts'][number]) =>
-  `${import.meta.env.BASE_URL}engines/models/${model.id}/${part.name}?sha256=${part.sha256}`
+  `${personal ? publicCopy : import.meta.env.BASE_URL}engines/models/${model.id}/${part.name}?sha256=${part.sha256}`
 
 export async function cachedEngineModels(): Promise<Set<EngineKind>> {
   if (typeof caches === 'undefined') return new Set()
@@ -43,7 +45,7 @@ export async function downloadEngineModel(model: EngineModel, signal: AbortSigna
     signal.throwIfAborted()
     const url = partUrl(model, part)
     if (!(await cache.match(url))) {
-      const response = await fetch(url, { signal }).catch((failure) => {
+      const response = await fetch(url, personal ? { signal, credentials: 'omit', referrerPolicy: 'no-referrer' } : { signal }).catch((failure) => {
         if (signal.aborted) throw failure
         throw new Error(i18n.t('engine.modelDownloadFailed'))
       })

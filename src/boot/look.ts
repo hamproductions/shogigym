@@ -5,6 +5,7 @@ import { isRoom, type Room } from '@/appearance/rooms'
 import { FIRST_ANGLE, abovePose, seatKind, seatPose } from '@/rendering/board3d/seatView'
 import { aboveStill, boardRegion, placeStill, stillFile, stillRegion, turned } from '@/rendering/stills'
 import { FLAT_SCREEN, PHONE_SCREEN, SHORT_SCREEN, TOUCH_SCREEN } from '@/utils/screens'
+import { firstVisit } from './firstVisit'
 import { BOOT_ID, BOOT_KEY, screenKey, type BootRecord } from './record'
 
 declare const __BOOT_CLASSES__: { rail: string; panel: string; nav: string }
@@ -15,6 +16,7 @@ const NAV = 53
 const BAND = 36
 /** How far the board's place is from the upper and the lower edge of a phone. */
 const PHONE_BARS: Record<string, [top: number, bottom: number]> = {
+  '/': [98, 239.5],
   '/play': [101.5, 239.5],
   '/analyze': [101.5, 239.5],
   '/view': [101.5, 179],
@@ -113,11 +115,12 @@ function draw() {
   const settings = read('joseki-practice:settings:v1')
   const environment = settings.environment ?? (matches(FLAT_SCREEN) ? 'flat' : 'traditional')
   const here = path.replace(/\/$/, '')
-  const first = !localStorage.getItem('joseki-practice:level:v1')
+  const first = firstVisit()
   const room = isRoom(environment) ? environment : null
   const { mode, spar } = read('joseki-practice:session:v2')
   const place = GAMES.includes(here) || (!here && !STUDY_MODES.includes(mode)) ? 'games' : 'study'
-  const { rail, panel, nav, box: guess, band } = shell(here, WITH_EVAL_BAR.includes(here) || (first && !here))
+  const firstGame = first && !here
+  const { rail, panel, nav, box: guess, band } = shell(firstGame ? '/' : here, WITH_EVAL_BAR.includes(here) || firstGame)
   const part = (name: string, style: string) => `<div class="${name}" style="${style}"></div>`
   const frame =
     (rail ? part(__BOOT_CLASSES__.rail, room ? `left:8px;top:8px;bottom:8px;width:${rail - 8}px;${FLOATING}` : `width:${rail}px`) : '') +
@@ -133,7 +136,7 @@ function draw() {
   const known = saved.screen === screenKey() && (!here || saved.path === here) ? saved.box : null
   const fresh = here === '/play' && (!spar || (!spar.moves?.length && (!spar.start || spar.start === FIRST)))
   const flipped = saved.turned === true && saved.path === here
-  const start = fresh || (first && !here) || (saved.start === true && saved.path === here)
+  const start = fresh || firstGame || (saved.start === true && saved.path === here)
   const box = known ?? guess
   if (room && angle === 'seat' && (flipped || settings.characters === false)) {
     target.innerHTML = frame

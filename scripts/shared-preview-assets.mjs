@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { resolve, join } from 'node:path'
+import { basePath, personal } from './build-target.ts'
 
 const root = process.cwd()
-const site = process.env.PREVIEW && process.env.GITHUB_WORKSPACE ? resolve(process.env.GITHUB_WORKSPACE, 'build/client') : null
+const site = !personal && process.env.PREVIEW && process.env.GITHUB_WORKSPACE ? resolve(process.env.GITHUB_WORKSPACE, 'build/client') : null
 const active = site && site !== resolve(root, 'build/client') && existsSync(site)
-const base = process.env.BASE_PATH ?? '/'
+const base = basePath
 const parentBase = `/${base.split('/').filter(Boolean).slice(0, -2).join('/')}/`.replace(/^\/\//, '/')
 
 function digest(directory) {

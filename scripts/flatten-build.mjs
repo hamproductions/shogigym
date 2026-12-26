@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { basePath, personal } from './build-target.ts'
 import { sharePreviewOutput } from './shared-preview-assets.mjs'
 
-const base = (process.env.BASE_PATH ?? '/').replace(/^\/|\/$/g, '')
+const base = basePath.replace(/^\/|\/$/g, '')
 const out = 'build/client'
 if (base) {
   const nested = join(out, base)
@@ -12,6 +13,7 @@ if (base) {
     rmSync(join(out, base.split('/')[0]), { recursive: true })
   }
 }
+if (personal) rmSync(join(out, 'engines', 'models'), { recursive: true, force: true })
 const notFound = join(out, '404')
 if (existsSync(join(notFound, 'index.html'))) {
   cpSync(join(notFound, 'index.html'), join(out, '404.html'))
@@ -42,7 +44,7 @@ const walk = (dir, path) => {
     if (statSync(full).isDirectory()) walk(full, `${path}${name}/`)
   }
 }
-walk(out, '/')
+if (!personal) walk(out, '/')
 const today = new Date().toISOString().slice(0, 10)
 writeFileSync(
   join(out, 'sitemap.xml'),
@@ -50,7 +52,7 @@ writeFileSync(
 )
 writeFileSync(
   join(out, 'robots.txt'),
-  process.env.PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /dev/\nDisallow: /pr/\nSitemap: ${site}/sitemap.xml\n`,
+  personal || process.env.PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /dev/\nDisallow: /pr/\nSitemap: ${site}/sitemap.xml\n`,
 )
 
 // Offline precache: list every file the app needs so the service worker can store them ahead of use, and stamp the cache name with a hash of that list so each build gets its own cache.

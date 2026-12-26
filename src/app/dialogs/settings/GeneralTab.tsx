@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { setSettings, playSound, useSettings, type Lang } from '@/appearance/settings'
 import { isRoom } from '@/appearance/rooms'
@@ -12,6 +13,11 @@ import { OpeningRow } from './OpeningRow'
 
 type GeneralTabProps = { level?: Level; onLevel?: (level: Level) => void; voice: boolean }
 
+const AccountStatus = lazy(() =>
+  import('@/personal/AccountStatus').catch(() => ({
+    default: ({ lang }: { lang: Lang }) => <Text role="status">{lang === 'ja' ? '同期を利用できません。' : 'Sync is unavailable.'}</Text>,
+  })),
+)
 const SAMPLE_MOVE = { written: '☖３四歩', spoken: 'pawn to 3 4', check: '' }
 
 export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
@@ -135,6 +141,9 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           </Text>
         </>
       )}
+      <Suspense fallback={null}>
+        <AccountStatus lang={st.lang} />
+      </Suspense>
     </>
   )
 }

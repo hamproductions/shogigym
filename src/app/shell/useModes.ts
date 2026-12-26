@@ -184,7 +184,7 @@ export function useModes({
   const training = useTraining({
     mode,
     level: levels.level,
-    welcome: levels.welcome,
+    welcome: levels.welcome || levels.checkingVisit,
     atRoot: !routeMode && !routeMain,
     restored,
     busy: session.mode === 'spar' && game.moves.length > 0 && !spar.over,

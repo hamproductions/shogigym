@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { newPlayer, onArrival } from '@/personal/visit'
 import type { Level } from '@/app/types'
 import { useHydrated } from '@/utils/hydrated'
 
@@ -16,7 +17,10 @@ export const savedLevel = (): Level => (storedLevel() === 'rules' ? 'rules' : 'n
 
 export function useLevel() {
   const [level, setLevelState] = useState<Level>(savedLevel)
-  const [undecided, setUndecided] = useState(() => storedLevel() === null)
+  const [undecided, setUndecided] = useState(newPlayer)
+  useEffect(() => {
+    if (undecided !== false) return onArrival(setUndecided)
+  }, [undecided])
   const [guide, setGuide] = useState(false)
   const hydrated = useHydrated()
   const setLevel = (next: Level) => {
@@ -36,7 +40,8 @@ export function useLevel() {
     level,
     previewLevel: (next: Level) => (undecided ? setLevelState(next) : setLevel(next)),
     setLevel,
-    welcome: hydrated && undecided,
+    welcome: hydrated && undecided === true,
+    checkingVisit: undecided === undefined,
     finishWelcome,
     guide,
     openGuide: () => setGuide(true),

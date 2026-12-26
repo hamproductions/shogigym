@@ -3,7 +3,8 @@ import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import pandacss from '@pandacss/vite'
 import { reactRouter } from '@react-router/dev/vite'
-import { build, defineConfig, type Plugin } from 'vite'
+import { build, defineConfig, type Connect, type Plugin } from 'vite'
+import { basePath } from './scripts/build-target.ts'
 import { compactJoseki, courseIndex } from './scripts/course-index.ts'
 import { sharedPreviewPlugin } from './scripts/shared-preview-assets.mjs'
 
@@ -29,14 +30,19 @@ function renderVersion() {
   return hash.digest('hex').slice(0, 12)
 }
 
+const isolate: Connect.NextHandleFunction = (_request, response, next) => {
+  for (const [name, value] of Object.entries(crossOriginIsolation)) response.setHeader(name, value)
+  next()
+}
+
 const isolationHeaders = (): Plugin => ({
   name: 'cross-origin-isolation',
   enforce: 'pre',
   configureServer(server) {
-    server.middlewares.use((_request, response, next) => {
-      for (const [name, value] of Object.entries(crossOriginIsolation)) response.setHeader(name, value)
-      next()
-    })
+    server.middlewares.use(isolate)
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use(isolate)
   },
 })
 
@@ -74,7 +80,7 @@ const bootLook = (): Plugin => {
       configFile: false,
       publicDir: false,
       logLevel: 'warn',
-      base: process.env.BASE_PATH ?? '/',
+      base: basePath,
       resolve: { alias },
       build: { write: false, minify: true, lib: { entry, formats: ['iife'], name: 'bootLook', fileName: 'boot-look' } },
     })
@@ -111,7 +117,7 @@ const englishMoveFacts = (): Plugin => {
 }
 
 export default defineConfig({
-  base: process.env.BASE_PATH ?? '/',
+  base: basePath,
   define: { __RENDER_VERSION__: JSON.stringify(renderVersion()) },
   resolve: {
     dedupe: ['three'],
@@ -172,6 +178,5 @@ export default defineConfig({
       },
     },
   },
-  server: { headers: crossOriginIsolation, fs: { allow: ['.', realpathSync('node_modules')] } },
-  preview: { headers: crossOriginIsolation },
+  server: { fs: { allow: ['.', realpathSync('node_modules')] } },
 })

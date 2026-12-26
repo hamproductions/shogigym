@@ -17,7 +17,7 @@ function SwapOut({ cards, onPick }: { cards: MyCard[]; onPick: (id: string) => v
   return (
     <Box w="100%">
       <styled.strong display="block" mb="2" fontSize="sm">
-        {t('mySheet.full')}
+        {t(cards.length > LIMIT ? 'mySheet.merged' : 'mySheet.full')}
       </styled.strong>
       <styled.ul display="grid" gridTemplateColumns="repeat(3, minmax(0, 1fr))" gap="2" m="0" p="0" listStyle="none">
         {shown.map(({ title, board }, i) => (

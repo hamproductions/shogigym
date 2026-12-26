@@ -15,7 +15,7 @@ export function MySheetTile({ onOpen }: { onOpen: (id: string) => void }) {
       <CardTitle display="flex" justifyContent="space-between" w="100%">
         {t('mySheet.title')}
         <styled.span color="fg.muted" fontWeight="medium" fontVariantNumeric="tabular-nums">
-          {cards.length} / {LIMIT}
+          {cards.length > LIMIT ? t('mySheet.collected', { n: cards.length }) : `${cards.length} / ${LIMIT}`}
         </styled.span>
       </CardTitle>
       {!cards.length && <CardText>{t('mySheet.empty')}</CardText>}

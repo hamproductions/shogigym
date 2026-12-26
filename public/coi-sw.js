@@ -70,13 +70,20 @@ self.addEventListener('fetch', (event) => {
   if (request.cache === 'only-if-cached' && request.mode !== 'same-origin') return
   const url = new URL(request.url)
   const sameOrigin = url.origin === self.location.origin
+  if (!sameOrigin || request.method !== 'GET') return
+  const navigate = request.mode === 'navigate'
+  const answerCode = navigate && url.hash && new URLSearchParams(url.hash.slice(1))
+  if ((navigate && url.searchParams.has('sync')) || (answerCode && answerCode.has('code') && answerCode.has('state'))) {
+    const fresh = fetch(request, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).catch(() => lastKept(request, true))
+    event.respondWith(fresh.then((response) => (response ? isolate(response) : Response.error())))
+    return
+  }
   const fullBook = url.pathname.includes('/books/peta233-full-v1/')
   const evalFile = url.pathname.includes('/eval/') || url.pathname.includes('/engines/models/')
-  if (fullBook || evalFile || local || request.method !== 'GET' || !sameOrigin) {
+  if (fullBook || evalFile || local) {
     event.respondWith(fetch(request).then(isolate))
     return
   }
-  const navigate = request.mode === 'navigate'
   // A cached page opens at once and refreshes behind it, so launching offline (or on a slow link) never waits on the network.
   let refreshed
   if (navigate) event.waitUntil(new Promise((resolve) => (refreshed = resolve)))
