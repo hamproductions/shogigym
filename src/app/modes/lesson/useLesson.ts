@@ -10,12 +10,13 @@ import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
-import { courseNodeAt, goodBranches, lessonText, lineOf, setupOf, strip } from '@/utils/book'
+import { courseNodeAt, goodBranches, lessonText, lineOf, mainBranch, setupOf, strip } from '@/utils/book'
 import { sfenAfter, sideMark, squareName } from '@/utils/notation'
 import { markOpened } from '@/app/practice'
 import { freshScore, type LessonMode, type Score, type Tab } from '@/app/types'
 import { moveGloss } from '@/app/pieces'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import { isLessonAnswer } from '@/utils/lessonMoves'
 import { isBeginnerUnit, isStrategyUnit } from './finish/beginner'
 import { figureMarks, type MentionMove } from './figureMarks'
 import { readsNotation } from './guide/notation'
@@ -67,7 +68,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
     const asked = lineOf(course, game.moves)
       .steps.map((step, ply) => ({ ...step, ply }))
-      .filter(({ node, ply }) => ply >= leadIn && sideToMove(node) === course.userSide)
+      .filter(({ node, ply }) => ply >= leadIn && sideToMove(node) === course.userSide && node.branches.some(isLessonAnswer))
     return { done: asked.filter(({ usi, ply }) => ply < cursor && game.moves[ply] === usi).length, total: asked.length }
   }, [course, cursor, game.moves])
 
@@ -78,7 +79,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     () => (active && course ? courseNodeAt(course, played, liveSfen, i18n.language) : undefined),
     [active, course, played, liveSfen, i18n.language],
   )
-  const good = goodBranches(node)
+  const choices = goodBranches(node)
+  const good = toMove === userSide ? choices.filter(isLessonAnswer) : choices
+  const example = active && !preview && !good.length && choices.length ? mainBranch(node) : undefined
   const { setSourceMarks } = session
   const readingPosition = `${course?.id}:${played.join(' ')}:${liveSfen}`
   const readingParts = (course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined)?.split('\n').filter(Boolean) ?? []
@@ -105,7 +108,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     if (active && course && atEnd && !(done && readingComplete) && !preview) openLine.current = course.id
   }, [active, course, atEnd, done, readingComplete, preview])
   const finishedNow = useCallback(() => !!course && openLine.current === course.id, [course])
-  const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !done && !preview && !mistakes.mistake
+  const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !example && !done && !preview && !mistakes.mistake
   const question = asking && askedBranch && !asks[answerKey] ? (i18n.language === 'ja' ? askedBranch.ask : (askedBranch.askEn ?? askedBranch.ask)) : undefined
   const questionOpen = !!question
   const unread = guided && asking && !!nextAsked && !questionOpen && !asks[answerKey]
@@ -232,7 +235,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       let sfen = snapshot.game.start
       for (const [ply, usi] of snapshot.game.moves.entries()) {
         const node = courseNodeAt(snapshot.course, snapshot.game.moves.slice(0, ply), sfen)
-        if (node && sideToMove(node) === snapshot.course.userSide && goodBranches(node).some((branch) => branch.usi === usi))
+        if (node && sideToMove(node) === snapshot.course.userSide && node.branches.some((branch) => isLessonAnswer(branch) && branch.usi === usi))
           answeredHere.current.add(`${ply}:${strip(sfen)}`)
         const next = applyUsi(sfen, usi)
         if (!next) break
@@ -349,6 +352,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const instruction = () => {
     if (!course) return building ?? t('app.pickATechniqueOrAn')
     if (offBook) return t('app.offTheLessonLineGo')
+    if (example) return t('learn.exampleMistake')
     if (round?.over) return t('offBook.round.over')
     if (round?.left && round.asking && !showAnswer) return t(roundQuestion(round.left))
     if (done && !task.task) return t('app.lineComplete')
@@ -446,6 +450,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     progress,
     node,
     good,
+    example,
     asking,
     offBook,
     done,

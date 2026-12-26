@@ -68,7 +68,7 @@ export function LessonPane({ onPlayOut, ...pane }: LessonPaneProps) {
 function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, onBack, learn }: Omit<LessonPaneProps, 'onPlayOut'>) {
   const { t } = useTranslation()
   const { course, game, liveSfen: sfen, userSide, lastMove, prevSfen, preview, atEnd, flipped } = useSession()
-  const { lessonMode, score, justRight, checking, progress, done, asking, offBook, good, showAnswer } = lesson
+  const { lessonMode, score, justRight, checking, progress, done, asking, example, offBook, good, showAnswer } = lesson
   useCourseVersion()
   const { finishedNow } = lesson
   useEffect(() => {
@@ -149,6 +149,13 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
         <WhatIfCard course={course} className={card} />
       ) : lesson.round?.over ? (
         <RoundDone key={lesson.round.path.join()} course={course} lesson={lesson} round={lesson.round} className={card} />
+      ) : example ? (
+        <Card className={card}>
+          <strong role="status">{t('learn.exampleMistake')}</strong>
+          <Button variant="primary" minH="11" mt="2" onClick={() => onPlayReply(example.usi)}>
+            <Marks>{t('learn.playExample', { move: moveText(sfen, example.usi) })}</Marks>
+          </Button>
+        </Card>
       ) : lesson.round?.asking && lesson.round.left && asking && !showAnswer ? (
         <RoundCard lesson={lesson} left={lesson.round.left} mistake={mistake} />
       ) : done ? (

@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import { goodBranches, mainBranch, quizReply, replyWeight, setupOf, strip } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import { isLessonAnswer } from '@/utils/lessonMoves'
 import { sideToMove, type Course, type JosekiMove, type JosekiNode } from '@/utils/model'
 
 export type Surprise = { node: JosekiNode; reply: JosekiMove; path: string[] }
@@ -40,7 +41,7 @@ export function surprisesOf(course: Course): Surprise[] {
     ply < from || sideToMove(node) === course.userSide
       ? []
       : goodBranches(node)
-          .filter((reply) => reply.usi !== moves[ply] && mainBranch(reply.child))
+          .filter((reply) => reply.usi !== moves[ply] && reply.child?.branches.some(isLessonAnswer))
           .map((reply) => ({ node, reply, path: [...moves.slice(0, ply), reply.usi] })),
   )
 }

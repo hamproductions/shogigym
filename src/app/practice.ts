@@ -1,5 +1,6 @@
 import { setupOf } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import { isLessonAnswer } from '@/utils/lessonMoves'
 import {
   COURSES,
   SETUPS,
@@ -108,7 +109,7 @@ function trainablePositions() {
     const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
     walkNodes(course.root, (node, path) => {
       if (path.length < leadIn) return
-      if (sideToMove(node) !== course.userSide || !node.branches.some((b) => b.kind !== 'deviation')) return
+      if (sideToMove(node) !== course.userSide || !node.branches.some(isLessonAnswer)) return
       const key = questionKey(node.sfen, course)
       if (key === FIRST_POSITION) return
       const hit = seen.get(key)
@@ -144,7 +145,7 @@ export function courseProgress(course: Course) {
   const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
   walkNodes(course.root, (node, path) => {
     if (path.length < leadIn) return
-    if (sideToMove(node) !== course.userSide || !node.branches.some((b) => b.kind !== 'deviation')) return
+    if (sideToMove(node) !== course.userSide || !node.branches.some(isLessonAnswer)) return
     total++
     if (isLearned(getCard(questionKey(node.sfen, course)))) learned++
   })
@@ -174,7 +175,7 @@ export function reviewCounts(now = Date.now()) {
   }
 }
 
-const rightMoves = (node: JosekiNode) => node.branches.filter((b) => b.kind !== 'deviation').map((b) => b.usi)
+const rightMoves = (node: JosekiNode) => node.branches.filter(isLessonAnswer).map((b) => b.usi)
 
 function cardsLeftToday() {
   const { goals, done } = dayLog()
@@ -197,13 +198,14 @@ function newPositions(all: Spot[]): Spot[] {
 function positionItem(spot: Spot): ReviewItem {
   const taught = spot.alts.find((alt) => alt.course.id === getCard(spot.key)?.course)
   const { course, node } = taught ?? spot
+  const mistakes = new Set(node.branches.filter((branch) => branch.slip).map((branch) => branch.usi))
   return {
     kind: 'position',
     key: spot.key,
     course,
     node,
     moves: (findPath(course.root, node.id) ?? []).map((b) => b.usi),
-    accept: [...new Set([node, ...(taught ? [] : spot.alts.map((alt) => alt.node))].flatMap(rightMoves))],
+    accept: [...new Set([node, ...(taught ? [] : spot.alts.map((alt) => alt.node))].flatMap(rightMoves))].filter((usi) => !mistakes.has(usi)),
   }
 }
 

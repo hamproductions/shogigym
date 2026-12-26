@@ -4,6 +4,7 @@ import type { Plugin } from 'vite'
 import { BOOK_SHARDS, bookSlot } from '../src/utils/bookShards.ts'
 import { DERIVED, derive } from '../src/utils/derivedCourses.ts'
 import { lessonLeadIn } from '../src/utils/lessonLeadIn.ts'
+import { isLessonAnswer } from '../src/utils/lessonMoves.ts'
 import { positionHash } from '../src/utils/positionHash.ts'
 
 type IndexBranch = {
@@ -57,7 +58,7 @@ export const compactJoseki = (): Plugin => ({
 function trainableOf(root: IndexNode, leadIn = 0) {
   const trainable: Record<'sente' | 'gote', string[]> = { sente: [], gote: [] }
   const walk = (node: IndexNode, depth = 0) => {
-    if (depth >= leadIn && node.branches.some((b) => b.kind !== 'deviation'))
+    if (depth >= leadIn && node.branches.some(isLessonAnswer))
       trainable[node.sfen.split(' ')[1] === 'b' ? 'sente' : 'gote'].push(positionHash(node.sfen))
     for (const branch of node.branches) if (branch.child) walk(branch.child, depth + 1)
   }

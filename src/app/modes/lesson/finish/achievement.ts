@@ -1,5 +1,6 @@
-import { mainBranch, setupOf, strip, timesSeen } from '@/utils/book'
+import { setupOf, strip, timesSeen } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
+import { isLessonAnswer } from '@/utils/lessonMoves'
 import { sideToMove, type Course, type JosekiNode } from '@/utils/model'
 import { positionOf } from '@/utils/shogi'
 import { taskRecords } from '../tasks/records'
@@ -55,7 +56,7 @@ export function otherReplies(course: Course, moves: string[]) {
     if (!node) break
     if (sideToMove(node) !== course.userSide)
       for (const branch of node.branches)
-        if (branch.usi !== usi && branch.kind !== 'deviation' && branch.child && mainBranch(branch.child))
+        if (branch.usi !== usi && branch.kind !== 'deviation' && branch.child?.branches.some(isLessonAnswer))
           replies.push({ id: branch.child.id, ply: ply + 1, sfen: node.sfen, usi: branch.usi, seen: timesSeen(course, node, branch.usi) > 0 })
     node = node.branches.find((branch) => branch.usi === usi)?.child
   }

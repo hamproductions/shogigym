@@ -2,7 +2,8 @@ import { COURSE_SIDES } from '@/data/courseSides'
 import { MATCHUPS } from '@/data/matchups'
 import { TECHNIQUES, strategyById, type Level, type Matchup, type Text } from '@/data/strategies'
 import { TITLES_EN } from '@/data/titlesEn'
-import type { Course, JosekiNode, RawCourse } from './model'
+import { isLessonAnswer } from './lessonMoves'
+import type { Course, JosekiMove, JosekiNode, RawCourse } from './model'
 
 type Side = 'sente' | 'gote'
 
@@ -75,6 +76,30 @@ export const strategiesAt = (baseId: string, side: Side) => COURSE_SIDES[baseId]
 
 const isAboutThem = ({ title }: Matchup) => !title || /^(vs|Meeting) /.test(title.en)
 
+function asMistake(move: JosekiMove): JosekiMove {
+  const replies = move.child?.branches
+  const reply = replies?.find((branch) => branch.kind === 'main') ?? replies?.[0]
+  return {
+    ...move,
+    kind: 'deviation',
+    punishNote: move.punishNote ?? reply?.note,
+    punishNoteEn: move.punishNoteEn ?? reply?.noteEn,
+  }
+}
+
+export function mirroredRoot(node: JosekiNode, side: Side): JosekiNode {
+  const mine = node.sfen.split(' ')[1] === (side === 'sente' ? 'b' : 'w')
+  const choice = mine && node.branches.some(isLessonAnswer)
+  let changed = false
+  const branches = node.branches.map((branch) => {
+    const child = branch.child && mirroredRoot(branch.child, side)
+    const move = choice && branch.slip ? asMistake(branch) : branch
+    changed ||= child !== branch.child || move !== branch
+    return child === branch.child ? move : { ...move, child }
+  })
+  return changed ? { ...node, branches } : node
+}
+
 export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
   const byId = new Map(raws.map((r) => [r.id, r]))
   const courses = new Map<string, Course>()
@@ -88,6 +113,7 @@ export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
     const titleEn = raw.titleEn ?? TITLES_EN[raw.id]
     const course: Course = {
       ...raw,
+      root: mirrored ? mirroredRoot(raw.root, userSide) : raw.root,
       id,
       baseId: raw.id,
       title: mirrored ? `相手の作戦「${raw.title}」` : raw.title,

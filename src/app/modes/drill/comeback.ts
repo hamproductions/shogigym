@@ -2,6 +2,7 @@ import { InitialPositionSFEN, PieceType } from 'tsshogi'
 import { LONG_BREAK, dayLog, daysAway, practisedOn } from '@/app/daily'
 import { finishedChapters } from '@/data/curriculum'
 import { goodBranches, lineOf } from '@/utils/book'
+import { isLessonAnswer } from '@/utils/lessonMoves'
 import { courseById, courseLoaded, loadCourses, sideToMove, type Course } from '@/utils/model'
 import { isMate, positionOf } from '@/utils/shogi'
 import { cardKey } from '@/utils/srs'
@@ -17,10 +18,15 @@ const lastChapters = () =>
 
 function lastMove(course: Course): MoveItem | undefined {
   const { steps } = lineOf(course, [])
-  const at = steps.findLastIndex(({ node }) => sideToMove(node) === course.userSide)
+  const at = steps.findLastIndex(({ node }) => sideToMove(node) === course.userSide && node.branches.some(isLessonAnswer))
   if (at < 0 || steps[at].node.sfen === InitialPositionSFEN.STANDARD) return undefined
   const { node, usi } = steps[at]
-  const accept = [usi, ...goodBranches(node).map((branch) => branch.usi)]
+  const accept = [
+    usi,
+    ...goodBranches(node)
+      .filter(isLessonAnswer)
+      .map((branch) => branch.usi),
+  ]
   return { kind: 'win', key: cardKey('win', course.id), course, node, moves: steps.slice(0, at).map((step) => step.usi), accept: [...new Set(accept)] }
 }
 
