@@ -122,6 +122,12 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
       </styled.strong>
       <Box display="flex" flexWrap="wrap" alignItems="center" gap="2">
         {open && <Progress run={run} />}
+        {open && run.passedBy && (
+          <Button minH="11" variant="primary" onClick={run.undo}>
+            <Icon name="undo" size={16} />
+            {t('tasks.undo')}
+          </Button>
+        )}
         {open ? (
           <Button minH="11" disabled={showing} onClick={run.show}>
             {t('tasks.showMe')}
@@ -133,9 +139,11 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
         )}
         {open && collect && moves > 0 && (
           <>
-            <Button minW="11" minH="11" disabled={showing} onClick={run.undo} aria-label={t('tasks.undo')} title={t('tasks.undo')}>
-              <Icon name="undo" size={16} />
-            </Button>
+            {!run.passedBy && (
+              <Button minW="11" minH="11" disabled={showing} onClick={run.undo} aria-label={t('tasks.undo')} title={t('tasks.undo')}>
+                <Icon name="undo" size={16} />
+              </Button>
+            )}
             <Button minW="11" minH="11" disabled={showing} onClick={run.restart} aria-label={t('tasks.restart')} title={t('tasks.restart')}>
               <Icon name="reset" size={16} />
             </Button>

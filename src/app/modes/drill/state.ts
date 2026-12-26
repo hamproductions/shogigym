@@ -5,7 +5,7 @@ const SECOND_TRIES = 3
 /** `again` was missed first and found from memory at the end of the round. */
 export type Outcome = 'right' | 'wrong' | 'helped' | 'again'
 /** Why a move was turned down without counting against the card. */
-export type Aside = 'fine' | 'unsure' | 'follow'
+export type Aside = 'fine' | 'unsure' | 'follow' | 'rookPawn' | 'advancedPawn'
 
 export type DrillState = {
   queue: ReviewQueue
@@ -39,8 +39,8 @@ const WORSE: Outcome[] = ['right', 'again', 'helped', 'wrong']
 const worst = (a?: Outcome, b?: Outcome) => (a && b ? WORSE[Math.max(WORSE.indexOf(a), WORSE.indexOf(b))] : (a ?? b))
 
 /** The pieces of a mixed review are one round and take one place, as in the plan of the day. */
-function placeNames({ items }: Pick<DrillState, 'items'>) {
-  const mixed = !items.every(isRoundPiece)
+function placeNames({ items, queue }: Pick<DrillState, 'items' | 'queue'>) {
+  const mixed = queue !== 'pieces'
   return items.map((item, i) => (mixed && isRoundPiece(item) ? 'round' : `${item.key}|${i}`))
 }
 
@@ -57,9 +57,9 @@ export function cardNumber(drill: DrillState) {
 }
 
 /** "Piece 2 of 3" inside a mixed review. */
-export function pieceNumber({ items, index }: DrillState) {
+export function pieceNumber({ items, index, queue }: DrillState) {
   const pieces = items.filter(isRoundPiece)
-  if (pieces.length < 2 || pieces.length === items.length || !isRoundPiece(items[index])) return undefined
+  if (pieces.length < 2 || queue === 'pieces' || !isRoundPiece(items[index])) return undefined
   return { value: pieces.indexOf(items[index]) + 1, total: pieces.length }
 }
 
@@ -69,6 +69,8 @@ export const answeredOf = (drill: DrillState) => placesOf(drill).filter(({ outco
 
 const missed = ({ queue, outcomes }: DrillState) =>
   queue === 'new' || queue === 'pieces' ? [] : outcomes.flatMap((outcome, i) => (outcome === 'wrong' ? [i] : [])).slice(0, SECOND_TRIES)
+
+export const askedAgain = (drill: DrillState) => !drill.retry && missed(drill).includes(drill.index)
 
 /** The place of the next card. After the last one the missed cards come once more. */
 export function following(drill: DrillState): { index: number; again?: number[] } {

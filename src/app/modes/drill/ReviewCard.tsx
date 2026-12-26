@@ -3,6 +3,8 @@ import { Square } from 'tsshogi'
 import type { TFunction } from 'i18next'
 import { Flex, styled, Wrap } from 'styled-system/jsx'
 import { SquareText } from '@/app/modes/lesson/SquareText'
+import { readsNotation } from '@/app/modes/lesson/guide/notation'
+import { ShownMistake } from '@/app/modes/lesson/guide/ShownMistake'
 import { BoardPad } from '@/app/modes/lesson/tasks/BoardPad'
 import { Muted, Note, Result, TaskText } from '@/app/panels/panels.styles'
 import { expectedMoves, type ReviewItem } from '@/app/practice'
@@ -10,14 +12,16 @@ import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { Marks } from '@/app/ui/SideMark'
 import { reasonIn } from '@/features/notebook/mistakeGroups'
+import { chapterNameOf } from '@/features/path/names'
 import { CheckAnswers } from '@/features/is-it-mate/CheckAnswers'
 import { BranchAnswers } from '@/features/which-one/BranchAnswers'
 import { CardWords } from '@/features/sheets/SheetBlocks'
 import { weaknessOfMistake, type Weakness } from '@/utils/learning'
+import { setupOf } from '@/utils/book'
 import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
-import { cardNumber, pieceNumber, type DrillState } from './state'
+import { askedAgain, cardNumber, pieceNumber, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 import type { Drill } from './useDrill'
 
@@ -60,15 +64,17 @@ function Found({ taps }: { taps: TapCard }) {
 function Source({ drill, item }: { drill: DrillState; item: ReviewItem }) {
   const { t, i18n } = useTranslation()
   const ja = i18n.language === 'ja'
-  const title =
-    item.kind === 'sheet' ? (ja ? item.sheet.title.ja : item.sheet.title.en) : 'course' in item && item.course && courseTitle(item.course, i18n.language)
+  const course = 'course' in item && item.course
+  const setup = course && setupOf(course)
+  const unit = setup && setup.path ? (ja ? setup.ja : setup.name) : ''
+  const title = item.kind === 'sheet' ? (ja ? item.sheet.title.ja : item.sheet.title.en) : course && chapterNameOf(courseTitle(course, i18n.language), unit)
   const piece = pieceNumber(drill)
-  const last = (item.kind === 'position' || item.kind === 'win') && item.moves.length ? item : undefined
+  const last = (item.kind === 'position' || item.kind === 'win') && item.moves.length && readsNotation(item.course) ? item : undefined
   return (
     <Muted mt="0">
       {drill.again ? t('cards.onceMore') : t('review.cardOf', cardNumber(drill))}
       {piece && !drill.again && t('cards.pieceOf', piece)}
-      {title ? t('review.from', { title }) : ''}
+      {title ? t('cards.source', { title }) : ''}
       {last && <Marks>{t('review.after', { move: moveText(sfenAfter(last.course.root.sfen, last.moves.slice(0, -1)), last.moves.at(-1)!) })}</Marks>}
     </Muted>
   )
@@ -109,14 +115,19 @@ function Answer({ trainer, drill, item, mistakePreview, onSheet }: ReviewCardPro
   const { t, i18n } = useTranslation()
   const note = lessonNoteOf(item, i18n.language)
   const missed = drill.result === 'wrong'
+  const guided = item.kind === 'position' && !readsNotation(item.course)
   const done = item.kind === 'tap' && (i18n.language === 'ja' ? item.task.done.ja : item.task.done.en)
   const text = note || done
   return (
     <>
-      <Result tone={missed && !drill.fixed && item.kind !== 'tap' ? 'wrong' : 'right'} mt="3" role="status">
+      <Result tone={missed && !drill.fixed && item.kind !== 'tap' ? 'wrong' : 'right'} mt="3">
         <Marks>{trainer.verdict}</Marks>
-        {missed && item.kind !== 'tap' && !drill.fixed && (mistakePreview ? t('review.theBoardIsShowingWhat') : t('review.itIsMarkedWithA'))}
-        {missed && !drill.retry && item.kind !== 'tap' && !(item.kind === 'mistake' && item.mistake.trick) && t('review.thisCardComesBackIn')}
+        {missed && item.kind !== 'tap' && !drill.fixed && !guided && (mistakePreview ? t('review.theBoardIsShowingWhat') : t('review.itIsMarkedWithA'))}
+        {missed &&
+          !drill.retry &&
+          item.kind !== 'tap' &&
+          !(item.kind === 'mistake' && item.mistake.trick) &&
+          t(askedAgain(drill) ? 'cards.roundRetry' : 'review.thisCardComesBackIn')}
       </Result>
       {text && (
         <Note mt="3">
@@ -171,6 +182,7 @@ export function ReviewCard(props: ReviewCardProps) {
   const learning = drill.queue === 'new' && !drill.result
   const task = item.kind === 'win' && !drill.aside ? `${t('cards.welcomeBack')} ${question}` : question
   const note = learning && lessonNoteOf(item, i18n.language)
+  if (trainer.correction) return <ShownMistake {...trainer.correction} />
   if (item.kind === 'check')
     return (
       <>
@@ -194,20 +206,17 @@ export function ReviewCard(props: ReviewCardProps) {
         </TaskText>
       )}
       {!drill.result && drill.aside && (
-        <Result tone={drill.aside === 'fine' ? 'right' : 'none'} bg={drill.aside === 'fine' ? undefined : 'surface.2'} mt="3" role="status">
+        <Result tone={drill.aside === 'fine' ? 'right' : 'none'} bg={drill.aside === 'fine' ? undefined : 'surface.2'} mt="3">
           {t(`cards.aside.${drill.aside}`)}
         </Result>
       )}
-      {!drill.result && drill.checking && (
-        <Muted mt="3" role="status">
-          {t('app.checkingThatMove')}
-        </Muted>
-      )}
+      {trainer.selected && <Muted mt="3">{t('cards.selected')}</Muted>}
+      {!drill.result && drill.checking && <Muted mt="3">{t('app.checkingThatMove')}</Muted>}
       {item.kind === 'tap' && !drill.result && (
         <>
           <Found taps={taps} />
           {taps.miss && (
-            <Result tone="wrong" mt="3" role="status">
+            <Result tone="wrong" mt="3">
               {taps.miss}
             </Result>
           )}

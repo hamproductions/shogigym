@@ -22,7 +22,10 @@ function isAsked(id: SignId, sfen: string, square: Square) {
 }
 
 /** Five looks before a move, always in the same order. The learner answers each one on the board; the first find ends the search. */
-export function useThinking({ mode, liveSfen, atEnd, userTurn, preview, setSelection, setPeekFrom, setTrial, setSourceMarks }: BoardSession, allowed: boolean) {
+export function useThinking(
+  { mode, liveSfen, atEnd, userTurn, preview, setSelection, setPeekFrom, registerTrial, setSourceMarks }: BoardSession,
+  allowed: boolean,
+) {
   const [thinking, setThinking] = useState<Thinking | null>(null)
   const possible = allowed && mode === 'spar' && userTurn && atEnd && !preview
   const now = possible && thinking?.sfen === liveSfen ? thinking : null
@@ -51,9 +54,8 @@ export function useThinking({ mode, liveSfen, atEnd, userTurn, preview, setSelec
 
   useEffect(() => {
     if (!asking) return
-    setTrial({ base: liveSfen, sfens: [liveSfen], moves: NO_MOVES, onSquare: (square) => press.current(square) })
-    return () => setTrial(null)
-  }, [asking, liveSfen, setTrial, press])
+    return registerTrial({ base: liveSfen, sfens: [liveSfen], moves: NO_MOVES, onSquare: (square) => press.current(square) })
+  }, [asking, liveSfen, registerTrial, press])
   useEffect(() => {
     if (!marked) return
     const marks = signMarks(liveSfen, marked)

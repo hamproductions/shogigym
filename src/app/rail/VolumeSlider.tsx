@@ -11,10 +11,11 @@ export function VolumeSlider({ value }: { value: number }) {
       max={1}
       step={0.05}
       value={[value]}
-      aria-label={[t('settings.volume')]}
+      getAriaValueText={({ value }) => `${Math.round(value * 100)}%`}
       onValueChange={({ value }) => setSettings({ sound: value[0] > 0, volume: value[0] })}
       onValueChangeEnd={() => playSound('move')}
     >
+      <Slider.Label srOnly>{t('settings.volume')}</Slider.Label>
       <Slider.Control>
         <Slider.Track>
           <Slider.Range />

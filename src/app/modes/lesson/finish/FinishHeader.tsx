@@ -15,8 +15,8 @@ export function FinishHeader({ course, lesson, moves }: { course: Course; lesson
   const counted = lesson.lessonMode === 'quiz' ? 'finish.firstTry' : 'finish.found'
   const summary = total > 0 ? !jumped && t(counted, { found, count: total }) : lesson.progress?.total ? t('finish.noQuestions') : ''
   return (
-    <Flex align="center" justify="space-between" gap="3">
-      <Box minW="0">
+    <Flex align="center" justify="space-between" gap="3" flexWrap="wrap">
+      <Box minW="0" flex="1 1 9rem">
         <styled.strong display="block" fontFamily="mincho" fontWeight="heavy" fontSize="xl" lineHeight="snug">
           {t(stars === 3 ? 'finish.perfect' : 'finish.done')}
         </styled.strong>

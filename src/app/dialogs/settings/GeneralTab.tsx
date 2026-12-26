@@ -75,10 +75,11 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           step={0.05}
           disabled={!st.sound}
           value={[st.volume]}
-          aria-label={[t('settings.volume')]}
+          getAriaValueText={({ value }) => `${Math.round(value * 100)}%`}
           onValueChange={({ value }) => setSettings({ volume: value[0] })}
           onValueChangeEnd={() => playSound('move')}
         >
+          <Slider.Label srOnly>{t('settings.volume')}</Slider.Label>
           <Slider.Control>
             <Slider.Track>
               <Slider.Range />

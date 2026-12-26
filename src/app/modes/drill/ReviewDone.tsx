@@ -57,7 +57,7 @@ export function ReviewDone({ trainer, drill, counts, nextStep, back }: ReviewDon
   const more = !pieces && !chart && !nextStep && counts.due > 0
   return (
     <Card tone="good">
-      <styled.strong display="block" fontFamily="mincho" fontWeight="heavy" fontSize="xl" lineHeight="snug" role="status">
+      <styled.strong display="block" fontFamily="mincho" fontWeight="heavy" fontSize="xl" lineHeight="snug">
         {doneTitle(t, drill)}
       </styled.strong>
       <Outcomes drill={drill} />

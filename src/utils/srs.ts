@@ -1,3 +1,4 @@
+import { InitialPositionSFEN } from 'tsshogi'
 import { endOfPracticeDay } from '@/app/daily'
 import { LADDER } from './reviewTimes'
 import { sharedStore } from './sharedStore'
@@ -19,16 +20,26 @@ const STORAGE_KEY = 'joseki-practice:srs:v2'
 
 type Cards = Record<string, Card>
 
-const usable = (saved: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(saved).filter(([, card]) => !!card && typeof (card as Card).due === 'number')) as Cards
+export const cardKey = (scope: string, id: string) => `${scope}#${id}`
+
+export const positionKey = (sfen: string) => cardKey('pos', sfen.split(' ').slice(0, 3).join(' '))
+
+export const FIRST_POSITION = positionKey(InitialPositionSFEN.STANDARD)
+const LEGACY_FIRST = new Set(['lesson-rules-game-1', 'lesson-rules-setup-3', 'lesson-rules-setup-5'])
+
+function usable(saved: Record<string, unknown>) {
+  const cards = Object.fromEntries(Object.entries(saved).filter(([, card]) => !!card && typeof (card as Card).due === 'number')) as Cards
+  const original = cards[FIRST_POSITION]
+  if (original?.course && LEGACY_FIRST.has(original.course)) {
+    const key = cardKey('first', original.course)
+    cards[key] ??= { ...original, key }
+  }
+  return cards
+}
 
 const store = sharedStore<Cards>(STORAGE_KEY, usable)
 
 export const subscribe = store.subscribe
-
-export const cardKey = (scope: string, id: string) => `${scope}#${id}`
-
-export const positionKey = (sfen: string) => cardKey('pos', sfen.split(' ').slice(0, 3).join(' '))
 
 export const getCard = (key: string): Card | undefined => store.get()[key]
 
@@ -55,7 +66,7 @@ export function record(key: string, correct: boolean, course?: string, now = Dat
 /** Solved with a hint: the level stays and the card leaves today's pile. */
 export function putOff(key: string, course?: string, now = Date.now()) {
   store.change((cards) => {
-    const card = cards[key] ?? { key, level: 1, due: now, mistakes: 0, reviews: 0, course }
+    const card = cards[key] ?? { key, level: 1, due: now, mistakes: 0, reviews: 0, lastCorrect: false, course }
     const due = Math.max(now + LADDER[0], card.level > 1 ? endOfPracticeDay(now) : 0)
     return { ...cards, [key]: { ...card, due, reviewedAt: now, reviews: card.reviews + 1 } }
   })

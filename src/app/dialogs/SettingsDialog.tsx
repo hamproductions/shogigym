@@ -6,6 +6,7 @@ import { EngineSettings } from '@/app/EngineSettings'
 import type { Level } from '@/app/types'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { Tabs } from '@/app/ui/Tabs'
+import { useTabPanel } from '@/app/ui/useTabPanel'
 import { AboutTab } from './settings/AboutTab'
 import { BoardTab } from './settings/BoardTab'
 import { GeneralTab } from './settings/GeneralTab'
@@ -30,6 +31,7 @@ export function SettingsDialog({
 }) {
   const { t } = useTranslation()
   const [tab, setTab] = useState(start)
+  const panel = useTabPanel(tab)
   const tabs: { id: SettingsTab; label: string }[] = [
     { id: 'general', label: t('settings.general') },
     { id: 'board', label: t('settings.board') },
@@ -62,8 +64,16 @@ export function SettingsDialog({
         pl="5"
         onClose={onClose}
       />
-      <Tabs items={availableTabs ? tabs.filter(({ id }) => availableTabs.includes(id)) : tabs} value={tab} onChange={setTab} flex="none" px="4" />
-      <Box flex="1" minH="0" overflowY="auto" pt="2" px="5" pb="5">
+      <Tabs
+        label={t('settings.settings')}
+        panelId={panel.id}
+        items={availableTabs ? tabs.filter(({ id }) => availableTabs.includes(id)) : tabs}
+        value={tab}
+        onChange={setTab}
+        flex="none"
+        px="4"
+      />
+      <Box {...panel} flex="1" minH="0" overflowY="auto" pt="2" px="5" pb="5">
         {tab === 'general' && <GeneralTab level={level} onLevel={onLevel} voice={!customFace} />}
         {tab === 'board' && <BoardTab />}
         {tab === 'pieces' && <PieceTab customFace={customFace} />}

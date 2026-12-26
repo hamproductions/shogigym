@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN, Square } from 'tsshogi'
 import { courseTitle, findPath, loadCourse, sideToMove, type Course, type JosekiNode } from '@/utils/model'
 import { applyUsi, moveText, positionOf } from '@/utils/shogi'
-import { positionKey, record } from '@/utils/srs'
+import { putOff, record } from '@/utils/srs'
+import { questionKey } from '@/app/modes/drill/positionCards'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Mistakes } from '@/app/hooks/useMistake'
@@ -368,6 +369,15 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     return t(Object.values(asks).at(-1) === 'found' ? 'lesson.foundIt' : 'lesson.gotThere')
   })()
 
+  const noteHelp = (revealed: boolean) => {
+    if (!shownHere.current.has(answerKey) && !missedHere.current.has(answerKey) && !answeredHere.current.has(answerKey)) {
+      const key = questionKey(liveSfen, course)
+      if (revealed) record(key, false, course?.id)
+      else putOff(key, course?.id)
+    }
+    shownHere.current.add(answerKey)
+  }
+
   return {
     lessonMode,
     /** The panel tells a wrong move by itself, without the banner and the replay buttons. */
@@ -377,13 +387,13 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     attempts,
     showAnswer,
     revealAnswer: () => {
-      shownHere.current.add(answerKey)
+      noteHelp(true)
       setAnswerAt(answerKey)
     },
     hintAnswer: () => {
       const move = good[0] && positionOf(liveSfen).createMoveByUSI(good[0].usi)
       if (!move) return
-      shownHere.current.add(answerKey)
+      noteHelp(false)
       session.setSelection({ from: move.from, color: move.color })
     },
     visibleTitle,
@@ -400,12 +410,12 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       const usi = askedBranch?.usi
       const move = usi && positionOf(liveSfen).createMoveByUSI(usi)
       if (!move) return
-      shownHere.current.add(answerKey)
+      noteHelp(false)
+      mistakes.setMistake(null)
       session.setSelection({ from: move.from, color: move.color })
     },
     revealQuestion: () => {
-      if (!shownHere.current.has(answerKey) && !missedHere.current.has(answerKey)) record(positionKey(liveSfen), false, course?.id)
-      shownHere.current.add(answerKey)
+      noteHelp(true)
       mistakes.setMistake(null)
       setAsks((seen) => ({ ...seen, [answerKey]: 'helped' }))
       setFound(null)

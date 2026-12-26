@@ -52,6 +52,10 @@ export function useBoardSession() {
   const [sourceMarks, setSourceMarks] = useState<SourceMarks | null>(null)
   const [landing, setLanding] = useState<string | null>(null)
   const [trialSet, setTrial] = useState<Trial | null>(null)
+  const registerTrial = useCallback((trial: Trial) => {
+    setTrial(trial)
+    return () => setTrial((current) => (current === trial ? null : current))
+  }, [])
 
   const sfens = useMemo(() => {
     const out = [game.start]
@@ -275,7 +279,7 @@ export function useBoardSession() {
     sourceMarks,
     setSourceMarks,
     trial,
-    setTrial,
+    registerTrial,
     sfens,
     previewSfens,
     liveSfen,

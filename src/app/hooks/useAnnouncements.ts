@@ -170,5 +170,9 @@ export function useAnnouncements(session: BoardSession, quiet = false) {
   const onMoveLanded = (landedSfen: string) => {
     if (landedSfen === sfen && !preview && mode !== 'tsume' && cursor > 0 && position.checked && !hasLegalMove(position)) say('ありがとうございました', true)
   }
-  return { announce, onMoveLanded, tesujiNote: showTesuji && tesujiNote && tesujiNote.at === cursor ? tesujiNote : null }
+  return {
+    announce: quiet && !announce?.check ? null : announce,
+    onMoveLanded,
+    tesujiNote: !quiet && showTesuji && tesujiNote && tesujiNote.at === cursor ? tesujiNote : null,
+  }
 }

@@ -10,7 +10,7 @@ import type { MoveItem, ReviewItem, TapItem } from './cards'
 import type { SheetReviewItem } from '@/features/sheets/recallReview'
 
 /** Lesson questions that point back at an earlier step get words of their own here. */
-let alone: Record<string, Text | undefined> = {}
+let alone: Record<string, (Text & { why?: Text }) | undefined> = {}
 
 export const loadQuestions = () =>
   import('./asks.json').then(
@@ -22,6 +22,11 @@ export const loadQuestions = () =>
 
 const short = (id: string) => id.replace(/^(task#)?lesson-/, '')
 const say = (text: Text, lang: string) => (lang === 'ja' ? text.ja : localizeSquares(text.en))
+
+export function answerReason(item: MoveItem, lang: string) {
+  const why = alone[`${short(item.course.id)}|${item.accept[0]}`]?.why
+  return why && say(why, lang)
+}
 
 export function gameName(game: string, t: TFunction) {
   if (!game) return t('myGames.oneOfYours')

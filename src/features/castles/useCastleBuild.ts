@@ -17,7 +17,7 @@ const NO_MOVES: string[] = []
 
 export function useCastleBuild(castle: Castle, name: string) {
   const { t } = useTranslation()
-  const { liveSfen, selection, setSelection, setTrial, setSourceMarks } = useSession()
+  const { liveSfen, selection, setSelection, registerTrial, setSourceMarks } = useSession()
   const [attempt, setAttempt] = useState(() => resumeAttempt(castle) ?? begin(castle, firstRound(castle)))
   usePlanBoard(PLACE)
 
@@ -61,7 +61,7 @@ export function useCastleBuild(castle: Castle, name: string) {
   })
 
   useEffect(() => {
-    setTrial({
+    return registerTrial({
       base: liveSfen,
       sfens,
       moves,
@@ -70,19 +70,14 @@ export function useCastleBuild(castle: Castle, name: string) {
       takes: () => !done,
       free: true,
     })
-  }, [liveSfen, sfens, moves, done, setTrial, pressNow, describeNow])
-  useEffect(
-    () => () => {
-      setTrial(null)
-      setSelection(null)
-      setSourceMarks(null)
-    },
-    [setTrial, setSelection, setSourceMarks],
-  )
+  }, [liveSfen, sfens, moves, done, registerTrial, pressNow, describeNow])
+  useEffect(() => () => setSelection(null), [setSelection])
 
   const goals = glowing.join()
   useEffect(() => {
-    setSourceMarks(castleMarks({ castle, name, sfen, made: moves.length, home: known, glowing: goals ? goals.split(',') : [], way: way ?? [], done }))
+    const marks = castleMarks({ castle, name, sfen, made: moves.length, home: known, glowing: goals ? goals.split(',') : [], way: way ?? [], done })
+    setSourceMarks(marks)
+    return () => setSourceMarks((current) => (current === marks ? null : current))
   }, [castle, name, sfen, moves, known, goals, way, done, liveSfen, setSourceMarks])
 
   const start = (next: Round) => {

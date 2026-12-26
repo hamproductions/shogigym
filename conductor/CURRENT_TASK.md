@@ -1,133 +1,68 @@
-# Current task: new strategies and lessons for any opening
+# Current work for 26 December 2026
 
-Status: **finished for 2026-12-25, all four releases live**; "Open" below names what is left. Checkout: `~/code/shogigym-swarm`, branch `feat/swarm-curriculum-ui-perf` = `origin/main`. Delivery: push to `main`, one push per release. The owner's old checkout `~/code/joseki-practice` and `~/code/shogigym-coach` stay untouched.
+ShogiGym in shogigym-swarm on feat/swarm-curriculum-ui-perf. Baseline 1e5cc5ef matched live main at start. Previous work is complete and available at that revision, including the prior task record. Other checkouts are out of scope. No active Goal. This record replaces the previous one.
 
-## This round
+## Scope and sequence
 
-Every package was written by one worker, searched position by position with the engine, then read, replayed and corrected by another one. Brief for writers: `.cache/swarm/BRIEF-round4.md`, for reviewers: `.cache/swarm/BRIEF-review.md`. Notes: `.cache/swarm/r4/<name>/`, engine results: `.cache/swarm/r4/engine/<unit or course>.md`.
+1. Play 14 simulated calendar visits on each of two new profiles. Record honest moves, wins, losses and return reasons. Use the diary to rank work.
+2. Connect the lessons, games, timely practice of personal mistakes and opponents at a suitable level. Check both languages, the keyboard and the accessibility tree. Cover touch, slow phone and text size. A device and spoken screen reader remain unverified.
+3. Fill observed gaps with original lessons and strategy. A single author works sequentially. Independently replay, correct and search every position. Keep existing main lines and ply references intact.
+4. For each round run the affected checks, then an independent review and corrections. Commit on the feature branch. Show the first ready round with pictures and ask once before release. Main publishes. One push per release.
 
-| Part | Content |
-| --- | --- |
-| New strategies (13), lesson and course each | Right Fourth File and Gangi as own weapons, Sleeve Rook, Murata System, Sakata Opposing Rook, Yoryu Fourth File Rook, Third File Rook on move two, Iijima Pulled Bishop, Crab-Crab Silver, Bishop-Head Pawn, handicaps rook, bishop, lance |
-| Ideas for any opening (11 units) | who is faster, their threat, three moves, sleeping piece, one more attacker, trades, calm defense, winning when ahead, fighting when behind, king into the enemy camp, famous proverbs |
-| Whole games in five stops (4 units) | `game-bougin`, `game-shiken`, `game-nakabisha`, `game-migishiken` |
-| Cheat sheets (11) and flow charts (2) | High, Gold and Left Mino, Ranging Rook Anaguma; seven sheets for the ideas; charts `sodebisha`, `murata` |
-| Older courses | all 69 replies that showed a general question have their own now (41 courses) |
-| Path and menus | stage `think` with Turtle, pages for Sleeve Rook and Murata System, eight new openings for the opponents, rook, bishop and lance in the handicap ladder (`extra` steps: the game of the day never waits for them) |
-| Practice | "Switch seats": punish the mistake you know (`src/features/switch-seats/`, data by `scripts/build-switch-seats.ts`, not part of `bun run lessons`) |
-| App | recall round survives a reload, result of the game in the win chance, 200 percent text on phones, own rules in My games |
+## Constraints and evidence
 
-Data files were split: `src/data/{strategies,matchups,courseSides,curriculum,tutorials}.ts`.
+- Board first, large and seen from above. Keep room sound opt-in, the existing room and board, fast startup, five places, an immediate action and a small win. Keep existing settings, access paths, game saves and progress.
+- Read AGENTS.md, CLAUDE.md, docs/opponents.md and docs/rooms.md and the product decisions. The rooms document starts with two but describes four seasonal rooms. Package scripts check Switch seats during the lesson build. The older handoff describes a separate generator.
+- One isolated, headless, muted browser. Two local origins on port 5186, fresh English touch profile at 390 by 844 and Japanese desktop at 1280 by 800. Only the calendar changes. Save evidence in .cache/swarm/dec26/{diary,screenshots,videos,checks} and report.md. No personal data.
+- Remote engines, types and robots only via .cache/swarm/colab/ and .cache/swarm/slot. At most two owned runtimes and three across all work. Stop at 100 units remaining or when idle. No paid services. Recheck capacity before allocating. Use the local heavy queue for any local builds or checks with at most three workers.
+- Lesson references include docs/lessons.md, docs/playable-lessons.md, docs/words.md and .cache/swarm/BRIEF-{round4,review}.md. Consult the source units and build scripts before authoring. Evidence runner .cache/swarm/r4/evidence.zsh. No source text, constructed diagrams or copied teaching sequences. Rebuild generated files through the project scripts.
+- Previous limits include untested device gestures, phone graphics, audio coexistence, spoken screen readers and relative strength on mobile. Known course exceptions remain in the baseline record. Preserve those distinctions in reporting.
 
-Second release of the day: "Who is faster?" (`think-race`, six chapters, with its place on the path and a link from the sheet), questions in side lines reach the learner (`scripts/lessons/unit.ts` attaches them like those of the main line; 128), `new-iijima-hikikaku` and `new-handicap-rook` have main lines of their own, and with text at 200 percent on a phone the name plates no longer cover the board.
+## Skill coverage and checks
 
-Checked in the running app: all 128 side questions answered, 139 chapters of the 26 changed units played, both courses solved, a sheet quiz after a reload, the win chance after resigning, a small game opened in My games. At normal text size three screens are pixel for pixel as before.
+- shogi-lessons 1–60, sources-and-authoring 1–56, engine-and-verification 1–98 and playable-lessons 1–81 read through EOF. Authoring references, engine work, independent replay, originality and real UI checks pending.
+- agent-usage 1–47 with router 1–452 and colab-gpu 1–54 with ledger 1–159 read through EOF. Quota checked before allocation and reviews. One high-RAM CPU runtime 10:19–10:41 JST stopped and verified gone, shared balance 282.31 to 281.81 units. No active machines for this session.
+- agent-browser 1–53, command, recording and trust references, dogfood 1–224, taxonomy and template, real-testing-evidence 1–58 read through EOF. Baseline and independent diary review complete.
+- antislop 1–712, antislop-ui 1–374 and antislop-copywriting 1–671 read through EOF. Global during mode. Preserve the system and a calm board focus, review the actual text and artifact.
+- diagnosing-bugs 1–138, the-council 1–59 and better-accessibility 1–131 plus focus-and-keyboard 1–137, hit-areas 1–94, motion-and-zoom 1–32, reporting 1–14, screen-readers 1–92, semantics-and-aria 1–78 read through EOF. Check break-ui after the normal pass.
+- frontend-design 1–71, ux-heuristics 1–259, wcag-checklist 1–325, cultural-ux 1–358, ark-ui 1–172, disclosure 1–11, tabs 1–52, panda-css 1–185, panda.config.ts 1–119 and docs/words.md 1–182 read through EOF. Keep the current layout and visual system.
+- antislop-layoutmobile 1–170 and ui-radar 1–98 read through EOF. UIZZE iOS search returned no screens for chess puzzle or chess. In the phone run, selecting a hint shrank the review scroll area until both button centers were clipped. Place the same piece guide after the actions in the scrolling review so the buttons stay reachable. Keep the board at full size.
+- break-ui 1–181 and catalog 1–135 read through EOF after normal tests. Today uses up to five step types, optional game count, card and course copy, optional position, streak and a next-day suggestion. No upper bound on the stored activity counts. Use isolated saved profiles. At 320 by 640 with double text the bar clipped two lines, the summary heading broke between letters, and Contents collided with the chapter count. Allow the header to wrap and let the toolbar use shorter controls where space runs out.
 
-Third release: the app and its first picture start from above in games and lessons (`FIRST_ANGLE`). At the plain start address the first picture now follows the saved view of what opens there, a game or a lesson. Picture and app agreed in 12 of 12 cases, two of them again on the live site.
+## Current state
 
-Fourth release: an opponent with the Pulled Bishop pulls the bishop back only against a swung rook. Every opening plan now gives way when a whole exchange on one square loses material (`wonOn` in `plannedMove.ts`); before, a pawn pushed to 2d was ignored and cost a gold. Details: `docs/opponents.md`.
+28/28 calendar visits completed and ranked in .cache/swarm/dec26/report.md. English phone totals eight chapters, 26 counted reviews, six mates, one small-game win and one loss, zero targets met. Japanese desktop completed 14 chapters, two small games and a 47-ply win with help. One five-chapter day exposed the useful end screen. Replayed five saved personal mistakes on day 13. First findings delivered.
 
-Open:
+1. Board input died on desktop days 7, 8 and 10. Skip an unanswered movement review, then correct bishop, rook or promoted targets only inspect a square. Reload accepts the same clicks. Repro diary/before-skip-rook-local.json. Trace handler ownership, mode and input overlay. Fix the transition, daily goal and first assisted review. Verify keyboard, touch, accessibility tree and slow phone in both languages.
+2. The latest learner feedback prioritizes giving Fourth File Rook students room to think and adding lessons. There are 1,080 chapters in 190 units. The ten Fourth File Rook units have 44 chapters. In the first Study question the second sentence identifies the exact pawn and direction before a try. See screenshots/shiken-before-en.png. Ask for the goal first. Keep the specific help on request, let a student play without extra taps, teach the opponent's idea after the move and check adjacent paths. Add decisions in original positions. Verify English and Japanese, Study and Quiz, human and engine replay.
+3. Improve legal alternatives and review help. Apply the actual small-game win condition to advice, retry real missed captures and study opponent choices. Test personal practice for irrelevant opening advice and duplicate retries. Fill holes in defending a landing square and transferring a strategy to a game. Two real mistakes were a tokin on 3a missing 4b and a gold on 3h missing 2i.
 
-- Nothing was tried on a real phone or with a screen reader.
+Independent review checked all 28 end records and nine captures. A winning check can coexist with an opposing threat. The game summary has a separate jump and the end of a drill intentionally revisits misses. Preserve these distinctions. Baseline evidence confirms uncredited games and puzzle practice, missing explanations and small-game advice about absent pieces.
 
-How to search a package: `.cache/swarm/r4/evidence.zsh <unit or course id>...` (every position, four best moves, flags), single positions: `.cache/swarm/r4/positions.mjs`. Machines: engine jobs, type checks and robots run on a rented machine (`.cache/swarm/slot`, `.cache/swarm/heavy`, `.cache/swarm/colab/setup.zsh 3`); the queue never falls back to this Mac, and `.cache/swarm/colab/reconnect.pl` opens a broken tunnel again. Workers on the work account may not use scripts that open ssh: they get the engine results as files.
+## Round 1 checked
 
-## Earlier on 2026-12-24 and 25: audit of the whole app, both releases out
+The shared input handler was cleared by the old review after lesson registration. Release only the handler the caller installed. Same saved state now scores 6/6 without a reload, screenshots/rook-after-skip-{before,after}.png. Verify the other transitions as well.
 
-1. **Audit (done):** 23 auditors, one part each: order of learning, mates, tactics, coach, opponents, sheets and charts, replies outside the joseki, English, Japanese, state bugs, engine and board bugs, ideas; first phone session, week two, games, one strategy, practice, own games, access, design; speed and memory, first session on a computer, menus and settings. 236 findings and ideas. List: `node .cache/swarm/audit/merge.mjs`.
-2. **Fix and improve (done):** 21 parts with one owner each, then used in the running app by someone who did not write them (192 more defects), then closed by the owner. Tasks and reports: `.cache/swarm/audit/fix/<part>.{task.md,more.md,json}`; every report lists what stays open.
-3. **Independent code reading (done):** two rounds over the whole change (`.cache/swarm/audit/r1/`), the second one without anything that stops or loses something.
-4. **Rooms (done):** four, one per season, modelled in three.js code without any external modelling program (`src/rendering/rooms/`, `docs/rooms.md`): cherry pavilion `sakura` (spring), tatami room `traditional` (summer), farmhouse with hearth `momiji` (autumn), night room `casual` (winter). Picked by picture in the settings (`public/previews/rooms`). Mulberry stands, carved legs, real wood on board and night table (`board3d/furniture/`).
-5. **Players (done):** hands that pick up, carry and set down, taking back, promotion in the fingers; sitting postures (rest, thinking, hand at the chin, bow, chair), checked by numbers: hands and fingers never inside cloth. Open: in the night room White's fingertips touch the board edge for a moment when taking on 5b, and Black's hair dips up to 2.7 cm into the vest when reaching for the farthest row; hands rest 1.5 to 2.5 cm above the thighs. Resting hands and hair were measured frame by frame on a Mac: no more jumps (`touch.ts`, `springs.ts`).
-6. **Brush stroke (done):** black ink, brush letters, red seal for openings, castles, tactics and 王手 on every board (`src/app/stage/AnnounceBadge.tsx`).
-7. **In the room (done):** a seat view with the opponent across, the room over the whole screen behind floating bars, no intro, ready still pictures as first picture, free camera without a mode. The first view was the seat by mistake; since the third release of 2026-12-25 it is from above everywhere. Room sound (`src/appearance/ambience/`) is off until switched on. On upright phones the board takes 78 % of the width in the floor rooms; board and both stands fill the screen.
-8. **Pieces (done):** five clear grains cut from one block, five finishes, larger lettering; first 3D board 3.0 s instead of 3.6 s and 5.7 MB of piece textures instead of 27.8 MB on the same machine.
-9. **Marks and bars (done):** no one-sided coloured line on rounded boxes, even margins in all bars, new name plates.
-10. **Split (done, reviewed):** `Application.tsx` into `src/app/shell/`, `settings.ts` into `src/appearance/settings/`.
-11. **Measured:** four rooms in the seat view at 2880 x 1800 on an M2 Pro: 60 frames per second, longest gap 17 ms. Memory: 60 lessons in a row 858 to 889 MB, 92 games and 276 changes of place 697 to 725 MB. Robots: 929 chapters and 107 courses without a failure.
-12. **Independent reviews (done):** rooms and furniture, banner and settings, hands and sound, seat view, pieces, split; every confirmed point is cured or named here.
+Preserve the existing controls, board and five places. With zero completed phone days, give the first stage one chapter and up to three due cards. Let a recorded game or three puzzles fill that beginner slot without adding to lesson progress. Keep further practice available. A first-move hint should bring back the actual question, with the printed piece as a landmark. Scope only beginner start positions to the question's chapter to prevent collisions with other opening lines. Keep the normal book and progress keys.
 
-Not tested: real iPhone and Android phones (long press, home bar, graphics chips), a screen reader, music playing on a phone while a room sounds.
+English and Japanese first-move guidance, missed-star recovery, tab panels and strategy names are in the working tree. Nine blank names in the accessibility tree led to explicit card names. Keep review and lesson help readable before notation is taught. The knight can still reach a skipped star after promotion, so explain the missed jump and leave Undo available.
 
-Release path: `.cache/swarm/colab/check.zsh` (frozen copy: lessons, courses, words, castles, types, lint, format, build), `.cache/swarm/colab/robots.zsh lessons|courses` (every chapter and every course at phone size, also checks the tick), `.cache/swarm/audit/walk/side.mjs` (questions in side lines, which the other robots never enter), `.cache/swarm/release/fetch.zsh`, `.cache/swarm/release/coord/commit.py`, `push.sh`. Files of people in the middle of something are held back by `.cache/swarm/release/hold.txt` (none at the moment).
+Japanese desktop day one completed with two cards due, day two manual correction counted once. Bishop 5/5 by click and keyboard after skipping review. All 22 strategy buttons named in the tree. Checked tab movement and returning from Settings. Axe reported zero violations on desktop lesson, retry, strategies and settings. Incomplete findings need manual attention. Evidence under checks/r1-* and screenshots/r1-*.
 
-The Mac is the limit: 16 GB shared with other projects, one kernel panic on 2026-12-24 at 17:39 when the swap ran full. Builds, checks, engine jobs and lesson robots run on a rented 8-core machine, pictures of the 3D board on a second one with a Tesla T4 (`.cache/swarm/audit/browser` with `LOOK=real`); only editing happens here.
+English touch day one summary confirmed. Day two review hint now keeps 6/6 sampled points on the two controls in view. One result in the live regions, both manual and automatic retries scored once, with the revealed destination spoken only after reveal in review and the following lesson. Preserve credit on the specific previously recorded first question. The finish bar clipped Play to two letters at 390 px. Combine its completed count with the summary action on compact screens and keep the same controls.
 
-## Goal
+Day two finished, day three delivered the three predicted reviews. Verified old card ownership before and after loading a course. Kept all compact actions and restored summary and header wrapping at double text. The lesson piece guide now follows open questions and tasks inside the phone scroll area. Missed knight jump shows the full Undo, Show me and Back controls. Rules reviews no longer announce unrelated opening tactics.
 
-Someone who barely knows the rules opens the app and learns by doing. Every day they move pieces, the board answers at once, they win something small and they take away one idea they can use in a real game.
+The last scroll after the chapter card undid the focus change. Handle both in one animation frame. At 390 by 844 the takeaway and Next chapter are visible together. At the longer Japanese unit end, swiping reaches both the game and the next lesson. Played a fresh 19-ply 3–1 win and three one-move puzzles in another profile, each checked off Today with zero lesson credit. The mini diagram renders an outlined square for a drop, so name the piece and its guard and include the actual destination in the accessible description.
 
-## Requirements
+Remote checks under checks/r1, r1c and r1e. 33 logic checks passed, validation passed for 11,848 moves, lint had 544 warnings and no errors, formatting and build passed. Both robot passes recorded 14/14 first lessons in each language. All 1,601 mate recaps passed move, crop and support checks including 921 drops and 742 Gote positions. On a 4x CPU slowdown, five touch points and 1.6 Mbps, uncached raw assets took 16.9 s to show the welcome action. The first exercise accepted the actual taps. Test compression separately.
 
-1. The learner is a novice: plain words, one idea at a time, no assumed vocabulary. The beginner path is improved before dan-level material.
-2. Fun: small wins often, opponents that surprise, a real game at the end of a line.
-3. Interactive: the learner acts in every step. Reading without anything to do is a defect.
-4. Look back: what was learned stays within reach during lessons and games (ideas, shapes, own mistakes).
-5. Cheat sheets: one picture-first page per topic (piece moves, values, castles, tactics, mating patterns, what to check each turn, every strategy). Flowcharts are the centre of each strategy sheet.
-6. Easy to picture, understand and remember: small boards and arrows before text, one short line to remember per page. A text-only page fails review.
-7. Six tracks: lessons, joseki, new joseki, existing joseki, UI/UX, performance.
-8. Work runs in parallel with one owner per file. This replaces the one-writer default of `AGENTS.md` for this task only. Every batch gets an independent review.
-9. Every unit of work has one owner and is reviewed by someone who did not write it.
-10. Everything in `CLAUDE.md` under Product direction stays: no homepage, board first, five places, no feature removed.
+Two independent reviewers found a legacy schedule gap, an answer missing from the live region during automatic correction and a duplicated tap explanation. Fixed all three. The original pawn question returned at its saved level and advanced from two reviews to three. Replayed the wrong pawn capture, its consequence and correction in English and Japanese. One announcement for the mistaken gold tap. All nine Settings label references resolved, 56/56 forward and reverse focus changes stayed in the dialog. Confirmed the conditional listbox exists when open. Axe still cannot infer contrast over some board art.
 
-## Baseline (measured 2026-12-23)
+Compressed slow phone loaded the first action in 6.63 s and accepted the first exercise by 8.41 s. A second remote runtime started at 10:52 JST. All 45 logic checks and lint passed. Bun has no persistent storage in this environment, so confirmed all 12 migration cases separately in browser storage. Corrected one line of formatting. Format, production build and 14/14 chapter walks in both languages passed. The long final Japanese page scrolls. Confirmed production chapter, captured pawns and recap on a 390 px screen. See checks/r1fix and checks/r1-storage.json.
 
-| Measure | Value |
-| --- | --- |
-| Joseki courses | 86, with 228 end positions and 128 forks; about 14 are one single line |
-| Opponent replies other than the main one | 104 written, never played by the opponent in quiz (`useOpponent.ts` uses `mainBranch`) |
-| Learner moves with an explanation | 1,358 of 1,711 |
-| Mistakes that show the punishment | 46 of 99 |
-| Lesson units | 162 with 1,725 questions |
-| Beginner path (rules, basics, first castles; 20 units) | 364 steps: 99 ask for a move, 265 are only read; 25,213 Japanese characters |
-| Weakest AI opponent | `beginner`: 150 ms search, picks among 4 moves within 20% win rate |
-| End of a line | quiz, again, next; no game against the AI from that position |
-| Strategies without any joseki course | Migi-gyoku. Lessons but no course: Aono, Yuuki, mutual Side Pawn, elmo, Climbing Gold, Sparrow Attack, Tomahawk, Oni-goroshi, Pac-Man, Duck, all handicaps |
+## Next
 
-## Fixed constraints for course edits
+Five phone captures shown. One combined release approved after all checks and reviews, including Fourth File Rook. Commit locally and push both the feature branch and main together, once. Verify the live build. No pull request.
 
-- Existing main lines keep their moves and ply numbers: 20 flowcharts (`data/plans`, `at.ply`) and `src/utils/derivedCourses.ts` point into them. Add branches, notes, questions and later moves.
-- Rules: `docs/lessons.md`, `.agents/skills/shogi-lessons`. Original text and positions only.
-
-## State after the first swarm (2026-12-24 07:55)
-
-Ten releases are live. The ninth carries wave two (104 lessons), the tenth the last four joseki courses. The seventh carries all corrections of the readers and accepts the best move at 12 more places, the eighth keeps the explanation clear of the button bar on phones.
-
-| Track | State |
-| --- | --- |
-| Beginner lessons (21 units), castles (8), castle breaking (4), endgame (6) | rebuilt as lessons you play, read and corrected by someone who did not write them |
-| First strategies (10 units), tactics (9 units) | rebuilt, read twice and corrected by someone who did not write them |
-| Other strategy lessons (104 units) | rebuilt, read twice and corrected by someone who did not write them |
-| Existing joseki (86 courses) | all reworked and through the course gate; read and corrected by someone who did not write them |
-| New joseki | 21 courses (11 strategies, 6 answers to traps, 4 handicap games); all read and corrected |
-| Cheat sheets (28), flow charts (20), notebook, recall with stars | live |
-| First minute, small first games, ten opponents, tactics one trick at a time | live |
-| Speed | board draws only on change, engine starts at first use, first visit about 290 MB (was 890 at the peak) |
-
-How the work is organised:
-
-- What a finished lesson, course or cheat sheet needs, and what readers keep finding: `docs/playable-lessons.md`. The course gate is `scripts/lessons/check-course-quality.mjs`.
-- Workers write only their own files; briefs, readers' notes, release and browser-test tools are in `.cache/swarm/` of this checkout (not in git). Shell files are wired by the coordinator.
-- Engine jobs go through `.cache/swarm/slot` (five at a time, first come, first served, stuck jobs and jobs above 3 GB are ended, TypeScript jobs run under node).
-- A release is built from a frozen copy that puts back the committed version of every course that fails the gate and every unit that fails `check-unit.ts`.
-
-## Next action
-
-None. `~/code/joseki-practice` is still at an old commit with several hundred uncommitted changes of its owner, and `~/code/shogigym-coach` holds uncommitted work of another task; both are left alone.
-
-Done on 2026-12-24:
-
-- Joseki courses for the last four strategies without one (Yuuki, Double Side Pawn, Sparrow Attack, meeting the Duck), read by someone who did not write them and solved as quizzes. Answers to surprise openings are filed under surprise openings. One word for a square (マス) in lessons, courses, charts and app texts; only the name 升田 stays.
-- Wave two: the 104 strategy lessons outside the beginner path went from 1,049 of 2,445 steps with something to do (43%) to 2,638 of 3,089 (85%), in 458 chapters. Nine writers, five readers who did not write them (every unit read twice, notes in `.cache/swarm/reports/wave2-*.md`), all chapters played at phone size. A few asked moves stay 200 to 530 below the best move because the opening or a flow chart rests on them; a better move is accepted there with an honest note.
-- After a strategy quiz the result card shows the line to remember, and the notebook saves it.
-- Memory: a helper script opened a new engine per position, took 22 GB and nearly filled the disk. `.cache/swarm/slot` ends a job above 3 GB, `.cache/swarm/watch.sh` reports memory too, and the rule of one engine per process is in the lesson skill.
-- Engine check of every learner move (2,830 different ones in 103 courses, 100,000 nodes each, the 71 closest again with 1,000,000): 24 lost more than 300. At 10 of them the best move was accepted already, 12 now accept it (each one played in the quiz to the end of its line). Left: `original-ibisha-shiken-sente` move 33, where the best move changes from search to search, and the knight fork in `kuzushi-mino-36kei`, whose question asks for exactly that drop.
-- All 471 chapters of the 58 rebuilt units played in a browser at desktop size, no page error.
-- All 103 joseki courses solved as quizzes from start to end at phone size, against 96 varied replies: no failure, no right answer turned down.
-- Phone size (390 x 844): the button bar covered the explanation after a solved task and under longer texts. Fixed in `LessonGuide.tsx` and `TaskCard.tsx`. All 471 chapters played on the fixed version: 3,982 steps, no error, no covered text except at chapter ends, where only the result card below the text needs a scroll.
-
-## Known limits
-
-- Phones use two engine threads instead of four, so the two strongest opponents are weaker there; how much is not measured.
-- A few asked moves stay 200 to 530 below the engine's best move because the opening or a flow chart rests on them. A better move is accepted at most of them, with a note. Known exceptions: `new-ahiru-uke` 18 (about 270), `original-ibisha-shiken-sente` 33 (the best move changes from search to search) and `kuzushi-mino-36kei` 1 (the question asks for exactly that fork).
+Prioritize the six introductory Fourth File Rook chapters, related questions, a new unit and the transition to independent play. Source references for the first unit are https://shogi-joutatsu.com/archives/2426 and https://github.com/yuki-keio/shogi. Full source and project contract read. Check the alternate responses, who moves first in the bishop exchange and avoid describing a threat as inevitable.

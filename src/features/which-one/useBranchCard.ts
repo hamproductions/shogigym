@@ -42,7 +42,7 @@ export function useBranchCard(
   { place, retry, onDone }: { place: string; retry: boolean; onDone: (right: boolean) => void },
 ) {
   const { t, i18n } = useTranslation()
-  const { liveSfen, setTrial } = session
+  const { liveSfen, registerTrial } = session
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const now: Attempt = attempt?.place === place ? attempt : { place, step: 0, wrong: [] }
   const placeNow = useLatest(place)
@@ -57,13 +57,13 @@ export function useBranchCard(
     if (!running || !sfens || !card) return
     const skip = () => latest.current({ step: card.moves.length })
     if (still()) return skip()
-    setTrial({ base: liveSfen, sfens: sfens.slice(0, step + 1), moves: card.moves.slice(0, step), onSquare: skip })
+    const release = registerTrial({ base: liveSfen, sfens: sfens.slice(0, step + 1), moves: card.moves.slice(0, step), onSquare: skip })
     const stop = afterLanding(STEP, () => latest.current({ step: step + 1 }), REST)
     return () => {
       stop()
-      setTrial(null)
+      release()
     }
-  }, [running, sfens, card, step, liveSfen, setTrial, latest])
+  }, [running, sfens, card, step, liveSfen, registerTrial, latest])
 
   const name = (id: string) => {
     if (!card || phase !== 'naming') return

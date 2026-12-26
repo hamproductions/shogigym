@@ -17,7 +17,9 @@ const besideOpenPanel = css({ _compact: { '.app-shell[data-focus] &': { display:
 
 const endsSentence = (text: string) => /[.。!?！？]$/.test(text.trim())
 
-function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; preview: Preview; onBack: () => void }) {
+type MistakeProps = { mistake: ShownMistake; preview: Preview; onBack: () => void; plainDrill: boolean }
+
+function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
   const { t } = useTranslation()
   const { mode, sfens, playing, setPlaying, setPreview, flipped } = useSession()
   const replay = () => {
@@ -30,7 +32,8 @@ function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; pr
   return (
     <div className={cx(banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' }), tactic && besideOpenPanel)} data-banner="" role="status">
       {mode !== 'drill' && <span className={bannerSeal({ tone: 'mistake' })}>{tactic ? t('tactics.notQuite') : mistakeSeal(mistake)}</span>}
-      {mode === 'drill' && (
+      {plainDrill && <span className={bannerText({ fit: 'short' })}>{t('guide.notThatMove')}</span>}
+      {mode === 'drill' && !plainDrill && (
         <span className={bannerText({ fit: 'short' })}>
           {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
           <FlipMarks flipped={flipped}>{moveText(sfens[mistake.base], mistake.expected)}</FlipMarks>
@@ -39,8 +42,12 @@ function MistakeBanner({ mistake, preview, onBack }: { mistake: ShownMistake; pr
       {mode === 'tsume' && <span className={bannerText({ fit: 'short' })}>{t('app.notMate')}</span>}
       {mode === 'lesson' && <span className={bannerText({ fit: 'short' })}>{mistake.verdict ? LABELS[mistake.verdict.label].text : t('app.mistake')}</span>}
       <span className={bannerText({ fit: 'hide' })}>
-        <FlipMarks flipped={flipped}>{headline}</FlipMarks>
-        {endsSentence(headline) ? ' ' : t('app.headlineEnd')}
+        {!plainDrill && (
+          <>
+            <FlipMarks flipped={flipped}>{headline}</FlipMarks>
+            {endsSentence(headline) ? ' ' : t('app.headlineEnd')}
+          </>
+        )}
         {playing ? t('app.watchWhatFollows') : preview.step < preview.moves.length ? t('app.paused') : t('app.thatIsHowItContinues')}
       </span>
       <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={replay}>
@@ -152,9 +159,12 @@ function ReviewBanner() {
   )
 }
 
-export function BoardBanners({ mistake, onBack, playOn }: { mistake: ShownMistake | null; onBack: () => void; playOn: boolean }) {
+type BannerProps = { mistake: ShownMistake | null; onBack: () => void; playOn: boolean; plainDrill: boolean }
+
+export function BoardBanners({ mistake, onBack, playOn, plainDrill }: BannerProps) {
   const { mode, preview, onVariation, playing, atEnd } = useSession()
-  if (preview) return mistake ? <MistakeBanner mistake={mistake} preview={preview} onBack={onBack} /> : <PreviewBanner preview={preview} />
+  if (preview)
+    return mistake ? <MistakeBanner mistake={mistake} preview={preview} onBack={onBack} plainDrill={plainDrill} /> : <PreviewBanner preview={preview} />
   if (mode === 'spar') return atEnd ? null : <EarlierMove playOn={playOn} />
   if (onVariation) return <BranchBanner />
   if (!atEnd || (playing && mode !== 'view')) return <ReviewBanner />

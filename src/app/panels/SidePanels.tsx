@@ -9,7 +9,9 @@ import { setupOf } from '@/utils/book'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
+import { useTabPanel } from '@/app/ui/useTabPanel'
 import { LearnTabs } from '@/app/modes/lesson/LearnTabs'
+import { useLearnView } from '@/app/modes/lesson/learnView'
 import { Icon } from '@/app/icons'
 import { TurnNote } from '@/app/modes/spar/TurnNote'
 import { NavFooter } from './NavFooter'
@@ -18,6 +20,7 @@ import { HeaderButton, PanelHeader, TabLabel, floatingTabs, panelTabs } from './
 
 type SidePanelsProps = {
   head?: ReactNode
+  lessonHelp?: ReactNode
   notice?: ReactNode
   dock?: ReactNode
   layout: Layout
@@ -109,11 +112,13 @@ function LeftPanel({
   const { t } = useTranslation()
   const [selected, setSelected] = useState<Tab>('moves')
   const active = tab === 'moves' ? tab : selected
+  const panel = useTabPanel(active)
   return (
     <FloatingPanel
       zone={zone}
       header={
         <Tabs
+          panelId={panel.id}
           className={floatingTabs}
           items={(['moves'] as Tab[]).map((id) => ({ id, label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel> }))}
           value={active}
@@ -124,7 +129,7 @@ function LeftPanel({
         />
       }
     >
-      <PanelBody tab={active} model={model} overlays={false} />
+      <PanelBody panel={panel} tab={active} model={model} overlays={false} />
     </FloatingPanel>
   )
 }
@@ -132,7 +137,7 @@ function LeftPanel({
 const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
   mode === 'tsume' || picking || ((mode === 'drill' || mode === 'tesuji') && spoilerFree)
 
-export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
+export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
   const { t } = useTranslation()
   const { mode, game, course, preview } = useSession()
   const ownRules = mode === 'spar' && model.spar.ownRules
@@ -145,6 +150,9 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
       ? 'coach'
       : tab
   const labelClass = ja ? 'app-ja' : 'app-en'
+  const learn = useLearnView()
+  const library = mode === 'lesson' && picking
+  const panel = useTabPanel(library ? learn.tab : rightTab)
   const guided =
     mode === 'lesson' &&
     !!course &&
@@ -170,10 +178,11 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
             {head}
             {dock}
             <PanelHeader>
-              {mode === 'lesson' && picking ? (
-                <LearnTabs labelClass={labelClass} />
+              {library ? (
+                <LearnTabs panelId={panel.id} value={learn.tab} labelClass={labelClass} />
               ) : (
                 <Tabs
+                  panelId={panel.id}
                   className={panelTabs}
                   flex="1"
                   minW="0"
@@ -225,7 +234,7 @@ export function SidePanels({ head, notice, dock, layout, tab, setTab, sheetOpen,
           </>
         }
       >
-        <PanelBody tab={rightTab} model={model} />
+        <PanelBody panel={panel} tab={rightTab} model={model} lessonHelp={lessonHelp} />
       </SidePanel>
     </>
   )

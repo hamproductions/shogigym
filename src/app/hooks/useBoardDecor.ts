@@ -216,7 +216,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
     ? null
     : review && reviewedMove
       ? { square: reviewedMove.slice(2, 4), text: LABELS[review.label].symbol, color: stampColor(LABELS[review.label].color) }
-      : lastMove && bookLast && mode !== 'lesson'
+      : lastMove && bookLast && mode !== 'lesson' && !(mode === 'drill' && course && isBeginnerUnit(course))
         ? { square: lastMove.slice(2, 4), text: '本', color: stampColor(LABELS.book.color) }
         : null
 

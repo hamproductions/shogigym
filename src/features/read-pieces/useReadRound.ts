@@ -19,7 +19,7 @@ const begin = (withLines: boolean): Round => ({ questions: newRound(readPieces()
 
 export function useReadRound() {
   const { i18n } = useTranslation()
-  const { liveSfen, setTrial } = useSession()
+  const { liveSfen, registerTrial } = useSession()
   const withLines = i18n.language !== 'ja'
   const [round, setRound] = useState(() => begin(withLines))
   const { questions, at, picked, helped } = round
@@ -39,9 +39,8 @@ export function useReadRound() {
   const helpNow = useLatest(help)
   useEffect(() => {
     if (liveSfen !== place.sfen) return
-    setTrial({ base: liveSfen, sfens: [liveSfen], moves: [], onSquare: () => helpNow.current() })
-    return () => setTrial(null)
-  }, [liveSfen, place, setTrial, helpNow])
+    return registerTrial({ base: liveSfen, sfens: [liveSfen], moves: [], onSquare: () => helpNow.current() })
+  }, [liveSfen, place, registerTrial, helpNow])
 
   const next = () => {
     if (at + 1 >= questions.length) {

@@ -24,7 +24,7 @@ export function GuideHeader({ ja, script, at, chapters, chapter, ply, below, com
   const share = complete ? 1 : Math.max(0, at - first) / (last - first + 1)
   return (
     <Grid gridTemplateColumns="minmax(0, 1fr)" gap="2" _narrow={below ? { order: '1', mt: '4' } : undefined}>
-      <Flex alignItems="center" justifyContent="space-between">
+      <Flex alignItems="center" justifyContent="space-between" flexWrap="wrap" columnGap="2">
         <BackLink minH="11" onClick={onBack}>
           ‹ {ja ? '目次' : 'Contents'}
         </BackLink>

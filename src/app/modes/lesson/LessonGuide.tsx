@@ -73,14 +73,19 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const next = script[nextIndex]
   const advanceCount = next?.course === course.id && same(next.path.slice(0, played.length), played) ? next.path.length - played.length : 0
 
+  const chapterEnd = readingComplete && (!next || next.course !== course.id)
+  const firstFinish = chapterEnd && firstSteps
   const words = useRef<HTMLDivElement>(null)
+  const finishCard = useRef<HTMLDivElement>(null)
   useEffect(() => {
     scrollPanelTop()
-    const frame = requestAnimationFrame(() =>
-      (words.current ?? document.querySelector('[data-task-card][data-open], [data-question-card]'))?.scrollIntoView({ block: 'nearest' }),
-    )
+    const frame = requestAnimationFrame(() => {
+      if (firstFinish && finishCard.current) return finishCard.current.scrollIntoView({ block: 'start' })
+      const target = words.current ?? document.querySelector('[data-task-card][data-open], [data-question-card]')
+      target?.scrollIntoView({ block: 'nearest' })
+    })
     return () => cancelAnimationFrame(frame)
-  }, [course.id, liveSfen, lesson.readingIndex])
+  }, [course.id, liveSfen, lesson.readingIndex, firstFinish])
 
   useEffect(() => {
     if (synced || pending) return
@@ -175,13 +180,8 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
       : upcoming && !brief
         ? t('guide.stepOn')
         : ''
-  const chapterEnd = readingComplete && (!next || next.course !== course.id)
   const told = chapterEnd && firstSteps ? line?.replace(/\s*(?:覚え(?:ておこう|よう|ること)[：:]|Remember:).*$/, '') : line
   const shownText = !(showTask && lesson.untold) && !(chapterEnd && /^(覚え|Remember)/.test(told ?? '')) ? told : undefined
-  const finishCard = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (chapterEnd && firstSteps) finishCard.current?.scrollIntoView({ block: 'nearest' })
-  }, [chapterEnd, firstSteps, course.id])
   const atStart = index === 0 && lesson.readingIndex === 0
   const setupLine = leadIn.length > 0 && cursor === leadIn.length && same(played, leadIn) && (
     <Button variant="ghost" minH="11" mb="2" onClick={() => go(script.findIndex((entry) => entry.course === course.id && entry.path.length === 0))}>
@@ -240,7 +240,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
 
       {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={atStart ? undefined : back} />}
       {chapterEnd && (
-        <Box ref={finishCard} scrollMarginTop="6">
+        <Box ref={finishCard} mt="5" scrollMarginTop="5">
           <GuideReview course={course} lesson={lesson} check={setup?.check} shuffle={series?.shuffle} end={end} />
         </Box>
       )}
@@ -268,9 +268,9 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
         }}
       />
       <Box flex="1 0 auto">
-        <styled.h3 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={task.open ? { display: 'none' } : undefined}>
+        <styled.h2 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={task.open ? { display: 'none' } : undefined}>
           {lesson.visibleTitle(chapterName, ja ? `第${chapter + 1}章` : `Chapter ${chapter + 1}`)}
-        </styled.h3>
+        </styled.h2>
         {shown ? <ShownMistake course={course} node={lesson.node} mistake={shown} onBack={onRetry} /> : page}
       </Box>
       {!shown && !lesson.question && !task.blocking && (

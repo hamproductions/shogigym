@@ -8,7 +8,7 @@ import type { Side } from '@/utils/shogi'
 export type StepKind = 'tsume' | 'review' | 'opening' | 'lesson' | 'tesuji'
 export type Counts = Partial<Record<StepKind, number>>
 export type DayIdea = { course: string; title: Text; text?: Text; sfen: string; side: Side; squares: string[] }
-export type DayLog = { done: Counts; goals?: Counts; games?: number; idea?: DayIdea & { kept?: boolean } }
+export type DayLog = { done: Counts; goals?: Counts; flexible?: boolean; games?: number; idea?: DayIdea & { kept?: boolean } }
 type Daily = { days: Record<string, DayLog>; seen: { day: string; keys: string[] } }
 
 export const STEP_ORDER: StepKind[] = ['review', 'opening', 'lesson', 'tesuji', 'tsume']
@@ -18,6 +18,8 @@ const HOUR = 3600_000
 const DAY_STARTS_AT = 4 * HOUR
 const EMPTY: DayLog = { done: {} }
 export const REVIEW_LIMIT = 10
+const FIRST_REVIEWS = 3
+const SHORT_ROUND = 3
 export const LONG_BREAK = 7
 const REVIEW_AFTER_BREAK = 5
 
@@ -78,7 +80,15 @@ export const noteIdea = (idea: DayIdea, kept: boolean) => update((log) => (!kept
 
 export const stepsOf = (goals: Counts = {}) => STEP_ORDER.filter((kind) => (goals[kind] ?? 0) > 0)
 
-export const stepDone = (log: DayLog, kind: StepKind) => (log.done[kind] ?? 0) >= (log.goals?.[kind] ?? 1)
+export function activityFor(log: DayLog, kind: StepKind) {
+  if (kind !== 'lesson' || !log.flexible || log.done.lesson) return kind
+  if (log.games) return 'play'
+  if ((log.done.tsume ?? 0) >= SHORT_ROUND) return 'tsume'
+  if ((log.done.tesuji ?? 0) >= SHORT_ROUND) return 'tesuji'
+  return kind
+}
+
+export const stepDone = (log: DayLog, kind: StepKind) => activityFor(log, kind) !== kind || (log.done[kind] ?? 0) >= (log.goals?.[kind] ?? 1)
 
 export type DayState = 'none' | 'some' | 'full'
 
@@ -89,6 +99,11 @@ export function dayState(log: DayLog): DayState {
   const finished = steps.filter((kind) => stepDone(log, kind))
   if (steps.length && finished.length === steps.length) return 'full'
   return practisedOn(log) ? 'some' : 'none'
+}
+
+export function reviewGoal(level: Level, knowsMate: boolean, due: number, away = 0) {
+  const limit = level === 'new' && !knowsMate ? FIRST_REVIEWS : away >= LONG_BREAK ? REVIEW_AFTER_BREAK : REVIEW_LIMIT
+  return Math.min(limit, due)
 }
 
 export function planGoals({
@@ -108,22 +123,23 @@ export function planGoals({
   hasOpening: boolean
   away?: number
 }): Counts {
-  if (away >= LONG_BREAK && due + chapters > 0) return { review: Math.min(REVIEW_AFTER_BREAK, due), lesson: Math.min(1, chapters) }
+  const review = reviewGoal(level, knowsMate, due, away)
+  if (away >= LONG_BREAK && due + chapters > 0) return { review, lesson: Math.min(1, chapters) }
   const beginner = level === 'new' && !knowsMate
   return {
-    tsume: beginner ? 0 : level === 'new' || mate === 1 ? 3 : 5,
-    review: Math.min(REVIEW_LIMIT, due),
+    tsume: beginner ? 0 : level === 'new' || mate === 1 ? SHORT_ROUND : 5,
+    review,
     opening: hasOpening ? 1 : 0,
     lesson: chapters,
-    tesuji: beginner ? 0 : 3,
+    tesuji: beginner ? 0 : SHORT_ROUND,
   }
 }
 
-export const setGoals = (goals: Counts) =>
+export const setGoals = (goals: Counts, flexible = false) =>
   update((log) => {
-    if (log.goals && Object.values(log.done).some(Boolean)) return log
-    if (STEP_ORDER.every((kind) => (log.goals?.[kind] ?? 0) === (goals[kind] ?? 0)) && log.goals) return log
-    return { ...log, goals }
+    if (log.goals && practisedOn(log)) return log
+    if (log.goals && !!log.flexible === flexible && STEP_ORDER.every((kind) => (log.goals?.[kind] ?? 0) === (goals[kind] ?? 0))) return log
+    return { ...log, goals, flexible }
   })
 
 export function daysAway(now = Date.now()) {

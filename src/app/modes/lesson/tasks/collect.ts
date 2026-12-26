@@ -1,4 +1,4 @@
-import { PieceType, Square, type Color, type Position } from 'tsshogi'
+import { Color, PieceType, Square, type Position } from 'tsshogi'
 import { legalTargets, positionOf, promotionOptions } from '@/utils/shogi'
 
 const SEARCH_LIMIT = 60000
@@ -22,6 +22,20 @@ export function collectStep(sfen: string, usi: string) {
 }
 
 export const starsFor = (moves: number, best: number) => (moves <= best ? 3 : moves === best + 1 ? 2 : 1)
+
+export function passedStar(position: Position, at: Square, left: string[]) {
+  const piece = position.board.at(at)
+  if (!piece || (piece.type !== PieceType.KNIGHT && piece.type !== PieceType.LANCE)) return
+  const behind = left.some((usi) => {
+    const star = Square.newByUSI(usi)!
+    const ahead = piece.color === Color.BLACK ? at.rank - star.rank : star.rank - at.rank
+    if (piece.type === PieceType.LANCE) return ahead <= 0
+    const jumps = ahead / 2
+    const across = Math.abs(at.file - star.file)
+    return jumps < across || (jumps - across) % 2 !== 0
+  })
+  if (behind) return piece.type === PieceType.KNIGHT ? 'knight' : 'lance'
+}
 
 type State = { sfen: string; at: Square; left: string[]; line: string[] }
 

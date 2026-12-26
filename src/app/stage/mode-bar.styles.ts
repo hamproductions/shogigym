@@ -140,6 +140,8 @@ export const Tools = styled('div', {
       h: '40px',
       overflowX: 'auto',
       scrollbarWidth: 'none',
+      containerType: 'size',
+      containerName: 'tools',
     },
   },
 })

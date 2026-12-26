@@ -6,6 +6,8 @@ import { PHONE_SCREEN } from '@/utils/screens'
 import { logPractice } from '@/app/daily'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
+import { pawnCue, readsNotation } from '@/app/modes/lesson/guide/notation'
+import { triedLine } from '@/app/modes/lesson/tasks/feedback'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCounts, reviewedSfen, type ReviewItem, type ReviewQueue } from '@/app/practice'
 import type { Mode, Tab } from '@/app/types'
@@ -143,8 +145,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
       logAnswer(now, card)
     }
     if (!silent) playSound(!solved ? 'wrong' : card.kind === 'win' ? 'complete' : 'right')
-    const earned = now.again && outcome === 'right' ? 'again' : outcome
-    const outcomes = now.retry && !now.again ? now.outcomes : Object.assign([...now.outcomes], { [now.index]: earned })
+    const earned = now.retry && now.outcomes[now.index] === 'wrong' && outcome === 'right' ? 'again' : outcome
+    const outcomes = now.retry && !now.again && earned !== 'again' ? now.outcomes : Object.assign([...now.outcomes], { [now.index]: earned })
     setDrill({ ...now, ...fresh, ...patch, hint: now.hint, result: outcome === 'wrong' ? 'wrong' : 'right', outcomes })
   }
 
@@ -169,12 +171,13 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     mistakes.setMistake(null)
     session.setSelection(null)
     setDrill({ ...now, checking: false, other: undefined, ...patch })
-    if (patch.aside && patch.aside !== 'follow') tell(t(`cards.aside.${patch.aside}`))
   }
 
   const judge = async (now: DrillState, card: Exclude<ReviewItem, { kind: 'tap' | 'check' | 'branch' }>, usi: string) => {
     const place = placeOf(now)
     const played = card.kind === 'position' ? card.node.branches.find((branch) => branch.usi === usi) : undefined
+    const cue = card.kind === 'position' && !played && pawnCue(card.course, expectedMoves(card)[0])
+    if (cue) return turnDown(now, { aside: cue })
     setDrill({ ...now, checking: true, aside: undefined })
     const verdict = await mistakes.show(usi, expectedMoves(card)[0], played)
     if (verdict === null || placeOf(drillNow.current) !== place || drillNow.current?.result) return
@@ -208,7 +211,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
       return !right
     }
     if (right) {
-      settle(drill.hint > 0 && item.kind !== 'win' ? 'helped' : 'right')
+      const guided = drill.hint > 0 || drill.aside === 'rookPawn' || drill.aside === 'advancedPawn'
+      settle(guided && item.kind !== 'win' ? 'helped' : 'right')
       return false
     }
     if (item.kind === 'win') {
@@ -228,7 +232,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     if (!drill || !item || !asking || item.kind === 'check' || item.kind === 'branch') return
     if (item.kind === 'tap' || (item.kind !== 'win' && drill.hint > 0)) return reveal()
     holdPiece(item)
-    setDrill(item.kind === 'win' ? { ...drill, hint: 2, aside: 'follow' } : { ...drill, hint: 1 })
+    setNudge(null)
+    setDrill(item.kind === 'win' ? { ...drill, hint: 2, aside: 'follow' } : { ...drill, hint: 1, aside: undefined })
   }
   const next = () => {
     if (!drill) return
@@ -242,7 +247,12 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
   const heat = session.preview ? [] : heatOf(seen, { question, lastMove: session.lastMove })
   const [first] = drill?.items ?? []
   const plan = drill?.queue === 'chart' && first?.kind === 'branch' ? first.plan : undefined
-  const words = { t, drill, item, question, taps }
+  const selected = !!session.selection && drill?.hint === 1 && item?.kind !== 'win' && asking
+  const words = { t, lang: i18n.language, drill, item, question, taps, selected }
+  const correction =
+    mistakes.previewing && mistakes.mistake && item?.kind === 'position' && !readsNotation(item.course)
+      ? { course: item.course, node: item.node, mistake: mistakes.mistake, onBack: session.exitPreview }
+      : null
   const nextLabel = t(drill && following(drill).index < drill.items.length ? 'cards.next' : 'cards.finish')
   const helpLabel = item?.kind === 'tap' ? 'tasks.showMe' : drill?.hint && item?.kind !== 'win' ? 'tesuji.showAnswer' : 'review.hint'
   const help =
@@ -261,11 +271,20 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     check,
     which,
     question,
+    selected,
+    correction,
     verdict: verdictOf(words),
     title: item && drill?.again ? t('cards.onceMore') : item && drill ? t('app.reviewCardOf', cardNumber(drill)) : t('app.review'),
     instruction: () => stripOf(words),
     help,
-    task: () => ({ text: stripOf(words), quiet: asking, ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })) }),
+    task: () => {
+      if (correction && session.preview) {
+        const tried = triedLine(correction.node, correction.mistake.usi, i18n.language, correction.course)
+        const text = tried[session.preview.step - 1] || t('guide.notThatMove')
+        return { text, action: t('app.exitPreview'), run: session.exitPreview }
+      }
+      return { text: stripOf(words), quiet: asking, ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })) }
+    },
     nextLabel,
     plan,
     start,

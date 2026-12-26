@@ -121,7 +121,7 @@ export function nextTopicAfter(course: Course, level: Level): NextTopic | undefi
   return setup && setup.id !== course.setupId ? { kind: 'unit', setup } : undefined
 }
 
-const CHAPTERS_A_DAY: Record<string, number> = { rules: 5, basics: 3 }
+const CHAPTERS_A_DAY: Record<string, number> = { rules: 1, basics: 3 }
 
 export function chaptersToday(level: Level) {
   const next = nextChapter(level)

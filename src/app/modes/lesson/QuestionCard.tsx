@@ -73,10 +73,12 @@ export function QuestionFrame({ status, wrong, question, watch, onPiece, onMove,
 
 export function QuestionCard({ lesson, mistake, onBack }: { lesson: Lesson; mistake: ShownMistake | null; onBack?: () => void }) {
   const { t } = useTranslation()
-  const { course, liveSfen, userSide } = useSession()
+  const { course, liveSfen, userSide, selection } = useSession()
   const verdict = mistake
     ? (lesson.aside ?? (course && !readsNotation(course) ? t('guide.notThatMove') : t('lesson.notThatOne', { move: moveText(liveSfen, mistake.usi) })))
-    : t('lesson.questionFor', { side: sideMark(userSide) })
+    : selection && course && !readsNotation(course)
+      ? t('cards.selected')
+      : t('lesson.questionFor', { side: sideMark(userSide) })
   return (
     <QuestionFrame
       status={lesson.checking ? t('lesson.checkingThatMove') : verdict}

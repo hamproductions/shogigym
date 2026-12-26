@@ -43,7 +43,7 @@ import { useShellEvents } from '@/app/shell/useShellEvents'
 import { useGameEnd } from '@/app/shell/useGameEnd'
 import { useToss, useTossEnd } from '@/app/shell/useToss'
 import { useShellCommands } from '@/app/shell/useShellCommands'
-import { instructionOf, titleOf } from '@/app/shell/instruction'
+import { instructionOf, revealedAnswer, titleOf } from '@/app/shell/instruction'
 import { phoneTaskOf, stripOf } from '@/app/shell/phoneTask'
 import { panelModel } from '@/app/shell/panelModel'
 import { useAdvice } from '@/app/shell/useAdvice'
@@ -98,7 +98,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const { mistakes, coach, watch, evaluation, drill, lesson, tsume, tesuji, recall, mateRound, spar } = modes
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(
     session,
-    (mode === 'spar' && (spar.ownRules || (!spar.over && !spar.assist))) || (mode === 'lesson' && !!course?.setupId?.startsWith('lesson-rules-')),
+    (mode === 'spar' && (spar.ownRules || (!spar.over && !spar.assist))) ||
+      ((mode === 'lesson' || mode === 'drill') && !!course?.setupId.startsWith('lesson-rules-')),
   )
   const flow = useFlowLanes(session, evaluation.analysis)
   const upcoming = useAutoplay(session, evaluation.best?.move)
@@ -235,9 +236,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const choosing = picking || (mode === 'drill' && !drill.item && !training.active)
   const barInPanel = !layout.compact && !layout.panelHidden
   const readingReport = layout.compact && layout.drawer && mode === 'analyze' && (tab === 'report' || tab === 'coach') && !preview
-  const toldInPanel = mistakes.previewing && lesson.guided && tab === 'coach' && (layout.compact ? layout.drawer : !layout.panelHidden)
+  const guidedMistake = (mode === 'lesson' && lesson.guided) || drill.correction
+  const toldInPanel = mistakes.previewing && guidedMistake && tab === 'coach' && (layout.compact ? layout.drawer : !layout.panelHidden)
   const banners = !toldInPanel && !reviewFlow.busy && !readingReport && !tsume.watching && (
-    <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} />
+    <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} plainDrill={!!drill.correction} />
   )
   const { helpCard, hints, controlKey, hintsInPanel, keyInPanel, hintInStrip, hintWaits, answerStrip } = useHints({
     session,
@@ -246,6 +248,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     thinking,
     barInPanel,
   })
+  const panelHints = hintsInPanel && !troubleInPanel && !(keyInPanel && controlKey) && (helpCard || !lesson.done) && !hintWaits && hints
+  const readingTask = lesson.task.open || lesson.questionOpen || (lesson.done && lesson.readingComplete && !lesson.task.visible)
+  const inlineHelp = layout.compact && mode === 'lesson' && tab === 'coach' && helpCard && readingTask
   const bar = (
     <AppBar
       session={session}
@@ -290,7 +295,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         {layout.compact && welcomeCard}
         <BoardPad skip />
         <MoveStatus
-          instruction={trouble?.text ?? (toldHere ? instruction : '')}
+          instruction={trouble?.text ?? revealedAnswer(session, modes, t) ?? (toldHere ? instruction : '')}
           question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
         />
         <Rail
@@ -356,6 +361,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         </Stage>
         <SidePanels
           head={barInPanel && !picking ? bar : undefined}
+          lessonHelp={inlineHelp && panelHints}
           notice={
             <>
               {barInPanel && banners}
@@ -365,9 +371,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
                 </Box>
               )}
               {troubleInPanel && <TroubleCard trouble={troubleInPanel} />}
-              {hintsInPanel && !troubleInPanel && !(keyInPanel && controlKey) && (helpCard || !lesson.done) && !hintWaits && (
+              {!inlineHelp && panelHints && (
                 <Box px="3" pb="3" _empty={{ display: 'none' }}>
-                  {hints}
+                  {panelHints}
                 </Box>
               )}
             </>

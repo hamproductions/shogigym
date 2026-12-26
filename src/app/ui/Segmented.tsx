@@ -29,7 +29,6 @@ export function Segmented<T extends string | number | boolean>({ value, options,
         },
       }}
       size={size ? sizes[size] : 'md'}
-      aria-label={label}
       disabled={disabled}
       value={String(value)}
       onValueChange={(details) => {
@@ -37,6 +36,7 @@ export function Segmented<T extends string | number | boolean>({ value, options,
         if (option) onChange(option.v)
       }}
     >
+      {label && <SegmentGroup.Label srOnly>{label}</SegmentGroup.Label>}
       {options.map((o) => (
         <SegmentGroup.Item key={String(o.v)} value={String(o.v)} title={o.title}>
           <SegmentGroup.ItemText>{typeof o.t === 'string' ? <Marks>{o.t}</Marks> : o.t}</SegmentGroup.ItemText>

@@ -4,6 +4,7 @@ import { Box } from 'styled-system/jsx'
 import { useSettings } from '@/appearance/settings'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
+import { useTabPanel } from '@/app/ui/useTabPanel'
 import { Muted } from '@/app/panels/panels.styles'
 import { mainStrategies } from '@/data/matchups'
 import { LadderCard } from '@/features/path/LadderCard'
@@ -34,6 +35,7 @@ export function StrategyPageView({ onPractise, onStudy, onLadder, onPlan, ...ent
   const { level } = useFinish()
   const plan = usePlan(page.id)
   const [tab, setTab] = useState<Tab>('plan')
+  const panel = useTabPanel(tab)
   useEffect(() => {
     if (plan) onPlan()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -62,10 +64,18 @@ export function StrategyPageView({ onPractise, onStudy, onLadder, onPlan, ...ent
           <LadderCard onOpen={onLadder} />
         </Box>
       )}
-      {plan && <Tabs mt="4" items={tabs} value={tab} onChange={setTab} />}
-      {plan && tab === 'plan' && <GamePlan plan={plan} onPractise={onPractise} />}
-      {plan && tab === 'shape' && <PlanBuild plan={plan} />}
-      {(!plan || tab === 'lessons') && <StrategyLessons {...entries} />}
+      {plan ? (
+        <>
+          <Tabs panelId={panel.id} mt="4" items={tabs} value={tab} onChange={setTab} />
+          <Box {...panel}>
+            {tab === 'plan' && <GamePlan plan={plan} onPractise={onPractise} />}
+            {tab === 'shape' && <PlanBuild plan={plan} />}
+            {tab === 'lessons' && <StrategyLessons {...entries} />}
+          </Box>
+        </>
+      ) : (
+        <StrategyLessons {...entries} />
+      )}
     </>
   )
 }

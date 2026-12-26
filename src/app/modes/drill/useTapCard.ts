@@ -24,7 +24,7 @@ export function useTapCard(
   { place, over, onDone }: { place: string; over: boolean; onDone: (clean: boolean) => void },
 ) {
   const { t, i18n } = useTranslation()
-  const { liveSfen, setTrial } = session
+  const { liveSfen, registerTrial } = session
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const { found, slipped, miss } = attempt?.place === place ? attempt : { found: NO_MOVES, slipped: false, miss: null }
 
@@ -57,7 +57,7 @@ export function useTapCard(
   const sfens = useMemo(() => (item ? [item.sfen] : null), [item])
   useEffect(() => {
     if (!sfens) return
-    setTrial({
+    return registerTrial({
       base: liveSfen,
       sfens,
       moves: NO_MOVES,
@@ -65,8 +65,7 @@ export function useTapCard(
       describe: (square) => describeNow.current(square),
       takes: (square) => !over && takesNow.current(square),
     })
-    return () => setTrial(null)
-  }, [sfens, over, liveSfen, setTrial, pressNow, describeNow, takesNow])
+  }, [sfens, over, liveSfen, registerTrial, pressNow, describeNow, takesNow])
 
   const marks = useMemo(() => {
     if (!item) return null

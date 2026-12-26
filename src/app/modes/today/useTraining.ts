@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LONG_BREAK, dayLog, daysAway, logGame, setGoals, stepDone, stepsOf, useDaily, planGoals, type StepKind } from '@/app/daily'
+import { LONG_BREAK, dayLog, daysAway, logGame, practisedOn, setGoals, stepDone, stepsOf, useDaily, planGoals, type StepKind } from '@/app/daily'
 import { chaptersToday, knowsMate, mateToday, mustChooseOpening, nextChapter, nextOpening, type Next } from '@/app/path'
 import { countDue } from '@/app/practice'
 import type { Level, Mode } from '@/app/types'
@@ -55,7 +55,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const steps = stepsOf(log.goals)
   const ready = catalogLoaded()
   const planned = !!log.goals
-  const worked = planned && Object.values(log.done).some(Boolean)
+  const worked = planned && practisedOn(log)
   const mate = mateToday(tsume.history, level)
 
   useEffect(() => {
@@ -76,6 +76,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   useEffect(() => {
     if (worked || welcome || !ready) return
     let live = true
+    const mateKnown = knowsMate(level)
     countDue().then(
       (due) =>
         live &&
@@ -84,11 +85,12 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
             level,
             mate,
             due,
-            knowsMate: knowsMate(level),
+            knowsMate: mateKnown,
             chapters: chaptersToday(level),
             hasOpening: mustChooseOpening(level) || !!nextOpening(level, mainStrategy),
             away: daysAway(),
           }),
+          level === 'new' && !mateKnown,
         ),
       (error) => console.warn('daily plan not ready', error),
     )
@@ -154,7 +156,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     active,
     done,
     upcoming,
-    finished: done && !upcoming,
+    finished: done && open.length === 0,
     resting: mode === 'drill' ? !drill.item : mode !== 'lesson' || lesson.done,
     request: () => {
       asked.current = true

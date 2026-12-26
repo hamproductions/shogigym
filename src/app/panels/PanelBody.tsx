@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useGameChoice } from '@/app/modes/analyze/useGameChoice'
 import { useTranslation } from 'react-i18next'
 import { LABELS, type Label } from '@/utils/analysis'
@@ -27,6 +28,7 @@ import type { Tsume } from '@/app/modes/tsume/useTsume'
 import { PieceGuide } from '@/app/pieces'
 import { isGameMode, type Confirm, type Level, type Mode, type Tab } from '@/app/types'
 import { Button } from '@/app/ui/Button'
+import type { useTabPanel } from '@/app/ui/useTabPanel'
 import type { FixRoute } from '@/utils/coach/topics'
 import type { Mistake } from '@/utils/mistakes'
 import { Box, styled } from 'styled-system/jsx'
@@ -288,7 +290,15 @@ function FlowSection({ model }: { model: PanelModel }) {
   )
 }
 
-export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: PanelModel; overlays?: boolean }) {
+type PanelBodyProps = {
+  panel: ReturnType<typeof useTabPanel>
+  tab: Tab
+  model: PanelModel
+  lessonHelp?: ReactNode
+  overlays?: boolean
+}
+
+export function PanelBody({ panel, tab, model, lessonHelp, overlays = true }: PanelBodyProps) {
   const { t } = useTranslation()
   const session = useSession()
   useReviewVersion()
@@ -298,6 +308,9 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
   const viewer = mode === 'spar' || (mode === 'analyze' && model.analyze.sideKnown && model.analyze.mine) ? userSide : undefined
   const line = mode === 'analyze' && tab === 'report' ? model.flow.line : { game, sfens, ply: cursor, show: setCursor }
   const { castle } = useLearnView()
+  const guide = overlays && level === 'new' && selection && !model.flow.busy && !(mode === 'lesson' && (course || castle)) && (
+    <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />
+  )
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
   const report = (
     <GameReport
@@ -338,7 +351,7 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
             />
           </PinnedGraph>
         )}
-      <PanelContent className="app-panel-body" key={key}>
+      <PanelContent {...panel} className="app-panel-body" key={key}>
         {tab === 'coach' && otherGames}
         {tab === 'engine' && mode === 'analyze' && model.analyze.ownRules && <Muted>{t('myGames.ownRules.text')}</Muted>}
         {tab === 'engine' && !(mode === 'analyze' && model.analyze.ownRules) && (
@@ -386,11 +399,13 @@ export function PanelBody({ tab, model, overlays = true }: { tab: Tab; model: Pa
           </WindowGuard>
         )}
         {tab === 'coach' && <CoachSection model={model} />}
+        {lessonHelp}
         {tab === 'moves' && <MovesTab model={model} />}
+        {mode === 'drill' && guide && <Box pt="2">{guide}</Box>}
       </PanelContent>
-      {overlays && level === 'new' && selection && !model.flow.busy && !(mode === 'lesson' && (course || castle)) && (
+      {mode !== 'drill' && guide && (
         <Box flex="none" px="4" pt="2">
-          <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />
+          {guide}
         </Box>
       )}
     </>

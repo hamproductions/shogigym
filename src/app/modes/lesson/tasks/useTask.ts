@@ -11,7 +11,7 @@ import type { LessonTask } from '@/utils/curriculum'
 import { afterLanding } from '@/utils/landings'
 import { localizeSquares } from '@/utils/notation'
 import { positionOf, promotionOptions, sideColor } from '@/utils/shogi'
-import { collectStep, collectTargets, starsFor, turnTo } from './collect'
+import { collectStep, collectTargets, passedStar, starsFor, turnTo } from './collect'
 import { missText, shake } from './feedback'
 import { taskMarks } from './marks'
 import { recordTask, taskRecords } from './records'
@@ -29,7 +29,7 @@ export type TaskSlot = { id: string; courseId: string; task: LessonTask } | null
 
 export function useTask(session: BoardSession, slot: TaskSlot) {
   const { t, i18n } = useTranslation()
-  const { liveSfen, userSide, selection, setSelection, promotion, setPromotion, setTrial } = session
+  const { liveSfen, userSide, selection, setSelection, promotion, setPromotion, registerTrial } = session
   const [records, setRecords] = useState(taskRecords)
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const id = slot?.id ?? null
@@ -114,8 +114,8 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   })
 
   useLayoutEffect(() => {
-    if (!visible || !sfens || !moves) return setTrial(null)
-    setTrial({
+    if (!visible || !sfens || !moves) return
+    return registerTrial({
       base: liveSfen,
       sfens,
       moves,
@@ -123,7 +123,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
       describe: (square) => describeNow.current(square),
       takes: () => phase === 'open',
     })
-  }, [visible, phase, liveSfen, sfens, moves, setTrial, pressNow, describeNow])
+  }, [visible, phase, liveSfen, sfens, moves, registerTrial, pressNow, describeNow])
 
   useEffect(() => {
     if (!visible || promotion) return
@@ -159,6 +159,14 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   }, [phase, id, task])
 
   const sfen = sfens?.at(-1) ?? liveSfen
+  const passedBy = useMemo(() => {
+    if (phase !== 'open' || !at || !moves?.length || task?.kind !== 'collect') return
+    return passedStar(
+      positionOf(sfen),
+      at,
+      task.squares.filter((star) => !found.includes(star)),
+    )
+  }, [phase, at, moves, task, sfen, found])
   const missSquare = current?.miss?.square ?? null
   const decorate = useCallback(
     (reading: SourceMarks) => (task ? taskMarks(task, { sfen, found, moved: !!moves?.length, miss: missSquare }, reading) : reading),
@@ -181,7 +189,8 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
     showing: phase === 'showing',
     prompt: localText('prompt'),
     done: localText('done'),
-    miss: current?.miss?.text ?? null,
+    miss: passedBy ? t(`tasks.passed.${passedBy}`) : (current?.miss?.text ?? null),
+    passedBy,
     wrong: !!missSquare,
     taken: found,
     found: found.length,

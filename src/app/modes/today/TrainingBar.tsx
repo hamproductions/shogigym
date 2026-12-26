@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
-import { stepDone, streak } from '@/app/daily'
+import { activityFor, stepDone, streak } from '@/app/daily'
 import { Icon } from '@/app/icons'
 import type { PlayOut } from '@/app/modes/lesson/finish/playOut'
 import { BarButton, ControlIcon, ControlLabel, barIcon } from '@/app/stage/mode-bar.styles'
@@ -31,6 +31,12 @@ const Steps = styled('span', {
 })
 
 const TextButton = styled(BarButton, { base: { _compact: { w: 'auto', px: '3' } } })
+const ClosingButton = styled(BarButton, {
+  base: {
+    _compact: { w: 'auto', px: '2' },
+    '@container tools (max-width: 7rem)': { px: '1', '& [data-label]': { display: 'none' }, '& [data-short]': { display: 'inline-flex' } },
+  },
+})
 
 export function TrainingSteps({ training }: { training: Training }) {
   const { t } = useTranslation()
@@ -40,10 +46,11 @@ export function TrainingSteps({ training }: { training: Training }) {
     <Steps>
       {steps.map((kind) => {
         const complete = stepDone(log, kind)
+        const activity = activityFor(log, kind)
         return (
           <Step key={kind} data-done={complete || undefined} aria-current={kind === active ? 'step' : undefined}>
             {complete && <Icon name="check" size={14} />}
-            {t(`today.${kind}`)}
+            {t(activity === 'play' ? 'nav.play' : `today.${activity}`)}
           </Step>
         )
       })}
@@ -78,33 +85,40 @@ export function TrainingControls(props: ClosingProps) {
   const { active, now, total, done, upcoming, finished, resting, advance, setSummary } = props.training
   const { game, play } = useClosingGame(finished, props)
   if (!active || !now) return null
+  const activity = activityFor(props.training.log, active)
   const skip = t('today.skipStep', { step: t(`today.${active}`) })
+  const summary = t('finish.day.open')
+  const playLabel = t(game ? 'path.day.game' : 'today.play')
+  const progress = `${t('today.short')} ${total.done}/${total.goal}`
   return (
     <>
-      <styled.span
-        display="none"
-        _compact={{
-          display: 'grid',
-          flex: 'none',
-          justifyItems: 'center',
-          px: '0.5',
-          fontSize: 'xs',
-          fontWeight: 'bold',
-          lineHeight: 'tight',
-          whiteSpace: 'nowrap',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-        aria-hidden="true"
-      >
-        <styled.span color="fg.muted" fontSize="2xs">
-          {t('today.short')} {total.done}/{total.goal}
+      {!(finished && resting) && (
+        <styled.span
+          display="none"
+          _compact={{
+            display: 'grid',
+            flex: 'none',
+            justifyItems: 'center',
+            px: '0.5',
+            fontSize: 'xs',
+            fontWeight: 'bold',
+            lineHeight: 'tight',
+            whiteSpace: 'nowrap',
+            fontVariantNumeric: 'tabular-nums',
+            '@container tools (max-height: 2rem)': { display: 'flex', gap: '1' },
+          }}
+          aria-hidden="true"
+        >
+          <styled.span color="fg.muted" fontSize="2xs">
+            {progress}
+          </styled.span>
+          <styled.span color={finished ? 'success' : undefined}>
+            {finished && '✓ '}
+            {t(activity === 'play' ? 'nav.play' : `today.${activity}`)}
+            {now.goal > 1 && ` ${now.done}/${now.goal}`}
+          </styled.span>
         </styled.span>
-        <styled.span color={finished ? 'success' : undefined}>
-          {finished && '✓ '}
-          {t(`today.${active}`)}
-          {now.goal > 1 && ` ${now.done}/${now.goal}`}
-        </styled.span>
-      </styled.span>
+      )}
       {upcoming && done && (
         <TextButton size="sm" variant={resting ? 'primary' : 'ghost'} onClick={advance}>
           {t('today.nextStep', { step: t(`today.${upcoming}`) })}
@@ -129,14 +143,29 @@ export function TrainingControls(props: ClosingProps) {
         </styled.span>
       )}
       {finished && resting && (
-        <TextButton size="sm" variant={active === 'lesson' || active === 'opening' ? 'ghost' : 'primary'} onClick={() => setSummary(true)}>
-          {t('finish.day.open')}
-        </TextButton>
-      )}
-      {finished && resting && (
-        <TextButton size="sm" variant="ghost" onClick={play}>
-          {t(game ? 'path.day.game' : 'today.play')}
-        </TextButton>
+        <>
+          <ClosingButton size="sm" variant="primary" onClick={() => setSummary(true)} title={summary} aria-label={`${summary} ${total.done}/${total.goal}`}>
+            <styled.span _compact={{ display: 'none' }}>{summary}</styled.span>
+            <styled.span data-label="" display="none" _compact={{ display: 'grid' }} lineHeight="tight">
+              <styled.span fontSize="2xs" css={{ '@container tools (max-height: 2rem)': { display: 'none' } }}>
+                {progress}
+              </styled.span>
+              {t('finish.day.shortSummary')}
+            </styled.span>
+            <styled.span data-short="" display="none">
+              {total.done}/{total.goal}
+            </styled.span>
+          </ClosingButton>
+          <ClosingButton size="sm" variant="ghost" onClick={play} title={playLabel} aria-label={playLabel}>
+            <styled.span _compact={{ display: 'none' }}>{playLabel}</styled.span>
+            <styled.span data-label="" display="none" _compact={{ display: 'inline' }}>
+              {t('nav.play')}
+            </styled.span>
+            <styled.span data-short="" display="none">
+              <Icon name="spar" size={18} />
+            </styled.span>
+          </ClosingButton>
+        </>
       )}
     </>
   )

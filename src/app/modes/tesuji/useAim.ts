@@ -4,12 +4,12 @@ import { useLatest } from '@/app/hooks/useLatest'
 import type { TesujiState } from './state'
 
 /** While the learner looks for the targets, a tap on the board names a square instead of picking up a piece. */
-export function useAim({ mode, liveSfen, setTrial }: BoardSession, drill: TesujiState | null, tapped: (square: string) => void) {
+export function useAim({ mode, liveSfen, registerTrial }: BoardSession, drill: TesujiState | null, tapped: (square: string) => void) {
   const aiming = mode === 'tesuji' && drill?.status === 'aiming' && drill.item.sfen === liveSfen
   const tap = useLatest(tapped)
   useLayoutEffect(() => {
     if (!aiming) return
-    setTrial({
+    return registerTrial({
       base: liveSfen,
       sfens: [liveSfen],
       moves: [],
@@ -17,6 +17,5 @@ export function useAim({ mode, liveSfen, setTrial }: BoardSession, drill: Tesuji
         if (from === undefined) tap.current(square.usi)
       },
     })
-    return () => setTrial(null)
-  }, [aiming, liveSfen, setTrial, tap])
+  }, [aiming, liveSfen, registerTrial, tap])
 }

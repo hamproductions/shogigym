@@ -1,12 +1,14 @@
 import type { TFunction } from 'i18next'
+import { readsNotation } from '@/app/modes/lesson/guide/notation'
 import { expectedMoves, reviewedSfen, type ReviewItem } from '@/app/practice'
 import { pieceName } from '@/utils/pieceValues'
 import { moveText } from '@/utils/shogi'
 import { runsFar } from './pieces'
+import { answerReason } from './questions'
 import { answeredOf, countOf, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 
-type Words = { t: TFunction; drill: DrillState | null; item: ReviewItem | undefined; question: string; taps: TapCard }
+type Words = { t: TFunction; lang: string; drill: DrillState | null; item: ReviewItem | undefined; question: string; taps: TapCard; selected: boolean }
 
 function tapVerdict(words: Words, item: Extract<ReviewItem, { kind: 'tap' }>) {
   const { t, drill, taps } = words
@@ -20,6 +22,11 @@ export function verdictOf(words: Words): string {
   if (!drill?.result || !item || item.kind === 'check' || item.kind === 'branch') return ''
   if (item.kind === 'tap') return tapVerdict(words, item)
   if (item.kind === 'win') return t('cards.won')
+  if (item.kind === 'position' && !readsNotation(item.course)) {
+    const why = answerReason(item, words.lang)
+    if (drill.result === 'wrong' && !drill.fixed) return why ? `${t('cards.aside.follow')} ${why}` : t('cards.aside.follow')
+    return why ? `${t('cards.right')} ${why}` : t('cards.right')
+  }
   const move = moveText(reviewedSfen(item), expectedMoves(item)[0])
   if (drill.fixed) return t('cards.fixed')
   if (drill.result === 'wrong') return t(drill.shown ? 'cards.answerIs' : 'cards.rightMove', { move })
@@ -47,7 +54,8 @@ export function stripOf(words: Words): string {
   if (drill.checking) return t('app.checkingThatMove')
   if (drill.result) return verdictOf(words)
   if (item.kind === 'tap') return tapStrip(words, item)
-  if (drill.aside === 'follow') return t('cards.aside.follow')
+  if (drill.aside) return t(`cards.aside.${drill.aside}`)
+  if (words.selected) return t('cards.selected')
   if (drill.queue === 'new') return t('review.newPositionPlayGreenArrow', { move: moveText(reviewedSfen(item), expectedMoves(item)[0]) })
   return question
 }

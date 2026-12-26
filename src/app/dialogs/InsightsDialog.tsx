@@ -7,6 +7,7 @@ import { useBatchRate } from '@/app/hooks/useBatchRate'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
 import { Tabs } from '@/app/ui/Tabs'
+import { useTabPanel } from '@/app/ui/useTabPanel'
 import { Text } from '@/components/ui'
 import type { FixRoute } from '@/utils/coach/topics'
 import { useEngineSupported } from '@/utils/engine'
@@ -66,6 +67,7 @@ export function InsightsDialog({ onClose, onPractice, onRoute, onLesson }: Props
   const { t, i18n } = useTranslation()
   const [stored] = useState(() => loadGames())
   const [tab, setTab] = useState<InsightTab>('fix')
+  const panel = useTabPanel(tab)
   const version = useReviewVersion()
   const included: InsightGame[] = useMemo(
     () =>
@@ -108,6 +110,7 @@ export function InsightsDialog({ onClose, onPractice, onRoute, onLesson }: Props
       {included.length > 0 && !reading && (
         <>
           <Tabs
+            panelId={panel.id}
             flex="none"
             items={TABS.map((id) => ({
               id,
@@ -116,7 +119,7 @@ export function InsightsDialog({ onClose, onPractice, onRoute, onLesson }: Props
             value={tab}
             onChange={setTab}
           />
-          <Box flex="1 1 auto" minH="min(340px, 50dvh)" overflowY="auto" pt="3" role="tabpanel">
+          <Box {...panel} flex="1 1 auto" minH="min(340px, 50dvh)" overflowY="auto" pt="3">
             {tab === 'fix' && (
               <Suggestions
                 tips={tips}

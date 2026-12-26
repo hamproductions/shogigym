@@ -1,9 +1,11 @@
 import { useId, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Color, type PieceType, type Square } from 'tsshogi'
 import { styled } from 'styled-system/jsx'
 import { useBakedPieces } from '@/app/hooks/useBakedPieces'
 import { HALF_D, HALF_W, MARGIN, setBoardDims } from '@/rendering/board3d/dimensions'
 import { CH, Koma, U } from '@/rendering/flatBoard'
+import { pieceWord } from '@/utils/coach/names'
 import { HAND_ORDER, positionOf } from '@/utils/shogi'
 import { THEIRS, YOURS } from './flow.styles'
 import { parse, squares, type Mark } from './miniBoardMarks'
@@ -20,6 +22,7 @@ const RING = 0.45 * U
 type Props = {
   board: SheetBoard
   label: string
+  showHand?: boolean
   /** Shows the bare position with the opponent's arrows only, for "do you remember?". */
   hideAnswer?: boolean
   /** Groups of squares that get a small number: 1 on the first group, 2 on the second. */
@@ -31,8 +34,9 @@ type Props = {
  * board and pieces. Marks lie under the pieces. The frame of the board shows only where the board really ends;
  * a side cut by the crop fades out instead.
  */
-export function MiniBoard({ board, label, hideAnswer = false, numbers }: Props) {
+export function MiniBoard({ board, label, showHand = false, hideAnswer = false, numbers }: Props) {
   setBoardDims()
+  const { t } = useTranslation()
   const { baked } = useBakedPieces()
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const { sfen, crop, flip = false } = board
@@ -63,7 +67,11 @@ export function MiniBoard({ board, label, hideAnswer = false, numbers }: Props) 
   const theirs = (board.theirs ?? []).flatMap((usi) => parse(usi) ?? [])
   const held = (color: Color) => HAND_ORDER.flatMap((type) => (position.hand(color).count(type) ? [{ type, count: position.hand(color).count(type) }] : []))
   const above = theirs.some((mark) => mark.drop) ? held(rival) : []
-  const below = mine.some((mark) => mark.drop) ? held(learner) : []
+  const below = showHand || mine.some((mark) => mark.drop) ? held(learner) : []
+  const description =
+    showHand && below.length
+      ? [label, t('access.hand'), ...below.map(({ type, count }) => (count > 1 ? `${pieceWord(type)} × ${count}` : pieceWord(type)))].join(t('access.and'))
+      : label
   const viewTop = above.length ? y0 - STRIP - GAP : y0
   const viewBottom = below.length ? y1 + GAP + STRIP : y1
 
@@ -179,7 +187,7 @@ export function MiniBoard({ board, label, hideAnswer = false, numbers }: Props) 
       borderRadius="sm"
       viewBox={`${x0} ${viewTop} ${x1 - x0} ${viewBottom - viewTop}`}
       role="img"
-      aria-label={label}
+      aria-label={description}
       aria-busy={!baked}
     >
       {masked && (

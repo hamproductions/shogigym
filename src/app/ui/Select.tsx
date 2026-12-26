@@ -42,8 +42,9 @@ export function Select({ value, onChange, label, options = [], groups = [], clas
       className={className}
       css={{ '.app-settings &, .app-camera &': { _phone: { '& [data-part=trigger]': { minH: '11' } } } }}
     >
+      <ParkSelect.Label srOnly>{label}</ParkSelect.Label>
       <ParkSelect.Control>
-        <ParkSelect.Trigger aria-label={label}>
+        <ParkSelect.Trigger>
           <ParkSelect.ValueText />
           <ParkSelect.Indicator />
         </ParkSelect.Trigger>

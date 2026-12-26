@@ -8,24 +8,22 @@ import {
   loadCourses,
   loadTrainable,
   loadedCourses,
-  trainableHashes,
   findPath,
   sideToMove,
   walkNodes,
   type Course,
   type JosekiNode,
 } from '@/utils/model'
-import { InitialPositionSFEN } from 'tsshogi'
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
 import type { ReviewItem, ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
 import { pieceRound } from '@/app/modes/drill/pieces'
+import { questionHashes, questionKey, savedHashes } from '@/app/modes/drill/positionCards'
 import { loadQuestions } from '@/app/modes/drill/questions'
 import { countTaps, dueTaps, loadTaps, tapCards } from '@/app/modes/drill/taps'
 import { mixCards } from '@/app/modes/drill/today'
-import { positionHash } from '@/utils/positionHash'
 import { getSettings } from '@/appearance/settings'
-import { cardStore, getCard, isDifficult, isDue, isDueCard, isLearned, positionKey, type Card } from '@/utils/srs'
+import { cardStore, FIRST_POSITION, getCard, isDifficult, isDue, isDueCard, isLearned, type Card } from '@/utils/srs'
 import { loadMistakes } from '@/utils/mistakes'
 import { alsoMates } from '@/utils/shogi'
 import { loadSheetReview, sheetReviews } from '@/features/sheets/recallReview'
@@ -40,9 +38,6 @@ export type { ReviewItem, ReviewQueue } from '@/app/modes/drill/cards'
 
 export const mistakeKey = (id: string) => `mistake#${id}`
 
-/** Every lesson asks something else about the first position of a game, so it is never a card. */
-const FIRST_POSITION = positionKey(InitialPositionSFEN.STANDARD)
-
 type Spot = { key: string; course: Course; node: JosekiNode; depth: number; alts: { course: Course; node: JosekiNode; depth: number }[] }
 let positionsCache: { key: string; spots: Spot[] } | null = null
 
@@ -54,7 +49,7 @@ export const coursesForMain = (main: string) => {
 export const isLesson = (course: Pick<Course, 'setupId'>) => course.setupId.startsWith('lesson-')
 
 const cardHashes = (keep: (key: string) => boolean = () => true) =>
-  new Set(Object.keys(cardStore()).flatMap((key) => (key.startsWith('pos#') && key !== FIRST_POSITION && keep(key) ? [positionHash(key.slice(4))] : [])))
+  new Set(Object.keys(cardStore()).flatMap((key) => (key !== FIRST_POSITION && keep(key) ? savedHashes(key) : [])))
 
 const reviewCourses = () => {
   const taught = new Set(Object.values(cardStore()).flatMap((card) => card.course ?? []))
@@ -67,7 +62,7 @@ export async function loadReview(queue: ReviewQueue = 'due') {
   if (queue === 'pieces') return loadTaps(Date.now(), true)
   await loadTrainable()
   const carded = cardHashes()
-  const needed = reviewCourses().filter((course) => !isLesson(course) || trainableHashes(course)?.some((hash) => carded.has(hash)))
+  const needed = reviewCourses().filter((course) => !isLesson(course) || questionHashes(course)?.some((hash) => carded.has(hash)))
   await Promise.all([loadCourses(needed), loadSheetReview(), loadTaps(), loadComeback(), loadQuestions(), loadChecks(), loadBranches()])
 }
 
@@ -77,7 +72,7 @@ export async function countDue(now = Date.now()) {
   const due = cardHashes((key) => isDue(key, now))
   await Promise.all([loadCatalog(), due.size && loadTrainable(), loadSheetReview(dueBy(now)), loadBranches(now), countChecks(now) && loadChecks()])
   await loadComeback(now)
-  const reachable = new Set(due.size ? reviewCourses().flatMap((course) => trainableHashes(course) ?? []) : [])
+  const reachable = new Set(due.size ? reviewCourses().flatMap((course) => questionHashes(course) ?? []) : [])
   const positions = [...due].filter((hash) => reachable.has(hash)).length
   return (
     positions +
@@ -103,7 +98,7 @@ function trainablePositions() {
     walkNodes(course.root, (node, path) => {
       if (path.length < leadIn) return
       if (sideToMove(node) !== course.userSide || !node.branches.some((b) => b.kind !== 'deviation')) return
-      const key = positionKey(node.sfen)
+      const key = questionKey(node.sfen, course)
       if (key === FIRST_POSITION) return
       const hit = seen.get(key)
       if (hit) hit.alts.push({ course, node, depth: path.length })
@@ -122,14 +117,14 @@ function learnedPositions() {
   if (learnedHashes?.store !== store)
     learnedHashes = {
       store,
-      hashes: new Set(Object.values(store).flatMap((card) => (card.key.startsWith('pos#') && isLearned(card) ? [positionHash(card.key.slice(4))] : []))),
+      hashes: new Set(Object.values(store).flatMap((card) => (isLearned(card) ? savedHashes(card.key) : []))),
     }
   return learnedHashes.hashes
 }
 
 export function courseProgress(course: Course) {
   if (!courseLoaded(course)) {
-    const hashes = trainableHashes(course) ?? []
+    const hashes = questionHashes(course) ?? []
     const learned = learnedPositions()
     return { total: hashes.length, learned: hashes.filter((hash) => learned.has(hash)).length }
   }
@@ -140,7 +135,7 @@ export function courseProgress(course: Course) {
     if (path.length < leadIn) return
     if (sideToMove(node) !== course.userSide || !node.branches.some((b) => b.kind !== 'deviation')) return
     total++
-    if (isLearned(getCard(positionKey(node.sfen)))) learned++
+    if (isLearned(getCard(questionKey(node.sfen, course)))) learned++
   })
   return { total, learned }
 }

@@ -12,9 +12,10 @@ import { analyze, engineSupported } from '@/utils/engine'
 import { isWeak, mistakeIsBad, unjudged } from '@/utils/mistake'
 import { sideToMove, type JosekiMove, type JosekiNode } from '@/utils/model'
 import { alsoMates, applyUsi, engineReady, isMate, moveText } from '@/utils/shogi'
-import { positionKey, record } from '@/utils/srs'
+import { putOff, record } from '@/utils/srs'
+import { questionKey } from '@/app/modes/drill/positionCards'
 import { within } from '@/utils/within'
-import { readsNotation } from './guide/notation'
+import { pawnCue, readsNotation } from './guide/notation'
 import type { TaskRun } from './tasks/useTask'
 
 const PATIENCE = 6000
@@ -89,7 +90,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
     const missedBefore = tried.missed.current.has(key)
     const assisted = shown || missedBefore
     const counted = (lessonMode === 'quiz' || !!secretUsi) && !answered
-    if (counted && ok && !assisted) record(positionKey(liveSfen), true, course?.id)
+    if (counted && ok && !assisted) record(questionKey(liveSfen, course), true, course?.id)
     if (unread && !ok) deps.readToQuestion()
     if (secretUsi && ok) setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
     if (otherMate || (secretUsi && ok)) deps.setFound({ at: cursor + 1, lessonMate: otherMate ? moveGloss(liveSfen, next) : undefined })
@@ -107,6 +108,13 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
       play(next)
       return true
     }
+    if (!known && pawnCue(course, goodMoves[0])) {
+      if (counted && !assisted) putOff(questionKey(liveSfen, course), course?.id)
+      session.setSelection(null)
+      session.setPromotion(null)
+      mistakes.setMistake({ base: cursor, usi, expected: goodMoves[0], loss: null, known: false })
+      return true
+    }
     setChecking(true)
     void mistakes
       .show(
@@ -120,7 +128,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
         const missed = known || (verdict ? isWeak(verdict.label) : !comesLater(usi))
         if (!missed) return void (missedBefore || tried.missed.current.delete(key))
         if (!known) playSound('wrong')
-        if (counted) record(positionKey(liveSfen), false, course?.id)
+        if (counted) record(questionKey(liveSfen, course), false, course?.id)
         if (!answered) setScore((sc) => ({ ...sc, wrong: sc.wrong + 1 }))
       })
     return true
@@ -129,6 +137,8 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
   const { mistake } = mistakes
   const aside = (() => {
     if (!active || !course || preview || !mistake || mistakeIsBad(mistake)) return undefined
+    const cue = pawnCue(course, mistake.expected)
+    if (cue) return t(`cards.aside.${cue}`)
     if (!readsNotation(course)) return t(comesLater(mistake.usi) ? 'guide.laterMove' : 'guide.alsoFine')
     const text = comesLater(mistake.usi) ? 'mine.order' : unjudged(mistake) ? 'robust.notJudged' : 'app.isAFineMoveBut'
     return t(text, { move: moveText(liveSfen, mistake.usi) })
