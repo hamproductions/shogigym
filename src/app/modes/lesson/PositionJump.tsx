@@ -22,10 +22,12 @@ function positionsOf(course: Course) {
 /** The list of explained positions of a course. */
 export function PositionJump({ course, lesson }: { course: Course; lesson: Lesson }) {
   const { t, i18n } = useTranslation()
-  const { cursor } = useSession()
+  const { cursor, preview } = useSession()
+  const ja = i18n.language === 'ja'
+  const conceal = lesson.questionOpen || (preview && !lesson.answered && lesson.node?.branches.some((branch) => branch.kind === 'main' && branch.ask))
   return (
     <styled.select
-      aria-label={i18n.language === 'ja' ? '解説の局面を選んで移動' : 'Jump to an explained position'}
+      aria-label={ja ? '解説の局面を選んで移動' : 'Jump to an explained position'}
       value={lesson.node?.id ?? ''}
       minH="11"
       w="100%"
@@ -40,14 +42,18 @@ export function PositionJump({ course, lesson }: { course: Course; lesson: Lesso
       _narrow={{ order: '1', mt: '3' }}
       onChange={(event) => lesson.jumpTo(event.target.value)}
     >
-      <option value={lesson.node?.id ?? ''}>{i18n.language === 'ja' ? `局面を選ぶ・現在${cursor}手目` : `Choose a position · currently move ${cursor}`}</option>
-      {positionsOf(course)
-        .filter((point) => point.id !== lesson.node?.id)
-        .map((point) => (
-          <option key={point.id} value={point.id}>
-            {point.ply === 0 ? t('lessonMap.initialPosition') : i18n.language === 'ja' ? `${point.ply}手目 ${point.move}` : `Move ${point.ply} ${point.move}`}
+      <option value={lesson.node?.id ?? ''}>{ja ? `局面を選ぶ・現在${cursor}手目` : `Choose a position · currently move ${cursor}`}</option>
+      {positionsOf(course).map(({ id, ply, move }, i) => {
+        if (id === lesson.node?.id) return null
+        let label = t('lessonMap.initialPosition')
+        if (ply && conceal) label = ja ? `解説${i}・${ply}手目` : `Position ${i} · move ${ply}`
+        else if (ply) label = ja ? `${ply}手目 ${move}` : `Move ${ply} ${move}`
+        return (
+          <option key={id} value={id}>
+            {label}
           </option>
-        ))}
+        )
+      })}
     </styled.select>
   )
 }
