@@ -83,8 +83,8 @@ const startScript = `(() => {
   applyTheme()
   const answer = new URLSearchParams(location.hash.slice(1))
   let connected = false
-  try { connected = localStorage.getItem('personal-sync:shogigym') === 'on' } catch {}
-  if (${personal} || connected || new URLSearchParams(location.search).has('sync') || (answer.has('code') && answer.has('state'))) {
+  try { connected = localStorage.getItem('personal-sync:shogigym') !== null } catch {}
+  if (${personal} || connected || new URLSearchParams(location.search).has('sync') || (answer.has('state') && (answer.has('code') || answer.has('error')))) {
     window.__afterAccount = () => { applyTheme(); isolate() }
   } else {
     isolate()
