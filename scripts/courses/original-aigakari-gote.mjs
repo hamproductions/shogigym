@@ -352,6 +352,7 @@ export default {
           },
           {
             kind: 'deviation',
+            slip: [2],
             moves: '8e8f 8g8f 8b8f 2f8f',
             punishNote:
               '先手の飛車が、２六から横に８六まで見張っています。△同飛と取り返すと、▲同飛で飛車をただで取られます。取り返さなければ、歩を一枚損します。',
@@ -359,13 +360,13 @@ export default {
               'Sente’s rook on 2f watches the whole rank as far as 8f. If Gote takes back with △同飛, ▲同飛 wins the rook for nothing. If Gote does not take back, a pawn is lost.',
             notes: {
               0: '△８六歩は、いつかは指したい手です。でも今は、先手の飛車が六段目にいます。',
-              1: '▲同歩と取りました。',
+              1: '▲同歩。２六の飛車が真横から８六の歩を守ります。',
               2: '△同飛と出た場所は、先手の飛車の通り道です。',
               3: '▲同飛と、横からまっすぐ取られました。',
             },
             notesEn: {
               0: '△8六歩 is a move Gote wants to play some day, but right now Sente’s rook stands on the sixth rank.',
-              1: '▲同歩 takes the pawn.',
+              1: '▲同歩 leaves a pawn on 8f. Sente’s rook on 2f guards it all the way across the board.',
               2: '△同飛 lands on a square Sente’s rook can reach.',
               3: '▲同飛 slides along the rank and takes the rook.',
             },

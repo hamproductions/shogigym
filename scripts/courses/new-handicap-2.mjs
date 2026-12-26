@@ -233,6 +233,7 @@ export default {
           },
           {
             kind: 'deviation',
+            slip: [2],
             moves: '4e4d 4c4d 8h4d 5c4d',
             punishNote:
               '▲４四歩は早すぎます。△同歩で歩を一枚渡し、角の道も止まります。▲同角と取り返すと、５三の銀に角まで取られます。先に▲３六歩と隣の歩を進めます。',
@@ -240,18 +241,18 @@ export default {
               '▲4四歩 is too early. △同歩 wins a pawn and blocks the bishop, and if ▲同角 takes it back, the silver on 5c takes the bishop. Advance the next pawn with ▲3六歩 first.',
             notes: {
               0: '▲４四歩と、応援がそろう前に突きました。',
-              1: '△同歩と取られ、角の道も止まりました。',
+              1: '△同歩。５三の銀が、４四に出た歩を守ります。',
               2: '▲同角と取り返すと、５三の銀が待っています。',
               3: '△同銀で角を取られました。',
             },
             notesEn: {
               0: '▲4四歩 pushes before any help has arrived.',
-              1: '△同歩 takes, and the bishop is blocked.',
+              1: '△同歩 takes on 4d. The silver on 5c protects the pawn there.',
               2: '▲同角 recaptures, but the silver on 5c is waiting.',
               3: '△同銀 takes the bishop.',
             },
-            comment: '一番大事な角がなくなりました。取り返す前に、そのマスを守っている駒を数えてください。',
-            commentEn: 'Your most important piece is gone. Before recapturing, count who guards that square.',
+            comment: '歩を取り返そうとして角を失いました。取り返す前に、そのマスを守っている駒を数えてください。',
+            commentEn: 'Taking back a pawn cost you a bishop. Before recapturing, count who guards that square.',
           },
         ],
       },

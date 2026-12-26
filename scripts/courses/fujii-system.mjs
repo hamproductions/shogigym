@@ -221,18 +221,19 @@ export default {
                   },
                   {
                     kind: 'deviation',
+                    slip: [2],
                     moves: '1e1d 1c1d 1i1d 1b1d',
                     punishNote: '▲１四香と歩を取ると、１二の香に取り返されます。後ろに支えの駒がいないので、香を歩一枚で失います。',
                     punishNoteEn: '▲1四香 takes a pawn, but the lance on 1b takes back. With no piece supporting it, Sente loses a lance for one pawn.',
                     notes: {
                       0: '▲１四歩。端を攻めたくなる形ですが、桂で歩を取る手のほうが先でした。',
-                      1: '△同歩と取ります。',
+                      1: '△同歩。１二の香に守られたまま、先手の端歩を取りました。',
                       2: '▲同香は、１二の香の利きに飛び込む手です。',
                       3: '△同香で先手は香を失いました。',
                     },
                     notesEn: {
                       0: '▲1四歩 attacks on the edge, but taking the pawn with the knight came first.',
-                      1: '△同歩 takes.',
+                      1: '△同歩 takes the edge pawn. Gote’s lance on 1b covers the landing square.',
                       2: '▲同香 steps into the range of the lance on 1b.',
                       3: '△同香 wins the lance.',
                     },

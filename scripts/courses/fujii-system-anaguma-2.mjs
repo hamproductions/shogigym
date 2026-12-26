@@ -198,6 +198,7 @@ export default {
               },
               {
                 kind: 'deviation',
+                slip: [2],
                 moves: '4f4e 4d5e 5g5f 5e1i+',
                 punishNote: '４六の歩が動くと、５五から１九までの斜めの線が開きます。△５五角とかわされ、次に香を取られます。',
                 punishNoteEn: 'When the pawn leaves 4f, the diagonal from 5e to 1i opens. △5五角 dodges the pawn and threatens the lance.',

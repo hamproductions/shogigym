@@ -414,14 +414,15 @@ export default {
         branches: [
           {
             kind: 'deviation',
+            slip: [2],
             moves: '4f4e 4d4e 5f4e 3c4e 4h4e 2b8h+ 7i8h P*4d 4e4h',
             punishNote: '３三の桂が４五を守っています。△同歩▲同銀△同桂で、銀を桂と交換させられます。先に玉を囲い、右の桂を３七へ跳ねてから攻めます。',
             punishNoteEn:
               'The knight on 3c guards 4e. After △同歩 ▲同銀 △同桂 you have to give a silver for a knight. Castle first and bring your right knight to 3g, then strike.',
             notes: {
               0: '▲４五歩と、桂の守りを見ないで攻めました。',
-              1: '△同歩。',
-              2: '▲同銀と取り返しましたが、',
+              1: '△同歩。３三の桂が４五を守っています。',
+              2: '▲同銀。歩は取り返せましたが、桂に狙われました。',
               3: '△同桂で銀を取られました。',
               4: '▲同飛と桂を取り返します。',
               5: '△８八角成と、先に角を交換されます。',
@@ -431,8 +432,8 @@ export default {
             },
             notesEn: {
               0: '▲4五歩 strikes without looking at the knight.',
-              1: '△同歩 takes.',
-              2: '▲同銀 takes back, but',
+              1: '△同歩 takes on 4e, a square covered by the knight on 3c.',
+              2: '▲同銀 regains a pawn but leaves the silver in reach of the knight.',
               3: '△同桂 wins the silver.',
               4: '▲同飛 takes the knight.',
               5: '△8八角成 trades bishops.',

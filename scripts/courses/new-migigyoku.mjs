@@ -141,22 +141,23 @@ export default {
                   },
                   {
                     kind: 'deviation',
+                    slip: [2],
                     moves: 'P*4d 2d2c+ 3b2c 2h2c+',
                     notes: {
                       0: '△４四歩と桂を取りにいき、目の前の２筋を放っておきました。',
                       1: '▲２三歩成と、歩がと金（成った歩）になりました。守りの金に当たっています。',
-                      2: '△同金と取るしかありませんが、金を守る駒がいません。',
+                      2: '△同金。と金を取ると、２三の金には守りがありません。',
                       3: '▲同飛成で金を取られ、龍（成った飛車）まで作られました。',
                     },
                     notesEn: {
                       0: '△4四歩 goes for the knight and leaves the second file alone.',
                       1: '▲2三歩成 promotes the pawn and attacks the gold.',
-                      2: '△同金 takes the promoted pawn, but nothing protects the gold there.',
+                      2: '△同金 takes the promoted pawn, but nothing protects the gold on 2c.',
                       3: '▲同飛成 takes the gold and becomes a dragon, a promoted rook.',
                     },
-                    punishNote: '桂は逃げないので、急ぐ必要はありません。先に２四の歩を取らないと、金を取られて龍を作られます。',
+                    punishNote: '桂を狙う間に、先手は２三で歩を成れます。と金を金で取ると、その金を飛車に取られます。',
                     punishNoteEn:
-                      'The knight cannot run away, so there is no hurry. Unless you take the pawn on 2d first, you lose a gold and Sente gets a dragon.',
+                      'Chasing the knight gives Sente time to promote a pawn on 2c. If the gold takes it, Sente’s rook can take the gold and promote.',
                     comment: '金を取られ、龍も作られて先手が優勢です。歩がぶつかったら、まずそこを見ます。',
                     commentEn: 'Gote has lost a gold and faces a dragon, so Sente is winning. When a pawn makes contact, deal with that first.',
                   },

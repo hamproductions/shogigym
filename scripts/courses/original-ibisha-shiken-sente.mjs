@@ -256,17 +256,18 @@ export default {
                               },
                               {
                                 kind: 'deviation',
+                                slip: [2],
                                 moves: '4f5e 5d5e 5f5e R*2h',
                                 notes: {
                                   0: '▲５五銀。歩から逃げて前へ出ましたが、５四の歩の目の前です。',
-                                  1: '△同歩。銀を歩で取られました。',
-                                  2: '▲同歩と取り返しても、戻ってくるのは歩一枚だけです。',
+                                  1: '△同歩。５四の歩が銀を取ります。後手の持ち駒には、銀のほかに飛車もあります。',
+                                  2: '▲同歩。歩を取り返す間に、相手は飛車を打ち込めます。',
                                   3: '△２八飛。銀を損したうえに、２九の桂も狙われています。',
                                 },
                                 notesEn: {
                                   0: '▲5五銀 runs forward from one pawn, right in front of the pawn on 5d.',
-                                  1: '△同歩. The silver falls to a pawn.',
-                                  2: '▲同歩 recaptures, but only a pawn comes back.',
+                                  1: '△同歩 takes the silver with the pawn from 5d. Gote also has a rook in hand.',
+                                  2: '▲同歩 wins a pawn back, giving Gote time to drop a rook in Sente’s camp.',
                                   3: '△2八飛. Sente is a silver down, and now the knight on 2i is attacked too.',
                                 },
                                 punishNote: '▲５五銀は歩の目の前に出る手です。△同歩と取られ、銀が歩に負けてしまいます。',

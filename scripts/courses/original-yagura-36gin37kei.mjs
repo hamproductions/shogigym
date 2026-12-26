@@ -215,19 +215,20 @@ export default {
                       },
                       {
                         kind: 'deviation',
+                        slip: [2],
                         moves: '4f2d 3c2d 2h2d 4b2d',
                         punishNote: '２四には３三の銀が利いています。▲同角と取ると△同銀で角を失い、飛車で取り返しても４二の角に取られます。',
                         punishNoteEn:
                           'The silver on 3c covers 2d. After ▲同角 △同銀 the bishop is gone, and if the rook recaptures, the bishop on 4b takes it too.',
                         notes: {
                           0: '▲同角は歩を取り返す手ですが、守りの銀が待っている場所です。',
-                          1: '△同銀と角を取られました。',
+                          1: '△同銀。角を取りながら３三を空け、４二の角の道も開きました。',
                           2: '▲同飛と銀を取り返しましたが、銀が動いたので４二の角の道が２四まで通っています。',
                           3: '△同角で飛車まで取られました。角と飛車を渡し、手に入れたのは銀と歩だけです。',
                         },
                         notesEn: {
                           0: '▲同角 regains the pawn, but the defending silver is waiting there.',
-                          1: '△同銀 takes the bishop.',
+                          1: '△同銀 takes the bishop and clears 3c, opening a diagonal for Gote’s bishop on 4b.',
                           2: '▲同飛 takes the silver back. But the silver’s move has opened the line from Gote’s bishop on 4b to 2d.',
                           3: '△同角 takes the rook as well. Sente has given up a bishop and a rook for a silver and a pawn.',
                         },

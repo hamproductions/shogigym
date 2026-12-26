@@ -259,22 +259,23 @@ export default {
                                   },
                                   {
                                     kind: 'deviation',
+                                    slip: [2],
                                     moves: '5a7c 1e1d 1b1d 1i1d',
                                     notes: {
                                       0: '△７三角。準備していた反撃を急ぎました。しかし、先手の攻めのほうが先に届きます。',
-                                      1: '▲１四歩。端の歩を取り込まれ、攻めの足場ができました。',
+                                      1: '▲１四歩。端の歩を取り、１二の香を誘い出します。',
                                       2: '△同香。歩は取れますが、香が前へつり出されます。',
                                       3: '▲同香。香を取られ、端の守りが崩れました。',
                                     },
                                     notesEn: {
                                       0: '△7三角 hurries with the planned counterattack, but Sente’s attack arrives first.',
-                                      1: '▲1四歩 takes the edge pawn and sets up a base for the attack.',
+                                      1: '▲1四歩 takes the edge pawn and tempts the lance on 1b to come forward.',
                                       2: '△同香 wins the pawn, but the lance is pulled forward.',
                                       3: '▲同香 takes the lance, and the edge defense falls apart.',
                                     },
-                                    punishNote: '端の歩を取らずに攻め合うと、▲１四歩と取り込まれます。香も取られ、端を破られます。',
+                                    punishNote: '攻め合うと▲１四歩と取り込まれます。そこで香で取り返すと、１九の香に取られます。',
                                     punishNoteEn:
-                                      'If Gote races instead of taking the edge pawn, ▲1四歩 breaks in. The lance falls too, and the edge collapses.',
+                                      'If Gote attacks elsewhere, ▲1四歩 breaks in. Taking back with the lance puts it in reach of Sente’s lance on 1i.',
                                     comment:
                                       '反撃の手そのものは良くても、順番が逆でした。相手の次の一手で駒を失うなら、先に受けます。次からは△同歩と取り、銀が出てきたところを香で取ってください。',
                                     commentEn:
@@ -342,16 +343,17 @@ export default {
                   },
                   {
                     kind: 'deviation',
+                    slip: [2],
                     moves: '7c7d 3e3d 4c3d 3h3d',
                     notes: {
                       0: '△７四歩。後の角の出口を先に作りましたが、角はまだ飛車の前にいます。',
-                      1: '▲３四歩。歩を取りながら、３三の角に当ててきました。',
+                      1: '▲３四歩。角に当てました。角が３三にいる間、後手の飛車は３四に届きません。',
                       2: '△同銀。角は助かりますが、銀が先手の飛車の正面に出ました。',
                       3: '▲同飛。銀をただで取られました。３二の飛車は、自分の角が前にいるので取り返せません。',
                     },
                     notesEn: {
                       0: '△7四歩 prepares the bishop’s later exit, but the bishop still stands in front of the rook.',
-                      1: '▲3四歩 takes a pawn and attacks the bishop on 3c.',
+                      1: '▲3四歩 attacks the bishop on 3c. While the bishop stays there, it blocks Gote’s rook from reaching 3d.',
                       2: '△同銀 saves the bishop, but the silver now faces Sente’s rook.',
                       3: '▲同飛 wins the silver for free. Gote’s rook on 3b cannot recapture because its own bishop is in the way.',
                     },

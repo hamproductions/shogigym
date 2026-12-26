@@ -314,10 +314,11 @@ export default {
       },
       {
         kind: 'deviation',
+        slip: [2],
         moves: '7f7e 6d7e P*7f 8e8f 7g8f 7e8f 8g8f 8b8f',
         notes: {
           0: '▲同歩。ぶつかった歩を、つい取りたくなる場面です。',
-          1: '△同銀。後手の銀が、ただで一歩前へ出ました。',
+          1: '△同銀。７五まで出た銀は、隣の８六にも利いています。',
           2: '▲７六歩と打って銀を追いますが、銀には下がらずに済む手があります。',
           3: '△８六歩。銀と飛車の力が８筋に集まりました。',
           4: '▲同角と取ると、角が銀の目の前に出ます。',
@@ -327,7 +328,7 @@ export default {
         },
         notesEn: {
           0: '▲同歩. When pawns meet, it is tempting to take.',
-          1: '△同銀. Gote’s silver has come forward for free.',
+          1: '△同銀 brings the silver to 7e, where it helps the rook attack 8f.',
           2: '▲7六歩 is dropped to chase the silver, but Gote does not need to retreat.',
           3: '△8六歩. Silver and rook now work together on the eighth file.',
           4: '▲同角 puts the bishop right in front of the silver.',

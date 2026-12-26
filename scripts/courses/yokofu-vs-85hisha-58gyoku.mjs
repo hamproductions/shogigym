@@ -168,17 +168,18 @@ export default {
               },
               {
                 kind: 'deviation',
+                slip: [2],
                 moves: '7f7e 2e2i+ 3i3h 2i1i',
                 punishNote: '飛車が２五へ回ったのに左側の手を続けると、△２九飛成と桂を取られ、龍（成った飛車）を作られます。先に道をふさぐ一手が必要です。',
                 punishNoteEn:
                   'If Sente carries on with the left-side plan after the rook has moved to 2e, △2九飛成 takes the knight and makes a dragon, a promoted rook. Close the file first.',
                 notes: {
-                  1: '△２九飛成。２筋には何もなく、飛車がまっすぐ入ってきました。',
+                  1: '△２九飛成。桂を取りながら龍を作り、両隣の銀と香を狙います。',
                   2: '▲３八銀。龍に当てられた銀は逃げられますが、香までは守れません。',
                   3: '△１九龍。香も取られました。桂と香を失い、龍が自陣で暴れています。',
                 },
                 notesEn: {
-                  1: '△2九飛成. Nothing stood on the second file, so the rook came straight in.',
+                  1: '△2九飛成 takes the knight and promotes. The dragon attacks the silver and the lance on either side.',
                   2: '▲3八銀 saves the silver from the dragon, but not the lance.',
                   3: '△1九龍 takes the lance as well. A knight and a lance are gone, and a dragon roams Sente’s camp.',
                 },
