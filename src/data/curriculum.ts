@@ -142,7 +142,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
       'tutorial-maruyama',
       'taifuri-vs-kakukoukan',
     ],
-    mains: ['funa-kyusen', 'hayashikake45', 'hayashikake35', 'kei37', 'naname', 'yamada', 'saginomiya', 'ponponkei', 'chousoku', 'maruyama', 'ibisha-anaguma', 'hidarimino', 'millennium', 'elmo', 'bougold', 'hikikaku'],
+    mains: ['funa-kyusen', 'hayashikake45', 'hayashikake35', 'kei37', 'henachoko', 'naname', 'yamada', 'saginomiya', 'ponponkei', 'chousoku', 'maruyama', 'ibisha-anaguma', 'hidarimino', 'millennium', 'elmo', 'bougold', 'hikikaku'],
   },
   {
     id: 'shikenbisha',

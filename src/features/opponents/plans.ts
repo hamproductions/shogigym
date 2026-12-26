@@ -41,6 +41,7 @@ const PLANS_AS_GOTE: Record<string, string> = {
   naname: `${RAPID} 5c6d 7d7e 6d7e`,
   saginomiya: `${RAPID} 8b7b 7d7e 5c6d`,
   kei37: `${RAPID} 6c6d 8a7c 6d6e`,
+  henachoko: '8c8d 3c3d 8d8e 7a6b 5a4b 4b3b 6a5b 7c7d 8a7c 6c6d',
   ponponkei: `${RAPID} 8a7c 7c6e`,
   chousoku: '3c3d 8c8d 8d8e 7a6b 7c7d 6b7c 7c6d 5a4b 4b3b 3a4b 4b3c 6a5b',
   torisashi: '3a4b 5c5d 4b5c 8c8d 8d8e 2b3a 5a4b 4b3b 7a6b 7c7d 5c6d 7d7e',
@@ -73,7 +74,10 @@ const SAME: Record<string, string> = {
 const ONLY_AFTER: Record<string, { first: string; otherwise: string }> = { 'sanken-32hi': { first: '7g7f', otherwise: 'sankenbisha' } }
 
 /** Plans against a swung rook. While the other rook waits, only moves that fit both plans are played; once it attacks from home, the quieter plan. */
-const AGAINST_SWUNG_ROOK: Record<string, { waiting: string; otherwise: string }> = { hikikaku: { waiting: '8c8d 7a6b 5c5d 8d8e', otherwise: 'ibisha' } }
+const AGAINST_SWUNG_ROOK: Record<string, { waiting: string; otherwise: string }> = {
+  hikikaku: { waiting: '8c8d 7a6b 5c5d 8d8e', otherwise: 'ibisha' },
+  henachoko: { waiting: '8c8d 3c3d 8d8e 7a6b', otherwise: 'ibisha' },
+}
 
 export type RookPlan = 'waiting' | 'home' | 'swung'
 

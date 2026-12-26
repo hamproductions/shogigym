@@ -54,6 +54,8 @@ export const COURSE_SIDES: Record<string, [string[], string[]]> = {
   'ittezon-vs-hayakurigin': [['hayakurigin', 'kakugawari'], ['ittezon']],
   'ittezon-vs-bougin': [['bougin', 'kakugawari'], ['ittezon']],
   'ibisha-vs-shikenbisha--45hayashikake': [['hayashikake45'], [SH]],
+  'henachoko-vs-shikenbisha--knight': [['henachoko'], [SH]],
+  'shikenbisha-vs-henachoko--silver': [['henachoko'], [SH]],
   'ibisha-vs-shikenbisha--anaguma': [[ANA], [SH]],
   'ibisha-vs-shikenbisha--bougin': [['bougin'], [SH]],
   'ibisha-vs-shikenbisha--gote': [[SH], ['bougin']],
@@ -140,7 +142,15 @@ export const LEGACY_AI_STRATEGY: Record<string, string> = {
   aifuri: 'sankenbisha',
 }
 
+export const HENACHOKO_SOURCES = [
+  'https://shogimatome.com/2023/10/16/居飛車党必見！！【対四間飛車へなちょこ急戦】-2/',
+  'https://book.mynavi.jp/shogi/detail/id=143319',
+  'https://github.com/yaneurao/YaneuraOu/releases/tag/new_petabook233',
+]
+
 export const SOURCE_URLS: Record<string, string[]> = {
+  'henachoko-vs-shikenbisha--knight': HENACHOKO_SOURCES,
+  'shikenbisha-vs-henachoko--silver': HENACHOKO_SOURCES,
   'handicap--rook': ['https://amashogi.com/hisya1/', 'https://note.com/tokiwadai_mei/n/nac7f3472f5cd', 'https://www.toyama-shogi.com/entry/20190421/1555829032'],
   'ibisha-vs-shikenbisha--hikikaku': ['https://ja.wikipedia.org/wiki/飯島流引き角戦法', 'https://hibitonshi.com/2018-08-15-200000/', 'https://thirdfilerook.jp/about-iijima-bishop-pullback/'],
   'sodebisha--basic': ['https://ja.wikipedia.org/wiki/%E8%A2%96%E9%A3%9B%E8%BB%8A', 'https://www.shougi.jp/senpou/sodebisya/'],
