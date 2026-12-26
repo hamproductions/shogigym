@@ -1,20 +1,7 @@
 import { setupOf } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
-import { isLessonAnswer } from '@/utils/lessonMoves'
-import {
-  COURSES,
-  SETUPS,
-  courseLoaded,
-  loadCatalog,
-  loadCourses,
-  loadTrainable,
-  loadedCourses,
-  findPath,
-  sideToMove,
-  walkNodes,
-  type Course,
-  type JosekiNode,
-} from '@/utils/model'
+import { isLessonAnswer, walkQuestions } from '@/utils/lessonMoves'
+import { COURSES, SETUPS, courseLoaded, loadCatalog, loadCourses, loadTrainable, loadedCourses, findPath, type Course, type JosekiNode } from '@/utils/model'
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
 import { winsNow, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
@@ -107,14 +94,12 @@ function trainablePositions() {
   for (const course of reviewCourses()) {
     if (!courseLoaded(course)) continue
     const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
-    walkNodes(course.root, (node, path) => {
-      if (path.length < leadIn) return
-      if (sideToMove(node) !== course.userSide || !node.branches.some(isLessonAnswer)) return
+    walkQuestions(course.root, course.userSide, leadIn, (node, depth) => {
       const key = questionKey(node.sfen, course)
       if (key === FIRST_POSITION) return
       const hit = seen.get(key)
-      if (hit) hit.alts.push({ course, node, depth: path.length })
-      else seen.set(key, { key, course, node, depth: path.length, alts: [{ course, node, depth: path.length }] })
+      if (hit) hit.alts.push({ course, node, depth })
+      else seen.set(key, { key, course, node, depth, alts: [{ course, node, depth }] })
     })
   }
   const spots = [...seen.values()]
@@ -143,9 +128,7 @@ export function courseProgress(course: Course) {
   let total = 0
   let learned = 0
   const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
-  walkNodes(course.root, (node, path) => {
-    if (path.length < leadIn) return
-    if (sideToMove(node) !== course.userSide || !node.branches.some(isLessonAnswer)) return
+  walkQuestions(course.root, course.userSide, leadIn, (node) => {
     total++
     if (isLearned(getCard(questionKey(node.sfen, course)))) learned++
   })

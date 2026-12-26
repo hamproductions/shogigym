@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { buildCatalog, mirroredRoot, type LessonEntry, type Setup } from './catalog'
+import { buildCatalog, courseLine, type LessonEntry, type Setup } from './catalog'
 import type { Side } from './shogi'
 import type { Text } from '@/data/strategies'
 import type { LessonFigure } from './curriculum'
@@ -181,11 +181,10 @@ function fill(raw: RawCourse, lesson = false) {
       ? { ...course, ...raw, mainLine: course.mainLine, file: course.file }
       : {
           ...course,
-          root: course.mirrored ? mirroredRoot(raw.root, course.userSide) : raw.root,
+          ...courseLine(raw, course.userSide, course.mirrored),
           source: raw.source,
           goalFormation: raw.goalFormation,
           goalLabel: raw.goalLabel,
-          goalSfen: raw.goalSfen,
           ideas: raw.ideas,
         }
   })

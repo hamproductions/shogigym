@@ -87,17 +87,46 @@ function asMistake(move: JosekiMove): JosekiMove {
   }
 }
 
-export function mirroredRoot(node: JosekiNode, side: Side): JosekiNode {
+function replyNote(note: string | undefined, side: Side) {
+  const player = side === 'sente' ? '先手' : '後手'
+  const responder = side === 'sente' ? '後手' : '先手'
+  return note?.replace(/相手/g, player).replace(/こちら(?=[はも])/g, responder)
+}
+
+function mirroredRoot(node: JosekiNode, side: Side, responding = false): JosekiNode {
   const mine = node.sfen.split(' ')[1] === (side === 'sente' ? 'b' : 'w')
   const choice = mine && node.branches.some(isLessonAnswer)
   let changed = false
   const branches = node.branches.map((branch) => {
-    const child = branch.child && mirroredRoot(branch.child, side)
-    const move = choice && branch.slip ? asMistake(branch) : branch
-    changed ||= child !== branch.child || move !== branch
-    return child === branch.child ? move : { ...move, child }
+    const child = branch.child && mirroredRoot(branch.child, side, mine && !!branch.slip)
+    const note = responding ? replyNote(branch.note, side) : branch.note
+    const next = child === branch.child && note === branch.note ? branch : { ...branch, child, note }
+    const move = choice && branch.slip ? asMistake(next) : next
+    changed ||= move !== branch
+    return move
   })
   return changed ? { ...node, branches } : node
+}
+
+export function courseLine(raw: RawCourse, side: Side, mirrored: boolean) {
+  const { root, goalSfen } = raw
+  if (!mirrored || !root.branches.length) return { root, goalSfen }
+  const tree = mirroredRoot(root, side)
+  const moves = mainLine(tree)
+  let goal = goalSfen
+  if (goalSfen && tree !== root) {
+    const original = raw.mainLine ?? mainLine(root)
+    let node: JosekiNode | null = root
+    for (const [i, usi] of original.entries()) {
+      if (!node || node.sfen === goalSfen) break
+      if (moves[i] !== usi) {
+        goal = node.sfen
+        break
+      }
+      node = node.branches.find((branch) => branch.usi === usi)?.child ?? null
+    }
+  }
+  return { root: tree, goalSfen: goal, mainLine: moves }
 }
 
 export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
@@ -113,7 +142,7 @@ export function buildCatalog(raws: RawCourse[], lessons: LessonEntry[] = []) {
     const titleEn = raw.titleEn ?? TITLES_EN[raw.id]
     const course: Course = {
       ...raw,
-      root: mirrored ? mirroredRoot(raw.root, userSide) : raw.root,
+      ...courseLine(raw, userSide, mirrored),
       id,
       baseId: raw.id,
       title: mirrored ? `相手の作戦「${raw.title}」` : raw.title,
