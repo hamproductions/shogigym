@@ -45,7 +45,7 @@ const counterFork = {
   asks: { 2: '先手の飛車と左の香を一度に狙える角の打ち場所は？', 4: '角の道をふさぐ駒は動かさず、両取りも残して取り返すには？' },
   asksEn: {
     2: 'Can a bishop drop attack both Sente’s rook and the lance on the far side?',
-    4: 'Can you take back without opening the diagonal to the corner or giving up the fork?',
+    4: 'Can you take back without reopening their bishop’s diagonal or giving up your fork?',
   },
 }
 
@@ -61,8 +61,8 @@ const blockBishop = {
         0: '△5四歩 blocks the diagonal. Taking the pawn will bring Sente’s bishop closer to Gote’s gold.',
         1: '▲同角 wins back the pawn and puts the knight on 2a in danger again.',
       },
-      asks: { 0: '角と桂の間をふさぎます。角を手前に誘う一手は？' },
-      asksEn: { 0: 'Block the line to the knight. Can you tempt the bishop a step closer?' },
+      asks: { 0: '持ち駒を使わずに角道を止めます。角を一つ手前に誘う手は？' },
+      asksEn: { 0: 'Can you block the diagonal without a drop and tempt the bishop one step closer?' },
       branches: [
         {
           moves: '5b4c',
@@ -285,7 +285,7 @@ const supportedKnight = {
     6: '▲同桂。３三の角が狙われました。先手の銀はもう４八にはいません。',
   },
   notesEn: {
-    0: '▲4七銀. Sente brings in a second attacker before pushing the pawn again.',
+    0: '▲4七銀. Sente brings in a second attacker before the pawns clash.',
     1: '△6四歩 makes room for the gold on 5b to climb to 6c.',
     2: '▲5六銀. If the knight jumps to 4e, the silver will be right behind it.',
     3: '△7四歩 clears 7c for Gote’s knight. The silver by the bishop stays put.',
@@ -375,8 +375,8 @@ const silverMoves = {
     2: '△3二金 moves a gold to the silver’s old square and restores a second guard to the bishop.',
     3: '▲4四歩 takes the pawn. Gote’s silver is still directly in front of the rook.',
   },
-  asks: { 2: '銀が離れたので、桂のほかにもう一枚、角を守る駒を寄せられますか？' },
-  asksEn: { 2: 'The silver has left. Which piece can join the knight in guarding the bishop?' },
+  asks: { 2: '飛車と銀は今の位置に残します。桂と一緒に角を守れる駒は？' },
+  asksEn: { 2: 'Keep the rook and silver in place. Which piece can join the knight in guarding the bishop?' },
   branches: [
     {
       moves: '3c4d',

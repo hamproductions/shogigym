@@ -297,7 +297,7 @@ const pawnTakes = {
         2: '▲同銀と馬を取って王手を防ぎます。',
         3: '△５二銀と引くと、４二の飛車が４五の桂を狙います。桂は戻れませんが、持ち駒で支えられます。',
         4: '▲４六歩打。これで飛車が桂を取れば、歩で飛車を取り返せます。',
-        5: '△６四角打。桂を守っている歩を狙います。４六の歩が動けば、今度は奥の２八の飛車に角が当たります。',
+        5: '△６四角打。次に角で４六の歩を取られると、桂の支えがなくなり、２八の飛車も狙われます。▲３七角打なら歩を守れます。',
       },
       notesEn: {
         0: '▲4五桂 attacks the bishop but puts the knight on the same file as Gote’s rook.',
@@ -305,7 +305,7 @@ const pawnTakes = {
         2: '▲同銀 takes the horse and stops the check.',
         3: '△5二銀 clears the rook’s path to the knight on 4e. The knight can’t go back, but Sente has a way to defend it.',
         4: '▲4六歩打 protects the knight. If Gote’s rook takes the knight now, the pawn can take the rook.',
-        5: '△6四角打 attacks the pawn holding the knight. If that pawn moves, the diagonal opens all the way to Sente’s rook on 2h.',
+        5: '△6四角打 threatens to take the pawn on 4f. That would leave the knight undefended and attack the rook on 2h. Sente can guard the pawn with ▲3七角打.',
       },
     },
   ],
