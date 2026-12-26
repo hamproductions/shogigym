@@ -337,8 +337,8 @@
                                                                                                "id": "nb0b0b0b0b0b0b0b0_0",
                                                                                                "sfen": "ln1g3nl/1ks2rg2/ppppp2pp/5sp2/9/2P3PR1/PP1PP1N1P/2K1GS3/LNSG4L w B2Pbp 1",
                                                                                                "branches": [],
-                                                                                               "comment": "飛車が出られるかどうかと、戻れるかどうかは別です。後手の角は２四を離れた後も、２六で待ち構えていました。",
-                                                                                               "commentEn": "Getting the rook out was only half the job. Once their bishop left the approach to 2d, it covered the retreat to 2f instead."
+                                                                                               "comment": "飛車が出られても、安全に戻れるとは限りません。後手の角は３三から４四へ移って、２四の代わりに２六を狙っていました。",
+                                                                                               "commentEn": "A clear way in for the rook doesn’t guarantee a safe retreat. When Gote’s bishop moved from 3c to 4d, it stopped guarding 2d but started aiming at 2f."
                                                                                               }
                                                                                              },
                                                                                              {
@@ -384,7 +384,7 @@
                                                                                               "kind": "main",
                                                                                               "note": "▲１一角成。香を取って馬を作りました。持ち駒には角と香があり、馬は隣の桂を狙っています。",
                                                                                               "noteEn": "▲1一角成 collects the lance and makes a horse. Sente has a bishop and lance in hand, and the horse attacks the knight beside it.",
-                                                                                              "ask": "飛車を取られました。まだ働ける角で、駒を取りながら馬を作れますか？",
+                                                                                              "ask": "飛車を取られました。隅の駒を取りながら馬を作れますか？",
                                                                                               "askEn": "They took your rook. Can you capture a corner piece and make a horse with the bishop that got away?",
                                                                                               "child": {
                                                                                                "id": "nb0b0b0b0b0b0b1_1",
@@ -898,8 +898,8 @@
                                                                       "kind": "deviation",
                                                                       "note": "▲４五桂は角を狙いますが、後手の飛車の前へ桂を出すことにもなります。",
                                                                       "noteEn": "▲4五桂 attacks the bishop but puts the knight on the same file as Gote’s rook.",
-                                                                      "punishNote": "角を狙った桂が、角交換の後で狙い返されます。銀が引けば、飛車と桂の間にはもう何もありません。",
-                                                                      "punishNoteEn": "Sente’s knight chases the bishop. Gote trades bishops with check and moves the silver aside, leaving a clear line from the rook to the knight.",
+                                                                      "punishNote": "角を追った桂が、角交換の後は飛車に狙われます。歩で桂を守ると、その歩と先手の飛車が角の筋に並びます。",
+                                                                      "punishNoteEn": "The knight chases the bishop but comes under fire from Gote’s rook after the trade. A pawn can save the knight. That pawn and Sente’s rook then line up on a diagonal.",
                                                                       "child": {
                                                                        "id": "nb0b1b2_0",
                                                                        "sfen": "ln1g1g1nl/1ks2r3/pppppsbpp/6p2/5N1P1/2P3P2/PP1PP3P/1BK1GS1R1/LNSG4L w Pp 1",
@@ -925,12 +925,36 @@
                                                                               {
                                                                                "usi": "4c5b",
                                                                                "kind": "main",
-                                                                               "note": "△５二銀と引くと４二の飛車の前が開き、４五の桂に当たります。桂は元の場所に戻れません。",
-                                                                               "noteEn": "△5二銀 steps out of the way. The rook on 4b now attacks the knight on 4e, and a knight cannot jump back.",
+                                                                               "note": "△５二銀と引くと、４二の飛車が４五の桂を狙います。桂は戻れませんが、持ち駒で支えられます。",
+                                                                               "noteEn": "△5二銀 clears the rook’s path to the knight on 4e. The knight can’t go back, but Sente has a way to defend it.",
                                                                                "child": {
                                                                                 "id": "nb0b1b2_3",
                                                                                 "sfen": "ln1g1g1nl/1ks1sr3/ppppp2pp/6p2/5N1P1/2P3P2/PP1PP3P/1SK1GS1R1/LN1G4L b BPbp 1",
-                                                                                "branches": []
+                                                                                "branches": [
+                                                                                 {
+                                                                                  "usi": "P*4f",
+                                                                                  "kind": "main",
+                                                                                  "note": "▲４六歩打。これで飛車が桂を取れば、歩で飛車を取り返せます。",
+                                                                                  "noteEn": "▲4六歩打 protects the knight. If Gote’s rook takes the knight now, the pawn can take the rook.",
+                                                                                  "child": {
+                                                                                   "id": "nb0b1b2_4",
+                                                                                   "sfen": "ln1g1g1nl/1ks1sr3/ppppp2pp/6p2/5N1P1/2P2PP2/PP1PP3P/1SK1GS1R1/LN1G4L w Bbp 1",
+                                                                                   "branches": [
+                                                                                    {
+                                                                                     "usi": "B*6d",
+                                                                                     "kind": "main",
+                                                                                     "note": "△６四角打。桂を守っている歩を狙います。４六の歩が動けば、今度は奥の２八の飛車に角が当たります。",
+                                                                                     "noteEn": "△6四角打 attacks the pawn holding the knight. If that pawn moves, the diagonal opens all the way to Sente’s rook on 2h.",
+                                                                                     "child": {
+                                                                                      "id": "nb0b1b2_5",
+                                                                                      "sfen": "ln1g1g1nl/1ks1sr3/ppppp2pp/3b2p2/5N1P1/2P2PP2/PP1PP3P/1SK1GS1R1/LN1G4L b Bp 1",
+                                                                                      "branches": []
+                                                                                     }
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 }
+                                                                                ]
                                                                                }
                                                                               }
                                                                              ]

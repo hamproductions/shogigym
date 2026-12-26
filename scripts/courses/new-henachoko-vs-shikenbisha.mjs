@@ -27,7 +27,7 @@ const greedyCapture = {
     3: '▲4七香 puts the lance in front of Sente’s silver. Its first target is the silver on 4c. If that silver steps aside, the rook behind it is next.',
   },
   asks: {
-    1: '飛車を取られました。まだ働ける角で、駒を取りながら馬を作れますか？',
+    1: '飛車を取られました。隅の駒を取りながら馬を作れますか？',
     3: '隅で取った駒を、自分の銀に守られる場所に打ちます。相手の銀と奥の飛車を一筋に狙うには？',
   },
   asksEn: {
@@ -56,8 +56,9 @@ const safeRetreat = {
           notesEn: { 0: '▲2六飛. The bishop that covered 2f is off the board. Sente keeps the rook and now has a bishop to drop.' },
           asks: { 0: '角を交換しました。さっきは危なかった場所へ飛車を引けますか？' },
           asksEn: { 0: 'The bishops are off the board. Can you pull the rook back to a square their bishop used to cover?' },
-          comment: '飛車が出られるかどうかと、戻れるかどうかは別です。後手の角は２四を離れた後も、２六で待ち構えていました。',
-          commentEn: 'Getting the rook out was only half the job. Once their bishop left the approach to 2d, it covered the retreat to 2f instead.',
+          comment: '飛車が出られても、安全に戻れるとは限りません。後手の角は３三から４四へ移って、２四の代わりに２六を狙っていました。',
+          commentEn:
+            'A clear way in for the rook doesn’t guarantee a safe retreat. When Gote’s bishop moved from 3c to 4d, it stopped guarding 2d but started aiming at 2f.',
         },
         guardedPawn,
       ],
@@ -286,21 +287,25 @@ const pawnTakes = {
     pawnFirst,
     {
       kind: 'deviation',
-      moves: '3g4e 3c8h+ 7i8h 4c5b',
-      punishNote: '角を狙った桂が、角交換の後で狙い返されます。銀が引けば、飛車と桂の間にはもう何もありません。',
+      moves: '3g4e 3c8h+ 7i8h 4c5b P*4f B*6d',
+      punishNote: '角を追った桂が、角交換の後は飛車に狙われます。歩で桂を守ると、その歩と先手の飛車が角の筋に並びます。',
       punishNoteEn:
-        'Sente’s knight chases the bishop. Gote trades bishops with check and moves the silver aside, leaving a clear line from the rook to the knight.',
+        'The knight chases the bishop but comes under fire from Gote’s rook after the trade. A pawn can save the knight. That pawn and Sente’s rook then line up on a diagonal.',
       notes: {
         0: '▲４五桂は角を狙いますが、後手の飛車の前へ桂を出すことにもなります。',
         1: '△８八角成。狙われた角が、先手の角を取りながら王手をかけます。',
         2: '▲同銀と馬を取って王手を防ぎます。',
-        3: '△５二銀と引くと４二の飛車の前が開き、４五の桂に当たります。桂は元の場所に戻れません。',
+        3: '△５二銀と引くと、４二の飛車が４五の桂を狙います。桂は戻れませんが、持ち駒で支えられます。',
+        4: '▲４六歩打。これで飛車が桂を取れば、歩で飛車を取り返せます。',
+        5: '△６四角打。桂を守っている歩を狙います。４六の歩が動けば、今度は奥の２八の飛車に角が当たります。',
       },
       notesEn: {
         0: '▲4五桂 attacks the bishop but puts the knight on the same file as Gote’s rook.',
         1: '△8八角成 escapes the attack by taking Sente’s bishop with check.',
         2: '▲同銀 takes the horse and stops the check.',
-        3: '△5二銀 steps out of the way. The rook on 4b now attacks the knight on 4e, and a knight cannot jump back.',
+        3: '△5二銀 clears the rook’s path to the knight on 4e. The knight can’t go back, but Sente has a way to defend it.',
+        4: '▲4六歩打 protects the knight. If Gote’s rook takes the knight now, the pawn can take the rook.',
+        5: '△6四角打 attacks the pawn holding the knight. If that pawn moves, the diagonal opens all the way to Sente’s rook on 2h.',
       },
     },
   ],
