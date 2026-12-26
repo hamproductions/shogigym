@@ -18,7 +18,7 @@ export type Analysis = {
 
 export function parseInfo(line: string): Candidate | null {
   const tokens = line.split(' ')
-  if (tokens[0] !== 'info' || !tokens.includes('pv')) return null
+  if (tokens[0] !== 'info' || !tokens.includes('pv') || tokens.includes('lowerbound') || tokens.includes('upperbound')) return null
   const at = (key: string) => tokens[tokens.indexOf(key) + 1]
   const kind = at('score')
   const value = Number(tokens[tokens.indexOf('score') + 2])

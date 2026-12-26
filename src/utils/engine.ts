@@ -9,6 +9,7 @@ import { download, modelUrl, validatePosition } from './engineFiles'
 import { HOST_SCRIPT, startEngine } from './engineHost'
 import { ENGINES, engineForPurpose, type EnginePurpose, type UsiModule } from './engineKinds'
 import { enough, forgetResults, judgedAtStart, knownDepth, parseInfo, recall, remember, type Analysis, type Candidate } from './engineResults'
+import { inflight, join, type Job, type Shared } from './engineRequests'
 import { currentStatus, setStatus } from './engineStatus'
 import { getSettings, subscribeSettings, type EngineKind } from '@/appearance/settings'
 
@@ -240,55 +241,12 @@ if (typeof window !== 'undefined') {
   window.addEventListener('online', () => failure && restartEngine())
 }
 
-type Shared = {
-  multipv: number
-  movetime: number
-  users: number
-  listeners: Set<(analysis: Analysis) => void>
-  controller: AbortController
-  job: Job
-  result: Promise<Analysis>
-}
-
-const inflight = new Map<string, Shared>()
-
-function join(shared: Shared, onUpdate?: (analysis: Analysis) => void, signal?: AbortSignal): Promise<Analysis> {
-  shared.users++
-  if (onUpdate) shared.listeners.add(onUpdate)
-  let left = false
-  const leave = () => {
-    if (left) return
-    left = true
-    shared.users--
-    if (onUpdate) shared.listeners.delete(onUpdate)
-    if (!shared.users) shared.controller.abort()
-  }
-  return new Promise<Analysis>((resolve, reject) => {
-    const abort = () => {
-      leave()
-      reject(signal!.reason)
-    }
-    signal?.addEventListener('abort', abort, { once: true })
-    shared.result.then(
-      (analysis) => {
-        signal?.removeEventListener('abort', abort)
-        left = true
-        resolve(analysis)
-      },
-      (error) => {
-        signal?.removeEventListener('abort', abort)
-        left = true
-        reject(error)
-      },
-    )
-  })
-}
-
 export function analyze(
   usiPosition: string,
   {
     multipv = 3,
     movetime = 1500,
+    maxDepth,
     background = false,
     idle = false,
     onUpdate,
@@ -298,6 +256,7 @@ export function analyze(
   }: {
     multipv?: number
     movetime?: number
+    maxDepth?: number
     background?: boolean
     idle?: boolean
     onUpdate?: (analysis: Analysis) => void
@@ -309,10 +268,11 @@ export function analyze(
   signal?.throwIfAborted()
   validatePosition(usiPosition)
   const kind = engineForPurpose(purpose)
-  const key = `${engineKey(kind)}|${usiPosition}|book:${book}`
-  const known = (purpose === 'analysis' && judgedAtStart(kind, usiPosition, multipv, movetime)) || recall(key, multipv, movetime)
+  const limit = maxDepth && Number.isSafeInteger(maxDepth) && maxDepth > 0 ? maxDepth : undefined
+  const key = `${engineKey(kind)}|${usiPosition}|book:${book}${limit ? `|depth:${limit}` : ''}`
+  const known = (!limit && purpose === 'analysis' && judgedAtStart(kind, usiPosition, multipv, movetime)) || recall(key, multipv, movetime)
   if (known) return Promise.resolve(known)
-  const ask = { key, kind, usiPosition, multipv, movetime, book }
+  const ask = { key, kind, usiPosition, multipv, movetime, book, maxDepth: limit }
   if (background) return search({ ...ask, priority: PRIORITY.background, onUpdate, signal }).result
   const short = movetime < QUICK_LOOK && (!active || active.key === engineKey(kind))
   const priority = idle ? PRIORITY.idle : purpose === 'playing' && short ? PRIORITY.reply : PRIORITY.foreground
@@ -361,8 +321,6 @@ const PRIORITY = { idle: 0, background: 1, foreground: 2, reply: 3 } as const
 const QUICK_LOOK = 300
 const NOTHING: Analysis = { bestmove: '', candidates: [] }
 
-type Job = { priority: number; order: number; stopped: boolean; start: () => void }
-
 const jobs: Job[] = []
 let running: Job | null = null
 let jobOrder = 0
@@ -387,13 +345,14 @@ type Ask = {
   usiPosition: string
   multipv: number
   movetime: number
+  maxDepth?: number
   priority: number
   book: boolean
   onUpdate?: (analysis: Analysis) => void
   signal?: AbortSignal
 }
 
-function search({ key, kind, usiPosition, multipv, movetime, priority, book, onUpdate, signal }: Ask): { job: Job; result: Promise<Analysis> } {
+function search({ key, kind, usiPosition, multipv, movetime, maxDepth, priority, book, onUpdate, signal }: Ask): { job: Job; result: Promise<Analysis> } {
   const background = priority === PRIORITY.background
   makeRoom(priority)
   const generation = background ? ++backgroundGeneration : backgroundGeneration
@@ -457,7 +416,7 @@ function search({ key, kind, usiPosition, multipv, movetime, priority, book, onU
     try {
       await waitFor(
         engine,
-        `go movetime ${movetime}`,
+        `go ${maxDepth ? `depth ${maxDepth} ` : ''}movetime ${movetime}`,
         'bestmove',
         (line) => {
           const info = parseInfo(line)

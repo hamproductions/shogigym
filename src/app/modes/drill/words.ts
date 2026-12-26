@@ -8,7 +8,16 @@ import { answerReason } from './questions'
 import { answeredOf, countOf, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 
-type Words = { t: TFunction; lang: string; drill: DrillState | null; item: ReviewItem | undefined; question: string; taps: TapCard; selected: boolean }
+type Words = {
+  t: TFunction
+  lang: string
+  drill: DrillState | null
+  item: ReviewItem | undefined
+  question: string
+  taps: TapCard
+  selected: boolean
+  gameText: string
+}
 
 function tapVerdict(words: Words, item: Extract<ReviewItem, { kind: 'tap' }>) {
   const { t, drill, taps } = words
@@ -22,6 +31,7 @@ export function verdictOf(words: Words): string {
   if (!drill?.result || !item || item.kind === 'check' || item.kind === 'branch') return ''
   if (item.kind === 'tap') return tapVerdict(words, item)
   if (item.kind === 'win') return t('cards.won')
+  if (words.gameText) return words.gameText
   if (item.kind === 'position' && !readsNotation(item.course)) {
     const why = answerReason(item, words.lang)
     if (drill.result === 'wrong' && !drill.fixed) return why ? `${t('cards.aside.follow')} ${why}` : t('cards.aside.follow')
@@ -31,6 +41,14 @@ export function verdictOf(words: Words): string {
   if (drill.fixed) return t('cards.fixed')
   if (drill.result === 'wrong') return t(drill.shown ? 'cards.answerIs' : 'cards.rightMove', { move })
   return drill.other ? t('cards.goodToo', { move }) : t('cards.right')
+}
+
+export function untilText(t: TFunction, ms: number) {
+  const minutes = Math.max(1, Math.ceil(ms / 60000))
+  if (minutes < 60) return t('review.inMin', { minutes })
+  const hours = Math.round(minutes / 60)
+  if (hours < 48) return t('review.inH', { hours })
+  return t('review.inDays', { count: Math.round(hours / 24) })
 }
 
 export function doneTitle(t: TFunction, drill: DrillState) {

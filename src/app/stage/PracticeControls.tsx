@@ -176,7 +176,6 @@ export function ReviewControls({ drill }: { drill: Drill }) {
     { id: 'due', label: t('review.due'), n: counts.due },
     { id: 'new', label: t('review.learnNew'), n: counts.new },
     { id: 'difficult', label: t('review.difficult'), n: counts.difficult },
-    { id: 'mistakes', label: t('review.myGameMistakes'), n: counts.mistakes },
   ]
   return (
     <Select
@@ -189,6 +188,7 @@ export function ReviewControls({ drill }: { drill: Drill }) {
         ...(drill.plan ? [{ value: 'chart', label: t('plan.title') }] : []),
         { value: 'pieces', label: t('cards.round') },
         ...queues.map((q) => ({ value: q.id, label: `${q.label} (${q.n > 99 ? '99+' : q.n})` })),
+        { value: 'mistakes', label: t('cards.game.due', { n: counts.mistakes > 99 ? '99+' : counts.mistakes }) },
       ]}
       onChange={(value) => value && drill.start(value as ReviewQueue)}
     />

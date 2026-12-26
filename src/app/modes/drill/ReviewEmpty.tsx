@@ -7,17 +7,9 @@ import type { reviewCounts, ReviewQueue } from '@/app/practice'
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { getSettings } from '@/appearance/settings'
-import i18n from '@/utils/i18n'
+import { untilText } from './words'
 
 const NEW_CARDS = 10
-
-function untilText(ms: number) {
-  const minutes = Math.round(ms / 60000)
-  if (minutes < 60) return i18n.t('review.inMin', { minutes })
-  const hours = Math.round(minutes / 60)
-  if (hours < 48) return i18n.t('review.inH', { hours })
-  return i18n.t('review.inDays', { count: Math.round(hours / 24) })
-}
 
 const Line = ({ children }: { children: ReactNode }) => (
   <styled.p m="{spacing.2} 0 0" fontSize="sm" lineHeight="normal">
@@ -30,28 +22,38 @@ type ReviewEmptyProps = {
   done: boolean
   mates: number
   counts: ReturnType<typeof reviewCounts>
+  onEarly: () => void
   onQueue: (queue: ReviewQueue) => void
   onLesson: () => void
 }
 
 /** What there is to practise when no card is on the board. */
-export function ReviewEmpty({ queue, done, mates, counts, onQueue, onLesson }: ReviewEmptyProps) {
+export function ReviewEmpty({ queue, done, mates, counts, onQueue, onEarly, onLesson }: ReviewEmptyProps) {
   const { t } = useTranslation()
-  const now = Date.now()
+  const { now } = counts
   const hasNew = counts.new > 0 && queue !== 'new' && !!nextOpening(savedLevel(), getSettings().mainStrategy)
   const allCards = !queue || queue === 'due' || queue === 'today'
+  const personal = queue === 'mistakes' && !counts.mistakes
+  const saved = personal && counts.savedMistakes > 0 && Number.isFinite(counts.nextMistake)
   const untouched = !done && !mates && counts.started === 0 && queue !== 'mistakes' && queue !== 'difficult'
   const title = untouched ? 'cards.nothingYet' : queue === 'due' || queue === 'today' ? 'review.nothingDueRightNow' : 'review.nothingInThisQueue'
   return (
     <Card mt="3">
-      {!done && !(mates && allCards) && <strong>{t(title)}</strong>}
-      {counts.started > 0 && Number.isFinite(counts.nextDue) && counts.nextDue > now && (
-        <Line>{t('review.inSchedule', { count: counts.started, when: untilText(counts.nextDue - now) })}</Line>
+      {!done && !(mates && allCards) && <strong>{t(personal ? (saved ? 'cards.game.caughtUp' : 'cards.game.ready') : title)}</strong>}
+      {!personal && counts.started > 0 && Number.isFinite(counts.nextDue) && counts.nextDue > now && (
+        <Line>{t('review.inSchedule', { count: counts.started, when: untilText(t, counts.nextDue - now) })}</Line>
       )}
-      {queue === 'mistakes' && counts.mistakes === 0 && <Line>{t('review.yourOwnMistakesLandHere')}</Line>}
+      {personal && !done && (
+        <Line>{saved ? t('cards.game.saved', { count: counts.savedMistakes, when: untilText(t, counts.nextMistake - now) }) : t('cards.game.empty')}</Line>
+      )}
       {queue === 'difficult' && <Line>{t('review.aPositionLandsHereAfter')}</Line>}
       {untouched && <Line>{t('cards.howItFills')}</Line>}
       <Wrap gap="2" mt="3">
+        {saved && !done && (
+          <Button minH="11" onClick={onEarly}>
+            {t('cards.game.again')}
+          </Button>
+        )}
         {untouched && (
           <Button variant="primary" minH="11" onClick={onLesson}>
             {t('cards.toLesson')}

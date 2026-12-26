@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { reviewMove, type MoveReview } from '@/utils/analysis'
 import type { JosekiMove, JosekiNode } from '@/utils/model'
 import { engineSupported } from '@/utils/engine'
-import { engineReady, moveText } from '@/utils/shogi'
+import { applyUsi, engineReady, moveText, positionOf } from '@/utils/shogi'
+import { legalMoves } from '@/utils/attackers'
 import { mistakeIsBad, type Mistake, type ShownMistake } from '@/utils/mistake'
 import { within } from '@/utils/within'
 import type { Tab } from '@/app/types'
@@ -32,19 +33,24 @@ export function useMistake(session: BoardSession, setTab: (tab: Tab) => void) {
   if (shown && !mistake) setShown(null)
   const setMistake = (value: ShownMistake | null) => setShown(value && { ...position, value })
 
-  async function show(usi: string, expected: string, deviation?: JosekiMove, reason?: string) {
+  async function show(usi: string, expected: string, deviation?: JosekiMove, reason?: string, source?: 'game') {
     let refutation = refutationOf(deviation)
     let loss: number | null = null
     let verdict: MoveReview | undefined
     const { place, sfen } = here.current
     if (session.ai || (!deviation?.child && engineSupported() && engineReady(sfen))) {
-      verdict = await within(PATIENCE, reviewMove(sfen, usi, { movetime: 600 }))
+      verdict = await within(PATIENCE, reviewMove(sfen, usi, { movetime: 600, verifyCheck: source === 'game' && !reason }))
       if (here.current.place !== place) return null
       if (here.current.sfen !== sfen) return verdict
     }
     if (verdict) {
       if (!deviation?.child && verdict.reply) refutation = verdict.reply.pv.slice(0, session.modeRef.current === 'tsume' ? 1 : 5)
       loss = Math.max(0, Math.round(verdict.loss * 100))
+    }
+    if (source === 'game' && reason && !refutation.length) {
+      const after = applyUsi(sfen, usi)
+      const reply = after && legalMoves(positionOf(after))[0]
+      if (reply) refutation.push(reply.usi)
     }
     session.setSelection(null)
     session.setPromotion(null)

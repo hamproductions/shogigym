@@ -9,22 +9,22 @@ Use the 28 simulated visits to prioritize lessons, games, personal mistakes and 
 ## Constraints and evidence
 
 - Board first, large and seen from above. Keep room sound opt-in, the existing room and board, fast startup, five places, an immediate action and a small win. Keep existing settings, access paths, game saves and progress.
-- Read AGENTS.md, CLAUDE.md, docs/opponents.md and docs/rooms.md and the product decisions. The rooms document starts with two but describes four seasonal rooms. Package scripts check Switch seats during the lesson build. The older handoff describes a separate generator.
-- One isolated, headless, muted browser. Two local origins on port 5186, fresh English touch profile at 390 by 844 and Japanese desktop at 1280 by 800. Only the calendar changes. Save evidence in .cache/swarm/dec26/{diary,screenshots,videos,checks} and report.md. No personal data.
+- Read AGENTS.md, CLAUDE.md, docs/opponents.md, docs/rooms.md and product decisions. The rooms document describes four seasonal rooms. Include Switch seats in the lesson build.
+- One isolated, headless, muted browser. English phone 390×844, Japanese desktop 1280×800. Only the calendar changes. See .cache/swarm/dec26/{diary,screenshots,videos,checks} and report.md. No personal data.
 - Remote engines, types and robots only via .cache/swarm/colab/ and .cache/swarm/slot. At most two owned runtimes and three across all work. Stop at 100 units remaining or when idle. No paid services. Recheck capacity before allocating. Use the local heavy queue for any local builds or checks with at most three workers.
 - Lesson references include docs/lessons.md, docs/playable-lessons.md, docs/words.md and .cache/swarm/BRIEF-{round4,review}.md. Consult the source units and build scripts before authoring. Evidence runner .cache/swarm/r4/evidence.zsh. No source text, constructed diagrams or copied teaching sequences. Rebuild generated files through the project scripts.
-- Previous limits include untested device gestures, phone graphics, audio coexistence, spoken screen readers and relative strength on mobile. Known course exceptions remain in the baseline record. Preserve those distinctions in reporting.
+- Unverified device gestures, graphics, sound coexistence, spoken screen readers and human strength. Known course exceptions in the baseline record.
 
 ## Skill coverage and checks
 
 - shogi-lessons 1–60, sources-and-authoring 1–56, engine-and-verification 1–98 and playable-lessons 1–81 read through EOF. Authoring, engine and originality work below. Independent replay and touch runs for the Fourth File Rook units below.
-- agent-usage 1–47 with updated router 1–451 and colab-gpu 1–54 with ledger 1–159 read through EOF. Quota checked before allocation and reviews. First high-RAM CPU runtime 10:19–10:41 JST stopped and verified gone, shared balance 282.31 to 281.81 units. Third owned CPU started 15:31 JST at 281.21, using slot 3, only one active for this session.
+- agent-usage 1–47 with updated router 1–451 and colab-gpu 1–54 with ledger 1–159 read through EOF. Quota checked before allocation and reviews. First high-RAM CPU runtime 10:19–10:41 JST stopped and verified gone, shared balance 282.31 to 281.81 units. Third owned CPU 15:31–18:10 JST, balance 281.21 to 278.39. Stopped and verified zero owned runtimes.
 - agent-browser 1–53, command, recording and trust references, dogfood 1–224, taxonomy and template, real-testing-evidence 1–58 read through EOF. Baseline and independent diary review complete.
 - antislop 1–712, antislop-ui 1–374 and antislop-copywriting 1–671 read through EOF. Global during mode. Preserve the system and a calm board focus, review the actual text and artifact.
 - diagnosing-bugs 1–138, the-council 1–59 and better-accessibility 1–131 plus focus-and-keyboard 1–137, hit-areas 1–94, motion-and-zoom 1–32, reporting 1–14, screen-readers 1–92, semantics-and-aria 1–78 read through EOF. Check break-ui after the normal pass.
 - frontend-design 1–71, ux-heuristics 1–259, wcag-checklist 1–325, cultural-ux 1–358, ark-ui 1–172, disclosure 1–11, tabs 1–52, panda-css 1–185, panda.config.ts 1–119 and docs/words.md 1–182 read through EOF. Keep the current layout and visual system.
-- antislop-layoutmobile 1–170 and ui-radar 1–98 read through EOF. UIZZE iOS search returned no screens for chess puzzle or chess. In the phone run, selecting a hint shrank the review scroll area until both button centers were clipped. Place the same piece guide after the actions in the scrolling review so the buttons stay reachable. Keep the board at full size.
-- break-ui 1–181 and catalog 1–135 read through EOF after normal tests. Today uses up to five step types, optional game count, card and course copy, optional position, streak and a next-day suggestion. No upper bound on the stored activity counts. Use isolated saved profiles. At 320 by 640 with double text the bar clipped two lines, the summary heading broke between letters, and Contents collided with the chapter count. Allow the header to wrap and let the toolbar use shorter controls where space runs out.
+- antislop-layoutmobile 1–170 and ui-radar 1–98 read through EOF. UIZZE iOS chess puzzle and chess returned no screens. Move the piece guide after actions so hints do not clip phone controls.
+- break-ui 1–181 and catalog 1–135 read through EOF. At 320 px and double text, fix header, summary and chapter count collisions with wrapping and shorter controls. Test real-size saved profiles.
 
 ## Current state
 
@@ -34,15 +34,11 @@ Use the 28 simulated visits to prioritize lessons, games, personal mistakes and 
 2. The 190 original units had 1,080 chapters including 44 across ten Fourth File Rook units. Give the learner space to decide and teach the opposing idea after they try. See screenshots/shiken-before-en.png.
 3. Improve legal alternatives and review help. Apply the actual small-game win condition to advice, retry real missed captures and study opponent choices. Test personal practice for irrelevant opening advice and duplicate retries. Fill holes in defending a landing square and transferring a strategy to a game. Two real mistakes were a tokin on 3a missing 4b and a gold on 3h missing 2i.
 
-Independent review checked all 28 end records and nine captures. A winning check can coexist with an opposing threat. The game summary has a separate jump and the end of a drill intentionally revisits misses. Preserve these distinctions. Baseline evidence confirms uncredited games and puzzle practice, missing explanations and small-game advice about absent pieces.
+Independent review checked all 28 end records and nine captures. A winning check can coexist with a threat. Preserve post-game jumps and deliberate end-of-round retries.
 
-## Round 1 checked and committed locally
+## Round 1 committed locally as 315be704
 
-315be704. Fix review input ownership and first-question recovery. A new daily goal counts one chapter or a recorded game or three puzzles with up to three due reviews. The board stays full size. Keep the five destinations and their settings, support double text, restore the complete piece guide and name strategy, retry and recap controls. Two independent reviewers found a legacy schedule gap, an answer missing from automatic correction and a duplicate tap explanation. Corrected and verified all three.
-
-Proof in checks/r1*, diary and screenshots. 6/6 rook moves and 5/5 bishop moves after skipping a review. One count per manual or automatic retry. Legacy pawn question advanced from two to three reviews. Day three matched the promised three cards. Verified a fresh 19-ply 3–1 win and three puzzles with zero lesson credit. All 22 strategies named. 56/56 Settings focus changes. Nine label references resolved. Axe reported no violations on the sampled states. Some contrast checks over board art remain manual.
-
-Remote 45 logic checks, 12 migration cases in real browser storage, validation of 11,848 moves, 1,601 mate recaps, lint with existing warnings, format and production build passed. Both languages walked 14/14 chapters. Long final Japanese page scrolls. At 4x CPU slowdown and 1.6 Mbps, compressed first action took 6.63 s and the first exercise accepted taps by 8.41 s. Second CPU runtime 10:52–11:06 JST stopped, shared balance 281.21 units.
+Fix input after skipping a review. The first daily goal accepts a chapter, game or three puzzles with up to three due reviews. Preserve the layout, board size and piece guide. Both independent reviews complete, three corrections verified. checks/r1* covered 6/6 rook and 5/5 bishop targets, legacy cards, one count per retry, fresh 3–1 win, three puzzles, 22 strategies, 56 focus changes, 9 labels, Axe, zoom. 45 logic checks, 12 browser migrations, 11,848 moves, 1,601 mate recaps, lint, format and production build passed. Both languages walked 14/14 chapters. At 4x CPU and 1.6 Mbps first action took 6.63 s, first exercise 8.41 s. Second CPU runtime 10:52–11:06 JST stopped at 281.21 units.
 
 ## Round 2 checked and independently reviewed twice, committed locally as 78bd162f
 
@@ -56,7 +52,7 @@ The early counter after 7b8c matters more than blindly castling. Original play f
 
 All 13 variations available after a straight playthrough. checks/r2-paths-final covers 23,862 entries, 554 strategy chapters and 847 forks. Fix returns past the end and from a wrong move, including crash after 8h3c+. Both languages restored nine moves after a retry. Also tried a wrong drop then 6a. Phone Play beside Next reached the exact final position, then 5a6b 8f5c+ 6b5c, resign and return. Corrected castle terms and a Japanese spoiler. Checks r2-ready and r2-moved, 48/48 visits including 30/30 playable endings. At 390 px the variation link showed without scrolling in 13/15. At 320 by 640 the learner scrolls past the takeaway.
 
-## Round 3 small-game review and opponents
+## Round 3 small-game review and opponents, committed locally as e8db979c
 
 Replayed the 1–3 phone loss, screenshots/r3-day9-before.png. Advice after losing told the learner to evade check. On 23 and 21 a last capture was inevitable. On 17 only 5e5d out of 19 moves saved the game. Ask the earlier question at the result and both My Games tabs. Accept all sound answers. Offer a hint on request and a reply after a miss. If the whole finish is forced, find their winning move. Do not change records or credit.
 
@@ -64,6 +60,14 @@ In checks/r3sim first-level play misses the last capture 7/24 times instead of 3
 
 R3 testing found a crash at 320 px with double text. Kept a playable minimum board height, scrolling and labels. First independent review found premature exit, focus loss, missing capture context, ambiguous wording and saved-game return labels. Confirmed all five nav keys corrupt the cursor in r3-nav-before. Fixed, verified all 131 count prompts and removed the turn call after winning. Second review passed. r3-release passed 19/19 bilingual gameplay scenarios, 5/5 blocked navigation keys, 4/4 saved-game and promotion checks, 2/2 real opponent replies. r3-validation passed 11,848 moves. r3-copy format, lint and production build passed. r3-words confirmed the Japanese spacing fix and keyboard return from Analysis to the correct button in both languages.
 
-## Round 4 next
+## Round 4 personal practice
 
-Personal practice from the five mistakes on desktop day 13. See checks/r4probes (15 fresh MultiPV searches at 4.2 s) and r4board. On the small board G*6b mates and G*8b leaves no legal move without check. Show real guard, capture and continuation facts. Avoid opening advice from ply alone, irrelevant import instructions and two consecutive corrections. Preserve future scheduling and distinguish assisted from independent work. Add an original unit on landing squares and apply it in a strategy.
+Replayed the five desktop mistakes from day 13. checks/r4probes used 15 MultiPV searches at 4.2 s. Explain how guards change and how the opponent can take a dropped piece. No opening advice from ply alone, import prompt or duplicate retry. Pause after the reply with one correction. Keep future due dates intact. Distinguish independent successes, hints and revisits.
+
+R4-answers 12/12, r4-tries 6/6, r4-cal 33,300 dates and 793 moves per language. Fixed scrolling at 320 px with double text. r4-size-check 8/8 and r4-keys confirmed language switching, keyboard-only retry and enlarged touch targets. R4-ready build, format, lint, terms, 45 checks and r4-size 11,848 moves passed. Two UI reviews passed with corrections. Show the saved move with the phone drawer closed. Label replies as examples. R4-verified 26/26. CPU runtime 18:16–18:39 JST stopped at 277.76 units. Fresh CPU 18:44 JST, 277.63 units.
+
+R4-trace, r4-compare and r4-proof exposed unstable grading of S*6c on move 23. R4-sacrifice found mating lines with both drops at 9.2 s. Exclude unfinished engine bounds. A proposed change to material scores failed in game 12 on move 89 and was discarded. Keep ordinary coach rules. For a disputed checking sacrifice in personal practice only, verify from the reply with twice the time and a depth limit of 18. R4-strict-coach 45 games, 3,081 plies, 22,322 checks, 406 searches passed. R4-depth 8/8 and r4-short bilingual short replies passed. R4-release accepted G*5b on move 3 despite a win in one. Ask explicitly for an immediate finish and check replies under the rules. R4-one covered 793 moves and 79,822 replies. G*6b mates and G*8b wins without check. G*5b allows an escape. R4-wins passed build, terms, formatting, lint with 542 warnings, 45 logic checks and 11,848 moves. R4-ready-now passed 25/25 with zero browser errors in English and Japanese. Independent technical review of the new engine path follows.
+
+## Next before additional lessons
+
+Check the queue between steps. Integrate the supplied personal-sync client after the current round. Client README and current Mixdex example, the build paths, app storage, service worker and client source inspected. Training and castle attempts use session storage. Isolate the signed-in build under /apps/shogigym/ and defer app startup until the account opens. Keep the ordinary public build anonymous, opt in to transfer only on explicit request, preserve device settings and avoid sharing running games or analysis caches. Verify independently, tell the integration owner the branch, local commit and needed hosts for their local tests. No personal deployment.

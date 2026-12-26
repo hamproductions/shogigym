@@ -6,7 +6,7 @@ import { pieceName } from '@/utils/pieceValues'
 import { isMate, moveText, positionOf } from '@/utils/shogi'
 import { isAiGame } from '@/utils/mistakes'
 import { runsFar, stepsToo } from './pieces'
-import type { MoveItem, ReviewItem, TapItem } from './cards'
+import { asksForWin, type MoveItem, type ReviewItem, type TapItem } from './cards'
 import type { SheetReviewItem } from '@/features/sheets/recallReview'
 
 /** Lesson questions that point back at an earlier step get words of their own here. */
@@ -62,7 +62,10 @@ export function questionOf(item: ReviewItem, t: TFunction, lang: string): string
   if (item.kind === 'branch') return t('which.ask')
   if (item.kind === 'mistake' && item.mistake.trick) return t('myGames.albumAsk', { trick: tesujiName(item.mistake.trick, lang === 'ja' ? 'ja' : 'en') })
   if (item.kind === 'mistake')
-    return t('review.inGameYouPlayed', { game: gameName(item.mistake.game, t), move: moveText(item.mistake.sfen, item.mistake.played) })
+    return t(asksForWin(item) ? 'cards.game.winNow' : 'review.inGameYouPlayed', {
+      game: gameName(item.mistake.game, t),
+      move: moveText(item.mistake.sfen, item.mistake.played),
+    })
   if (item.kind === 'sheet') return sheetQuestion(item, t, lang)
   return askedOf(item, lang) ?? t('review.yourMoveAsPlayThe', { side: sideMark(item.course.userSide) })
 }

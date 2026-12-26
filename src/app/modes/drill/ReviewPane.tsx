@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { StoredGame } from '@/app/games'
 import { BackLink, NarrowColumn } from '@/app/panels/panels.styles'
-import { dueMates, reviewCounts } from '@/app/practice'
+import { dueMates, earlyMistakes, reviewCounts } from '@/app/practice'
 import { Button } from '@/app/ui/Button'
 import { PIECE_SHEET } from './pieces'
 import { ReviewCard } from './ReviewCard'
@@ -61,6 +61,7 @@ export function ReviewPane({ trainer, mistakePreview, nextStep, onOpenGame, onRe
                 mates={onMates ? mates : 0}
                 counts={counts}
                 onQueue={trainer.start}
+                onEarly={() => trainer.practice(earlyMistakes(), origin)}
                 onLesson={onLesson}
               />
               <YourGames onOpen={onOpenGame} />

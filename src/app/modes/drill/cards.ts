@@ -4,7 +4,8 @@ import type { Mistake } from '@/utils/mistakes'
 import type { Check } from '@/features/is-it-mate/positions'
 import type { BranchCard } from '@/features/which-one/rounds'
 import type { Course, JosekiNode } from '@/utils/model'
-import type { Side } from '@/utils/shogi'
+import { applyUsi, positionOf, type Side } from '@/utils/shogi'
+import { hasLegalMove } from '@/utils/legalMoves'
 import type { PieceType } from 'tsshogi'
 
 export type MoveItem = { kind: 'position' | 'win'; key: string; course: Course; node: JosekiNode; moves: string[]; accept: string[] }
@@ -12,6 +13,13 @@ export type TapItem = { kind: 'tap'; key: string; sfen: string; side: Side; task
 export type CheckItem = Check & { kind: 'check'; key: string }
 export type BranchItem = BranchCard & { kind: 'branch'; key: string }
 export type ReviewItem = MoveItem | CheckItem | BranchItem | { kind: 'mistake'; key: string; mistake: Mistake } | SheetReviewItem | TapItem
+
+export function winsNow(sfen: string, usi: string) {
+  const next = applyUsi(sfen, usi)
+  return !!next && !hasLegalMove(positionOf(next))
+}
+
+export const asksForWin = (item: ReviewItem) => item.kind === 'mistake' && !item.mistake.trick && winsNow(item.mistake.sfen, item.mistake.best)
 
 export const isRoundPiece = (item: ReviewItem) => item.kind === 'tap' && !!item.piece
 

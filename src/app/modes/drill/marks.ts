@@ -23,13 +23,17 @@ export function arrowsOf({ drill, item, learning, taps, check, which }: Seen, at
   return pointed ? [{ usi: expectedMoves(item)[0], color: LESSON_GREEN }] : []
 }
 
-export function heatOf({ drill, item, taps, check, which }: Seen, { question, lastMove }: { question: string; lastMove?: string }) {
+export function heatOf(
+  { drill, item, taps, check, which }: Seen,
+  { question, lastMove, gameText }: { question: string; lastMove?: string; gameText?: string },
+) {
   if (!item) return []
   if (item.kind === 'tap') return taps.heat
   if (item.kind === 'check') return check.heat
   if (item.kind === 'branch') return which.heat
+  const named = mentionedSquares(gameText || (drill?.result ? '' : question))
+  const heat = named.map((usi) => ({ square: Square.newByUSI(usi)!, color: mentionColor(named, usi)!, opacity: MENTION_OPACITY }))
   const landed = drill?.result === 'right' || drill?.fixed ? lastMove?.slice(2, 4) : undefined
-  if (landed) return [{ square: Square.newByUSI(landed)!, ...SOLVED }]
-  const named = drill?.result ? [] : mentionedSquares(question)
-  return named.map((usi) => ({ square: Square.newByUSI(usi)!, color: mentionColor(named, usi)!, opacity: MENTION_OPACITY }))
+  if (landed && !named.includes(landed)) heat.push({ square: Square.newByUSI(landed)!, ...SOLVED })
+  return heat
 }

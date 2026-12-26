@@ -30,10 +30,13 @@ export const practiceDate = (now = Date.now()) => new Date(now - DAY_STARTS_AT)
 
 export const practiceDay = (now = Date.now()) => keyOf(practiceDate(now))
 
-export function endOfPracticeDay(now = Date.now()) {
+function boundary(now: number, days: number) {
   const day = practiceDate(now)
-  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime() + DAY_STARTS_AT
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + days).getTime() + DAY_STARTS_AT
 }
+
+export const startOfPracticeDay = (now = Date.now()) => boundary(now, 0)
+export const endOfPracticeDay = (now = Date.now()) => boundary(now, 1)
 
 export function dayBefore(date: Date, days: number) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() - days, 12)

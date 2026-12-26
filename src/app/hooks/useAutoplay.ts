@@ -32,6 +32,7 @@ export function useMovePlayback(playing: boolean, ready: boolean, available: boo
 export function useAutoplay(
   { mode, preview, setPreview, cursor, setCursor, game, nodes, sfen, ai, playing, setPlaying, play, gameOver, visualMoving }: BoardSession,
   bestMove: string | undefined,
+  pauseAt?: number,
 ) {
   const candidate = preview
     ? preview.moves[preview.step]
@@ -43,10 +44,12 @@ export function useAutoplay(
   const upcoming = candidate && applyUsi(sfen, candidate) ? candidate : undefined
   const step = useCallback(() => {
     if (!upcoming) return
-    if (preview) setPreview({ ...preview, step: preview.step + 1 })
-    else if (cursor < game.moves.length) setCursor(cursor + 1)
+    if (preview) {
+      setPreview({ ...preview, step: preview.step + 1 })
+      if (preview.step + 1 === pauseAt) setPlaying(false)
+    } else if (cursor < game.moves.length) setCursor(cursor + 1)
     else play(upcoming)
-  }, [upcoming, preview, setPreview, cursor, game.moves.length, setCursor, play])
+  }, [upcoming, preview, setPreview, pauseAt, setPlaying, cursor, game.moves.length, setCursor, play])
   const stop = useCallback(() => setPlaying(false), [setPlaying])
   useMovePlayback(playing, !visualMoving && (mode !== 'view' || !!preview || cursor < game.moves.length), !!upcoming, step, stop, cursor)
   return mode === 'view' ? undefined : upcoming

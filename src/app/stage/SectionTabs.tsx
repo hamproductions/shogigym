@@ -32,6 +32,10 @@ const Row = styled('div', {
       },
       '&[data-in-heading] [data-part=item]': { minW: '0', px: 'min({spacing.2}, 8px)', fontSize: 'min({fontSizes.sm}, max(13px, 3.9vw))' },
       '[data-sheet-up] > &': { display: 'none' },
+      '.app-stage[data-game-card] &': {
+        '& [data-part=root]': { flexWrap: 'wrap' },
+        '& [data-part=item]': { flex: '1 1 auto', minW: 'max-content', whiteSpace: 'nowrap' },
+      },
     },
   },
 })

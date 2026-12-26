@@ -15,7 +15,7 @@ import {
   type JosekiNode,
 } from '@/utils/model'
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
-import type { ReviewItem, ReviewQueue } from '@/app/modes/drill/cards'
+import { winsNow, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
 import { pieceRound } from '@/app/modes/drill/pieces'
 import { questionHashes, questionKey, savedHashes } from '@/app/modes/drill/positionCards'
@@ -23,7 +23,7 @@ import { loadQuestions } from '@/app/modes/drill/questions'
 import { countTaps, dueTaps, loadTaps, tapCards } from '@/app/modes/drill/taps'
 import { mixCards } from '@/app/modes/drill/today'
 import { getSettings } from '@/appearance/settings'
-import { cardStore, FIRST_POSITION, getCard, isDifficult, isDue, isDueCard, isLearned, type Card } from '@/utils/srs'
+import { cardStore, dueAt, FIRST_POSITION, getCard, isDifficult, isDue, isDueCard, isLearned, type Card } from '@/utils/srs'
 import { loadMistakes } from '@/utils/mistakes'
 import { alsoMates } from '@/utils/shogi'
 import { loadSheetReview, sheetReviews } from '@/features/sheets/recallReview'
@@ -85,7 +85,18 @@ export async function countDue(now = Date.now()) {
   )
 }
 
-const dueMistakes = (now: number) => loadMistakes().filter((m) => !getCard(mistakeKey(m.id)) || isDue(mistakeKey(m.id), now))
+const dueMistakes = (now: number, saved = loadMistakes()) => saved.filter((m) => !getCard(mistakeKey(m.id)) || isDue(mistakeKey(m.id), now))
+
+function nextTime(key: string) {
+  const card = getCard(key)
+  return card ? dueAt(card) : Infinity
+}
+
+export function earlyMistakes() {
+  return loadMistakes()
+    .sort((a, b) => nextTime(mistakeKey(a.id)) - nextTime(mistakeKey(b.id)))
+    .slice(0, 3)
+}
 
 function trainablePositions() {
   const main = getSettings().mainStrategy
@@ -144,7 +155,10 @@ export function reviewCounts(now = Date.now()) {
   const all = trainablePositions()
   const sheets = sheetReviews()
   const others = [...tapCards(), ...checkCards(), ...branchCards()]
+  const saved = loadMistakes()
+  const nextMistake = Math.min(...saved.map((m) => nextTime(mistakeKey(m.id))))
   return {
+    now,
     due: all.filter((i) => isDue(i.key, now)).length + sheetReviews(dueBy(now)).length + countTaps(now) + countChecks(now) + dueBranches(now).length,
     new: all.filter((i) => !getCard(i.key) && !i.alts.every((alt) => isLesson(alt.course))).length,
     difficult:
@@ -152,12 +166,11 @@ export function reviewCounts(now = Date.now()) {
         const c = getCard(i.key)
         return c && isDifficult(c)
       }).length + sheetReviews(isDifficult).length,
-    mistakes: dueMistakes(now).length,
-    started: all.filter((i) => getCard(i.key)).length + loadMistakes().filter((m) => getCard(mistakeKey(m.id))).length + sheets.length + others.length,
-    nextDue: Math.min(
-      ...[...all, ...sheets, ...others].map((i) => getCard(i.key)?.due ?? Infinity),
-      ...loadMistakes().map((m) => getCard(mistakeKey(m.id))?.due ?? Infinity),
-    ),
+    mistakes: dueMistakes(now, saved).length,
+    savedMistakes: saved.length,
+    nextMistake,
+    started: all.filter((i) => getCard(i.key)).length + saved.filter((m) => getCard(mistakeKey(m.id))).length + sheets.length + others.length,
+    nextDue: Math.min(...[...all, ...sheets, ...others].map((i) => nextTime(i.key)), nextMistake),
   }
 }
 
@@ -239,7 +252,12 @@ export function reviewedSfen(item: ReviewItem) {
   return item.kind === 'sheet' ? item.card.board.sfen : item.node.sfen
 }
 
-export const isExpected = (item: ReviewItem, usi: string) => expectedMoves(item).includes(usi) || alsoMates(reviewedSfen(item), expectedMoves(item), usi)
+export function isExpected(item: ReviewItem, usi: string) {
+  const expected = expectedMoves(item)
+  if (expected.includes(usi)) return true
+  if (item.kind === 'mistake' && !item.mistake.trick) return winsNow(item.mistake.sfen, usi)
+  return alsoMates(reviewedSfen(item), expected, usi)
+}
 
 const OPENED_KEY = 'joseki-practice:opened:v1'
 

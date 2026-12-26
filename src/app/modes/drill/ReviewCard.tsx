@@ -16,26 +16,14 @@ import { chapterNameOf } from '@/features/path/names'
 import { CheckAnswers } from '@/features/is-it-mate/CheckAnswers'
 import { BranchAnswers } from '@/features/which-one/BranchAnswers'
 import { CardWords } from '@/features/sheets/SheetBlocks'
-import { weaknessOfMistake, type Weakness } from '@/utils/learning'
 import { setupOf } from '@/utils/book'
 import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
+import { lostDrop } from './gameAnswer'
 import { askedAgain, cardNumber, pieceNumber, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 import type { Drill } from './useDrill'
-
-function Principle({ tag }: { tag: Weakness }) {
-  const { t } = useTranslation()
-  if (tag === 'other') return null
-  return (
-    <p>
-      <strong>{t(`report.weak.${tag}.name`)}</strong>
-      {t('review.principleSep')}
-      {t(`report.weak.${tag}.fix`)}
-    </p>
-  )
-}
 
 function pieceHint(sfen: string, usi: string, t: TFunction) {
   const move = positionOf(sfen).createMoveByUSI(usi)
@@ -86,25 +74,21 @@ const lessonNoteOf = (item: ReviewItem, lang: string) => {
   return lang === 'ja' ? taught?.note : (taught?.noteEn ?? taught?.note)
 }
 
-function OwnMistake({ item, drill }: { item: Extract<ReviewItem, { kind: 'mistake' }>; drill: DrillState }) {
+function OwnMistake({ item, drill, mistakePreview }: { item: Extract<ReviewItem, { kind: 'mistake' }>; drill: DrillState; mistakePreview: boolean }) {
   const { t, i18n } = useTranslation()
-  const reason = reasonIn(item.mistake, i18n.language)
-  const open = !drill.result
-  if (open ? !drill.hint : drill.result !== 'wrong' || drill.retry) return null
+  if (!drill.result)
+    return drill.hint ? (
+      <Note mt="3">
+        <Marks>{pieceHint(item.mistake.sfen, item.mistake.best, t)}</Marks>
+      </Note>
+    ) : null
+  if (mistakePreview) return null
+  const reason = lostDrop(item.mistake.sfen, item.mistake.played) ?? reasonIn(item.mistake, i18n.language)
+  if (!reason) return null
   return (
-    <Note as="div" mt="3">
-      {reason && (
-        <p>
-          {t(open ? 'review.hintWhy' : 'review.whyYourGameMoveWas')}
-          <Marks>{reason}</Marks>
-        </p>
-      )}
-      <Principle tag={weaknessOfMistake(item.mistake)} />
-      {open && (
-        <p>
-          <Marks>{pieceHint(item.mistake.sfen, item.mistake.best, t)}</Marks>
-        </p>
-      )}
+    <Note as="details" mt="3">
+      <styled.summary cursor="pointer">{t('cards.game.earlier')}</styled.summary>
+      <Marks>{reason}</Marks>
     </Note>
   )
 }
@@ -121,14 +105,25 @@ function Answer({ trainer, drill, item, mistakePreview, onSheet }: ReviewCardPro
   return (
     <>
       <Result tone={missed && !drill.fixed && item.kind !== 'tap' ? 'wrong' : 'right'} mt="3">
-        <Marks>{trainer.verdict}</Marks>
-        {missed && item.kind !== 'tap' && !drill.fixed && !guided && (mistakePreview ? t('review.theBoardIsShowingWhat') : t('review.itIsMarkedWithA'))}
+        {trainer.gameText ? <SquareText text={trainer.verdict} /> : <Marks>{trainer.verdict}</Marks>}
         {missed &&
+          item.kind !== 'tap' &&
+          !drill.fixed &&
+          !guided &&
+          !trainer.gameText &&
+          (mistakePreview ? t('review.theBoardIsShowingWhat') : t('review.itIsMarkedWithA'))}
+        {missed &&
+          !(trainer.personal && (drill.fixed || mistakePreview)) &&
           !drill.retry &&
           item.kind !== 'tap' &&
           !(item.kind === 'mistake' && item.mistake.trick) &&
           t(askedAgain(drill) ? 'cards.roundRetry' : 'review.thisCardComesBackIn')}
       </Result>
+      {trainer.alternative && (
+        <Note mt="3">
+          <Marks>{trainer.alternative}</Marks>
+        </Note>
+      )}
       {text && (
         <Note mt="3">
           <Marks>{text}</Marks>
@@ -229,7 +224,7 @@ export function ReviewCard(props: ReviewCardProps) {
         </Note>
       )}
       {drill.result && <Answer {...props} />}
-      {item.kind === 'mistake' && !item.mistake.trick && <OwnMistake item={item} drill={drill} />}
+      {item.kind === 'mistake' && !item.mistake.trick && <OwnMistake item={item} drill={drill} mistakePreview={props.mistakePreview} />}
       <Wrap gap="2" align="center" mt="3" _narrow={{ order: '-1' }}>
         <Buttons trainer={trainer} drill={drill} />
       </Wrap>

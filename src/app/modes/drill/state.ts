@@ -20,8 +20,7 @@ export type DrillState = {
   hint: number
   checking: boolean
   aside?: Aside
-  /** The learner's own move when it was good, but not the one on the card. */
-  other?: string
+  other?: string[]
   fixed?: boolean
   /** The learner asked for the answer. */
   shown?: boolean
@@ -31,6 +30,15 @@ export type DrillState = {
 }
 
 export const cardOf = (drill: DrillState | null) => drill?.items[drill.index]
+
+export function scoreCard({ index, outcomes, retry, again, items }: DrillState, outcome: Outcome) {
+  const prior = outcomes[index]
+  const solved = prior === 'wrong' && outcome !== 'wrong'
+  const personal = items[index]?.kind === 'mistake' && !items[index].mistake.trick
+  if (retry && !again && !(solved && (outcome === 'right' || personal))) return outcomes
+  const result = retry && solved && outcome === 'right' ? 'again' : outcome
+  return Object.assign([...outcomes], { [index]: result })
+}
 
 export const placeOf = (drill: DrillState | null) => (drill ? `${drill.turn}|${cardOf(drill)?.key ?? ''}` : '')
 
@@ -70,12 +78,15 @@ export const answeredOf = (drill: DrillState) => placesOf(drill).filter(({ outco
 const missed = ({ queue, outcomes }: DrillState) =>
   queue === 'new' || queue === 'pieces' ? [] : outcomes.flatMap((outcome, i) => (outcome === 'wrong' ? [i] : [])).slice(0, SECOND_TRIES)
 
-export const askedAgain = (drill: DrillState) => !drill.retry && missed(drill).includes(drill.index)
+export const askedAgain = (drill: DrillState) => !drill.retry && missed(drill).includes(drill.index) && following(drill).index < drill.items.length
 
 /** The place of the next card. After the last one the missed cards come once more. */
 export function following(drill: DrillState): { index: number; again?: number[] } {
   const { items, index, again } = drill
   if (!again && index + 1 < items.length) return { index: index + 1 }
   const rest = again ? again.slice(1) : missed(drill)
-  return { index: rest[0] ?? items.length, again: rest }
+  const next = rest[0]
+  const last = items[index]
+  if (next === index && last?.kind === 'mistake' && !last.mistake.trick) return { index: items.length, again: [] }
+  return { index: next ?? items.length, again: rest }
 }

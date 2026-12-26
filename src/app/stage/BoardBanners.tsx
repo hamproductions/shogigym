@@ -17,11 +17,11 @@ const besideOpenPanel = css({ _compact: { '.app-shell[data-focus] &': { display:
 
 const endsSentence = (text: string) => /[.。!?！？]$/.test(text.trim())
 
-type MistakeProps = { mistake: ShownMistake; preview: Preview; onBack: () => void; plainDrill: boolean }
+type MistakeProps = { mistake: ShownMistake; preview: Preview; onBack: () => void; plainDrill: boolean; retry?: () => void }
 
-function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
+function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeProps) {
   const { t } = useTranslation()
-  const { mode, sfens, playing, setPlaying, setPreview, flipped } = useSession()
+  const { mode, sfens, playing, setPlaying, setPreview, flipped, exitPreview } = useSession()
   const replay = () => {
     if (playing) return setPlaying(false)
     if (preview.step >= preview.moves.length) setPreview({ ...preview, step: 1 })
@@ -34,7 +34,12 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
     <div className={cx(banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' }), tactic && besideOpenPanel)} data-banner="" role="status">
       {mode !== 'drill' && <span className={bannerSeal({ tone: 'mistake' })}>{tactic ? t('tactics.notQuite') : mistakeSeal(mistake)}</span>}
       {plainDrill && <span className={bannerText({ fit: 'short' })}>{t('guide.notThatMove')}</span>}
-      {mode === 'drill' && !plainDrill && (
+      {retry && (
+        <span className={bannerText({ fit: 'hide' })}>
+          {t(['cards.game.start', 'cards.game.tried', 'cards.game.reply'][preview.step] ?? 'cards.game.line')}
+        </span>
+      )}
+      {mode === 'drill' && !plainDrill && !retry && (
         <span className={bannerText({ fit: 'short' })}>
           {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
           <FlipMarks flipped={flipped}>{moveText(sfens[mistake.base], mistake.expected)}</FlipMarks>
@@ -43,7 +48,7 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
       {mode === 'tsume' && <span className={bannerText({ fit: 'short' })}>{t('app.notMate')}</span>}
       {mode === 'lesson' && label && label !== mistakeSeal(mistake) && <span className={bannerText({ fit: 'short' })}>{label}</span>}
       <span className={bannerText({ fit: 'hide' })}>
-        {!plainDrill && (
+        {!plainDrill && !retry && (
           <>
             <FlipMarks flipped={flipped}>{headline}</FlipMarks>
             {endsSentence(headline) ? ' ' : t('app.headlineEnd')}
@@ -51,12 +56,17 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
         )}
         {playing ? t('app.watchWhatFollows') : preview.step < preview.moves.length ? t('app.paused') : t('app.thatIsHowItContinues')}
       </span>
+      {retry && (
+        <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={exitPreview}>
+          {t('cards.game.see')}
+        </BannerAction>
+      )}
       <BannerAction size="sm" bg="onFill.soft" color="inherit" onClick={replay}>
-        {playing ? t('app.pause') : t('app.replay')}
+        {playing ? t('app.pause') : retry && preview.step < preview.moves.length ? t('cards.game.resume') : t('app.replay')}
       </BannerAction>
-      {mode !== 'drill' && (
-        <BannerAction size="sm" variant="primary" bg="gofun" color="var(--banner)" fontWeight="bold" onClick={onBack}>
-          {mode === 'tsume' ? t('tsume.tryAgain') : t('app.goBackAndTryAgain')}
+      {(mode !== 'drill' || retry) && (
+        <BannerAction size="sm" variant="primary" bg="gofun" color="var(--banner)" fontWeight="bold" onClick={retry ?? onBack}>
+          {retry ? t('cards.game.retry') : mode === 'tsume' ? t('tsume.tryAgain') : t('app.goBackAndTryAgain')}
         </BannerAction>
       )}
     </div>
@@ -160,12 +170,16 @@ function ReviewBanner() {
   )
 }
 
-type BannerProps = { mistake: ShownMistake | null; onBack: () => void; playOn: boolean; plainDrill: boolean }
+type BannerProps = { mistake: ShownMistake | null; onBack: () => void; playOn: boolean; plainDrill: boolean; retry?: () => void }
 
-export function BoardBanners({ mistake, onBack, playOn, plainDrill }: BannerProps) {
+export function BoardBanners({ mistake, onBack, playOn, plainDrill, retry }: BannerProps) {
   const { mode, preview, onVariation, playing, atEnd } = useSession()
   if (preview)
-    return mistake ? <MistakeBanner mistake={mistake} preview={preview} onBack={onBack} plainDrill={plainDrill} /> : <PreviewBanner preview={preview} />
+    return mistake ? (
+      <MistakeBanner mistake={mistake} preview={preview} onBack={onBack} plainDrill={plainDrill} retry={retry} />
+    ) : (
+      <PreviewBanner preview={preview} />
+    )
   if (mode === 'spar') return atEnd ? null : <EarlierMove playOn={playOn} />
   if (onVariation) return <BranchBanner />
   if (!atEnd || (playing && mode !== 'view')) return <ReviewBanner />

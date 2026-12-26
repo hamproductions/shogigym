@@ -378,7 +378,7 @@ export const usiGame = (start: string, moves: readonly string[]) => usiPosition(
 export async function reviewMove(
   sfen: string,
   usi: string,
-  opts: { inBook?: boolean; movetime?: number; previousLoss?: number; idle?: boolean; signal?: AbortSignal } = {},
+  opts: { inBook?: boolean; movetime?: number; previousLoss?: number; idle?: boolean; signal?: AbortSignal; verifyCheck?: boolean } = {},
 ): Promise<MoveReview> {
   const movetime = opts.movetime ?? 300
   const before = await analyze(usiPosition(sfen), { multipv: 3, movetime, idle: opts.idle, signal: opts.signal })
@@ -389,5 +389,9 @@ export async function reviewMove(
   const after: Analysis = known
     ? { bestmove: known.pv[1], candidates: [{ ...known, move: known.pv[1], pv: known.pv.slice(1), score: negate(known.score) }] }
     : await analyze(usiPosition(position.sfen), { multipv: 3, movetime, idle: opts.idle, signal: opts.signal })
-  return classify({ sfen, usi, before, after, inBook: opts.inBook ?? false, previousLoss: opts.previousLoss })
+  const grade = (result: Analysis) => classify({ sfen, usi, before, after: result, inBook: opts.inBook ?? false, previousLoss: opts.previousLoss })
+  const review = grade(after)
+  if (!opts.verifyCheck || !position.checked || review.loss > 0.05 || !givesAway(sfen, review)) return review
+  const reply = await analyze(usiPosition(position.sfen), { multipv: 1, movetime: movetime * 2, maxDepth: 18, idle: opts.idle, signal: opts.signal })
+  return reply.candidates.length ? grade(reply) : review
 }

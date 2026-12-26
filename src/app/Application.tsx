@@ -104,7 +104,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       ((mode === 'lesson' || mode === 'drill') && !!course?.setupId.startsWith('lesson-rules-')),
   )
   const flow = useFlowLanes(session, evaluation.analysis)
-  const upcoming = useAutoplay(session, evaluation.best?.move)
+  const upcoming = useAutoplay(session, evaluation.best?.move, drill.personal && mistakes.previewing ? 2 : undefined)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const bookHere = useMemo(() => bookMovesAt(sfen, nodes), [sfen, nodes, courseVersion])
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -154,7 +154,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     review: board.smallReview?.active ? null : coach.review,
     reviewAt: coach.reviewAt,
     reply: board.smallReview?.active ? null : opponent.reply,
-    upcoming: board.smallReview?.active ? undefined : upcoming,
+    upcoming: board.smallReview?.active || (drill.personal && mistakes.previewing && !playing) ? undefined : upcoming,
     hoverLane: board.smallReview?.active ? null : flow.hoverLane,
     showControl: view.showControl,
     showEscape: tsume.showEscape,
@@ -257,7 +257,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     !toldInPanel &&
     !reviewFlow.busy &&
     !readingReport &&
-    !tsume.watching && <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} plainDrill={!!drill.correction} />
+    !tsume.watching && (
+      <BoardBanners mistake={mistake} onBack={goBack} retry={drill.personal ? drill.retry : undefined} playOn={!spar.halted} plainDrill={!!drill.correction} />
+    )
   )
   const { helpCard, hints, controlKey, hintsInPanel, keyInPanel, hintInStrip, hintWaits, answerStrip } = useHints({
     session,
@@ -339,6 +341,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         <Stage
           className="app-stage"
           data-small-review={board.smallReview?.active || undefined}
+          data-game-card={(drill.personal && !layout.drawer) || undefined}
           data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
         >
           {layout.compact && bar}

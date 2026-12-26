@@ -137,7 +137,7 @@ export function ModeBar({
         busy={loading}
         ply={ply}
         lastMove={lastMove && prevSfen && !firstSteps ? moveText(prevSfen, lastMove) : undefined}
-        turn={practice && preview ? null : toMove}
+        turn={(practice && preview) || (drill.personal && drill.drill?.result) ? null : toMove}
         turnWords={mode === 'spar' && !practice ? spar.turnWords() : mode === 'view' && !lastMove ? { text: ply, bright: false } : null}
         tabsBeside={tabs && (mode === 'view' || (mode === 'spar' && !game.moves.length))}
         aim={mode === 'analyze' || (mode === 'spar' && !!spar.origin)}

@@ -1,5 +1,5 @@
 import { InitialPositionSFEN } from 'tsshogi'
-import { endOfPracticeDay } from '@/app/daily'
+import { endOfPracticeDay, startOfPracticeDay } from '@/app/daily'
 import { LADDER } from './reviewTimes'
 import { sharedStore } from './sharedStore'
 
@@ -71,6 +71,8 @@ export function putOff(key: string, course?: string, now = Date.now()) {
     return { ...cards, [key]: { ...card, due, reviewedAt: now, reviews: card.reviews + 1 } }
   })
 }
+
+export const dueAt = ({ level, due }: Pick<Card, 'level' | 'due'>) => (level > 1 ? startOfPracticeDay(due) : due)
 
 export const isDueCard = ({ level, due }: Pick<Card, 'level' | 'due'>, now = Date.now()) => (level > 1 ? due < endOfPracticeDay(now) : due <= now)
 

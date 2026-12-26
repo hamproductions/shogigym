@@ -10,7 +10,7 @@ import type { NextStep } from './ReviewPane'
 import { PieceStars } from './PieceStars'
 import { answeredOf, countOf, placesOf, type DrillState } from './state'
 import type { Drill } from './useDrill'
-import { doneTitle } from './words'
+import { doneTitle, untilText } from './words'
 
 const Dot = styled('li', {
   base: { display: 'grid', placeItems: 'center', w: '7', h: '7', borderRadius: 'full', bg: 'surface.3', color: 'fg.muted' },
@@ -54,6 +54,7 @@ export function ReviewDone({ trainer, drill, counts, nextStep, back }: ReviewDon
   const chart = trainer.plan
   const again = answeredOf(drill) - countOf(drill, 'right')
   const fixed = again > 0 && countOf(drill, 'again') === again
+  const nextGame = drill.queue === 'mistakes' && counts.mistakes === 0 && Number.isFinite(counts.nextMistake)
   const more = !pieces && !chart && !nextStep && counts.due > 0
   return (
     <Card tone="good">
@@ -61,9 +62,11 @@ export function ReviewDone({ trainer, drill, counts, nextStep, back }: ReviewDon
         {doneTitle(t, drill)}
       </styled.strong>
       <Outcomes drill={drill} />
-      {again > 0 && (
+      {(again > 0 || nextGame) && (
         <styled.p m="{spacing.3} 0 0" lineHeight="normal">
-          {t(fixed ? 'cards.fixedNow' : 'cards.comeBack', { count: again })}
+          {nextGame
+            ? t('cards.game.next', { when: untilText(t, counts.nextMistake - counts.now) })
+            : t(fixed ? 'cards.fixedNow' : 'cards.comeBack', { count: again })}
         </styled.p>
       )}
       {pieces && (

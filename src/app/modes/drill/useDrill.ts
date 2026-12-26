@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
 import { hideMoveLines, playSound } from '@/appearance/settings'
 import { PHONE_SCREEN } from '@/utils/screens'
 import { logPractice } from '@/app/daily'
+import { moveGloss } from '@/app/pieces'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
 import { pawnCue, readsNotation } from '@/app/modes/lesson/guide/notation'
@@ -13,12 +14,13 @@ import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCo
 import type { Mode, Tab } from '@/app/types'
 import { isWeak } from '@/utils/mistake'
 import type { Mistake } from '@/utils/mistakes'
-import { colorSide, positionOf } from '@/utils/shogi'
-import { isRoundPiece } from './cards'
+import { colorSide, moveText, positionOf } from '@/utils/shogi'
+import { asksForWin, isRoundPiece } from './cards'
+import { gameAnswer, lostDrop, replyText } from './gameAnswer'
 import { arrowsOf, heatOf } from './marks'
 import { questionOf } from './questions'
 import { remember } from './remember'
-import { cardNumber, cardOf, following, placeOf, type DrillState, type Outcome } from './state'
+import { cardNumber, cardOf, following, placeOf, scoreCard, type DrillState, type Outcome } from './state'
 import { useOrigin } from './useOrigin'
 import { useTapCard } from './useTapCard'
 import { useCheckCard } from '@/features/is-it-mate/useCheckCard'
@@ -61,7 +63,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
   ) => {
     const next = items[index]
     session.setMode('drill')
-    session.setPreview(null)
+    session.exitPreview()
     session.setSelection(null)
     mistakes.setMistake(null)
     setNudge(null)
@@ -145,8 +147,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
       logAnswer(now, card)
     }
     if (!silent) playSound(!solved ? 'wrong' : card.kind === 'win' ? 'complete' : 'right')
-    const earned = now.retry && now.outcomes[now.index] === 'wrong' && outcome === 'right' ? 'again' : outcome
-    const outcomes = now.retry && !now.again && earned !== 'again' ? now.outcomes : Object.assign([...now.outcomes], { [now.index]: earned })
+    const outcomes = scoreCard(now, outcome)
     setDrill({ ...now, ...fresh, ...patch, hint: now.hint, result: outcome === 'wrong' ? 'wrong' : 'right', outcomes })
   }
 
@@ -179,13 +180,15 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     const cue = card.kind === 'position' && !played && pawnCue(card.course, expectedMoves(card)[0])
     if (cue) return turnDown(now, { aside: cue })
     setDrill({ ...now, checking: true, aside: undefined })
-    const verdict = await mistakes.show(usi, expectedMoves(card)[0], played)
+    const source = card.kind === 'mistake' && !card.mistake.trick ? 'game' : undefined
+    const reason = asksForWin(card) ? t('cards.game.stillPlaying') : undefined
+    const verdict = await mistakes.show(usi, expectedMoves(card)[0], played, reason, source)
     if (verdict === null || placeOf(drillNow.current) !== place || drillNow.current?.result) return
-    if (played?.kind === 'deviation' || (verdict && isWeak(verdict.label)) || (!verdict && card.kind === 'sheet')) return settle('wrong')
+    if (reason || played?.kind === 'deviation' || (verdict && isWeak(verdict.label)) || (!verdict && card.kind === 'sheet')) return settle('wrong')
     if (!verdict) return turnDown(now, { aside: 'unsure' })
-    if (card.kind !== 'mistake') return turnDown(now, { aside: 'fine', other: usi })
+    if (card.kind !== 'mistake') return turnDown(now, { aside: 'fine', other: [usi] })
     mistakes.setMistake(null)
-    settle(now.hint ? 'helped' : 'right', { patch: { other: usi } })
+    settle(now.hint ? 'helped' : 'right', { patch: { other: [usi, ...(verdict.reply?.pv.slice(0, 2) ?? [])] } })
     session.play(usi)
   }
 
@@ -206,7 +209,8 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
       else {
         mistakes.setMistake(null)
         playSound('right')
-        setDrill({ ...drill, fixed: true })
+        const outcomes = item.kind === 'mistake' && !item.mistake.trick && drill.outcomes[drill.index] === 'wrong' ? scoreCard(drill, 'helped') : drill.outcomes
+        setDrill({ ...drill, fixed: true, outcomes })
       }
       return !right
     }
@@ -242,13 +246,32 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
   }
 
   const question = item ? questionOf(item, t, i18n.language) : ''
+  const personal = item?.kind === 'mistake' && !item.mistake.trick ? item.mistake : undefined
+  const { lastMove, prevSfen, preview, cursor } = session
+  const answered = drill && (drill.result === 'right' || drill.fixed) && cursor === drill.base + 1 && !session.trial
+  const other = drill?.other
+  const gameText = useMemo(() => {
+    if (!personal) return ''
+    if (preview?.step === 0 && mistakes.previewing) return t('cards.game.start')
+    if (!lastMove || !prevSfen) return ''
+    if (!preview) return answered && prevSfen === personal.sfen ? gameAnswer(personal, lastMove, other) : ''
+    if (!mistakes.previewing) return ''
+    if (preview.step === 1 && mistakes.mistake?.reason) return t('cards.game.stillPlaying')
+    const capture = preview.step === 2 && lostDrop(personal.sfen, preview.moves[0], lastMove)
+    const reply = preview.step % 2 === 0 && replyText(prevSfen, lastMove, t)
+    return capture || reply || moveGloss(prevSfen, lastMove)
+  }, [personal, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
   const seen = { drill, item, learning, taps, check, which }
   const arrows = arrowsOf(seen, !session.preview && session.cursor === drill?.base)
-  const heat = session.preview ? [] : heatOf(seen, { question, lastMove: session.lastMove })
+  const heat = preview && !gameText ? [] : heatOf(seen, { question, lastMove, gameText })
   const [first] = drill?.items ?? []
   const plan = drill?.queue === 'chart' && first?.kind === 'branch' ? first.plan : undefined
   const selected = !!session.selection && drill?.hint === 1 && item?.kind !== 'win' && asking
-  const words = { t, lang: i18n.language, drill, item, question, taps, selected }
+  const words = { t, lang: i18n.language, drill, item, question, taps, selected, gameText }
+  const alternative =
+    answered && !preview && gameText && personal && lastMove !== personal.best
+      ? t('cards.game.another', { move: moveText(personal.sfen, personal.best) })
+      : undefined
   const correction =
     mistakes.previewing && mistakes.mistake && item?.kind === 'position' && !readsNotation(item.course)
       ? { course: item.course, node: item.node, mistake: mistakes.mistake, onBack: session.exitPreview }
@@ -273,6 +296,9 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     question,
     selected,
     correction,
+    personal,
+    gameText,
+    alternative,
     verdict: verdictOf(words),
     title: item && drill?.again ? t('cards.onceMore') : item && drill ? t('app.reviewCardOf', cardNumber(drill)) : t('app.review'),
     instruction: () => stripOf(words),
@@ -283,7 +309,13 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
         const text = tried[session.preview.step - 1] || t('guide.notThatMove')
         return { text, action: t('app.exitPreview'), run: session.exitPreview }
       }
-      return { text: stripOf(words), quiet: asking, ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })) }
+      return {
+        text: stripOf(words),
+        alternative,
+        linked: !!gameText,
+        quiet: asking || !!gameText,
+        ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })),
+      }
     },
     nextLabel,
     plan,
