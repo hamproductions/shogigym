@@ -7,7 +7,7 @@ import { lessonText, mainBranch } from '@/utils/book'
 import { isLessonAnswer } from '@/utils/lessonMoves'
 import { isMate, moveText } from '@/utils/shogi'
 import type { MoveItem } from './cards'
-import { gameAnswer, replyText } from './gameAnswer'
+import { gameAnswer, replyPlan, replyText } from './gameAnswer'
 
 const firstLine = (text?: string) => text?.split('\n').find((line) => line.trim())
 
@@ -40,12 +40,16 @@ export function mistakeNote(item: MoveItem, preview: Preview, before: string, la
   if (step === 1 && branch?.note) return firstLine(lessonText(branch.note, branch.noteEn, lang, item.course))
   if (!branch && review?.usi === moves[0]) {
     const usi = moves[step - 1]
-    if (step === 1) {
-      const [why] = explainMistake(item.node.sfen, usi, review.best, review.reply)
+    const reply = step % 2 === 0
+    if (reply) {
+      const taken = replyText(before, usi, t, step === 2 ? { sfen: item.node.sfen, usi: moves[0] } : undefined)
+      if (taken) return taken
+    }
+    if (step === 1 || (step === 2 && usi === review.reply?.move)) {
+      const [why] = explainMistake(item.node.sfen, moves[0], review.best, review.reply)
       if (why) return why
     }
-    const reply = step % 2 === 0 && replyText(before, usi, t, step === 2 ? { sfen: item.node.sfen, usi: moves[0] } : undefined)
-    return reply || moveGloss(before, usi)
+    return (reply && replyPlan(before, usi, t)) || moveGloss(before, usi)
   }
   if (step % 2 === 0) return replyText(before, moves[step - 1], t)
 }

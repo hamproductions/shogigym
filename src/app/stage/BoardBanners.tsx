@@ -44,7 +44,7 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeP
       )}
       {mode === 'drill' && !plainDrill && !retry && (
         <span className={bannerText({ fit: 'short' })}>
-          <styled.span css={{ '@container replay (max-width: 15rem)': { srOnly: true } }}>
+          <styled.span css={{ '@container replay (max-width: 15rem)': { display: 'block', lineHeight: 'tight' } }}>
             {mistakeIsBad(mistake) ? t('app.better') : t('app.lesson')}:{' '}
           </styled.span>
           <FlipMarks flipped={flipped}>{moveText(sfens[mistake.base], mistake.expected)}</FlipMarks>

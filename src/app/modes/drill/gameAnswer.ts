@@ -10,6 +10,7 @@ import { hasLegalMove } from '@/utils/legalMoves'
 import type { Mistake } from '@/utils/mistakes'
 import { squareName } from '@/utils/notation'
 import { PIECE_VALUE } from '@/utils/pieceValues'
+import { moveText } from '@/utils/shogi'
 
 function nameOf(type: PieceType) {
   if (i18n.language === 'ja') {
@@ -55,6 +56,24 @@ export function replyText(sfen: string, usi: string, t: TFunction, attempt?: { s
     return t('cards.game.capture', values)
   }
   if (move.pieceType === PieceType.KING && before.checked) return t('cards.game.escape', { square })
+}
+
+export function replyPlan(sfen: string, usi: string, t: TFunction) {
+  const scene = sceneOf(sfen, usi)
+  if (!scene) return
+  const { after, move, to } = scene
+  if (move.pieceType === PieceType.PAWN && !move.promote && !after.checked) {
+    const pawn = capturesOn(after, to).find((m) => m.pieceType === PieceType.PAWN && !m.promote)
+    if (pawn) {
+      const traded = playMove(after, pawn)
+      const rook = capturesOn(traded, to).find((m) => m.pieceType === PieceType.ROOK && !m.promote)
+      if (rook && !capturesOn(playMove(traded, rook), to).length) return t('cards.game.rookTrade', { square: squareName(to) })
+    }
+  }
+  const idea = ideaOf(sfen, usi, { approved: true })
+  if (!idea) return
+  if (idea.kind === 'saveGuard') return t('cards.game.replyGuard', idea.values)
+  return t('cards.game.replyPlan', { move: moveText(sfen, usi), idea: ideaText(idea).text })
 }
 
 function finish({ after, foe, me, to }: Scene) {
