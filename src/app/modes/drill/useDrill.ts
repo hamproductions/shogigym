@@ -7,6 +7,7 @@ import { logPractice } from '@/app/daily'
 import { moveGloss } from '@/app/pieces'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
+import { figureMarks } from '@/app/modes/lesson/figureMarks'
 import { pawnCue, readsNotation } from '@/app/modes/lesson/guide/notation'
 import { triedLine } from '@/app/modes/lesson/tasks/feedback'
 import type { Mistakes } from '@/app/hooks/useMistake'
@@ -20,6 +21,7 @@ import { gameAnswer, lostDrop, replyText } from './gameAnswer'
 import { arrowsOf, heatOf } from './marks'
 import { questionOf } from './questions'
 import { remember } from './remember'
+import { answerNote, mistakeNote } from './reviewNote'
 import { cardNumber, cardOf, following, placeOf, scoreCard, type DrillState, type Outcome } from './state'
 import { useOrigin } from './useOrigin'
 import { useTapCard } from './useTapCard'
@@ -32,7 +34,7 @@ import { stripOf, verdictOf } from './words'
 const fresh = { result: null, hint: 0, checking: false, aside: undefined, other: undefined, fixed: undefined, shown: undefined }
 
 type Deps = { mistakes: Mistakes; setTab: (tab: Tab) => void; setNudge: (text: string | null) => void }
-type Settled = { patch?: Partial<DrillState>; solved?: boolean; silent?: boolean }
+type Settled = { played?: string; patch?: Partial<DrillState>; solved?: boolean; silent?: boolean }
 
 export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: Deps) {
   const { t, i18n } = useTranslation()
@@ -137,13 +139,13 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     else if (!items.slice(index + 1).some(isRoundPiece)) logPractice('review', 'round')
   }
 
-  const settle = (outcome: Outcome, { patch, solved = outcome !== 'wrong', silent }: Settled = {}) => {
+  const settle = (outcome: Outcome, { played, patch, solved = outcome !== 'wrong', silent }: Settled = {}) => {
     const now = drillNow.current
     const card = cardOf(now)
     if (!now || !card || now.result) return
     setNudge(null)
     if (!now.retry) {
-      remember(card, outcome)
+      remember(card, outcome, played)
       logAnswer(now, card)
     }
     if (!silent) playSound(!solved ? 'wrong' : card.kind === 'win' ? 'complete' : 'right')
@@ -216,7 +218,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     }
     if (right) {
       const guided = drill.hint > 0 || drill.aside === 'rookPawn' || drill.aside === 'advancedPawn'
-      settle(guided && item.kind !== 'win' ? 'helped' : 'right')
+      settle(guided && item.kind !== 'win' ? 'helped' : 'right', { played: usi })
       return false
     }
     if (item.kind === 'win') {
@@ -261,9 +263,18 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     const reply = preview.step % 2 === 0 && replyText(prevSfen, lastMove, t)
     return capture || reply || moveGloss(prevSfen, lastMove)
   }, [personal, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
+  const atCard = !preview && cursor === drill?.base && !session.trial
+  const explanation = useMemo(() => {
+    if (!item || !drill?.result || (item.kind !== 'position' && item.kind !== 'win') || !readsNotation(item.course)) return
+    if (preview) return mistakes.previewing && prevSfen ? mistakeNote(item, preview, prevSfen, i18n.language, t) : undefined
+    if (answered && lastMove) return answerNote(item, lastMove, i18n.language, t)
+    if (atCard && drill.result === 'wrong' && !drill.fixed) return answerNote(item, item.accept[0], i18n.language, t)
+  }, [item, drill, preview, mistakes.previewing, prevSfen, answered, lastMove, atCard, i18n.language, t])
   const seen = { drill, item, learning, taps, check, which }
-  const arrows = arrowsOf(seen, !session.preview && session.cursor === drill?.base)
-  const heat = preview && !gameText ? [] : heatOf(seen, { question, lastMove, gameText })
+  const arrows = arrowsOf(seen, atCard)
+  if (explanation && !atCard && lastMove && prevSfen)
+    arrows.push(...figureMarks([], session.sfen, false, explanation, [{ sfen: prevSfen, usi: lastMove }]).arrows)
+  const heat = preview && !gameText && !explanation ? [] : heatOf(seen, { question, lastMove, gameText: gameText || explanation })
   const [first] = drill?.items ?? []
   const plan = drill?.queue === 'chart' && first?.kind === 'branch' ? first.plan : undefined
   const selected = !!session.selection && drill?.hint === 1 && item?.kind !== 'win' && asking
@@ -298,6 +309,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     correction,
     personal,
     gameText,
+    explanation,
     alternative,
     verdict: verdictOf(words),
     title: item && drill?.again ? t('cards.onceMore') : item && drill ? t('app.reviewCardOf', cardNumber(drill)) : t('app.review'),
@@ -310,10 +322,11 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
         return { text, action: t('app.exitPreview'), run: session.exitPreview }
       }
       return {
-        text: stripOf(words),
+        text: preview && explanation ? '' : stripOf(words),
         alternative,
+        explanation,
         linked: !!gameText,
-        quiet: asking || !!gameText,
+        quiet: asking || !!gameText || !!explanation,
         ...(help ?? (drill?.checking || asking ? {} : { action: nextLabel, run: () => void next() })),
       }
     },

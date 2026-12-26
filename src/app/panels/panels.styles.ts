@@ -126,6 +126,7 @@ export const PlateName = styled('strong', {
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
     lineHeight: 'tight',
+    '&[data-study]': { '.app-board-wrap:not([data-seated]) &': { flexShrink: '0' } },
     '.app-plate-row [data-timed] &': { _compact: { display: 'none' } },
   },
 })

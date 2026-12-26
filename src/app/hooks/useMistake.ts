@@ -13,10 +13,12 @@ import { useLatest } from './useLatest'
 
 const PATIENCE = 6000
 
-function refutationOf(deviation: JosekiMove | undefined) {
+function refutationOf(deviation: JosekiMove | undefined, drill: boolean) {
+  const authored = deviation?.kind === 'deviation' && !deviation.slip
+  const limit = authored ? Infinity : drill && deviation?.slip ? 1 : 6
   const line: string[] = []
   let n: JosekiNode | null | undefined = deviation?.child
-  while (n && n.branches.length && line.length < 6) {
+  while (n && n.branches.length && line.length < limit) {
     const next: JosekiMove = n.branches.find((b) => b.kind === 'main') ?? n.branches[0]
     line.push(next.usi)
     n = next.child
@@ -34,7 +36,7 @@ export function useMistake(session: BoardSession, setTab: (tab: Tab) => void) {
   const setMistake = (value: ShownMistake | null) => setShown(value && { ...position, value })
 
   async function show(usi: string, expected: string, deviation?: JosekiMove, reason?: string, source?: 'game') {
-    let refutation = refutationOf(deviation)
+    let refutation = refutationOf(deviation, session.mode === 'drill')
     let loss: number | null = null
     let verdict: MoveReview | undefined
     const { place, sfen } = here.current

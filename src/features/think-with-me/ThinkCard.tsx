@@ -104,7 +104,7 @@ const Start = styled(Button, {
 
 export function ThinkButton({ run, place = 'panel' }: { run: ThinkingRun; place?: 'panel' | 'board' }) {
   const { t } = useTranslation()
-  if (!run.possible || run.open) return null
+  if (!run.canStart) return null
   return (
     <Start variant="ghost" place={place} onClick={run.start}>
       <Icon name="think" size={18} />

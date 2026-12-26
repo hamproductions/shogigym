@@ -5,7 +5,7 @@ import { Marks } from '@/app/ui/SideMark'
 const STRIP_HEIGHT = 'calc(2em * {lineHeights.tight} + 2 * {spacing.2.5})'
 const STRIP_MARGIN = '{spacing.1.5} {spacing.2} {spacing.0.5}'
 
-export type Task = { text: string; action?: string; run?: () => void; quiet?: boolean; linked?: boolean; alternative?: string }
+export type Task = { text: string; action?: string; run?: () => void; quiet?: boolean; linked?: boolean; alternative?: string; explanation?: string }
 
 export const HintPlace = styled('div', {
   base: {
@@ -80,7 +80,7 @@ const Strip = styled('div', {
         columnGap: '2',
         rowGap: '1',
         '& > span': { minW: 'min(100%, 10rem)', maxH: 'none', overflow: 'visible', overflowWrap: 'anywhere', lineHeight: 'normal' },
-        '& > button': { my: '0', ml: 'auto', minH: '44px', pl: '0' },
+        '& > button': { alignSelf: 'center', my: '0', ml: 'auto', minH: '44px', pl: '0' },
       },
     },
   },
@@ -96,10 +96,16 @@ const HelpButton = styled('button', {
 })
 
 /** The one line under the board on a phone. A quiet task is only read: its help is a button of its own, so that a tap on the words gives nothing away. */
-export function PhoneTask({ task: { text, action, run, quiet = false, linked, alternative } }: { task: Task }) {
+export function PhoneTask({ task: { text, action, run, quiet = false, linked, alternative, explanation } }: { task: Task }) {
   const words = (
-    <styled.span flex="1" minW="0" maxH="calc(2em * {lineHeights.tight})" overflowY="auto">
+    <styled.span role={explanation ? 'status' : undefined} flex="1" minW="0" maxH="calc(2em * {lineHeights.tight})" overflowY="auto">
       {linked ? <SquareText text={text} /> : <Marks>{text}</Marks>}
+      {explanation && (
+        <>
+          {text && ' '}
+          <SquareText text={explanation} />
+        </>
+      )}
       {alternative && <Marks>{` ${alternative}`}</Marks>}
     </styled.span>
   )

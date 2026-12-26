@@ -64,7 +64,7 @@ export function useThinking(
   }, [marked, liveSfen, setSourceMarks])
 
   return {
-    possible,
+    canStart: possible && !now,
     open: !!now,
     at: now?.at ?? 0,
     id,

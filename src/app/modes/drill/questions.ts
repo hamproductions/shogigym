@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { Text } from '@/data/strategies'
+import { readsNotation } from '@/app/modes/lesson/guide/notation'
 import { tesujiName } from '@/app/tesuji'
 import { localizeSquares, sideMark } from '@/utils/notation'
 import { pieceName } from '@/utils/pieceValues'
@@ -67,5 +68,6 @@ export function questionOf(item: ReviewItem, t: TFunction, lang: string): string
       move: moveText(item.mistake.sfen, item.mistake.played),
     })
   if (item.kind === 'sheet') return sheetQuestion(item, t, lang)
+  if (item.sources && readsNotation(item.course) && [...item.sources.values()].some(({ node }) => node !== item.node)) return t('cards.severalMoves')
   return askedOf(item, lang) ?? t('review.yourMoveAsPlayThe', { side: sideMark(item.course.userSide) })
 }

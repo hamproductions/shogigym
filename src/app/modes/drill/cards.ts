@@ -8,7 +8,8 @@ import { applyUsi, positionOf, type Side } from '@/utils/shogi'
 import { hasLegalMove } from '@/utils/legalMoves'
 import type { PieceType } from 'tsshogi'
 
-export type MoveItem = { kind: 'position' | 'win'; key: string; course: Course; node: JosekiNode; moves: string[]; accept: string[] }
+export type MoveSource = { course: Course; node: JosekiNode }
+export type MoveItem = MoveSource & { kind: 'position' | 'win'; key: string; moves: string[]; accept: string[]; sources?: ReadonlyMap<string, MoveSource> }
 export type TapItem = { kind: 'tap'; key: string; sfen: string; side: Side; task: TapTask; figure?: LessonFigure; piece?: PieceType; course?: Course }
 export type CheckItem = Check & { kind: 'check'; key: string }
 export type BranchItem = BranchCard & { kind: 'branch'; key: string }

@@ -39,6 +39,7 @@ export function verdictOf(words: Words): string {
   }
   const move = moveText(reviewedSfen(item), expectedMoves(item)[0])
   if (drill.fixed) return t('cards.fixed')
+  if (drill.result === 'wrong' && item.kind === 'position' && item.accept.length > 1) return t('cards.oneMove', { move })
   if (drill.result === 'wrong') return t(drill.shown ? 'cards.answerIs' : 'cards.rightMove', { move })
   return drill.other ? t('cards.goodToo', { move }) : t('cards.right')
 }

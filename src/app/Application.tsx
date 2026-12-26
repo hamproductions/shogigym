@@ -344,7 +344,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         <Stage
           className="app-stage"
           data-small-review={board.smallReview?.active || undefined}
-          data-game-card={(drill.personal && !layout.drawer) || undefined}
+          data-game-card={((drill.personal || drill.explanation) && !layout.drawer) || undefined}
           data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
         >
           {layout.compact && bar}
@@ -358,7 +358,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             hints={(!keyInPanel && !layout.compact && controlKey) || (!hintsInPanel && !hintInStrip && hints)}
             stripHint={answerStrip || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)}
             stuck={!!trouble}
-            corner={layout.compact && !layout.drawer && !board.smallReview?.active && levels.level === 'new' && <ThinkButton run={thinking} place="board" />}
+            corner={
+              layout.compact &&
+              !layout.drawer &&
+              !board.smallReview?.active &&
+              levels.level === 'new' &&
+              thinking.canStart && <ThinkButton run={thinking} place="board" />
+            }
             hideCoordinates={
               (mode === 'spar' && atEnd && !spar.over && !spar.assist && !spar.ownRules && levels.level !== 'new') ||
               (spoilerFree && !lesson.questionOpen && !board.smallReview?.active && mode !== 'tsume' && mode !== 'tesuji' && mode !== 'drill')

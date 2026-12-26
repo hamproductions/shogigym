@@ -16,7 +16,7 @@ import { chapterNameOf } from '@/features/path/names'
 import { CheckAnswers } from '@/features/is-it-mate/CheckAnswers'
 import { BranchAnswers } from '@/features/which-one/BranchAnswers'
 import { CardWords } from '@/features/sheets/SheetBlocks'
-import { setupOf } from '@/utils/book'
+import { lessonText, setupOf } from '@/utils/book'
 import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
@@ -71,7 +71,7 @@ function Source({ drill, item }: { drill: DrillState; item: ReviewItem }) {
 const lessonNoteOf = (item: ReviewItem, lang: string) => {
   if (item.kind !== 'position' && item.kind !== 'win') return undefined
   const taught = item.node.branches.find((branch) => branch.usi === expectedMoves(item)[0])
-  return lang === 'ja' ? taught?.note : (taught?.noteEn ?? taught?.note)
+  return lessonText(taught?.note, taught?.noteEn, lang, item.course)
 }
 
 function OwnMistake({ item, drill, mistakePreview }: { item: Extract<ReviewItem, { kind: 'mistake' }>; drill: DrillState; mistakePreview: boolean }) {
@@ -97,11 +97,9 @@ type ReviewCardProps = { trainer: Drill; drill: DrillState; item: ReviewItem; mi
 
 function Answer({ trainer, drill, item, mistakePreview, onSheet }: ReviewCardProps) {
   const { t, i18n } = useTranslation()
-  const note = lessonNoteOf(item, i18n.language)
   const missed = drill.result === 'wrong'
   const guided = item.kind === 'position' && !readsNotation(item.course)
   const done = item.kind === 'tap' && (i18n.language === 'ja' ? item.task.done.ja : item.task.done.en)
-  const text = note || done
   return (
     <>
       <Result tone={missed && !drill.fixed && item.kind !== 'tap' ? 'wrong' : 'right'} mt="3">
@@ -124,9 +122,14 @@ function Answer({ trainer, drill, item, mistakePreview, onSheet }: ReviewCardPro
           <Marks>{trainer.alternative}</Marks>
         </Note>
       )}
-      {text && (
+      {trainer.explanation && (
+        <Note mt="3" role="status">
+          <SquareText text={trainer.explanation} />
+        </Note>
+      )}
+      {done && (
         <Note mt="3">
-          <Marks>{text}</Marks>
+          <Marks>{done}</Marks>
         </Note>
       )}
       {item.kind === 'sheet' && (

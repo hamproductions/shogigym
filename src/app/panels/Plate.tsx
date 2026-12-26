@@ -54,7 +54,7 @@ export function Plate({
   children?: ReactNode
 }) {
   const { t, i18n } = useTranslation()
-  const { sfens, game, cursor, flipped, gameOver } = useSession()
+  const { mode, sfens, game, cursor, flipped, gameOver } = useSession()
   const inRoom = isRoom(useSettings().environment)
   useFormationRules()
   const { strategy, castle } = formationOf(position, color, { sfens, moves: game.moves, cursor })
@@ -79,7 +79,7 @@ export function Plate({
       )}
       <SideKoma side={side} flipped={flipped} />
       {token && <KomaFace mark={token} size={18} />}
-      {who && <PlateName>{who}</PlateName>}
+      {who && <PlateName data-study={mode === 'drill' || mode === 'lesson' || undefined}>{who}</PlateName>}
       <PlateSide data-alone={!who || undefined}>{t(`plate.${side}`)}</PlateSide>
       {!crowded && children}
       {thinking && (

@@ -3,7 +3,7 @@ import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { isLessonAnswer, walkQuestions } from '@/utils/lessonMoves'
 import { COURSES, SETUPS, courseLoaded, loadCatalog, loadCourses, loadTrainable, loadedCourses, findPath, type Course, type JosekiNode } from '@/utils/model'
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
-import { winsNow, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
+import { winsNow, type MoveSource, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
 import { pieceRound } from '@/app/modes/drill/pieces'
 import { questionHashes, questionKey, savedHashes } from '@/app/modes/drill/positionCards'
@@ -179,16 +179,22 @@ function newPositions(all: Spot[]): Spot[] {
 }
 
 function positionItem(spot: Spot): ReviewItem {
-  const taught = spot.alts.find((alt) => alt.course.id === getCard(spot.key)?.course)
-  const { course, node } = taught ?? spot
+  const saved = getCard(spot.key)?.course
+  const taught = spot.alts.filter((alt) => alt.course.id === saved)
+  const { course, node } = taught[0] ?? spot
   const mistakes = new Set(node.branches.filter((branch) => branch.slip).map((branch) => branch.usi))
+  const sources = new Map<string, MoveSource>()
+  for (const source of taught.length ? taught : [spot, ...spot.alts]) {
+    for (const usi of rightMoves(source.node)) if (!mistakes.has(usi) && !sources.has(usi)) sources.set(usi, { course: source.course, node: source.node })
+  }
   return {
     kind: 'position',
     key: spot.key,
     course,
     node,
     moves: (findPath(course.root, node.id) ?? []).map((b) => b.usi),
-    accept: [...new Set([node, ...(taught ? [] : spot.alts.map((alt) => alt.node))].flatMap(rightMoves))].filter((usi) => !mistakes.has(usi)),
+    accept: [...sources.keys()],
+    sources,
   }
 }
 
