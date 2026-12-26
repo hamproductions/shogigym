@@ -83,7 +83,7 @@ const blockBishop = {
 const testSilver = {
   kind: 'alt',
   moves: '2e2d',
-  notes: { 0: '▲２四歩とぶつけます。銀が本当に２四を守れるか、実際の交換で見てみましょう。' },
+  notes: { 0: '▲２四歩とぶつけます。銀が本当に２四を守れるか、実際の交換で確かめてください。' },
   notesEn: { 0: '▲2四歩 tests the new guard. Watch what happens if the rook tries to come through.' },
   branches: [
     {
@@ -261,7 +261,7 @@ const earlyPush = {
   slip: [0],
   notes: {
     0: '▲４五歩と急ぐのは先手の失敗です。後手の銀が３二に残り、先手の銀はまだ４八にいます。',
-    1: '△同歩。角道を開けました。角を取り合う順と、桂が跳ねてくる順を比べましょう。',
+    1: '△同歩。角道を開けました。角を取り合う順と、桂が跳ねてくる順を比べてください。',
   },
   notesEn: {
     0: '▲4五歩 comes too soon. Gote’s silver is still on 3b and Sente’s silver is back on 4h.',
@@ -281,7 +281,7 @@ const supportedKnight = {
     2: '▲５六銀。３七の桂が跳ねる４五を、この銀が斜め後ろから支える形です。',
     3: '△７四歩で７三を空けます。後手は桂を使う準備をしながら、角の脇に銀を残しています。',
     4: '▲４五歩。今度は歩の後ろに銀と桂が控えています。',
-    5: '△同歩と取ります。桂で取り返されたら、その桂を守っている駒を確かめましょう。',
+    5: '△同歩と取ります。桂で取り返されたら、その桂を守っている駒を確かめてください。',
     6: '▲同桂。３三の角が狙われました。先手の銀はもう４八にはいません。',
   },
   notesEn: {
@@ -309,7 +309,7 @@ const supportedKnight = {
         3: '▲2九飛 retreats to the knight’s starting square. Gote’s rook has stayed clear of the silver on 5f.',
       },
       asks: {
-        0: '飛車で桂を取ると、何が取り返しに来ますか？　先手にすぐ応じさせる別の手を探しましょう。',
+        0: '飛車で桂を取ると、何が取り返しに来ますか？　先手にすぐ応じさせる別の手を探してください。',
         2: '飛車のすぐ隣に打って、飛車が逃げたら奥の香に当たる手は？',
       },
       asksEn: {
@@ -413,7 +413,7 @@ export default {
       en: 'Watch for a knight coming out while the center pawn stays home. In the Henachoko Quick Attack, the knight backs a pawn push that can open the bishops’ diagonal.',
     },
     {
-      ja: '同じ駒を二通りに取れるときは、取った後の利きを比べます。飛車が出てきそうなマスに守りが残るか、出てきても反撃できるかを見ましょう。',
+      ja: '同じ駒を二通りに取れるときは、取った後の利きを比べます。飛車が出てきそうなマスに守りが残るか、出てきても反撃できるかを見てください。',
       en: 'If two pieces can take back, picture each result. Can you keep their rook out? If you let it come forward, what can you threaten in return?',
     },
     {
@@ -421,7 +421,7 @@ export default {
       en: 'When a knight jumps at your bishop, look along your rook’s file before moving the bishop. Can you simply take the knight, or is one of your own pieces in the way?',
     },
   ],
-  rootComment: '平手の初形から、後手が四間飛車に構えます。先手が右桂を急いだら、角を交換した後に飛車が出てこられるかを考えましょう。',
+  rootComment: '平手の初形から、後手が四間飛車に構えます。先手が右桂を急いだら、角を交換した後に飛車が出てこられるかを考えてください。',
   rootCommentEn:
     'Gote plans to play Fourth File Rook from the starting position. When Sente brings out the right knight early, picture the board after a bishop trade. Could Sente’s rook come through?',
   line: {

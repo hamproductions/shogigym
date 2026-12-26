@@ -70,7 +70,7 @@ const safeRetreat = {
 const earlyRetreat = {
   kind: 'deviation',
   moves: '2d2f 4d2f',
-  punishNote: '４四の角から３五、２六とたどってみましょう。すぐに飛車を引くと、この角に取られます。',
+  punishNote: '４四の角から３五、２六とたどってください。すぐに飛車を引くと、この角に取られます。',
   punishNoteEn: 'Trace the bishop’s path from 4d through 3e to 2f. A rook that retreats to 2f now falls to that bishop.',
   notes: { 0: '▲２六飛はよくある引き場所ですが、今は角の斜めの道に入ります。', 1: '△２六角。４四から３五を通って、後手の角が飛車を取りました。' },
   notesEn: { 0: '▲2六飛 is a familiar retreat, but this time the rook steps onto a bishop’s diagonal.', 1: '△2六角 goes from 4d through 3e to take the rook.' },
@@ -333,7 +333,7 @@ const silverStays = {
       },
       asks: { 0: '相手の銀は角を取り返せる位置にいます。仕掛けを待って、右側から応援を呼ぶには？' },
       asksEn: { 0: 'Their silver could take your bishop back. Hold off for a moment. Which piece on your right could you bring closer?' },
-      comment: '４三に銀がいるときと、３二に残ったとき。角を取った後の３三を想像してみましょう。',
+      comment: '４三に銀がいるときと、３二に残ったとき。角を取った後の３三を想像してください。',
       commentEn: 'Picture the piece on 3c after a bishop trade. The answer changes depending on whether their silver moved or stayed put.',
     },
     {
@@ -384,7 +384,7 @@ export default {
   goalLabel: '飛車の引き場所まで確かめる',
   ideas: [
     {
-      ja: '５筋の歩はそのままにして、右の桂を先に使います。桂が届くマスで歩をぶつけたら、桂で取り返す前に相手の飛車の通り道を見ましょう。',
+      ja: '５筋の歩はそのままにして、右の桂を先に使います。桂が届くマスで歩をぶつけたら、桂で取り返す前に相手の飛車の通り道を見てください。',
       en: 'Leave the center pawn at home. Bring out the right knight and push a pawn where the knight can reach it. Before jumping again, look along their rook’s file.',
     },
     {
@@ -392,7 +392,7 @@ export default {
       en: 'A silver can step diagonally but cannot step sideways. Before you open the diagonal, check whether their silver could take your bishop back.',
     },
     {
-      ja: '飛車を出す前に、相手の角がどこを見ているか確かめましょう。角を別の場所に誘えば、飛車を取られずに歩を取り返せます。',
+      ja: '飛車を出す前に、相手の角がどこを見ているか確かめてください。角を別の場所に誘えば、飛車を取られずに歩を取り返せます。',
       en: 'Trace their bishop’s diagonal before bringing out your rook. Draw the bishop away and the rook can take a pawn without being taken in return.',
     },
     {
@@ -410,7 +410,7 @@ export default {
       1: '△３四歩で角の前が開きました。今は７七の歩が先手の角を隠しています。',
       2: '▲７六歩で二枚の角が向かい合いました。間に駒がなければ、どちらからでも交換できます。',
       3: '△４四歩が角の間に入りました。後手は今のところ角を交換せずに駒を組みます。',
-      4: '▲２五歩。もう一つ突けば歩がぶつかります。後手がどう守るかを見ましょう。',
+      4: '▲２五歩。もう一つ突けば歩がぶつかります。後手がどう守るかを見てください。',
       5: '△３三角が２四を守ります。今、歩を交換して飛車で取り返すと、角に飛車を取られます。',
       6: '▲４八銀で右の桂が跳ぶ先の３七を支えます。５七の歩は動かさずにおきます。',
       7: '△４二飛で四間飛車です。二枚の角の間にある４四の歩を飛車が支えます。',
@@ -424,7 +424,7 @@ export default {
       15: '△８二玉。後手玉は、飛車がいた場所まで移りました。',
       16: '▲３七桂は４五と２五を見ています。５筋の歩を残したまま桂を急ぐのが、へなちょこ急戦の特徴です。',
       17: '△７二銀が８二の玉に寄り添い、美濃囲いになりました。',
-      18: '▲４六歩。あと一つ突くと角道を止めている歩にぶつかります。後手の左銀の動きを見ましょう。',
+      18: '▲４六歩。あと一つ突くと角道を止めている歩にぶつかります。後手の左銀の動きを見てください。',
     },
     notesEn: {
       0: '▲2六歩 starts clearing a path for the rook.',
@@ -452,7 +452,7 @@ export default {
       4: '角の道が閉じました。飛車の前で、あと一歩でぶつかる形にできますか？',
       8: '戦いは盤の右側になりそうです。玉をどちらへ逃がしておきますか？',
       14: '真ん中の歩は残したまま、右桂が中央へ向かう足場を空けてください。',
-      16: '今空けたマスに、後ろへ戻れない駒を進めましょう。',
+      16: '今空けたマスに、後ろへ戻れない駒を進めてください。',
       18: '相手の角道を止めている歩に、どの歩を近づけますか？',
     },
     asksEn: {
