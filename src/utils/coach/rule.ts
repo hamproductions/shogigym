@@ -21,7 +21,7 @@ const VAGUE: Rule[] = [...GENERAL, 'other']
 
 export const ruleOf = ({ sfen, usi, review, tag }: Moment): Rule => RULES[problemKind(sfen, usi, review)] ?? (GENERAL.includes(tag) ? tag : 'other')
 
-export const ruleLesson = (rule: Rule) => (rule === 'missed' ? LESSONS.hangs[0] : LESSONS[rule][0])
+export const ruleLesson = (rule: Rule) => (rule === 'missed' ? 'basics-value' : LESSONS[rule][0])
 
 export type GameLesson = Moment & { rule: Rule }
 
