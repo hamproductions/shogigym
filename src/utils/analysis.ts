@@ -381,17 +381,18 @@ export async function reviewMove(
   opts: { inBook?: boolean; movetime?: number; previousLoss?: number; idle?: boolean; signal?: AbortSignal; verifyCheck?: boolean } = {},
 ): Promise<MoveReview> {
   const movetime = opts.movetime ?? 300
-  const before = await analyze(usiPosition(sfen), { multipv: 3, movetime, idle: opts.idle, signal: opts.signal })
+  const search = { multipv: 3, movetime, idle: opts.idle, signal: opts.signal, exactScores: opts.verifyCheck }
+  const before = await analyze(usiPosition(sfen), search)
   const position = positionOf(sfen)
   const move = position.createMoveByUSI(usi)
   if (!move || !position.doMove(move)) throw new Error(`illegal ${usi}`)
   const known = before.candidates.find((c) => c.move === usi && c.pv.length > 1)
   const after: Analysis = known
     ? { bestmove: known.pv[1], candidates: [{ ...known, move: known.pv[1], pv: known.pv.slice(1), score: negate(known.score) }] }
-    : await analyze(usiPosition(position.sfen), { multipv: 3, movetime, idle: opts.idle, signal: opts.signal })
+    : await analyze(usiPosition(position.sfen), search)
   const grade = (result: Analysis) => classify({ sfen, usi, before, after: result, inBook: opts.inBook ?? false, previousLoss: opts.previousLoss })
   const review = grade(after)
   if (!opts.verifyCheck || !position.checked || review.loss > 0.05 || !givesAway(sfen, review)) return review
-  const reply = await analyze(usiPosition(position.sfen), { multipv: 1, movetime: movetime * 2, maxDepth: 18, idle: opts.idle, signal: opts.signal })
+  const reply = await analyze(usiPosition(position.sfen), { ...search, multipv: 1, movetime: movetime * 2, maxDepth: 18 })
   return reply.candidates.length ? grade(reply) : review
 }

@@ -16,9 +16,10 @@ export type Analysis = {
   candidates: Candidate[]
 }
 
-export function parseInfo(line: string): Candidate | null {
+export function parseInfo(line: string, exactScores = false): Candidate | null {
   const tokens = line.split(' ')
-  if (tokens[0] !== 'info' || !tokens.includes('pv') || tokens.includes('lowerbound') || tokens.includes('upperbound')) return null
+  if (tokens[0] !== 'info' || !tokens.includes('pv')) return null
+  if (exactScores && (tokens.includes('lowerbound') || tokens.includes('upperbound'))) return null
   const at = (key: string) => tokens[tokens.indexOf(key) + 1]
   const kind = at('score')
   const value = Number(tokens[tokens.indexOf('score') + 2])
@@ -30,6 +31,11 @@ export function parseInfo(line: string): Candidate | null {
     pv,
     depth: Number(at('depth')),
   }
+}
+
+export function finishedSearch({ candidates, bestmove }: Analysis, depth: number, spent: number, movetime: number) {
+  const first = candidates[0]
+  return !!first && first.move === bestmove && spent > 0 && spent < movetime && (first.depth >= depth || 'mate' in first.score)
 }
 
 export function scoreToCp(score: Score): number {
