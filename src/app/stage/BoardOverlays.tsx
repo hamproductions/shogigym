@@ -75,6 +75,17 @@ export function PromotionPicker({
       transform="translate(-50%, -50%)"
       style={spot ? { ...spot, transform: 'none' } : undefined}
       display="flex"
+      w="max-content"
+      maxW="calc(100% - 16px)"
+      maxH="calc(100% - 16px)"
+      overflowY="auto"
+      _compact={{
+        p: '8px',
+        gap: '6px',
+        flexWrap: 'wrap',
+        '& > button': { flex: '1 1 max(82px, 4.15rem)', minW: '44px', p: '6px 4px', whiteSpace: 'normal', overflowWrap: 'anywhere' },
+        '& > button:last-child': { justifyContent: 'center', alignContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: '4px' },
+      }}
       gap="2.5"
       p="3"
       borderRadius="lg"

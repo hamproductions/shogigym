@@ -85,7 +85,7 @@ export function useSpar(
   const [furigomaBanner, setFurigomaBanner] = useState<string | null>(null)
   const [config, setConfig] = useState<SparConfig>(gameFromSettings)
   const { origin } = config
-  const { small, ownRules, winner, taken } = useSmallGame(session, origin)
+  const { small, ownRules, winner, taken, take } = useSmallGame(session, origin)
   const aiEnded = small && small.kind !== 'battle' ? winner && (winner === userSide ? 'resign' : 'declare') : aiStopped
   const [coachHidden, setCoachHidden] = useState(false)
   const [drawn, setDrawn] = useState(false)
@@ -262,6 +262,7 @@ export function useSpar(
     rival: rivalOf(config),
     smallWinner: winner,
     taken,
+    take,
     playOut,
     playSmall,
     retryFrom,

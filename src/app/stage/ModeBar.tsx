@@ -11,6 +11,7 @@ import { LessonControls, ReviewControls, TesujiControls, TsumeControls } from '.
 import type { Drill } from '@/app/modes/drill/useDrill'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
+import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
 import { STRENGTH, TIME_CONTROLS, setSettings, useSettings } from '@/appearance/settings'
 import { MODES, isGameMode, type LessonMode, type Mode } from '@/app/types'
 import { BarButton, ControlIcon, ControlLabel, Controls, Evaluation, HelpToggle, ModeBarHeader, PhoneBack, TakeBack, Tools, barIcon } from './mode-bar.styles'
@@ -87,10 +88,12 @@ export function ModeBar({
   const settings = useSettings()
   const engine = useEngineStatus()
   const ja = settings.lang === 'ja'
-  const { mode, course, lastMove, prevSfen, plyBase, preview, cursor, toMove, game, flipped, atEnd, sfen } = useSession()
+  const { mode, course, lastMove, prevSfen, plyBase, preview, cursor, toMove, game, flipped, atEnd, sfen, smallReview } = useSession()
+  const practice = smallReview?.active
+  const unjudged = mode === 'spar' ? spar.unjudged : mode === 'analyze' && hasOwnRules(game.start)
   const selectedEngine = (mode === 'spar' || mode === 'view' ? settings.enginePlaying : settings.engineAnalysis) ?? settings.engine
   const matchingEngine = engine.kind === selectedEngine
-  const loading = matchingEngine && engine.loading && mode !== 'lesson'
+  const loading = matchingEngine && engine.loading && mode !== 'lesson' && !unjudged
   const helpOn = mode === 'spar' ? spar.assist : settings.assist
   const firstSteps = mode === 'lesson' && !!course && isBeginnerUnit(course)
   const seal = !ja ? (
@@ -117,23 +120,25 @@ export function ModeBar({
       {tabs && <SectionTabs onMode={onMode} />}
       <ModeBarHeading
         seal={seal}
-        title={title}
+        title={practice ? (smallReview.prompt?.success ? t('cards.right') : smallReview.label) : title}
         instruction={
-          trouble
-            ? trouble.text
-            : loading
-              ? t('engine.loadingEngine')
-              : inPanel && (mode === 'lesson' || (mode === 'tesuji' && !panelHidden) || mode === 'tsume' || recalling)
-                ? ''
-                : instruction
+          practice
+            ? ''
+            : trouble
+              ? trouble.text
+              : loading
+                ? t('engine.loadingEngine')
+                : inPanel && (mode === 'lesson' || (mode === 'tesuji' && !panelHidden) || mode === 'tsume' || recalling)
+                  ? ''
+                  : instruction
         }
         note={trouble || loading ? undefined : training?.steps}
         whole={!!trouble || !!spar.repeated || (mode === 'tesuji' && panelHidden)}
         busy={loading}
         ply={ply}
         lastMove={lastMove && prevSfen && !firstSteps ? moveText(prevSfen, lastMove) : undefined}
-        turn={toMove}
-        turnWords={mode === 'spar' ? spar.turnWords() : mode === 'view' && !lastMove ? { text: ply, bright: false } : null}
+        turn={practice && preview ? null : toMove}
+        turnWords={mode === 'spar' && !practice ? spar.turnWords() : mode === 'view' && !lastMove ? { text: ply, bright: false } : null}
         tabsBeside={tabs && (mode === 'view' || (mode === 'spar' && !game.moves.length))}
         aim={mode === 'analyze' || (mode === 'spar' && !!spar.origin)}
         flipped={flipped}
@@ -183,7 +188,7 @@ export function ModeBar({
               </BarButton>
             </>
           )}
-          {(isGameMode(mode) || mode === 'view') && !(mode === 'spar' && spar.unjudged) && (
+          {(isGameMode(mode) || mode === 'view') && !unjudged && (
             <HelpToggle
               size="sm"
               variant="ghost"
@@ -221,7 +226,7 @@ export function ModeBar({
               </BarButton>
             </>
           )}
-          {mode === 'spar' && game.moves.length > 0 && spar.over && (!atEnd || !!preview || spar.endHidden === sfen) && (
+          {mode === 'spar' && game.moves.length > 0 && spar.over && !practice && (!atEnd || !!preview || spar.endHidden === sfen) && (
             <BarButton size="sm" variant="primary" _compact={{ order: '2', w: 'auto', px: '3' }} onClick={spar.showEnd} title={t('playing.resultHelp')}>
               {t('playing.result')}
             </BarButton>

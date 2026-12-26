@@ -10,6 +10,7 @@ import { SessionContext } from '@/app/hooks/session'
 import { useAnnouncements } from '@/app/hooks/useAnnouncements'
 import { usePageTitle } from '@/app/hooks/usePageTitle'
 import { MoveStatus } from '@/features/board-keys/MoveStatus'
+import { ReviewPrompt } from '@/features/small-games/ReviewPrompt'
 import { BoardPad } from '@/app/modes/lesson/tasks/BoardPad'
 import { useAutoplay } from '@/app/hooks/useAutoplay'
 import { useBoardDecor } from '@/app/hooks/useBoardDecor'
@@ -99,6 +100,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(
     session,
     (mode === 'spar' && (spar.ownRules || (!spar.over && !spar.assist))) ||
+      (mode === 'analyze' && modes.analyze.ownRules) ||
       ((mode === 'lesson' || mode === 'drill') && !!course?.setupId.startsWith('lesson-rules-')),
   )
   const flow = useFlowLanes(session, evaluation.analysis)
@@ -118,7 +120,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       session.play(usi)
       return
     }
-    if (recall.commit(usi) || mateRound.commit(usi)) return
+    if (board.smallReview?.commit(usi) || recall.commit(usi) || mateRound.commit(usi)) return
     if (mode === 'tesuji' && tesuji.drill) return tesuji.commit(usi)
     if (mode === 'tsume' && tsume.tsume) return tsume.commit(usi)
     if (lesson.commit(usi) || drill.commit(usi) || reviewFlow.commit(usi)) return
@@ -141,15 +143,19 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     showBest: evaluation.showBest && !lesson.questionOpen && !(mode === 'analyze' && tab === 'report'),
     tab,
     spoilerFree,
+    reviewPrompt: board.smallReview?.prompt?.text,
     nameless: drill.which.secret,
-    modeArrows: recall.active
-      ? recall.arrows
-      : [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...mateRound.arrows, ...reviewFlow.arrows],
-    review: coach.review,
+    sparOver: spar.over,
+    modeArrows: board.smallReview?.active
+      ? board.smallReview.arrows
+      : recall.active
+        ? recall.arrows
+        : [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...mateRound.arrows, ...reviewFlow.arrows],
+    review: board.smallReview?.active ? null : coach.review,
     reviewAt: coach.reviewAt,
-    reply: opponent.reply,
-    upcoming,
-    hoverLane: flow.hoverLane,
+    reply: board.smallReview?.active ? null : opponent.reply,
+    upcoming: board.smallReview?.active ? undefined : upcoming,
+    hoverLane: board.smallReview?.active ? null : flow.hoverLane,
     showControl: view.showControl,
     showEscape: tsume.showEscape,
     level: levels.level,
@@ -158,7 +164,14 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     tesujiNote,
     bookLast,
   })
-  const input = useBoardInput(board, { mistakes, commit, lessonMode: lesson.lessonMode, halted: spar.halted, counting: view.showControl, setNudge })
+  const input = useBoardInput(board, {
+    mistakes,
+    commit,
+    lessonMode: lesson.lessonMode,
+    halted: spar.halted && !board.smallReview?.active,
+    counting: view.showControl,
+    setNudge,
+  })
 
   useEffect(() => {
     if (mode !== 'view' || game.moves.length !== 0) return
@@ -181,7 +194,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const troubleInPanel = layout.compact && layout.drawer ? trouble : null
   const phoneTask = phoneTaskOf({ session, modes, trouble, strip, games: gamesPlace.count, picking, instruction, setTab, t })
   const toldHere = isGameMode(mode) || mode === 'view' || mode === 'drill' || (layout.compact && !layout.drawer)
-  const autoplayAllowed = isGameMode(mode) || !!preview
+  const autoplayAllowed = !board.smallReview?.active && (isGameMode(mode) || !!preview)
   useGameEnd({ session, modes, pendingFurigoma, watchSetup })
   const evalOn = board.ai && board.assist && (isGameMode(mode) || mode === 'view' || (mode === 'lesson' && !!course && lesson.lessonMode === 'study'))
   const steadyRate = useSteadyRate(evalOn && evaluation.evalSente ? evaluation.senteRate : null)
@@ -238,8 +251,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const readingReport = layout.compact && layout.drawer && mode === 'analyze' && (tab === 'report' || tab === 'coach') && !preview
   const toldInPanel =
     mistakes.previewing && (mode === 'lesson' || drill.correction) && tab === 'coach' && (layout.compact ? layout.drawer : !layout.panelHidden)
-  const banners = !toldInPanel && !reviewFlow.busy && !readingReport && !tsume.watching && (
-    <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} plainDrill={!!drill.correction} />
+  const banners = board.smallReview?.prompt ? (
+    <ReviewPrompt prompt={board.smallReview.prompt} />
+  ) : (
+    !toldInPanel &&
+    !reviewFlow.busy &&
+    !readingReport &&
+    !tsume.watching && <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} plainDrill={!!drill.correction} />
   )
   const { helpCard, hints, controlKey, hintsInPanel, keyInPanel, hintInStrip, hintWaits, answerStrip } = useHints({
     session,
@@ -318,7 +336,11 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           onGuide={levels.openGuide}
           snapshotName={`${SNAPSHOT_NAME}-${mode}-${cursor}`}
         />
-        <Stage className="app-stage" data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}>
+        <Stage
+          className="app-stage"
+          data-small-review={board.smallReview?.active || undefined}
+          data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
+        >
           {layout.compact && bar}
           {!layout.compact && !barInPanel && (
             <StageTools className="app-stage-tools">
@@ -330,10 +352,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             hints={(!keyInPanel && !layout.compact && controlKey) || (!hintsInPanel && !hintInStrip && hints)}
             stripHint={answerStrip || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)}
             stuck={!!trouble}
-            corner={layout.compact && !layout.drawer && levels.level === 'new' && <ThinkButton run={thinking} place="board" />}
+            corner={layout.compact && !layout.drawer && !board.smallReview?.active && levels.level === 'new' && <ThinkButton run={thinking} place="board" />}
             hideCoordinates={
               (mode === 'spar' && atEnd && !spar.over && !spar.assist && !spar.ownRules && levels.level !== 'new') ||
-              (spoilerFree && mode !== 'tsume' && mode !== 'tesuji' && mode !== 'drill')
+              (spoilerFree && !board.smallReview?.active && mode !== 'tsume' && mode !== 'tesuji' && mode !== 'drill')
             }
             toss={three ? toss : null}
             tossEnd={tossEnd}

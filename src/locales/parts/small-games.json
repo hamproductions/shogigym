@@ -35,7 +35,62 @@
         "tally_other": "{{name}}：{{goal}}枚のうち{{count}}枚"
       },
       "invite": "数分で遊べる、小さな将棋もあります。",
-      "choose": "選ぶ"
+      "choose": "選ぶ",
+      "review": {
+        "choice": "{{ply}}手目を指し直す",
+        "yourWin": "勝ちを決めた手を探す",
+        "theirWin": "相手の決め手を探す",
+        "again": "もう一度",
+        "leave": "結果に戻る",
+        "back": "棋譜に戻る",
+        "show": "一例を見る",
+        "hide": "隠す",
+        "help": "何に気をつける？",
+        "tips": {
+          "race": "次に成れる歩がないか、お互いの歩を見ましょう。敵陣に歩を打っても、動かすまでは成れません。",
+          "take": "取った駒は、盤に打っても枚数に入ります。指す前に、相手が次に取れる駒がないか見てみましょう。"
+        },
+        "finish": {
+          "race": "歩を進めて成りましょう。",
+          "take": "あと一枚で勝ちです。どの駒が取れますか？"
+        },
+        "protect": {
+          "race": "次の一手で相手の歩が成るのを防ぎましょう。",
+          "take": "相手はあと{{count}}枚で勝ちです。次の一手で駒を取られないようにしましょう。"
+        },
+        "opponent": {
+          "race": "相手の番です。どの歩が成れますか？",
+          "take": "相手の番です。どの駒を取れば勝ちですか？"
+        },
+        "miss": {
+          "race": "歩を成ると勝ちです。",
+          "take": "今すぐ取れる駒があります。"
+        },
+        "reply": {
+          "race": "相手の歩が{{square}}で成れます。",
+          "take": "相手の{{piece}}が{{square}}の{{target}}を取れます。"
+        },
+        "safe": {
+          "race": "相手は次の一手では歩を成れません。",
+          "take": "これなら次に相手が取れる駒はありません。",
+          "took": "相手の{{target}}を取りました。次に取られる駒もありません。"
+        },
+        "mate": "相手の{{square}}の{{piece}}で詰みます。",
+        "won": {
+          "mate": "相手が指せる手がなくなりました。勝ちです。",
+          "race": "{{square}}で歩を成って勝ちです。",
+          "take": "{{square}}の{{target}}を取って勝ちです。"
+        },
+        "lost": {
+          "mate": "これでこちらは指せる手がなくなります。相手の勝ちです。",
+          "race": "相手が先に{{square}}で歩を成りました。",
+          "take": "相手は{{square}}の{{target}}を取って{{take}}枚目です。"
+        },
+        "reason": {
+          "won": "{{piece}}で{{square}}の{{target}}を取りました。",
+          "lost": "相手の{{piece}}に{{square}}の{{target}}を取られ、{{take}}枚目になりました。"
+        }
+      }
     }
   },
   "en": {
@@ -84,7 +139,63 @@
         "tally_other": "{{name}}: {{count}} of {{goal}} pieces"
       },
       "invite": "There are small games too. Each takes a few minutes.",
-      "choose": "Choose"
+      "choose": "Choose",
+      "review": {
+        "choice": "Try move {{ply}}",
+        "yourWin": "Find your winning move",
+        "theirWin": "Find their winning move",
+        "again": "Retry",
+        "leave": "Back to result",
+        "back": "Back to game",
+        "show": "Show one",
+        "hide": "Hide",
+        "help": "What should I watch for?",
+        "tips": {
+          "race": "Can either side promote next? Look for pawns in or one step from the far three rows. A pawn dropped there can promote when it moves.",
+          "take": "Count captures, even if the piece went straight back onto the board. Before moving, look for a piece they can take next."
+        },
+        "finish": {
+          "race": "Promote a pawn to win the race.",
+          "take": "One more capture wins. Which piece can you take?"
+        },
+        "protect": {
+          "race": "Stop them promoting on their next move.",
+          "take_one": "One more capture wins for them. Can you stop it?",
+          "take_other": "They need {{count}} more captures. Leave them none next turn."
+        },
+        "opponent": {
+          "race": "Play their turn. Which pawn can they promote?",
+          "take": "Play their turn. Find the winning capture."
+        },
+        "miss": {
+          "race": "A pawn has to flip to win the race.",
+          "take": "Can you take a piece this turn?"
+        },
+        "reply": {
+          "race": "Their pawn can promote on {{square}}.",
+          "take": "Their {{piece}} can take your {{target}} on {{square}}."
+        },
+        "safe": {
+          "race": "They can’t promote on their next move.",
+          "take": "They have no capture next turn.",
+          "took": "You took their {{target}}. They can’t take a piece back."
+        },
+        "mate": "They can mate with the {{piece}} on {{square}}.",
+        "won": {
+          "mate": "That ends the game. They have no legal move.",
+          "race": "Your pawn promotes on {{square}}. You win.",
+          "take": "You take their {{target}} on {{square}} and win."
+        },
+        "lost": {
+          "mate": "That leaves you no legal move. They win.",
+          "race": "Their pawn promotes on {{square}} first.",
+          "take": "They take your {{target}} on {{square}} to reach {{take}}."
+        },
+        "reason": {
+          "won": "Your {{piece}} took their {{target}} on {{square}}.",
+          "lost": "Their {{piece}} took your {{target}} on {{square}}. That made {{take}} captures."
+        }
+      }
     }
   }
 }

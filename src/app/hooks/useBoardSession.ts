@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { InitialPositionSFEN, Square, type Color, type Move, type PieceType } from 'tsshogi'
 import { useEngineSupported } from '@/utils/engine'
+import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
 import type { Course } from '@/utils/model'
 import { applyUsi, colorSide, engineReady, hasLegalMove, positionOf, type Side } from '@/utils/shogi'
 import { courseNodes } from '@/utils/book'
@@ -127,7 +128,7 @@ export function useBoardSession() {
   const opponentMoving = mode === 'spar' && !preview && atEnd && landing === liveSfen && toMove === userSide
   const gameOver = !preview && !hasLegalMove(position)
   const supported = useEngineSupported()
-  const ai = supported && !course?.noEngine && engineReady(sfen)
+  const ai = supported && !course?.noEngine && !(isGameMode(mode) && hasOwnRules(game.start)) && engineReady(sfen)
   const assist = settings.assist || (!isGameMode(mode) && mode !== 'view')
   const onVariation = (isGameMode(mode) || mode === 'view') && cursor > 0 && !isMainLine(tree, game.moves.slice(0, cursor))
 
@@ -211,7 +212,7 @@ export function useBoardSession() {
     setPlaying(true)
   }
   const keepPreview = () => {
-    if (!preview) return
+    if (!preview || preview.practice) return
     const kept = preview.moves.slice(0, preview.step)
     setGame((g) => ({ ...g, detectionResult: undefined, moves: [...g.moves.slice(0, preview.base), ...kept] }))
     setCursor(preview.base + kept.length)
@@ -232,10 +233,12 @@ export function useBoardSession() {
     canForward: preview ? preview.step < preview.moves.length : !atEnd,
     first: () => {
       if (mode === 'view') setPlaying(false)
+      if (preview?.practice) return exitPreview()
       return preview ? setPreview({ ...preview, step: 0 }) : setCursor(0)
     },
     back: () => {
       if (mode === 'view') setPlaying(false)
+      if (preview?.practice) return exitPreview()
       return preview ? setPreview({ ...preview, step: Math.max(0, preview.step - 1) }) : setCursor((c) => Math.max(0, c - 1))
     },
     forward: () => {

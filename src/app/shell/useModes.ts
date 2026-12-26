@@ -9,6 +9,7 @@ import { useModeSlots, useModeSwitch } from '@/app/hooks/useModeSwitch'
 import { useMoveReview } from '@/app/hooks/useMoveReview'
 import { useInsights } from '@/app/hooks/useInsights'
 import { useOpponent } from '@/app/hooks/useOpponent'
+import { useSmallReview } from '@/features/small-games/useSmallReview'
 import { usePersistedSession } from '@/app/hooks/usePersistedSession'
 import { useAutoRate } from '@/app/hooks/useAutoRate'
 import { useKifuDrop } from '@/app/hooks/useKifuDrop'
@@ -136,11 +137,22 @@ export function useModes({
     lessonMode: lesson.lessonMode,
     halted: spar.halted,
     sparGame: spar.config,
+    small: spar.ownRules ? spar.small : undefined,
+    taken: spar.taken.theirs.length,
     pace: spar.pace,
     onAiEnd: spar.endByAi,
     hold: cameraOpen && cameraLive,
   })
-  const board = mode === 'spar' ? { ...session, assist: spar.assist } : mode === 'analyze' && analyze.ownRules ? { ...session, assist: false } : session
+  const result =
+    mode === 'spar' && spar.ownRules && spar.smallWinner ? spar.outcome : mode === 'analyze' && analyze.ownRules && analyze.own ? analyze.result : null
+  const smallReview = useSmallReview(session, result === 'won' || result === 'lost' ? result : null, layout.setDrawer)
+  const board = {
+    ...session,
+    assist: mode === 'spar' ? spar.assist : !(mode === 'analyze' && analyze.ownRules) && session.assist,
+    userTurn: !!smallReview?.active || session.userTurn,
+    nav: smallReview?.active ? { ...session.nav, canBack: !!session.preview, canForward: false } : session.nav,
+    smallReview,
+  }
   const insights = useInsights(session, board.assist)
   const reviewFlow = useReview(session, {
     reviewed: analyze.reviewed,
@@ -163,11 +175,12 @@ export function useModes({
     userSide,
     onScore: evaluation.recordEval,
   })
-  const { enterMode, resume } = useModeSwitch(slots, { session, lesson, drill, tsume, tesuji, recall, spar, analyze, mistakes, layout, setTab })
+  const savedSession = smallReview?.active ? { ...session, cursor: smallReview.previous } : session
+  const { enterMode, resume } = useModeSwitch(slots, { session: savedSession, lesson, drill, tsume, tesuji, recall, spar, analyze, mistakes, layout, setTab })
   const learn = useSheetLinks({ mode, course, enterMode, lesson, tesuji, tsume, recall })
   useMateRoundCall(() => enterMode('tsume', undefined, mateRound.start))
   const restored = usePersistedSession({
-    session,
+    session: savedSession,
     lesson,
     tsume,
     mateRound,

@@ -85,7 +85,10 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
     const el = wrapRef.current
     if (!el) return
     setBox({ w: el.clientWidth || 1, h: el.clientHeight || 1 })
-    const observer = new ResizeObserver(([entry]) => setBox({ w: entry.contentRect.width, h: entry.contentRect.height }))
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (width && height) setBox({ w: width, h: height })
+    })
     observer.observe(el)
     return () => observer.disconnect()
   }, [])

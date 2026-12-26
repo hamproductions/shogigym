@@ -31,13 +31,13 @@ export function sparInstruction(state: State) {
   const { t } = i18n
   const { session, small, smallWinner, aiEnded, resigned, flagged, repeated } = state
   const { position, atEnd, opponentMoving, userTurn, userSide } = session
+  if (!atEnd) return t('playing.looking')
   if (small && smallWinner) return t(`smallGames.${smallWinner === userSide ? 'won' : 'lost'}.${small.kind}`, { take: small.take })
   if (aiEnded) return t(aiEnded === 'resign' ? 'app.aiResignedYouWin' : 'app.aiDeclaredWin')
   if (resigned) return t('app.youResignedReviewTheGame')
   if (flagged) return t(flagged === userSide ? 'app.youFlagged' : 'app.aiFlagged', { winner: t(flagged === 'sente' ? 'common.gote' : 'common.sente') })
   if (repeated && atEnd) return t(`robust.repetition.${repeated}`)
   if (position.checked && !hasLegalMove(position)) return t('app.checkmateTheGameIsOver')
-  if (!atEnd) return t('playing.looking')
   return opponentMoving || !userTurn ? t('app.theAiIsThinking') : yourMove(state)
 }
 

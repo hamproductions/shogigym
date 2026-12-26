@@ -11,9 +11,9 @@ type AdviceInput = { session: BoardSession; modes: AppModes; pendingFurigoma: bo
 export function useAdvice({ session, modes, pendingFurigoma }: AdviceInput) {
   const { mode, game } = session
   const { board, evaluation, insights, recall, lesson, drill, tsume, tesuji, reviewFlow, spar } = modes
-  const spoilerFree = recall.active
-    ? recall.hidesAnswer
-    : lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer || reviewFlow.hidesAnswer
+  const spoilerFree =
+    board.smallReview?.active ||
+    (recall.active ? recall.hidesAnswer : lesson.hidesAnswer || drill.hidesAnswer || tsume.hidesAnswer || tesuji.hidesAnswer || reviewFlow.hidesAnswer)
   const candidateMoves = useCandidateMoves(
     board,
     evaluation.analysis,
@@ -31,7 +31,7 @@ export function useAdvice({ session, modes, pendingFurigoma }: AdviceInput) {
   const thinking = useThinking(session, !spar.over && !spar.halted && !spar.small && !pendingFurigoma)
   const human = playsLikeHuman(spar.config.opponent)
   const trouble = useAiTrouble({
-    needed: mode === 'view' || (mode === 'spar' && !spar.over && !human) || (mode === 'analyze' && game.moves.length > 0),
+    needed: mode === 'view' || (mode === 'spar' && !spar.over && !human) || (mode === 'analyze' && !modes.analyze.ownRules && game.moves.length > 0),
     waiting: mode === 'spar' && spar.aiThinking,
     easier: mode === 'spar' ? () => spar.setConfig((config) => ({ ...config, opponent: 'learner' })) : undefined,
   })

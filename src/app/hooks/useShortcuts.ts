@@ -4,11 +4,12 @@ import { lookHome } from '@/utils/events'
 import type { View } from './useView'
 import { getSettings, setSettings } from '@/appearance/settings'
 import { focusBoard } from '@/features/board-keys/BoardKeys'
+import type { SmallReview } from '@/features/small-games/useSmallReview'
 
 const TYPING = 'input, textarea, select, [contenteditable="true"], [role="combobox"], [role="listbox"], [role="menu"]'
 
 type Shortcuts = {
-  session: BoardSession
+  session: BoardSession & { smallReview: SmallReview }
   view: View
   palette: boolean
   togglePalette: () => void
@@ -74,10 +75,14 @@ export function useShortcuts({
         if (event.key === 'ArrowRight') nav.forward()
         else if (event.key === 'ArrowLeft') nav.back()
         else if (event.key === 'Escape') exitPreview()
-        else if (event.key === ' ') {
+        else if (event.key === ' ' && autoplayAllowed) {
           event.preventDefault()
           setPlaying((v) => !v)
         }
+        return
+      }
+      if (session.smallReview?.active && ['ArrowLeft', 'ArrowRight', 'Home', 'End', ' '].includes(event.key)) {
+        event.preventDefault()
         return
       }
       if (event.key === 'ArrowRight' && replyMove) {

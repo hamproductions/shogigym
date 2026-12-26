@@ -91,7 +91,7 @@ export function PhoneTask({ task: { text, action, run, quiet = false } }: { task
       <Marks>{text}</Marks>
     </styled.span>
   )
-  if (!quiet)
+  if (!quiet && run)
     return (
       <Strip as="button" className="app-phone-task" onClick={run}>
         {words}
@@ -101,7 +101,7 @@ export function PhoneTask({ task: { text, action, run, quiet = false } }: { task
   return (
     <Strip className="app-phone-task">
       {words}
-      {action && (
+      {action && run && (
         <HelpButton type="button" onClick={run}>
           <Label quiet>{action} ›</Label>
         </HelpButton>

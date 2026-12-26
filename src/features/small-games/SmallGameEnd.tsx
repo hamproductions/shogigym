@@ -21,10 +21,11 @@ function endsLow({ position, gameOver, lastMove, flipped }: BoardSession) {
 }
 
 export function SmallGameEnd({ spar, smallGame, won }: { spar: Spar; smallGame: SmallGame; won: boolean }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const space = i18n.language === 'ja' ? '' : ' '
   const text = useText()
   const session = useSession()
-  const { sfen, game } = session
+  const { sfen, game, smallReview } = session
   const count = ownMoves(game.moves)
   const { best = count } = smallGameRecord(smallGame)
   const next = smallGameFollowing(smallGame)
@@ -39,6 +40,8 @@ export function SmallGameEnd({ spar, smallGame, won }: { spar: Spar; smallGame: 
       css={{ top: 'auto', bottom: '2', transform: 'translateX(-50%)', '&[data-high]': { top: '2', bottom: 'auto', _compact: { top: 'auto', bottom: '2' } } }}
       px="5"
       py="4"
+      maxH="calc(100% - 16px)"
+      overflowY="auto"
       _compact={{ px: '4', py: '3' }}
     >
       <Button
@@ -60,19 +63,25 @@ export function SmallGameEnd({ spar, smallGame, won }: { spar: Spar; smallGame: 
           {t(won ? `smallGames.won.${kind}` : 'smallGames.lost.title', { take })}
         </GameOverHeadline>
       </Flex>
-      <styled.p m="0" maxW="34ch" textWrap="balance">
+      <styled.p m="0" maxW="34ch" textWrap="balance" css={{ '&:lang(en)': { wordBreak: 'keep-all' } }}>
+        {smallReview && kind === 'take' && won && smallReview.summary + space}
         {won
           ? t(`smallGames.line.${wonLine(kind, possible, count)}`, { count, possible })
-          : t(`smallGames.lost.${spar.repeated ? 'repeated' : kind}`, { take })}
-        {won && best < count && ` ${t('smallGames.yourBest', { count: best })}`}
+          : (smallReview?.summary ?? t(`smallGames.lost.${spar.repeated ? 'repeated' : kind}`, { take }))}
+        {won && best < count && space + t('smallGames.yourBest', { count: best })}
       </styled.p>
       <Wrap gap="2" justify="center" mt="1">
+        {smallReview && (
+          <Button id={smallReview.triggerId} minH="11" variant={won ? 'secondary' : 'primary'} onClick={smallReview.begin}>
+            {smallReview.label}
+          </Button>
+        )}
         {lesson && (
           <Button minH="11" variant="primary" onClick={lesson.run}>
             {t(lesson.label)}
           </Button>
         )}
-        <Button minH="11" variant={won ? 'secondary' : 'primary'} onClick={spar.rematch}>
+        <Button minH="11" variant={won || smallReview ? 'secondary' : 'primary'} onClick={spar.rematch}>
           {t('smallGames.again')}
         </Button>
         {offersNext && (

@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
+import type { SmallReview } from '@/features/small-games/useSmallReview'
 import type { BoardSession } from './useBoardSession'
 
-export const SessionContext = createContext<BoardSession | null>(null)
+export const SessionContext = createContext<(BoardSession & { smallReview: SmallReview }) | null>(null)
 
 export function useSession() {
   const session = useContext(SessionContext)

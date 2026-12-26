@@ -47,6 +47,8 @@ export function phoneTaskOf({ session, modes, trouble, strip, games, picking, in
   const { mode } = session
   const { layout, levels, spar, tsume, drill, tesuji, recall, lesson, opponent } = modes
   const studyReply = lesson.waitingForReply ? opponent.reply : null
+  if (modes.board.smallReview?.active || (mode === 'spar' && spar.small && spar.over && session.atEnd && !session.preview && spar.endHidden !== session.sfen))
+    return null
   return (
     (layout.compact && !layout.drawer ? trouble : null) ??
     (layout.compact && !layout.drawer && games > 0

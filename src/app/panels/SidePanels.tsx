@@ -142,7 +142,7 @@ export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab
   const { mode, game, course, preview } = useSession()
   const ownRules = mode === 'spar' && model.spar.ownRules
   const reportable = isGameMode(mode) && game.moves.length > 0 && !ownRules
-  const engineless = ownRules || !!course?.noEngine
+  const engineless = ownRules || (mode === 'analyze' && model.analyze.ownRules) || !!course?.noEngine
   const ja = useSettings().lang === 'ja'
   const { compact, zones, twoPanels, setPanel } = layout
   const rightTab =

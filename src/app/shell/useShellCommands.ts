@@ -77,7 +77,7 @@ export function useShellCommands({
 
   const lineAhead = useLineAhead(session, lesson)
   useShortcuts({
-    session,
+    session: modes.board,
     view,
     palette,
     togglePalette: () => setPalette((v) => !v),

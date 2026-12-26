@@ -48,6 +48,8 @@ import { LessonPane } from '@/app/modes/lesson/LessonPane'
 import type { LearnActions } from '@/app/modes/lesson/LearnPage'
 import { SheetRecall } from '@/features/sheets/SheetRecall'
 import { StuckNow } from '@/features/sheets/StuckNow'
+import { GoalHelp } from '@/features/small-games/ReviewPrompt'
+import { smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
 import { MateRoundPane } from '@/features/is-it-mate/MateRoundPane'
 import type { MateRound } from '@/features/is-it-mate/useMateRound'
@@ -160,13 +162,18 @@ function EngineSection({ model }: { model: PanelModel }) {
 
 function CoachSection({ model }: { model: PanelModel }) {
   const { t } = useTranslation()
-  const { mode, game, cursor, assist, preview } = useSession()
+  const { mode, game, cursor, assist, preview, smallReview } = useSession()
   const { tesuji, recall, tsume, drill, spar, analyze, mistakes, evaluation, bookHere, onBack } = model
   const rivalGame = useRivalGame(spar)
   const lookUp = useLookUp()
   const small = mode === 'spar' && !!spar.small
   const coachFirst = useShortScreen()
-  const questions = (mode === 'spar' || (mode === 'analyze' && game.moves.length > 0)) && <StuckNow openId={lookUp.look?.sheet} onOpen={lookUp.toggle} />
+  const ownRules = (mode === 'spar' && spar.ownRules) || (mode === 'analyze' && analyze.ownRules)
+  const questions = ownRules ? (
+    <GoalHelp race={smallGameAt(game.start)?.kind === 'race'} />
+  ) : (
+    (mode === 'spar' || (mode === 'analyze' && game.moves.length > 0)) && <StuckNow openId={lookUp.look?.sheet} onOpen={lookUp.toggle} />
+  )
   const think = mode === 'spar' && !model.thinking.open && <ThinkButton run={model.thinking} />
   const job = rivalGame?.job && (
     <styled.div mb="3" px="4" role="status">
@@ -175,6 +182,14 @@ function CoachSection({ model }: { model: PanelModel }) {
   )
   return (
     <>
+      {mode === 'analyze' && smallReview && !smallReview.active && (
+        <>
+          <styled.p m="0 0 {spacing.2}">{smallReview.summary}</styled.p>
+          <Button id={smallReview.triggerId} variant="primary" minH="11" mb="2" onClick={smallReview.begin}>
+            {smallReview.label}
+          </Button>
+        </>
+      )}
       {!coachFirst && questions}
       {mode === 'tesuji' && recall.active && <SheetRecall recall={recall} onBack={model.onSheet} />}
       {mode === 'tesuji' && !recall.active && tesuji.drill && (
@@ -206,7 +221,7 @@ function CoachSection({ model }: { model: PanelModel }) {
         </>
       )}
       {mode === 'analyze' && analyze.gameNotes && <KifuNotes notes={analyze.gameNotes} moves={game.moves} ply={cursor} />}
-      {mode === 'analyze' && analyze.ownRules && <Muted>{t('myGames.ownRules.text')}</Muted>}
+      {mode === 'analyze' && analyze.ownRules && !smallReview && <Muted>{t('myGames.ownRules.text')}</Muted>}
       {(isGameMode(mode) || mode === 'view') && !assist && !(mode === 'spar' ? spar.unjudged : mode === 'analyze' && analyze.ownRules) && (
         <Muted>{t(mode === 'spar' ? 'app.coachAfterGame' : 'app.helpIsOffNoRatings')}</Muted>
       )}

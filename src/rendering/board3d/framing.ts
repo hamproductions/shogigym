@@ -36,6 +36,7 @@ export function standsFor(w: number, h: number, table: Table, empty = false): { 
   const narrow = w < NARROW
   const bare = framing('none', table, { narrow })
   const largest = unit(w, h, bare)
+  if (largest <= 0) return { stands: 'sides', depth: STRIP_MAX }
   const options = [
     { stands: 'sides' as const, depth: STRIP_MAX },
     { stands: 'columns' as const, depth: table.clampStrip((w / largest - bare.width) / 2 - STRIP_GAP) },

@@ -43,6 +43,8 @@ type DecorInput = {
   showBest: boolean
   tab: Tab
   spoilerFree: boolean
+  reviewPrompt?: string
+  sparOver: boolean
   /** The learner has to name the opening, so nothing on the board or the plates may. */
   nameless: boolean
   modeArrows: BoardArrow[]
@@ -112,10 +114,14 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   const reading =
     (mode === 'lesson' || mode === 'drill' || mode === 'spar') && !spoilerFree && !preview && sourceMarks?.at === sfen.split(' ')[0] ? sourceMarks : null
   const { message, hint } = input.coach
-  const speaking = input.speaks && assist && !preview ? message : null
+  const speaking = input.speaks && assist && !preview && !input.reviewPrompt ? message : null
   const threat = speaking && !hint?.arrow ? speaking.arrow : null
   const marks = speaking ? (hint?.marks ?? speaking.marks) : []
-  const mentions = speaking?.kind === 'idea' ? mentionedSquares(input.speaks === 'strip' ? stripText(speaking) : cardText(speaking)) : []
+  const mentions = input.reviewPrompt
+    ? mentionedSquares(input.reviewPrompt)
+    : speaking?.kind === 'idea'
+      ? mentionedSquares(input.speaks === 'strip' ? stripText(speaking) : cardText(speaking))
+      : []
   const heat = [
     ...marks.map(({ usi, tone }) => ({ square: Square.newByUSI(usi)!, ...TONES[tone] })),
     ...mentions.map((usi) => ({ square: Square.newByUSI(usi)!, color: mentionColor(mentions, usi)!, opacity: MENTION_OPACITY })),
@@ -186,7 +192,8 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
         ? t(reach && reach.yours + reach.theirs ? 'miss.reach' : 'miss.reachNone', { ...reach })
         : `${squareName(focusSquare)}: ☗ ${focusCell.s.length ? focusCell.s.map(pieceAt).join(' ') : t('app.none')} · ☖ ${focusCell.g.length ? focusCell.g.map(pieceAt).join(' ') : t('app.none')}${focusCell.s.length !== focusCell.g.length ? t('app.controlsIt', { value: focusCell.s.length > focusCell.g.length ? '☗' : '☖' }) : focusCell.s.length ? t('app.contested') : ''}`
       : null
-  const checkHelp = mode === 'spar' && !assist && position.checked && userTurn && atEnd && !gameOver && !preview ? t('app.checkYourKingIsAttacked') : null
+  const checkHelp =
+    mode === 'spar' && !input.sparOver && !assist && position.checked && userTurn && atEnd && !gameOver && !preview ? t('app.checkYourKingIsAttacked') : null
   const note =
     nudge ??
     (checking

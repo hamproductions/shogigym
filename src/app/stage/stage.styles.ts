@@ -15,6 +15,7 @@ export const Stage = styled('main', {
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
       gridRow: '1',
+      '&[data-small-review]': { overflowY: 'auto' },
       '--stage-gutter': '{spacing.1.5}',
       '.app-shell[data-drawer-open][data-panel-side]:not([data-fs]) > &': { gridColumn: '1', gridRow: '2' },
     },
@@ -75,6 +76,7 @@ export const BoardWrap = styled('div', {
       '--eval-bar-width': '20px',
       flexDirection: 'column',
       p: '0',
+      '.app-stage[data-small-review] &': { flex: '1 0 auto' },
       '.app-shell[data-drawer-open] &': { p: '0' },
     },
     _short: { '--eval-bar-width': '18px', p: '{spacing.1} var(--stage-gutter)' },
@@ -98,6 +100,7 @@ export const BoardScene = styled('div', {
     _compact: {
       '--band': '2.25rem',
       py: 'var(--band)',
+      '.app-stage[data-small-review] &': { contain: 'size', '--band': '2.5rem', minH: 'calc(min(72vw, 254px) + 2 * var(--band))' },
       borderRadius: '0',
       boxShadow: 'none',
       '.app-shell[data-drawer-open] &': { py: '0', '&:has([role=timer])': { pt: 'var(--band)' } },

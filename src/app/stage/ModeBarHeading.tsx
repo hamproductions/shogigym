@@ -30,7 +30,7 @@ export function ModeBarHeading({
   note?: ReactNode
   ply: string
   lastMove?: string
-  turn: 'sente' | 'gote'
+  turn: 'sente' | 'gote' | null
   turnWords?: TurnWords | null
   aim?: boolean
   flipped?: boolean
@@ -207,9 +207,13 @@ export function ModeBarHeading({
           _compact={{ display: 'block', visibility: turnWords ? 'hidden' : 'visible' }}
           _short={{ display: 'none' }}
         >
-          {before}
-          <SideMark side={turn} flipped={flipped} />
-          {after}
+          {turn && (
+            <>
+              {before}
+              <SideMark side={turn} flipped={flipped} />
+              {after}
+            </>
+          )}
         </styled.span>
       </styled.span>
     </styled.div>

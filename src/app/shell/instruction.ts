@@ -30,6 +30,7 @@ export function instructionOf({ session, modes, cameraOpen, cameraLive, t }: Ins
   const { mode, preview, game } = session
   const { lesson, drill, tesuji, tsume, spar, watch, analyze, recall, mateRound, layout, opponent } = modes
   const { mistake } = modes.mistakes
+  if (modes.board.smallReview?.prompt) return modes.board.smallReview.prompt.text
   if (lesson.checking) return t('app.checkingThatMove')
   if (preview && mistake)
     return mode === 'tesuji' && mistake.reason ? mistake.reason : mistakeIsBad(mistake) ? t('app.watchHowItGetsPunished') : t('app.watchWhatFollowsThenGo')

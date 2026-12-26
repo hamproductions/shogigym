@@ -17,6 +17,7 @@ import { Plate } from '@/app/panels/Plate'
 import { PlateRow } from '@/app/panels/panels.styles'
 import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
 import { TakenSlots } from '@/features/small-games/TakenTally'
+import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
 import { JobLine, JobStar } from '@/features/opponents/JobLine'
 import { openingName } from '@/features/opponents/openingName'
 import { useRivalGame, useRivalRecord } from '@/features/opponents/useRivalGame'
@@ -275,11 +276,21 @@ export function BoardStage({
         opening={mode === 'spar' && side !== userSide && game.start === InitialPositionSFEN.STANDARD ? openingName(spar.config.aiStrategy) : undefined}
         thinking={mode === 'spar' ? side !== userSide && spar.aiThinking && !stuck : undefined}
         brief={place === 'bottom' && !!corner}
-        plain={decor.nameless || (mode === 'lesson' && !!course && isBeginnerUnit(course)) || (mode === 'spar' && !!spar.small)}
+        plain={
+          decor.nameless ||
+          (mode === 'lesson' && !!course && isBeginnerUnit(course)) ||
+          (mode === 'spar' && !!spar.small) ||
+          (mode === 'analyze' && hasOwnRules(game.start))
+        }
       >
         {rivalGame && side === userSide && <JobStar game={rivalGame} />}
-        {mode === 'spar' && spar.small?.take && (
-          <TakenSlots name={who(side) ?? ''} marks={spar.taken[side === userSide ? 'yours' : 'theirs']} goal={spar.small.take} size={18} />
+        {isGameMode(mode) && spar.take && (
+          <TakenSlots
+            name={who(side) ?? t(side === 'sente' ? 'common.sente' : 'common.gote')}
+            marks={spar.taken[side === 'sente' ? 'yours' : 'theirs']}
+            goal={spar.take}
+            size={18}
+          />
         )}
       </Plate>
     )

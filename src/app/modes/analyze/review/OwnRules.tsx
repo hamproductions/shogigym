@@ -9,7 +9,8 @@ import { Card, Headline, Small, Told } from './review.styles'
 /** A small game that ends by its own rule. Marks for normal shogi would be wrong here. */
 export function OwnRules({ flow, games }: { flow: GameReviewFlow; games: AnalyzeGames }) {
   const { t, i18n } = useTranslation()
-  const small = smallGameAt(useSession().game.start)
+  const { game, smallReview } = useSession()
+  const small = smallGameAt(game.start)
   const lang = i18n.language === 'ja' ? 'ja' : 'en'
   return (
     <Card>
@@ -21,10 +22,19 @@ export function OwnRules({ flow, games }: { flow: GameReviewFlow; games: Analyze
           {small.about[lang]}
         </Told>
       )}
-      <Small mt="2">{t('myGames.ownRules.text')}</Small>
-      <Button variant="primary" minH="11" mt="3" onClick={() => flow.line.show(1)}>
-        {t('ideas.review.begin')}
-      </Button>
+      {!smallReview?.active && (
+        <>
+          <Small mt="2">{smallReview?.summary ?? t('myGames.ownRules.text')}</Small>
+          {smallReview && (
+            <Button id={smallReview.triggerId} variant="primary" minH="11" mt="3" mr="2" onClick={smallReview.begin}>
+              {smallReview.label}
+            </Button>
+          )}
+          <Button minH="11" mt="3" onClick={() => flow.line.show(1)}>
+            {t('ideas.review.begin')}
+          </Button>
+        </>
+      )}
     </Card>
   )
 }

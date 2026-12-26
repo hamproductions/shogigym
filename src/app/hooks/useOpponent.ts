@@ -11,6 +11,7 @@ import { within } from '@/utils/within'
 import { STRENGTH } from '@/appearance/settings'
 import { rivalOf } from '@/data/opponents'
 import { openingMove } from '@/features/opponents/openingMove'
+import { goalMove, type Objective } from '@/features/small-games/goal'
 import type { LessonMode } from '@/app/types'
 import type { SparConfig } from '@/app/modes/spar/game'
 import type { AiEnd } from '@/app/modes/spar/useSpar'
@@ -33,10 +34,21 @@ export function useOpponent(
     lessonMode,
     halted,
     sparGame,
+    small,
+    taken,
     pace,
     onAiEnd,
     hold = false,
-  }: { lessonMode: LessonMode; halted: boolean; sparGame: SparConfig; pace: Pace; onAiEnd: (end: AiEnd) => void; hold?: boolean },
+  }: {
+    lessonMode: LessonMode
+    halted: boolean
+    sparGame: SparConfig
+    small?: Objective
+    taken: number
+    pace: Pace
+    onAiEnd: (end: AiEnd) => void
+    hold?: boolean
+  },
 ) {
   const { epoch } = useEngineStatus()
   const { mode, course, nodes, atEnd, cursor, toMove, userSide, liveSfen, preview, play, gameOver, game, sfens } = session
@@ -84,6 +96,8 @@ export function useOpponent(
     })()
     const run = async () => {
       if (book) return setPending({ key: base, usi: book.usi, note: book.note, source: 'book' })
+      const finish = spar && small && goalMove(base, small, taken, sparGame.opponent, habits)
+      if (finish) return setPending({ key: base, usi: finish, source: 'ai', until: landAt(false) })
       const level = STRENGTH[sparGame.opponent]
       const human = playsLikeHuman(sparGame.opponent)
       const evaluate = (sfen: string, movetime: number) => analyze(usiPosition(sfen), { multipv: 1, movetime, purpose: 'playing', signal: controller.signal })
@@ -148,6 +162,8 @@ export function useOpponent(
     nodes,
     course,
     sparGame.opponent,
+    small,
+    taken,
     strategy,
     habits,
     halted,

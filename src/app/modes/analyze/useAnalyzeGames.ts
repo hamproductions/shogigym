@@ -8,7 +8,7 @@ import { savedAtLabel, sideMark } from '@/utils/notation'
 import { deleteGame, gameRole, loadGames, setGameRole, storedGame, storeGame, updateGame, type GameChoice, type GameResult, type StoredGame } from '@/app/games'
 import { STRENGTH, type AiStrength } from '@/appearance/settings'
 import { allLines, mainLine } from '@/app/tree'
-import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
+import { hasOwnRules, smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import { positionCorrectionIssue } from '@/utils/positionCorrection'
 import { isGameMode, type Confirm, type Tab } from '@/app/types'
 import { colorSide, otherSide, positionOf, type Side } from '@/utils/shogi'
@@ -40,8 +40,10 @@ export function useAnalyzeGames(
     onOpen: () => void
   },
 ) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { mode, game, tree, userSide, course } = session
+  const small = hasOwnRules(game.start) ? smallGameAt(game.start) : undefined
+  const lang = i18n.language === 'ja' ? 'ja' : 'en'
   const [gameNotes, setGameNotes] = useState<GameNotes | null>(null)
   const [gameTitle, setGameTitle] = useState('')
   const [players, setPlayers] = useState<StoredGame['players']>()
@@ -263,7 +265,7 @@ export function useAnalyzeGames(
     slotId: stored?.id ?? null,
     ...whose,
     reviewed,
-    ownRules: hasOwnRules(game.start),
+    ownRules: !!small,
     playedAt: stored?.savedAt,
     /** The learner's own finished game, not a line tried out on the board. */
     own: !!stored && gameRole(stored) === 'mine' && stored.userSide === userSide && stored.moves.join(' ') === game.moves.join(' '),
@@ -287,8 +289,8 @@ export function useAnalyzeGames(
       setGameTitle(title)
     },
     forgetSlot: () => setSlotId(null),
-    title: t('app.analyzeMoveBothSidesFreely'),
-    instruction: () => t('app.tryAnythingTheAiTab'),
+    title: small?.name[lang] ?? t('app.analyzeMoveBothSidesFreely'),
+    instruction: () => small?.about[lang] ?? t('app.tryAnythingTheAiTab'),
   }
 }
 

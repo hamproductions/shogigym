@@ -6,7 +6,7 @@ export type Tab = 'engine' | 'coach' | 'report' | 'moves'
 export type Level = 'rules' | 'new'
 export type LessonMode = 'study' | 'quiz'
 export type Game = { start: string; moves: string[]; detectionPreset?: DetectionPreset; detectionResult?: DetectionResult }
-export type Preview = { base: number; moves: string[]; step: number; title: string }
+export type Preview = { base: number; moves: string[]; step: number; title: string; practice?: true }
 export type Score = { right: number; wrong: number; shown?: number; retried?: number }
 export type Confirm = { text: string; run: () => void; yes?: string; no?: string }
 

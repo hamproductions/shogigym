@@ -33,18 +33,19 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
   })
   const helpCard = !levels.welcome && (help.intro || help.codes.length > 0) && <PieceHelpCard help={help} />
   const hints =
-    helpCard ||
-    (levels.level === 'new' &&
-      !levels.welcome &&
-      !quiz &&
-      (strategy ? (
-        <>
-          <Hint id="promote" when={!!session.promotion} />
-          <Hint id="hand" when={lesson.arrows.some(({ usi }) => usi[1] === '*')} />
-        </>
-      ) : (
-        <BoardHints spar={spar} coachSays={board.assist ? says.message?.kind : undefined} lessonDone={lesson.done} onTeach={training.request} />
-      )))
+    !board.smallReview?.active &&
+    (helpCard ||
+      (levels.level === 'new' &&
+        !levels.welcome &&
+        !quiz &&
+        (strategy ? (
+          <>
+            <Hint id="promote" when={!!session.promotion} />
+            <Hint id="hand" when={lesson.arrows.some(({ usi }) => usi[1] === '*')} />
+          </>
+        ) : (
+          <BoardHints spar={spar} coachSays={board.assist ? says.message?.kind : undefined} lessonDone={lesson.done} onTeach={training.request} />
+        ))))
   const controlKey = view.showControl && (
     <ControlKey sidesKnown={mode !== 'view' && (mode !== 'analyze' || analyze.sideKnown)} onClose={() => view.setShowControl(false)} />
   )
