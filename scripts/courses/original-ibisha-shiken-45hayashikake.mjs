@@ -1,3 +1,5 @@
+import silverRecapture from './branches/silver-recapture.mjs'
+
 export default {
   id: 'ibisha-vs-shikenbisha--45hayashikake',
   title: '四間飛車への４五歩：角を交換して飛車で攻める',
@@ -104,14 +106,14 @@ export default {
                 moves: '4d4e 8h3c+ 2a3c 2e2d 2c2d 2h2d',
                 notes: {
                   0: '△同歩で一歩得しましたが、４四が空いて角どうしが向かい合いました。',
-                  1: '▲３三角成と交換します。２四を守っていた角が消えるので、飛車先が破りやすくなります。',
+                  1: '▲３三角成。後手の角を取ると、２四に利くのは２三の歩だけになります。どの駒で取り返してくるかに注目です。',
                   2: '△同桂と取り返しましたが、桂では先手の飛車先を守れません。',
                   3: '▲２四歩で飛車先を開きます。４五で渡した歩の代わりに、飛車を敵陣へ近づける攻めです。',
                   5: '▲同飛で飛車が前線に出ました。２三に歩がなく、次に成り込む狙いがあります。',
                 },
                 notesEn: {
                   0: '△同歩 wins a pawn, but emptying 4d brings the bishops face to face.',
-                  1: '▲3三角成 trades bishops. With the guard of 2d gone, the second file is easier to break.',
+                  1: '▲3三角成 takes the bishop. Only the pawn on 2c still covers 2d. Watch which piece Gote uses to take back.',
                   2: '△同桂 recaptures, but a knight there does not defend against Sente’s rook.',
                   3: '▲2四歩 opens the rook’s file, using the time gained to bring the rook toward Gote’s camp.',
                   5: '▲同飛 brings the rook forward. There is no pawn on 2c, so promotion is the next threat.',
@@ -254,26 +256,86 @@ export default {
                     },
                   },
                   {
-                    kind: 'deviation',
-                    moves: '4b4a 2d2b+',
+                    kind: 'alt',
+                    slip: true,
+                    moves: '4b4a 2d2b+ B*4d',
                     notes: {
-                      0: '△４一飛は横から一段目を守りますが、２筋の入口は空いたままです。',
-                      1: '▲２二飛成で龍を作り、３三の桂と１一の香に当てます。５二の金まで横に利き、攻めの選択肢が増えました。',
+                      0: '△４一飛。１一の香を横から守りましたが、３三の桂が狙われます。',
+                      1: '▲２二飛成。龍が３三の桂と１一の香に当たります。香は飛車が守っていますが、桂には守りがありません。',
+                      2: '△４四角打。桂を守ると同時に、反対側の９九の香を狙いました。',
                     },
                     notesEn: {
-                      0: '△4一飛 guards the back rank sideways but leaves the second file open.',
-                      1: '▲2二飛成 makes a dragon that attacks the knight on 3c and the lance on 1a, and bears sideways on the gold on 5b.',
+                      0: '△4一飛 guards the lance on 1a from the side but leaves the knight on 3c exposed.',
+                      1: '▲2二飛成 attacks the knight on 3c and the lance on 1a. The rook guards the lance. The knight has no defender.',
+                      2: '△4四角打 guards the knight and threatens the lance at the far end of the diagonal on 9i.',
                     },
-                    asks: {
-                      1: '飛車の前に、歩も守りの駒もいません。敵陣へ入り、桂と香にも当てられる場所を選んでください。',
-                    },
-                    asksEn: {
-                      1: 'No pawn or defender stands in front of your rook. Enter the camp on a square that also attacks the knight and lance.',
-                    },
-                    comment:
-                      '飛車が龍になり、桂と香に同時に当たりました。香は４一の飛車が守っていますが、桂には守りがありません。次は▲３三龍と桂を取る狙いです。',
-                    commentEn:
-                      'The rook has become a dragon that attacks the knight and the lance. The rook on 4a guards the lance, but nothing guards the knight. Next, Sente threatens to take it on 3c.',
+                    asks: { 1: '敵陣で桂と香の両方を狙える場所はどこですか？' },
+                    asksEn: { 1: 'Where can the rook promote and attack both the knight and the lance?' },
+                    branches: [
+                      {
+                        kind: 'main',
+                        moves: 'B*7g 4d7g+ 8i7g',
+                        asks: { 0: '香を守りながら相手の角に当て返すには、持ち駒をどこに打ちますか？' },
+                        asksEn: { 0: 'Where can you drop a piece to save the lance and attack their bishop?' },
+                        notes: {
+                          0: '▲７七角打。香への道をふさいで、４四の角に当て返します。７七には８九の桂も利いています。',
+                          1: '△同角成。角を取って王手です。',
+                          2: '▲同桂。先手は香を残して桂を前へ出しました。',
+                        },
+                        notesEn: {
+                          0: '▲7七角打 blocks the route to the lance and attacks the bishop on 4d. The knight on 8i guards 7g.',
+                          1: '△同角成 takes the bishop with check.',
+                          2: '▲同桂 brings the knight out and keeps the lance safe.',
+                        },
+                        comment: '先手は龍を作り、９九の香も守りました。双方の持ち駒にまた角があるので、次に角を打たれる場所にも注意します。',
+                        commentEn: 'Sente made a dragon and kept the lance on 9i. With a bishop in each hand again, look for the next drop.',
+                      },
+                      {
+                        kind: 'alt',
+                        moves: 'B*6f 4d6f 6g6f',
+                        notes: {
+                          0: '▲６六角打も香を守り、４四の角に当たります。６七の歩が支えです。',
+                          1: '△同角。今度は相手の角が成れない場所での交換です。',
+                          2: '▲同歩。５七の銀を動かさずに角を取り返せました。',
+                        },
+                        notesEn: {
+                          0: '▲6六角打 also saves the lance and attacks the bishop on 4d. The pawn on 6g backs up your bishop.',
+                          1: '△同角 takes your bishop. On this square their bishop cannot promote.',
+                          2: '▲同歩 recaptures and leaves your silver on 5g in place.',
+                        },
+                        comment: '香を守りながら角を交換しました。６六なら歩で、７七なら桂で取り返せます。',
+                        commentEn: 'Both drops let you trade bishops and keep the lance. On 6f you can take back with a pawn, on 7g with a knight.',
+                      },
+                      {
+                        kind: 'alt',
+                        moves: 'B*8h 4d8h+ 7h8h',
+                        notes: {
+                          0: '▲８八角打でも香を守れます。ここを守るのは玉です。',
+                          1: '△同角成。角を取って王手です。',
+                          2: '▲同玉。玉が金から一つ離れました。',
+                        },
+                        notesEn: {
+                          0: '▲8八角打 also protects the lance. This time the king guards the drop.',
+                          1: '△同角成 takes the bishop with check.',
+                          2: '▲同玉 moves the king one step farther from the gold.',
+                        },
+                        comment: '香は残りました。６六や７七に打てば、玉を動かさずに角を取り返せます。',
+                        commentEn: 'The lance is safe. A drop on 6f or 7g lets you take back without moving your king.',
+                      },
+                      {
+                        kind: 'deviation',
+                        moves: 'B*5e 5d5e',
+                        punishNote: '香への道はふさげますが、５四の歩に角を取られます。',
+                        punishNoteEn: 'This blocks the diagonal, but the pawn on 5d can take your bishop.',
+                        notes: { 0: '▲５五角打は相手の歩の目の前です。', 1: '△同歩。歩を取り返しても、相手の角は４四に残ります。' },
+                        notesEn: {
+                          0: '▲5五角打 lands right in front of their pawn.',
+                          1: '△同歩 wins your bishop. Even if you take the pawn, their bishop is still on 4d.',
+                        },
+                        comment: '角を交換したいときは、相手がもっと安い駒で取れないかも確かめます。',
+                        commentEn: 'Before offering a bishop trade, check whether a cheaper piece can take yours.',
+                      },
+                    ],
                   },
                 ],
               },
@@ -310,45 +372,15 @@ export default {
                 commentEn:
                   'Sente gave a knight and got a silver. Gote’s rook has come forward, so compare an attack on the second file with the safety of your own king before choosing.',
               },
-              {
-                kind: 'alt',
-                moves: '6d6e 2e2d 2c2d 4e4d 3c4d 8h4d 4c4d 2h2d',
-                notes: {
-                  0: '△６五歩は４五の歩に触れず、６筋から反撃を見せる手です。',
-                  1: '▲２四歩を先に入れます。４筋で角が動いたときに、２四の歩を飛車で取れるようにするためです。',
-                  3: '▲４四歩と取り込み、角か銀で取り返させます。',
-                  4: '△同角と角で取りました。角が３三から離れ、８八の角と直接ぶつかっています。',
-                  5: '▲同角と交換します。２四を守っていた角を盤上から消すのが狙いです。',
-                  7: '▲２四飛で歩を取り、２一の桂にも当てます。先に２筋を突いておいたので、交換後すぐに飛車が働きました。',
-                },
-                notesEn: {
-                  0: '△6五歩 ignores the contact and hints at counterplay on the sixth file.',
-                  1: '▲2四歩 comes first. If the bishop is later drawn away on the fourth file, Sente’s rook can take on 2d.',
-                  3: '▲4四歩 captures and asks whether the bishop or silver will recapture.',
-                  4: '△同角 leaves 3c and puts the bishop directly opposite Sente’s.',
-                  5: '▲同角 trades off the bishop that was guarding 2d.',
-                  7: '▲2四飛 takes the pawn and attacks the knight on 2a. The earlier push lets the rook join in right after the trade.',
-                },
-                asks: {
-                  1: '後手は６筋で反撃を見せました。４筋で角が動く前に、あなたの飛車がすぐ前へ出られる準備をしてください。',
-                  7: '角交換で、飛車の前を見張る駒がいなくなりました。先に突いておいた歩の効果を生かしてください。',
-                },
-                asksEn: {
-                  1: 'Gote hints at counterplay on the sixth file. Before the bishops move on the fourth file, get your rook’s road ready.',
-                  7: 'After the bishop trade nothing guards the file in front of your rook. Make use of the pawn push you inserted earlier.',
-                },
-                comment:
-                  '角を交換して、２四を守る駒を消しました。先に歩を突いておいたので、飛車がすぐ前へ出られました。次は２一の桂と、２筋の成り込みが狙いです。',
-                commentEn:
-                  'The bishop trade removed the guard of 2d. Because the pawn push came first, the rook moved up at once. Next, Sente aims at the knight on 2a and at promoting on the second file.',
-              },
+              silverRecapture,
             ],
           },
           {
             kind: 'deviation',
+            slip: [2],
             moves: '2e2d 2c2d 2h2d 3c2d',
-            punishNote: '△３三角と上がった後は、角が２四を守っています。歩を交換しに行くと、飛車を角で取られます。',
-            punishNoteEn: 'Once △3三角 has been played, the bishop guards 2d. Going for the pawn trade loses the rook to that bishop.',
+            punishNote: '△３三角で２四を角が守っています。▲２四歩△同歩の後、▲同飛と取り返すと△同角で飛車を取られます。',
+            punishNoteEn: 'The bishop on 3c guards 2d. After ▲2四歩 △同歩, trying to get the pawn back with ▲同飛 loses the rook to △同角.',
             notes: {
               0: '▲２四歩は、角が３三へ上がる前なら成り立つ攻めです。もう一手遅れました。',
               1: '△同歩と取り、後手は待ち構えています。',
@@ -368,15 +400,18 @@ export default {
         ],
       },
       {
-        kind: 'deviation',
+        kind: 'alt',
+        slip: true,
         moves: '8b4b 2e2d 2c2d 2h2d',
+        asks: { 1: '相手の角が２四を守る前に、どこで歩の交換を狙えますか？' },
+        asksEn: { 1: 'Where can Sente offer a pawn trade before the bishop takes up its post?' },
         notes: {
-          0: '△４二飛と先に飛車を振ると、角が２二にいるので２四を守れません。',
+          0: '△４二飛と先に飛車を振りました。２四に利くのは２三の歩だけで、２二の角は歩交換の後に出てくる飛車を取れません。',
           1: '▲２四歩とすぐ仕掛けます。角が３三へ上がる前だけに生じるチャンスです。',
           3: '▲同飛で飛車が前線に出て、２二の角と３四の歩に当たりました。',
         },
         notesEn: {
-          0: '△4二飛 moves the rook first. With the bishop still on 2b, nothing guards 2d.',
+          0: '△4二飛 swings the rook first. Only the pawn on 2c covers 2d. After a pawn trade, the bishop on 2b cannot take a rook on 2d.',
           1: '▲2四歩 strikes at once, a chance that exists only before the bishop reaches 3c.',
           3: '▲同飛 brings the rook forward, attacking the bishop on 2b and the pawn on 3d.',
         },

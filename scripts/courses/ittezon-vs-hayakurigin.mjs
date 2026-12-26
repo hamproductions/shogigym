@@ -417,6 +417,7 @@ export default {
                               },
                               {
                                 kind: 'deviation',
+                                slip: [2],
                                 moves: 'L*8e 7g8e 8b8e 8f8e',
                                 punishNote: '８五は逃げたばかりの桂が利くマスです。飛車で取り返そうとすると、銀に飛車まで取られます。',
                                 punishNoteEn:

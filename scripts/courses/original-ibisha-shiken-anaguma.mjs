@@ -310,6 +310,7 @@ export default {
                   '角が３三に上がった後の▲２四歩は間に合いません。△同歩に▲同飛と取ると、３三の角に△同角と飛車を取られます。歩をぶつける前に、角の利きを斜めにたどって確かめます。',
                 punishNoteEn:
                   '▲2四歩 is too late once the bishop stands on 3c. After △同歩 ▲同飛 the bishop takes the rook with △同角. Trace the bishop’s diagonal before making contact.',
+                slip: [2],
                 moves: '2e2d 2c2d 2h2d 3c2d',
                 notes: {
                   1: '△同歩と取られました。２四には３三の角が利いています。',
@@ -370,7 +371,7 @@ export default {
         notesEn: {
           0: '▲2四歩 starts the trade while the bishop is still on 2b. It cannot take a rook on 2d from there.',
           1: '△同歩 gives Gote a pawn in hand. The last pawn on this file now stands in front of Sente’s rook.',
-          2: '▲同飛 gives Sente a pawn in hand too. The rook is one step from the promotion zone.',
+          2: '▲同飛 gives Sente a pawn in hand too. The rook is one step from Gote’s camp.',
           3: '△4五歩 opens the diagonal. Gote’s bishop can now reach 8h.',
         },
         asks: { 2: '歩を取り返すと、その駒は角に取られますか？　角の向きを確かめてから指してください。' },
@@ -407,7 +408,7 @@ export default {
                 moves: '2c2b 3a2b R*2h',
                 notes: {
                   0: '▲２二龍で先に飛車を取りました。後手の銀が２二を守っています。',
-                  1: '△同銀。お互いに飛車を一枚持ち、先手の手番です。',
+                  1: '△同銀。おたがいに飛車を一枚持ち、先手の手番です。',
                   2: '▲２八飛。２二の銀へまっすぐ利いています。',
                 },
                 notesEn: {
@@ -443,7 +444,7 @@ export default {
                   2: '▲２三歩。龍が逃げた場所へ歩を打ち、２二の飛車に当て返します。',
                   3: '△５三歩。後手は龍を取りました。',
                   4: '▲２二歩成。歩で飛車を取り、と金を作ります。',
-                  5: '△同銀。これでお互いに飛車を持ち、先手から打てます。',
+                  5: '△同銀。これでおたがいに飛車を持ち、先手から打てます。',
                   6: '▲２八飛。２二の銀を狙います。',
                 },
                 notesEn: {

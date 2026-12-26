@@ -299,10 +299,10 @@
                                                                                              {
                                                                                               "usi": "B*4f",
                                                                                               "kind": "main",
-                                                                                              "note": "▲４六角と打ちます。２四の銀と９一の香に、同時に当たっています。",
-                                                                                              "noteEn": "▲4六角 attacks the silver on 2d and the lance on 9a at the same time.",
-                                                                                              "ask": "離れた場所にいる二つの駒が、同じ斜めの線に並びました。",
-                                                                                              "askEn": "Two pieces, far apart, now stand on the same diagonal.",
+                                                                                              "note": "▲４六角。斜めに二マス先の２四に銀が、もう一方の斜めに五マス進むと９一に香がいます。",
+                                                                                              "noteEn": "▲4六角 attacks the silver two squares away on 2d and the lance five squares away on 9a, along the other diagonal.",
+                                                                                              "ask": "呼び出した銀と、反対の隅の香。二つの駒を同時に狙えるマスはどこですか？",
+                                                                                              "askEn": "Where can you attack the silver you drew forward and the lance in the far corner at the same time?",
                                                                                               "child": {
                                                                                                "id": "nb0b0b0b0b0_3",
                                                                                                "sfen": "ln1g4l/3s1kg2/p2pppn1p/2p4s1/9/1rP2BP2/P2PPPN1P/1BG1K1S2/LNS2G2L w 2Pr3p 1",
@@ -319,14 +319,14 @@
                                                                                                    {
                                                                                                     "usi": "4f9a+",
                                                                                                     "kind": "main",
-                                                                                                    "note": "▲９一角成と香を取って馬（成った角）を作ります。二つのうち一つは必ず取れます。",
-                                                                                                    "noteEn": "▲9一角成 takes the lance and makes a horse, a promoted bishop. One of the two targets had to fall.",
+                                                                                                    "note": "▲９一角成。銀が逃げたので、もう一方の香を取って馬を作ります。",
+                                                                                                    "noteEn": "▲9一角成 takes the lance and makes a horse. Gote saved the silver, leaving the other target in place.",
                                                                                                     "child": {
                                                                                                      "id": "nb0b0b0b0b0_5",
                                                                                                      "sfen": "+Bn1g4l/3s1kg2/p2pppn1p/2p6/8s/1rP3P2/P2PPPN1P/1BG1K1S2/LNS2G2L w L2Pr3p 1",
                                                                                                      "branches": [],
-                                                                                                     "comment": "馬ができ、香も手に入りました。少し先手がよい形です。持ち駒の香を、相手の玉の近くへ打つ狙いがあります。",
-                                                                                                     "commentEn": "Sente has a horse and a lance in hand, and is somewhat better. Look for a lance drop near Gote’s king."
+                                                                                                     "comment": "９一に馬、持ち駒に香。次に香を打つなら、後手玉のそばで縦に利く場所を探します。",
+                                                                                                     "commentEn": "Sente has a horse on 9a and a lance in hand. Look for a file where a lance drop could put pressure on Gote’s king."
                                                                                                     }
                                                                                                    }
                                                                                                   ]
@@ -672,8 +672,8 @@
                                         "kind": "deviation",
                                         "note": "▲３四飛と、８筋を放っておいて歩を取りました。",
                                         "noteEn": "▲3四飛 takes the side pawn and ignores the eighth file.",
-                                        "punishNote": "歩を取るのは一手早すぎます。先に８六の歩を取らないと、金を取られて龍を作られます。",
-                                        "punishNoteEn": "The side pawn can wait one move. Unless you take on 8f first, you lose a gold and Gote gets a dragon.",
+                                        "punishNote": "横歩を取る前に８六を見ます。歩を成られてから金で取り返すと、後手の飛車がその金を取って成れます。",
+                                        "punishNoteEn": "Look at 8f before taking the side pawn. If that pawn promotes and the gold takes it, Gote’s rook can take the gold and promote.",
                                         "child": {
                                          "id": "nb1_0",
                                          "sfen": "lnsgk1snl/1r4gb1/p1pppp2p/6R2/9/1pP6/PP1PPPP1P/1BG6/LNS1KGSNL w 2Pp 1",
@@ -690,8 +690,9 @@
                                              {
                                               "usi": "7h8g",
                                               "kind": "main",
-                                              "note": "金で取り返しました。",
-                                              "noteEn": "The gold takes it.",
+                                              "slip": true,
+                                              "note": "▲同金。と金を取りましたが、金が飛車の正面に出てしまいました。",
+                                              "noteEn": "▲同金 takes the promoted pawn, but now the gold stands right in front of the rook.",
                                               "child": {
                                                "id": "nb1_2",
                                                "sfen": "lnsgk1snl/1r4gb1/p1pppp2p/6R2/9/2P6/PG1PPPP1P/1B7/LNS1KGSNL w 3P2p 1",

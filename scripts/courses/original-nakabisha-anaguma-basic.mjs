@@ -150,12 +150,13 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [3],
                     moves: '6b7b 1g1f 8a7c 1f1e 6d6e 6f5g 5b5a 7g3c+ 2a3c 2e2d 2c2d 2h2d P*2c 2d2h 5d5e 5f5e 5a5e',
                     notes: {
                       0: '△７二金。空いた玉の横を金でふさぎ、銀冠が完成しました。上は銀、横は金が守ります。',
                       1: '▲１六歩。先手は端の歩を突きました。すぐの攻めではないので、後手は遊んでいる駒を使えます。',
                       2: '△７三桂。攻める前に、まだ働いていない桂を参加させます。次に歩を進めたい６五を、後ろから支えます。',
-                      3: '▲１五歩。先手は端にもう一手かけました。中央では後手が先に動けます。',
+                      3: '▲１五歩は端に手をかけすぎました。▲３七桂なら４五の歩を狙えます。この一手の間に後手は６六の銀を追えます。',
                       4: '△６五歩。前へ出た銀を歩で追います。歩で取られては損なので、銀は下がるしかありません。歩を取られても桂で取り返せます。',
                       5: '▲５七銀。銀が下がり、５五に届かなくなりました。角の前も空いたので、角交換が起こりやすくなります。',
                       6: '△５一飛。角を交換したあと、自陣の奥へ角を打たれないように飛車を一番下へ引きます。中央の歩を押す力は変わりません。',
@@ -172,7 +173,7 @@ export default {
                       0: '△7二金 fills the hole beside the king and completes the Silver Crown: silver above, gold at the side.',
                       1: '▲1六歩 pushes the edge pawn. It threatens nothing yet, so Gote has time to use an idle piece.',
                       2: '△7三桂 brings in a knight that was doing nothing. It supports 6e, where Gote wants to push a pawn next.',
-                      3: '▲1五歩 spends another move on the edge, so Gote can act first in the center.',
+                      3: '▲1五歩 spends another turn on the edge. Instead, ▲3七桂 would attack the pawn on 4e. Gote now has time to chase the silver on 6f.',
                       4: '△6五歩 chases the silver with a pawn. Losing a silver for a pawn is bad, so it has to go back. If it takes the pawn, the knight recaptures.',
                       5: '▲5七銀. The silver retreats and no longer reaches 5e. It also uncovers the bishop, so a trade is likely now.',
                       6: '△5一飛 pulls the rook to the last rank, so a bishop dropped behind Gote’s lines has fewer targets. It still pushes the central pawn.',
@@ -433,17 +434,17 @@ export default {
       {
         kind: 'deviation',
         moves: '8b5b 2e2d 2c2d 2h2d',
-        punishNote: '先に△５二飛と振ると、２四を守る駒がいません。▲２四歩から飛車が前へ出て、後手は中央で攻める前に受けの手を指すことになります。',
+        punishNote: '△５二飛と振る前に、歩を交換した後の２四を見てください。今は２三の歩しか利いていないので、歩がなくなると先手の飛車が出られます。',
         punishNoteEn:
-          'If the rook goes to the center first, nothing guards 2d. After ▲2四歩 Sente’s rook comes forward, and Gote has to defend before doing anything in the center.',
+          'Before moving the rook to 5b, picture 2d after a pawn trade. Only the pawn on 2c covers it now. Once that pawn is gone, Sente’s rook can come out.',
         notes: {
-          1: '▲２四歩。守りがいないところを、すぐにぶつけてきました。',
-          2: '△同歩。取るしかありませんが、次に来る飛車を取り返す駒がいません。',
+          1: '▲２四歩。角が３三へ上がる前に、先手は飛車の前の歩をぶつけます。',
+          2: '△同歩。２三の歩で取りました。２二の角は、２四へ出てくる飛車を取れません。',
           3: '▲同飛。先手は歩を一枚手に入れ、次に２三へ飛車を成り込む狙いです。',
         },
         notesEn: {
-          1: '▲2四歩 strikes at once where there is no guard.',
-          2: '△同歩 has to take, but nothing can recapture when the rook comes.',
+          1: '▲2四歩 offers the pawn before Gote can bring the bishop to 3c.',
+          2: '△同歩 takes with the pawn from 2c. The bishop on 2b cannot take the rook when it comes to 2d.',
           3: '▲同飛 puts a pawn in Sente’s hand and threatens to promote the rook on 2c.',
         },
         branches: [

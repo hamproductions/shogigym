@@ -348,17 +348,18 @@ export default {
           '△４二飛を先にすると、２筋の受けが間に合いません。▲２四歩△同歩▲同飛で飛車に出られ、△２三歩と打っても守る駒がいないので▲同飛成と龍を作られます。角を３三へ上がるのが先です。',
         punishNoteEn:
           '△4二飛 comes one move too early. After ▲2四歩 △同歩 ▲同飛 the rook is out, and a pawn dropped on 2c has no protector, so ▲同飛成 makes a dragon. The bishop had to go to 3c first.',
+        slip: [4],
         moves: '8b4b 2e2d 2c2d 2h2d P*2c 2d2c+',
         notes: {
-          1: '▲２四歩と、守りのない２筋を突いてきました。',
-          2: '△同歩と取るしかありません。取らなければ▲２三歩成と入られます。',
+          1: '▲２四歩。２四に利くのは後手の歩だけです。歩交換の後に飛車を出す狙いです。',
+          2: '△同歩。２三の歩で取って、▲２三歩成を防ぎます。',
           3: '▲同飛で、飛車が何にも邪魔されずに出てきました。',
           4: '△２三歩で飛車を止めようとしますが、２三を守る駒がいません。',
           5: '▲同飛成。打った歩を取られ、強い「龍」を作られました。',
         },
         notesEn: {
-          1: '▲2四歩 strikes on the second file, where nothing guards 2d.',
-          2: '△同歩 is needed. Otherwise ▲2三歩成 breaks in.',
+          1: '▲2四歩 invites a pawn trade. The pawn on 2c is the only piece Gote has covering 2d, so the trade clears the way for Sente’s rook.',
+          2: '△同歩 takes with the pawn from 2c to stop ▲2三歩成.',
           3: '▲同飛 brings the rook out with nothing in its way.',
           4: '△2三歩 tries to stop the rook, but nothing protects 2c.',
           5: '▲同飛成 takes the dropped pawn and makes a dragon.',

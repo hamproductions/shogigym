@@ -339,11 +339,13 @@ export default {
                   },
                   {
                     kind: 'deviation',
+                    slip: [2],
                     moves: '8e8f 8g8f 8b8f B*7e 4b3b 7e8f',
                     punishNote: '玉が４二のまま攻めると、▲７五角が王手になり、８六の飛車にも当たります。先に△３二玉と寄れば防げました。',
                     punishNoteEn: 'With the king still on 4b, ▲7五角 is check and also attacks the rook on 8f. Stepping to 3b first would have prevented it.',
                     notes: {
                       0: '△８六歩とすぐ攻めました。自分の玉がいる斜めの線を見落としています。',
+                      1: '▲同歩。８六に飛車が出たら、持ち駒の角で４二の玉と一緒に狙えます。',
                       2: '△同飛で、飛車と玉が一つの角で同時に狙える位置に並びました。',
                       3: '▲７五角。４二の玉への王手で、８六の飛車にも当たっています。',
                       4: '△３二玉と逃げます。王手なので、飛車を助ける時間がありません。',
@@ -351,6 +353,7 @@ export default {
                     },
                     notesEn: {
                       0: '△8六歩 attacks at once and overlooks the diagonal leading to Gote’s own king.',
+                      1: '▲同歩 takes the pawn. If the rook comes to 8f, a bishop drop can attack both it and the king on 4b.',
                       2: '△同飛 puts rook and king where a single bishop can hit both.',
                       3: '▲7五角 is check to the king on 4b and attacks the rook on 8f too.',
                       4: '△3二玉 has to answer the check, so there is no time to save the rook.',
@@ -365,16 +368,19 @@ export default {
           },
           {
             kind: 'deviation',
+            slip: [2],
             moves: '8e8f 8g8f 8b8f 7g8f',
             punishNote: '８六には７七の角が利いています。歩を交換して飛車で取り返すと、▲同角で飛車を取られます。角が守っている間は待ちます。',
             punishNoteEn: 'The bishop on 7g covers 8f. After the pawn trade, recapturing with the rook loses it to ▲同角. Wait while the bishop is on guard.',
             notes: {
               0: '△８六歩は一手遅い攻めです。角が７七へ上がったので、８六には守りがいます。',
+              1: '▲同歩。７七の角が８六を守っているので、飛車では取り返しにくい場所です。',
               2: '△同飛と取ると、飛車が角の斜めの道に入ってしまいます。',
               3: '▲同角で飛車を取られました。',
             },
             notesEn: {
               0: '△8六歩 comes one move too late. The bishop has reached 7g and guards 8f.',
+              1: '▲同歩 takes on 8f. The bishop on 7g guards the pawn there, so the rook cannot take it safely.',
               2: '△同飛 puts the rook on the bishop’s diagonal.',
               3: '▲同角 takes the rook.',
             },

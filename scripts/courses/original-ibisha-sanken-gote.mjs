@@ -102,12 +102,13 @@ export default {
         branches: [
           {
             kind: 'main',
+            slip: true,
             moves: '6f6e',
             notes: {
-              0: '▲６五歩とぶつけ、７七の角の道も開けました。角は４四の銀に当たっています。',
+              0: '▲６五歩は早すぎます。角で４四の銀を狙っても、歩と角が守っています。▲３六歩と桂の道を空ける余裕がありました。',
             },
             notesEn: {
-              0: '▲6五歩 makes contact and opens the line of the bishop on 7g, which now attacks the silver on 4d.',
+              0: '▲6五歩 opens the bishop’s line too soon. A pawn and a bishop protect the silver on 4d. Sente had time for ▲3六歩 to make room for the knight.',
             },
             branches: [
               {
@@ -294,7 +295,7 @@ export default {
         slip: true,
         moves: '2h7h 8e8f 8g8f 8b8f 8h7g 8f8i+',
         notes: {
-          0: '▲７八飛。▲７七角と守る前に、飛車を動かしました。８六を守る駒がまだいません。',
+          0: '▲７八飛。８六に利くのは８七の歩だけです。歩を交換した後、８八の角は８六の飛車を取れません。',
           1: '△８六歩とすぐぶつけます。角が７七へ上がる前だけのチャンスです。',
           2: '▲同歩と取りました。',
           3: '△同飛と前へ出ます。次は８七へ成り込めます。',
@@ -302,7 +303,7 @@ export default {
           5: '△８九飛成。桂を取って龍（成った飛車）になりました。隣の銀も飛車も、横や斜め後ろの龍には届きません。',
         },
         notesEn: {
-          0: '▲7八飛 moves the rook before defending with ▲7七角. Nothing guards 8f yet.',
+          0: '▲7八飛 leaves only the pawn on 8g covering 8f. After the pawns trade, the bishop on 8h cannot take a rook on 8f.',
           1: '△8六歩 strikes at once. The chance is gone once the bishop reaches 7g.',
           2: '▲同歩 captures.',
           3: '△同飛 comes forward and is ready to promote on 8g.',

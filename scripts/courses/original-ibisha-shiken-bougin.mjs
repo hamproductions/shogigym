@@ -229,17 +229,20 @@ export default {
               },
               {
                 kind: 'deviation',
+                slip: [2],
                 moves: '2e2d 2c2d 2h2d 3c2d',
                 punishNote: '２四には３三の角が利いています。歩を交換して飛車で取り返すと、△同角で飛車を取られます。先に銀を運びましょう。',
                 punishNoteEn:
                   'The bishop on 3c covers 2d. If Sente trades pawns and recaptures with the rook, △同角 takes the rook. Bring the silver up first.',
                 notes: {
                   0: '▲２四歩は早すぎます。角が３三へ上がったので、２四には守りがいます。',
+                  1: '△同歩。３三の角が２四を守っています。飛車で取り返せば、今度は角がその飛車を取れます。',
                   2: '▲同飛と取ると、飛車が角の斜めの道に入ってしまいます。',
                   3: '△同角で飛車を取られました。',
                 },
                 notesEn: {
                   0: '▲2四歩 is too early. The bishop has reached 3c, so 2d is guarded now.',
+                  1: '△同歩 takes on 2d. If the rook takes the pawn, the bishop on 3c can take the rook.',
                   2: '▲同飛 puts the rook right on the bishop’s diagonal.',
                   3: '△同角 takes the rook.',
                 },

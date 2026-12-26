@@ -93,6 +93,7 @@ export default {
             branches: [
               {
                 kind: 'main',
+                slip: [2],
                 moves: '3g3f 3a3b 3f3e 3d3e 2f3e',
                 asks: {
                   1: '先手は３筋から来て、角の交換も狙っています。角を取られたときに取り返せる駒を、近くに用意してください。',
@@ -103,15 +104,15 @@ export default {
                 notes: {
                   0: '▲３六歩。銀を３五へ進めるために、歩で道を開ける準備です。',
                   1: '△３二銀で３三を守ります。角を交換されたとき、この銀で取り返せます。',
-                  2: '▲３五歩。歩を差し出して、銀を前へ出そうとしています。',
-                  3: '△同歩と取ります。放っておくと、次の▲３四歩が角に当たって先手の攻めが速くなります。',
+                  2: '▲３五歩は銀を前に出す狙いですが、先手玉はまだ５九です。▲６八玉と寄ってから攻めれば、角道が開いたときに７七の角を玉でも守れます。',
+                  3: '△同歩。銀を３五へ誘います。ここで△４五歩と先に角道を開く手もあります。',
                   4: '▲同銀で銀が前線に出ました。次は▲２四歩と突いて、飛車も攻めに加えるつもりです。',
                 },
                 notesEn: {
                   0: '▲3六歩 prepares to clear 3e for the silver.',
                   1: '△3二銀 guards 3c. If the bishops are traded, this silver can recapture.',
-                  2: '▲3五歩 offers a pawn so that the silver can come forward.',
-                  3: '△同歩 takes it. If Gote ignores it, ▲3四歩 hits the bishop and Sente’s attack speeds up.',
+                  2: '▲3五歩 offers a pawn to bring the silver out while Sente’s king is still on 5i. With ▲6八玉 first, the king would guard the bishop on 7g when the diagonal opens.',
+                  3: '△同歩 draws the silver to 3e. Gote could also open the bishops’ diagonal immediately with △4五歩.',
                   4: '▲同銀 brings the silver to the front. Next Sente wants ▲2四歩, so that the rook joins the attack.',
                 },
                 branches: [
@@ -316,14 +317,14 @@ export default {
                     moves: '7a7b P*3d 3c2b 2e2d 2c2d 2h2d',
                     notes: {
                       1: '▲３四歩。先手は交換で手に入れた歩を打って、３三の角を追います。',
-                      2: '△２二角と引くと、２四を守る駒がいなくなります。',
+                      2: '△２二角と引くと、２四に利くのは２三の歩だけになります。',
                       3: '▲２四歩。守りの角が下がった、その瞬間を狙ってきました。',
                       4: '△同歩と取りますが、２三に穴があきます。',
                       5: '▲同飛で飛車が前へ出てきました。３五の銀と２四の飛車が、そろって後手陣に迫ります。',
                     },
                     notesEn: {
                       1: '▲3四歩 uses the pawn Sente gained in the trade to chase the bishop from 3c.',
-                      2: '△2二角 retreats, and nothing guards 2d any more.',
+                      2: '△2二角 retreats from the pawn. Only the pawn on 2c still covers 2d.',
                       3: '▲2四歩 comes at the very moment the guarding bishop has stepped back.',
                       4: '△同歩 takes, but it leaves a hole on 2c.',
                       5: '▲同飛 brings the rook forward. The silver on 3e and the rook on 2d now press on Gote’s camp together.',
@@ -381,13 +382,13 @@ export default {
             },
             notes: {
               0: '▲２四歩とすぐに攻めてきました。守りの角を見落としています。',
-              1: '△同歩と取ります。２四には角も利いているので、怖くありません。',
+              1: '△同歩。２三の歩が動いても、３三の角が２四を守っています。先手の飛車が歩を取り返すと、その飛車を角で取れます。',
               2: '▲同飛と進みましたが、２四は３三の角が見張っている場所です。',
               3: '△同角で飛車を取りました。先に角を上げておいた手が、そのまま罠になっています。',
             },
             notesEn: {
               0: '▲2四歩 attacks at once and overlooks the bishop on guard.',
-              1: '△同歩 takes. The bishop also covers 2d, so there is nothing to fear.',
+              1: '△同歩 takes with the pawn from 2c. If Sente’s rook takes back, Gote’s bishop on 3c can take the rook.',
               2: '▲同飛 comes forward, but the bishop on 3c is watching that very square.',
               3: '△同角 wins the rook. Bringing the bishop up first has turned into a trap.',
             },

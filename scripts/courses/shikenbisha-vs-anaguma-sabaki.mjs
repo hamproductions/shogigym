@@ -368,22 +368,23 @@ export default {
       {
         kind: 'deviation',
         punishNote:
-          '▲６八飛と先に振ると、８六を守る駒がいません。△８六歩から歩を交換され、▲８七歩と受けると△７六飛と隣の歩も取られます。飛車を振るのは、角で８六を守ってからです。',
+          '▲６八飛を急ぐと、８六へは歩でしか取りに行けません。△８六歩から歩を交換された後、▲８七歩と打つと△７六飛と隣の歩を取られます。先に角を７七へ上げましょう。',
         punishNoteEn:
-          '▲6八飛 comes one move too early, because nothing guards 8f. Gote trades pawns with △8六歩, and after ▲8七歩 the rook slides over and takes the pawn on 7f. Guard 8f with the bishop first.',
+          '▲6八飛 leaves only the pawn on 8g covering 8f. After △8六歩 and the pawn trade, ▲8七歩 drives the rook sideways to take the pawn on 7f. Bring the bishop to 7g first.',
+        slip: [4],
         moves: '2h6h 8e8f 8g8f 8b8f P*8g 8f7f',
         notes: {
           1: '△８六歩とすぐに突かれました。',
-          2: '▲同歩と取るしかありません。',
+          2: '▲同歩。８七の歩で取ると、８六へ出てくる飛車を角で取れません。',
           3: '△同飛で、後手の飛車が安全に出てきました。',
-          4: '▲８七歩と打って、飛車が成るのを防ぎます。',
+          4: '▲８七歩打。７八の銀が守る場所に打ちましたが、飛車は横へ逃げられます。',
           5: '△７六飛で、隣の歩まで取られました。',
         },
         notesEn: {
           1: '△8六歩 strikes at once.',
-          2: '▲同歩 has to take.',
+          2: '▲同歩 takes with the pawn from 8g. The bishop cannot take the rook when it comes to 8f.',
           3: '△同飛 brings the rook out safely.',
-          4: '▲8七歩 stops the rook from promoting.',
+          4: '▲8七歩打 is protected by the silver on 7h, but the rook can still escape sideways.',
           5: '△7六飛 takes the pawn next door.',
         },
         comment: '先手は歩を一枚損しました。攻めの形を作る前に、相手の歩がぶつかる場所を一つ守ります。',

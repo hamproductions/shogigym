@@ -137,7 +137,7 @@ export default {
                       {
                         moves: '2e2d 2c2d 2h2d P*2c 2d2e 9c9d',
                         notes: {
-                          0: '▲２四歩。角がどいて２四の守りが消えたところを突いてきました。',
+                          0: '▲２四歩。３三の角が２二へ引いて、２四に利くのは後手の歩だけになりました。',
                           1: '△同歩と取ります。取らなければ▲２三歩成と入られます。',
                           2: '▲同飛。飛車が前へ出て、３四の歩にも横から当たっています。',
                           3: '△２三歩と打ち、飛車が成る道をふさぎます。２三は３二の金が守っているので、飛車では取れません。',
@@ -225,14 +225,14 @@ export default {
               },
               {
                 kind: 'alt',
-                slip: true,
+                slip: [0, 4],
                 moves: '6f5e 4d5e 4f5e 5b5e 8h5e 3c5e S*4f 5e9i+',
                 notes: {
                   0: '▲５五銀左。歩を取って４四の銀にも当てます。６六が空き、８八の角も５五に利きました。',
                   1: '△同銀と取り返し、４六の銀に当てます。４四が空いたので、３三の角の道も５五まで通ります。',
                   2: '▲同銀と、もう一枚の銀で取り返しました。この銀は８八の角が守っています。',
                   3: '△同飛。飛車を渡しますが、３三の角で取り返せることを読んだ交換です。',
-                  4: '▲同角と飛車を取りました。でもそこは後手の角の通り道です。',
+                  4: '▲同角と飛車を取りに行くと、後手の角も５五へ出られます。先に▲４六銀打なら、８八の角を残して飛車を追えました。',
                   5: '△同角。角を取り返し、２八の飛車と９九の香を同時に狙います。',
                   6: '▲４六銀打で、飛車への道を止めてきました。',
                   7: '△９九角成と香を取り、角が強い「馬」に成りました。',
@@ -242,7 +242,7 @@ export default {
                   1: '△同銀 recaptures and attacks the silver on 4f. With 4d empty, the bishop on 3c also reaches 5e.',
                   2: '▲同銀 recaptures with the other silver, protected by the bishop on 8h.',
                   3: '△同飛 gives up the rook, counting on the bishop on 3c to take back.',
-                  4: '▲同角 takes the rook, but it now stands on the line of Gote’s bishop.',
+                  4: '▲同角 grabs the rook and lets Gote’s bishop come to 5e. With ▲4六銀打, Sente could have attacked the rook while keeping the bishop on 8h.',
                   5: '△同角 wins the bishop back and attacks the rook on 2h and the lance on 9i together.',
                   6: '▲4六銀打 blocks the line to the rook.',
                   7: '△9九角成 takes the lance, and the bishop becomes a horse.',

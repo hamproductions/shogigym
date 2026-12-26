@@ -426,11 +426,11 @@ const closedDiagonal = [
   },
   {
     kind: 'alt',
-    slip: [2],
+    slip: [0, 2],
     moves: '8e8f 8g8f 8b8f 7g8f 2b6f 8f7g 6f7g+ 8i7g',
     notes: {
-      0: '△８六歩。後手は待ちきれずに、飛車の前の歩をぶつけてきました。',
-      1: '▲同歩。まず歩で取ります。角が８六に利いているので、続けて飛車が来ても心配ありません。',
+      0: '△８六歩と急ぎました。７七に角がいるので、歩を交換しても後手の飛車は取り返しに行けません。',
+      1: '▲同歩。８七の歩が動いても、７七の角が８六を守っています。',
       2: '△同飛。飛車が歩を取りましたが、そこは先手の角が見張っているマスです。',
       3: '▲同角。飛車を取りました。▲７七角と上がっておいたのは、このマスを守るためでした。',
       4: '△６六角。角が７七からいなくなったので、守りの外れた歩を取られました。',
@@ -438,8 +438,8 @@ const closedDiagonal = [
       7: '▲同桂。角を取り返しながら、桂も前へ出ました。',
     },
     notesEn: {
-      0: '△8六歩. Gote cannot wait and pushes the pawn in front of the rook into Sente’s.',
-      1: '▲同歩 takes with the pawn first. The bishop covers 8f, so a rook landing there is no worry.',
+      0: '△8六歩 pushes too soon. With the bishop on 7g, Gote’s rook cannot safely take back after the pawns meet.',
+      1: '▲同歩 takes with the pawn from 8g. The bishop on 7g still guards 8f.',
       2: '△同飛 takes the pawn, on the very square Sente’s bishop is watching.',
       3: '▲同角 wins the rook. Guarding this square was the reason for ▲7七角.',
       4: '△6六角 takes a pawn that lost its guard when the bishop left 7g.',
@@ -548,17 +548,17 @@ export default {
           {
             kind: 'deviation',
             moves: '2h5h 8e8f 8g8f 8b8f',
-            punishNote: '先に▲５八飛と振ると、８六を守る駒がいません。△８六歩から飛車が前へ出て、先手は中央で攻める前に受けの手を指すことになります。',
+            punishNote: '▲５八飛と振る前に、歩を交換した後の８六を見てください。今は８七の歩しか利いていないので、歩がなくなると後手の飛車が出られます。',
             punishNoteEn:
-              'If the rook swings to the center first, nothing guards 8f. After △8六歩 Gote’s rook comes forward, and Sente has to defend before doing anything in the center.',
+              'Before moving the rook to 5h, picture 8f after a pawn trade. Only the pawn on 8g covers it now. Once that pawn is gone, Gote’s rook can come out.',
             notes: {
-              1: '△８六歩。守りがいないところを、すぐに突いてきました。',
-              2: '▲同歩。取るしかありませんが、次に来る飛車を取り返す駒がいません。',
+              1: '△８六歩。角が７七に上がる前に、後手は飛車の前の歩をぶつけます。',
+              2: '▲同歩。８七の歩で取りました。８八の角は、８六へ出てくる飛車を取れません。',
               3: '△同飛。後手は歩を一枚手に入れ、次に８七へ飛車を成り込む狙いです。',
             },
             notesEn: {
-              1: '△8六歩 strikes at once where there is no guard.',
-              2: '▲同歩 has to take, but nothing can recapture when the rook comes.',
+              1: '△8六歩 offers the pawn before Sente can bring the bishop to 7g.',
+              2: '▲同歩 takes with the pawn from 8g. The bishop on 8h cannot take the rook when it comes to 8f.',
               3: '△同飛 puts a pawn in Gote’s hand and threatens to promote the rook on 8g.',
             },
             branches: [

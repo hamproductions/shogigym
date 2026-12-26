@@ -350,8 +350,8 @@
                                                                                               "kind": "deviation",
                                                                                               "note": "▲同歩。自分の歩が６六から動き、角と角の間に何もなくなりました。",
                                                                                               "noteEn": "▲同歩. Sente’s pawn leaves 6f, and nothing stands between the bishops.",
-                                                                                              "punishNote": "歩を取ると角道が開き、角を交換されます。８六を守る角が消えたので、８筋から飛車に破られます。",
-                                                                                              "punishNoteEn": "Taking opens the diagonal and Gote trades bishops. With the guard of 8f gone, the rook breaks through on the eighth file.",
+                                                                                              "punishNote": "歩を取ると角道が開き、後手は角を交換できます。７七に残る桂は８六に利かないので、歩交換の後、後手の飛車が８六に出られます。",
+                                                                                              "punishNoteEn": "Taking opens the diagonal for a bishop trade. The knight that takes back on 7g cannot reach 8f. Gote can trade pawns there and bring the rook out.",
                                                                                               "child": {
                                                                                                "id": "nb0b0b0b0b0b0b0b1_0",
                                                                                                "sfen": "l4g1nl/1r2g1kb1/p1nssp1pp/2p1p1p2/1p1P5/2P1PP3/PPBS1GPPP/3R2SK1/LN3G1NL w P 1",
@@ -377,8 +377,8 @@
                                                                                                       {
                                                                                                        "usi": "8e8f",
                                                                                                        "kind": "main",
-                                                                                                       "note": "△８六歩。守りが消えた８筋を突いてきました。",
-                                                                                                       "noteEn": "△8六歩 pushes on the file that lost its guard.",
+                                                                                                       "note": "△８六歩。７七にいるのは角ではなく桂です。歩を交換した後、８六の飛車を桂で取ることはできません。",
+                                                                                                       "noteEn": "△8六歩 tests the knight that replaced the bishop on 7g. After the pawn trade, that knight cannot take a rook on 8f.",
                                                                                                        "child": {
                                                                                                         "id": "nb0b0b0b0b0b0b0b1_3",
                                                                                                         "sfen": "l4g1nl/1r2g1k2/p1nssp1pp/2p1p1p2/3P5/1pP1PP3/PPNS1GPPP/3R2SK1/L4G1NL b BPb 1",
@@ -395,8 +395,8 @@
                                                                                                             {
                                                                                                              "usi": "8b8f",
                                                                                                              "kind": "main",
-                                                                                                             "note": "△同飛。飛車が前に出て、次は８筋の奥へ成り込みます。",
-                                                                                                             "noteEn": "△同飛. The rook comes forward and will promote deep on the eighth file next.",
+                                                                                                             "note": "△同飛。次は８七に成り込む狙いです。",
+                                                                                                             "noteEn": "△同飛 brings the rook out and threatens to promote on 8g.",
                                                                                                              "child": {
                                                                                                               "id": "nb0b0b0b0b0b0b0b1_5",
                                                                                                               "sfen": "l4g1nl/4g1k2/p1nssp1pp/2p1p1p2/3P5/1rP1PP3/P1NS1GPPP/3R2SK1/L4G1NL b B2Pbp 1",
@@ -561,8 +561,9 @@
                                     {
                                      "usi": "7d7e",
                                      "kind": "main",
-                                     "note": "△７五歩。早くも角の前の歩にぶつけてきました。",
-                                     "noteEn": "△7五歩. Gote already challenges the pawn in front of the bishop.",
+                                     "slip": true,
+                                     "note": "△７五歩は急ぎすぎです。後手の玉はまだ５一。先に△４二玉と寄れば、歩がぶつかる前に玉を戦いから遠ざけられます。",
+                                     "noteEn": "△7五歩 starts a fight with Gote’s king still on 5a. Playing △4二玉 first would move it away from the seventh file before the pawns meet.",
                                      "child": {
                                       "id": "nb0b0b0b0b1_2",
                                       "sfen": "ln1gkgsnl/1r1s3b1/p2ppp1pp/6p2/1pp6/2PP5/PPB1PPPPP/2RS1K3/LN1G1GSNL b - 1",
@@ -793,10 +794,10 @@
                {
                 "usi": "2h7h",
                 "kind": "deviation",
-                "note": "▲７八飛。飛車を先に振りました。しかし、角はまだ８八にいて、８六を守る駒がありません。",
-                "noteEn": "▲7八飛 swings the rook first. The bishop is still on 8h, so nothing guards 8f.",
-                "punishNote": "飛車を先に振ると、８六を守る駒がいません。△８六歩から飛車が出て、すぐに龍を作られます。",
-                "punishNoteEn": "If the rook swings first, nothing guards 8f. △8六歩 brings Gote’s rook out, and it soon becomes a dragon.",
+                "note": "▲７八飛。８八の角は７七に利いていますが、８六には届きません。",
+                "noteEn": "▲7八飛 leaves the bishop on 8h. It can reach 7g, but it cannot reach 8f.",
+                "punishNote": "角を上げる前に飛車を振ると、８六には８七の歩しか利きません。歩交換の後、８六の飛車を放っておくと８七で成られます。",
+                "punishNoteEn": "If the rook moves before the bishop, only the pawn on 8g covers 8f. Ignore the rook that comes out after the pawn trade and it can promote on 8g.",
                 "child": {
                  "id": "nb0b1_0",
                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2PP5/PP2PPPPP/1BR6/LNSGKGSNL w - 1",
@@ -804,8 +805,8 @@
                   {
                    "usi": "8e8f",
                    "kind": "main",
-                   "note": "△８六歩。守りのない８筋へ、すぐに攻めてきました。",
-                   "noteEn": "△8六歩 attacks the undefended eighth file at once.",
+                   "note": "△８六歩。角が上がる前に歩を交換する狙いです。",
+                   "noteEn": "△8六歩 offers a trade before the bishop moves up.",
                    "child": {
                     "id": "nb0b1_1",
                     "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/9/1pPP5/PP2PPPPP/1BR6/LNSGKGSNL b - 1",
@@ -831,6 +832,7 @@
                            {
                             "usi": "7i6h",
                             "kind": "main",
+                            "slip": true,
                             "note": "▲６八銀。ここで銀を上がっても、８筋の受けにはなりません。",
                             "noteEn": "▲6八銀 develops a silver, which does nothing for the eighth file.",
                             "child": {
@@ -1155,8 +1157,8 @@
                                                                                               "kind": "deviation",
                                                                                               "note": "▲同歩。自分の歩が６六から動き、角と角の間に何もなくなりました。",
                                                                                               "noteEn": "▲同歩. Sente’s pawn leaves 6f, and nothing stands between the bishops.",
-                                                                                              "punishNote": "歩を取ると角道が開き、角を交換されます。８六を守る角が消えたので、８筋から飛車に破られます。",
-                                                                                              "punishNoteEn": "Taking opens the diagonal and Gote trades bishops. With the guard of 8f gone, the rook breaks through on the eighth file.",
+                                                                                              "punishNote": "歩を取ると角道が開き、後手は角を交換できます。７七に残る桂は８六に利かないので、歩交換の後、後手の飛車が８六に出られます。",
+                                                                                              "punishNoteEn": "Taking opens the diagonal for a bishop trade. The knight that takes back on 7g cannot reach 8f. Gote can trade pawns there and bring the rook out.",
                                                                                               "child": {
                                                                                                "id": "nb1b0b0b0b0b1_0",
                                                                                                "sfen": "l4g1nl/1r2g1kb1/p1nssp1pp/2p1p1p2/1p1P5/2P1PP3/PPBS1GPPP/3R2SK1/LN3G1NL w P 1",
@@ -1182,8 +1184,8 @@
                                                                                                       {
                                                                                                        "usi": "8e8f",
                                                                                                        "kind": "main",
-                                                                                                       "note": "△８六歩。守りが消えた８筋を突いてきました。",
-                                                                                                       "noteEn": "△8六歩 pushes on the file that lost its guard.",
+                                                                                                       "note": "△８六歩。７七にいるのは角ではなく桂です。歩を交換した後、８六の飛車を桂で取ることはできません。",
+                                                                                                       "noteEn": "△8六歩 tests the knight that replaced the bishop on 7g. After the pawn trade, that knight cannot take a rook on 8f.",
                                                                                                        "child": {
                                                                                                         "id": "nb1b0b0b0b0b1_3",
                                                                                                         "sfen": "l4g1nl/1r2g1k2/p1nssp1pp/2p1p1p2/3P5/1pP1PP3/PPNS1GPPP/3R2SK1/L4G1NL b BPb 1",
@@ -1200,8 +1202,8 @@
                                                                                                             {
                                                                                                              "usi": "8b8f",
                                                                                                              "kind": "main",
-                                                                                                             "note": "△同飛。飛車が前に出て、次は８筋の奥へ成り込みます。",
-                                                                                                             "noteEn": "△同飛. The rook comes forward and will promote deep on the eighth file next.",
+                                                                                                             "note": "△同飛。次は８七に成り込む狙いです。",
+                                                                                                             "noteEn": "△同飛 brings the rook out and threatens to promote on 8g.",
                                                                                                              "child": {
                                                                                                               "id": "nb1b0b0b0b0b1_5",
                                                                                                               "sfen": "l4g1nl/4g1k2/p1nssp1pp/2p1p1p2/3P5/1rP1PP3/P1NS1GPPP/3R2SK1/L4G1NL b B2Pbp 1",
@@ -1366,8 +1368,9 @@
                                     {
                                      "usi": "7d7e",
                                      "kind": "main",
-                                     "note": "△７五歩。早くも角の前の歩にぶつけてきました。",
-                                     "noteEn": "△7五歩. Gote already challenges the pawn in front of the bishop.",
+                                     "slip": true,
+                                     "note": "△７五歩は急ぎすぎです。後手の玉はまだ５一。先に△４二玉と寄れば、歩がぶつかる前に玉を戦いから遠ざけられます。",
+                                     "noteEn": "△7五歩 starts a fight with Gote’s king still on 5a. Playing △4二玉 first would move it away from the seventh file before the pawns meet.",
                                      "child": {
                                       "id": "nb1b0b1_2",
                                       "sfen": "ln1gkgsnl/1r1s3b1/p2ppp1pp/6p2/1pp6/2PP5/PPB1PPPPP/2RS1K3/LN1G1GSNL b - 1",

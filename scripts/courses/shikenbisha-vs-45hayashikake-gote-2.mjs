@@ -1,3 +1,5 @@
+import guardSilver from './branches/guard-silver.mjs'
+
 export default {
   id: 'shikenbisha-vs-45hayashikake--gote-2',
   title: '後手四間飛車対４五歩早仕掛け：取った歩を伸ばして銀を止める',
@@ -21,8 +23,8 @@ export default {
       en: 'When a single silver is all that protects their bishop, start the trade yourself. The recapture drags that silver away from the center, and bringing it back costs moves.',
     },
     {
-      ja: '角が盤上から消えたら、その角だけが守っていたマスを数えます。相手は次に飛車先の歩でそこを突いてくるので、銀と金を先に近づけておきます。',
-      en: 'When your bishop leaves the board, list the squares it alone was guarding. Their rook’s pawn will come there next, so bring a silver and a gold close before it does.',
+      ja: '角を交換したら、飛車先の歩を取り返す前に、反対側の銀を見ます。玉を一歩寄せるだけで、角の両取りを防げることがあります。',
+      en: 'After the bishops trade, look across the board before taking a pawn back with the rook. One step by the king can save a distant silver from a fork.',
     },
   ],
   goalSfen: 'lnsg3nl/2k2rg2/1pppp1spp/p5p2/7P1/P1PP1p3/1PS1P1P1P/2K1GS1R1/LN1G3NL b Bbp 1',
@@ -153,45 +155,12 @@ export default {
                         commentEn:
                           'The pawn on 4f holds back Sente’s silver, and a silver and gold now guard the bishop’s old corner. Next, castle with △8二玉 and △7二銀, and check every move for gaps where a bishop could be dropped.',
                       },
-                      {
-                        kind: 'alt',
-                        slip: [2, 4],
-                        moves: '2e2d 2c2d 2h2d B*3c 2d2h 3c8h+',
-                        notes: {
-                          0: '▲２四歩と、角がいなくなった２筋をすぐに攻めてきました。',
-                          1: '△同歩と素直に取ります。飛車が前へ出てくれば、反撃の目標になります。',
-                          2: '▲同飛は角打ちを見落とした手です。飛車と８八の銀が同じ斜めの線に並びました。',
-                          3: '△３三角打が両取りです。すぐ隣の飛車と、遠くの８八の銀に同時に当たっています。',
-                          4: '▲２八飛と引くだけでは銀を失います。▲２一飛成なら、銀を取られても桂を取りながら龍を作れました。',
-                          5: '△８八角成で、残った銀を取ります。馬もできました。',
-                        },
-                        notesEn: {
-                          0: '▲2四歩 strikes at once on the second file, where Gote’s bishop is missing.',
-                          1: '△同歩 takes. If the rook comes forward, it becomes a target.',
-                          2: '▲同飛 overlooks a bishop drop. The rook now sits on the same diagonal as the silver on 8h.',
-                          3: '△3三角打 is a fork. It attacks the rook next to it and the silver far away on 8h.',
-                          4: '▲2八飛 retreats and leaves the silver behind. With ▲2一飛成, Sente could at least take a knight and make a dragon in return.',
-                          5: '△8八角成 takes the silver that was left behind and makes a horse.',
-                        },
-                        asks: {
-                          1: '角のいない筋を攻められました。先手の飛車を誘い出して反撃の目標にするには、どう応じますか？',
-                          3: '先手の飛車と、離れた場所の銀には守りがありません。持ち駒一枚で両方を狙える斜めの線を探してください。',
-                          5: '飛車は逃げました。もう一つの標的はどうなっていますか？',
-                        },
-                        asksEn: {
-                          1: 'Sente attacks the file your bishop has left. How do you answer so that the rook comes forward and becomes a target?',
-                          3: 'Sente’s rook and a distant silver are both unguarded. Find one diagonal where a piece in hand attacks both.',
-                          5: 'The rook ran away. What about the other target?',
-                        },
-                        comment:
-                          '角一枚で飛車と銀を同時に狙い、銀を取りました。角を持ち合ったら、守りのない駒が同じ斜めの線に二つ並んでいないかを毎手確かめます。',
-                        commentEn:
-                          'One bishop attacked rook and silver at once and won the silver. When bishops are in hand, check every move for two unguarded pieces on one diagonal.',
-                      },
+                      guardSilver,
                     ],
                   },
                   {
                     kind: 'deviation',
+                    slip: [2],
                     moves: '4f4g+ 4h4g 4b4g+ 5h4g',
                     punishNote: '４七には金と銀の二枚が利いています。攻める駒は歩と飛車だけなので、最後に飛車を取られます。',
                     punishNoteEn: 'A gold and a silver both guard 4g. Gote attacks with only a pawn and the rook, so the rook is lost at the end.',

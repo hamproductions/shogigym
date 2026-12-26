@@ -286,7 +286,7 @@ export default {
                 moves: '3c8h+ 7i8h 4a3b 6i5h 4e4f',
                 notes: {
                   0: '△８八角成。先に角を交換すれば、飛車は４二に置いたままです。',
-                  1: '▲同銀。お互いに角を打てるようになりました。',
+                  1: '▲同銀。おたがいに角を打てるようになりました。',
                   2: '△３二金。角がいなくなったので、２筋の歩を交換された後の飛車の成り込みに備えます。金が２三に利いています。',
                   3: '▲５八金左。６九の金が４七を守り、４八の銀を支えます。',
                   4: '△４六歩で４七を押さえ、銀がまっすぐ出るのをけん制します。',
@@ -403,7 +403,7 @@ export default {
               3: '△4五歩 opens the diagonal to the bishop on 8h.',
               4: '▲2八飛 is one option. The rook goes home and Sente keeps a pawn in hand.',
             },
-            comment: 'お互いに歩を一枚持ちました。２四に利かせてから飛車を振れば、先手にこの歩を渡さずに済みます。',
+            comment: 'おたがいに歩を一枚持ちました。２四に利かせてから飛車を振れば、先手にこの歩を渡さずに済みます。',
             commentEn: 'Both sides have a pawn in hand. Covering 2d before moving the rook would have discouraged the trade.',
           },
           {
