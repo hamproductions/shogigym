@@ -102,7 +102,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
     <NarrowColumn>
       {setup?.path && lessonMode === 'quiz' && (
         <styled.h3 m="0 0 {spacing.2}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={{ order: '-3' }}>
-          {chapterTitle}
+          {lesson.visibleTitle(chapterTitle, t('app.lesson'))}
         </styled.h3>
       )}
       {series && <SeriesNav series={series} lessonMode={lessonMode} />}
@@ -205,7 +205,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
               <strong>
                 <FlipMarks flipped={flipped}>{lesson.quizTask ?? t('lesson.yourMoveAsFindThe', { side })}</FlipMarks>
               </strong>
-              <Button minH="11" variant="ghost" alignSelf="flex-start" mt="2" onClick={lesson.revealAnswer}>
+              <Button minH="11" variant="ghost" alignSelf="flex-start" mt="2" disabled={checking} onClick={lesson.revealAnswer}>
                 {t('lesson.showMeTheAnswer')}
               </Button>
             </>

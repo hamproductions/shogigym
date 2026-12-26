@@ -21,6 +21,7 @@ export function RoundCard({ lesson, left, mistake }: { lesson: Lesson; left: Lef
             ? (lesson.aside ?? t('lesson.notThatOne', { move: moveText(liveSfen, mistake.usi) }))
             : t(roundQuestion(left))
       }
+      checking={lesson.checking}
       wrong={!!mistake && !lesson.checking && !lesson.aside}
       question={ask ?? t('offBook.round.find')}
       watch={mistake}

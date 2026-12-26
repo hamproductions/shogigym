@@ -14,6 +14,7 @@ import type { Lesson } from './useLesson'
 
 type FrameProps = {
   status: string
+  checking: boolean
   wrong: boolean
   question: string
   watch: ShownMistake | null
@@ -23,7 +24,7 @@ type FrameProps = {
   children?: ReactNode
 }
 
-export function QuestionFrame({ status, wrong, question, watch, onPiece, onMove, onBack, children }: FrameProps) {
+export function QuestionFrame({ status, checking, wrong, question, watch, onPiece, onMove, onBack, children }: FrameProps) {
   const { t } = useTranslation()
   const { flipped } = useSession()
   const card = useRef<HTMLDivElement>(null)
@@ -54,10 +55,10 @@ export function QuestionFrame({ status, wrong, question, watch, onPiece, onMove,
         <SquareText text={question} />
       </styled.strong>
       <Box display="flex" flexWrap="wrap" gap="2">
-        <Button minH="11" onClick={onPiece}>
+        <Button minH="11" disabled={checking} onClick={onPiece}>
           {t('lesson.whichPiece')}
         </Button>
-        <Button minH="11" onClick={onMove}>
+        <Button minH="11" disabled={checking} onClick={onMove}>
           {t('lesson.showTheMove')}
         </Button>
         {onBack && (
@@ -82,6 +83,7 @@ export function QuestionCard({ lesson, mistake, onBack }: { lesson: Lesson; mist
   return (
     <QuestionFrame
       status={lesson.checking ? t('lesson.checkingThatMove') : verdict}
+      checking={lesson.checking}
       wrong={!!mistake && !lesson.aside}
       question={lesson.question!}
       watch={mistake}

@@ -102,8 +102,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const incompleteOpening = !!course && done && !setupOf(course)?.path && !progress?.complete
   const openLine = useRef('')
   useEffect(() => {
-    if (active && course && atEnd && !(done && readingComplete) && !preview) openLine.current = course.id
-  }, [active, course, atEnd, done, readingComplete, preview, game.moves])
+    if (active && course && (atEnd || jumped === 'map') && !(done && readingComplete) && !preview) openLine.current = course.id
+  }, [active, course, atEnd, done, readingComplete, preview, game.moves, jumped])
   const finishedNow = useCallback(() => !!course && openLine.current === course.id, [course])
   const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !example && !done && !preview && !mistakes.mistake
   const question = asking && askedBranch && !asks[answerKey] ? studyQuestion(askedBranch, good.length, i18n.language) : undefined
@@ -419,7 +419,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       setAsks((seen) => ({ ...seen, [answerKey]: 'helped' }))
       setFound(null)
     },
-    jumped,
+    jumped: jumped === 'map' && course && !setupOf(course)?.path && done && progress?.complete ? null : jumped,
     justRight,
     checking,
     pickerSetup,
