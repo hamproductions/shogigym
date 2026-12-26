@@ -4,7 +4,7 @@ import { useSession } from '@/app/hooks/session'
 import { BackLink } from '@/app/panels/panels.styles'
 import { Button } from '@/app/ui/Button'
 import { FlipMarks } from '@/app/ui/SideMark'
-import { Grid, styled } from 'styled-system/jsx'
+import { Box, Grid, styled } from 'styled-system/jsx'
 
 type Props = {
   hint: string
@@ -16,10 +16,11 @@ type Props = {
   atStart: boolean
   onBack: () => void
   onNext: () => void
+  playRef?: (slot: HTMLDivElement | null) => void
   children?: ReactNode
 }
 
-export function GuideNav({ hint, label, aside, weight, atStart, onBack, onNext, children }: Props) {
+export function GuideNav({ hint, label, aside, weight, atStart, onBack, onNext, playRef, children }: Props) {
   const { i18n } = useTranslation()
   const { flipped } = useSession()
   const ja = i18n.language === 'ja'
@@ -39,10 +40,22 @@ export function GuideNav({ hint, label, aside, weight, atStart, onBack, onNext, 
           <FlipMarks flipped={flipped}>{hint}</FlipMarks>
         </styled.p>
       )}
-      <styled.nav display="grid" gridTemplateColumns="1fr 2fr" gap="2" mt="2" aria-label={ja ? '手順の移動' : 'Moves'}>
+      <styled.nav
+        display="grid"
+        gridTemplateColumns={playRef ? 'auto minmax(0, 1fr) minmax(0, 1.25fr)' : '1fr 2fr'}
+        gap="2"
+        mt="2"
+        aria-label={ja ? '手順の移動' : 'Moves'}
+        css={
+          playRef
+            ? { '&:has(> div:empty)': { gridTemplateColumns: '1fr 2fr' }, '& button': { minWidth: '0', height: 'auto', px: '2', whiteSpace: 'normal' } }
+            : undefined
+        }
+      >
         <Button minH="11" disabled={atStart} onClick={onBack} aria-keyshortcuts="ArrowLeft">
           ‹ {ja ? '戻る' : 'Back'}
         </Button>
+        {playRef && <Box ref={playRef} display="contents" />}
         {aside ? (
           <BackLink minH="11" onClick={onNext} aria-keyshortcuts="ArrowRight">
             {label}

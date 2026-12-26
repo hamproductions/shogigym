@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { coursesOf, setupOf } from '@/utils/book'
 import { courseById, findPath, sideToMove, type Course, type JosekiMove } from '@/utils/model'
@@ -13,13 +13,13 @@ import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { useFinish } from './finish/finishContext'
 import { actionLabel } from './guide/actionLabel'
 import { GuideHeader } from './guide/GuideHeader'
-import { isBeginnerUnit } from './finish/beginner'
+import { isBeginnerUnit, isStrategyUnit } from './finish/beginner'
 import { GuideNav } from './guide/GuideNav'
 import { GuideOptions } from './guide/GuideOptions'
 import { GuideReview } from './guide/GuideReview'
 import { GuideText } from './guide/GuideText'
 import { readsNotation } from './guide/notation'
-import { firstFigure, same, scriptOf } from './guide/script'
+import { firstFigure, guideIndex, guideSteps, same, scriptOf, sideLines } from './guide/script'
 import { ShownMistake } from './guide/ShownMistake'
 import { textHere } from './guide/textHere'
 import { useArrowKeys } from './guide/useArrowKeys'
@@ -48,32 +48,40 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, lastMove, prevSfen } = useSession()
   const setup = setupOf(course)
   const key = setup?.id ?? course.id
-  const chapters = setup ? coursesOf(setup.courseIds) : [course]
+  const chapters = useMemo(() => (setup ? coursesOf(setup.courseIds) : [course]), [setup, course])
   const leadIn = lessonLeadIn(course.root)
-  const [script] = useState(() => scriptOf(chapters))
+  const script = useMemo(() => scriptOf(chapters), [chapters])
   const [hold, setHold] = useState(false)
   const [pending, setPending] = useState(false)
-  const [index, setIndexState] = useState(() => positions.get(key) ?? 0)
+  const [selected, setIndexState] = useState(() => positions.get(key) ?? 0)
+  const { visit, setVisit } = lesson
+  const [playSlot, setPlaySlot] = useState<HTMLDivElement | null>(null)
   const setIndex = (value: number) => {
     positions.set(key, value)
     setIndexState(value)
   }
   const played = game.moves.slice(0, cursor)
+  const index = guideIndex(script, course.id, played, selected)
   const here = script[index]
   const readingIndex = here?.anchor ? 0 : lesson.readingIndex
   const readingComplete = here?.anchor ? !lesson.unread : lesson.readingComplete
   const toQuestion = lesson.unread && (!!here?.anchor || readingIndex === lesson.readingCount - 2)
   const { task } = lesson
-  const synced = !!here && here.course === course.id && same(here.path, played)
   const firstSteps = isBeginnerUnit(course)
   const notation = readsNotation(course)
-  const straightOn = firstSteps && lesson.answered
-  const nextIndex = script.findIndex((entry, i) => i > index && entry.pause && !(straightOn && (entry.variation || entry.anchor)))
-  const previousIndex = script.findLastIndex((entry, i) => i < index && entry.pause)
+  const strategy = isStrategyUnit(course)
+  const steps = guideSteps(script, index, strategy, firstSteps && lesson.answered)
+  const trip = visit?.course === course.id && index >= visit.at && index < visit.back && here?.variation ? visit : null
+  const returning = trip && steps.next === trip.back
+  const nextIndex = returning ? trip.from : steps.next
+  const previousIndex = trip && steps.previous < trip.at ? trip.from : steps.previous
+  const aside = trip?.from ?? steps.aside
+  const stepIndex = steps.immediate
   const next = script[nextIndex]
   const advanceCount = next?.course === course.id && same(next.path.slice(0, played.length), played) ? next.path.length - played.length : 0
 
-  const chapterEnd = readingComplete && (!next || next.course !== course.id)
+  const chapterEnd = !!here && !lesson.question && readingComplete && (!next || next.course !== course.id)
+  const playInNav = chapterEnd && strategy && lesson.compact
   const firstFinish = chapterEnd && firstSteps
   const words = useRef<HTMLDivElement>(null)
   const finishCard = useRef<HTMLDivElement>(null)
@@ -88,18 +96,15 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   }, [course.id, liveSfen, lesson.readingIndex, firstFinish])
 
   useEffect(() => {
-    if (synced || pending) return
-    const near = script.findIndex((entry, i) => i >= index - 1 && entry.course === course.id && same(entry.path, played))
-    const found = near >= 0 ? near : script.findIndex((entry) => entry.course === course.id && same(entry.path, played))
-    if (found >= 0) {
-      positions.set(key, found)
-      setIndexState(found)
-    }
-  })
+    if (index < 0 || selected === index || pending) return
+    positions.set(key, index)
+    setIndexState(index)
+  }, [index, selected, key, pending])
 
   const go = (target: number) => {
     const entry = script[target]
     if (!entry) return
+    if (visit && !entry.variation) setVisit(null)
     setIndex(target)
     if (entry.course !== course.id) {
       const next = courseById(entry.course)
@@ -110,14 +115,16 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
     }
     setSelection(null)
     setPromotion(null)
+    if (trip?.from === target) lesson.restoreReading(trip.reading)
     if (entry.path.length === played.length + 1 && same(entry.path.slice(0, -1), played)) return play(entry.path.at(-1)!)
-    if (game.start !== course.root.sfen || !same(game.moves.slice(0, entry.path.length), entry.path)) setGame({ start: course.root.sfen, moves: entry.path })
+    if ((strategy && here?.variation && !entry.variation) || game.start !== course.root.sfen || !same(game.moves.slice(0, entry.path.length), entry.path))
+      setGame({ start: course.root.sfen, moves: entry.path })
     setCursor(entry.path.length)
   }
   const finish = () => (series?.nextTopic ?? series?.back ?? lesson.leave)()
   const forward = () => {
     if (task.blocking) return task.nudge()
-    if (lesson.question) return lesson.revealQuestion()
+    if (lesson.question) return strategy ? undefined : lesson.revealQuestion()
     if (toQuestion) return lesson.setReadingIndex(lesson.readingCount - 1)
     if (!readingComplete) return lesson.setReadingIndex(readingIndex + 1)
     setHold(false)
@@ -133,7 +140,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const path: JosekiMove[] = lesson.node ? (findPath(course.root, lesson.node.id) ?? []) : []
   const nodes = [course.root, ...path.flatMap((b) => (b.child ? [b.child] : []))]
   const node = nodes.at(-1)!
-  const immediate = script[straightOn ? nextIndex : index + 1]
+  const immediate = script[stepIndex]
   const stepMove =
     immediate && immediate.course === course.id && immediate.path.length === played.length + 1 && same(immediate.path.slice(0, -1), played)
       ? immediate.path.at(-1)
@@ -141,8 +148,8 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const theirTurn = !!stepMove && sideToMove(node) !== course.userSide
 
   useEffect(() => {
-    if (here?.anchor || hold || pending || cursor < game.moves.length || !synced || !theirTurn || node.figures?.length) return
-    return afterLanding(PLAY_MS, () => go(index + 1), REST_MS)
+    if (!here || here.anchor || hold || pending || cursor < game.moves.length || !theirTurn || node.figures?.length) return
+    return afterLanding(PLAY_MS, () => go(stepIndex), REST_MS)
   })
 
   useArrowKeys(!shown, forward, back)
@@ -156,7 +163,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const line = body[readingIndex] ?? (ja ? asked?.ask : (asked?.askEn ?? asked?.ask))
   const parts = here?.anchor ? 1 : lesson.readingCount
   const chapter = chapters.findIndex((c) => c.id === course.id)
-  const end = nextIndex < 0 && readingComplete
+  const end = nextIndex < 0 && chapterEnd
   const entering = !!next?.variation && !here?.variation
   const action = actionLabel(t, {
     toQuestion,
@@ -168,10 +175,10 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
     stepMove,
     theirTurn,
     sfen: liveSfen,
-    notation,
+    notation: notation && !(strategy && theirTurn),
     nextTopic: !!series?.nextTopic,
   })
-  const nextLabel = `${action} ›`
+  const nextLabel = `${returning ? t('guide.backToMain') : action} ›`
   const yours = !!stepMove && !next?.variation && lesson.arrows.some((arrow) => arrow.usi === stepMove)
   const hint = here?.variation
     ? t('guide.viewingVariation')
@@ -195,7 +202,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
       gridColumn="1 / -1"
       onClick={() => {
         setHold(true)
-        go(index + 1)
+        go(stepIndex)
       }}
     >
       {t('guide.oneMove')}
@@ -239,9 +246,35 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
       </Grid>
 
       {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={atStart ? undefined : back} />}
+      {!chapterEnd && aside >= 0 && aside !== nextIndex && !task.blocking && (here?.variation || (!lesson.question && readingComplete)) && (
+        <Button
+          variant="ghost"
+          minH="11"
+          mt="2"
+          onClick={() => {
+            setHold(true)
+            go(aside)
+          }}
+        >
+          {t(here?.variation ? 'guide.backToMain' : 'guide.otherLine')}
+        </Button>
+      )}
       {chapterEnd && (
         <Box ref={finishCard} mt="5" scrollMarginTop="5">
-          <GuideReview course={course} lesson={lesson} check={setup?.check} shuffle={series?.shuffle} end={end} />
+          <GuideReview
+            course={course}
+            lesson={lesson}
+            check={setup?.check}
+            shuffle={series?.shuffle}
+            end={end}
+            playSlot={playInNav ? playSlot : null}
+            lines={strategy ? sideLines(script, course.id, played) : []}
+            onVisit={(line) => {
+              setVisit({ ...line, course: course.id, from: index, reading: lesson.reading })
+              setHold(true)
+              go(line.at)
+            }}
+          />
         </Box>
       )}
       {!brief && references}
@@ -257,11 +290,12 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
         chapters={chapters}
         chapter={chapter}
         ply={cursor}
-        below={!!shown || !!lesson.question || task.open}
+        below={!!shown || !!lesson.question || task.open || (strategy && chapterEnd)}
         complete={chapterEnd}
         plain={firstSteps}
         onBack={series?.back ?? lesson.leave}
         onJump={(at) => {
+          setVisit(null)
           setHold(true)
           lesson.setReadingIndex(0)
           go(at)
@@ -277,6 +311,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
         <GuideNav
           hint={hint}
           label={nextLabel}
+          playRef={playInNav ? setPlaySlot : undefined}
           aside={entering && readingComplete}
           weight={!chapterEnd ? 'primary' : firstSteps ? 'none' : 'secondary'}
           atStart={atStart}

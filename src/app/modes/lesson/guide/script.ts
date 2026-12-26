@@ -14,6 +14,27 @@ export const firstFigure = (node: JosekiNode | null | undefined): JosekiNode | u
 const stops = (node: JosekiNode | null | undefined) => !!node?.figures?.length || !!node?.branches.some((branch) => branch.kind === 'main' && branch.ask)
 export const same = (a: string[], b: string[]) => a.length === b.length && a.every((usi, i) => usi === b[i])
 
+export function guideIndex(script: Entry[], course: string, played: string[], selected: number) {
+  const matches = (entry: Entry) => entry.course === course && same(entry.path, played)
+  if (script[selected] && matches(script[selected])) return selected
+  return script.findIndex((entry) => !entry.anchor && matches(entry))
+}
+
+export function guideSteps(script: Entry[], index: number, optional: boolean, straightOn: boolean) {
+  const here = script[index]
+  const direct = optional && !here?.variation
+  const main = (entry: Entry) => !entry.variation && !entry.anchor
+  const next = script.findIndex((entry, i) => i > index && entry.pause && (!(direct || straightOn) || main(entry)))
+  const previous = script.findLastIndex((entry, i) => i < index && entry.pause && (!direct || main(entry)))
+  const immediate = direct ? script.findIndex((entry, i) => i > index && main(entry)) : straightOn ? next : index + 1
+  const aside = !optional
+    ? -1
+    : direct
+      ? script.findIndex((entry, i) => i > index && (next < 0 || i < next) && entry.pause && entry.variation && entry.course === here?.course)
+      : script.findIndex((entry, i) => i > index && entry.anchor === 'main' && entry.course === here.course)
+  return { next, previous, immediate, aside }
+}
+
 export function scriptOf(courses: Course[]) {
   const out: Entry[] = []
   for (const course of courses) {
@@ -84,4 +105,21 @@ export function checkpointsOf(script: Entry[]) {
     seen.add(key)
     return [{ ...entry, at }]
   })
+}
+
+export type SideLine = { at: number; back: number; ply: number; move: string }
+
+export function sideLines(script: Entry[], course: string, main: string[]) {
+  const lines: SideLine[] = []
+  let at = -1
+  for (const [i, entry] of script.entries()) {
+    if (entry.course !== course) continue
+    if (at < 0 && entry.variation && entry.pause && !entry.anchor) at = i
+    if (at < 0 || entry.anchor !== 'main') continue
+    const path = script[at].path
+    const ply = path.findIndex((move, p) => move !== main[p])
+    if (ply >= 0) lines.push({ at, back: i, ply, move: path[ply] })
+    at = -1
+  }
+  return lines
 }

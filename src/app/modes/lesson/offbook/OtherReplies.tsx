@@ -6,14 +6,17 @@ import { Marks } from '@/app/ui/SideMark'
 import type { Course } from '@/utils/model'
 import { moveText } from '@/utils/shogi'
 import { otherReplies } from '../finish/achievement'
+import type { SideLine } from '../guide/script'
 import type { Lesson } from '../useLesson'
 
 const SHOWN = 2
 
-export function OtherReplies({ course, lesson, moves }: { course: Course; lesson: Lesson; moves: string[] }) {
+export function OtherReplies({ course, lesson, moves, covered }: { course: Course; lesson: Lesson; moves: string[]; covered?: SideLine[] }) {
   const { t } = useTranslation()
   const [all, setAll] = useState(false)
-  const replies = otherReplies(course, moves).map((reply) => ({ ...reply, move: moveText(reply.sfen, reply.usi) }))
+  const replies = otherReplies(course, moves)
+    .filter((reply) => !covered?.some((line) => line.ply + 1 === reply.ply && line.move === reply.usi))
+    .map((reply) => ({ ...reply, move: moveText(reply.sfen, reply.usi) }))
   const twice = (name: string) => replies.filter(({ move }) => move === name).length > 1
   if (!replies.length) return null
   const hidden = replies.length - SHOWN

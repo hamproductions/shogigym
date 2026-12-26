@@ -236,8 +236,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const choosing = picking || (mode === 'drill' && !drill.item && !training.active)
   const barInPanel = !layout.compact && !layout.panelHidden
   const readingReport = layout.compact && layout.drawer && mode === 'analyze' && (tab === 'report' || tab === 'coach') && !preview
-  const guidedMistake = (mode === 'lesson' && lesson.guided) || drill.correction
-  const toldInPanel = mistakes.previewing && guidedMistake && tab === 'coach' && (layout.compact ? layout.drawer : !layout.panelHidden)
+  const toldInPanel =
+    mistakes.previewing && (mode === 'lesson' || drill.correction) && tab === 'coach' && (layout.compact ? layout.drawer : !layout.panelHidden)
   const banners = !toldInPanel && !reviewFlow.busy && !readingReport && !tsume.watching && (
     <BoardBanners mistake={mistake} onBack={goBack} playOn={!spar.halted} plainDrill={!!drill.correction} />
   )

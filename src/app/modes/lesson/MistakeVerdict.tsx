@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/app/hooks/session'
 import { LabelBadge, Muted, VerdictHead, VerdictTitle } from '@/app/panels/panels.styles'
-import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { Marks } from '@/app/ui/SideMark'
 import { LABELS } from '@/utils/analysis'
@@ -10,6 +9,7 @@ import type { Course } from '@/utils/model'
 import { moveText } from '@/utils/shogi'
 import { styled } from 'styled-system/jsx'
 import { triedLine } from './tasks/feedback'
+import { MistakeActions } from './MistakeActions'
 import type { Lesson } from './useLesson'
 
 const Told = styled('p', { base: { '&[data-ahead]': { visibility: 'hidden' } } })
@@ -76,9 +76,7 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
           {follows}
         </Muted>
       )}
-      <Button variant="primary" onClick={onBack}>
-        {t('lesson.goBackAndTryAgain')}
-      </Button>
+      <MistakeActions onBack={onBack} />
     </Card>
   )
 }

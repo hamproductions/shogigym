@@ -1,11 +1,12 @@
 import type { Text } from '@/data/strategies'
-import { lessonText } from '@/utils/book'
+import { lessonText, setupOf } from '@/utils/book'
 import type { Course, JosekiNode } from '@/utils/model'
 
 const UNITS = /^lesson-(rules-|basics-|castles-|attack-|endgame-|tesuji-|proverb-)/
 const LINE = { ja: /覚え(?:ておこう|よう|ること)[：:]\s*(.+)$/, en: /\b[Rr]emember:\s*(.+)$/ }
 
 export const isBeginnerUnit = (course: Pick<Course, 'setupId'>) => UNITS.test(course.setupId)
+export const isStrategyUnit = (course: Course) => setupOf(course)?.path?.[0] === '戦法・定跡'
 
 const lineIn = (text: string | undefined, lang: keyof typeof LINE) =>
   text

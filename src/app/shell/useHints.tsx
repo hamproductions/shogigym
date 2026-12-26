@@ -1,4 +1,6 @@
 import { BoardHints } from '@/app/modes/welcome/BoardHints'
+import { Hint } from '@/app/modes/welcome/Hint'
+import { isStrategyUnit } from '@/app/modes/lesson/finish/beginner'
 import { useShortScreen } from '@/app/hooks/useShortScreen'
 import { ControlKey } from '@/features/control-map/ControlKey'
 import { PieceHelpCard } from '@/features/piece-help/PieceHelpCard'
@@ -23,6 +25,8 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
   const { mode, course, game } = session
   const { lesson, levels, spar, board, training, view, analyze, layout, mistakes, mateRound, drill } = modes
   const chapterOver = lesson.done && lesson.readingComplete && !lesson.task.visible
+  const quiz = mode === 'lesson' && !!course && lesson.lessonMode === 'quiz'
+  const strategy = mode === 'lesson' && !!course && isStrategyUnit(course)
   const help = usePieceHelp({
     courseId: mode === 'lesson' ? course?.id : undefined,
     resting: mode === 'lesson' ? !course || chapterOver : mode === 'spar' && !game.moves.length,
@@ -30,9 +34,17 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
   const helpCard = !levels.welcome && (help.intro || help.codes.length > 0) && <PieceHelpCard help={help} />
   const hints =
     helpCard ||
-    (levels.level === 'new' && !levels.welcome && (
-      <BoardHints spar={spar} coachSays={board.assist ? says.message?.kind : undefined} lessonDone={lesson.done} onTeach={training.request} />
-    ))
+    (levels.level === 'new' &&
+      !levels.welcome &&
+      !quiz &&
+      (strategy ? (
+        <>
+          <Hint id="promote" when={!!session.promotion} />
+          <Hint id="hand" when={lesson.arrows.some(({ usi }) => usi[1] === '*')} />
+        </>
+      ) : (
+        <BoardHints spar={spar} coachSays={board.assist ? says.message?.kind : undefined} lessonDone={lesson.done} onTeach={training.request} />
+      )))
   const controlKey = view.showControl && (
     <ControlKey sidesKnown={mode !== 'view' && (mode !== 'analyze' || analyze.sideKnown)} onClose={() => view.setShowControl(false)} />
   )

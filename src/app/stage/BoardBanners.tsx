@@ -29,6 +29,7 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
   }
   const headline = mistakeHeadline(moveText(sfens[mistake.base], mistake.usi), mistake)
   const tactic = mode === 'tesuji'
+  const label = mistake.verdict && LABELS[mistake.verdict.label].text
   return (
     <div className={cx(banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' }), tactic && besideOpenPanel)} data-banner="" role="status">
       {mode !== 'drill' && <span className={bannerSeal({ tone: 'mistake' })}>{tactic ? t('tactics.notQuite') : mistakeSeal(mistake)}</span>}
@@ -40,7 +41,7 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill }: MistakeProps) {
         </span>
       )}
       {mode === 'tsume' && <span className={bannerText({ fit: 'short' })}>{t('app.notMate')}</span>}
-      {mode === 'lesson' && <span className={bannerText({ fit: 'short' })}>{mistake.verdict ? LABELS[mistake.verdict.label].text : t('app.mistake')}</span>}
+      {mode === 'lesson' && label && label !== mistakeSeal(mistake) && <span className={bannerText({ fit: 'short' })}>{label}</span>}
       <span className={bannerText({ fit: 'hide' })}>
         {!plainDrill && (
           <>

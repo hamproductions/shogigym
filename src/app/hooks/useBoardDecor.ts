@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Color, Square } from 'tsshogi'
 import { mentionedSquares, mentionColor, MENTION_OPACITY } from '@/app/modes/lesson/figureMarks'
-import { isBeginnerUnit } from '@/app/modes/lesson/finish/beginner'
+import { isBeginnerUnit, isStrategyUnit } from '@/app/modes/lesson/finish/beginner'
 import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
 import { opponentOf } from '@/utils/coach/exchange'
 import { cardText, stripText, type Tone } from '@/utils/coach/message'
@@ -136,7 +136,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   if (shown && assist && !spoilerFree && !preview && userTurn && atEnd && !gameOver) arrows.push({ usi: shown, color: LANE_AMBER })
   if (mode !== 'spar' && assist && review && isWeak(review.label) && tab === 'coach' && review.reply && reviewAt === cursor && !preview)
     arrows.push({ usi: review.reply.move, color: REFUTE_BLUE })
-  if (reply) arrows.push({ usi: reply.usi, color: REPLY_BLUE })
+  if (reply && !(mode === 'lesson' && course && isStrategyUnit(course))) arrows.push({ usi: reply.usi, color: REPLY_BLUE })
   if (preview && upcoming) arrows.push({ usi: upcoming, color: REPLY_BLUE })
   if (hoverLane && !preview && tab === 'engine') arrows.push({ usi: hoverLane, color: LANE_AMBER })
   if (focusSquare && focusCell) {

@@ -16,9 +16,10 @@ import { markOpened } from '@/app/practice'
 import { freshScore, type LessonMode, type Score, type Tab } from '@/app/types'
 import { moveGloss } from '@/app/pieces'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
-import { isBeginnerUnit } from './finish/beginner'
+import { isBeginnerUnit, isStrategyUnit } from './finish/beginner'
 import { figureMarks, type MentionMove } from './figureMarks'
 import { readsNotation } from './guide/notation'
+import type { SideLine } from './guide/script'
 import { roundQuestion, setRound, useRound } from './offbook/round'
 import { withoutAnswers } from './tasks/marks'
 import { castleById } from '@/features/castles/castles'
@@ -51,6 +52,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       ? t('readPieces.title')
       : undefined
   const [reading, setReading] = useState({ position: '', index: 0 })
+  const [visit, setVisit] = useState<(SideLine & { course: string; from: number; reading: typeof reading }) | null>(null)
   const [asks, setAsks] = useState<Record<string, 'found' | 'helped'>>({})
   const [found, setFound] = useState<Found | null>(null)
   const missedHere = useRef(new Set<string>())
@@ -202,6 +204,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     setRound(null)
     setJustRight(false)
     setReading({ position: '', index: 0 })
+    setVisit(null)
     setAnswerAt(null)
     setScore(freshScore())
     missedHere.current = new Set()
@@ -213,6 +216,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   }
 
   const restore = (snapshot: Snapshot) => {
+    setVisit(null)
     missedHere.current = new Set(snapshot.lessonAttempts?.missed ?? [])
     answeredHere.current = new Set(snapshot.lessonAttempts?.answered ?? [])
     shownHere.current = new Set(snapshot.lessonAttempts?.shown ?? [])
@@ -360,7 +364,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
         : showAnswer
           ? t('app.answerShownPlayTheGreen')
           : (quizTask ?? t('app.yourMoveAsFindThe', { me: sideMark(userSide) }))
-    return lessonMode === 'study' ? (compact ? t('app.theirMoveIsShownTap') : t('app.theirMoveIsShownPress')) : t('app.theirReplyComesInA')
+    if (lessonMode === 'quiz') return t('app.theirReplyComesInA')
+    if (isStrategyUnit(course)) return t('lesson.theirMove2')
+    return compact ? t('app.theirMoveIsShownTap') : t('app.theirMoveIsShownPress')
   }
 
   const foundLine = (() => {
@@ -399,6 +405,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     visibleTitle,
     question,
     questionOpen: !!secretUsi || task.open,
+    compact,
     unread,
     task,
     untold,
@@ -429,6 +436,9 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     mapOpen,
     setMapOpen,
     reading,
+    visit,
+    setVisit,
+    restoreReading: setReading,
     readingIndex,
     readingCount,
     readingComplete,

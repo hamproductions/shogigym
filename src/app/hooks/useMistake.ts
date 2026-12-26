@@ -25,8 +25,12 @@ function refutationOf(deviation: JosekiMove | undefined) {
 
 export function useMistake(session: BoardSession, setTab: (tab: Tab) => void) {
   const { t } = useTranslation()
-  const [mistake, setMistake] = useState<ShownMistake | null>(null)
-  const here = useLatest({ place: `${session.mode}|${session.course?.id ?? ''}`, sfen: session.liveSfen })
+  const position = { place: `${session.mode}|${session.course?.id ?? ''}`, sfen: session.liveSfen }
+  const here = useLatest(position)
+  const [shown, setShown] = useState<(typeof position & { value: ShownMistake }) | null>(null)
+  const mistake = shown && shown.place === position.place && shown.sfen === position.sfen && shown.value.base === session.cursor ? shown.value : null
+  if (shown && !mistake) setShown(null)
+  const setMistake = (value: ShownMistake | null) => setShown(value && { ...position, value })
 
   async function show(usi: string, expected: string, deviation?: JosekiMove, reason?: string) {
     let refutation = refutationOf(deviation)

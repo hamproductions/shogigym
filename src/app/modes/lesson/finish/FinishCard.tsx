@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Text } from '@/data/strategies'
 import type { Course } from '@/utils/model'
+import type { SideLine } from '../guide/script'
 import type { Lesson } from '../useLesson'
 import { BeginnerFinish } from './BeginnerFinish'
 import { isBeginnerUnit } from './beginner'
@@ -14,6 +15,8 @@ export type FinishCardProps = {
   actions: FinishAction[]
   unitEnd: boolean
   playFirst?: boolean
+  covered?: SideLine[]
+  playSlot?: HTMLDivElement | null
   check?: { question: Text; answer: Text }
   className?: string
   children?: ReactNode

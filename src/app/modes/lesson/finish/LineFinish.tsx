@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
@@ -6,11 +7,12 @@ import { finishedChapters } from '@/data/curriculum'
 import { Button } from '@/app/ui/Button'
 import { Card } from '@/app/ui/Card'
 import { useEngineSupported } from '@/utils/engine'
+import { canPlayAgainst } from '@/utils/opponentMove'
 import { useFormationRules } from '@/utils/formationTags'
 import { courseTitle } from '@/utils/model'
 import { LineIdeas } from '../LineIdeas'
 import { OtherReplies } from '../offbook/OtherReplies'
-import { lineToRemember } from './beginner'
+import { isStrategyUnit, lineToRemember } from './beginner'
 import { CheckQuestion } from './CheckQuestion'
 import { canPlayOn, isWholeGame } from './endPosition'
 import type { FinishAction, FinishCardProps } from './FinishCard'
@@ -27,7 +29,7 @@ import { useJudgement } from './useJudgement'
 
 const REACHED = 0.7
 
-export function LineFinish({ course, lesson, actions, playFirst = true, check, className, children }: FinishCardProps) {
+export function LineFinish({ course, lesson, actions, playFirst = true, check, className, covered, playSlot, children }: FinishCardProps) {
   const { t } = useTranslation()
   const { game, cursor, liveSfen, userSide } = useSession()
   const { level, onPlayOut } = useFinish()
@@ -44,7 +46,7 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
   const title = { ja: courseTitle(course, 'ja'), en: courseTitle(course, 'en') }
 
   const play: FinishAction | undefined =
-    onPlayOut && playable && (whole ? supported : judgement && judgement.rate >= REACHED)
+    onPlayOut && playable && canPlayAgainst(opponentFor(level), supported) && (whole || (judgement && judgement.rate >= REACHED))
       ? {
           label: t('finish.play'),
           run: () => onPlayOut({ sfen: liveSfen, side: userSide, goal: judgement?.goal ?? 'open', courseId: course.id, title }, opponentFor(level)),
@@ -52,11 +54,28 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
       : undefined
   const first = play && playFirst && whole
   const [main, ...others] = first ? [play, ...actions] : play ? [...actions.slice(0, 1), play, ...actions.slice(1)] : actions
+  const fromHere = first && isStrategyUnit(course)
+  const primary = main && (
+    <Button variant="primary" size="lg" w="100%" minH="12" mt="2" onClick={main.run}>
+      {main.label}
+    </Button>
+  )
 
   return (
     <Card tone="good" className={className} position="relative">
       {(!lesson.jumped || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
+      {covered && lesson.compact && children}
       <FinishHeader course={course} lesson={lesson} moves={moves} />
+      {fromHere &&
+        (playSlot
+          ? createPortal(
+              <Button variant="primary" minH="11" aria-label={play.label} onClick={play.run}>
+                {t('guide.playOut')}
+              </Button>,
+              playSlot,
+            )
+          : primary)}
+      {covered && !lesson.compact && children}
       <GainPicture sfen={liveSfen} side={userSide} gain={gain} />
       {line && lesson.lessonMode === 'quiz' && <RememberLine line={line} />}
       {course.ideas?.length ? (
@@ -81,11 +100,7 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
           )}
         </styled.p>
       )}
-      {main && (
-        <Button variant="primary" size="lg" w="100%" minH="12" mt="2" onClick={main.run}>
-          {main.label}
-        </Button>
-      )}
+      {!fromHere && primary}
       {main?.hint && <ActionHint>{main.hint}</ActionHint>}
       {main === play && play && judgement && (
         <styled.p m="{spacing.1.5} 0 0" color="fg.muted" textAlign="center">
@@ -93,8 +108,8 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
         </styled.p>
       )}
       <OtherActions actions={others} />
-      <OtherReplies course={course} lesson={lesson} moves={moves} />
-      {children}
+      <OtherReplies course={course} lesson={lesson} moves={moves} covered={covered} />
+      {!covered && children}
     </Card>
   )
 }

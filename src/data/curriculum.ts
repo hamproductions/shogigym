@@ -149,10 +149,10 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     wing: 'furibisha',
     name: { ja: '四間飛車', en: 'Fourth File Rook' },
     about: {
-      ja: '飛車を左から４つ目の筋（６筋）へ振り、玉を美濃囲いに入れます。相手が攻めてきたら反撃します。',
-      en: 'Swing the rook to the fourth file from the left (file 6), castle in Mino and hit back when the opponent attacks.',
+      ja: '飛車は自分から見て左から四つ目の筋へ。玉は右の美濃囲いへ。相手が攻めてきたら、手薄になった所を探します。',
+      en: 'Your rook plays on the fourth file from your left. Your king shelters in Mino on the right. When they attack, look for what they’ve left open.',
     },
-    units: ['shiken-basics', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
+    units: ['shiken-basics', 'shiken-after', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
     mains: ['shikenbisha', 'yoryu-shikenbisha'],
   },
   {
