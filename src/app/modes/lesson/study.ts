@@ -1,4 +1,5 @@
 import { lineOf, setupOf, strip } from '@/utils/book'
+import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { positionOf } from '@/utils/shogi'
 import { isLessonAnswer } from '@/utils/lessonMoves'
 import { sideToMove, type Course, type JosekiMove, type JosekiNode } from '@/utils/model'
@@ -26,8 +27,16 @@ export function openingSetup(course: Course) {
 
 export const answerKeyOf = (node: JosekiNode, ply: number) => `${ply}:${strip(positionOf(node.sfen).sfen)}`
 
-export function playedOpening(course: Course, moves: string[], quiz: boolean, answered: string[]) {
+export function lineProgress(course: Course, moves: string[], cursor: number, quiz: boolean, answered: string[]) {
+  const guided = !!setupOf(course)?.path
+  const from = guided ? lessonLeadIn(course.root).length : 0
   const { steps } = lineOf(course, moves)
-  if (steps.length !== moves.length || steps.some((step, ply) => step.usi !== moves[ply])) return false
-  return steps.some(({ node }, ply) => (quiz || studyBranch(course, node)) && answered.includes(answerKeyOf(node, ply)))
+  const mine = steps
+    .map((step, ply) => ({ ...step, ply }))
+    .filter(({ node, ply }) => ply >= from && sideToMove(node) === course.userSide && node.branches.some(isLessonAnswer))
+  const questions = guided || quiz ? [] : mine.filter(({ node }) => studyBranch(course, node))
+  const counted = questions.length ? questions : mine
+  const done = counted.filter(({ node, usi, ply }) => ply < cursor && moves[ply] === usi && (guided || answered.includes(answerKeyOf(node, ply)))).length
+  const complete = done > 0 && done === counted.length && steps.length === cursor && steps.every(({ usi }, ply) => moves[ply] === usi)
+  return { done, total: counted.length, questions: questions.length > 0, complete }
 }

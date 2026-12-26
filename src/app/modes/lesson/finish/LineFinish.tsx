@@ -64,7 +64,7 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
 
   return (
     <Card tone="good" className={className} position="relative">
-      {((!lesson.jumped && !lesson.onlyWatched) || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
+      {((!lesson.jumped && !lesson.incompleteOpening) || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
       {covered && lesson.compact && children}
       <FinishHeader course={course} lesson={lesson} moves={moves} />
       {lesson.closingNote && (

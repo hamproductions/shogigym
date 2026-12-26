@@ -12,7 +12,7 @@ import { analyze, engineSupported } from '@/utils/engine'
 import { isWeak, mistakeIsBad, unjudged } from '@/utils/mistake'
 import { sideToMove, type JosekiMove, type JosekiNode } from '@/utils/model'
 import { alsoMates, applyUsi, engineReady, isMate, moveText } from '@/utils/shogi'
-import { putOff, record } from '@/utils/srs'
+import { putOff, record, recordMiss } from '@/utils/srs'
 import { questionKey } from '@/app/modes/drill/positionCards'
 import { within } from '@/utils/within'
 import { pawnCue, readsNotation } from './guide/notation'
@@ -128,7 +128,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
         const missed = known || (verdict ? isWeak(verdict.label) : !comesLater(usi))
         if (!missed) return void (missedBefore || tried.forgive(key))
         if (!known) playSound('wrong')
-        if (counted) record(questionKey(liveSfen, course), false, course?.id)
+        if (counted && !missedBefore && !tried.revealed.includes(key)) recordMiss(questionKey(liveSfen, course), course?.id, shown)
         if (!answered) setScore((sc) => ({ ...sc, wrong: sc.wrong + 1 }))
       })
     return true

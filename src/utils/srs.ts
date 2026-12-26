@@ -43,7 +43,7 @@ export const subscribe = store.subscribe
 
 export const getCard = (key: string): Card | undefined => store.get()[key]
 
-export function record(key: string, correct: boolean, course?: string, now = Date.now()) {
+function grade(key: string, correct: boolean, course: string | undefined, now: number, afterHint: boolean) {
   store.change((cards) => {
     const card = cards[key] ?? { key, level: 0, due: now, mistakes: 0, reviews: 0 }
     const level = correct ? Math.min(card.level + 1, LADDER.length) : 1
@@ -54,13 +54,21 @@ export function record(key: string, correct: boolean, course?: string, now = Dat
         level,
         due: now + LADDER[level - 1],
         mistakes: card.mistakes + (correct ? 0 : 1),
-        reviews: card.reviews + 1,
+        reviews: afterHint && card.reviews ? card.reviews : card.reviews + 1,
         reviewedAt: now,
         lastCorrect: correct,
         course: course ?? card.course,
       },
     }
   })
+}
+
+export function record(key: string, correct: boolean, course?: string, now = Date.now()) {
+  grade(key, correct, course, now, false)
+}
+
+export function recordMiss(key: string, course: string | undefined, afterHint: boolean, now = Date.now()) {
+  grade(key, false, course, now, afterHint)
 }
 
 /** Solved with a hint: the level stays and the card leaves today's pile. */

@@ -76,10 +76,10 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
     const opening = !setupOf(course)?.path
     const line = lineOf(course, lessonMode === 'quiz' || opening ? game.moves : [])
     if (lesson.node?.id !== line.end.id) return
-    if (opening && (lesson.jumped || lesson.onlyWatched)) return
+    if (opening && (lesson.jumped || lesson.incompleteOpening)) return
     markChapterFinished(course.id)
     logPractice(trackOf(course), course.id)
-  }, [done, course, lessonMode, game.moves, lesson.readingComplete, lesson.node?.id, lesson.jumped, lesson.onlyWatched, finishedNow])
+  }, [done, course, lessonMode, game.moves, lesson.readingComplete, lesson.node?.id, lesson.jumped, lesson.incompleteOpening, finishedNow])
   if (!course && !catalogLoaded()) return <PanelSkeleton />
   if (!course) return <LearnPage lesson={lesson} level={level} {...learn} />
   const side = sideMark(userSide)
@@ -114,7 +114,11 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
       )}
       {progress && progress.total > 0 && (
         <styled.span color="fg.muted" fontSize="xs" fontWeight="bold">
-          {t('lesson.yourMoves', { value: Math.min(progress.done, progress.total), total: progress.total })}
+          {progress.questions
+            ? i18n.language === 'ja'
+              ? `答えた問題 ${progress.done} / ${progress.total}`
+              : `Questions answered ${progress.done} / ${progress.total}`
+            : t('lesson.yourMoves', { value: progress.done, total: progress.total })}
         </styled.span>
       )}
       {lessonMode === 'quiz' && (

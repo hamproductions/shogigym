@@ -2,9 +2,9 @@ import { LESSON_SHEET } from '@/app/hooks/useLayout'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN, Square } from 'tsshogi'
-import { courseTitle, findPath, loadCourse, sideToMove, type Course, type JosekiNode } from '@/utils/model'
+import { courseTitle, findPath, loadCourse, type Course, type JosekiNode } from '@/utils/model'
 import { moveText, positionOf } from '@/utils/shogi'
-import { putOff, record } from '@/utils/srs'
+import { putOff, recordMiss } from '@/utils/srs'
 import { questionKey } from '@/app/modes/drill/positionCards'
 import type { BoardArrow } from '@/rendering/Board3D'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
@@ -25,7 +25,7 @@ import { roundQuestion, setRound, useRound } from './offbook/round'
 import { withoutAnswers } from './tasks/marks'
 import { castleById } from '@/features/castles/castles'
 import { clearLearnBoard, useLearnView } from './learnView'
-import { openingSetup, playedOpening, studyBranch, studyQuestion } from './study'
+import { lineProgress, openingSetup, studyBranch, studyQuestion } from './study'
 import { useTask } from './tasks/useTask'
 import { useAnswer, type Found } from './useAnswer'
 import { useAttempts } from './useAttempts'
@@ -62,14 +62,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const answerKey = `${cursor}:${strip(liveSfen)}`
   const showAnswer = answerAt === answerKey
 
-  const progress = useMemo(() => {
-    if (!course) return null
-    const leadIn = setupOf(course)?.path ? lessonLeadIn(course.root).length : 0
-    const asked = lineOf(course, game.moves)
-      .steps.map((step, ply) => ({ ...step, ply }))
-      .filter(({ node, ply }) => ply >= leadIn && sideToMove(node) === course.userSide && node.branches.some(isLessonAnswer))
-    return { done: asked.filter(({ usi, ply }) => ply < cursor && game.moves[ply] === usi).length, total: asked.length }
-  }, [course, cursor, game.moves])
+  const progress = useMemo(
+    () => (course ? lineProgress(course, game.moves, cursor, lessonMode === 'quiz', tried.answered) : null),
+    [course, cursor, game.moves, lessonMode, tried.answered],
+  )
 
   const active = mode === 'lesson' && !!course
   const played = useMemo(() => game.moves.slice(0, cursor), [game.moves, cursor])
@@ -103,24 +99,25 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const asking = active && !preview && toMove === userSide && good.length > 0
   const offBook = active && !preview && !node
   const done = active && atEnd && !preview && !!node && node.branches.filter((b) => b.kind !== 'deviation').length === 0
-  const onlyWatched = !!course && done && !setupOf(course)?.path && !playedOpening(course, played, lessonMode === 'quiz', tried.answered)
+  const incompleteOpening = !!course && done && !setupOf(course)?.path && !progress?.complete
   const openLine = useRef('')
   useEffect(() => {
     if (active && course && atEnd && !(done && readingComplete) && !preview) openLine.current = course.id
-  }, [active, course, atEnd, done, readingComplete, preview])
+  }, [active, course, atEnd, done, readingComplete, preview, game.moves])
   const finishedNow = useCallback(() => !!course && openLine.current === course.id, [course])
   const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !example && !done && !preview && !mistakes.mistake
   const question = asking && askedBranch && !asks[answerKey] ? studyQuestion(askedBranch, good.length, i18n.language) : undefined
   const questionOpen = !!question
   const unread = guided && asking && !!nextAsked && !questionOpen && !asks[answerKey]
   const secretUsi = questionOpen || unread ? nextAsked?.usi : undefined
+  const concealTitle = !showAnswer && !asks[answerKey] && (lessonMode === 'quiz' || !!nextAsked)
   const titleNamesAnswer = (title: string) =>
-    !!secretUsi &&
-    good.some(({ usi }) => {
+    concealTitle &&
+    choices.filter(isLessonAnswer).some(({ usi }) => {
       const target = Square.newByUSI(usi.slice(2, 4))
       return !!target && title.normalize('NFKC').includes(squareName(target))
     })
-  const visibleTitle = (title: string, fallback: string) => (titleNamesAnswer(title) ? fallback : title)
+  const visibleTitle = (title: string, fallback: string) => (titleNamesAnswer(title) ? (titleNamesAnswer(fallback) ? t('app.lesson') : fallback) : title)
   const hidesAnswer = asking && (lessonMode === 'quiz' ? !showAnswer : !guided && !!secretUsi)
   const lastBranch = useMemo(
     () =>
@@ -367,10 +364,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   })()
 
   const noteHelp = (revealed: boolean) => {
-    if (!tried.shown.includes(answerKey) && !tried.missed.includes(answerKey) && !tried.answered.includes(answerKey)) {
+    const hinted = tried.shown.includes(answerKey)
+    if (!tried.revealed.includes(answerKey) && !tried.missed.includes(answerKey) && !tried.answered.includes(answerKey)) {
       const key = questionKey(liveSfen, course)
-      if (revealed) record(key, false, course?.id)
-      else putOff(key, course?.id)
+      if (revealed) recordMiss(key, course?.id, hinted)
+      else if (!hinted) putOff(key, course?.id)
     }
     if (revealed) tried.mark('revealed', answerKey)
     tried.mark('shown', answerKey)
@@ -445,7 +443,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     offBook,
     done,
     finishedNow,
-    onlyWatched,
+    incompleteOpening,
+    onlyWatched: incompleteOpening && !progress?.done,
     closingNote,
     waitingForReply,
     hidesAnswer,

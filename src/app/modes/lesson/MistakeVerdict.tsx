@@ -76,7 +76,7 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
       <MistakeActions onBack={onBack} />
       {extra.length > 0 && (
         <styled.details mt="2" key={mistake.usi}>
-          <styled.summary cursor="pointer" py="2.5" fontSize="sm" fontWeight="bold">
+          <styled.summary cursor="pointer" minH="11" py="2.5" fontSize="sm" fontWeight="bold">
             {t('app.analysis')}
           </styled.summary>
           <styled.ul m="{spacing.1.5} 0" pl="4" fontSize="sm" lineHeight="normal">

@@ -37,7 +37,7 @@ export function achievementOf(course: Course, lesson: Lesson, moves: string[]): 
   if (lesson.lessonMode === 'quiz') {
     const { right, retried = 0, shown = 0 } = lesson.score
     const total = right + retried + shown
-    return { found: right, total, stars: starsFor(right, total) }
+    return { found: right, total, stars: lesson.incompleteOpening ? 0 : starsFor(right, total) }
   }
   const tasks = tasksOn(course, moves)
   const { answered, missed, shown } = lesson.attempts()
@@ -46,7 +46,7 @@ export function achievementOf(course: Course, lesson: Lesson, moves: string[]): 
   const solved = tasks.filter((id) => records[id] > 0).length
   const found = solved + keys.filter((key) => answered.includes(key) && !missed.includes(key) && !shown.includes(key)).length
   const total = keys.length + tasks.length
-  return { found, total, stars: starsFor(found, total) }
+  return { found, total, stars: lesson.incompleteOpening ? 0 : starsFor(found, total) }
 }
 
 export function otherReplies(course: Course, moves: string[]) {
