@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Square } from 'tsshogi'
 import { useSession } from '@/app/hooks/session'
 import { Button } from '@/app/ui/Button'
 import { FlipMarks } from '@/app/ui/SideMark'
+import { pieceWord } from '@/utils/coach/names'
 import type { ShownMistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveText } from '@/utils/shogi'
@@ -26,7 +28,11 @@ type FrameProps = {
 
 export function QuestionFrame({ status, checking, wrong, question, watch, onPiece, onMove, onBack, children }: FrameProps) {
   const { t } = useTranslation()
-  const { flipped } = useSession()
+  const { flipped, course, position, selection } = useSession()
+  const picked = selection && (selection.from instanceof Square ? position.board.at(selection.from)?.type : selection.from)
+  const selected =
+    picked && !watch && !checking ? (course && !readsNotation(course) ? t('cards.selected') : t('learn.selectedPiece', { piece: pieceWord(picked) })) : status
+  const heading = useRef<HTMLSpanElement>(null)
   const card = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (document.activeElement === document.body) card.current?.focus({ preventScroll: true })
@@ -47,15 +53,22 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
       boxShadow="inset 0 0 0 1px {colors.accent}"
       _narrow={{ order: '-4', mt: '0', mb: '3' }}
     >
-      <styled.span minH="5" color={wrong ? 'danger' : 'accent.text'} fontSize="sm" fontWeight="bold" role="status">
-        <FlipMarks flipped={flipped}>{status}</FlipMarks>
+      <styled.span ref={heading} minH="5" color={wrong ? 'danger' : 'accent.text'} fontSize="sm" fontWeight="bold" role="status">
+        <FlipMarks flipped={flipped}>{selected}</FlipMarks>
       </styled.span>
       {children}
       <styled.strong fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal">
         <SquareText text={question} />
       </styled.strong>
       <Box display="flex" flexWrap="wrap" gap="2">
-        <Button minH="11" disabled={checking} onClick={onPiece}>
+        <Button
+          minH="11"
+          disabled={checking}
+          onClick={(event) => {
+            onPiece()
+            if (event.detail > 0) heading.current?.scrollIntoView({ block: 'nearest' })
+          }}
+        >
           {t('lesson.whichPiece')}
         </Button>
         <Button minH="11" disabled={checking} onClick={onMove}>
@@ -74,12 +87,10 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
 
 export function QuestionCard({ lesson, mistake, onBack }: { lesson: Lesson; mistake: ShownMistake | null; onBack?: () => void }) {
   const { t } = useTranslation()
-  const { course, liveSfen, userSide, selection } = useSession()
+  const { course, liveSfen, userSide } = useSession()
   const verdict = mistake
     ? (lesson.aside ?? (course && !readsNotation(course) ? t('guide.notThatMove') : t('lesson.notThatOne', { move: moveText(liveSfen, mistake.usi) })))
-    : selection && course && !readsNotation(course)
-      ? t('cards.selected')
-      : t('lesson.questionFor', { side: sideMark(userSide) })
+    : t('lesson.questionFor', { side: sideMark(userSide) })
   return (
     <QuestionFrame
       status={lesson.checking ? t('lesson.checkingThatMove') : verdict}

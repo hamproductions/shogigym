@@ -1,0 +1,90 @@
+export default {
+  kind: 'main',
+  moves: '6h7h 4b4d 7d5f 5c5d 5e5d 4d5d',
+  notes: {
+    0: '▲７八玉と、先手も玉を右側の戦場から遠ざけました。',
+    1: '△４四飛と浮きます。横の利きが７四まで届き、角に当たりました。',
+    2: '▲５六角と逃げました。今度は４五のほうを見ています。',
+    3: '△５四歩と５五の歩にぶつけます。中央が開けば、浮いた飛車が横にも縦にも動けます。',
+    5: '△同飛と取り返し、今度は縦に角をにらみます。間の５五は空いています。',
+  },
+  notesEn: {
+    0: '▲7八玉 takes Sente’s king away from the fighting on the right as well.',
+    1: '△4四飛 lifts the rook. Along the rank it reaches 7d and attacks the bishop.',
+    2: '▲5六角 retreats and keeps an eye on the fourth file.',
+    3: '△5四歩 challenges the pawn on 5e. If the center opens, the lifted rook can work sideways and forward.',
+    5: '△同飛 recaptures and attacks the bishop again, this time straight down the file.',
+  },
+  asks: {
+    1: '先手の角が歩を取って前に出ています。遠くから横の利きで狙える場所を探してください。',
+    3: '前へ出た大きな駒の道を増やしたいところです。中央でふさがっている筋を開いてください。',
+  },
+  asksEn: {
+    1: 'Sente’s bishop has come forward to take a pawn. Find a way to attack it sideways from afar.',
+    3: 'The big piece you brought forward needs more room. Open the blocked file in the center.',
+  },
+  branches: [
+    {
+      kind: 'main',
+      moves: '5f6e',
+      notes: { 0: '▲６五角。ここでは角を逃がしました。▲５七金とその場で角を守る方が粘れます。' },
+      notesEn: { 0: '▲6五角 gets the bishop out of the way. Sente also had the stronger option of supporting it with ▲5七金.' },
+      branches: [
+        {
+          kind: 'main',
+          moves: '5d5e',
+          notes: { 0: '△５五飛。横から角に当てながら、角がいた５六にも利かせました。' },
+          notesEn: { 0: '△5五飛 attacks the bishop from the side. The rook still covers 5f, the square the bishop just left.' },
+          asks: { 0: 'もう一度、角を追えますか？ 角がどこへ逃げられるかも考えましょう。' },
+          asksEn: { 0: 'Can you chase the bishop again? Look for its escape route before you move.' },
+          comment: '５六へ戻れば飛車に取られます。先手には▲６六歩と突いて、６五の角を歩で守る手が残っています。',
+          commentEn: 'If the bishop returns to 5f, the rook can take it. Sente can still play ▲6六歩 to defend the bishop on 6e with a pawn.',
+        },
+        {
+          kind: 'alt',
+          moves: '5d6d',
+          notes: { 0: '△６四飛。６三の歩に支えられ、縦に角を狙います。ただし、角は５六へ戻れます。' },
+          notesEn: { 0: '△6四飛 attacks the bishop along the file. The pawn on 6c guards the rook, but the bishop can go back to 5f.' },
+          comment: '角を追う手が二つあるときは、逃げ道を比べましょう。△５五飛なら５六も押さえられました。',
+          commentEn: 'When two moves chase a piece, compare the squares it can escape to. A rook on 5e would also cover 5f.',
+        },
+      ],
+    },
+    {
+      kind: 'alt',
+      moves: '5h5g',
+      notes: { 0: '▲５七金で角を守ります。飛車で取っても、金で取り返せます。' },
+      notesEn: { 0: '▲5七金 supports the bishop on 5f. If the rook takes it, the gold can take the rook.' },
+      branches: [
+        {
+          kind: 'main',
+          moves: '7b8b 6i6h 7a7b',
+          notes: {
+            0: '△８二玉。角を追うのはここまでにして、玉を５筋の戦いから遠ざけます。',
+            1: '▲６八金。玉の隣へ上がった金が、５七の金を支えます。',
+            2: '△７二銀。８二の玉の隣で、玉が守っていた６三の歩を守ります。',
+          },
+          notesEn: {
+            0: '△8二玉 leaves the bishop alone and moves the king farther from the fight on the fifth file.',
+            1: '▲6八金 brings the other gold next to the king. It backs up the gold on 5g.',
+            2: '△7二銀 steps beside the king and takes over the job of guarding the pawn on 6c.',
+          },
+          asks: { 0: '角に守りがつきました。中央から玉をもう一つ遠ざけるには？' },
+          asksEn: { 0: 'The bishop has a guard now. How could you take your king one step farther from the center?' },
+          comment: '飛車が５筋にいる間は、角を守る金も簡単には離れられません。その間に玉を囲いました。',
+          commentEn: 'The rook still ties the gold to the bishop. Gote used the time to tuck the king away.',
+        },
+        {
+          kind: 'deviation',
+          moves: '5d5f 5g5f',
+          punishNote: '角はもうただでは取れません。５七の金が５六を守っているので、角と引き換えに飛車を渡すことになります。',
+          punishNoteEn: 'The bishop is no longer free. The gold on 5g guards 5f, so taking the bishop costs you the rook.',
+          notes: { 0: '△５六飛と角を取りましたが、金がすぐ後ろにいます。', 1: '▲同金。角を取った飛車を取り返しました。' },
+          notesEn: { 0: '△5六飛 takes the bishop, but the gold is right behind it.', 1: '▲同金 takes the rook in return.' },
+          comment: '先手は飛車を持ち駒にしました。取る前に、相手が直前に動かした駒の利きを確かめましょう。',
+          commentEn: 'Sente now has a rook to drop. Before taking, check what the piece they just moved can reach.',
+        },
+      ],
+    },
+  ],
+}

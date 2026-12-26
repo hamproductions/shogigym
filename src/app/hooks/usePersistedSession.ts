@@ -8,6 +8,7 @@ import type { Drill } from '@/app/modes/drill/useDrill'
 import { waitingGame } from '@/app/modes/spar/game'
 import { changedElsewhere, knowSpar, mayWrite, restoredSpar, savedSpar, snapshotOf, type SavedGame } from '@/app/modes/spar/savedGame'
 import type { Spar } from '@/app/modes/spar/useSpar'
+import { OPENING_VERSION, restoreOpening } from '@/app/modes/lesson/restoreOpening'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { Tsume, TsumeLength } from '@/app/modes/tsume/useTsume'
 import { mergeCopies } from '@/app/games'
@@ -28,6 +29,7 @@ type SavedSession = {
   mode: Mode
   lesson?: {
     courseId: string
+    openingVersion?: number
     lessonMode: LessonMode
     moves: string[]
     score?: Score
@@ -115,7 +117,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
                 round: Array.isArray(saw.round) ? saw.round : undefined,
               }
             : undefined
-        const lessonNow = lessonSnapshot(lessonCourse)
+        const lessonNow = restoreOpening(lessonSnapshot(lessonCourse), saw?.openingVersion)
         if (lessonNow) saved.lesson = lessonNow
         const into = data.mode === 'spar' || data.mode === 'analyze' || data.mode === 'lesson' ? data.mode : 'spar'
         if (saved.spar && data.mode !== 'spar') saved.spar = waitingGame(saved.spar)
@@ -172,7 +174,18 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
       const changed = !!mine && mayWrite(before?.spar, mine)
       if (changed) next.spar = mine
       if (mode === 'lesson') {
-        if (course) next.lesson = { courseId: course.id, lessonMode, moves: game.moves.slice(0, cursor), score, attempts: attempts(), jumped, reading, round }
+        if (course)
+          next.lesson = {
+            courseId: course.id,
+            openingVersion: OPENING_VERSION,
+            lessonMode,
+            moves: game.moves.slice(0, cursor),
+            score,
+            attempts: attempts(),
+            jumped,
+            reading,
+            round,
+          }
         else delete next.lesson
       }
       if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, review: place }

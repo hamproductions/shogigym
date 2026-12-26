@@ -141,22 +141,23 @@ export default {
                     branches: [
                       {
                         kind: 'alt',
+                        slip: true,
                         moves: '6f6e',
                         notes: {
-                          0: '▲６五歩と仕掛けました。６六が空き、７七と２二の角どうしも向かい合っています。',
+                          0: '▲６五歩は仕掛けを急ぎすぎました。６六が空いて角が向かい合いますが、後手には６四の歩が残っています。',
                         },
                         notesEn: {
-                          0: '▲6五歩 starts the fight. With 6f empty, the bishops on 7g and 2b also face each other.',
+                          0: '▲6五歩 starts the fight too soon. It clears 6f between the bishops, but Gote still has a pawn on 6d.',
                         },
                         branches: [
                           {
                             kind: 'main',
                             moves: '6d6e',
                             notes: {
-                              0: '△同歩で一歩得です。角を交換されても玉で取り返せるので、落ち着いて取れます。',
+                              0: '△同歩で後手が一歩得です。先手が角を交換しても、３二の玉が２二の馬を取り返せます。',
                             },
                             notesEn: {
-                              0: '△同歩 wins a pawn. If Sente trades bishops, the king recaptures, so there is no need to worry.',
+                              0: '△同歩 wins Gote a pawn. If Sente takes the bishop on 2b and promotes, the king on 3b can take the horse.',
                             },
                             asks: {
                               0: '角の道も開いた仕掛けですが、自分の角は玉が守っています。用意しておいた手で応じてください。',
@@ -307,19 +308,20 @@ export default {
                 branches: [
                   {
                     kind: 'main',
+                    slip: [5],
                     moves: '4b3b 3h2h 8e8f 8g8f 8b8f B*7e 8f8g+',
                     notes: {
                       0: '△３二玉と、まず玉をずらします。４二のままだと、角を打たれて玉と飛車を同時に狙われます。',
                       2: '△８六歩。玉が安全になったので、守りの減った８筋を攻めます。',
                       4: '△同飛で飛車が前に出ました。次は８七に成り込めます。',
-                      5: '▲７五角と飛車を狙いました。でも、斜めの先に玉はもういません。',
+                      5: '▲７五角で飛車を狙いました。王手ではないので、後手は飛車を前に逃がしながら成れます。',
                       6: '△８七飛成で龍（成った飛車）ができました。王手ではないので、角を気にせず進めます。',
                     },
                     notesEn: {
                       0: '△3二玉 moves the king first. On 4b, a bishop drop could hit king and rook at the same time.',
                       2: '△8六歩 attacks the weakened eighth file now that the king is safe.',
                       4: '△同飛 brings the rook out, ready to promote on 8g.',
-                      5: '▲7五角 attacks the rook, but the king is no longer at the end of that diagonal.',
+                      5: '▲7五角 attacks the rook without giving check. That lets the rook escape by promoting.',
                       6: '△8七飛成 makes a dragon, a promoted rook. There was no check to answer, so the rook could simply go forward.',
                     },
                     asks: {
@@ -383,22 +385,23 @@ export default {
       },
       {
         kind: 'alt',
+        slip: true,
         moves: '2h6h 8e8f 8g8f 8b8f',
         notes: {
-          0: '▲６八飛と、守りより先に飛車を動かしました。８六を守る駒がまだいません。',
+          0: '▲６八飛は一手早い振り方です。８六で歩を交換すると、８八の角では前に出た飛車を取れません。',
           1: '△８六歩とすぐぶつけます。角が７七へ上がると消えてしまうチャンスです。',
           3: '△同飛と取り返し、飛車が前に出ました。次は８七へ進んで成る狙いです。',
         },
         notesEn: {
-          0: '▲6八飛 moves the rook before defending. Nothing guards 8f yet.',
+          0: '▲6八飛 is a move too early. After the pawns trade on 8f, the bishop on 8h cannot take a rook there.',
           1: '△8六歩 strikes at once. The chance disappears if the bishop reaches 7g.',
           3: '△同飛 recaptures and brings the rook out. Next it wants to promote on 8g.',
         },
         asks: {
-          1: '先手は守りを一手省きました。自分の飛車の前がどうなっているか、確かめてください。',
+          1: '先手が角を動かす前に、どこで歩を交換できそうですか？',
         },
         asksEn: {
-          1: 'Sente skipped a defensive move. Check what stands in front of your rook.',
+          1: 'Where can you trade pawns before Sente moves the bishop?',
         },
         branches: [
           {

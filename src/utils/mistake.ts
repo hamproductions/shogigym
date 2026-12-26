@@ -14,8 +14,13 @@ export const mistakeIsBad = (m: Mistake) => m.known || (m.verdict ? isWeak(m.ver
 
 export const unjudged = (m: Mistake) => !m.known && !m.verdict && m.loss === null
 
-export function mistakeSeal(m: Mistake) {
+export function mistakeLabel(m: Mistake) {
   const label = m.verdict?.label
+  return label && (!m.known || isWeak(label)) ? label : undefined
+}
+
+export function mistakeSeal(m: Mistake) {
+  const label = mistakeLabel(m)
   if (label === 'blunder') return i18n.t('mistake.blunder')
   if (label === 'mistake' || label === 'miss' || (m.known && !label)) return i18n.t('mistake.mistake')
   if (label === 'inaccuracy') return i18n.t('mistake.inaccuracy')

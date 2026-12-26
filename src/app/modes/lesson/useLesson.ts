@@ -45,6 +45,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const [score, setScore] = useState<Score>(freshScore)
   const [jumped, setJumped] = useState<'map' | 'back' | null>(null)
   const [justRight, setJustRight] = useState(false)
+  const [revised, setRevised] = useState<Snapshot['game']>()
   const [pickerSetup, setPickerSetup] = useState<string | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
   const learnView = useLearnView()
@@ -207,6 +208,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   }
 
   const reset = () => {
+    setRevised(undefined)
     openLine.current = ''
     setRound(null)
     setJustRight(false)
@@ -221,6 +223,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   }
 
   const restore = (snapshot: Snapshot) => {
+    setRevised(snapshot.revisedOpening ? snapshot.game : undefined)
     setVisit(null)
     tried.restore(snapshot)
     const at = sfenAfter(snapshot.game.start, snapshot.game.moves.slice(0, snapshot.cursor))
@@ -390,6 +393,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       const move = good[0] && positionOf(liveSfen).createMoveByUSI(good[0].usi)
       if (!move) return
       noteHelp(false)
+      mistakes.setMistake(null)
       session.setSelection({ from: move.from, color: move.color })
     },
     visibleTitle,
@@ -436,6 +440,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     readingComplete,
     setReadingIndex: (index: number) => setReading({ position: readingPosition, index }),
     progress,
+    revisedOpening: revised === game && atEnd && !preview,
     node,
     good,
     example,

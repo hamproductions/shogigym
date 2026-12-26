@@ -200,14 +200,14 @@ export default {
                       },
                       {
                         kind: 'alt',
-                        slip: true,
+                        slip: [0, 4],
                         moves: '4f3e 3d3e 2e2d 2c2d 2h2d 3e2d',
                         notes: {
                           0: '▲３五銀。先手の銀が歩を取ってきました。でも３五は、上がったばかりの銀が見張っているマスです。',
                           1: '△同銀。銀をただで取りました。先手には、ここで取り返せる駒がいません。',
                           2: '▲２四歩。先手は２筋から攻めを続けます。',
                           3: '△同歩。まず取ります。',
-                          4: '▲同飛。飛車が前へ出てきました。３五の銀のすぐ斜め後ろです。',
+                          4: '▲同飛と歩を取り返しましたが、２四には後手の銀が利いています。',
                           5: '△同銀。銀は斜め後ろにも下がれます。飛車までただで取りました。',
                         },
                         notesEn: {
@@ -215,7 +215,7 @@ export default {
                           1: '△同銀 takes the silver for nothing. Sente has no piece that can take back here.',
                           2: '▲2四歩 keeps attacking on the second file.',
                           3: '△同歩 takes first.',
-                          4: '▲同飛 brings the rook forward, diagonally behind the silver on 3e.',
+                          4: '▲同飛 takes back on 2d, a square Gote’s silver on 3e can reach.',
                           5: '△同銀. A silver can also step diagonally backward. Gote wins the rook for nothing too.',
                         },
                         asks: {
@@ -271,13 +271,14 @@ export default {
               },
               {
                 kind: 'alt',
+                slip: true,
                 moves: '4f3e 8e8f',
                 notes: {
-                  0: '▲同銀。先手は急いで歩を取り返しました。左の金はまだ６九にいます。',
+                  0: '▲同銀と歩を取り返すのを急いだので、左の金はまだ６九です。８八を守るのは７七の銀だけです。',
                   1: '△８六歩。守りの薄い８筋から反撃します。',
                 },
                 notesEn: {
-                  0: '▲同銀 hurries to win the pawn back. The left gold is still on 6i.',
+                  0: '▲同銀 rushes to take back. With the gold still on 6i, only the silver on 7g covers 8h.',
                   1: '△8六歩 strikes back on the eighth file, where Sente is thin.',
                 },
                 asks: {
@@ -294,28 +295,28 @@ export default {
                     notes: {
                       0: '▲同歩。先手は歩で取りました。８筋に後手の歩がなくなり、また歩を打てます。',
                       1: '△８八歩。得した歩で、８九の桂を狙います。左の金は届かないので、取れるのは７七の銀だけです。',
-                      2: '▲同銀。銀が下がって歩を取りました。でも、中央の守りがなくなりました。',
+                      2: '▲同銀で歩を取りました。７七が空いたので、５五から８八の銀まで斜めの道が通りました。',
                       3: '△５五角。空いた中央に角を打ちます。８八の銀と２八の飛車に、同時に当たりました。',
-                      4: '▲３八飛。先手は大事な飛車を逃がしました。',
+                      4: '▲３八飛。飛車は逃げましたが、奥の１九の香に角の利きが届くようになりました。',
                       5: '△８八角成。残った銀を取り、馬（成った角）ができました。',
                     },
                     notesEn: {
                       0: '▲同歩 takes with the pawn. Gote no longer has a pawn on the eighth file, so another one can be dropped there.',
                       1: '△8八歩 uses the pawn Gote won to attack the knight on 8i. The left gold cannot reach it, so only the silver on 7g can take.',
-                      2: '▲同銀 drops back to take the pawn, and the center loses its guard.',
+                      2: '▲同銀 takes the pawn. Vacating 7g opens a diagonal from 5e to the silver on 8h.',
                       3: '△5五角 drops into the open center. It attacks the silver on 8h and the rook on 2h at the same time.',
-                      4: '▲3八飛 saves the precious rook.',
+                      4: '▲3八飛 saves the rook but uncovers the lance on 1i.',
                       5: '△8八角成 takes the silver that was left and becomes a horse, a promoted bishop.',
                     },
                     asks: {
                       1: '８筋の歩がなくなり、もう一枚打てるようになりました。左の金が届かない場所で、下の段の駒を狙ってください。',
                       3: '先手の銀は二枚とも持ち場を離れました。中央から両側へ、長い道が通っています。',
-                      5: '一枚は逃げました。もう一枚は、まだ同じ線の上にいます。',
+                      5: '角で取れる駒が二枚あります。どちらを取る方が得ですか？',
                     },
                     asksEn: {
                       1: 'Your eighth-file pawn is gone, so you may drop another one there. Attack a back-rank piece on a square the left gold cannot reach.',
                       3: 'Both of Sente’s silvers have left their posts. Long lines run from the center to both sides.',
-                      5: 'One target ran away. The other is still standing on the same line.',
+                      5: 'Your bishop can take either of two pieces. Which is worth more?',
                     },
                     comment: '銀を得し、敵陣に馬ができました。二枚の銀を動かした先手は、左右を同時に守れませんでした。次は馬で桂や香も取りにいきます。',
                     commentEn:
@@ -324,30 +325,122 @@ export default {
                   {
                     kind: 'alt',
                     slip: true,
-                    moves: '7g8f B*5e 2h3h 5e9i+',
+                    moves: '7g8f B*5e',
                     notes: {
-                      0: '▲同銀。今度は銀で取ってきました。７七が空いて、中央から９九まで道が通りました。',
-                      1: '△５五角。９九の香と２八の飛車に、同時に当たります。',
-                      2: '▲３八飛。先手は飛車を逃がしました。',
-                      3: '△９九角成。香を取り、馬（成った角）ができました。',
+                      0: '▲同銀。７七が空き、中央から９九の香まで斜めの道が通りました。',
+                      1: '△５五角。９九の香と２八の飛車に、同時に当たります。飛車の先には１九の香もあります。',
                     },
                     notesEn: {
-                      0: '▲同銀 takes with the silver instead. That empties 7g and opens a line from the center to 9i.',
-                      1: '△5五角 hits the lance on 9i one way and the rook on 2h the other way.',
-                      2: '▲3八飛 saves the rook.',
-                      3: '△9九角成 takes the lance and becomes a horse, a promoted bishop.',
+                      0: '▲同銀 takes with the silver. Now that 7g is empty, a diagonal runs from the center to the lance on 9i.',
+                      1: '△5五角 forks the lance on 9i and the rook on 2h. Look one square past the rook. There is another lance on 1i.',
                     },
-                    asks: {
-                      1: '銀が上へ誘い出されました。その後ろに開いた長い道を、持ち駒で使ってください。',
-                      3: '先手は一枚しか助けられません。残ったほうを取ってください。',
-                    },
-                    asksEn: {
-                      1: 'The silver was lured upward. Use the piece in your hand on the long line that opened behind it.',
-                      3: 'Sente could save only one. Take what is left.',
-                    },
-                    comment: '香を得し、馬もできました。８六の銀は玉から離れたままです。次は馬を中央へ引いて、攻めにも守りにも使います。',
-                    commentEn:
-                      'Gote has won a lance and made a horse, while the silver on 8f stands far from its king. Next, bring the horse back toward the center, where it attacks and defends.',
+                    asks: { 1: '先手の銀が前に出ました。その後ろにどんな道が開きましたか？' },
+                    asksEn: { 1: 'Their silver just stepped forward. What line opened up behind it?' },
+                    branches: [
+                      {
+                        kind: 'main',
+                        moves: '4g4f 5e9i+',
+                        notes: {
+                          0: '▲４六歩で角の道をふさぎました。２八の飛車も、その先の１九の香も取れません。',
+                          1: '△９九角成。反対の斜めの道は開いたままです。香を取って馬を作りました。',
+                        },
+                        notesEn: {
+                          0: '▲4六歩 blocks the bishop’s path to the rook on 2h. The lance behind it on 1i is safe too.',
+                          1: '△9九角成 takes the lance and makes a horse. The pawn blocked only one diagonal.',
+                        },
+                        asks: { 1: '歩で道をふさがれました。まだ取れるのはどの駒ですか？' },
+                        asksEn: { 1: 'The pawn blocks one path. What can you still take?' },
+                        comment: '先手は歩一枚で飛車と１九の香を守りました。後手は９九の香を手に入れ、馬もできました。',
+                        commentEn: 'One pawn saved Sente’s rook and the lance on 1i. Gote still won the other lance and made a horse.',
+                      },
+                      {
+                        kind: 'alt',
+                        slip: true,
+                        moves: '2h3h',
+                        notes: { 0: '▲３八飛。飛車は逃げましたが、２八が空きました。▲４六歩なら角の道をふさげました。' },
+                        notesEn: { 0: '▲3八飛 saves the rook but leaves 2h empty. Sente could have blocked the diagonal with ▲4六歩 instead.' },
+                        branches: [
+                          {
+                            kind: 'main',
+                            moves: '5e1i+ 4i3i 1i5e',
+                            notes: {
+                              0: '△１九角成。飛車のいた２八を通って、奥の香を取りました。馬は２九の桂にも当たります。',
+                              1: '▲３九金で桂を守りました。▲３九飛でも守れます。',
+                              2: '△５五馬。飛車がどいた道を引き返すと、反対の隅の香も狙えます。',
+                            },
+                            notesEn: {
+                              0: '△1九角成 passes through the square the rook left. The bishop takes the lance, becomes a horse and attacks the knight on 2i.',
+                              1: '▲3九金 guards the knight. Moving the rook to 3i would also guard it.',
+                              2: '△5五馬 returns along the same diagonal. Now the horse attacks the lance in the opposite corner.',
+                            },
+                            asks: {
+                              0: '飛車が逃げました。今は二つの取り方があります。どちらを選びますか？',
+                              2: '桂に守りがつきました。反対の隅の駒にもう一度狙いをつけるには？',
+                            },
+                            asksEn: {
+                              0: 'The rook moved away. You have two captures now. Which would you play?',
+                              2: 'The knight has a guard now. How could you threaten the other corner again?',
+                            },
+                            comment: '馬を使って両方の隅を狙いました。先手は８九の桂を７七へ跳ねると、馬の道をふさげます。',
+                            commentEn:
+                              'The horse has threatened both corners. Sente can still block the path to the second lance by jumping the knight from 8i to 7g.',
+                          },
+                          {
+                            kind: 'alt',
+                            moves: '5e9i+ 8i7g',
+                            notes: {
+                              0: '△９九角成。銀が８六へ進んでから、こちらの道もずっと開いていました。今度は８九の桂に当たります。',
+                              1: '▲７七桂で逃げます。桂が利いているのは６五と８五です。',
+                            },
+                            notesEn: {
+                              0: '△9九角成 also wins a lance. This path has been clear since the silver went to 8f. The horse now attacks the knight on 8i.',
+                              1: '▲7七桂 saves the knight. It now attacks 6e and 8e.',
+                            },
+                            branches: [
+                              {
+                                kind: 'main',
+                                moves: 'L*8d',
+                                notes: { 0: '△８四香。桂が利く８五に近づかず、離れたまま８六の銀を狙います。後ろには飛車もいます。' },
+                                notesEn: { 0: '△8四香 attacks the silver on 8f from beyond the knight’s reach. The rook stands behind the lance.' },
+                                asks: { 0: '桂が逃げました。取ったばかりの駒を、すぐには取られずに銀に当てられる場所はどこですか？' },
+                                asksEn: { 0: 'The knight escaped. Where can you drop the piece you just won to attack the silver safely?' },
+                                comment: '香は離れていても前へ利きます。８五では桂に取られますが、８四か８三なら安全です。',
+                                commentEn: 'A lance can attack from a distance. Both 8d and 8c work. On 8e the knight could take it.',
+                              },
+                              {
+                                kind: 'alt',
+                                moves: 'L*8c',
+                                notes: { 0: '△８三香。飛車のすぐ前に打っても、８六の銀まで利きます。' },
+                                notesEn: { 0: '△8三香 lands right in front of the rook. The lance still reaches the silver on 8f.' },
+                                comment: '８四に打つ手と同じように、桂に取られない場所から銀を狙いました。',
+                                commentEn: 'Just as on 8d, the lance attacks the silver from outside the knight’s reach.',
+                              },
+                              {
+                                kind: 'deviation',
+                                moves: 'L*8e 7g8e 8b8e 8f8e',
+                                punishNote: '８五は逃げたばかりの桂が利くマスです。飛車で取り返そうとすると、銀に飛車まで取られます。',
+                                punishNoteEn:
+                                  'The knight that just escaped can take on 8e. Trying to win it back with the rook would lose the rook to the silver.',
+                                notes: {
+                                  0: '△８五香。銀のすぐ前まで近づきすぎました。',
+                                  1: '▲同桂。７七の桂が香を取りました。',
+                                  2: '△同飛はさらに損をする手です。８六の銀が８五を守っています。',
+                                  3: '▲同銀。攻めるはずの銀に飛車を取られました。',
+                                },
+                                notesEn: {
+                                  0: '△8五香 drops the lance too close to the silver.',
+                                  1: '▲同桂 takes the lance with the knight from 7g.',
+                                  2: '△同飛 makes things worse. The silver on 8f also guards 8e.',
+                                  3: '▲同銀 takes the rook with the very silver Gote meant to attack.',
+                                },
+                                comment: '銀の前まで近づく必要はありません。桂も銀も届かない場所を探しましょう。',
+                                commentEn: 'You can stay farther back. Look for a square that neither the knight nor the silver can reach.',
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
                   },
                 ],
               },
@@ -355,16 +448,16 @@ export default {
           },
           {
             kind: 'alt',
-            slip: [2],
+            slip: [0, 2],
             moves: '2h8h B*3c 8h7h 3c9i+',
             notes: {
-              0: '▲同飛。先手は飛車で取り返しました。飛車が、盤の隅まで続く長い斜めの線に乗りました。',
+              0: '▲同飛と取ると、飛車と９九の香が同じ斜めの線に並びます。銀で取れば、飛車はこの線に乗りません。',
               1: '△３三角。取ったばかりの角を打ち、遠くの飛車を狙います。',
               2: '▲７八飛。飛車は横へ逃げました。でも、その後ろの香が残っています。',
               3: '△９九角成。線の先の香を取り、馬（成った角）ができました。',
             },
             notesEn: {
-              0: '▲同飛 takes back with the rook, which now stands on a long diagonal.',
+              0: '▲同飛 puts the rook on the same diagonal as the lance on 9i. Taking with the silver would leave the rook off that line.',
               1: '△3三角 drops the captured bishop at once and aims at the rook from far away.',
               2: '▲7八飛 steps aside, but the lance behind the rook stays where it is.',
               3: '△9九角成 takes the lance at the end of the line and becomes a horse, a promoted bishop.',

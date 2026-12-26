@@ -8,7 +8,7 @@ import { moveText } from '@/utils/shogi'
 import { useSession } from '@/app/hooks/session'
 import { FlipMarks } from '@/app/ui/SideMark'
 import { lessonText, lineOf, mainBranch, setupOf } from '@/utils/book'
-import type { ShownMistake as Mistake } from '@/utils/mistake'
+import { mistakeLabel, type ShownMistake as Mistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveGloss } from '@/app/pieces'
 import type { Level } from '@/app/types'
@@ -105,6 +105,11 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
           {lesson.visibleTitle(chapterTitle, t('app.lesson'))}
         </styled.h3>
       )}
+      {lesson.revisedOpening && (
+        <Muted role="status" m="0 0 {spacing.2}" _narrow={{ order: '-5' }}>
+          {t('learn.revisedLine')}
+        </Muted>
+      )}
       {series && <SeriesNav series={series} lessonMode={lessonMode} />}
       {lessonMode === 'study' && <PositionJump course={course} lesson={lesson} />}
       {lesson.skipSetup && !mistake && (
@@ -118,7 +123,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
             ? i18n.language === 'ja'
               ? `答えた問題 ${progress.done} / ${progress.total}`
               : `Questions answered ${progress.done} / ${progress.total}`
-            : t('lesson.yourMoves', { value: progress.done, total: progress.total })}
+            : t(setup?.path ? 'lesson.yourMoves' : 'learn.lineMoves', { value: progress.done, total: progress.total })}
         </styled.span>
       )}
       {lessonMode === 'quiz' && (
@@ -219,7 +224,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
                   {lesson.aside ??
                     t('lesson.wasLabel', {
                       move: moveText(sfen, mistake.usi),
-                      label: (mistake.verdict ? LABELS[mistake.verdict.label] : LABELS.mistake).text,
+                      label: LABELS[mistakeLabel(mistake) ?? 'mistake'].text,
                     })}
                 </Marks>
               </Result>

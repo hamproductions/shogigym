@@ -5,7 +5,7 @@ import { useSession } from '@/app/hooks/session'
 import { cx } from '@/app/ui/cx'
 import { Icon } from '@/app/icons'
 import { FlipMarks, Marks } from '@/app/ui/SideMark'
-import { mistakeHeadline, mistakeIsBad, mistakeSeal, type ShownMistake } from '@/utils/mistake'
+import { mistakeHeadline, mistakeIsBad, mistakeLabel, mistakeSeal, type ShownMistake } from '@/utils/mistake'
 import { mainLine, promote } from '@/app/tree'
 import { isGameMode, type Preview } from '@/app/types'
 import { css } from 'styled-system/css'
@@ -32,7 +32,8 @@ function MistakeBanner({ mistake, preview, onBack, plainDrill, retry }: MistakeP
   const playLabel = playing ? t('app.pause') : mode === 'drill' && more ? t('cards.game.resume') : t('app.replay')
   const headline = mistakeHeadline(moveText(sfens[mistake.base], mistake.usi), mistake)
   const tactic = mode === 'tesuji'
-  const label = mistake.verdict && LABELS[mistake.verdict.label].text
+  const rating = mistakeLabel(mistake)
+  const label = rating && LABELS[rating].text
   return (
     <div className={cx(banner({ tone: mistakeIsBad(mistake) ? 'mistake' : 'ok' }), tactic && besideOpenPanel)} data-banner="" role="status">
       {mode !== 'drill' && <span className={bannerSeal({ tone: 'mistake' })}>{tactic ? t('tactics.notQuite') : mistakeSeal(mistake)}</span>}

@@ -29,6 +29,7 @@ export type Snapshot = {
   lessonMode: LessonMode
   score: Score
   reading?: Lesson['reading']
+  revisedOpening?: boolean
   round?: string[]
   lessonAttempts?: { answered: string[]; missed: string[]; shown?: string[]; revealed?: string[] }
   jumped?: 'map' | 'back'

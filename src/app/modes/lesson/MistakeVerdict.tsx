@@ -4,7 +4,7 @@ import { LabelBadge, Muted, VerdictHead, VerdictTitle } from '@/app/panels/panel
 import { Card } from '@/app/ui/Card'
 import { Marks } from '@/app/ui/SideMark'
 import { LABELS } from '@/utils/analysis'
-import { mistakeHeadline, mistakeIsBad, type ShownMistake } from '@/utils/mistake'
+import { mistakeHeadline, mistakeIsBad, mistakeLabel, type ShownMistake } from '@/utils/mistake'
 import type { Course } from '@/utils/model'
 import { moveText } from '@/utils/shogi'
 import { styled } from 'styled-system/jsx'
@@ -23,15 +23,14 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
   const asked = lesson.lessonMode === 'quiz' || lesson.hasQuestion
   const answer = moveText(sfen, mistake.expected)
   const named = !asked
+  const label = mistakeLabel(mistake)
   const follows = preview && preview.moves.length > 1 ? t(playing ? 'lesson.theBoardIsPlayingOut' : 'lesson.thatIsHowItContinues') : ''
   const reasons = tried.length ? [] : (mistake.verdict?.reasons.filter((reason) => !asked || !reason.includes(answer)) ?? [])
   const extra = mistake.note ? reasons : reasons.slice(1)
   return (
     <Card tone={mistakeIsBad(mistake) ? 'bad' : 'good'} className={className}>
       <VerdictHead>
-        {mistake.verdict && (
-          <LabelBadge style={{ ['--label' as string]: LABELS[mistake.verdict.label].color }}>{LABELS[mistake.verdict.label].symbol}</LabelBadge>
-        )}
+        {label && <LabelBadge style={{ ['--label' as string]: LABELS[label].color }}>{LABELS[label].symbol}</LabelBadge>}
         <VerdictTitle>
           <Marks>{tried.length ? t('lesson.notThatOne', { move: moveText(sfen, mistake.usi) }) : mistakeHeadline(moveText(sfen, mistake.usi), mistake)}</Marks>
         </VerdictTitle>

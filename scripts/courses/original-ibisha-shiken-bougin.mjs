@@ -1,3 +1,5 @@
+import thirdFile from './branches/bougin-third-file.mjs'
+
 export default {
   id: 'ibisha-vs-shikenbisha--bougin',
   title: '四間飛車への棒銀：間に立つ銀を誘い出す',
@@ -111,17 +113,20 @@ export default {
                     branches: [
                       {
                         kind: 'main',
+                        slip: [5],
                         moves: '7i6h 6c6d 6h5g 5c5d 4g4f 6a6b 3f3e',
                         notes: {
                           0: '▲６八銀。もう一枚の銀を中央へ運びます。攻めの銀が出たあとの穴を、この銀が埋めます。',
                           2: '▲５七銀で中央の穴が埋まりました。必要になれば４六へ出て、攻めの応援もできます。',
                           4: '▲４六歩。あとで４五へ突き、相手の銀を動かすための歩です。',
+                          5: '△６二金と囲いを固めました。ここで後手には、先に４五で歩をぶつける手もありました。',
                           6: '▲３五歩で攻め始めます。△同歩なら▲同銀と前へ出て、３三の角の正面へ迫れます。',
                         },
                         notesEn: {
                           0: '▲6八銀 brings the other silver toward the center, to fill the gap the attacking silver left behind.',
                           2: '▲5七銀 fills the gap in the center. If needed, it can step to 4f and join the attack.',
                           4: '▲4六歩 prepares a later push to 4e, whose job is to make Gote’s silver move.',
+                          5: '△6二金 adds to the castle. Gote missed the chance to start the fight first with a pawn push to 4e.',
                           6: '▲3五歩 starts the attack. If △同歩, then ▲同銀 comes forward and closes in on the bishop on 3c.',
                         },
                         asks: {
@@ -131,252 +136,15 @@ export default {
                           6: 'Both silvers and the rook are ready. Start the fight at the place your silver is watching.',
                         },
                         branches: [
-                          {
-                            kind: 'main',
-                            moves: '4b3b 2h3h 3c4b 3e3d',
-                            notes: {
-                              0: '△３二飛。攻められた３筋へ、飛車が応援に来ました。',
-                              1: '▲３八飛。飛車どうしが向かい合いました。間の駒がなくなれば、相手の飛車を直接取れます。',
-                              2: '△４二角。銀や歩に攻められる前に、角を引きました。',
-                              3: '▲３四歩と歩を取ります。相手が銀で取っても飛車で取っても、次の狙いが用意してあります。',
-                            },
-                            notesEn: {
-                              0: '△3二飛 sends the rook to help on the file under attack.',
-                              1: '▲3八飛 makes the rooks face each other. If the pieces between them disappear, Sente can take Gote’s rook.',
-                              2: '△4二角 steps back before a silver or pawn can attack the bishop.',
-                              3: '▲3四歩 takes a pawn. Sente has a follow-up ready whether Gote recaptures with the silver or the rook.',
-                            },
-                            asks: {
-                              1: '相手は大きな駒を守りに回しました。こちらも同じ筋に力を足してください。',
-                            },
-                            asksEn: {
-                              1: 'They moved a big piece over to defend. Add your own strength to the same file.',
-                            },
-                            branches: [
-                              {
-                                kind: 'main',
-                                moves: '4c3d 4f4e',
-                                notes: {
-                                  0: '△同銀。この銀が、飛車どうしの間に立つただ一枚の壁です。',
-                                  1: '▲４五歩は誘いの歩です。△同銀と取れば壁がなくなり、先手の飛車が３二の飛車を取れます。',
-                                },
-                                notesEn: {
-                                  0: '△同銀 recaptures. This silver is now the only wall between the two rooks.',
-                                  1: '▲4五歩 is bait. If the silver takes it, the wall is gone and Sente’s rook captures the rook on 3b.',
-                                },
-                                asks: {
-                                  1: '飛車どうしの間に、相手の銀が一枚だけ立っています。その銀が動きたくなる誘いを作ってください。',
-                                },
-                                asksEn: {
-                                  1: 'One silver stands alone between the two rooks. Give it a reason to leave its post.',
-                                },
-                                comment:
-                                  '３四の銀がいる間は、まだ相手の飛車を取れません。ただし銀も歩も、動けば後ろの道が開きます。相手の次の手が何の道を開けるかを見てください。',
-                                commentEn:
-                                  'While the silver stands on 3d, the rook on 3b is still safe. But when Gote’s silver or fourth-file pawn moves, a line opens behind it. Watch which line the next move opens.',
-                                branches: [
-                                  {
-                                    kind: 'alt',
-                                    slip: true,
-                                    moves: 'P*3f 4e4d 3f3g+',
-                                    notes: {
-                                      0: '△３六歩と打ち、先手の飛車の道を止めました。次に３七へ成って、飛車に当てる狙いです。',
-                                      1: '▲４四歩と取り、次に４三へ成って飛車と角の両方に当てる狙いです。相手より大きな狙いで競争します。',
-                                      2: '△３七歩成。と金（歩が成った駒で、金と同じ動き）が飛車に当たりました。',
-                                    },
-                                    notesEn: {
-                                      0: '△3六歩 blocks Sente’s rook and plans to promote on 3g with an attack on it.',
-                                      1: '▲4四歩 takes a pawn. Its next step, promoting on 4c, would attack rook and bishop at once, a bigger threat than Gote’s.',
-                                      2: '△3七歩成 makes a tokin, a promoted pawn that moves like a gold, and attacks the rook.',
-                                    },
-                                    asks: {
-                                      1: '飛車の道を止められました。守りに回らず、相手の飛車と角の両方に迫る方法を探してください。',
-                                    },
-                                    asksEn: {
-                                      1: 'Your rook is blocked. Rather than defend, look for a way to close in on their rook and bishop together.',
-                                    },
-                                    branches: [
-                                      {
-                                        kind: 'main',
-                                        moves: '3h3g 3d4e 3g3b+',
-                                        notes: {
-                                          0: '▲同飛。と金を守る駒はいないので、飛車で取れます。４四の歩の狙いも残りました。',
-                                          1: '△４五銀と、追われる前に銀が前へ出ました。飛車どうしの間の壁がなくなりました。',
-                                          2: '▲３二飛成で飛車を取り、龍（成った飛車）になりました。相手はこの龍を取り返せません。',
-                                        },
-                                        notesEn: {
-                                          0: '▲同飛 simply takes the tokin, because nothing protects it. The threat from the pawn on 4d is still there.',
-                                          1: '△4五銀 steps forward, and the wall between the rooks is gone.',
-                                          2: '▲3二飛成 takes the rook and makes a dragon, a promoted rook. Gote cannot recapture it.',
-                                        },
-                                        asks: {
-                                          0: 'と金が飛車に当たっています。逃げる前に、そのと金を守る駒がいるか見てください。',
-                                          2: '間に立っていた駒が動きました。自分の飛車の前に、いま何が見えますか。',
-                                        },
-                                        asksEn: {
-                                          0: 'The tokin attacks your rook. Before running, check whether anything protects it.',
-                                          2: 'The piece in between has moved. What does your rook see in front of it now?',
-                                        },
-                                        comment: '飛車を得して龍ができました。次は、龍が当たっている２一の桂を取るか、▲４三歩成で角にも迫ります。',
-                                        commentEn:
-                                          'Sente won a rook and has a dragon. Next, take the knight on 2a, which the dragon attacks, or promote on 4c to press the bishop.',
-                                      },
-                                      {
-                                        kind: 'deviation',
-                                        moves: '3h3i 3g2g',
-                                        punishNote: '３七のと金はただで取れました。逃げると△２七とで、今度は２六の銀が狙われます。飛車からはもう届きません。',
-                                        punishNoteEn:
-                                          'The tokin on 3g was free to take. After the retreat, △2七と goes after the silver on 2f, out of the rook’s reach.',
-                                        notes: {
-                                          0: '▲３九飛と逃げると、と金が盤の上に残ります。',
-                                          1: '△２七とと寄り、銀に当たりました。先手はまた守りの手を考えなければなりません。',
-                                        },
-                                        notesEn: {
-                                          0: '▲3九飛 runs away and leaves the tokin on the board.',
-                                          1: '△2七と steps over and attacks the silver. Sente has to find yet another defensive move.',
-                                        },
-                                        comment:
-                                          'と金が一枚残っただけで、飛車の次は銀と、順に追われます。取れる時に取っておけば、反撃はそこで終わっていました。',
-                                        commentEn:
-                                          'One surviving tokin chases the rook and then the silver. Taking it in time would have ended the counterattack.',
-                                      },
-                                    ],
-                                  },
-                                  {
-                                    kind: 'alt',
-                                    slip: true,
-                                    moves: '3d4e 3h3b+ 4b5c 3b2a',
-                                    notes: {
-                                      0: '△同銀と誘いに乗りました。銀が３筋を離れ、飛車どうしの間に何もなくなりました。',
-                                      1: '▲３二飛成。歩一枚で飛車を取り、龍（成った飛車）になりました。',
-                                      2: '△５三角。龍に当てられていた角が逃げました。',
-                                      3: '▲２一龍で桂も取ります。隣の１一の香にも当たっています。',
-                                    },
-                                    notesEn: {
-                                      0: '△同銀 takes the bait. The silver leaves the third file, and nothing is left between the rooks.',
-                                      1: '▲3二飛成 wins a rook for one pawn and becomes a dragon, a promoted rook.',
-                                      2: '△5三角 moves the bishop away from the dragon.',
-                                      3: '▲2一龍 takes the knight as well and attacks the lance next to it on 1a.',
-                                    },
-                                    asks: {
-                                      1: '銀が誘いに乗りました。開いた筋を使って、一番大きな得をしてください。',
-                                      3: '角が逃げました。龍の周りに、守りのない駒がまだ残っていませんか。',
-                                    },
-                                    asksEn: {
-                                      1: 'The silver took the bait. Use the open file for the biggest gain you can find.',
-                                      3: 'The bishop ran. Is there another unprotected piece near your dragon?',
-                                    },
-                                    comment: '歩一枚が、飛車と桂に変わりました。次は香を取るか、持ち駒の飛車を相手の陣地に打って玉へ近づきます。',
-                                    commentEn:
-                                      'One pawn turned into a rook and a knight. Next, take the lance or drop the rook in Gote’s camp to approach the king.',
-                                  },
-                                  {
-                                    kind: 'alt',
-                                    slip: true,
-                                    moves: '4d4e',
-                                    notes: {
-                                      0: '△同歩と取りました。４四の歩が動いたので、先手の角の道が隅まで通りました。',
-                                    },
-                                    notesEn: {
-                                      0: '△同歩 takes the pawn. With 4d empty, Sente’s bishop now sees all the way to the corner.',
-                                    },
-                                    branches: [
-                                      {
-                                        kind: 'main',
-                                        moves: '8h1a+ 4e4f 1a2a 4f4g+ 5h4g',
-                                        notes: {
-                                          0: '▲１一角成で香を取り、角が馬（成った角）になりました。隅に利いている相手の駒はありません。',
-                                          1: '△４六歩と進め、次に成る手を狙います。',
-                                          2: '▲２一馬で桂も取ります。３二の飛車にも当たり、もう一つ得ができそうです。',
-                                          3: '△４七歩成。と金（成った歩）が５八の金に当たりました。',
-                                          4: '▲同金。と金を守る駒はないので、取って終わりです。',
-                                        },
-                                        notesEn: {
-                                          0: '▲1一角成 takes the lance and becomes a horse, a promoted bishop. No Gote piece covers the corner.',
-                                          1: '△4六歩 pushes on and plans to promote.',
-                                          2: '▲2一馬 takes the knight too, and the horse now attacks the rook on 3b.',
-                                          3: '△4七歩成 makes a tokin, a promoted pawn, that attacks the gold on 5h.',
-                                          4: '▲同金 takes the tokin, which had no protection.',
-                                        },
-                                        asks: {
-                                          0: '相手の歩が動いて、長い道が開きました。その道の先に、守りのない駒がいませんか。',
-                                          2: '相手の歩が迫ってきましたが、まだ間に合います。馬の隣を見てください。',
-                                          4: '攻めの続きはあとにして、玉の近くに来た駒を片づけてください。',
-                                        },
-                                        asksEn: {
-                                          0: 'Their pawn moved and a long line opened. Is there an unprotected piece at the far end?',
-                                          2: 'Their pawn is coming, but there is still time. Look right next to your horse.',
-                                          4: 'Leave the attack for a moment and clean up the piece that came near your king.',
-                                        },
-                                        comment: '香と桂を得して、馬もできました。次に飛車が逃げたら、手に入れた香を３筋に打って３四の銀を狙います。',
-                                        commentEn:
-                                          'Sente has won a lance and a knight and made a horse. When the rook runs, drop the lance on the third file against the silver on 3d.',
-                                      },
-                                      {
-                                        kind: 'deviation',
-                                        moves: '8h3c+ 3b3c',
-                                        punishNote:
-                                          '３三には飛車と角と桂が利いています。△同飛で馬をただで取られます。守りのない隅まで進めば、香を取って馬が残りました。',
-                                        punishNoteEn:
-                                          'Rook, bishop and knight all cover 3c, so △同飛 takes the horse for nothing. Going on to the unguarded corner wins a lance and keeps the horse.',
-                                        notes: {
-                                          0: '▲３三角成は、同じ道の途中で止まる手です。飛車のすぐ前なので、守りが多すぎます。',
-                                          1: '△同飛。先手は何も取れないまま、大事な角を失いました。',
-                                        },
-                                        notesEn: {
-                                          0: '▲3三角成 stops halfway along the same diagonal, right in front of the rook, where Gote has many defenders.',
-                                          1: '△同飛. Sente has lost the bishop and taken nothing for it.',
-                                        },
-                                        comment: '道が開いたら、途中のマスに何枚の守りがいるかを数えます。守りのない一番奥まで進むのが、安全で得な手でした。',
-                                        commentEn:
-                                          'When a line opens, count the defenders on each square along it. Going all the way to the unguarded end was both safe and better.',
-                                      },
-                                    ],
-                                  },
-                                ],
-                              },
-                              {
-                                kind: 'alt',
-                                moves: '3b3d 2f3e 3d3b P*3d 4c3d 3e3d',
-                                notes: {
-                                  0: '△同飛と飛車で取り返しました。大事な飛車が、先手の銀の近くまで出てきました。',
-                                  1: '▲３五銀で飛車に当てます。３八の飛車が銀を守るので、△同飛なら▲同飛で飛車が取れます。',
-                                  2: '△３二飛と逃げました。先手の銀は、手番を失わずに一つ前へ進めました。',
-                                  3: '▲３四歩と打って、飛車の出口にふたをします。後ろの銀がこの歩を守っています。',
-                                  4: '△同銀と歩を取りましたが、先手の銀の目の前に来ました。',
-                                  5: '▲同銀で銀を取りました。△同飛と取り返されても、▲同飛で飛車が手に入ります。',
-                                },
-                                notesEn: {
-                                  0: '△同飛 recaptures with the rook, bringing a valuable piece close to Sente’s silver.',
-                                  1: '▲3五銀 attacks the rook. Sente’s rook on 3h protects the silver, so △同飛 loses the rook to ▲同飛.',
-                                  2: '△3二飛 runs away. Sente’s silver has gained a step without losing time.',
-                                  3: '▲3四歩 puts a lid on the rook’s way out. The silver behind protects this pawn.',
-                                  4: '△同銀 takes the pawn but lands right in front of Sente’s silver.',
-                                  5: '▲同銀 wins the silver. If △同飛 recaptures, ▲同飛 takes the rook.',
-                                },
-                                asks: {
-                                  1: '大きな駒が前へ出てきました。自分の飛車に守られながら、その駒に当てられる場所を探してください。',
-                                  3: '相手の飛車が下がりました。また出てくる前に、出口をふさいでください。',
-                                  5: '歩を取った駒を見てください。そのマスには、自分の駒が何枚利いていますか。',
-                                },
-                                asksEn: {
-                                  1: 'A big piece has come forward. Find a place where you attack it while your own rook protects you.',
-                                  3: 'Their rook went back. Block its way out before it returns.',
-                                  5: 'Look at the piece that took the pawn. How many of your pieces cover that square?',
-                                },
-                                comment: '歩一枚で銀が手に入り、３筋は先手の駒が押さえました。次は▲４五歩で、もう一つの筋からも攻めます。',
-                                commentEn: 'Sente won a silver for a pawn and controls the third file. Next, ▲4五歩 opens a second front.',
-                              },
-                            ],
-                          },
+                          thirdFile,
                           {
                             kind: 'alt',
-                            slip: true,
+                            slip: [0, 2],
                             moves: '3d3e 2f3e P*3d 2e2d 2c2d 3e2d 3c2d 2h2d',
                             notes: {
                               0: '△同歩と取りました。歩は得しましたが、３三の角の前が空きました。',
                               1: '▲同銀。２六で待っていた銀が、取り返しながら前へ出ました。',
-                              2: '△３四歩と打ち、銀を追い返そうとします。',
+                              2: '△３四歩と銀を追いました。銀は２四へも進めるので、追い返せるとは限りません。',
                               3: '▲２四歩。銀を引かずに攻めます。もし△３五歩と銀を取られても、▲２三歩成で角に当たります。',
                               5: '▲同銀。角に当たり、後ろの飛車が銀を守っています。',
                               6: '△同角と銀を取りました。角が、飛車の利いているマスに来ました。',
@@ -385,7 +153,7 @@ export default {
                             notesEn: {
                               0: '△同歩 wins a pawn, but it leaves the square in front of the bishop on 3c empty.',
                               1: '▲同銀 recaptures, and the silver that waited on 2f has moved forward.',
-                              2: '△3四歩 is dropped to drive the silver back.',
+                              2: '△3四歩 attacks the silver. Gote overlooks the silver’s other way forward, through 2d.',
                               3: '▲2四歩 attacks and leaves the silver where it is. If △3五歩 takes it, ▲2三歩成 makes a tokin that attacks the bishop.',
                               5: '▲同銀 attacks the bishop, and the rook behind protects the silver.',
                               6: '△同角 takes the silver, but the bishop now stands on a square the rook covers.',
@@ -482,38 +250,39 @@ export default {
           },
           {
             kind: 'alt',
-            slip: [4],
+            slip: [0, 4, 6],
             moves: '8b4b 2e2d 2c2d 2h2d P*2c 2d2c+ 3a3b 2c2b',
             notes: {
-              0: '△４二飛と先に飛車を動かしました。角がまだ２二にいるので、２四を守る駒がありません。',
+              0: '△４二飛は一手早い振り方です。２四で歩を交換すると、２二の角では前に出た飛車を取れません。',
               1: '▲２四歩とすぐぶつけます。角が３三へ上がると消えてしまうチャンスです。',
               3: '▲同飛と取り返し、飛車が前に出ました。次は２三へ進んで成る狙いです。',
               4: '△２三歩と打って止めに来ました。でも、この歩を守る駒がいません。',
               5: '▲同飛成。歩を取って、飛車が龍（成った飛車）になりました。２二の角にも当たっています。',
-              6: '△３二銀で龍を追い払うつもりです。ところが、角を守っていたのはこの銀でした。',
-              7: '▲同龍で角を取りました。３二の銀は横へ動けないので、龍を取り返せません。',
+              6: '△３二銀は龍を追うつもりですが、２二の角を守っていた銀が離れました。金を３二に上がれば、銀は角を守ったままです。',
+              7: '▲２二龍で角を取りました。３二の銀は横へ動けないので、龍を取り返せません。',
             },
             notesEn: {
-              0: '△4二飛 moves the rook first. The bishop is still on 2b, so nothing guards 2d.',
+              0: '△4二飛 comes too soon. After the pawns trade on 2d, the bishop on 2b cannot take a rook there.',
               1: '▲2四歩 strikes at once. The chance disappears as soon as the bishop reaches 3c.',
               3: '▲同飛 recaptures and brings the rook forward. Next it wants to promote on 2c.',
               4: '△2三歩 tries to stop the rook, but nothing protects this pawn.',
               5: '▲同飛成 takes the pawn and makes a dragon, a promoted rook. It also attacks the bishop on 2b.',
-              6: '△3二銀 tries to chase the dragon away, but this was the silver protecting the bishop.',
-              7: '▲同龍 wins the bishop. A silver cannot move sideways, so the one on 3b cannot take the dragon.',
+              6: '△3二銀 attacks the dragon but leaves the bishop behind. Moving the gold to 3b instead would keep the silver guarding the bishop.',
+              7: '▲2二龍 takes the bishop. A silver cannot move sideways, so the one on 3b cannot take the dragon.',
             },
             asks: {
-              1: '相手は守りの一手を後回しにしました。飛車の前を守る駒がいるか、確かめてください。',
+              1: '後手が角を動かす前に、どこで歩を交換できそうですか？',
               5: '飛車の前に壁を作られました。その壁を支えている駒はいますか。',
               7: '当てられてもあわてずに、相手の銀が動いて守りの外れた駒を探してください。',
             },
             asksEn: {
-              1: 'They put off a defensive move. Check whether anything guards the squares in front of your rook.',
+              1: 'Where can you trade pawns before Gote moves the bishop?',
               5: 'They put up a wall in front of your rook. Is anything holding that wall up?',
               7: 'You are under attack, but stay calm. Find the piece that lost its protection when the silver moved.',
             },
-            comment: '角を得して、龍もできました。３二の銀がどくと４二の飛車が龍に届くので、次は龍を２八へ引いて安全にします。',
-            commentEn: 'Sente has won a bishop and made a dragon. If the silver leaves 3b, the rook on 4b reaches the dragon, so next bring it home to 2h.',
+            comment: '３二の銀が飛車の横の利きを止めています。△２三銀と動くと、４二の飛車が龍を狙います。そこで龍が取れる２一の桂にも目を向けます。',
+            commentEn:
+              'The silver on 3b blocks its own rook. If it moves to 2c, the rook on 4b attacks your dragon. Look at the knight your dragon can take on 2a.',
           },
           {
             kind: 'alt',
