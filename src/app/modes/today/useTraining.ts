@@ -8,6 +8,8 @@ import { openLearn, openLibrary } from '@/app/modes/lesson/learnView'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { TesujiTrainer } from '@/app/modes/tesuji/useTesuji'
 import type { Tsume } from '@/app/modes/tsume/useTsume'
+import { shouldRequestTraining } from '@/boot/firstVisit'
+import { newPlayer, onArrival } from '@/personal/visit'
 import { useSettings } from '@/appearance/settings'
 import { useLatest } from '@/app/hooks/useLatest'
 import { catalogLoaded, useCourseVersion } from '@/utils/model'
@@ -45,7 +47,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   useCourseVersion()
   const { mainStrategy } = useSettings()
   const [step, setStepState] = useState<StepKind | null>(storedStep)
-  const [requested, setRequested] = useState(atRoot)
+  const [requested, setRequested] = useState(() => shouldRequestTraining(atRoot, newPlayer()))
   const [started, setStarted] = useState(false)
   const [summary, setSummary] = useState(false)
   const asked = useRef(false)
@@ -55,6 +57,11 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const planned = !!log.goals
   const worked = planned && Object.values(log.done).some(Boolean)
   const mate = mateToday(tsume.history, level)
+
+  useEffect(() => {
+    if (requested !== undefined) return
+    return onArrival((first) => setRequested((current) => current ?? first))
+  }, [requested])
 
   const setStep = (value: StepKind | null) => {
     setStepState(value)

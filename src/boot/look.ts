@@ -119,7 +119,7 @@ function draw() {
   const room = isRoom(environment) ? environment : null
   const { mode, spar } = read('joseki-practice:session:v2')
   const place = GAMES.includes(here) || (!here && !STUDY_MODES.includes(mode)) ? 'games' : 'study'
-  const firstGame = first && !here
+  const firstGame = !here && (first || !mode)
   const { rail, panel, nav, box: guess, band } = shell(firstGame ? '/' : here, WITH_EVAL_BAR.includes(here) || firstGame)
   const part = (name: string, style: string) => `<div class="${name}" style="${style}"></div>`
   const frame =
