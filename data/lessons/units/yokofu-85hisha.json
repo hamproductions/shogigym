@@ -10,8 +10,8 @@
     "en": "Side Pawn, bishop to 3c: come home, then build"
   },
   "intro": {
-    "ja": "相手が角を一つ上げて受ける、横歩取りでいちばん多い形です。飛車を帰して歩一枚の得を守り、金を左右に開いて組みます。その前に攻めてくる相手、玉を動かさない相手への勝ち方も覚えます。",
-    "en": "The most common Side Pawn game: they defend by stepping up with the bishop. You bring the rook home, keep your extra pawn and spread your golds. You also learn how to beat opponents who attack too early or leave the king at home."
+    "ja": "横歩を取ると、相手は角を３三へ上げました。飛車を元の筋に戻して、左右の金を動かします。途中で角を交換されたら、飛車の帰り道をもう一度見てください。",
+    "en": "After you take the side pawn, their bishop steps up to 3c. Bring your rook home and move the golds out to either side. If they trade bishops first, check your rook’s way back."
   },
   "check": {
     "question": {
@@ -181,8 +181,8 @@
     },
     {
       "title": {
-        "ja": "受けずに攻め合い、王手飛車",
-        "en": "Do not defend: race, then fork"
+        "ja": "手にした金の使い道",
+        "en": "What can they do with that gold?"
       },
       "side": "sente",
       "kind": "opening",
@@ -212,8 +212,8 @@
             "3c8h+"
           ],
           "text": {
-            "ja": "左側をふさぐ前に、相手が角を交換してきました。急な戦いです。",
-            "en": "Before you could close your left side, they trade bishops. A sudden fight begins."
+            "ja": "飛車がまだ２六にいる間に、相手の角が８八でこちらの角を取って成りました。",
+            "en": "Your rook is still on 2f. Their bishop just took yours on 8h and promoted."
           }
         },
         {
@@ -222,12 +222,17 @@
             "P*3h"
           ],
           "ask": {
-            "ja": "馬を、左の銀で取ってください。",
-            "en": "Take the horse with your left silver."
+            "ja": "金を７八に残したまま、馬を取り返せますか？",
+            "en": "Can you take the horse and leave the gold on 7h?"
           },
           "text": {
-            "ja": "ふしぎな歩です。狙いは、すぐに分かります。",
-            "en": "A strange pawn. You will see the point in a moment."
+            "ja": "左の銀で馬を取ると、今度は３八に歩を打たれました。次に取られそうなのは右の銀です。",
+            "en": "Your left silver took the horse. Now a pawn dropped on 3h threatens your other silver."
+          },
+          "marks": {
+            "arrows": [
+              "3h3i+"
+            ]
           }
         },
         {
@@ -236,12 +241,12 @@
             "B*4d"
           ],
           "ask": {
-            "ja": "銀のすぐ前に打たれました。その銀で取ってください。",
-            "en": "It landed right in front of your silver. Take it with that silver."
+            "ja": "右の銀を助けながら、持ち駒を増やすには？",
+            "en": "Can you save the threatened silver and add a piece to your hand?"
           },
           "text": {
-            "ja": "銀が上がったので、飛車を下へ引いても横の道がふさがっています。それが狙いでした。",
-            "en": "Your silver came up, so a rook that retreats down there cannot look sideways any more. That was the point."
+            "ja": "歩を取った銀は３八にいます。飛車を２八に引いても、その銀が邪魔で８八までは届きません。そこへ角を打たれました。",
+            "en": "Your silver took the pawn on 3h. If the rook goes back to 2h, that silver blocks its path to 8h. Now a bishop drops on 4d."
           }
         },
         {
@@ -256,8 +261,18 @@
               "8h"
             ],
             "done": {
-              "ja": "飛車と銀です。両方は守れません。",
-              "en": "Your rook and your silver. You cannot protect both."
+              "ja": "飛車と銀です。飛車を逃がしながら、相手の陣で取れる駒を探しましょう。",
+              "en": "Your rook and silver. As the rook escapes, look for something it can take in their camp."
+            },
+            "misses": {
+              "3h": {
+                "ja": "その銀は飛車の帰り道をふさぐ駒です。角の斜めの先を見てください。",
+                "en": "That silver blocks your rook’s path. Trace the bishop’s diagonals instead."
+              },
+              "7h": {
+                "ja": "金は８八を守っていますが、４四の角の斜めからは外れています。",
+                "en": "The gold guards 8h, but it is off the bishop’s diagonal."
+              }
             }
           }
         },
@@ -267,12 +282,12 @@
             "4d8h+"
           ],
           "ask": {
-            "ja": "守れないなら攻めます。まっすぐ走って、桂を取って成ってください。",
-            "en": "If you cannot defend, attack. Run straight ahead, take the knight and promote."
+            "ja": "狙われた大駒で反撃してください。どこで成れますか？",
+            "en": "How can the threatened rook strike back and promote?"
           },
           "text": {
-            "ja": "龍ができました。相手も銀を取って攻めてきます。",
-            "en": "You have a dragon. They take the silver and come on."
+            "ja": "桂を取って龍を作りました。相手の角は８八の銀を取って馬になりました。",
+            "en": "You took a knight and made a dragon. Their bishop took your silver on 8h and became a horse."
           }
         },
         {
@@ -281,45 +296,41 @@
             "8d8h+"
           ],
           "ask": {
-            "ja": "馬を、金で取ってください。",
-            "en": "Take the horse with your gold."
+            "ja": "馬を取ると、相手の飛車も走ってきます。角を二枚持つにはどうしますか？",
+            "en": "Their rook is ready to come down the file. How can you get a second bishop into your hand?"
           },
           "text": {
-            "ja": "相手の龍と玉が、斜め一本の線に並びました。まん中のマスは、まだ金が守っています。",
-            "en": "Their dragon and king now stand on one diagonal. But a gold still guards the square between them."
-          },
-          "marks": {
-            "boxes": [
-              "3c"
-            ]
+            "ja": "馬を取った金を、相手の飛車が取って成りました。相手は金を一枚持ち、３二の金もまだ動いていません。",
+            "en": "Your gold took the horse. Their rook took that gold and promoted. They now have a gold in hand and another still on 3b."
           }
         },
         {
           "moves": [
-            "2a3a",
-            "3b3a"
+            "2a3a"
           ],
           "ask": {
-            "ja": "その金をどかします。金の後ろの銀を、龍で取ってください。",
-            "en": "Move that gold: take the silver behind it with your dragon."
+            "ja": "３二の金を動かしたいところです。どの王手を選びますか？",
+            "en": "You want the gold on 3b to move. Which check would you play?"
           },
           "text": {
-            "ja": "守りの金が、奥へ引き離されました。",
-            "en": "The gold has been pulled away to the back."
+            "ja": "銀を取って王手です。玉が逃げる手も、３二の金で龍を取る手も、持ち駒を打って王手を止める手もあります。",
+            "en": "You took a silver with check. They can move the king, take your dragon with the gold on 3b, or drop a piece to block."
           }
         },
         {
           "moves": [
-            "B*3c",
-            "5a6b"
+            "3b3a",
+            "B*3c"
           ],
-          "ask": {
-            "ja": "玉と龍を同時に狙うマスに、角を打ってください。",
-            "en": "Drop your bishop where it hits the king and the dragon at once."
+          "asks": {
+            "1": {
+              "ja": "金が龍を取りました。どこからなら、王手と龍取りを同時に狙えますか？",
+              "en": "The gold took your dragon. Where can you check the king and attack their dragon at once?"
+            }
           },
           "text": {
-            "ja": "王手です。玉を助けている間に、龍を取れます。",
-            "en": "It is check. While they save the king, the dragon is yours."
+            "ja": "３三の角は、斜めの一方で５一の玉に王手。もう一方で８八の龍を狙います。３一へ移った金は３三に戻れません。",
+            "en": "From 3c one diagonal checks the king on 5a. The other reaches the dragon on 8h. The gold on 3a is two steps away."
           },
           "marks": {
             "arrows": [
@@ -330,15 +341,18 @@
         },
         {
           "moves": [
+            "5a6b",
             "3c8h+"
           ],
-          "ask": {
-            "ja": "相手の龍を取ってください。",
-            "en": "Take their dragon."
+          "asks": {
+            "1": {
+              "ja": "玉が逃げました。もう一方の斜めを使い、馬を作ってください。",
+              "en": "The king moved. How can you use the other diagonal to make a horse?"
+            }
           },
           "text": {
-            "ja": "龍を取って、大きく駒得しました。覚えよう：王手で大駒を狙う線は、守りをどかしてから。",
-            "en": "You took the dragon and are far ahead. Remember: to fork king and big piece, first pull the guard away."
+            "ja": "敵陣の３三から出たので、８八で龍を取りながら成れます。覚えよう：王手をする前に、盤上の守りと、相手が持ち駒で受ける手を両方見ます。",
+            "en": "Your bishop started in their camp, so it could take the dragon on 8h and promote. Remember: look for a defender on the board and a piece they can drop."
           }
         }
       ],
@@ -351,9 +365,73 @@
           ],
           "kind": "deviation",
           "text": {
-            "ja": "飛車だけを逃がしたので、銀をただで取られて、馬ができました。横の道は、自分の銀がふさいでいます。",
-            "en": "You saved only the rook, and they took the silver and made a horse. Your own silver blocks the rook’s view sideways."
+            "ja": "飛車を引いても、３八の銀が横の道をふさぎます。８八の馬を金で取れば、今度は相手の飛車がその金を取って成れます。",
+            "en": "You brought the rook back, but your silver on 3h blocks it. If your gold takes the horse on 8h, their rook can take that gold and promote."
           }
+        },
+        {
+          "from": 5,
+          "moves": [
+            "B*3c",
+            "3b3c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "３二の金が角を取りました。ここで龍で銀を取って王手しても、相手はさっき取った金を４一に打って受けられます。",
+            "en": "The gold on 3b took your bishop. Even if you now take the silver with check, they can block on 4a with the gold they just won."
+          }
+        },
+        {
+          "from": 6,
+          "moves": [
+            "G*4a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手は８八で取った金を４一に打ちました。３二の金は動かず、今は二枚の金が龍を狙っています。",
+            "en": "They block on 4a with the gold they won on 8h. The gold on 3b stays put. Both golds now attack your dragon."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3a1a"
+              ],
+              "ask": {
+                "ja": "龍を逃がしながら、もう一枚取れますか？",
+                "en": "How can your dragon escape with one more piece?"
+              },
+              "text": {
+                "ja": "隅の香を取りました。３二の金が３三を守ったままなので、両取りにこだわらず、龍を残しました。",
+                "en": "You took the lance in the corner. The gold on 3b still guards 3c, so you kept your dragon instead of trying the fork."
+              }
+            }
+          ]
+        },
+        {
+          "from": 7,
+          "moves": [
+            "S*4b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手は玉を動かさず、銀で角の道をふさぎました。もう一つの斜めはどうでしょうか？",
+            "en": "A silver blocks the check without moving the king. What happened to the other diagonal?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "3c8h+"
+              ],
+              "ask": {
+                "ja": "王手が止まっても、残った狙いを生かせますか？",
+                "en": "Can you still use the other threat now that the check is blocked?"
+              },
+              "text": {
+                "ja": "銀がふさいだのは玉への道だけです。もう一方の斜めで龍を取り、馬を作れました。",
+                "en": "The silver blocked only the path to the king. Your bishop took the dragon on the other diagonal and promoted."
+              }
+            }
+          ]
         }
       ]
     },

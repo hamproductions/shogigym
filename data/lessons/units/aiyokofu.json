@@ -10,8 +10,8 @@
     "en": "Double Side Pawn: defend with a threat"
   },
   "intro": {
-    "ja": "相手も横の歩を取り返してくる、いちばん激しい横歩取りです。大切なのは、守る手で相手の飛車を追うこと。飛車が逃げた先ごとに、得をする一手が待っています。",
-    "en": "The wildest Side Pawn game: they take your side pawn as well. The key is to defend with a move that chases their rook. Wherever it runs, one good move is waiting for you."
+    "ja": "おたがいに飛車で横の歩を取ったところから始めます。相手の飛車が金を狙ってきたら、受けながら飛車を追える手を探してください。逃げる先で、次の狙いが変わります。",
+    "en": "Both rooks have taken a side pawn. When their rook attacks your gold, see if you can defend it while chasing the rook. Where the rook goes next will change your plan."
   },
   "check": {
     "question": {
@@ -19,8 +19,8 @@
       "en": "Their rook attacks your gold. Which defense gains the most?"
     },
     "answer": {
-      "ja": "飛車の道をふさぎながら、その飛車に当てる受けです。相手は次に逃げなければなりません。",
-      "en": "One that blocks the rook and attacks it at the same time. Then they must spend a move to run."
+      "ja": "金までの道をふさぎながら、飛車にも当てる手です。相手が飛車を動かしたら、新しい位置から何を狙っているか見てください。",
+      "en": "Block the path to the gold and threaten the rook with the same move. When it moves, check what it attacks from its new square."
     }
   },
   "references": [
@@ -180,8 +180,8 @@
     },
     {
       "title": {
-        "ja": "玉と飛車を、一本の線で",
-        "en": "King and rook on one line"
+        "ja": "二つの斜めが交わる所",
+        "en": "Where two diagonals meet"
       },
       "side": "sente",
       "kind": "opening",
@@ -211,48 +211,77 @@
             "7f2f"
           ],
           "text": {
-            "ja": "今度の相手は、飛車を桂のほうへ大きく逃がしました。",
-            "en": "This time their rook runs far across the board, toward your knight."
+            "ja": "銀で飛車を追うと、今度は２六から桂を狙ってきました。",
+            "en": "Your silver chases the rook across the board. From 2f it now threatens your knight."
           },
           "marks": {
             "arrows": [
               "2f2i+"
             ]
+          },
+          "asks": {
+            "18": {
+              "ja": "金を狙う飛車の道をふさぎながら、その飛車にも当ててください。",
+              "en": "How can you block the rook’s path to your gold and threaten that rook at the same time?"
+            }
           }
         },
         {
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "右端のあるマスに角を打つと、相手の二枚に当たります。玉と、もう一枚をタップ。",
-              "en": "On one square of the right edge, a bishop would hit two enemy pieces. Tap the king and the other one."
+              "ja": "相手の玉と、王手をかけながら狙いたい大駒を選んでください。",
+              "en": "Tap their king and the piece you want to win with a check."
             },
             "squares": [
               "5a",
               "2f"
             ],
             "done": {
-              "ja": "玉と飛車です。間の道は、どちらも空いています。",
-              "en": "King and rook. Both ways are open."
+              "ja": "玉と飛車です。それぞれから斜めの道をたどってみてください。",
+              "en": "The king and rook. Trace a diagonal back from each one."
+            },
+            "misses": {
+              "3d": {
+                "ja": "それは自分の飛車です。桂を狙っているのはどちらの飛車ですか？",
+                "en": "That rook is yours. Which rook is aiming at your knight?"
+              },
+              "2i": {
+                "ja": "桂は狙われている側です。相手の駒を選んでください。",
+                "en": "That’s the knight under attack. Find the piece threatening it."
+              }
             }
           }
         },
         {
           "moves": [
-            "B*1e",
-            "P*3c"
+            "B*1e"
           ],
           "ask": {
-            "ja": "その二枚を同時に狙えるマスに、角を打ってください。",
-            "en": "Drop your bishop on the square that hits both."
+            "ja": "王手と飛車取りを両方狙ってください。",
+            "en": "How would you set up a check that also attacks the rook?"
           },
           "text": {
-            "ja": "玉と飛車を同時に狙いました。相手は歩で王手を止め、あなたの飛車にも当ててきました。",
-            "en": "You hit king and rook at once. They block the check with a pawn, and that pawn attacks your rook too."
+            "ja": "１五に角を打つと、斜めの一方は５一の玉まで、もう一方は２六の飛車まで届きます。",
+            "en": "From 1e one diagonal reaches the king on 5a. The other reaches the rook on 2f."
           },
           "marks": {
             "arrows": [
-              "1e2f",
+              "1e5a",
+              "1e2f"
+            ]
+          }
+        },
+        {
+          "moves": [
+            "P*3c"
+          ],
+          "text": {
+            "ja": "相手は３三に歩を打って王手を止めました。その歩は３四の飛車にも当たっています。",
+            "en": "The pawn dropped on 3c blocks the check and attacks your rook on 3d."
+          },
+          "marks": {
+            "arrows": [
               "3c3d"
             ]
           }
@@ -263,17 +292,12 @@
             "3c3d"
           ],
           "ask": {
-            "ja": "逃げずに、相手の飛車を取ってください。",
-            "en": "Do not run. Take their rook."
+            "ja": "自分の飛車を逃がす代わりに、飛車同士の交換にできますか？",
+            "en": "How can you turn this into a rook trade?"
           },
           "text": {
-            "ja": "飛車と飛車の取り合いです。角はまだ働けます。",
-            "en": "A rook for a rook. And your bishop still has work to do."
-          },
-          "marks": {
-            "arrows": [
-              "2f5c+"
-            ]
+            "ja": "角で飛車を取り、歩に飛車を取られました。どちらの持ち駒にも飛車が一枚あります。",
+            "en": "You took their rook with the bishop and lost yours to the pawn. Both players now have a rook in hand."
           }
         },
         {
@@ -281,18 +305,24 @@
             "2f5c+"
           ],
           "ask": {
-            "ja": "角を、玉の前の歩まで走らせて成ってください。",
-            "en": "Run the bishop to the pawn in front of their king and promote."
+            "ja": "玉の近くで駒を取りながら、馬を作ってください。",
+            "en": "Where can you promote with a capture near the king?"
           },
           "text": {
-            "ja": "玉の前に馬ができました。覚えよう：角を持ったら、玉と大駒が並ぶ線を探す。",
-            "en": "Your horse stands in front of their king. Remember: with a bishop in hand, look for a line with the king and a big piece on it."
+            "ja": "馬は３一と７一の銀を狙っていますが、どちらも金が守っています。覚えよう：二つの斜めが交わる所を探し、取った後に取り返されないかも確かめます。",
+            "en": "Your horse attacks both silvers, but each has a gold guarding it. Remember: find where the diagonals meet, then check who can take back."
+          },
+          "marks": {
+            "arrows": [
+              "5c3a",
+              "5c7a"
+            ]
           }
         }
       ],
       "variations": [
         {
-          "from": 2,
+          "from": 3,
           "moves": [
             "3d8d",
             "2f2i+"
@@ -302,6 +332,61 @@
             "ja": "自分の飛車を逃がしたので、相手の飛車も逃げて、桂を取って龍になりました。",
             "en": "You saved your own rook. So theirs escaped too, took your knight and became a dragon."
           }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3d3b+",
+            "3a3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "先に金を取って飛車を渡す順もあります。相手の持ち駒に飛車が増えたので、王手の受け方が変わります。",
+            "en": "You can take the gold first and give up your rook. The rook in their hand gives them another way to stop a check."
+          },
+          "steps": [
+            {
+              "moves": [
+                "B*1e",
+                "R*2d"
+              ],
+              "ask": {
+                "ja": "相手の玉と飛車の位置は同じです。二枚を同時に狙ってください。",
+                "en": "Their king and rook are still in place. How can you attack both?"
+              },
+              "text": {
+                "ja": "今度は２四に飛車を打って王手を止めました。すぐ角で取ると２六の飛車が取り返します。",
+                "en": "This time a rook on 2d blocks the check. If your bishop takes it now, the rook on 2f can take back."
+              }
+            },
+            {
+              "moves": [
+                "G*3d",
+                "2f2i+"
+              ],
+              "ask": {
+                "ja": "王手を止めた飛車を、横から攻めるにはどうしますか？",
+                "en": "How can you attack the blocking rook from the side?"
+              },
+              "text": {
+                "ja": "２四の飛車が金を取ると、角の道が開いて王手になるので取れません。ここではもう一枚の飛車で桂を取りました。",
+                "en": "The rook on 2d cannot take the gold. It would expose its king to the bishop. In this line the other rook takes your knight instead."
+              }
+            },
+            {
+              "moves": [
+                "1e2d"
+              ],
+              "ask": {
+                "ja": "桂を取った龍は、縦に戻って取り返せます。金を動かさずに、飛車を取れますか？",
+                "en": "The dragon can still come back up the file. How can you win a rook and leave your gold in place?"
+              },
+              "text": {
+                "ja": "角で飛車を取って王手です。龍が角を取りに戻っても、３四の金で龍を取れます。",
+                "en": "You took the rook with check. If the dragon takes your bishop, the gold on 3d can take the dragon."
+              }
+            }
+          ]
         }
       ]
     },
@@ -365,8 +450,8 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "枠のマスに角を打つと、左上のすみまで道が通ります。そこにいる駒は？",
-              "en": "From the framed square a bishop sees all the way to the upper left corner. Which piece stands there?"
+              "ja": "４六から左上へ、角の通り道をたどってください。隅にいる駒は何ですか？",
+              "en": "Trace the diagonal from 4f to the far corner on your left. Which piece is there?"
             },
             "squares": [
               "9a"
@@ -382,8 +467,8 @@
             "B*4f"
           ],
           "ask": {
-            "ja": "では、そのマスに角を打ってください。",
-            "en": "Now drop your bishop on that square."
+            "ja": "今たどった斜めの道の出発点に、角を打ってください。",
+            "en": "Drop your bishop where you started tracing that diagonal."
           },
           "text": {
             "ja": "隅の香まで、まっすぐ見えています。",
