@@ -285,7 +285,7 @@
           "kind": "deviation",
           "text": {
             "ja": "角で金を守りましたが、桂と金を交換することになりました。今度は金を渡さずに桂を取れます。",
-            "en": "Your bishop covered the gold, but you still had to trade the gold for a knight. This time you could have taken the knight for free."
+            "en": "Your bishop protected the gold, but you ended up trading the gold for a knight. This time you could have taken the knight for free."
           }
         }
       ]
@@ -376,8 +376,8 @@
           ],
           "kind": "deviation",
           "text": {
-            "ja": "先に銀を取ると、桂に金を取られて成られます。飛車を交換したあとで桂を取っても、金を渡してしまいました。先に桂を取れば、金を残せました。",
-            "en": "You took the silver first. The knight took your gold and promoted. You traded rooks and finally got the knight, but taking the knight first would have saved your gold."
+            "ja": "先に銀を取ると、桂に金を取られます。飛車を交換し、銀と桂が手に入りましたが、相手の持ち駒に金が増えました。桂から取れば、金を残せます。",
+            "en": "You took the silver first and their knight took your gold. After the rook trade, you have a silver and a knight, but they have your gold. Taking the knight first saves it."
           }
         },
         {
@@ -388,7 +388,7 @@
           "kind": "alt",
           "text": {
             "ja": "飛車を取り返す狙いは同じです。ここで成れば、さらに縦横にも一マスずつ動けます。",
-            "en": "You saw the trade. Promoting here would also let your bishop move one square straight or sideways."
+            "en": "You saw the rook trade. If you promote, your horse can also step one square up, down or sideways."
           }
         },
         {
@@ -452,8 +452,8 @@
             }
           },
           "text": {
-            "ja": "飛車を取りました。歩の後ろに置いた角が、相手の角の道を止めています。",
-            "en": "You took their rook. Your bishop still blocks the diagonal to yours."
+            "ja": "飛車を取りました。歩の後ろに打った角が、相手の角からこちらの飛車への道をふさいでいます。",
+            "en": "You took their rook. Your bishop still blocks the diagonal from their bishop to your rook."
           }
         },
         {
@@ -482,8 +482,8 @@
           ],
           "kind": "deviation",
           "text": {
-            "ja": "歩の前で角を合わせると、取られても取り返せません。歩の反対側ならどうでしょう。",
-            "en": "You met the bishop in front of the pawn. They took yours and you can’t take back. What about the other side of the pawn?"
+            "ja": "歩の前で角を合わせました。取られても取り返せません。打った角を守れる味方の駒はどれでしょう。",
+            "en": "You met the bishop in front of the pawn. They took yours and you can’t take back. Which of your pieces could guard the bishop you drop?"
           }
         },
         {
@@ -495,6 +495,126 @@
           "text": {
             "ja": "相手は桂の前に歩を打つ手もあります。飛車を渡さずに、歩で桂を狙えます。",
             "en": "They can put a pawn in front of your knight instead. That way they can threaten the knight without offering you their rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "桂を狙われたら",
+        "en": "When they chase your knight"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "9/1ks1grs2/ppp1p2pp/3b1pp2/5N1P1/5PP2/PPP1P1B1P/1KG2G1R1/8L b - 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手は飛車を動かさず、歩を打って桂を狙いました。",
+            "en": "They left their rook in place and dropped a pawn to attack your knight."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "桂が跳べる二つのマスを選びましょう。",
+              "en": "Which two squares could your knight jump to?"
+            },
+            "squares": [
+              "3c",
+              "5c"
+            ],
+            "done": {
+              "ja": "３三には銀が、５三には金と角が利いています。どちらに跳ねても桂を取られます。",
+              "en": "Their silver covers 3c. Their gold and bishop cover 5c. They can take your knight on either square."
+            },
+            "misses": {
+              "4d": {
+                "ja": "そこは桂を狙う歩です。桂は二つ前の段へ跳びます。",
+                "en": "That’s the pawn attacking your knight. The knight jumps two rows forward."
+              },
+              "4e": {
+                "ja": "そこは今いるマスです。跳んだ先を二つ探しましょう。",
+                "en": "That’s where the knight is now. Find both places it could land."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "2e2d",
+            "2c2d"
+          ],
+          "asks": {
+            "0": {
+              "ja": "ほかの筋から攻めます。飛車の前で歩を交換するには？",
+              "en": "Try attacking elsewhere. How can you offer a pawn trade in front of your rook?"
+            }
+          },
+          "text": {
+            "ja": "相手は歩で取りました。飛車の前には、相手の歩が一枚だけです。",
+            "en": "They took your pawn. Now their pawn is the only piece left in front of your rook."
+          }
+        },
+        {
+          "moves": [
+            "2h2d",
+            "4d4e"
+          ],
+          "asks": {
+            "0": {
+              "ja": "取り返して、相手の陣に入る準備をするには？",
+              "en": "How can you take back and get ready to enter their camp?"
+            }
+          },
+          "text": {
+            "ja": "歩を取り返す間に、相手は桂を取りました。",
+            "en": "While you took back the pawn, they took your knight."
+          }
+        },
+        {
+          "moves": [
+            "2d2b+"
+          ],
+          "ask": {
+            "ja": "飛車が成れる場所は三つ。すぐに竜を取られないのはどこですか？",
+            "en": "Your rook can promote on three squares. Where is the dragon safe on their next move?"
+          },
+          "text": {
+            "ja": "桂は渡しましたが、竜ができました。３二の銀は真横に動けず、相手の飛車の道もふさいでいます。覚えよう：逃げ場のない駒を狙われたら、その間に別の筋から攻められないか考えます。",
+            "en": "You gave up a knight, but you made a dragon. The silver on 3b can’t move sideways and blocks their rook. Remember: if a piece has no safe escape, look for an attack on another file."
+          },
+          "marks": {
+            "boxes": [
+              "3b",
+              "4b",
+              "2b"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "2d2c+",
+            "3b2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "銀が斜め前に出て、竜を取りました。成る前に、銀の利きを確かめましょう。",
+            "en": "Their silver stepped diagonally forward and took your dragon. Check which squares the silver covers before you promote."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2d2a+",
+            "3b2a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "奥まで入っても、銀は斜め後ろに下がって竜を取れます。",
+            "en": "You went all the way to the back rank. A silver can step diagonally back, so it still took your dragon."
           }
         }
       ]
