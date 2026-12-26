@@ -44,6 +44,7 @@ export const TUTORIALS: Tutorial[] = [
   tutorial('４五歩早仕掛け', 'Early 4五 pawn attack', 'taifuri-45hayashikake', 'taifuri'),
   tutorial('▲３五歩早仕掛け', 'Early 3五 pawn attack', 'tutorial-hayashikake35', 'taifuri'),
   tutorial('▲３七桂早仕掛け', 'Early 3七 knight attack', 'tutorial-kei37', 'taifuri'),
+  tutorial('へなちょこ急戦', 'Henachoko Quick Attack', 'tutorial-henachoko', 'taifuri'),
   tutorial('ポンポン桂', 'Pon-pon Knight', 'taifuri-ponpon', 'taifuri'),
   tutorial('エルモ囲い急戦', 'Elmo castle rapid attack', 'taifuri-elmo', 'taifuri'),
   tutorial('居飛車穴熊', 'Static Rook Anaguma', 'taifuri-anaguma', 'taifuri'),
