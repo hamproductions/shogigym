@@ -73,10 +73,13 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
   const { finishedNow } = lesson
   useEffect(() => {
     if (!done || !course || !lesson.readingComplete || !finishedNow()) return
-    if (lesson.node?.id !== lineOf(course, lessonMode === 'quiz' ? game.moves : []).end.id) return
+    const opening = !setupOf(course)?.path
+    const line = lineOf(course, lessonMode === 'quiz' || opening ? game.moves : [])
+    if (lesson.node?.id !== line.end.id) return
+    if (opening && (lesson.jumped || lesson.onlyWatched)) return
     markChapterFinished(course.id)
     logPractice(trackOf(course), course.id)
-  }, [done, course, lessonMode, game.moves, lesson.readingComplete, lesson.node?.id, finishedNow])
+  }, [done, course, lessonMode, game.moves, lesson.readingComplete, lesson.node?.id, lesson.jumped, lesson.onlyWatched, finishedNow])
   if (!course && !catalogLoaded()) return <PanelSkeleton />
   if (!course) return <LearnPage lesson={lesson} level={level} {...learn} />
   const side = sideMark(userSide)
@@ -104,6 +107,11 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
       )}
       {series && <SeriesNav series={series} lessonMode={lessonMode} />}
       {lessonMode === 'study' && <PositionJump course={course} lesson={lesson} />}
+      {lesson.skipSetup && !mistake && (
+        <Button minH="11" mb="2" onClick={lesson.skipSetup} _narrow={{ order: '-2' }}>
+          {i18n.language === 'ja' ? '最初の問題まで進む' : 'Skip to the first question'}
+        </Button>
+      )}
       {progress && progress.total > 0 && (
         <styled.span color="fg.muted" fontSize="xs" fontWeight="bold">
           {t('lesson.yourMoves', { value: Math.min(progress.done, progress.total), total: progress.total })}
@@ -244,7 +252,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
           {lesson.foundLine}
         </styled.p>
       )}
-      {lastMove && prevSfen && lastNote && !mistakePreview && !lesson.round?.asking && !lesson.round?.over && (
+      {lastMove && prevSfen && lastNote && !lesson.closingNote && !lesson.hidesAnswer && !mistakePreview && !lesson.round?.asking && !lesson.round?.over && (
         <Box m="{spacing.3} 0 0" fontFamily="mincho" fontSize="sm" lineHeight="mincho">
           <Muted as="span">
             <Marks>{t('lesson.lastMove', { move: moveText(prevSfen, lastMove) })}</Marks>

@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type RefObject, type SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { playSound } from '@/appearance/settings'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
@@ -17,11 +17,11 @@ import { questionKey } from '@/app/modes/drill/positionCards'
 import { within } from '@/utils/within'
 import { pawnCue, readsNotation } from './guide/notation'
 import type { TaskRun } from './tasks/useTask'
+import type { Tried } from './useAttempts'
 
 const PATIENCE = 6000
 
 export type Found = { at: number; lessonMate?: string }
-type Tried = RefObject<Set<string>>
 
 type AnswerDeps = {
   mistakes: Mistakes
@@ -34,7 +34,7 @@ type AnswerDeps = {
   showAnswer: boolean
   unread: boolean
   secretUsi: string | undefined
-  tried: { answered: Tried; missed: Tried; shown: Tried }
+  tried: Tried
   readToQuestion: () => void
   setAsks: Dispatch<SetStateAction<Record<string, 'found' | 'helped'>>>
   setFound: (found: Found) => void
@@ -85,9 +85,9 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
     const otherMate = alsoMates(liveSfen, goodMoves, usi)
     const ok = otherMate || goodMoves.includes(usi)
     const next = otherMate ? goodMoves.find((move) => isMate(liveSfen, move))! : usi
-    const answered = tried.answered.current.has(key)
-    const shown = showAnswer || tried.shown.current.has(key)
-    const missedBefore = tried.missed.current.has(key)
+    const answered = tried.answered.includes(key)
+    const shown = showAnswer || tried.shown.includes(key)
+    const missedBefore = tried.missed.includes(key)
     const assisted = shown || missedBefore
     const counted = (lessonMode === 'quiz' || !!secretUsi) && !answered
     if (counted && ok && !assisted) record(questionKey(liveSfen, course), true, course?.id)
@@ -95,10 +95,10 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
     if (secretUsi && ok) setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
     if (otherMate || (secretUsi && ok)) deps.setFound({ at: cursor + 1, lessonMate: otherMate ? moveGloss(liveSfen, next) : undefined })
     const known = node.branches.some((b) => b.usi === usi && b.kind === 'deviation')
-    if (!ok) tried.missed.current.add(key)
+    if (!ok) tried.mark('missed', key)
     deps.setJustRight(ok && !answered && !assisted && lessonMode === 'quiz')
     if (ok && !answered) {
-      tried.answered.current.add(key)
+      tried.mark('answered', key)
       setScore((sc) => (shown ? { ...sc, shown: (sc.shown ?? 0) + 1 } : assisted ? { ...sc, retried: (sc.retried ?? 0) + 1 } : { ...sc, right: sc.right + 1 }))
     }
     deps.hideAnswer()
@@ -126,7 +126,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
       .then((verdict) => {
         if (verdict === null) return
         const missed = known || (verdict ? isWeak(verdict.label) : !comesLater(usi))
-        if (!missed) return void (missedBefore || tried.missed.current.delete(key))
+        if (!missed) return void (missedBefore || tried.forgive(key))
         if (!known) playSound('wrong')
         if (counted) record(questionKey(liveSfen, course), false, course?.id)
         if (!answered) setScore((sc) => ({ ...sc, wrong: sc.wrong + 1 }))

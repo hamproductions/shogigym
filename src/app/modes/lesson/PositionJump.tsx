@@ -24,7 +24,7 @@ export function PositionJump({ course, lesson }: { course: Course; lesson: Lesso
   const { t, i18n } = useTranslation()
   const { cursor, preview } = useSession()
   const ja = i18n.language === 'ja'
-  const conceal = lesson.questionOpen || (preview && !lesson.answered && lesson.node?.branches.some((branch) => branch.kind === 'main' && branch.ask))
+  const conceal = lesson.questionOpen || (preview && !lesson.answered && lesson.hasQuestion)
   return (
     <styled.select
       aria-label={ja ? '解説の局面を選んで移動' : 'Jump to an explained position'}

@@ -11,6 +11,7 @@ import { canPlayAgainst } from '@/utils/opponentMove'
 import { useFormationRules } from '@/utils/formationTags'
 import { courseTitle } from '@/utils/model'
 import { LineIdeas } from '../LineIdeas'
+import { SquareText } from '../SquareText'
 import { OtherReplies } from '../offbook/OtherReplies'
 import { isStrategyUnit, lineToRemember } from './beginner'
 import { CheckQuestion } from './CheckQuestion'
@@ -63,9 +64,14 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
 
   return (
     <Card tone="good" className={className} position="relative">
-      {(!lesson.jumped || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
+      {((!lesson.jumped && !lesson.onlyWatched) || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
       {covered && lesson.compact && children}
       <FinishHeader course={course} lesson={lesson} moves={moves} />
+      {lesson.closingNote && (
+        <styled.p m="{spacing.2} 0" fontFamily="mincho" lineHeight="mincho">
+          <SquareText text={lesson.closingNote} />
+        </styled.p>
+      )}
       {fromHere &&
         (playSlot
           ? createPortal(

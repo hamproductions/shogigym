@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN, Square } from 'tsshogi'
 import { courseTitle, findPath, loadCourse, sideToMove, type Course, type JosekiNode } from '@/utils/model'
-import { applyUsi, moveText, positionOf } from '@/utils/shogi'
+import { moveText, positionOf } from '@/utils/shogi'
 import { putOff, record } from '@/utils/srs'
 import { questionKey } from '@/app/modes/drill/positionCards'
 import type { BoardArrow } from '@/rendering/Board3D'
@@ -25,8 +25,10 @@ import { roundQuestion, setRound, useRound } from './offbook/round'
 import { withoutAnswers } from './tasks/marks'
 import { castleById } from '@/features/castles/castles'
 import { clearLearnBoard, useLearnView } from './learnView'
+import { openingSetup, playedOpening, studyBranch, studyQuestion } from './study'
 import { useTask } from './tasks/useTask'
 import { useAnswer, type Found } from './useAnswer'
+import { useAttempts } from './useAttempts'
 import { tellMissing } from '@/utils/missing'
 import { useTrail, withTrail } from './useTrail'
 
@@ -56,10 +58,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const [visit, setVisit] = useState<(SideLine & { course: string; from: number; reading: typeof reading }) | null>(null)
   const [asks, setAsks] = useState<Record<string, 'found' | 'helped'>>({})
   const [found, setFound] = useState<Found | null>(null)
-  const missedHere = useRef(new Set<string>())
-  const answeredHere = useRef(new Set<string>())
-  const shownHere = useRef(new Set<string>())
-  const attempts = useCallback(() => ({ answered: [...answeredHere.current], missed: [...missedHere.current], shown: [...shownHere.current] }), [])
+  const tried = useAttempts()
   const answerKey = `${cursor}:${strip(liveSfen)}`
   const showAnswer = answerAt === answerKey
 
@@ -88,7 +87,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const guided = lessonMode === 'study' && !!course && !!setupOf(course)?.path
   const figures = node?.figures
   const aligned = guided && figures?.length === readingParts.length
-  const nextAsked = lessonMode === 'study' ? node?.branches.find((branch) => branch.kind === 'main' && branch.ask) : undefined
+  const nextAsked = course && lessonMode === 'study' ? studyBranch(course, node) : undefined
+  const setup = active && course && !guided && lessonMode === 'study' && !game.moves.length && !preview ? openingSetup(course) : undefined
   const readingCount = readingParts.length + (aligned && nextAsked && figures.at(-1)?.task ? 1 : 0)
   const readingIndex = reading.position === readingPosition ? Math.min(reading.index, Math.max(0, readingCount - 1)) : 0
   const figure = aligned ? figures[readingIndex] : undefined
@@ -103,22 +103,25 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const asking = active && !preview && toMove === userSide && good.length > 0
   const offBook = active && !preview && !node
   const done = active && atEnd && !preview && !!node && node.branches.filter((b) => b.kind !== 'deviation').length === 0
+  const onlyWatched = !!course && done && !setupOf(course)?.path && !playedOpening(course, played, lessonMode === 'quiz', tried.answered)
   const openLine = useRef('')
   useEffect(() => {
     if (active && course && atEnd && !(done && readingComplete) && !preview) openLine.current = course.id
   }, [active, course, atEnd, done, readingComplete, preview])
   const finishedNow = useCallback(() => !!course && openLine.current === course.id, [course])
   const waitingForReply = active && lessonMode === 'study' && !task.visible && !asking && !example && !done && !preview && !mistakes.mistake
-  const question = asking && askedBranch && !asks[answerKey] ? (i18n.language === 'ja' ? askedBranch.ask : (askedBranch.askEn ?? askedBranch.ask)) : undefined
+  const question = asking && askedBranch && !asks[answerKey] ? studyQuestion(askedBranch, good.length, i18n.language) : undefined
   const questionOpen = !!question
   const unread = guided && asking && !!nextAsked && !questionOpen && !asks[answerKey]
   const secretUsi = questionOpen || unread ? nextAsked?.usi : undefined
-  const titleNamesAnswer = (title: string) => {
-    const target = secretUsi && Square.newByUSI(secretUsi.slice(2, 4))
-    return !!target && title.normalize('NFKC').includes(squareName(target))
-  }
+  const titleNamesAnswer = (title: string) =>
+    !!secretUsi &&
+    good.some(({ usi }) => {
+      const target = Square.newByUSI(usi.slice(2, 4))
+      return !!target && title.normalize('NFKC').includes(squareName(target))
+    })
   const visibleTitle = (title: string, fallback: string) => (titleNamesAnswer(title) ? fallback : title)
-  const hidesAnswer = asking && lessonMode === 'quiz' && !showAnswer
+  const hidesAnswer = asking && (lessonMode === 'quiz' ? !showAnswer : !guided && !!secretUsi)
   const lastBranch = useMemo(
     () =>
       course && cursor > 0
@@ -126,6 +129,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
         : undefined,
     [course, cursor, played, session.sfens, i18n.language],
   )
+  const closingNote = done && course && !setupOf(course)?.path ? lastBranch?.note : undefined
   const untold = !!task.task && readingParts[readingIndex] === task.done
   const annotationText = [
     guided ? (untold ? undefined : readingParts[readingIndex]) : course ? lessonText(node?.comment, node?.commentEn, i18n.language, course) : undefined,
@@ -145,9 +149,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   })
   useEffect(() => {
     if (!active) return
-    if (hidesAnswer || (done && !guided)) return setSourceMarks(null)
+    if (hidesAnswer) return setSourceMarks(null)
     const moves: MentionMove[] = []
     if (lastBranch && session.sfens[cursor - 1]) moves.push({ sfen: session.sfens[cursor - 1], usi: lastBranch.usi })
+    if (done && !guided) return setSourceMarks(closingNote ? figureMarks([], liveSfen, false, closingNote, moves) : null)
     const walk = (at: JosekiNode) => {
       for (const branch of at.branches) {
         if (at === node && branch.usi === secretUsi) continue
@@ -176,6 +181,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     readingParts.length,
     readingIndex,
     hidesAnswer,
+    closingNote,
     done,
     secretUsi,
     taskMarked,
@@ -204,15 +210,14 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   }
 
   const reset = () => {
+    openLine.current = ''
     setRound(null)
     setJustRight(false)
     setReading({ position: '', index: 0 })
     setVisit(null)
     setAnswerAt(null)
     setScore(freshScore())
-    missedHere.current = new Set()
-    answeredHere.current = new Set()
-    shownHere.current = new Set()
+    tried.reset()
     setJumped(null)
     setAsks({})
     setFound(null)
@@ -220,28 +225,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
 
   const restore = (snapshot: Snapshot) => {
     setVisit(null)
-    missedHere.current = new Set(snapshot.lessonAttempts?.missed ?? [])
-    answeredHere.current = new Set(snapshot.lessonAttempts?.answered ?? [])
-    shownHere.current = new Set(snapshot.lessonAttempts?.shown ?? [])
-    let at = snapshot.game.start
-    for (const usi of snapshot.game.moves.slice(0, snapshot.cursor)) {
-      const next = applyUsi(at, usi)
-      if (!next) break
-      at = next
-    }
+    tried.restore(snapshot)
+    const at = sfenAfter(snapshot.game.start, snapshot.game.moves.slice(0, snapshot.cursor))
     const key = `${snapshot.cursor}:${strip(at)}`
-    setAnswerAt(!snapshot.round && shownHere.current.has(key) ? key : null)
-    if (!snapshot.lessonAttempts && snapshot.course) {
-      let sfen = snapshot.game.start
-      for (const [ply, usi] of snapshot.game.moves.entries()) {
-        const node = courseNodeAt(snapshot.course, snapshot.game.moves.slice(0, ply), sfen)
-        if (node && sideToMove(node) === snapshot.course.userSide && node.branches.some((branch) => isLessonAnswer(branch) && branch.usi === usi))
-          answeredHere.current.add(`${ply}:${strip(sfen)}`)
-        const next = applyUsi(sfen, usi)
-        if (!next) break
-        sfen = next
-      }
-    }
+    setAnswerAt(!snapshot.round && snapshot.lessonMode === 'quiz' && snapshot.lessonAttempts?.revealed?.includes(key) ? key : null)
     setLessonMode(snapshot.lessonMode)
     setScore(snapshot.score)
     setJumped(snapshot.jumped ?? null)
@@ -340,7 +327,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     showAnswer,
     unread,
     secretUsi,
-    tried: { answered: answeredHere, missed: missedHere, shown: shownHere },
+    tried,
     readToQuestion: () => setReading({ position: readingPosition, index: readingCount - 1 }),
     setAsks,
     setFound,
@@ -380,12 +367,13 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   })()
 
   const noteHelp = (revealed: boolean) => {
-    if (!shownHere.current.has(answerKey) && !missedHere.current.has(answerKey) && !answeredHere.current.has(answerKey)) {
+    if (!tried.shown.includes(answerKey) && !tried.missed.includes(answerKey) && !tried.answered.includes(answerKey)) {
       const key = questionKey(liveSfen, course)
       if (revealed) record(key, false, course?.id)
       else putOff(key, course?.id)
     }
-    shownHere.current.add(answerKey)
+    if (revealed) tried.mark('revealed', answerKey)
+    tried.mark('shown', answerKey)
   }
 
   return {
@@ -394,7 +382,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     guided: !!course && !!setupOf(course)?.path && isBeginnerUnit(course),
     round,
     score,
-    attempts,
+    attempts: tried.attempts,
     showAnswer,
     revealAnswer: () => {
       noteHelp(true)
@@ -407,6 +395,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
       session.setSelection({ from: move.from, color: move.color })
     },
     visibleTitle,
+    skipSetup: setup && course ? () => void open(course, 'study', setup) : undefined,
+    hasQuestion: !!nextAsked,
     question,
     questionOpen: !!secretUsi || task.open,
     compact,
@@ -455,6 +445,8 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     offBook,
     done,
     finishedNow,
+    onlyWatched,
+    closingNote,
     waitingForReply,
     hidesAnswer,
     quizTask,

@@ -81,13 +81,14 @@ export function rememberReply(course: Course, node: JosekiNode | undefined, usi:
 }
 
 export function lineOf(course: Course, moves: readonly string[]) {
+  const opening = !setupOf(course)?.path
   const steps: { node: JosekiNode; usi: string }[] = []
   let node = course.root
   let followed = true
   for (;;) {
     const at = steps.length
     const answered: JosekiMove | undefined =
-      followed && sideToMove(node) !== course.userSide ? goodBranches(node).find((branch) => branch.usi === moves[at]) : undefined
+      followed && (opening || sideToMove(node) !== course.userSide) ? goodBranches(node).find((branch) => branch.usi === moves[at]) : undefined
     const next: JosekiMove | undefined = answered ?? mainBranch(node)
     if (!next?.child) return { steps, end: node }
     followed &&= next.usi === moves[at]

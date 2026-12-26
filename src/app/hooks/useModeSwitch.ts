@@ -30,7 +30,7 @@ export type Snapshot = {
   score: Score
   reading?: Lesson['reading']
   round?: string[]
-  lessonAttempts?: { answered: string[]; missed: string[]; shown?: string[] }
+  lessonAttempts?: { answered: string[]; missed: string[]; shown?: string[]; revealed?: string[] }
   jumped?: 'map' | 'back'
   tree?: Tree
   resigned?: boolean

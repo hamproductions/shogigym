@@ -20,11 +20,12 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
   const { t, i18n } = useTranslation()
   const { liveSfen: sfen, playing, preview } = useSession()
   const tried = mistake.note ? [] : triedLine(lesson.node, mistake.usi, i18n.language, course)
-  const asked = !!lesson.node?.branches.some((branch) => branch.kind === 'main' && branch.ask)
+  const asked = lesson.lessonMode === 'quiz' || lesson.hasQuestion
   const answer = moveText(sfen, mistake.expected)
-  const named = lesson.lessonMode === 'study' && !asked
+  const named = !asked
   const follows = preview && preview.moves.length > 1 ? t(playing ? 'lesson.theBoardIsPlayingOut' : 'lesson.thatIsHowItContinues') : ''
   const reasons = tried.length ? [] : (mistake.verdict?.reasons.filter((reason) => !asked || !reason.includes(answer)) ?? [])
+  const extra = mistake.note ? reasons : reasons.slice(1)
   return (
     <Card tone={mistakeIsBad(mistake) ? 'bad' : 'good'} className={className}>
       <VerdictHead>
@@ -52,14 +53,10 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
           <Marks>{mistake.note}</Marks>
         </p>
       )}
-      {reasons.length > 0 && (
-        <styled.ul m="{spacing.1.5} 0" pl="4" fontSize="sm" lineHeight="normal">
-          {reasons.map((r) => (
-            <styled.li key={r} css={{ '&:not(:first-child)': { mt: '1' } }}>
-              <Marks>{r}</Marks>
-            </styled.li>
-          ))}
-        </styled.ul>
+      {!mistake.note && reasons[0] && (
+        <p>
+          <Marks>{reasons[0]}</Marks>
+        </p>
       )}
       {mistake.verdict && !mistake.note && !tried.length && reasons.length === 0 && (
         <p>{mistakeIsBad(mistake) ? t('lesson.theOpponentGetsTheBetter') : t('lesson.nothingGoesWrongRightAway')}</p>
@@ -77,6 +74,20 @@ export function MistakeVerdict({ course, lesson, mistake, className, onBack }: P
         </Muted>
       )}
       <MistakeActions onBack={onBack} />
+      {extra.length > 0 && (
+        <styled.details mt="2" key={mistake.usi}>
+          <styled.summary cursor="pointer" py="2.5" fontSize="sm" fontWeight="bold">
+            {t('app.analysis')}
+          </styled.summary>
+          <styled.ul m="{spacing.1.5} 0" pl="4" fontSize="sm" lineHeight="normal">
+            {extra.map((reason) => (
+              <styled.li key={reason} css={{ '&:not(:first-child)': { mt: '1' } }}>
+                <Marks>{reason}</Marks>
+              </styled.li>
+            ))}
+          </styled.ul>
+        </styled.details>
+      )}
     </Card>
   )
 }

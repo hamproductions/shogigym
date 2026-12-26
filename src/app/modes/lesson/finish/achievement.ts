@@ -1,8 +1,8 @@
-import { setupOf, strip, timesSeen } from '@/utils/book'
+import { setupOf, timesSeen } from '@/utils/book'
 import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { isLessonAnswer } from '@/utils/lessonMoves'
 import { sideToMove, type Course, type JosekiNode } from '@/utils/model'
-import { positionOf } from '@/utils/shogi'
+import { answerKeyOf, studyBranch } from '../study'
 import { taskRecords } from '../tasks/records'
 import type { Lesson } from '../useLesson'
 
@@ -16,8 +16,7 @@ function questionsOn(course: Course, moves: string[]) {
   let node: JosekiNode | null | undefined = course.root
   for (const [ply, usi] of moves.entries()) {
     if (!node) break
-    const asked = node.branches.some((branch) => branch.kind === 'main' && branch.ask)
-    if (asked && ply >= skipped && sideToMove(node) === course.userSide) keys.push(`${ply}:${strip(positionOf(node.sfen).sfen)}`)
+    if (ply >= skipped && studyBranch(course, node)) keys.push(answerKeyOf(node, ply))
     node = node.branches.find((branch) => branch.usi === usi)?.child
   }
   return keys
@@ -34,6 +33,7 @@ function tasksOn(course: Course, moves: string[]) {
 }
 
 export function achievementOf(course: Course, lesson: Lesson, moves: string[]): Achievement {
+  if (lesson.onlyWatched) return { found: 0, total: 0, stars: 0 }
   if (lesson.lessonMode === 'quiz') {
     const { right, retried = 0, shown = 0 } = lesson.score
     const total = right + retried + shown

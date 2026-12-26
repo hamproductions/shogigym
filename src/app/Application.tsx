@@ -99,7 +99,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const { mistakes, coach, watch, evaluation, drill, lesson, tsume, tesuji, recall, mateRound, spar } = modes
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(
     session,
-    (mode === 'spar' && (spar.ownRules || (!spar.over && !spar.assist))) ||
+    lesson.questionOpen ||
+      lesson.hidesAnswer ||
+      drill.hidesAnswer ||
+      (mode === 'spar' && (spar.ownRules || (!spar.over && !spar.assist))) ||
       (mode === 'analyze' && modes.analyze.ownRules) ||
       ((mode === 'lesson' || mode === 'drill') && !!course?.setupId.startsWith('lesson-rules-')),
   )
@@ -151,11 +154,11 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       : recall.active
         ? recall.arrows
         : [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...mateRound.arrows, ...reviewFlow.arrows],
-    review: board.smallReview?.active ? null : coach.review,
+    review: spoilerFree || lesson.questionOpen ? null : coach.review,
     reviewAt: coach.reviewAt,
     reply: board.smallReview?.active ? null : opponent.reply,
     upcoming: board.smallReview?.active || (drill.personal && mistakes.previewing && !playing) ? undefined : upcoming,
-    hoverLane: board.smallReview?.active ? null : flow.hoverLane,
+    hoverLane: spoilerFree || lesson.questionOpen ? null : flow.hoverLane,
     showControl: view.showControl,
     showEscape: tsume.showEscape,
     level: levels.level,
@@ -358,7 +361,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             corner={layout.compact && !layout.drawer && !board.smallReview?.active && levels.level === 'new' && <ThinkButton run={thinking} place="board" />}
             hideCoordinates={
               (mode === 'spar' && atEnd && !spar.over && !spar.assist && !spar.ownRules && levels.level !== 'new') ||
-              (spoilerFree && !board.smallReview?.active && mode !== 'tsume' && mode !== 'tesuji' && mode !== 'drill')
+              (spoilerFree && !lesson.questionOpen && !board.smallReview?.active && mode !== 'tsume' && mode !== 'tesuji' && mode !== 'drill')
             }
             toss={three ? toss : null}
             tossEnd={tossEnd}
