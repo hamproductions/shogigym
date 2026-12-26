@@ -87,31 +87,42 @@ function asMistake(move: JosekiMove): JosekiMove {
   }
 }
 
-function replyNote(note: string | undefined, side: Side) {
-  const player = side === 'sente' ? '先手' : '後手'
-  const responder = side === 'sente' ? '後手' : '先手'
-  return note?.replace(/相手/g, player).replace(/こちら(?=[はも])/g, responder)
+function japaneseView(text: string | undefined, author: Side) {
+  const from = author === 'sente' ? '先手' : '後手'
+  const against = author === 'sente' ? '後手' : '先手'
+  return text?.replace(/(?<!交換|狙う)相手/g, against).replace(/こちら(?!の端|が得)/g, from)
 }
 
-function mirroredRoot(node: JosekiNode, side: Side, responding = false): JosekiNode {
+function englishView(text: string | undefined, author: Side) {
+  return text && /\b(you|your|yours|we|our|ours)\b/i.test(text) ? `${author === 'sente' ? 'Sente' : 'Gote'}’s view · ${text}` : text
+}
+
+function mirroredRoot(node: JosekiNode, side: Side, author: Side): JosekiNode {
   const mine = node.sfen.split(' ')[1] === (side === 'sente' ? 'b' : 'w')
   const choice = mine && node.branches.some(isLessonAnswer)
-  let changed = false
+  const comment = japaneseView(node.comment, author)
+  const commentEn = englishView(node.commentEn, author)
+  let changed = comment !== node.comment || commentEn !== node.commentEn
   const branches = node.branches.map((branch) => {
-    const child = branch.child && mirroredRoot(branch.child, side, mine && !!branch.slip)
-    const note = responding ? replyNote(branch.note, side) : branch.note
-    const next = child === branch.child && note === branch.note ? branch : { ...branch, child, note }
+    const child = branch.child && mirroredRoot(branch.child, side, author)
+    const note = japaneseView(branch.note, author)
+    const noteEn = englishView(branch.noteEn, author)
+    const punishNote = japaneseView(branch.punishNote, author)
+    const punishNoteEn = englishView(branch.punishNoteEn, author)
+    const same =
+      child === branch.child && note === branch.note && noteEn === branch.noteEn && punishNote === branch.punishNote && punishNoteEn === branch.punishNoteEn
+    const next = same ? branch : { ...branch, child, note, noteEn, punishNote, punishNoteEn }
     const move = choice && branch.slip ? asMistake(next) : next
     changed ||= move !== branch
     return move
   })
-  return changed ? { ...node, branches } : node
+  return changed ? { ...node, branches, comment, commentEn } : node
 }
 
 export function courseLine(raw: RawCourse, side: Side, mirrored: boolean) {
   const { root, goalSfen } = raw
   if (!mirrored || !root.branches.length) return { root, goalSfen }
-  const tree = mirroredRoot(root, side)
+  const tree = mirroredRoot(root, side, raw.mySide)
   const moves = mainLine(tree)
   let goal = goalSfen
   if (goalSfen && tree !== root) {

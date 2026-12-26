@@ -14,13 +14,8 @@ export function walkQuestions<Node extends LessonPosition<Node>>(
     const mine = node.sfen.split(' ')[1] === turn
     const question = mine && node.branches.some(isLessonAnswer)
     if (question && depth >= leadIn) visit(node, depth)
-    if (mine && !question) {
-      const example = node.branches.find((move) => move.kind === 'main') ?? node.branches.find((move) => move.kind !== 'deviation')
-      if (example?.child) walk(example.child, depth + 1)
-      return
-    }
     for (const move of node.branches) {
-      if (move.child && move.kind !== 'deviation' && !(mine && move.slip)) walk(move.child, depth + 1)
+      if (move.child && !(question && move.slip)) walk(move.child, depth + 1)
     }
   }
   walk(root, 0)
