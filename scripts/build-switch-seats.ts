@@ -27,7 +27,6 @@ const SMALL = 1
 const LONGEST = 4
 const LOOK = 8
 const EACH = 2
-const MOST = 100
 const FEWEST = 60
 
 const began = Date.now()
@@ -220,7 +219,6 @@ const turns = good
 const chosen = turns
   .filter(({ turn }) => turn < EACH)
   .toSorted((a, b) => a.turn - b.turn || a.points - b.points)
-  .slice(0, MOST)
   .toSorted((a, b) => a.points - b.points)
 const ids = new Set(chosen.map(({ seat }) => seat.id))
 if (chosen.length < FEWEST || ids.size < chosen.length) {

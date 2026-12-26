@@ -9,7 +9,7 @@ export const FIX_ROUTE: Partial<Record<Weakness, FixRoute>> = { missedMate: 'tsu
 export const LESSONS: Record<Weakness, string[]> = {
   missedMate: ['basics-mate-words', 'endgame-mate-tesuji'],
   allowedMate: ['basics-attack-defense', 'endgame-tsumero'],
-  hangs: ['basics-value'],
+  hangs: ['think-landing', 'basics-value'],
   allowedTactic: ['basics-forks'],
   slippedWin: ['endgame-yose'],
   openingSlip: ['basics-opening'],

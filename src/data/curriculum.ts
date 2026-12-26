@@ -290,7 +290,7 @@ export const STAGES: Stage[] = [
     id: 'think',
     name: { ja: '考え方を身につける', en: 'Think like a player' },
     goal: { ja: '相手の狙いを読み、三手先を考え、足りない駒を足して攻める。どの戦法でも使える考え方を覚える。', en: 'See what they are up to, look three moves ahead and bring one more piece to the attack. Ideas for any opening.' },
-    units: ['think-their-threat', 'think-three-moves', 'think-sleeping-pieces', 'think-one-more-attacker', 'think-trades', 'think-defend-calmly'],
+    units: ['think-their-threat', 'think-landing', 'think-three-moves', 'think-sleeping-pieces', 'think-one-more-attacker', 'think-trades', 'think-defend-calmly'],
     rivals: ['turtle'],
   },
   {

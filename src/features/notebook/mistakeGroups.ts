@@ -1,11 +1,10 @@
-import englishFacts from 'virtual:english-move-facts'
-import i18n from '@/utils/i18n'
+import { isMoveReason, type MoveFact } from '@/utils/moveReasons'
 import type { Mistake } from '@/utils/mistakes'
 
 export type Kind = 'missedMate' | 'allowsMate' | 'unprotected' | 'trade' | 'reply' | 'missedWin' | 'other'
 export type MistakeGroup = { id: string; kind: Kind; items: Mistake[] }
 
-const KINDS: [keyof typeof englishFacts, Kind][] = [
+const KINDS: [MoveFact, Kind][] = [
   ['missedMate', 'missedMate'],
   ['allowsMate', 'allowsMate'],
   ['leavesHanging', 'unprotected'],
@@ -16,24 +15,8 @@ const KINDS: [keyof typeof englishFacts, Kind][] = [
   ['bestWins', 'missedWin'],
 ]
 
-const matcher = (template: string) =>
-  new RegExp(
-    `^${template
-      .split(/\{\{.*?\}\}/)
-      .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      .join('.+?')}$`,
-    's',
-  )
-
-let matchers: [RegExp, Kind][] | null = null
-
 function kindOf({ reasons }: Mistake): Kind {
-  matchers ??= KINDS.flatMap(([key, kind]) =>
-    [englishFacts[key], i18n.getResource('ja', 'translation', `moveFacts.${key}`) as string]
-      .filter(Boolean)
-      .map((template): [RegExp, Kind] => [matcher(template), kind]),
-  )
-  return matchers.find(([pattern]) => pattern.test(reasons[0] ?? ''))?.[1] ?? 'other'
+  return KINDS.find(([key]) => isMoveReason(reasons[0] ?? '', key))?.[1] ?? 'other'
 }
 
 export function groupMistakes(mistakes: Mistake[]): MistakeGroup[] {

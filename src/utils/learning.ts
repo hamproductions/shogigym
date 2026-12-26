@@ -1,7 +1,6 @@
 import { scoreWinRate, type Label, type MoveReview } from './analysis'
 import type { Score } from './engine'
-import i18n from './i18n'
-import englishFacts from 'virtual:english-move-facts'
+import { isMoveReason, type MoveFact } from './moveReasons'
 import { Color, PieceType } from 'tsshogi'
 import { applyUsi, colorSide, positionOf, type Side } from './shogi'
 import { isBad } from './mistake'
@@ -51,15 +50,8 @@ export const phaseOf = (ply: number, bounds: PhaseBounds = FIXED_BOUNDS): Phase 
 export type Weakness = 'missedMate' | 'allowedMate' | 'hangs' | 'allowedTactic' | 'slippedWin' | 'openingSlip' | 'other'
 
 const mateFor = (score: Score | undefined) => (score && 'mate' in score ? score.mate : 0)
-const reasonPrefix = (key: string) =>
-  i18n.t(key, { lng: 'ja', move: '\u0000', line: '\u0000', piece: '\u0000', pieces: '\u0000', square: '\u0000', count: 0, what: '\u0000' }).split('\u0000')[0]
 
-const englishPrefix = (key: string) => (englishFacts[key.slice('moveFacts.'.length) as keyof typeof englishFacts] ?? '').split('{{')[0]
-
-function reasonsMention(reasons: string[], keys: string[]) {
-  const prefixes = keys.flatMap((key) => [englishPrefix(key), reasonPrefix(key)]).filter((p) => p.length > 1)
-  return reasons.some((reason) => prefixes.some((p) => reason.startsWith(p)))
-}
+const reasonsMention = (reasons: string[], keys: MoveFact[]) => reasons.some((reason) => keys.some((key) => isMoveReason(reason, key)))
 
 export type Swing = { ply: number; label: Label; loss?: number; before?: Score; after?: Score; reasons?: string[] }
 
@@ -67,10 +59,10 @@ export type Swing = { ply: number; label: Label; loss?: number; before?: Score; 
 export function weaknessOf({ ply, loss, before, after, reasons = [] }: Swing): Weakness {
   const mateBefore = mateFor(before)
   const mateAfter = mateFor(after)
-  if (mateBefore > 0 && mateAfter <= 0) return 'missedMate'
-  if ((mateAfter < 0 && mateBefore >= 0) || (mateBefore >= 0 && reasonsMention(reasons, ['moveFacts.allowsMate']))) return 'allowedMate'
-  if (reasonsMention(reasons, ['moveFacts.enPrise', 'moveFacts.losesMaterial'])) return 'hangs'
-  if (reasonsMention(reasons, ['moveFacts.strongestReply'])) return 'allowedTactic'
+  if (mateAfter <= 0 && (mateBefore > 0 || reasonsMention(reasons, ['missedMate']))) return 'missedMate'
+  if (mateBefore >= 0 && (mateAfter < 0 || reasonsMention(reasons, ['allowsMate']))) return 'allowedMate'
+  if (reasonsMention(reasons, ['leavesHanging', 'canBeTaken', 'enPrise', 'losesMaterial'])) return 'hangs'
+  if (reasonsMention(reasons, ['strongestReply'])) return 'allowedTactic'
   if (before && after && scoreWinRate(before) >= 0.7 && scoreWinRate(after) < 0.5) return 'slippedWin'
   if (ply <= OPENING_END && (loss === undefined || loss > 0)) return 'openingSlip'
   return 'other'
