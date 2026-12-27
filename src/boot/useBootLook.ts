@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useLatest } from '@/app/hooks/useLatest'
 import { stageSize } from '@/rendering/board3d/stage'
 import { BOOT_ID, BOOT_KEY, screenKey, type BootRecord } from './record'
@@ -30,14 +30,18 @@ function remember({ start, turned, emptyStands }: Pick<BootRecord, 'start' | 'tu
 
 export function useBootLook(boardShown: boolean, start: boolean, turned: boolean, emptyStands?: boolean) {
   const latest = useLatest({ start, turned, emptyStands })
+  const flat = emptyStands !== undefined
+  useLayoutEffect(() => {
+    if (!boardShown) return
+    const clear = () => document.getElementById(BOOT_ID)?.replaceChildren()
+    if (flat) return clear()
+    const handover = window.setTimeout(clear, HANDOVER)
+    return () => window.clearTimeout(handover)
+  }, [boardShown, flat])
   useEffect(() => {
     if (!boardShown) return
-    const handover = window.setTimeout(() => document.getElementById(BOOT_ID)?.replaceChildren(), HANDOVER)
     const leave = () => remember(latest.current)
     window.addEventListener('pagehide', leave)
-    return () => {
-      window.clearTimeout(handover)
-      window.removeEventListener('pagehide', leave)
-    }
+    return () => window.removeEventListener('pagehide', leave)
   }, [boardShown, latest])
 }

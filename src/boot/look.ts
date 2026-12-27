@@ -4,7 +4,7 @@ import { LOOK, START_VIEW } from '@/rendering/lookFiles'
 import { isRoom, type Room } from '@/appearance/rooms'
 import { FIRST_ANGLE, abovePose, seatKind, seatPose } from '@/rendering/board3d/seatView'
 import { aboveStill, boardRegion, placeStill, stillFile, stillRegion, turned } from '@/rendering/stills'
-import { FLAT_SCREEN, LESSON_SHEET, NARROW_SCREEN, PHONE_SCREEN, SHORT_SCREEN, TOUCH_SCREEN } from '@/utils/screens'
+import { FLAT_SCREEN, LESSON_SHEET, NARROW_SCREEN, PHONE_SCREEN, SHORT_SCREEN, TOUCH_SCREEN, loadSheetHeight } from '@/utils/screens'
 import { firstVisit } from './firstVisit'
 import { BOOT_ID, BOOT_KEY, screenKey, type BootRecord } from './record'
 
@@ -55,9 +55,9 @@ function boardBox([x, y, w, h]: Box): Box {
   return [x + 8, y + 34, w - 16, h - 74]
 }
 
-function phone(here: string, playing: boolean): { box: Box; band: number } {
+function phone(here: string, playing: boolean, lessonSheet: number): { box: Box; band: number } {
   const { innerWidth: width, innerHeight: height } = window
-  if (here === '/openings') return { box: [0, 0, width, height * (1 - LESSON_SHEET / 100) - 56], band: 0 }
+  if (here === '/openings') return { box: [0, 0, width, height * (1 - lessonSheet / 100) - 56], band: 0 }
   if (here === '/review') return { box: [0, 0, width, height - NAV - Math.max(0.34 * height, height - 62 - 1.28 * width)], band: 0 }
   const [top, bottom] = PHONE_BARS[here] ?? PHONE_BARS['/tsume']
   const band = playing ? PLAY_BAND : BAND
@@ -66,8 +66,8 @@ function phone(here: string, playing: boolean): { box: Box; band: number } {
   return { box: [0, top + extra, width, Math.max(minHeight, height - top - bottom - 2 * extra)], band }
 }
 
-function shell(here: string, playing: boolean): { nav: number; rail: number; panel: number; box: Box; band: number } {
-  if (matches(PHONE_SCREEN)) return { nav: NAV, rail: 0, panel: 0, ...phone(here, playing) }
+function shell(here: string, playing: boolean, lessonSheet: number): { nav: number; rail: number; panel: number; box: Box; band: number } {
+  if (matches(PHONE_SCREEN)) return { nav: NAV, rail: 0, panel: 0, ...phone(here, playing, lessonSheet) }
   const width = window.innerWidth
   const height = window.innerHeight
   const short = matches(SHORT_SCREEN)
@@ -138,7 +138,8 @@ function draw() {
   const { spar } = session
   const route = here || homeBoard(session)
   const place = GAMES.includes(route) ? 'games' : 'study'
-  const { rail, panel, nav, box: guess, band } = shell(route, route === '/play' && !room)
+  const lessonSheet = route === '/openings' && session.lesson ? (loadSheetHeight() ?? LESSON_SHEET) : LESSON_SHEET
+  const { rail, panel, nav, box: guess, band } = shell(route, route === '/play' && !room, lessonSheet)
   const part = (name: string, style: string) => `<div class="${name}" style="${style}"></div>`
   const frame =
     (rail ? part(__BOOT_CLASSES__.rail, room ? `left:8px;top:8px;bottom:8px;width:${rail - 8}px;${FLOATING}` : `width:${rail}px`) : '') +
@@ -152,7 +153,8 @@ function draw() {
   }
   const saved: Partial<BootRecord> = read(BOOT_KEY)
   const sameBoard = saved.path === route || (!here && route === '/openings' && saved.path?.startsWith('/openings/') === true)
-  const known = saved.screen === screenKey() && sameBoard ? saved.box : null
+  const phoneLesson = route === '/openings' && matches(PHONE_SCREEN)
+  const known = !phoneLesson && saved.screen === screenKey() && sameBoard ? saved.box : null
   const fresh = route === '/play' && (!spar || (!spar.moves?.length && (!spar.start || spar.start === FIRST)))
   const flipped = saved.turned === true && sameBoard
   const start = (fresh && !flipped) || (saved.start === true && sameBoard)

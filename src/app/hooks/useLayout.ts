@@ -2,12 +2,11 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import type { StandZones } from '@/rendering/board3d/types'
 import type { Mode } from '@/app/types'
 import { useLatest } from './useLatest'
-import { LESSON_SHEET, PHONE_SCREEN } from '@/utils/screens'
+import { LESSON_SHEET, PHONE_SCREEN, SHEET_KEY, loadSheetHeight } from '@/utils/screens'
 
 type PanelPrefs = { width: number; hidden: boolean; side?: boolean }
 
 const PANEL_KEY = 'joseki-practice:panel:v1'
-const SHEET_KEY = 'joseki-practice:sheet:v1'
 
 const LIBRARY_SHEET = 78
 export { LESSON_SHEET }
@@ -19,14 +18,6 @@ function loadPanelPrefs(): PanelPrefs {
     return { width: roomyPanel(), hidden: false, ...JSON.parse(localStorage.getItem(PANEL_KEY) ?? '{}') }
   } catch {
     return { width: roomyPanel(), hidden: false }
-  }
-}
-
-function loadSheetHeight() {
-  try {
-    return Number(localStorage.getItem(SHEET_KEY)) || null
-  } catch {
-    return null
   }
 }
 

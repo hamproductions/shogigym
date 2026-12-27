@@ -49,6 +49,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const [step, setStepState] = useState<StepKind | null>(storedStep)
   const [requested, setRequested] = useState(() => shouldRequestTraining(atRoot, newPlayer()))
   const [started, setStarted] = useState(false)
+  const [loadingChapter, setLoadingChapter] = useState(false)
   const [summary, setSummary] = useState(false)
   const asked = useRef(false)
   const log = dayLog()
@@ -109,7 +110,12 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     lesson.leave()
   }
   const study = (next: Next | undefined = nextChapter(level)) => {
-    if (next && !openChapter(next.course.id)) enter('lesson', () => void lesson.open(next.course, 'study'))
+    if (!next || openChapter(next.course.id)) return
+    enter('lesson', () => {
+      setLoadingChapter(true)
+      const keepSheet = requested === true && !asked.current
+      void lesson.open(next.course, 'study', undefined, { keepSheet }).finally(() => setLoadingChapter(false))
+    })
   }
   const oneMore = () => {
     setStep('lesson')
@@ -170,7 +176,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     onePuzzle: knowsMate(level) ? onePuzzle : undefined,
     summary,
     setSummary,
-    waiting: (requested && !welcome) || (started && !!step && mode !== STEP_MODE[step]),
+    waiting: loadingChapter || (requested && !welcome) || (started && !!step && mode !== STEP_MODE[step]),
     gameFinished: logGame,
   }
 }
