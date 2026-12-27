@@ -11,5 +11,5 @@ export function useArrived(there: boolean, preparing: boolean) {
     const timer = window.setTimeout(() => setPhase('slow'), LIMIT)
     return () => window.clearTimeout(timer)
   }, [phase])
-  return { arrived, delayed: !arrived && phase === 'slow' }
+  return { arrived, skippable: preparing && phase !== 'starting' }
 }

@@ -10,6 +10,7 @@ const TYPING = 'input, textarea, select, [contenteditable="true"], [role="combob
 
 type Shortcuts = {
   session: BoardSession & { smallReview: SmallReview }
+  disabled: boolean
   view: View
   palette: boolean
   togglePalette: () => void
@@ -28,6 +29,7 @@ type Shortcuts = {
 
 export function useShortcuts({
   session,
+  disabled,
   view,
   palette,
   togglePalette,
@@ -46,6 +48,7 @@ export function useShortcuts({
   const { preview, promotion, playing, nav, play, setPlaying, setPromotion, setSelection, setPeekFrom, setFlipped, exitPreview, modeRef } = session
   const { hideUi, setHideUi, flatView, nextAngle, setShowControl } = view
   useEffect(() => {
+    if (disabled) return
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()

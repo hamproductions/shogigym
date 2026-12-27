@@ -42,6 +42,7 @@ type SavedSession = {
   analyze?: SavedGame & { review?: ReviewPlace }
   tsume?: { problemId: string; length: TsumeLength }
   mateRound?: SavedRound
+  pendingMate?: boolean
   drill?: { queue: ReviewQueue; plan?: string }
 }
 
@@ -112,7 +113,17 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
     if (!data) return setReady(true)
     knowSpar(data.spar)
     const requested = modeNow.current
-    const apply = (lessonCourse: Course | undefined) => {
+    const mateData = data.mateRound ? loadChecks : data.tsume ? loadProblems : undefined
+    const restoreMate = () => {
+      if (data.mateRound && mateRound.restore(data.mateRound)) return true
+      if (!data.tsume) return false
+      const problem = problemById(data.tsume.problemId)
+      if (!problem) return false
+      tsume.restore(problem, data.tsume.length)
+      return true
+    }
+    if (mateData && (data.mode === 'tsume' || data.pendingMate)) slots.stashMate({ load: mateData, restore: restoreMate })
+    const apply = (lessonCourse: Course | undefined, deferred = false) => {
       const here = modeNow.current === requested
       let pending: Promise<unknown> | undefined
       try {
@@ -132,12 +143,11 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
           placeholder.current = false
           if (back.course) lesson.setPickerSetup(setupOf(back.course)?.id ?? null)
         }
-        const inRound = here && data.mode === 'tsume' && !!data.mateRound && mateRound.restore(data.mateRound)
-        const problem = here && !inRound && data.mode === 'tsume' && data.tsume ? problemById(data.tsume.problemId) : undefined
+        const inMate = here && !deferred && data.mode === 'tsume' && restoreMate()
+        if (inMate) slots.stashMate(null)
         const cards = here && data.mode === 'drill' ? data.drill : undefined
-        if (problem) tsume.restore(problem, data.tsume!.length)
         if (cards) pending = cards.plan ? drill.chart(cards.plan) : drill.start(cards.queue === 'chart' ? 'due' : cards.queue)
-        if (problem || cards || inRound) placeholder.current = false
+        if (inMate || cards) placeholder.current = false
         for (const [m, snapshot] of Object.entries(saved)) slots.stash(m as Mode, snapshot)
       } catch (error) {
         console.warn('session not restored', error)
@@ -145,7 +155,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
       if (pending) void pending.finally(() => setReady(true))
       else setReady(true)
     }
-    const problems = data.mode !== 'tsume' ? null : data.mateRound ? loadChecks() : data.tsume ? loadProblems() : null
+    const problems = data.mode === 'tsume' ? mateData?.() : undefined
     const savedId = data.lesson?.courseId
     if (!savedId && !problems) return apply(undefined)
     const savedCourse = savedId
@@ -154,17 +164,17 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
           return course && loadCourse(course)
         })
       : undefined
-    const finish = (course?: Course) => {
+    const finish = (course?: Course, deferred = false) => {
       if (resumeNow.current) {
         resumeNow.current = null
-        return apply(course)
+        return apply(course, deferred)
       }
       if (!course || slots.current('lesson')) return
       const back = savedLesson(data.lesson, course)
       if (back) slots.stash('lesson', back)
     }
-    resumeNow.current = () => finish()
-    if (data.spar?.moves?.length && (route === 'play' || (!route && data.mode === 'spar'))) finish()
+    resumeNow.current = () => finish(undefined, true)
+    if (data.spar?.moves?.length && (route === 'play' || (!route && data.mode === 'spar'))) resumeNow.current()
     void Promise.all([savedCourse, problems])
       .then(([course]) => finish(course))
       .catch((error: unknown) => {
@@ -204,6 +214,8 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
         else delete next.lesson
       }
       if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, review: place }
+      if (mode === 'tsume') slots.stashMate(null)
+      next.pendingMate = slots.pendingMate() ? true : undefined
       if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length }
       if (mode === 'tsume') next.mateRound = mateRound.saved
       if (mode === 'drill' && drillState) next.drill = { queue: drillState.queue, plan: drill.plan?.id }

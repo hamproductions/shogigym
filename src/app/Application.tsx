@@ -95,8 +95,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     routeMain,
     t,
   })
-  const { nudge, setNudge, levels, view, slots, layout, enterMode, training, arrived, opponent, board, reviewFlow } = modes
-  const arriving = training.waiting && !arrived
+  const { nudge, setNudge, levels, view, slots, layout, enterMode, training, arrived, arriving, opponent, board, reviewFlow } = modes
   const { mistakes, coach, watch, evaluation, drill, lesson, tsume, tesuji, recall, mateRound, spar } = modes
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(
     session,
@@ -309,7 +308,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         }}
         data-fs={view.hideUi || undefined}
         data-room={three || undefined}
-        data-arriving={arriving || undefined}
+        data-arriving={arriving ? (arrived ? 'switching' : 'initial') : undefined}
         data-covered={(layout.compact && !!welcomeCard) || undefined}
         data-zoned={layout.zoned || undefined}
         data-panel-hidden={(!layout.zoned && layout.panelHidden) || undefined}
@@ -352,6 +351,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         />
         <Stage
           className="app-stage"
+          inert={arriving || undefined}
           data-small-review={board.smallReview?.active || undefined}
           data-game-card={((drill.personal || drill.positionCard) && !layout.drawer) || undefined}
           data-position-card={(drill.positionCard && !layout.drawer) || undefined}

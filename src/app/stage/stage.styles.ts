@@ -13,6 +13,7 @@ export const Stage = styled('main', {
     background: 'radial-gradient(ellipse 65% 75% at 50% 48%, {colors.stage.glow}, transparent 70%)',
     '.app-shell[data-room] > &': { background: 'none' },
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
+    '.app-shell[data-arriving=switching] > &': { '& [data-board-host]': { visibility: 'visible', opacity: '0.45', pointerEvents: 'none' } },
     _compact: {
       gridRow: '1',
       '&[data-small-review], &[data-game-card], &[data-playing]': { overflowY: 'auto' },

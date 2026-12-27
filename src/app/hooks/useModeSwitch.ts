@@ -10,6 +10,7 @@ import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { Drill } from '@/app/modes/drill/useDrill'
 import type { Mistake } from '@/utils/mistakes'
 import { ORIGIN_KEY, store } from '@/app/modes/lesson/reading'
+import { tellMissing } from '@/utils/missing'
 import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
 import type { Tsume } from '@/app/modes/tsume/useTsume'
 import type { TesujiTrainer } from '@/app/modes/tesuji/useTesuji'
@@ -41,12 +42,14 @@ export type Snapshot = {
   gameId?: string
 }
 type Snapshots = Partial<Record<Mode, Snapshot>>
+type PendingMate = { load: () => Promise<unknown>; restore: () => boolean }
 
 const RESUMABLE: Mode[] = ['spar', 'analyze', 'lesson']
 
 export function useModeSlots() {
   const loader = useRef<Load>(() => undefined)
   const snapshots = useRef<Snapshots>({})
+  const mate = useRef<PendingMate | null>(null)
   const onBoard = useRef<{ mode: Mode; take: () => Snapshot } | null>(null)
   const load = useCallback<Load>((start, side, mode, course) => loader.current(start, side, mode, course), [])
   const setLoader = useCallback((impl: Load, mode: Mode, take: () => Snapshot) => {
@@ -58,7 +61,11 @@ export function useModeSlots() {
   }, [])
   const stashed = useCallback((mode: Mode) => snapshots.current[mode], [])
   const current = useCallback((mode: Mode) => (onBoard.current?.mode === mode ? onBoard.current.take() : snapshots.current[mode]), [])
-  return { load, setLoader, stash, stashed, current }
+  const stashMate = useCallback((pending: PendingMate | null) => {
+    mate.current = pending
+  }, [])
+  const pendingMate = useCallback(() => mate.current, [])
+  return { load, setLoader, stash, stashed, current, stashMate, pendingMate }
 }
 
 export type ModeSlots = ReturnType<typeof useModeSlots>
@@ -78,10 +85,11 @@ type Modes = {
 }
 
 export function useModeSwitch(
-  { load, setLoader, stash, stashed }: ModeSlots,
+  { load, setLoader, stash, stashed, stashMate, pendingMate }: ModeSlots,
   { session, lesson, drill, tsume, tesuji, recall, spar, analyze, mistakes, layout, setTab }: Modes,
 ) {
   const { mode, game, cursor, userSide, flipped, course, tree, preview } = session
+  const request = useRef(0)
 
   const snapshot = (): Snapshot => ({
     game,
@@ -132,6 +140,7 @@ export function useModeSwitch(
   }
 
   const enterMode = (m: Mode, practice?: Mistake[], begin?: () => void) => {
+    const token = ++request.current
     store(ORIGIN_KEY, null)
     if (m === mode && begin) return begin()
     if (m === mode && m === 'lesson' && course && !preview) return lesson.leave()
@@ -148,7 +157,22 @@ export function useModeSwitch(
       return
     }
     if (m === 'tesuji') return recall.resume() ? undefined : tesuji.startDefault()
-    if (m === 'tsume') return tsume.startDefault()
+    if (m === 'tsume') {
+      const pending = pendingMate()
+      if (!pending) return tsume.startDefault()
+      const wanted = () => request.current === token && session.modeRef.current === mode && pendingMate() === pending
+      void pending.load().then(
+        () => {
+          if (!wanted()) return
+          stashMate(null)
+          if (!pending.restore()) tsume.startDefault()
+        },
+        (error) => {
+          if (wanted()) tellMissing('mate questions', error)
+        },
+      )
+      return
+    }
     if (m === 'drill') return practice ? drill.practice(practice, mode) : drill.startDefault()
     if (m === 'lesson') return lesson.leave()
     load(InitialPositionSFEN.STANDARD, 'sente', m, null)

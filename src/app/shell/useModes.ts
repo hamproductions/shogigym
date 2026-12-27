@@ -216,7 +216,7 @@ export function useModes({
     },
   })
   useRouteMode(mode, enterMode, routeMode, routeMain, restored, !!course, lesson.leave)
-  const { arrived, delayed } = useArrived(
+  const { arrived, skippable } = useArrived(
     restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
     training.preparing,
   )
@@ -250,7 +250,8 @@ export function useModes({
     restored,
     training,
     arrived,
-    skipPreparation: delayed
+    arriving: training.preparing || (training.waiting && !arrived),
+    skipPreparation: skippable
       ? () => {
           training.end()
           resumeNow()
