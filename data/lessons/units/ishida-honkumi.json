@@ -127,12 +127,22 @@
       "variations": [
         {
           "from": 1,
-          "moves": ["7e7d", "7c7d", "7f7d", "6c7d"],
+          "moves": ["7e7d", "7c7d"],
           "kind": "deviation",
           "text": {
-            "ja": "守りを見ないで攻めたので、銀に飛車を取られました。",
-            "en": "You attacked without looking at the guards, and the silver took your rook."
-          }
+            "ja": "７四に出てきた歩を、６三の銀が斜めから守っています。",
+            "en": "The silver on 6c guards the pawn that just took yours on 7d."
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": ["7f7d", "6c7d"],
+              "text": {
+                "ja": "飛車で取り返すと、銀に飛車を取られます。歩一枚を取り返す前に、その後ろを見ましょう。",
+                "en": "When your rook takes the pawn, the silver takes your rook. Look behind the pawn before taking back."
+              }
+            }
+          ]
         }
       ]
     },

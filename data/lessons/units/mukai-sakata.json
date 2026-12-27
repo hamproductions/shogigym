@@ -488,17 +488,36 @@
           "from": 1,
           "moves": [
             "2e2f",
-            "B*1e",
-            "5a6b",
-            "2h2f",
-            "2b2f",
-            "1e2f"
+            "B*1e"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "金を先に進めました。端の角が、玉と金を同時に攻めます。玉が逃げる間に、金をただで取られました。",
-            "en": "You moved the gold first. The bishop on the edge hits king and gold at once. While the king runs, the gold is lost for nothing."
-          }
+            "ja": "金を進めると、端に打たれた角が、王手をかけながら金も狙います。",
+            "en": "You pushed the gold. A bishop dropped on the edge gives check and attacks the gold at the same time."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5a6b",
+                "2h2f"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "玉を逃がすと、飛車に金を取られます。４二に角を打てば、金は助かりませんが、王手を防ぎながら１五の角を狙えました。",
+                "en": "You moved your king and their rook took the gold. A bishop drop on 4b would still lose the gold, but it would block the check and attack their bishop on 1e."
+              }
+            },
+            {
+              "moves": [
+                "2b2f",
+                "1e2f"
+              ],
+              "text": {
+                "ja": "飛車で取り返しても、端の角が取り返します。飛車を交換して、金を一枚失いました。",
+                "en": "You take their rook, but the bishop on the edge takes yours. The rooks have traded and you’re down a gold."
+              }
+            }
+          ]
         },
         {
           "from": 1,
@@ -942,15 +961,26 @@
           "from": 3,
           "moves": [
             "2d2e",
-            "3g2e",
-            "2b2e",
-            "2h2e"
+            "3g2e"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "二対二のまま、金を進めました。桂に金を取られ、飛車で取り返しても、その飛車まで取られます。手に入ったのは桂だけです。",
-            "en": "You moved the gold in at two against two. The knight takes the gold, and if your rook takes back, it is lost as well. All you get is a knight."
-          }
+            "ja": "金を進めた先には相手の桂が利いていました。桂の後ろに、もう一枚攻めに加われる駒がいます。",
+            "en": "The knight took your gold. Look down the file. Which piece is backing up that knight?"
+          },
+          "steps": [
+            {
+              "moves": [
+                "2b2e",
+                "2h2e"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "桂を取ると、２八の飛車にこちらの飛車まで取られます。金を失ったところで、桂を取り返さずにおけば、飛車は残せました。",
+                "en": "Taking the knight lets the rook on 2h take yours. Letting the knight go would have saved your rook."
+              }
+            }
+          ]
         }
       ]
     },

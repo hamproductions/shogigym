@@ -562,14 +562,25 @@
           "from": 1,
           "moves": [
             "3g4e",
-            "4d4e",
-            "5f4e"
+            "4d4e"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "歩をどかさずに跳ねたので、桂を取られました。",
-            "en": "You jumped without moving the pawn away, and it took your knight."
-          }
+            "ja": "４四の歩をどかす前に跳ねたので、桂を取られました。",
+            "en": "You jumped before drawing away the pawn on 4d. It took your knight."
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": [
+                "5f4e"
+              ],
+              "text": {
+                "ja": "歩を取り返しても、桂は戻りません。今度は５四の銀にこちらの銀を取られるので、さらに取り合いが続きます。",
+                "en": "You recovered a pawn, but your knight is gone. The silver on 5d can now take your silver, inviting another trade."
+              }
+            }
+          ]
         }
       ]
     },
@@ -765,15 +776,26 @@
           "from": 5,
           "moves": [
             "4f4e",
-            "4d4e",
-            "3g4e",
-            "3c2b"
+            "4d4e"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "形ができる前に攻めたので、銀は引いて逃げました。残された桂は、次に歩を打たれて取られます。",
-            "en": "You attacked before the shape was ready. The silver stepped back, and a dropped pawn will win your stranded knight."
-          }
+            "ja": "４五で歩を取られました。桂で取り返す前に、相手が歩を一枚手に入れたことを思い出してください。",
+            "en": "They took your pawn on 4e. Before you jump, remember that they now have a pawn in hand."
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": [
+                "3g4e",
+                "3c2b"
+              ],
+              "text": {
+                "ja": "銀が引くと、次は４四に歩を打って桂を狙えます。桂の逃げ先は３三も５三も相手の玉が守っています。",
+                "en": "Their silver pulled back. A pawn drop on 4d can chase your knight, and their king guards both landing squares, 3c and 5c."
+              }
+            }
+          ]
         }
       ]
     },

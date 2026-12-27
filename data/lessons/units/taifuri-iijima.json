@@ -755,17 +755,37 @@
           "from": 1,
           "moves": [
             "2e2d",
-            "2c2d",
-            "5g2d",
-            "3c2d",
-            "2h2d",
-            "2b2d"
+            "2c2d"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "枚数を数えずに２筋で始めました。最後に取ったのは相手の飛車です。あなたの飛車がなくなりました。",
-            "en": "You started on the second file without counting. Their rook took last, and your rook is gone."
-          }
+            "ja": "歩を交換しようとしました。２四の歩の後ろには、３三の角と２二の飛車がいます。",
+            "en": "You offered a pawn trade. Their bishop on 3c and rook on 2b both guard the pawn on 2d."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5g2d",
+                "3c2d"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "歩を取った角が、相手の角に取られました。今度は２四にいる角を、誰が守っていますか？",
+                "en": "Their bishop took yours. Which piece now guards the bishop on 2d?"
+              }
+            },
+            {
+              "moves": [
+                "2h2d",
+                "2b2d"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "角を取り返すと、２二の飛車にこちらの飛車を取られます。最後に取るのは相手です。",
+                "en": "Taking back with your rook lets the rook on 2b take yours. They get the last capture."
+              }
+            }
+          ]
         },
         {
           "from": 3,

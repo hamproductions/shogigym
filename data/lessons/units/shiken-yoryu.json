@@ -693,15 +693,26 @@
           "from": 10,
           "moves": [
             "1e1d",
-            "1c1d",
-            "1g1d",
-            "1b1d"
+            "1c1d"
           ],
           "kind": "deviation",
           "text": {
-            "ja": "あなたは飛車を待たずに端を攻めました。香を取られて、取り返す駒がいません。",
-            "en": "You attacked the edge before the rook arrived. The lance is gone and nothing can take back."
-          }
+            "ja": "端の歩をぶつけました。１四の歩は１二の香が守っています。こちらの飛車はまだ６九です。",
+            "en": "Their lance on 1b backs up the pawn that just took yours on 1d. Your rook is still on 6i."
+          },
+          "steps": [
+            {
+              "moves": [
+                "1g1d",
+                "1b1d"
+              ],
+              "kind": "deviation",
+              "text": {
+                "ja": "香で取ると、相手の香に取られてしまいます。先に飛車を端に回れば、後ろから取り返せます。",
+                "en": "Their lance took yours, and you have no reply on that square. Bring the rook to the edge before the trade so it can take back."
+              }
+            }
+          ]
         }
       ]
     },

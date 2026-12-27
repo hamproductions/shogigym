@@ -308,14 +308,25 @@
           "from": 0,
           "moves": [
             "1g1f",
-            "B*5f",
-            "6h5g",
-            "5f3h+"
+            "B*5f"
           ],
           "text": {
-            "ja": "放っておくと、角を打たれて金を一枚取られます。",
-            "en": "Ignore it and the bishop comes in. You lose a gold."
-          }
+            "ja": "端の歩を突くと、相手は角を打ちました。角の左右の斜めに金が一枚ずつあります。",
+            "en": "While you pushed an edge pawn, they dropped a bishop. Follow both diagonals down to your two golds."
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": [
+                "6h5g",
+                "5f3h+"
+              ],
+              "text": {
+                "ja": "銀で角を狙っても、３八の金を取りながら馬を作られます。先に５七に歩を打てば、角を打つ場所を守れました。",
+                "en": "Your silver attacked the bishop, but it took the gold on 3h and promoted. A pawn on 5g would have guarded the bishop’s drop square."
+              }
+            }
+          ]
         }
       ],
       "side": "sente",

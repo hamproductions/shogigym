@@ -254,13 +254,24 @@
           "from": 0,
           "moves": [
             "8h5e",
-            "5d5e",
-            "4f5e"
+            "5d5e"
           ],
           "text": {
-            "ja": "角から取ると、角が相手に渡ります。銀と歩をもらっても、角のほうが高い駒です。",
-            "en": "Send the bishop first and your opponent gets a bishop. A silver and a pawn are worth less."
-          }
+            "ja": "銀を角で取ると、歩に角を取られます。駒の交換で損をしたのはここです。",
+            "en": "You took the silver with your bishop. Their pawn took that bishop. This is where the trade went wrong."
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": [
+                "4f5e"
+              ],
+              "text": {
+                "ja": "歩を取り返しても、角は戻りません。５五の銀は、相手が３三の歩を進めると角に狙われます。",
+                "en": "Taking the pawn back does not recover the bishop. A push of their pawn on 3c will open their bishop’s diagonal toward your silver on 5e."
+              }
+            }
+          ]
         }
       ],
       "side": "sente",
@@ -457,7 +468,7 @@
         "ja": "もう一度、静かな一手",
         "en": "A quiet move again"
       },
-      "start": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+      "start": "lnsgkg1nl/6r2/pppppsbp1/5pp1p/7P1/P1P1P4/1P1P1PP1P/1B2GS1R1/LNSGK2NL b - 1",
       "steps": [
         {
           "moves": [
@@ -465,12 +476,12 @@
             "5a6b"
           ],
           "ask": {
-            "ja": "相手は飛車を、あなたの右側へ向けました。戦いはまだ始まっていません。玉を戦場から遠ざけてください。",
-            "en": "Your opponent has aimed the rook at your right side. No fight has started yet. Take your king away from there."
+            "ja": "右には、両方の飛車があります。まだ歩はぶつかっていません。今のうちに、玉を戦いから遠ざける一歩は？",
+            "en": "Both rooks are on your right. The pawns haven’t met yet. Which king move takes you away from the coming fight?"
           },
           "text": {
-            "ja": "相手も玉を動かしました。静かな時間は、おたがいに準備の時間です。",
-            "en": "Your opponent moved the king too. Quiet time is preparation time for both."
+            "ja": "相手も玉を動かしました。飛車が攻め始める前に、おたがいに玉を反対側へ運んでいます。",
+            "en": "Their king steps across too. Both kings are heading away from the rooks before the attack begins."
           }
         },
         {
@@ -478,12 +489,12 @@
             "6h7h"
           ],
           "ask": {
-            "ja": "同じ方向へもう一歩、角のとなりまで進めてください。",
-            "en": "One more step the same way, next to your bishop."
+            "ja": "左の金と銀が、二枚で守っている所へ玉を進められますか？",
+            "en": "Can you move your king to a square guarded by both the gold and silver on your left?"
           },
           "text": {
-            "ja": "玉が金と銀のそばに着きました。覚えよう：ぶつかっていれば数える。静かなら玉を固める。",
-            "en": "Your king is beside its gold and silver. Remember: pieces touching? Count. All quiet? Strengthen the king."
+            "ja": "金と銀が、どちらも玉のいるマスを守っています。覚えよう：駒がぶつかったら数える。静かなうちに玉を囲う。",
+            "en": "Both guards cover the king’s square. Remember: count attackers and defenders when pieces meet. Shelter your king while it’s quiet."
           }
         }
       ],

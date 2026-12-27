@@ -584,12 +584,22 @@
       "variations": [
         {
           "from": 2,
-          "moves": ["5e5d", "5c5d", "5h5d", "2b7g+", "8i7g", "B*4e"],
+          "moves": ["5e5d", "5c5d"],
           "kind": "deviation",
           "text": {
-            "ja": "玉がまだ真ん中にいるのに攻めたので、角を交換され、打たれた角に飛車を追われます。",
-            "en": "You attacked while your king still sat in the middle. They traded bishops, and the bishop they dropped now chases your rook."
-          }
+            "ja": "玉がまだ中央にいるうちに歩をぶつけました。遠くの２二の角は、こちらのどの駒を狙っていますか？",
+            "en": "You pushed before moving your king out of the center. Which piece does their bishop on 2b already attack?"
+          },
+          "steps": [
+            {
+              "kind": "deviation",
+              "moves": ["5h5d", "2b7g+", "8i7g", "B*4e"],
+              "text": {
+                "ja": "飛車で取り返すと、角の交換から４五に角を打たれて飛車を追われます。歩を取る前に、角を交換されるとどうなるかを読みましょう。",
+                "en": "You took back with your rook. They traded bishops, then dropped one on 4e to chase the rook. Check where they can drop a bishop before taking the pawn."
+              }
+            }
+          ]
         }
       ]
     },

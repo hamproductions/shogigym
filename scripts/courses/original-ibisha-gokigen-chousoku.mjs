@@ -213,21 +213,22 @@ export default {
                           },
                           {
                             kind: 'alt',
+                            slip: [1],
                             moves: '5b5e 8h5e 3c5e',
                             notes: {
                               0: '△同飛。飛車が、先手の角の目の前に出てきました。３三の角がこの飛車を守っています。',
-                              1: '▲同角と飛車を取りましたが、今度は相手の角の利きに入りました。',
+                              1: '▲同角と飛車に飛びつくと、３三の角が５五へ出てきます。８八に角を残せば、９九の香への道はまだふさがっています。',
                               2: '△同角。取り返した角が、そのまま２八の飛車と９九の香に当たっています。',
                             },
                             notesEn: {
                               0: '△同飛. The rook walks into the line of Sente’s bishop, but the bishop on 3c protects it.',
-                              1: '▲同角 takes the rook but steps into the line of Gote’s bishop.',
+                              1: '▲同角 grabs the rook and invites the bishop on 3c to come to 5e. Leaving your bishop on 8h would keep the diagonal to your lance closed.',
                               2: '△同角. The recapturing bishop also attacks the rook on 2h and the lance on 9i.',
                             },
                             comment:
-                              '飛車は取れましたが、角と銀二枚を渡し、次の手も逃げるしかありません。大きな駒をただで取れそうな時は、誰が守っているかを先に見ます。',
+                              '飛車と銀と歩を取った代わりに、角と銀二枚を渡しました。今度は飛車と香が両方狙われています。大きな駒をただで取れそうな時は、誰が守っているかを先に見ます。',
                             commentEn:
-                              'Sente got a rook but gave a bishop and two silvers, and must run again next move. When a big piece looks free, first see who protects it.',
+                              'Sente got a rook, a silver and a pawn for a bishop and two silvers. Now the rook and lance are both under attack. Before you take a rook, check where the defending piece will land.',
                           },
                         ],
                       },
@@ -299,17 +300,18 @@ export default {
           },
           {
             kind: 'deviation',
+            slip: [2],
             moves: '4f5e 4d5e 8h5e 3c5e',
             notes: {
               0: '▲５五銀。応援が来る前に、一枚で取りに行きました。',
               1: '△同銀と取られます。',
-              2: '▲同角と取り返しましたが、まだ相手の守りが二枚残っています。',
+              2: '▲同角と銀を取り返すと、８八が空きます。３三の角に取り返されると、９九の香にも当たります。',
               3: '△同角で角も取られました。２八の飛車と９九の香が、両方狙われています。',
             },
             notesEn: {
               0: '▲5五銀 captures alone, before help has arrived.',
               1: '△同銀 captures.',
-              2: '▲同角 recaptures, but two Gote defenders are still left.',
+              2: '▲同角 takes the silver but leaves 8h empty. If the bishop on 3c takes back, it will also attack the lance on 9i.',
               3: '△同角 takes the bishop too. The rook on 2h and the lance on 9i are both under attack.',
             },
             punishNote: '５五は銀、角、飛車の三枚に守られています。攻める駒が銀と角だけでは足りず、銀と角を続けて取られます。',
