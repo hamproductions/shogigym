@@ -5,12 +5,22 @@ import { BOOT_ID, BOOT_KEY, screenKey, type BootRecord } from './record'
 
 const HANDOVER = 150
 
-function remember({ start, turned }: Pick<BootRecord, 'start' | 'turned'>) {
+function remember({ start, turned, emptyStands }: Pick<BootRecord, 'start' | 'turned' | 'emptyStands'>) {
   const stage = document.querySelector('[data-board-host]')
-  const host = stage && stageSize(stage)
-  if (!host?.w || !host.h) return
+  if (!stage) return
+  const host = stageSize(stage)
+  if (!host.w || !host.h) return
+  const { width, height } = emptyStands === undefined ? { width: host.w, height: host.h } : stage.getBoundingClientRect()
   const path = location.pathname.slice(import.meta.env.BASE_URL.length - 1).replace(/\/$/, '')
-  const record: BootRecord = { screen: screenKey(), path, start, turned, box: [host.left, host.top, host.w, host.h], free: [host.above, host.below] }
+  const record: BootRecord = {
+    screen: screenKey(),
+    path,
+    start,
+    turned,
+    emptyStands,
+    box: [host.left, host.top, width, height],
+    free: [host.above, host.below],
+  }
   try {
     localStorage.setItem(BOOT_KEY, JSON.stringify(record))
   } catch (error) {
@@ -18,8 +28,8 @@ function remember({ start, turned }: Pick<BootRecord, 'start' | 'turned'>) {
   }
 }
 
-export function useBootLook(boardShown: boolean, start: boolean, turned: boolean) {
-  const latest = useLatest({ start, turned })
+export function useBootLook(boardShown: boolean, start: boolean, turned: boolean, emptyStands?: boolean) {
+  const latest = useLatest({ start, turned, emptyStands })
   useEffect(() => {
     if (!boardShown) return
     const handover = window.setTimeout(() => document.getElementById(BOOT_ID)?.replaceChildren(), HANDOVER)

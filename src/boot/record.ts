@@ -6,6 +6,7 @@ export type BootRecord = {
   path: string
   start: boolean
   turned?: boolean
+  emptyStands?: boolean
   box: [left: number, top: number, width: number, height: number]
   free?: [above: number, below: number]
 }

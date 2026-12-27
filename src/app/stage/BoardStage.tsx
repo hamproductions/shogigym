@@ -156,7 +156,6 @@ export function BoardStage({
     preview,
   } = useSession()
   const firstPosition = sfen === InitialPositionSFEN.STANDARD
-  useBootLook(arrived && (boardReady || flatReady || standInShown || stillShown), firstPosition && !flipped, flipped)
   const still = !!room && arrived && !boardWhole && !tilted && !stillMissing && !(seated && (flipped || !settings.characters))
   const standIn = still && !boardReady && !seated && !furigoma && readyPieces
   const startPicture = seated && firstPosition && isDefaultLook(settings)
@@ -224,9 +223,16 @@ export function BoardStage({
   const movable = userTurn && !gameOver ? position.color : null
   const premove = mode === 'spar' && !userTurn && !gameOver && !spar.halted ? sideColor(userSide) : null
   const keys = useBoardKeys({ targets: input.targets, onSquare: input.onSquare, onHand: input.onHand, color: input.canMove ? position.color : premove })
-  const emptyStands = useMemo(() => sfens.every((entry) => entry.split(' ')[2] === '-'), [sfens])
+  const noCaptures = useMemo(() => sfens.every((entry) => entry.split(' ')[2] === '-'), [sfens])
+  const emptyStands = noCaptures && !hasDrillCard && sfen.split(' ')[2] === '-'
+  useBootLook(
+    arrived && (boardReady || flatReady || standInShown || stillShown),
+    firstPosition && !flipped,
+    flipped,
+    settings.environment === 'flat' ? emptyStands : undefined,
+  )
   const board = {
-    emptyStands: emptyStands && !hasDrillCard && sfen.split(' ')[2] === '-',
+    emptyStands,
     coordinates: coordinatesVisible(settings, hideCoordinates) || !!keys.pointer,
     pointer: keys.pointer,
     position,

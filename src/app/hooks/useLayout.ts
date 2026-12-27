@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import type { StandZones } from '@/rendering/board3d/types'
 import type { Mode } from '@/app/types'
 import { useLatest } from './useLatest'
-import { PHONE_SCREEN } from '@/utils/screens'
+import { LESSON_SHEET, PHONE_SCREEN } from '@/utils/screens'
 
 type PanelPrefs = { width: number; hidden: boolean; side?: boolean }
 
@@ -10,7 +10,7 @@ const PANEL_KEY = 'joseki-practice:panel:v1'
 const SHEET_KEY = 'joseki-practice:sheet:v1'
 
 const LIBRARY_SHEET = 78
-export const LESSON_SHEET = 42
+export { LESSON_SHEET }
 
 const roomyPanel = () => Math.round(Math.min(400, Math.max(330, window.innerWidth * 0.26)))
 
