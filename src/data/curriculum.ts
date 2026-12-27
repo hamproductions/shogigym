@@ -50,7 +50,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     wing: 'ibisha',
     name: { ja: '袖飛車', en: 'Sleeve Rook' },
     about: { ja: '飛車を一つ隣の３筋へ寄せ、銀と歩と一緒に３筋を破ります。使う駒が少なく、覚えやすい作戦です。', en: 'The rook steps one file over to the third and breaks it with a silver and a pawn. Few pieces, easy to remember.' },
-    units: ['sode-basics', 'sode-after'],
+    units: ['sode-basics', 'sode-after', 'sode-silver'],
     mains: ['sodebisha'],
   },
   {

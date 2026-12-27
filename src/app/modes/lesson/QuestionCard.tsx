@@ -52,6 +52,7 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
       bg="accent.soft"
       boxShadow="inset 0 0 0 1px {colors.accent}"
       _narrow={{ order: '-4', mt: '0', mb: '3' }}
+      css={onBack ? { '@media (max-width: 375px)': { p: '2' } } : undefined}
     >
       <styled.span ref={heading} minH="5" color={wrong ? 'danger' : 'accent.text'} fontSize={question ? 'sm' : 'md'} fontWeight="bold" role="status">
         <FlipMarks flipped={flipped}>{selected}</FlipMarks>
@@ -64,6 +65,7 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
       )}
       <Box display="flex" flexWrap="wrap" gap="2">
         <PromptButton
+          fitRow={!!onBack}
           disabled={checking}
           onClick={(event) => {
             onPiece()
@@ -72,11 +74,11 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
         >
           {t('lesson.whichPiece')}
         </PromptButton>
-        <PromptButton disabled={checking} onClick={onMove}>
+        <PromptButton fitRow={!!onBack} disabled={checking} onClick={onMove}>
           {t('lesson.showTheMove')}
         </PromptButton>
         {onBack && (
-          <PromptButton variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
+          <PromptButton fitRow variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
             ‹ {t('lesson.backOne')}
           </PromptButton>
         )}

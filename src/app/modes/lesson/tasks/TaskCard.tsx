@@ -44,14 +44,20 @@ function Progress({ run }: { run: TaskRun }) {
   if (!task) return null
   const total = task.squares.length
   const collect = task.kind === 'collect'
+  const tight = !collect && total >= 3
   if (total === 1 && !collect) return null
   return (
     <Flex flex="1 0 100%" align="center" flexWrap="wrap" gap="2" minH="1.5em" fontSize="sm" fontVariantNumeric="tabular-nums" _narrow={{ flex: 'none' }}>
       {total > 1 && (
         <>
-          <Flex gap="1" aria-hidden="true" _narrow={total > 4 ? { display: 'none' } : undefined}>
+          <Flex
+            gap="1"
+            aria-hidden="true"
+            _narrow={total > 4 ? { display: 'none' } : undefined}
+            css={tight ? { '@media (max-width: 375px)': { gap: '0.5' } } : undefined}
+          >
             {task.squares.map((square, i) => (
-              <Dot key={square} data-found={i < found || undefined} />
+              <Dot key={square} data-found={i < found || undefined} css={tight ? { '@media (max-width: 375px)': { w: '2', h: '2' } } : undefined} />
             ))}
           </Flex>
           <b>{t('tasks.found', { found, total })}</b>
@@ -80,6 +86,7 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
   }, [open, fresh])
   if (!task) return null
   const collect = task.kind === 'collect'
+  const tap = open && task.kind === 'tap'
   const ruled = open && !!rule
   const covered = !!miss || showing
   const status = open ? (miss ?? t(showing ? 'tasks.watch' : 'tasks.yourTurn')) : t(!fresh ? 'tasks.doneBefore' : stars ? 'tasks.solved' : 'tasks.shown')
@@ -99,6 +106,7 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
       bg={open ? 'accent.soft' : 'card'}
       boxShadow={open ? 'inset 0 0 0 1px {colors.accent}' : 'inset 0 0 0 1px {colors.success}'}
       _narrow={{ order: '-4', mb: '3' }}
+      css={tap ? { '@media (max-width: 375px)': { p: '2', gap: '1', scrollMarginTop: '0', scrollMarginBottom: '0' } } : undefined}
     >
       <Flex align="center" justify="space-between" gap="2">
         <styled.span
@@ -114,11 +122,21 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
           role="status"
         >
           <Said data-behind-rule={(ruled && !covered) || undefined}>{status}</Said>
-          {ruled && <Rule data-covered={covered || undefined}>{rule}</Rule>}
+          {ruled && (
+            <Rule data-covered={covered || undefined} css={tap ? { '@media (max-width: 375px)': { lineHeight: 'snug' } } : undefined}>
+              {rule}
+            </Rule>
+          )}
         </styled.span>
         {!open && collect && !!stars && <Stars count={stars} />}
       </Flex>
-      <styled.strong fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal">
+      <styled.strong
+        fontFamily="mincho"
+        fontWeight="heavy"
+        fontSize="lg"
+        lineHeight="normal"
+        css={tap ? { '@media (max-width: 375px)': { lineHeight: 'snug' } } : undefined}
+      >
         <Marks>{keepWords(open ? run.prompt : run.done)}</Marks>
       </styled.strong>
       <Box display="flex" flexWrap="wrap" alignItems="center" gap="2">
@@ -130,7 +148,7 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
           </Button>
         )}
         {open ? (
-          <PromptButton disabled={showing} onClick={run.show}>
+          <PromptButton fitRow={tap && !!onBack} disabled={showing} onClick={run.show}>
             {t('tasks.showMe')}
           </PromptButton>
         ) : (
@@ -151,7 +169,7 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
           </>
         )}
         {onBack && (
-          <PromptButton variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
+          <PromptButton fitRow={tap} variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
             ‹ {t('lesson.backOne')}
           </PromptButton>
         )}

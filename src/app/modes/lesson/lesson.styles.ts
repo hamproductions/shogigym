@@ -12,6 +12,11 @@ export const PromptButton = styled(Button, {
     boxShadow: 'inset 0 0 0 1px {colors.fg.muted}',
     '&[data-variant=secondary]': { bg: 'card', _hover: { bg: 'surface.2' }, _active: { bg: 'surface.3' } },
   },
+  variants: {
+    fitRow: {
+      true: { '@media (max-width: 375px)': { flexGrow: '1', minW: '11', px: '1' } },
+    },
+  },
 })
 
 export const PickerTitle = styled('h2', {
