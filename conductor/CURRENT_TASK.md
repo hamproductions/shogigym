@@ -1,12 +1,12 @@
 # Current work for 26–27 December 2026
 
-ShogiGym in shogigym-swarm on feat/swarm-curriculum-ui-perf. Original base 1e5cc5ef. Sync-only main d7812286 deployed separately. Other checkouts are out of scope. No active Goal. This record replaces the previous one.
+ShogiGym in shogigym-swarm on feat/swarm-curriculum-ui-perf. Base 1e5cc5ef, rebased on sync-only main d7812286. Other checkouts out of scope. No Goal.
 
 ## Scope and constraints
 
-28 simulated visits inform lessons, games, mistakes and reviews. Bilingual, easy to start with the board large, overhead and sound opt-in. Keep the five places, rooms, settings and saves. See .cache/swarm/dec26/{report.md,diary,screenshots,videos,checks}. English phone 390×844, Japanese desktop 1280×800. Keyboard, accessibility tree, touch and slow-phone emulation. No physical phone, spoken screen reader, human strength or device sound tests.
+Bilingual lessons, games and reviews. Large overhead board, sound opt-in. Keep places, rooms, settings and saves. .cache/swarm/dec26/{report.md,diary,screenshots,videos,checks}. English 390×844, Japanese 1280×800. Keyboard, accessibility tree, touch and slow-phone emulation. No physical phone, spoken screen reader, device audio or human strength tests.
 
-Read AGENTS.md, CLAUDE.md, docs/{opponents,rooms,lessons,playable-lessons,words}.md, product decisions and .cache/swarm/BRIEF-{round4,review}.md. Original lessons sequentially, search each position, independent review after checks. Rebuild through scripts. Use .cache/swarm/colab and slot for remote engines, types and robots. At most two owned runtimes, three total, stop at 100 units remaining or when idle. No paid services. One headless muted browser. Local heavy queue only for builds or checks. Private client work stays local on its separate branch.
+Read AGENTS.md, CLAUDE.md, docs/{opponents,rooms,lessons,playable-lessons,words}.md, product decisions and .cache/swarm/BRIEF-{round4,review}.md. Sequential original lessons, engine every position, rebuild via scripts, independent review after checks. .cache/swarm/colab for engines, types and robots. Two owned CPUs max, three total. Stop when idle or at 100 units. No paid services. One muted headless browser. Local heavy queue.
 
 ## Skill coverage and checks
 
@@ -19,6 +19,7 @@ Read AGENTS.md, CLAUDE.md, docs/{opponents,rooms,lessons,playable-lessons,words}
 - antislop-layoutmobile 1–170 and ui-radar 1–98 read through EOF. UIZZE iOS chess puzzle and chess returned no screens. Piece guide follows actions to keep phone controls visible.
 - common 1–12 and gh-runs-wait.sh 1–10 read through EOF. Sync deployment checked. Hold the lesson release.
 - break-ui 1–181 and catalog 1–135 read through EOF. At 320 px and double text, fix header, summary and chapter count collisions with wrapping and shorter controls. Test real-size saved profiles.
+- panda-css-theming 1–413 with local tokens, recipes and config, better-typography 1–156, better-layout 1–100, better-colors 1–86 and 17 linked references read 1–EOF. Preserve guide spacing and use existing light and dark colors. Verify glyphs, contrast and wrapping.
 
 ## Current state
 
@@ -29,7 +30,7 @@ Read AGENTS.md, CLAUDE.md, docs/{opponents,rooms,lessons,playable-lessons,words}
 
 ## Public rounds
 
-Publication on hold. No push. Pages run 52029188752 succeeded at d7812286. Rebased 31 commits locally. Final candidate for review with screenshots in .cache/swarm/dec26/checks/dec27-final-photos/photos.
+Hold for release review. No push. Pages run 52029188752 succeeded at d7812286. Rebased locally.
 
 1. 51a175fb. After skipping a review, all 11 rook and bishop targets work. Goal now one chapter, one game or three puzzles plus at most three due reviews. 12 migrations, 1,601 mate recaps, 14 bilingual chapters. 4× CPU and 1.6 Mbps first action 6.63 s, exercise 8.41 s.
 2. 758c459b. Six Fourth File Rook chapters rewritten, five added in shiken-after. Predict before hints. Facts from https://shogi-joutatsu.com/archives/2426 and https://github.com/yuki-keio/shogi. Rules at https://www.shogi.or.jp/knowledge/shogi/02.php and 05.php. checks/r2-engine.md covers all 159 nodes, 119 distinct positions, 3.2 s and 5 s MultiPV 4. R2-paths-final 23,862 entries, 554 strategy chapters, 847 forks. R2-ready and moved covered 48 visits and 30 playable endings. 13/15 links visible at 390 px.
@@ -80,10 +81,18 @@ R5e–g. Independent checks on the approved targets. 30 records, 14 settings, pr
 
 ## Round 12, restore and sync
 
-f583ca39. Dec27-main, sheet, merged, 25, why, study, saves, available, grades and returning. No new keys. 54 review merges, daily goals and device keys. 12,747 accepted and 1,582 wrong answers per language. Zero grade conflicts. 1,097 chapters, 4,479 study questions, 209 openings with 375 decisions and 2,846 questions. All 15,171 old saves. Preserve custom sheet sizes when the next lesson loads.
+f583ca39. Dec27-main, sheet, merged, 25, why, study, saves, available, grades and returning. No new keys. 54 review merges, daily goals and device keys. 12,747 accepted and 1,582 wrong answers per language. Zero grade conflicts. 1,097 chapters, 4,479 study questions, 209 openings with 375 decisions and 2,846 questions. All 15,171 old saves. Preserve custom sheet sizes.
 
-Independent review found a four-second fallback. Dec27-before-network at 6.5 s exposed the old question in both languages while the next course was delayed. Dec27-earlier-before-saved showed a late lesson replacing a new move. Hide stale questions, offer Skip for now and ignore cancelled arrivals. Restore a saved game immediately and stash the lesson. Dec27-revision passed four delayed saves and seven slow, failed or cancelled courses. All 41 images matched in four phone returns. A single frame of 5,228 had a smaller game board under the preview. Dec27-before-index-catalog also found a game waiting for the catalog. 1c1abca5. Separate the layers and let the game start before daily planning. Dec27-index passed the build and checks. Dec27-tested confirmed the first fix in 71 layouts and both languages.
+Two independent reviews. Dec27-before-network, earlier-before-saved and before-index-catalog found a stale question, late restore overwriting a move and board waiting on the catalog. 1c1abca5. Offer Skip and ignore cancelled replies. Before-final-later and before-final-mate found active input during chapter switches and lost puzzles or rounds. c1aa3ee2. Disable stale shortcuts and keep unfinished practice on device. No new keys.
 
-Second independent review cleared the initial load and found two more paths. Dec27-before-final-later accepted a move on a stale question during a manual start in both languages. Dec27-before-final-mate replaced two saved puzzles and two unfinished rounds with a new question after skip or direct Play. c1aa3ee2. Hide and disable the previous question and shortcuts while switching. Offer an immediate skip. Keep an unfinished puzzle or round in the existing device-only session until Practice is requested. Ignore late replies after leaving. No new storage keys.
+Dec27-integrated matched 317 remote files. Build, types, format, lint (542 warnings, 0 errors), 45 checks, 12,253 moves and 119 matchups. Dec27-accepted 25/25 groups. 71 layouts, seven delayed chapters, 8,574 frames after first board, zero blanks, max shift 0.016 px. Four returns, two at 4× CPU. All 40 pieces matched in 271 frames. Seven slow saves and catalog loads, five chapter switches, 11 puzzle or round returns including two network failures. Dec27-final-photos, 17 new chapters per language.
 
-Dec27-integrated build, TypeScript, formatting, lint (542 existing warnings, zero errors), all 45 checks, 12,253 moves and 119 matchups passed. Matched all 317 changed code, script and data files against the test machine. Dec27-accepted on application-BVLK_5Oe.js passed all 25 groups. 71 layouts plus seven delayed course loads. 8,579 samples, 8,574 from first visible board onward, zero blanks then and maximum displacement 0.016 px. Four Play to Learn returns at 360, 375 and 390 px including two at 4× CPU. Board and all 40 pieces identical before and after, no shift in the 271 visible frames. Seven slow saved games and catalog loads, five manual chapter switches, 11 puzzle and mate round returns including two network failures with reload, six lesson searches, six mistake retries and both lesson-to-game round trips. Two independent integration reviews. Reproduced their findings and checked corrections in the running app. Dec27-final-photos, 17/17 chapters per language at 390×844 with 82 unassisted decisions (64 moves and 18 square selection tasks). Browser and test server closed.
+## Round 13, lesson cards
+
+464bc436 on f782ecb5. Local only. CPU 6 closed, 11:02–11:52 JST, 266.17 to 265.08 shared units. Dec27-r13-inspect, faces and offline showed 0 px above four phone prompts, no help button edge and Japanese moves in sans serif inside English serif headings. Match guide spacing, outline lesson controls in both themes and tag Japanese moves for correct fallback. Controls and zoom at 320 px and double text found clipped Study and Quiz labels and a bishop tip that covered a piece when wrapped. Size to text and move the cue away from the selection.
+
+Dec27-r13-final application-Cp18Dcn1.js. Nine remote source files matched. Build, types, lint (542 warnings, 0 errors), format, 45 checks, 12,253 moves and 119 matchups passed. Walk finished all 17 new and six revised chapters in each language with 120 moves, 30 tasks and zero reveals. Extras covered undo, restart, replay, both colors and flips. Visibility covered eight 320 px touch moves with enlarged text.
+
+Dec27-r13-live. Eight hint tests with keyboard, touch and accessibility tree. 12 px gap on phones, 24 at 200%, 16 on desktop. No answer arrows before full reveal. Six font tests, cold, warm and blocked. Eight Study and Quiz switches, six retries, six searches, four correction cases and two game round trips. Touch on eight scrolled toolbars, seven first boards and 520 frames with zero shift or blanks.
+
+Dec27-r13-pixels. 91 controls at least 44 px tall. Minimum edge contrast 4.566 and label 9.887. Four board pairs identical. Browser and servers closed. Independent review found no code blocker but the first comparison omitted the gap. Final dec27-r13-phone/learn.png includes both explanations. All nine sections match source pixels. Two pairs, 780×2176, d7812286 and 464bc436. Hold for release review.
