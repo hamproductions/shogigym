@@ -21,7 +21,7 @@ import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
 import { lostDrop } from './gameAnswer'
-import { askedAgain, cardNumber, pieceNumber, type DrillState } from './state'
+import { askedAgain, cardNumber, isFirstGameCue, pieceNumber, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 import type { Drill } from './useDrill'
 
@@ -178,6 +178,7 @@ export function ReviewCard(props: ReviewCardProps) {
   const { trainer, drill, item } = props
   const { taps, question } = trainer
   const learning = drill.queue === 'new' && !drill.result
+  const cue = isFirstGameCue(drill.aside)
   const task = item.kind === 'win' && !drill.aside ? `${t('cards.welcomeBack')} ${question}` : question
   const note = learning && lessonNoteOf(item, i18n.language)
   if (trainer.correction) return <ShownMistake {...trainer.correction} />
@@ -200,10 +201,10 @@ export function ReviewCard(props: ReviewCardProps) {
       <Source drill={drill} item={item} />
       {!drill.result && (
         <TaskText mt="3">
-          <SquareText text={learning ? trainer.instruction() : task} />
+          <SquareText text={learning || cue ? trainer.instruction() : task} />
         </TaskText>
       )}
-      {!drill.result && drill.aside && (
+      {!drill.result && drill.aside && !cue && (
         <Result tone={drill.aside === 'fine' ? 'right' : 'none'} bg={drill.aside === 'fine' ? undefined : 'surface.2'} mt="3">
           {t(`cards.aside.${drill.aside}`)}
         </Result>

@@ -9,7 +9,7 @@ import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Task } from '@/app/stage/PhoneTask'
 import { useLatest } from '@/app/hooks/useLatest'
 import { figureMarks } from '@/app/modes/lesson/figureMarks'
-import { pawnCue, readsNotation } from '@/app/modes/lesson/guide/notation'
+import { firstGameCue, readsNotation } from '@/app/modes/lesson/guide/notation'
 import { triedLine } from '@/app/modes/lesson/tasks/feedback'
 import type { Mistakes } from '@/app/hooks/useMistake'
 import { buildQueue, expectedMoves, isExpected, loadReview, mistakeKey, reviewCounts, reviewedSfen, type ReviewItem, type ReviewQueue } from '@/app/practice'
@@ -23,7 +23,7 @@ import { arrowsOf, heatOf } from './marks'
 import { questionOf } from './questions'
 import { remember } from './remember'
 import { answerNote, mistakeNote } from './reviewNote'
-import { cardNumber, cardOf, following, placeOf, scoreCard, type DrillState, type Outcome } from './state'
+import { cardNumber, cardOf, following, isFirstGameCue, placeOf, scoreCard, type DrillState, type Outcome } from './state'
 import { useOrigin } from './useOrigin'
 import { useTapCard } from './useTapCard'
 import { useCheckCard } from '@/features/is-it-mate/useCheckCard'
@@ -180,7 +180,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
   const judge = async (now: DrillState, card: Exclude<ReviewItem, { kind: 'tap' | 'check' | 'branch' }>, usi: string) => {
     const place = placeOf(now)
     const played = card.kind === 'position' ? card.node.branches.find((branch) => branch.usi === usi) : undefined
-    const cue = card.kind === 'position' && !played && pawnCue(card.course, expectedMoves(card)[0])
+    const cue = card.kind === 'position' && !played && firstGameCue(card.course, expectedMoves(card)[0], usi)
     if (cue) return turnDown(now, { aside: cue })
     setDrill({ ...now, checking: true, aside: undefined })
     const source = card.kind === 'mistake' && !card.mistake.trick ? 'game' : undefined
@@ -218,7 +218,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
       return !right
     }
     if (right) {
-      const guided = drill.hint > 0 || drill.aside === 'rookPawn' || drill.aside === 'advancedPawn'
+      const guided = drill.hint > 0 || isFirstGameCue(drill.aside)
       settle(guided && item.kind !== 'win' ? 'helped' : 'right', { played: usi })
       return false
     }

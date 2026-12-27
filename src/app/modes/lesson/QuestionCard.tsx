@@ -8,7 +8,7 @@ import type { ShownMistake } from '@/utils/mistake'
 import { sideMark } from '@/utils/notation'
 import { moveText } from '@/utils/shogi'
 import { Box, Grid, styled } from 'styled-system/jsx'
-import { readsNotation } from './guide/notation'
+import { isFirstGame, readsNotation } from './guide/notation'
 import { PromptButton } from './lesson.styles'
 import { SquareText } from './SquareText'
 import { BoardPad } from './tasks/BoardPad'
@@ -18,7 +18,7 @@ type FrameProps = {
   status: string
   checking: boolean
   wrong: boolean
-  question: string
+  question?: string
   watch: ShownMistake | null
   onPiece: () => void
   onMove: () => void
@@ -53,13 +53,15 @@ export function QuestionFrame({ status, checking, wrong, question, watch, onPiec
       boxShadow="inset 0 0 0 1px {colors.accent}"
       _narrow={{ order: '-4', mt: '0', mb: '3' }}
     >
-      <styled.span ref={heading} minH="5" color={wrong ? 'danger' : 'accent.text'} fontSize="sm" fontWeight="bold" role="status">
+      <styled.span ref={heading} minH="5" color={wrong ? 'danger' : 'accent.text'} fontSize={question ? 'sm' : 'md'} fontWeight="bold" role="status">
         <FlipMarks flipped={flipped}>{selected}</FlipMarks>
       </styled.span>
       {children}
-      <styled.strong fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal">
-        <SquareText text={question} />
-      </styled.strong>
+      {question && (
+        <styled.strong fontFamily="mincho" fontWeight="heavy" fontSize="lg" lineHeight="normal">
+          <SquareText text={question} />
+        </styled.strong>
+      )}
       <Box display="flex" flexWrap="wrap" gap="2">
         <PromptButton
           disabled={checking}
@@ -95,7 +97,7 @@ export function QuestionCard({ lesson, mistake, onBack }: { lesson: Lesson; mist
       status={lesson.checking ? t('lesson.checkingThatMove') : verdict}
       checking={lesson.checking}
       wrong={!!mistake && !lesson.aside}
-      question={lesson.question!}
+      question={lesson.aside && isFirstGame(course) ? undefined : lesson.question}
       watch={mistake}
       onPiece={lesson.hintQuestion}
       onMove={lesson.revealQuestion}

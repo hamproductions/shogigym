@@ -15,7 +15,7 @@ import { alsoMates, applyUsi, engineReady, isMate, moveText } from '@/utils/shog
 import { putOff, record, recordMiss } from '@/utils/srs'
 import { questionKey } from '@/app/modes/drill/positionCards'
 import { within } from '@/utils/within'
-import { pawnCue, readsNotation } from './guide/notation'
+import { firstGameCue, readsNotation } from './guide/notation'
 import type { TaskRun } from './tasks/useTask'
 import type { Tried } from './useAttempts'
 
@@ -108,7 +108,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
       play(next)
       return true
     }
-    if (!known && pawnCue(course, goodMoves[0])) {
+    if (!known && firstGameCue(course, goodMoves[0], usi)) {
       if (counted && !assisted) putOff(questionKey(liveSfen, course), course?.id)
       session.setSelection(null)
       session.setPromotion(null)
@@ -137,7 +137,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
   const { mistake } = mistakes
   const aside = (() => {
     if (!active || !course || preview || !mistake || mistakeIsBad(mistake)) return undefined
-    const cue = pawnCue(course, mistake.expected)
+    const cue = firstGameCue(course, mistake.expected, mistake.usi)
     if (cue) return t(`cards.aside.${cue}`)
     if (!readsNotation(course)) return t(comesLater(mistake.usi) ? 'guide.laterMove' : 'guide.alsoFine')
     const text = comesLater(mistake.usi) ? 'mine.order' : unjudged(mistake) ? 'robust.notJudged' : 'app.isAFineMoveBut'

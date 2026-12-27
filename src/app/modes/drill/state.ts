@@ -1,3 +1,4 @@
+import type { FirstGameCue } from '@/app/modes/lesson/guide/notation'
 import { isRoundPiece, type ReviewItem, type ReviewQueue } from './cards'
 
 const SECOND_TRIES = 3
@@ -5,7 +6,9 @@ const SECOND_TRIES = 3
 /** `again` was missed first and found from memory at the end of the round. */
 export type Outcome = 'right' | 'wrong' | 'helped' | 'again'
 /** Why a move was turned down without counting against the card. */
-export type Aside = 'fine' | 'unsure' | 'follow' | 'rookPawn' | 'advancedPawn'
+export type Aside = 'fine' | 'unsure' | 'follow' | FirstGameCue
+
+export const isFirstGameCue = (aside?: Aside) => !!aside && aside !== 'fine' && aside !== 'unsure' && aside !== 'follow'
 
 export type DrillState = {
   queue: ReviewQueue
