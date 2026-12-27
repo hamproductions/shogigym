@@ -1,5 +1,7 @@
 import type { DayLog, StepKind } from '@/app/daily'
-import { merge } from '@/personal-sync/merge'
+import { HISTORY_LIMIT } from '@/app/modes/tsume/historyLimit'
+import type { Tree } from '@/app/tree'
+import { merge, stableJson } from '@/personal-sync/merge'
 import { LADDER } from '@/utils/reviewTimes'
 
 type Entry = Record<string, unknown>
@@ -85,24 +87,44 @@ export function mergeHistory(_: unknown, mine: unknown, theirs: unknown) {
     const key = `${attempt.id}#${attempt.at}`
     if (!attempts.has(key) || attempt.found) attempts.set(key, attempt)
   }
-  return [...attempts.values()].sort((a, b) => b.at - a.at).slice(0, 500)
+  return [...attempts.values()].sort((a, b) => b.at - a.at).slice(0, HISTORY_LIMIT)
 }
 
 const latest = (_: unknown, mine: unknown, theirs: unknown) => (timed(theirs) && (!timed(mine) || theirs.at > mine.at) ? theirs : mine)
 
-export function newest(limit: number) {
-  return (base: unknown, mine: unknown, theirs: unknown) => {
-    const { value } = merge(base, mine, theirs, 'mine', (path) => (path.length === 1 ? latest : undefined))
-    if (!Array.isArray(value) || !value.every(timed)) return value
-    return [...value].sort((a, b) => b.at - a.at).slice(0, limit)
-  }
+export function newest(base: unknown, mine: unknown, theirs: unknown) {
+  const { value } = merge(base, mine, theirs, 'mine', (path) => (path.length === 1 ? latest : undefined))
+  if (!Array.isArray(value) || !value.every(timed)) return value
+  return [...value].sort((a, b) => b.at - a.at)
 }
 
 type Identified = Entry & { id: string }
 const identified = (item: unknown): item is Identified => record(item) && typeof item.id === 'string'
 
+const isTree = (item: unknown): item is Tree => record(item) && typeof item.usi === 'string' && Array.isArray(item.children) && item.children.every(isTree)
+const order = (tree?: Tree) => tree?.children.map(({ usi }) => usi).join(' ')
+const branch = (tree: Tree | undefined, usi: string) => tree?.children.find((child) => child.usi === usi)
+
+/** Both devices keep the variations they added. The first one is the main line, so the order of the device that changed it counts. */
+function joinTrees(base: Tree | undefined, mine: Tree, theirs: Tree): Tree {
+  const [first, second] = base && order(mine) === order(base) ? [theirs, mine] : [mine, theirs]
+  const children = [...new Set([...first.children, ...second.children].map(({ usi }) => usi))].flatMap((usi) => {
+    const [before, here, there] = [branch(base, usi), branch(mine, usi), branch(theirs, usi)]
+    if (here && there) return [joinTrees(before, here, there)]
+    const only = (here ?? there)!
+    return before && stableJson(before) === stableJson(only) ? [] : [only]
+  })
+  return { ...mine, children }
+}
+
+function mergeTrees(base: unknown, mine: unknown, theirs: unknown) {
+  if (!isTree(mine)) return theirs
+  if (!isTree(theirs)) return mine
+  return joinTrees(isTree(base) ? base : undefined, mine, theirs)
+}
+
 export function byDate(base: unknown, mine: unknown, theirs: unknown) {
-  const { value } = merge(base, mine, theirs, 'mine')
+  const { value } = merge(base, mine, theirs, 'mine', (path) => (path.length === 2 && path[1] === 'tree' ? mergeTrees : undefined))
   if (!Array.isArray(value) || !value.every(identified)) return value
   return [...value].sort((a, b) => Number(b.savedAt ?? 0) - Number(a.savedAt ?? 0))
 }
@@ -115,10 +137,7 @@ export function mergeNotes(base: unknown, mine: unknown, theirs: unknown) {
   for (const notes of [mine, theirs]) {
     if (Array.isArray(notes)) notes.filter(identified).forEach(({ id }, i) => rank.set(id, Math.min(i, rank.get(id) ?? Infinity)))
   }
-  return [...value]
-    .sort(
-      (a, b) =>
-        Number(previous.has(a.id)) - Number(previous.has(b.id)) || Number(b.at ?? 0) - Number(a.at ?? 0) || (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0),
-    )
-    .slice(0, 60)
+  return [...value].sort(
+    (a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id)) || Number(b.at ?? 0) - Number(a.at ?? 0) || (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0),
+  )
 }

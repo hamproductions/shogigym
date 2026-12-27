@@ -8,7 +8,6 @@ import { applyUsi, type Side } from '@/utils/shogi'
 export type OffBookNote = { id: string; at?: number; course: string; title: Text; sfen: string; reply: string; answer: string; side: Side; text: Text }
 
 const KEY = 'joseki-practice:off-book-notes:v1'
-const LIMIT = 60
 
 const isSide = (side: unknown): side is Side => side === 'sente' || side === 'gote'
 
@@ -32,7 +31,7 @@ export function keepNote(note: Omit<OffBookNote, 'id'>) {
   const id = `${strip(note.sfen)}:${note.reply}`
   if (notes[0]?.id === id && notes[0].text.ja === note.text.ja) return
   const added = { ...note, id, at: Date.now() }
-  notes = [added, ...load().filter((other) => other.id !== id)].slice(0, LIMIT)
+  notes = [added, ...load().filter((other) => other.id !== id)]
   saveText(KEY, JSON.stringify(notes))
   listeners.forEach((listener) => listener())
 }

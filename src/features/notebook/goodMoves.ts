@@ -8,7 +8,6 @@ import { sharedStore } from '@/utils/sharedStore'
 /** A known trick that the learner played in a real game. `trick` is its Japanese name, the key of the trick everywhere. */
 export type AlbumMove = { id: string; sfen: string; usi: string; trick: string; ply: number; at: number }
 
-const LIMIT = 50
 const AGAIN = 'good:'
 
 const usable = ({ moves }: Record<string, unknown>) => ({
@@ -27,7 +26,7 @@ export function keepGoodMove(sfen: string, usi: string, ply: number, review: Mov
   const id = AGAIN + mistakeId({ sfen, played: usi })
   store.change((now) => {
     if (now.moves.some((move) => move.id === id)) return now
-    return { moves: [{ id, sfen, usi, trick: trick.ja, ply, at }, ...now.moves].slice(0, LIMIT) }
+    return { moves: [{ id, sfen, usi, trick: trick.ja, ply, at }, ...now.moves] }
   })
 }
 

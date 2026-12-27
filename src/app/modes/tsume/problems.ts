@@ -6,6 +6,7 @@ import { FIRST_MATES, nextFirstMate, nextInGroup } from './firstMates'
 import { savedList } from '@/utils/saved'
 import { within } from '@/utils/within'
 import { saveText } from '@/utils/saving'
+import { HISTORY_LIMIT } from './historyLimit'
 
 export type Problem = { id: string; mate: number; sfen: string; pv: string[]; group?: string; pieces?: number }
 
@@ -68,7 +69,6 @@ export function foundMates() {
 }
 
 const HISTORY_KEY = 'joseki-practice:tsume-history:v1'
-const HISTORY_LIMIT = 500
 
 export type TsumeResult = 'solved' | 'failed' | 'shown'
 export type TsumeAttempt = { id: string; mate: number; result: TsumeResult; ms: number; at: number; found?: boolean }
