@@ -55,6 +55,26 @@ function replays(start: string, moves: string[]) {
   return !!at
 }
 
+function savedLesson(saw: SavedSession['lesson'], course: Course | undefined) {
+  if (!course || !saw || !replays(course.root.sfen, saw.moves)) return
+  return restoreOpening(
+    {
+      game: { start: course.root.sfen, moves: saw.moves },
+      cursor: saw.moves.length,
+      userSide: course.userSide,
+      flipped: course.userSide === 'gote',
+      course,
+      lessonMode: saw.lessonMode,
+      score: saw.score ?? { right: 0, wrong: 0 },
+      lessonAttempts: saw.attempts,
+      jumped: saw.jumped,
+      reading: saw.reading,
+      round: Array.isArray(saw.round) ? saw.round : undefined,
+    },
+    saw.openingVersion,
+  )
+}
+
 type Persisted = {
   session: BoardSession
   lesson: Lesson
@@ -66,11 +86,13 @@ type Persisted = {
   resume: (mode: Mode, snapshot: Snapshot) => void
   review: GameReviewFlow
   gameId?: string
+  route?: string
 }
 
-export function usePersistedSession({ session, lesson, tsume, mateRound, drill, spar, slots, resume, review, gameId }: Persisted) {
+export function usePersistedSession({ session, lesson, tsume, mateRound, drill, spar, slots, resume, review, gameId, route }: Persisted) {
   const { mode, course, game, cursor, userSide, tree } = session
   const restored = useRef(false)
+  const resumeNow = useRef<(() => void) | null>(null)
   const [ready, setReady] = useState(false)
   const placeholder = useRef(true)
   const modeNow = useLatest(mode)
@@ -100,24 +122,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
           if (g && replays(g.start, g.moves)) saved[m] = m === 'spar' ? restoredSpar(g) : snapshotOf(g)
         }
         if (saved.analyze) review.restore(data.analyze?.review ?? null)
-        const saw = data.lesson
-        const lessonSnapshot = (c: Course | undefined): Snapshot | undefined =>
-          c && saw && replays(c.root.sfen, saw.moves)
-            ? {
-                game: { start: c.root.sfen, moves: saw.moves },
-                cursor: saw.moves.length,
-                userSide: c.userSide,
-                flipped: c.userSide === 'gote',
-                course: c,
-                lessonMode: saw.lessonMode,
-                score: saw.score ?? { right: 0, wrong: 0 },
-                lessonAttempts: saw.attempts,
-                jumped: saw.jumped,
-                reading: saw.reading,
-                round: Array.isArray(saw.round) ? saw.round : undefined,
-              }
-            : undefined
-        const lessonNow = restoreOpening(lessonSnapshot(lessonCourse), saw?.openingVersion)
+        const lessonNow = savedLesson(data.lesson, lessonCourse)
         if (lessonNow) saved.lesson = lessonNow
         const into = data.mode === 'spar' || data.mode === 'analyze' || data.mode === 'lesson' ? data.mode : 'spar'
         if (saved.spar && data.mode !== 'spar') saved.spar = waitingGame(saved.spar)
@@ -149,14 +154,24 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
           return course && loadCourse(course)
         })
       : undefined
-    Promise.all([savedCourse, problems]).then(
-      ([course]) => apply(course),
-      (error) => {
+    const finish = (course?: Course) => {
+      if (resumeNow.current) {
+        resumeNow.current = null
+        return apply(course)
+      }
+      if (!course || slots.current('lesson')) return
+      const back = savedLesson(data.lesson, course)
+      if (back) slots.stash('lesson', back)
+    }
+    resumeNow.current = () => finish()
+    if (data.spar?.moves?.length && (route === 'play' || (!route && data.mode === 'spar'))) finish()
+    void Promise.all([savedCourse, problems])
+      .then(([course]) => finish(course))
+      .catch((error: unknown) => {
         console.warn('session not fully restored', error)
-        apply(undefined)
-      },
-    )
-  }, [lesson, tsume, mateRound, drill, slots, resume, review, modeNow])
+        finish()
+      })
+  }, [lesson, tsume, mateRound, drill, slots, resume, review, modeNow, route])
 
   const { lessonMode, score, showAnswer, attempts, reading } = lesson
   const jumped = lesson.jumped ?? undefined
@@ -259,5 +274,5 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
     }
   }, [ready, save, takeOver])
 
-  return ready
+  return { ready, resumeNow: () => resumeNow.current?.() }
 }

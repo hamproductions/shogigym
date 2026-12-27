@@ -35,7 +35,7 @@ import { useTrail, withTrail } from './useTrail'
 const LESSON_GREEN = '#4f8a2a'
 const LAST_TEXT = 999
 
-type OpenOptions = { finished?: boolean; keepSheet?: boolean }
+type OpenOptions = { finished?: boolean; keepSheet?: boolean; signal?: AbortSignal }
 type LessonDeps = { mistakes: Mistakes; load: Load; setTab: (tab: Tab) => void; setSheetOpen: (open: boolean, height?: number) => void; compact: boolean }
 
 export function useLesson(session: BoardSession, { mistakes, load, setTab, setSheetOpen, compact }: LessonDeps) {
@@ -237,9 +237,11 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     setRound(snapshot.round && snapshot.course ? { courseId: snapshot.course.id, path: snapshot.round } : null)
   }
 
-  const open = async (target: Course, sub: LessonMode = 'study', path?: string[], { finished, keepSheet }: OpenOptions = {}) => {
-    const c = await loadCourse(target).catch((error: unknown) => tellMissing('lesson', error))
-    if (!c) return
+  const open = async (target: Course, sub: LessonMode = 'study', path?: string[], { finished, keepSheet, signal }: OpenOptions = {}) => {
+    const c = await loadCourse(target).catch((error: unknown) => {
+      if (!signal?.aborted) tellMissing('lesson', error)
+    })
+    if (!c || signal?.aborted) return false
     clearLearnBoard()
     markOpened(c.id)
     load(c.root.sfen, c.userSide, 'lesson', c)
@@ -256,6 +258,7 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
     setPickerSetup(setupOf(c)?.id ?? null)
     setTab('coach')
     if (!compact || !active || !keepSheet) setSheetOpen(compact, compact ? LESSON_SHEET : undefined)
+    return true
   }
 
   const openAtEnd = async (target: Course) => {

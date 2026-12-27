@@ -96,6 +96,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     t,
   })
   const { nudge, setNudge, levels, view, slots, layout, enterMode, training, arrived, opponent, board, reviewFlow } = modes
+  const arriving = training.waiting && !arrived
   const { mistakes, coach, watch, evaluation, drill, lesson, tsume, tesuji, recall, mateRound, spar } = modes
   const { announce, tesujiNote, onMoveLanded } = useAnnouncements(
     session,
@@ -191,7 +192,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
 
   const instruction = instructionOf({ session, modes, cameraOpen, cameraLive, t })
   const title = titleOf(mode, modes)
-  usePageTitle(mode, mode === 'lesson' && course ? title : undefined)
+  usePageTitle(mode, !arriving && mode === 'lesson' && course ? title : undefined)
   const picking = mode === 'lesson' && !course
   const gamesPlace = useGamesPlace({ session, reviewing: reviewFlow.busy, silent: !strip, setTab })
   const troubleInPanel = layout.compact && layout.drawer ? trouble : null
@@ -308,7 +309,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         }}
         data-fs={view.hideUi || undefined}
         data-room={three || undefined}
-        data-arriving={(training.waiting && !arrived) || undefined}
+        data-arriving={arriving || undefined}
         data-covered={(layout.compact && !!welcomeCard) || undefined}
         data-zoned={layout.zoned || undefined}
         data-panel-hidden={(!layout.zoned && layout.panelHidden) || undefined}
@@ -320,11 +321,15 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         {layout.compact && welcomeCard}
-        <BoardPad skip />
-        <MoveStatus
-          instruction={trouble?.text ?? spoken}
-          question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
-        />
+        {!arriving && (
+          <>
+            <BoardPad skip />
+            <MoveStatus
+              instruction={trouble?.text ?? spoken}
+              question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
+            />
+          </>
+        )}
         <Rail
           mode={recall.active ? 'lesson' : mode}
           training={{ on: !!training.active && !choosing, start: training.request, ...training.total }}
@@ -473,10 +478,11 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           lookAround={lookAround}
           playAi={playAi}
         />
-        <NoticePlace />
-        {notSaved && !notSavedRead && <Notice text={t('robust.notSaved')} onClose={() => setNotSavedRead(true)} />}
-        {missing && <Notice text={t('robust.missing')} action={t('robust.reload')} run={() => location.reload()} onClose={closeMissing} />}
       </AppShell>
+      <NoticePlace />
+      {modes.skipPreparation && <Notice text={t('robust.preparing')} closeLabel={t('robust.skipForNow')} onClose={modes.skipPreparation} />}
+      {notSaved && !notSavedRead && <Notice text={t('robust.notSaved')} onClose={() => setNotSavedRead(true)} />}
+      {missing && <Notice text={t('robust.missing')} action={t('robust.reload')} run={() => location.reload()} onClose={closeMissing} />}
     </SessionContext.Provider>
   )
 }

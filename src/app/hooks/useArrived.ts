@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 
 const LIMIT = 4000
 
-export function useArrived(there: boolean) {
-  const [arrived, setArrived] = useState(false)
-  if (there && !arrived) setArrived(true)
+export function useArrived(there: boolean, preparing: boolean) {
+  const [phase, setPhase] = useState<'starting' | 'slow' | 'ready'>('starting')
+  const arrived = there || phase === 'ready' || (phase === 'slow' && !preparing)
+  if (arrived && phase !== 'ready') setPhase('ready')
   useEffect(() => {
-    const timer = window.setTimeout(() => setArrived(true), LIMIT)
+    if (phase !== 'starting') return
+    const timer = window.setTimeout(() => setPhase('slow'), LIMIT)
     return () => window.clearTimeout(timer)
-  }, [])
-  return arrived
+  }, [phase])
+  return { arrived, delayed: !arrived && phase === 'slow' }
 }

@@ -16,6 +16,7 @@ const Place = styled('div', {
     zIndex: 'toast',
     maxW: '440px',
     mx: 'auto',
+    fontFamily: 'sans',
     display: 'flex',
     flexDirection: 'column',
     gap: '2',
@@ -42,9 +43,9 @@ const Box = styled('div', {
 
 const Actions = styled('div', { base: { display: 'flex', flexWrap: 'wrap', gap: '2', mt: '3' } })
 
-type NoticeProps = { text: string; action?: string; run?: () => void; onClose: () => void }
+type NoticeProps = { text: string; action?: string; run?: () => void; onClose: () => void; closeLabel?: string }
 
-export function Notice({ text, action, run, onClose }: NoticeProps) {
+export function Notice({ text, action, run, onClose, closeLabel }: NoticeProps) {
   const { t } = useTranslation()
   const inDialog = useContext(InDialog)
   const [place, setPlace] = useState<HTMLElement | null>(null)
@@ -59,7 +60,7 @@ export function Notice({ text, action, run, onClose }: NoticeProps) {
           </Button>
         )}
         <Button minH="44px" onClick={onClose}>
-          {t('robust.close')}
+          {closeLabel ?? t('robust.close')}
         </Button>
       </Actions>
     </Box>

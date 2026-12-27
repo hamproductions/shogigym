@@ -179,7 +179,7 @@ export function useModes({
   const { enterMode, resume } = useModeSwitch(slots, { session: savedSession, lesson, drill, tsume, tesuji, recall, spar, analyze, mistakes, layout, setTab })
   const learn = useSheetLinks({ mode, course, enterMode, lesson, tesuji, tsume, recall })
   useMateRoundCall(() => enterMode('tsume', undefined, mateRound.start))
-  const restored = usePersistedSession({
+  const { ready: restored, resumeNow } = usePersistedSession({
     session: savedSession,
     lesson,
     tsume,
@@ -190,6 +190,7 @@ export function useModes({
     resume,
     review: reviewFlow,
     gameId: analyze.slotId ?? undefined,
+    route: routeMain ? 'openings' : routeMode,
   })
   useEffect(() => {
     if (restored && routeMode && mode === 'analyze' && game.moves.length && layout.compact) layout.setDrawer(true)
@@ -215,8 +216,9 @@ export function useModes({
     },
   })
   useRouteMode(mode, enterMode, routeMode, routeMain, restored, !!course, lesson.leave)
-  const arrived = useArrived(
+  const { arrived, delayed } = useArrived(
     restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
+    training.preparing,
   )
   return {
     nudge,
@@ -248,6 +250,12 @@ export function useModes({
     restored,
     training,
     arrived,
+    skipPreparation: delayed
+      ? () => {
+          training.end()
+          resumeNow()
+        }
+      : undefined,
   }
 }
 

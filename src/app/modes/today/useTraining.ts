@@ -49,7 +49,7 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const [step, setStepState] = useState<StepKind | null>(storedStep)
   const [requested, setRequested] = useState(() => shouldRequestTraining(atRoot, newPlayer()))
   const [started, setStarted] = useState(false)
-  const [loadingChapter, setLoadingChapter] = useState(false)
+  const [loadingChapter, setLoadingChapter] = useState<AbortController | null>(null)
   const [summary, setSummary] = useState(false)
   const asked = useRef(false)
   const log = dayLog()
@@ -112,9 +112,15 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   const study = (next: Next | undefined = nextChapter(level)) => {
     if (!next || openChapter(next.course.id)) return
     enter('lesson', () => {
-      setLoadingChapter(true)
+      loadingChapter?.abort()
+      const request = new AbortController()
+      setLoadingChapter(request)
       const keepSheet = requested === true && !asked.current
-      void lesson.open(next.course, 'study', undefined, { keepSheet }).finally(() => setLoadingChapter(false))
+      void lesson.open(next.course, 'study', undefined, { keepSheet, signal: request.signal }).then((opened) => {
+        if (request.signal.aborted) return
+        if (!opened) setStep(null)
+        setLoadingChapter(null)
+      })
     })
   }
   const oneMore = () => {
@@ -141,16 +147,19 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
   }
   const begin = useLatest(() => {
     if (!open.length) setSummary(asked.current)
-    else if (asked.current || !busy) start()
+    else start()
   })
   useEffect(() => {
-    if (!requested || !restored || !planned || !ready || welcome) return
+    if (!requested || !restored || welcome) return
+    if (busy && !asked.current) return setRequested(false)
+    if (!planned || !ready) return
     setRequested(false)
     begin.current()
-  }, [requested, restored, planned, ready, welcome, begin])
+  }, [requested, restored, welcome, busy, planned, ready, begin])
   const done = !!active && (stepDone(log, active) || (active === 'review' && !!drill.drill && !drill.item))
   const upcoming = active ? after(active) : undefined
   const goalOf = (kind: StepKind) => log.goals?.[kind] ?? 0
+  const preparing = !!loadingChapter || (!!requested && !welcome)
 
   return {
     level,
@@ -170,13 +179,19 @@ export function useTraining({ mode, level, welcome, atRoot, restored, busy, less
     },
     dismiss: () => setRequested(false),
     chooseOpening: () => enter('lesson', chooseFirst),
-    end: () => setStep(null),
+    end: () => {
+      loadingChapter?.abort()
+      setLoadingChapter(null)
+      setRequested(false)
+      setStep(null)
+    },
     advance: () => (upcoming ? start(upcoming) : setStep(null)),
     oneMore,
     onePuzzle: knowsMate(level) ? onePuzzle : undefined,
     summary,
     setSummary,
-    waiting: loadingChapter || (requested && !welcome) || (started && !!step && mode !== STEP_MODE[step]),
+    preparing,
+    waiting: preparing || (started && !!step && mode !== STEP_MODE[step]),
     gameFinished: logGame,
   }
 }

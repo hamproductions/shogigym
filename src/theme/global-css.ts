@@ -27,12 +27,15 @@ export const globalCss = {
     '*, *::before, *::after': {
       boxSizing: 'border-box',
     },
-    '.app-shell button, .app-more-menu button, .app-rail, .board3d, .app-board-wrap': {
+    '#boot-look:has(> svg) ~ .app-shell .app-board-scene [data-board-host] > svg': {
+      visibility: 'hidden',
+    },
+    '.app-shell button, .app-more-menu button, #app-notices button, .app-rail, .board3d, .app-board-wrap': {
       WebkitUserSelect: 'none',
       userSelect: 'none',
       WebkitTouchCallout: 'none',
     },
-    ':where(.app-shell, .app-more-menu) button': {
+    ':where(.app-shell, .app-more-menu, #app-notices) button': {
       font: 'inherit',
       color: 'inherit',
       background: 'none',
@@ -40,11 +43,11 @@ export const globalCss = {
       padding: '0',
       cursor: 'pointer',
     },
-    ':where(.app-shell, .app-more-menu) button:disabled': {
+    ':where(.app-shell, .app-more-menu, #app-notices) button:disabled': {
       cursor: 'default',
       opacity: '0.4',
     },
-    ':where(.app-shell, .app-more-menu) :focus-visible': {
+    ':where(.app-shell, .app-more-menu, #app-notices) :focus-visible': {
       outline: '2px solid {colors.focus}',
       outlineOffset: '2px',
     },
@@ -55,7 +58,7 @@ export const globalCss = {
       margin: '0',
     },
     '@media (prefers-reduced-motion: reduce)': {
-      '.app-shell *, .app-shell *::before, .app-shell *::after': {
+      '.app-shell *, .app-shell *::before, .app-shell *::after, #app-notices *, #app-notices *::before, #app-notices *::after': {
         transition: 'none !important',
         animation: 'none !important',
       },
