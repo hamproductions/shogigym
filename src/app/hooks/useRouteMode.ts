@@ -21,7 +21,7 @@ export function useRouteMode(
   routeMain: string | undefined,
   ready: boolean,
   lessonOpen: boolean,
-  openLessonPicker: () => void,
+  openOpening: (main: string) => void,
 ) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -41,7 +41,7 @@ export function useRouteMode(
     else if (lessonRoute.current !== pathname) {
       lessonRoute.current = pathname
       target.current = null
-      openLessonPicker()
+      openOpening(routeMain)
       return
     }
     const want = target.current

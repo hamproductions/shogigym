@@ -23,7 +23,9 @@ import { useReview } from '@/app/modes/analyze/useReview'
 import { useAlbum } from '@/features/notebook/useAlbum'
 import { useAnalyzeGames } from '@/app/modes/analyze/useAnalyzeGames'
 import { useDrill } from '@/app/modes/drill/useDrill'
+import { openLearn, openLibrary } from '@/app/modes/lesson/learnView'
 import { useLesson } from '@/app/modes/lesson/useLesson'
+import { pageForMain } from '@/data/curriculum'
 import { chapterAfter } from '@/app/modes/lesson/finish/series'
 import type { SparConfig } from '@/app/modes/spar/game'
 import { useSpar } from '@/app/modes/spar/useSpar'
@@ -68,7 +70,7 @@ export function useModes({
 }: ModesInput) {
   const { mode, course, cursor, userSide, game } = session
   const [nudge, setNudge] = useTransient<string>(readingTime)
-  const levels = useLevel()
+  const levels = useLevel(!!routeMain)
   useStartedByMove(levels, game.moves.length)
   const view = useView(mode)
   const slots = useModeSlots()
@@ -215,7 +217,14 @@ export function useModes({
       return true
     },
   })
-  useRouteMode(mode, enterMode, routeMode, routeMain, restored, !!course, lesson.leave)
+  useRouteMode(mode, enterMode, routeMode, routeMain, restored, !!course, (main) => {
+    const page = pageForMain(main)
+    training.end()
+    openLearn('lessons')
+    openLibrary(page ? `strategy:${page.id}` : null)
+    if (layout.panelHidden) layout.setPanel({ hidden: false })
+    enterMode('lesson', undefined, lesson.leave)
+  })
   const { arrived, skippable } = useArrived(
     restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
     training.preparing,

@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SETUPS, courseById, type Course } from '@/utils/model'
-import { useRouteParams } from '@/app/hooks/useRouteParams'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import { openingChapter } from '@/app/path'
 import type { LessonMode, Level } from '@/app/types'
-import { STAGES, pageForMain, strategyPage } from '@/data/curriculum'
+import { STAGES, strategyPage } from '@/data/curriculum'
 import { ChooseOpening } from '@/features/path/ChooseOpening'
 import { SetupCard, TutorialCard } from '@/features/path/EntryCards'
 import { LadderView } from '@/features/path/LadderView'
@@ -14,7 +13,7 @@ import { StageView } from '@/features/path/StageView'
 import { UnitView } from '@/features/path/UnitView'
 import { useLibrary } from '@/features/path/useLibrary'
 import { BackLink } from '@/app/panels/panels.styles'
-import { openLibrary, seedLibrary, useLibraryView } from './learnView'
+import { openLibrary, useLibraryView } from './learnView'
 import { CrumbLink } from './lesson.styles'
 import { ORIGIN_KEY, RANDOM_KEY, returnToGame, store, stored } from './reading'
 import { StrategyPageView } from './StrategyPageView'
@@ -34,13 +33,8 @@ const named = (view: string | null, kind: string) => (view?.startsWith(`${kind}:
 
 export function OpeningPicker({ onOpen, level, setupId, setSetupId, onPlan }: PickerProps) {
   const { t } = useTranslation()
-  const { main: routeMain } = useRouteParams()
   const library = useLibrary()
   const { text, all, entriesOf, unitEntry, tutorialEntry, homeOf } = library
-  useState(() => {
-    const page = routeMain && pageForMain(routeMain)
-    if (page) seedLibrary(`strategy:${page.id}`)
-  })
   const view = useLibraryView()
   useEffect(() => {
     scrollPanelTop()

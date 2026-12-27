@@ -15,9 +15,10 @@ function storedLevel() {
 
 export const savedLevel = (): Level => (storedLevel() === 'rules' ? 'rules' : 'new')
 
-export function useLevel() {
+export function useLevel(openingLink: boolean) {
   const [level, setLevelState] = useState<Level>(savedLevel)
   const [undecided, setUndecided] = useState(newPlayer)
+  if (openingLink && undecided !== false) setUndecided(false)
   useEffect(() => {
     if (undecided !== false) return onArrival(setUndecided)
   }, [undecided])

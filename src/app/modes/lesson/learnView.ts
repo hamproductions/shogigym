@@ -45,13 +45,9 @@ export const openReading = () => show({ ...view, castle: null, reading: true })
 
 export const closeReading = () => show({ ...view, reading: false })
 
-export function seedLibrary(next: string | null) {
+export function openLibrary(next: string | null) {
   library = next
   remember(LIBRARY_KEY, next)
-}
-
-export function openLibrary(next: string | null) {
-  seedLibrary(next)
   changed()
 }
 
