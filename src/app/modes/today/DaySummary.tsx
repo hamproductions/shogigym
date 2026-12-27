@@ -85,9 +85,9 @@ export function DaySummary({ training, game, onPlay, onClose }: DaySummaryProps)
   const suggestion =
     tomorrow &&
     (tomorrow.kind === 'review'
-      ? tomorrow.taken
-        ? t('finish.day.tomorrowGame', { count: tomorrow.count, piece: pieceWord(tomorrow.taken) })
-        : t('finish.day.tomorrowReview', { count: tomorrow.count })
+      ? tomorrow.capture?.kind === 'recapture'
+        ? t('finish.day.tomorrowGame', { count: tomorrow.count, piece: pieceWord(tomorrow.capture.taken) })
+        : t(tomorrow.capture ? 'finish.day.tomorrowLoose' : 'finish.day.tomorrowReview', { count: tomorrow.count })
       : tomorrow.kind === 'choose'
         ? t('path.day.choose')
         : tomorrow.kind === 'lesson'

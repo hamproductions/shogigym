@@ -18,7 +18,7 @@ import { isWeak } from '@/utils/mistake'
 import type { Mistake } from '@/utils/mistakes'
 import { colorSide, moveText, positionOf } from '@/utils/shogi'
 import { asksForWin, isRoundPiece } from './cards'
-import { gameAnswer, lostDrop, replyText } from './gameAnswer'
+import { gameAnswer, lostDrop, replyText, savedPiece } from './gameAnswer'
 import { arrowsOf, heatOf } from './marks'
 import { questionOf } from './questions'
 import { remember } from './remember'
@@ -250,6 +250,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
 
   const question = item ? questionOf(item, t, i18n.language) : ''
   const personal = item?.kind === 'mistake' && !item.mistake.trick ? item.mistake : undefined
+  const loose = item?.kind === 'mistake' && item.capture?.kind === 'loose' ? item.capture : undefined
   const { lastMove, prevSfen, preview, cursor } = session
   const answered = drill && (drill.result === 'right' || drill.fixed) && cursor === drill.base + 1 && !session.trial
   const other = drill?.other
@@ -257,13 +258,17 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     if (!personal) return ''
     if (preview?.step === 0 && mistakes.previewing) return t('cards.game.start')
     if (!lastMove || !prevSfen) return ''
-    if (!preview) return answered && prevSfen === personal.sfen ? gameAnswer(personal, lastMove, other) : ''
+    if (!preview) {
+      if (!answered || prevSfen !== personal.sfen) return ''
+      if (loose && lastMove === personal.best) return savedPiece(loose, t)
+      return gameAnswer(personal, lastMove, other)
+    }
     if (!mistakes.previewing) return ''
     if (preview.step === 1 && mistakes.mistake?.reason) return t('cards.game.stillPlaying')
     const capture = preview.step === 2 && lostDrop(personal.sfen, preview.moves[0], lastMove)
     const reply = preview.step % 2 === 0 && replyText(prevSfen, lastMove, t)
     return capture || reply || moveGloss(prevSfen, lastMove)
-  }, [personal, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
+  }, [personal, loose, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
   const atCard = !preview && cursor === drill?.base && !session.trial
   const positionCard = (item?.kind === 'position' || item?.kind === 'win') && readsNotation(item.course)
   const review = positionCard && mistakes.previewing && !mistakes.mistake?.known ? mistakes.mistake?.verdict : undefined

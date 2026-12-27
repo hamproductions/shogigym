@@ -34,7 +34,7 @@ const drawnFlat = () => !!document.querySelector('.app-board-scene [data-board-h
 const WEAK = new Set(['壁銀', '壁金', '裸玉', '玉飛接近', '双玉接近', '端玉', '中段玉', '桂頭の玉', '歩切れ', '高跳びの桂', '退場の金'])
 
 export function useAnnouncements(session: BoardSession, quiet = false) {
-  const { sfen, prevSfen, preview, mode, cursor, game, sfens, position, visualMoving } = session
+  const { sfen, prevSfen, preview, mode, cursor, plyBase, game, sfens, position, visualMoving } = session
   const ply = plyOf(session)
   const { t, i18n } = useTranslation()
   const { showTesuji, environment, readMoves, power } = useSettings()
@@ -118,7 +118,7 @@ export function useAnnouncements(session: BoardSession, quiet = false) {
       const name = technique && !WEAK.has(technique.name) && formationName(technique.name, i18n.language)
       if (name) tell({ side: mover, name, kind: t('app.tesuji'), seal: position.checked ? '王手' : '手筋', key: 0, at: cursor })
     }
-    if (!fresh || quiet || !formationOpeningAt(sfens, game.moves, cursor, game.detectionPreset)) return
+    if (!fresh || quiet || (mode === 'drill' && plyBase > 0) || !formationOpeningAt(sfens, game.moves, cursor, game.detectionPreset)) return
     const { seen } = announced.current
     if (tesuji && !seen.has(`${mover}|${tesuji.ja}`)) {
       if (rules) seen.add(`${mover}|${tesuji.ja}`)
@@ -151,6 +151,7 @@ export function useAnnouncements(session: BoardSession, quiet = false) {
     preview,
     mode,
     cursor,
+    plyBase,
     game.start,
     game.moves,
     game.detectionPreset,

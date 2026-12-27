@@ -5,10 +5,10 @@ import { COURSES, SETUPS, courseLoaded, loadCatalog, loadCourses, loadTrainable,
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
 import { winsNow, type MistakeItem, type MoveSource, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
+import { gameCapture } from '@/app/modes/drill/gameCapture'
 import { pieceRound } from '@/app/modes/drill/pieces'
 import { questionHashes, questionKey, savedHashes } from '@/app/modes/drill/positionCards'
 import { loadQuestions } from '@/app/modes/drill/questions'
-import { recaptureFromGame } from '@/app/modes/drill/recapture'
 import { countTaps, dueTaps, loadTaps, tapCards } from '@/app/modes/drill/taps'
 import { mixCards } from '@/app/modes/drill/today'
 import { getSettings } from '@/appearance/settings'
@@ -214,13 +214,13 @@ function difficultCards(): ReviewItem[] {
 
 const mistakeCards = (now: number): MistakeItem[] => dueMistakes(now).map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
 
-export const captureDue = (now: number) => recaptureFromGame(mistakeCards(now))?.capture
+export const captureDue = (now: number) => gameCapture(mistakeCards(now))?.capture
 
 function todaysCards(now: number): ReviewItem[] {
   const win = comeback(now)
   const mistakes = mistakeCards(now)
   const limit = cardsLeftToday() - (win ? 1 : 0)
-  const first = limit > 0 ? recaptureFromGame(mistakes) : undefined
+  const first = limit > 0 ? gameCapture(mistakes) : undefined
   const mixed = mixCards([...mistakes, ...dueCards(now)], limit, first)
   return win ? [win, ...mixed] : mixed
 }

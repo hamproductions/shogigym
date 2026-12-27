@@ -17,6 +17,7 @@ import { CheckAnswers } from '@/features/is-it-mate/CheckAnswers'
 import { BranchAnswers } from '@/features/which-one/BranchAnswers'
 import { CardWords } from '@/features/sheets/SheetBlocks'
 import { lessonText, setupOf } from '@/utils/book'
+import { pieceWord } from '@/utils/coach/names'
 import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
@@ -83,7 +84,11 @@ function OwnMistake({ item, drill, mistakePreview }: { item: Extract<ReviewItem,
       </Note>
     ) : null
   if (mistakePreview) return null
-  const reason = lostDrop(item.mistake.sfen, item.mistake.played) ?? reasonIn(item.mistake, i18n.language)
+  const { capture } = item
+  const reason =
+    capture?.kind === 'loose'
+      ? t('cards.game.noRecapture', { piece: pieceWord(capture.piece), target: pieceWord(capture.taken), square: squareName(capture.square) })
+      : (lostDrop(item.mistake.sfen, item.mistake.played) ?? reasonIn(item.mistake, i18n.language))
   if (!reason) return null
   return (
     <Note as="details" mt="3">

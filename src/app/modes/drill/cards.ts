@@ -6,15 +6,17 @@ import type { BranchCard } from '@/features/which-one/rounds'
 import type { Course, JosekiNode } from '@/utils/model'
 import { applyUsi, positionOf, type Side } from '@/utils/shogi'
 import { hasLegalMove } from '@/utils/legalMoves'
-import type { PieceType } from 'tsshogi'
+import type { PieceType, Square } from 'tsshogi'
 
 export type MoveSource = { course: Course; node: JosekiNode }
 export type MoveItem = MoveSource & { kind: 'position' | 'win'; key: string; moves: string[]; accept: string[]; sources?: ReadonlyMap<string, MoveSource> }
 export type TapItem = { kind: 'tap'; key: string; sfen: string; side: Side; task: TapTask; figure?: LessonFigure; piece?: PieceType; course?: Course }
 export type CheckItem = Check & { kind: 'check'; key: string }
 export type BranchItem = BranchCard & { kind: 'branch'; key: string }
-export type LastCapture = { piece: PieceType; taken: PieceType; promoted?: PieceType }
-export type MistakeItem = { kind: 'mistake'; key: string; mistake: Mistake; capture?: LastCapture }
+export type GameCapture =
+  | { kind: 'recapture'; piece: PieceType; taken: PieceType; promoted?: PieceType }
+  | { kind: 'loose'; piece: PieceType; taken: PieceType; square: Square; saved: { piece: PieceType; square: Square; tookAttacker: boolean } | null }
+export type MistakeItem = { kind: 'mistake'; key: string; mistake: Mistake; capture?: GameCapture }
 export type ReviewItem = MoveItem | CheckItem | BranchItem | MistakeItem | SheetReviewItem | TapItem
 
 export function winsNow(sfen: string, usi: string) {

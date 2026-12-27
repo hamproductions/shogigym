@@ -11,6 +11,7 @@ import type { Mistake } from '@/utils/mistakes'
 import { squareName } from '@/utils/notation'
 import { PIECE_VALUE } from '@/utils/pieceValues'
 import { moveText } from '@/utils/shogi'
+import type { GameCapture } from './cards'
 
 function nameOf(type: PieceType) {
   if (i18n.language === 'ja') {
@@ -24,6 +25,17 @@ function nameOf(type: PieceType) {
 const guards = (position: Position, color: Color, target: Square) => position.listAttackers(target).filter((sq) => position.board.at(sq)?.color === color)
 
 const goldSteps = new Set([PieceType.GOLD, PieceType.PROM_PAWN, PieceType.PROM_LANCE, PieceType.PROM_KNIGHT, PieceType.PROM_SILVER])
+
+export function savedPiece({ piece, taken, square, saved }: Extract<GameCapture, { kind: 'loose' }>, t: TFunction) {
+  const values = { piece: nameOf(piece), taken: nameOf(taken), lost: squareName(square) }
+  if (!saved) return t('cards.game.inHand', values)
+  if (saved.tookAttacker) return t('cards.game.tookFirst', values)
+  return t(saved.square.equals(square) ? 'cards.game.safeNow' : 'cards.game.safeElsewhere', {
+    ...values,
+    safe: nameOf(saved.piece),
+    square: squareName(saved.square),
+  })
+}
 
 export function lostDrop(sfen: string, usi: string, reply?: string) {
   if (usi[1] !== '*') return
