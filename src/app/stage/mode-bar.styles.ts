@@ -105,6 +105,7 @@ export const Controls = styled('div', {
         borderRadius: '0',
         bg: 'surface.1',
         boxShadow: 'inset 0 1px 0 {colors.border}',
+        '@media (max-width: 360px)': { '&:has(.app-seg)': { px: '4px', gap: '4px' } },
       },
       '.app-shell[data-choosing] &': { display: 'none' },
     },
@@ -125,7 +126,20 @@ export const PhoneBack = styled(BarButton, { base: { display: 'none', _compact: 
 export const barIcon = css({ _compact: { w: '18px', h: '18px' } })
 
 export const barSegments = css({
-  _compact: { flexShrink: '0', gap: '1', '& [data-part=item]': { w: '46px', minW: '46px', h: '38px', p: '0', fontSize: 'xs', justifyContent: 'center' } },
+  _compact: {
+    flexShrink: '0',
+    flexWrap: 'nowrap',
+    gap: '4px',
+    '& [data-part=item]': {
+      minW: '46px',
+      minH: '38px',
+      px: '2px',
+      fontSize: 'xs',
+      lineHeight: 'tight',
+      whiteSpace: 'nowrap',
+      justifyContent: 'center',
+    },
+  },
 })
 
 export const Tools = styled('div', {

@@ -5,6 +5,7 @@ import { Button } from '@/app/ui/Button'
 import { Marks } from '@/app/ui/SideMark'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { Stars } from '../finish/Stars'
+import { PromptButton } from '../lesson.styles'
 import { BoardPad } from './BoardPad'
 import type { TaskRun } from './useTask'
 
@@ -129,30 +130,30 @@ export function TaskCard({ run, rule, onBack }: { run: TaskRun; rule?: ReactNode
           </Button>
         )}
         {open ? (
-          <Button minH="11" disabled={showing} onClick={run.show}>
+          <PromptButton disabled={showing} onClick={run.show}>
             {t('tasks.showMe')}
-          </Button>
+          </PromptButton>
         ) : (
-          <Button minH="11" variant="ghost" onClick={run.restart}>
+          <PromptButton variant="ghost" onClick={run.restart}>
             {t(collect && fresh && !!stars && stars < 3 ? 'tasks.forThree' : 'tasks.again')}
-          </Button>
+          </PromptButton>
         )}
         {open && collect && moves > 0 && (
           <>
             {!run.passedBy && (
-              <Button minW="11" minH="11" disabled={showing} onClick={run.undo} aria-label={t('tasks.undo')} title={t('tasks.undo')}>
+              <PromptButton minW="11" disabled={showing} onClick={run.undo} aria-label={t('tasks.undo')} title={t('tasks.undo')}>
                 <Icon name="undo" size={16} />
-              </Button>
+              </PromptButton>
             )}
-            <Button minW="11" minH="11" disabled={showing} onClick={run.restart} aria-label={t('tasks.restart')} title={t('tasks.restart')}>
+            <PromptButton minW="11" disabled={showing} onClick={run.restart} aria-label={t('tasks.restart')} title={t('tasks.restart')}>
               <Icon name="reset" size={16} />
-            </Button>
+            </PromptButton>
           </>
         )}
         {onBack && (
-          <Button minH="11" variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
+          <PromptButton variant="ghost" onClick={onBack} aria-keyshortcuts="ArrowLeft">
             ‹ {t('lesson.backOne')}
-          </Button>
+          </PromptButton>
         )}
       </Box>
       {open && !showing && <BoardPad />}

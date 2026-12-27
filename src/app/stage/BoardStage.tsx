@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EvalBar, EvalSlot } from './EvalBar'
-import { Color, InitialPositionSFEN } from 'tsshogi'
+import { Color, InitialPositionSFEN, Square } from 'tsshogi'
 import type { Side } from '@/utils/shogi'
 import { avatarCues } from '@/rendering/avatars'
 import { useSession } from '@/app/hooks/session'
@@ -161,6 +161,8 @@ export function BoardStage({
   const startPicture = seated && firstPosition && isDefaultLook(settings)
   const { faces: promotionFaces } = usePromotionFaces(boardReady || !!promotion, assetsReady)
   const picking = mode === 'lesson' && !course
+  const lessonPiece = mode === 'lesson' && selection?.from instanceof Square ? selection.from : null
+  const hintAbove = lessonPiece && !seated && (flipped ? lessonPiece.rank < 5 : lessonPiece.rank > 5)
   const playing = mode === 'spar' || mode === 'view' || (mode === 'lesson' && !!course)
   const sideColor = (side: Side) => (side === 'sente' ? Color.BLACK : Color.WHITE)
   const stamp = decor.stamp
@@ -394,11 +396,14 @@ export function BoardStage({
           css={{
             '.app-board-wrap[data-eval] &': { left: 'calc(var(--eval-bar-width) + {spacing.2})' },
             '.app-board-wrap[data-seated] &': { top: '20', bottom: 'auto', _compact: { top: '10' } },
+            '@container board (max-width: 20rem)': {
+              '&:has(> [data-hint-above]):not(:has(> [data-hint]))': { top: '2', justifyContent: 'space-between' },
+            },
           }}
         >
           {hints}
           {decor.note && dismissedNote !== decor.note && (
-            <div className={cx(peek({ placement: 'caption' }), afterHint)}>
+            <div className={cx(peek({ placement: 'caption', lessonPiece: !!lessonPiece }), afterHint)} data-hint-above={hintAbove || undefined}>
               <Marks>{decor.note}</Marks>
             </div>
           )}

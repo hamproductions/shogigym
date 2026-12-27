@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Flex } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { Button } from '@/app/ui/Button'
+import { PromptButton } from './lesson.styles'
 
 export function MistakeActions({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation()
@@ -16,11 +17,7 @@ export function MistakeActions({ onBack }: { onBack: () => void }) {
       <Button variant="primary" minH="11" onClick={onBack}>
         {t('lesson.goBackAndTryAgain')}
       </Button>
-      {preview && preview.moves.length > 1 && (
-        <Button minH="11" onClick={replay}>
-          {t(playing ? 'app.pause' : 'app.replay')}
-        </Button>
-      )}
+      {preview && preview.moves.length > 1 && <PromptButton onClick={replay}>{t(playing ? 'app.pause' : 'app.replay')}</PromptButton>}
     </Flex>
   )
 }

@@ -132,6 +132,9 @@ export const peek = cva({
     _compact: { maxH: '4.5em', overflowY: 'auto', fontSize: 'xs' },
   },
   variants: {
+    lessonPiece: {
+      true: { _compact: { maxH: 'none', overflowY: 'visible', p: '4px 8px', lineHeight: 'snug' } },
+    },
     placement: {
       caption: { position: 'static', maxW: '100%', whiteSpace: 'normal' },
       hint: {

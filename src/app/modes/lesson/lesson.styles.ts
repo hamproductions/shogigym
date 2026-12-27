@@ -1,6 +1,18 @@
 import { cva } from 'styled-system/css'
 import { styled } from 'styled-system/jsx'
 import { BackLink } from '@/app/panels/panels.styles'
+import { Button } from '@/app/ui/Button'
+
+export const PromptButton = styled(Button, {
+  base: {
+    minH: '11',
+    maxW: '100%',
+    overflowWrap: 'anywhere',
+    color: 'fg.default',
+    boxShadow: 'inset 0 0 0 1px {colors.fg.muted}',
+    '&[data-variant=secondary]': { bg: 'card', _hover: { bg: 'surface.2' }, _active: { bg: 'surface.3' } },
+  },
+})
 
 export const PickerTitle = styled('h2', {
   base: { fontFamily: 'mincho', fontWeight: 'heavy', fontSize: 'xl', lineHeight: 'tight', '&:not(:first-child)': { mt: '2' } },

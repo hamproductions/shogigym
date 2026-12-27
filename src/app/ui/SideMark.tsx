@@ -11,25 +11,29 @@ export function SideMark({ side, flipped }: { side: Side; flipped?: boolean }) {
   )
 }
 
+const MARKED_MOVE = /([☗☖▲△](?:(?:[1-9１-９][一二三四五六七八九]|同)[\p{Script=Han}と]*)?)/u
+
 export function FlipMarks({ children, flipped, muted }: { children: string; flipped?: boolean; muted?: boolean }) {
   return (
     <styled.span minW="0" overflowWrap="anywhere">
-      {children.split(/([☗☖▲△])/).map((part, i) =>
-        part === '☗' || part === '☖' || part === '▲' || part === '△' ? (
-          <styled.span
-            key={i}
-            display="inline-block"
-            transform={(part === '☖' || part === '△') !== !!flipped ? 'rotate(180deg)' : undefined}
-            fontFamily={muted ? 'mincho' : undefined}
-            fontSize={muted ? 'sm' : undefined}
-            color={muted ? 'fg.muted' : undefined}
-          >
-            {sideMark(part === '☖' || part === '△' ? 'gote' : 'sente')}
-          </styled.span>
-        ) : (
-          part
-        ),
-      )}
+      {children.split(MARKED_MOVE).map((part, i) => {
+        if (i % 2 === 0) return part
+        const gote = part[0] === '☖' || part[0] === '△'
+        return (
+          <span key={i} lang="ja">
+            <styled.span
+              display="inline-block"
+              transform={gote !== !!flipped ? 'rotate(180deg)' : undefined}
+              fontFamily={muted ? 'mincho' : undefined}
+              fontSize={muted ? 'sm' : undefined}
+              color={muted ? 'fg.muted' : undefined}
+            >
+              {sideMark(gote ? 'gote' : 'sente')}
+            </styled.span>
+            {part.slice(1)}
+          </span>
+        )
+      })}
     </styled.span>
   )
 }

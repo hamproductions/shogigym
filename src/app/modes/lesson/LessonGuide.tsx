@@ -223,7 +223,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
           {lesson.foundLine}
         </styled.p>
       )}
-      <Grid gap="3">
+      <Grid gap="3" _narrow={shownText && lesson.question && !showTask ? { mb: '3' } : undefined}>
         {shownText && (
           <Grid
             ref={showTask || lesson.question || chapterEnd ? undefined : words}
