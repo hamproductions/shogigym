@@ -37,6 +37,8 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
     (helpCard ||
       (levels.level === 'new' &&
         !levels.welcome &&
+        !says.question &&
+        !says.message?.linked &&
         !quiz &&
         (strategy ? (
           <>
@@ -54,7 +56,7 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
   const hintInStrip = !hintsInPanel && layout.compact
   const lowScreen = useShortScreen()
   const hintWaits = lowScreen
-    ? lesson.questionOpen || lesson.task.open || mistakes.previewing || (mode === 'spar' && board.assist && !!says.message)
+    ? lesson.questionOpen || lesson.task.open || mistakes.previewing || (mode === 'spar' && board.assist && !!(says.message || says.question))
     : layout.compact && ((lesson.questionOpen && !help.intro) || mistakes.previewing)
   const answerStrip = !layout.compact ? null : thinking.open ? (
     <ThinkCard run={thinking} />

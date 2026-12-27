@@ -196,6 +196,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const gamesPlace = useGamesPlace({ session, reviewing: reviewFlow.busy, silent: !strip, setTab })
   const troubleInPanel = layout.compact && layout.drawer ? trouble : null
   const phoneTask = phoneTaskOf({ session, modes, trouble, strip, games: gamesPlace.count, picking, instruction, setTab, t })
+  const correction = strip?.linked && strip === phoneTask && !thinking.open ? strip.text : undefined
   const toldHere = isGameMode(mode) || mode === 'view' || mode === 'drill' || (layout.compact && !layout.drawer)
   const answer = revealedAnswer(session, modes, t)
   const spoken = drill.explanation
@@ -324,7 +325,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           <>
             <BoardPad skip />
             <MoveStatus
-              instruction={trouble?.text ?? spoken}
+              instruction={trouble?.text ?? correction ?? spoken}
               question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
             />
           </>

@@ -72,9 +72,10 @@ export function problemOf(sfen: string, usi: string, review: MoveReview, answer 
 type Played = { sfen: string; usi: string; move: string }
 
 /** The same sentence once the opponent has answered: what could be taken is gone now, or was left alone. */
-export function problemSince({ sfen, usi }: Played, review: MoveReview, answer: Played): string {
-  const { key, values, square } = told(sfen, usi, review, true)
+export function problemSince({ sfen, usi }: Played, review: MoveReview, answer: Played, live = false): string | null {
+  const { key, values, square } = told(sfen, usi, review, !live)
+  const took = square && tookOn(answer.sfen, answer.usi, square)
+  if (live && !took && !key.startsWith('missed') && review.reply?.move !== answer.usi) return null
   if (!square) return i18n.t(`coachSays.problem.${key}`, values)
-  const took = tookOn(answer.sfen, answer.usi, square)
   return i18n.t(`coachSays.problem.${took ? 'took' : 'spared'}`, took ? { ...values, move: answer.move } : values)
 }

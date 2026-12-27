@@ -25,6 +25,7 @@ import { GainPicture } from './GainPicture'
 import { ActionHint, OtherActions } from './OtherActions'
 import { opponentFor } from './playOut'
 import { RememberLine } from './RememberLine'
+import { lessonFromHere } from './series'
 import { useFinishNote } from './useFinishNote'
 import { useJudgement } from './useJudgement'
 
@@ -55,7 +56,9 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
       : undefined
   const first = play && playFirst && whole
   const [main, ...others] = first ? [play, ...actions] : play ? [...actions.slice(0, 1), play, ...actions.slice(1)] : actions
-  const fromHere = first && isStrategyUnit(course)
+  const strategy = isStrategyUnit(course)
+  const fromHere = first && strategy
+  const continuation = strategy && moves.length > 0 && lessonFromHere(course, liveSfen, lesson)
   const primary = main && (
     <Button variant="primary" size="lg" w="100%" minH="12" mt="2" onClick={main.run}>
       {main.label}
@@ -65,6 +68,11 @@ export function LineFinish({ course, lesson, actions, playFirst = true, check, c
   return (
     <Card tone="good" className={className} position="relative">
       {((!lesson.jumped && !lesson.incompleteOpening) || finishedChapters().has(course.id)) && <DoneSeal on="card" />}
+      {continuation && (
+        <Button minH="11" mb="2" onClick={continuation}>
+          {t('finish.practiceHere')}
+        </Button>
+      )}
       {covered && lesson.compact && children}
       <FinishHeader course={course} lesson={lesson} moves={moves} />
       {lesson.closingNote && (

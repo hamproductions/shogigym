@@ -113,13 +113,16 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   const focusCell: ControlCell | null = focusSquare ? (control.get(focusSquare.usi) ?? EMPTY_CELL) : null
   const reading =
     (mode === 'lesson' || mode === 'drill' || mode === 'spar') && !spoilerFree && !preview && sourceMarks?.at === sfen.split(' ')[0] ? sourceMarks : null
-  const { message, hint } = input.coach
-  const speaking = input.speaks && assist && !preview && !input.reviewPrompt ? message : null
+  const { message, question, hint } = input.coach
+  const coaching = input.speaks && assist && !preview && !input.reviewPrompt && !spoilerFree
+  const speaking = coaching ? message : null
   const threat = speaking && !hint?.arrow ? speaking.arrow : null
-  const marks = speaking ? (hint?.marks ?? speaking.marks) : []
-  const mentions = input.reviewPrompt
-    ? mentionedSquares(input.reviewPrompt)
-    : speaking?.kind === 'idea'
+  const marks = coaching ? (hint?.marks ?? speaking?.marks ?? []) : []
+  const readingText = !hint || input.speaks === 'card'
+  const prompt = input.reviewPrompt ?? (coaching && readingText ? question : undefined)
+  const mentions = prompt
+    ? mentionedSquares(prompt)
+    : readingText && (speaking?.kind === 'idea' || speaking?.linked)
       ? mentionedSquares(input.speaks === 'strip' ? stripText(speaking) : cardText(speaking))
       : []
   const heat = [
@@ -138,7 +141,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   }
   arrows.push(...modeArrows, ...(reading?.arrows ?? []))
   if (threat && !gameOver) arrows.push({ usi: threat, color: GOTE_RED, label: t('ideas.coach.threatMark'), by: opponentOf(position.color) })
-  const shown = input.candidateMove ?? (speaking ? hint?.arrow : null)
+  const shown = input.candidateMove ?? (coaching ? hint?.arrow : null)
   if (shown && assist && !spoilerFree && !preview && userTurn && atEnd && !gameOver) arrows.push({ usi: shown, color: LANE_AMBER })
   if (mode !== 'spar' && assist && review && isWeak(review.label) && tab === 'coach' && review.reply && reviewAt === cursor && !preview)
     arrows.push({ usi: review.reply.move, color: REFUTE_BLUE })

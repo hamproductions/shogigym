@@ -16,6 +16,7 @@
         "block": "間に駒を入れる"
       },
       "chance": {
+        "again": "{{square}}の{{piece}}を取るチャンスがもう一度あります。",
         "free": "{{square}}の{{piece}}をただで取れます。どの駒で取りますか。",
         "attacker": "{{square}}の{{piece}}に狙われていますが、先に取れます。どの駒で取りますか。",
         "trade": "{{square}}の{{piece}}を取ると得です。どの駒で取りますか。",
@@ -59,6 +60,20 @@
         "better": "ここは{{move}}のほうが良い手でした。",
         "plain": "もっと良い手がありました。"
       },
+      "exchange": {
+        "escaped": "相手の{{taker}}が逃げる前に、{{square}}で取れました。",
+        "guard": "{{square}}の{{captured}}には{{taker}}が利いていたので、{{lost}}を取り返されました。",
+        "check": "{{square}}の{{lost}}を守る駒がなく、王手をかけても玉に取られました。",
+        "loose": "{{square}}は相手の{{taker}}が利くマスで、{{lost}}を取られても取り返せません。",
+        "missed": "{{square}}の{{lost}}を取られる前に、その{{taker}}を取れました。"
+      },
+      "retry": {
+        "escaped": "次に逃げられそうな駒を、今のうちに取れますか。",
+        "guard": "{{square}}の{{captured}}を取ると、相手はどの駒で取り返せますか。",
+        "check": "{{square}}で王手をかけると、その駒を玉で取られませんか。",
+        "loose": "{{square}}には相手のどの駒が利いていますか。",
+        "missed": "相手に動かれる前に、こちらから取れる駒はありますか。"
+      },
       "presents": "ただ取りのチャンス：{{total}}回中{{taken}}回",
       "mateNow": "いま、一手で詰みます。どの王手ですか。",
       "mate": "長くても{{count}}手で詰みます。王手を探しましょう。",
@@ -86,6 +101,7 @@
         "block": "block it"
       },
       "chance": {
+        "again": "You can still take the {{piece}}, now on {{square}}.",
         "free": "The {{piece}} on {{square}} is free to take. Which of your pieces can reach it?",
         "attacker": "The {{piece}} on {{square}} attacks you, but you can take it first. With which piece?",
         "trade": "Take the {{piece}} on {{square}} and you come out ahead. With which piece?",
@@ -128,6 +144,20 @@
         "allows": "It allows {{move}}. {{text}}",
         "better": "{{move}} was better here.",
         "plain": "Another move was better here."
+      },
+      "exchange": {
+        "escaped": "You could have taken the {{taker}} on {{square}} before it moved.",
+        "guard": "The {{taker}} guarded the {{captured}} on {{square}} and took your {{lost}}.",
+        "check": "Nothing guarded your {{lost}} on {{square}}, so the king took it.",
+        "loose": "You can’t recapture the {{taker}} that took your {{lost}} on {{square}}.",
+        "missed": "You could have taken the {{taker}} before it took your {{lost}} on {{square}}."
+      },
+      "retry": {
+        "escaped": "Which piece can you capture before it gets away?",
+        "guard": "If you take the {{captured}} on {{square}}, what can take back?",
+        "check": "If you check on {{square}}, can their king take that piece?",
+        "loose": "Which of their pieces can reach {{square}}?",
+        "missed": "What can you capture before it moves away?"
       },
       "presents": "Free pieces taken: {{taken}} of {{total}}",
       "mateNow": "You can checkmate right now. Which check is it?",

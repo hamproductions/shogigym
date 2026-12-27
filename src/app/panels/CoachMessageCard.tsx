@@ -61,7 +61,7 @@ export function Rating({ review }: { review: MoveReview }) {
   )
 }
 
-export function BetterMove({ insight: { ply, idea, better }, onTakeBack }: { insight: Insight; onTakeBack?: () => void }) {
+export function BetterMove({ insight: { ply, idea, better, sfen }, onTakeBack, hidden }: { insight: Insight; onTakeBack?: () => void; hidden?: boolean }) {
   const { t } = useTranslation()
   const { setPreview, setPlaying } = useSession()
   if (!better) return null
@@ -69,15 +69,31 @@ export function BetterMove({ insight: { ply, idea, better }, onTakeBack }: { ins
     setPreview({ base: ply - 1, moves: better.line.slice(0, 5), step: 0, title: t('ideas.coach.better') })
     setPlaying(true)
   }
-  return (
-    <Box mt="3">
-      <styled.span display="block" color="success" fontSize="xs" fontWeight="bold">
-        {t('ideas.coach.better')}
-      </styled.span>
+  const line = (
+    <>
       <strong>
         <Marks>{better.move}</Marks>
       </strong>{' '}
       {better.idea && better.idea.kind !== idea?.kind && ideaText(better.idea).text}
+    </>
+  )
+  return (
+    <Box mt="3">
+      {hidden ? (
+        <details key={sfen}>
+          <styled.summary cursor="pointer" minH="11" py="3">
+            {t('ideas.coach.better')}
+          </styled.summary>
+          {line}
+        </details>
+      ) : (
+        <>
+          <styled.span display="block" color="success" fontSize="xs" fontWeight="bold">
+            {t('ideas.coach.better')}
+          </styled.span>
+          {line}
+        </>
+      )}
       <Wrap gap="2" mt="2">
         <Button minH="11" onClick={showLine}>
           {t('ideas.coach.showLine')}
@@ -112,7 +128,16 @@ export function HintRow({ coach: { hint, hintStep, nextHint } }: { coach: Coach 
 
 export function CoachMessageCard({ coach, explain }: { coach: Coach; explain: boolean }) {
   const { t } = useTranslation()
-  const { message, takeBack } = coach
+  const { message, question, takeBack } = coach
+  if (question)
+    return (
+      <Edge tone="quiet">
+        <styled.p m="0" role="status">
+          <SquareText text={question} />
+        </styled.p>
+        <HintRow coach={coach} />
+      </Edge>
+    )
   if (!message) return null
   const { kind, title, why, insight } = message
   const text = cardText(message)
@@ -132,9 +157,15 @@ export function CoachMessageCard({ coach, explain }: { coach: Coach; explain: bo
         <Marks>{title}</Marks>
         {kind === 'mistake' && insight.review && <Rating review={insight.review} />}
       </Title>
-      {!(kind === 'mistake' && insight.vague) && <styled.p m="0">{quiet ? <SquareText text={text} /> : <Marks>{text}</Marks>}</styled.p>}
+      {message.linked ? (
+        <styled.p m="0" role="status">
+          <SquareText text={text} />
+        </styled.p>
+      ) : (
+        !(kind === 'mistake' && insight.vague) && <styled.p m="0">{quiet ? <SquareText text={text} /> : <Marks>{text}</Marks>}</styled.p>
+      )}
       {why && explain && text === message.text && <Quiet>{why}</Quiet>}
-      {kind === 'mistake' && <BetterMove insight={insight} onTakeBack={takeBack} />}
+      {kind === 'mistake' && <BetterMove insight={insight} onTakeBack={takeBack} hidden={message.linked} />}
       {kind !== 'mistake' && <HintRow coach={coach} />}
     </Edge>
   )

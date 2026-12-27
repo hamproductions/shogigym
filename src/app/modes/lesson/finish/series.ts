@@ -1,10 +1,10 @@
 import { SETUPS, type Course } from '@/utils/model'
-import { coursesOf, setupOf } from '@/utils/book'
+import { coursesOf, setupOf, strip } from '@/utils/book'
 import { courseProgress } from '@/app/practice'
 import type { LessonMode } from '@/app/types'
 import { savedLevel } from '@/app/hooks/useLevel'
-import { nextTopicAfter } from '@/app/path'
-import { finishedChapters } from '@/data/curriculum'
+import { chaptersOf, nextTopicAfter } from '@/app/path'
+import { finishedChapters, nextUnitAfter } from '@/data/curriculum'
 import { openLearn, openLibrary } from '../learnView'
 import { RANDOM_KEY, store, stored } from '../reading'
 import type { Lesson } from '../useLesson'
@@ -37,6 +37,22 @@ export function onKnownSide(courses: Course[], side = courses[0]?.userSide) {
 }
 
 export type LessonSeries = ReturnType<typeof seriesOf>
+
+function studyChapter(course: Course, lesson: Lesson) {
+  return () => {
+    store(RANDOM_KEY, null)
+    writeTally(null)
+    void lesson.open(course, 'study')
+  }
+}
+
+export function lessonFromHere(course: Course, sfen: string, lesson: Lesson) {
+  const next = nextUnitAfter(course.setupId.slice('lesson-'.length))
+  if (!next) return undefined
+  const start = strip(sfen)
+  const target = chaptersOf([next]).find((chapter) => chapter.userSide === course.userSide && strip(chapter.root.sfen) === start)
+  return target && studyChapter(target, lesson)
+}
 
 export function seriesOf(course: Course, lesson: Lesson) {
   const setup = setupOf(course)
@@ -88,7 +104,7 @@ export function chapterAfter(course: Course, lesson: Lesson) {
   const series = seriesOf(course, lesson)
   if (!series) return null
   const next = coursesOf(setupOf(course)!.courseIds)[series.at + 1]
-  if (next) return { label: 'lesson.nextSequence', run: () => (store(RANDOM_KEY, null), void lesson.open(next, 'study')) }
+  if (next) return { label: 'lesson.nextSequence', run: studyChapter(next, lesson) }
   return series.nextTopic ? { label: series.topicLabel, run: series.nextTopic } : { label: 'lesson.backToArticle', run: series.back }
 }
 

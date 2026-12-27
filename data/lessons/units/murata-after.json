@@ -1,0 +1,711 @@
+{
+  "id": "murata-after",
+  "order": 518,
+  "path": [
+    "戦法・定跡",
+    "村田システム"
+  ],
+  "title": {
+    "ja": "村田システムで角が出たあと",
+    "en": "Murata System after the bishop comes out"
+  },
+  "intro": {
+    "ja": "村田システムの入門で角道を開けました。両取りが決まりそうなところで、今度は自分の玉に王手。五つの局面で、相手の反撃を見てから次の手を選んでください。",
+    "en": "Your bishop has a fork. Then your king is in check. What comes first? Pick up from each of the five Murata System (村田システム) chapters and play through the counterattack."
+  },
+  "check": {
+    "question": {
+      "ja": "第２章で、飛車と銀の両取りをかけた直後に王手が来ました。何から考えますか。",
+      "en": "In chapter two your bishop attacks a rook and a silver. What do you do when your opponent gives check?"
+    },
+    "answer": {
+      "ja": "まず王手を外します。ここでは打たれた角を取れば、両取りの角を動かさずに済みます。",
+      "en": "Deal with the check first. Here you can take the bishop they dropped and leave your own bishop on the fork."
+    }
+  },
+  "references": [
+    {
+      "title": "マイナビニュース「画期的新戦法　村田システムとは？（前編）」",
+      "url": "https://news.mynavi.jp/article/20230314-2614751/",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「2.駒の動かし方」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/02.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「5.反則について」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/05.php",
+      "license": "All rights reserved",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "隅の馬が自陣を守る",
+        "en": "The horse that guards home"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1k1n+B/1rs2bg2/p2ppp1pp/2p3s2/1p5P1/2P1PS3/PP1P1P2P/2GS3R1/LN2KG1NL w LPp 1",
+      "steps": [
+        {
+          "moves": [
+            "8e8f"
+          ],
+          "text": {
+            "ja": "角で香を取って馬を作ると、相手が飛車の前の歩を突いてきました。",
+            "en": "Your bishop won a lance and became a horse. Now they’re pushing the pawn in front of their rook."
+          }
+        },
+        {
+          "moves": [
+            "8g8f",
+            "8b8f"
+          ],
+          "ask": {
+            "ja": "相手の歩が成る前に、どう応じますか。",
+            "en": "How can you stop their pawn from promoting?"
+          },
+          "text": {
+            "ja": "歩で取り、飛車で取り返されました。こちらの駒台には歩が二枚あります。",
+            "en": "You took the pawn and their rook took back. You now have two pawns in hand."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "このままなら、飛車がどの駒を取って成ると王手になりますか。",
+              "en": "If you do nothing, which piece can their rook take with check as it promotes?"
+            },
+            "squares": [
+              "8i"
+            ],
+            "done": {
+              "ja": "桂です。飛車が一番下まで来ると、横に玉が見えます。",
+              "en": "Your knight. A rook on your back row would have a clear line to your king."
+            },
+            "misses": {
+              "7f": {
+                "ja": "その歩は取れますが、王手にはなりません。",
+                "en": "They can take that pawn, but it wouldn’t be check."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*8h"
+          ],
+          "ask": {
+            "ja": "二枚の味方が守る所に、歩を一枚使って壁を作れますか。",
+            "en": "Can you block the rook with a pawn where two of your pieces will guard it?"
+          },
+          "text": {
+            "ja": "角が出発した８八に歩を打ちました。飛車がここまで来ても取り返せます。",
+            "en": "Your pawn stands on 8h, where your bishop started. If the rook takes it, you can take back."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この歩を守っている味方の駒を二枚選んでください。",
+              "en": "Find both pieces that guard the pawn you just dropped."
+            },
+            "squares": [
+              "1a",
+              "7h"
+            ],
+            "done": {
+              "ja": "横の金と隅の馬が歩を守っています。覚えよう：馬の斜めの利きを自陣までたどります。",
+              "en": "The gold and the horse in the corner guard your pawn. Remember: Trace the diagonal all the way home."
+            },
+            "misses": {
+              "6h": {
+                "ja": "銀は横に動けません。",
+                "en": "A silver can’t step sideways."
+              },
+              "8i": {
+                "ja": "桂は目の前のマスには進めません。",
+                "en": "A knight can’t move straight ahead."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1a2a",
+            "8f8i+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "桂を取ると、相手も桂を取り、龍を作って王手です。こちらの馬は守りの筋を外れました。",
+            "en": "You took a knight. They took yours with check and made a dragon. Your horse has left the diagonal back home."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "P*8g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩で飛車を追う手もあります。８七なら金が守りますが、馬は届きません。",
+            "en": "You can also drop a pawn to chase the rook. The gold guards 8g, though the horse can’t reach it."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "両取りの途中で王手",
+        "en": "A check interrupts your fork"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1gkg1nl/1r5s1/p2ppp1pp/2p3p2/1p2B4/4P2P1/PP1PSPP1P/1G1S3R1/LN2KG1NL w Sbp 1",
+      "steps": [
+        {
+          "moves": [
+            "B*4h"
+          ],
+          "text": {
+            "ja": "角で飛車と銀を狙うと、相手は６四に角を打って防ぐ代わりに、王手をかけてきました。どこが失敗でしょうか。",
+            "en": "Your bishop forks a rook and a silver. They could block on 6d. Instead they give check. Can you spot their mistake?"
+          }
+        },
+        {
+          "moves": [
+            "4i4h",
+            "5a6b"
+          ],
+          "ask": {
+            "ja": "両取りの角はそのままに、王手を外して駒も取れますか。",
+            "en": "Can you get out of check and win a piece without moving your bishop?"
+          },
+          "text": {
+            "ja": "金で角を取ると、相手は玉を６二に動かしました。両取りをかけたこちらの角はそのままです。",
+            "en": "Your gold took the bishop. Their king stepped to 6b. Your bishop is still in place."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "両取りの角でまだ狙っている二枚はどれですか。",
+              "en": "What two pieces are still caught in your fork?"
+            },
+            "squares": [
+              "8b",
+              "2b"
+            ],
+            "done": {
+              "ja": "左に飛車、右に銀。相手は玉を動かしたので、どちらも残っています。",
+              "en": "The rook on the left and the silver on the right. Neither got away."
+            },
+            "misses": {
+              "8a": {
+                "ja": "角の筋は桂の一つ手前を通ります。",
+                "en": "Your diagonal passes one square in front of that knight."
+              },
+              "6b": {
+                "ja": "この筋で角が利いているのは６四です。玉はその二つ上にいます。",
+                "en": "Your bishop’s diagonal passes through 6d. Their king is two squares above that."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "5e8b+"
+          ],
+          "ask": {
+            "ja": "大きいほうを取って成れますか。",
+            "en": "Can you win the bigger prize and promote?"
+          },
+          "text": {
+            "ja": "飛車を取り、馬ができました。王手を外したあとも両取りが残っていました。",
+            "en": "You took the rook and made a horse. The fork survived the check."
+          },
+          "marks": {
+            "boxes": [
+              "8b"
+            ]
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "馬になったからこそ、次に取れる駒はどれですか。",
+              "en": "Which piece can you take next only because your bishop promoted?"
+            },
+            "squares": [
+              "8a"
+            ],
+            "done": {
+              "ja": "馬になったので真上の桂も狙えます。覚えよう：王手を外したら、元の狙いを見直します。",
+              "en": "Your new horse can take the knight above it. Remember: After a check, see if your old target is still there."
+            },
+            "misses": {
+              "9a": {
+                "ja": "斜めの香なら成る前の角でも取れます。",
+                "en": "A bishop could take the lance diagonally even before promoting."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "5i5h",
+            "4h5g+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "玉を前に逃がすと、銀を取って馬を作られ、また王手です。馬は取れますが、銀を渡してしまいました。",
+            "en": "You moved your king forward. Their bishop took your silver and promoted with check. You can take the horse, but you gave up a silver."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "5g4h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀でも王手の角を取れます。両取りは残っています。",
+            "en": "The silver takes the checking bishop too. The fork is still there."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "5i4h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "ここでは玉で取っても安全です。相手の駒は４八に利いていません。",
+            "en": "Your king can take it here. None of their pieces covers 4h."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2h4h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "飛車で取っても王手が外れます。角は動かずに済みました。",
+            "en": "Your rook can take it and get you out of check. The bishop can stay put."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "5i6i",
+            "4h5g+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉を横に逃がす手もあります。相手が銀を取って成っても、王手ではないので飛車を取れます。",
+            "en": "You stepped sideways. Their bishop took a silver and promoted, but it’s no longer check. You can still take the rook."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "5e2b+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀を取って馬を作る手もあります。ただし、飛車は相手に残ります。",
+            "en": "Taking the silver works too. You made a horse, but they kept their rook."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "5e7c+",
+            "8a7c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "王手をかけて馬を作りましたが、桂に馬を取られました。両取りの飛車も銀も残っています。",
+            "en": "You gave check with your new horse. Their knight jumped in and took it. They kept both the rook and the silver."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "銀を取る前のひと手",
+        "en": "Before you take the silver"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g2kn+B/1rs2bg2/p1pppp2p/6ps1/9/2P1P2L1/PP1P1P2P/2GS3R1/LN1K1G1NL w 2Ps2p 1",
+      "steps": [
+        {
+          "moves": [
+            "P*2e"
+          ],
+          "text": {
+            "ja": "香で銀を狙うと、間に歩を打たれました。香の後ろには、こちらの飛車がいます。",
+            "en": "Their pawn blocks your lance’s path to the silver. Your rook is waiting behind the lance."
+          }
+        },
+        {
+          "moves": [
+            "P*2b",
+            "3b2b"
+          ],
+          "ask": {
+            "ja": "相手の桂を歩で狙って、金を２筋に誘えますか。",
+            "en": "How can a pawn threaten the knight and draw the gold onto the second file?"
+          },
+          "text": {
+            "ja": "相手は金で２二の歩を取りました。代わりに歩で香を取っていたら、２二の歩で桂を取って成り、王手でした。",
+            "en": "Their gold took your pawn. If they’d taken your lance instead, your pawn could have taken the knight and promoted with check."
+          }
+        },
+        {
+          "moves": [
+            "2f2e",
+            "2d2e"
+          ],
+          "ask": {
+            "ja": "飛車で銀を取れるように、手前の歩をどうしますか。",
+            "en": "How can you clear the pawn out of your rook’s way and draw the silver forward?"
+          },
+          "text": {
+            "ja": "香で歩を取り、銀に香を取らせました。飛車の前に銀が出ています。",
+            "en": "Your lance took the pawn. The silver took the lance and stepped into the rook’s path."
+          }
+        },
+        {
+          "moves": [
+            "P*2c",
+            "2b2c"
+          ],
+          "ask": {
+            "ja": "銀を取る前に、もう一枚の歩で金をさらに前へ誘えますか。",
+            "en": "Before taking the silver, can you tempt the gold one step closer with another pawn?"
+          },
+          "text": {
+            "ja": "金が歩を取って前に出ました。今は銀の二つ後ろにいます。",
+            "en": "The gold took your pawn. It’s now two squares behind the silver."
+          }
+        },
+        {
+          "moves": [
+            "2h2e"
+          ],
+          "ask": {
+            "ja": "一枚取って、もう一枚を狙ってください。",
+            "en": "Can you take one piece and attack the next?"
+          },
+          "text": {
+            "ja": "銀を取り、次は金取りです。覚えよう：急いで取る前に、飛車の先にもう一つ狙いを作ります。",
+            "en": "Your rook won the silver and now attacks the gold. Remember: before you take, look for a second target further up the file."
+          },
+          "marks": {
+            "boxes": [
+              "2e",
+              "2c"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "1a2b",
+            "3a2b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "馬で金を取って王手をかけましたが、玉に馬を取られました。角が相手の持ち駒になります。",
+            "en": "You took the gold with check, but their king took your horse. Now they have a bishop in hand."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2f2e",
+            "2d2e"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "香で先に歩を取る手もあります。銀に香を取らせたあとで、２二に歩を打って金を誘えます。",
+            "en": "Taking the pawn first works too. After their silver takes your lance, you can offer a pawn on 2b to draw the gold over."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2h2e",
+            "P*2c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "先に銀を取る手もあります。ただし、金の前に歩を打たれました。金がこの歩を守っています。",
+            "en": "You won the silver right away. They dropped a pawn between your rook and their gold. The gold protects that pawn."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角を引いて飛車先を守る",
+        "en": "Put the bishop back to work"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1k1nl/1rs2bg2/p1ppp2pp/5Bp2/1p5P1/2P1P4/PP1P1P2P/2GS3R1/LN1K1G1NL w S2Ps 1",
+      "steps": [
+        {
+          "moves": [
+            "4b3c"
+          ],
+          "text": {
+            "ja": "４四で銀を取り合ったあと、相手の角がこちらの角を狙ってきました。反対側では、相手の飛車が歩の後ろにいます。",
+            "en": "After the silver trade, their bishop challenges yours. On the other wing, their rook backs up an advanced pawn."
+          }
+        },
+        {
+          "moves": [
+            "4d7g"
+          ],
+          "ask": {
+            "ja": "角を引いて、８筋の歩がぶつかる所を守れますか。",
+            "en": "Where can your bishop pull back to guard the square where the two pawns could meet on the eighth file?"
+          },
+          "text": {
+            "ja": "７七なら、相手が８筋から来ても自分の歩を支えられます。",
+            "en": "From 7g your bishop can back up the pawn when it steps forward."
+          }
+        },
+        {
+          "moves": [
+            "8e8f",
+            "8g8f",
+            "3c7g+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が歩を突きました。角の利きを残したまま取れますか。",
+              "en": "They pushed the pawn. Can you take it and leave the bishop on guard?"
+            }
+          },
+          "text": {
+            "ja": "歩で取ると、相手は飛車で取り返さず、歩を守っている角を先に取りました。",
+            "en": "You took the pawn. Their rook stayed back while their bishop took yours, removing the pawn’s guard."
+          }
+        },
+        {
+          "moves": [
+            "8i7g"
+          ],
+          "text": {
+            "ja": "桂で馬を取り、金と銀は玉のそばに残しました。もう一度８筋を見てください。",
+            "en": "The knight took the horse. Your gold and silver stayed by the king. Take another look at the eighth file."
+          },
+          "ask": {
+            "ja": "玉のそばの金と銀を動かさずに取り返せますか。",
+            "en": "Which capture leaves both guards in front of your king?"
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角がいなくなり、相手の飛車の前で守りが消えた歩はどれですか。",
+              "en": "With your bishop gone, which pawn on the rook’s file has lost its guard?"
+            },
+            "squares": [
+              "8f"
+            ],
+            "done": {
+              "ja": "角がいなくなり８六の歩は守りを失いました。覚えよう：交換後は守りを見直します。",
+              "en": "Your bishop is gone, leaving the pawn on 8f undefended. Remember: After a trade, check what lost its guard."
+            },
+            "misses": {
+              "7f": {
+                "ja": "飛車と同じ筋の歩を見てください。",
+                "en": "Look on the same file as their rook."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "4d3e",
+            "3d3e"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "角を反対へ引いたため、相手の歩に取られました。歩の正面には注意が必要です。",
+            "en": "You backed up the other way. Your bishop landed right in front of a pawn, which took it."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "7h7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金で取れば、８六の歩を守れます。そのぶん金は玉から離れます。",
+            "en": "The gold can also take the horse and guard your pawn on 8f. It moves further from your king."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "6h7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀で取れば８六を守れます。玉の前の銀を動かした形です。",
+            "en": "The silver can take back and still guard 8f. That does pull it away from the front of your king."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "4d3c+",
+            "2a3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "角を取って成ると、桂が跳ねて馬を取り返します。おたがいに角が一枚ずつ持ち駒になりました。",
+            "en": "You took their bishop and promoted. Their knight jumped in and took your horse. You each have a bishop in hand."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "両取りの先にいる玉",
+        "en": "Draw the king away"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3k1nl/1rs2bgs1/p1ppp+P1pp/4g1p2/1p3N1P1/2P1P1P2/PP1PS3P/1BGSG2R1/LN1K4L w p 1",
+      "steps": [
+        {
+          "moves": [
+            "7b6a"
+          ],
+          "text": {
+            "ja": "と金が角と金を狙うと、相手が銀を引きました。銀のいた場所に、横から利きが通ります。",
+            "en": "Your tokin attacks a bishop and a gold. Their silver stepped back, opening a path across the board."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が動いたことで、角を守るようになった駒はどれですか。",
+              "en": "Which piece can now guard the bishop because the silver moved?"
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "８二の飛車です。銀のいた７二を通って、角まで届きます。",
+              "en": "Their rook on 8b now looks through 7b all the way to their bishop."
+            },
+            "misses": {
+              "4a": {
+                "ja": "玉は銀が動く前から角を守っていました。",
+                "en": "Their king already guarded the bishop."
+              },
+              "3b": {
+                "ja": "その金は銀が動く前から角を守っていました。",
+                "en": "The gold already guarded the bishop."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "4c3b",
+            "4a3b"
+          ],
+          "ask": {
+            "ja": "と金で王手をかけながら、横からも利く駒を持ち駒にできますか。",
+            "en": "Can your tokin give check and win a piece that can step sideways?"
+          },
+          "text": {
+            "ja": "金を取ると、玉が取り返しました。今は玉が２二の銀を守っています。",
+            "en": "You took the gold and the king took back. The king now guards the silver on 2b."
+          }
+        },
+        {
+          "moves": [
+            "G*4c",
+            "3b4c"
+          ],
+          "ask": {
+            "ja": "いま手に入れた駒で、銀から玉を引き離す王手をかけてください。",
+            "en": "Can you check with the piece you just won and tempt the king away from the silver?"
+          },
+          "text": {
+            "ja": "ここでは玉が金を取ったとします。銀までの距離が二筋に広がりました。",
+            "en": "In this line the king takes the gold. It’s now two files away from the silver."
+          }
+        },
+        {
+          "moves": [
+            "8h2b+"
+          ],
+          "ask": {
+            "ja": "守りの消えた銀を取り、角を成らせてください。",
+            "en": "Can you win the unguarded silver and promote?"
+          },
+          "text": {
+            "ja": "銀を取り、馬ができました。覚えよう：玉も守り駒です。王手で離れると、取れる駒が変わります。",
+            "en": "You won the silver and made a horse. Remember: the king guards pieces too. A check can pull it away."
+          },
+          "marks": {
+            "boxes": [
+              "2b",
+              "4c"
+            ]
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "8h2b+",
+            "3b2b"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "すぐ銀を取って王手をかけると、そばにいる玉に馬を取られました。",
+            "en": "You took the silver straight away with check. The king was close enough to take your horse."
+          }
+        }
+      ]
+    }
+  ]
+}

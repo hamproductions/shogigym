@@ -81,6 +81,33 @@ export const MESSAGE_CLAIMS = { ...CLAIMS, ...Object.fromEntries(quiet), 'chance
 
 const answered = ({ after, review }) => (review.reply ? play(after, review.reply.move) : null)
 
+export function exchangeHolds({ before, after, review, answer }, key, values) {
+  const played = before.createMoveByUSI(review.usi)
+  const reply = after.createMoveByUSI(answer)
+  const result = play(after, answer)
+  if (!result || result.checked) return false
+  if (review.best.move === review.usi || !['mistake', 'miss', 'blunder'].includes(review.label)) return false
+  if (key === 'exchange.escaped' || key === 'exchange.missed' || key === 'chance.again') {
+    const best = before.createMoveByUSI(review.best.move)
+    if (!best || !before.isValidMove(best) || !best.to.equals(reply.from) || best.capturedPieceType !== reply.pieceType || netOf(before, best.usi) < LEAST)
+      return false
+    if (key === 'exchange.escaped')
+      return (
+        !reply.capturedPieceType && reply.pieceType === typeOf(values.taker) && best.to.equals(squareOf(values.square)) && !captures(result, reply.to).length
+      )
+  }
+  if (!reply.capturedPieceType || !reply.to.equals(squareOf(values.square))) return false
+  if (key === 'chance.again') {
+    if (!holds(result, values.square, reply.color, values.piece) || !captures(result, reply.to).some((m) => netOf(result, m.usi) >= LEAST)) return false
+  } else if (reply.capturedPieceType !== typeOf(values.lost) || (values.taker && reply.pieceType !== typeOf(values.taker))) return false
+  if (key === 'exchange.missed' || key === 'chance.again') return true
+  if (!played.to.equals(reply.to) || captures(result, reply.to).length || netOf(before, played.usi) > -LEAST) return false
+  if (key === 'exchange.check') return after.checked && reply.pieceType === PieceType.KING
+  if (!aims(before, played.to, reply.color).some((from) => reply.from.equals(from))) return false
+  if (key === 'exchange.loose') return !played.capturedPieceType
+  return key === 'exchange.guard' && played.capturedPieceType === typeOf(values.captured)
+}
+
 export const PROBLEM_CLAIMS = {
   'problem.missedMateNow': ({ before, review }) => mated(play(before, review.best.move)),
   'problem.missedMate': ({ engineMissed }) => engineMissed(),

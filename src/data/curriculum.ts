@@ -50,7 +50,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     wing: 'ibisha',
     name: { ja: '袖飛車', en: 'Sleeve Rook' },
     about: { ja: '飛車を一つ隣の３筋へ寄せ、銀と歩と一緒に３筋を破ります。使う駒が少なく、覚えやすい作戦です。', en: 'The rook steps one file over to the third and breaks it with a silver and a pawn. Few pieces, easy to remember.' },
-    units: ['sode-basics'],
+    units: ['sode-basics', 'sode-after'],
     mains: ['sodebisha'],
   },
   {
@@ -58,7 +58,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
     wing: 'ibisha',
     name: { ja: '村田システム', en: 'Murata System' },
     about: { ja: '角の道を閉じたまま組み、相手の角がどいたら道を開けます。右の銀が攻めの先頭です。多くの相手に同じ組み方が使えますが、急いで来る銀には早めに道を開けます。', en: 'Build with the bishop line closed and open it when their bishop steps aside. The right silver leads the attack. The same setup works against many opponents, but open the line early against a fast silver.' },
-    units: ['murata-basics'],
+    units: ['murata-basics', 'murata-after'],
     mains: ['murata'],
   },
   {

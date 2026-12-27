@@ -2,13 +2,14 @@ import { readFileSync, readdirSync } from 'node:fs'
 import './loader.mjs'
 import { searcher } from './engine.mjs'
 import { IDEA_CLAIMS, hintHolds } from './ideaClaims.mjs'
-import { MESSAGE_CLAIMS, PROBLEM_CLAIMS } from './messageClaims.mjs'
+import { exchangeHolds, MESSAGE_CLAIMS, PROBLEM_CLAIMS } from './messageClaims.mjs'
 import { at, costOf, gain, lostBy, mated, netOf, other, play } from './rules.mjs'
 import { reader } from './templates.mjs'
 
 const { default: i18n } = await import('@/utils/i18n')
 const { classify, negate } = await import('@/utils/analysis')
 const { insightAt } = await import('@/utils/coach/insight')
+const { exchangeLesson, exchangeText } = await import('@/utils/coach/exchangeLesson')
 const { messageOf, stripText } = await import('@/utils/coach/message')
 const { hintSteps } = await import('@/utils/coach/hint')
 const { ideaOf } = await import('@/utils/coach/ideas')
@@ -192,10 +193,38 @@ async function sayIn(lang, make) {
   return make()
 }
 
+function checkExchange(game, reviews, ply, en, ja, where) {
+  const review = reviews[ply - 2]
+  const scene = { before: at(game.sfens[ply - 2]), after: at(game.sfens[ply - 1]), review, answer: game.moves[ply - 1] }
+  const claim = read.en.says(en.reason)
+  if (!claim || !exchangeHolds(scene, claim.key, claim.values)) return fail('unsupported exchange', where, en.reason)
+  tally(claim.key)
+  for (const pair of ['reason', 'question']) {
+    const key = pair === 'reason' ? claim.key : claim.key.replace('exchange.', 'retry.')
+    if (squaresIn(ja[pair]).join() !== squaresIn(en[pair]).join()) fail('exchange squares differ', where, ja[pair])
+    for (const [lang, says] of Object.entries({ ja, en })) {
+      const text = says[pair]
+      if (read[lang].says(text)?.key !== key || /\{\{|undefined|coachSays/.test(text)) fail('exchange text', where, text)
+      if (text.length > STRIP[lang]) fail('exchange too long', where, text)
+    }
+  }
+  if (en.live?.kind === 'chance' && en.live.linked) {
+    const again = read.en.says(stripText(en.live))
+    if (again?.key !== 'chance.again' || !exchangeHolds(scene, again.key, again.values)) fail('second chance', where, en.live.text)
+    else tally(again.key)
+    if (read.ja.says(stripText(ja.live))?.key !== again?.key || squaresIn(ja.live.text).join() !== squaresIn(en.live.text).join())
+      fail('second chance differs', where, ja.live.text)
+  } else if (en.live?.linked && (stripText(en.live) !== en.reason || stripText(ja.live) !== ja.reason)) fail('exchange strip', where, en.live.text)
+  if (en.message?.kind === 'check' || en.message?.kind === 'mate' || en.message?.kind === 'danger') {
+    if (en.live?.kind !== en.message.kind || en.live.text !== en.message.text) fail('urgent move hidden', where, en.message.text)
+  }
+}
+
 async function checkTurn(game, reviews, ply, side) {
   const where = `g${game.id}/${ply} for ${side}`
   const line = { sfens: game.sfens, moves: game.moves }
   const mover = colorSide(at(game.sfens[ply - 1]).color)
+  const exchange = mover !== side && reviews[ply - 2] && exchangeLesson(game.sfens.slice(0, ply + 1), game.moves.slice(0, ply), reviews[ply - 2])
   const insightsNow = (bothRated) =>
     [ply, ply - 1].flatMap((n) =>
       n < 1
@@ -208,11 +237,15 @@ async function checkTurn(game, reviews, ply, side) {
   const make = () => {
     const insights = insightsNow(false)
     const scene = { sfen: game.sfens[ply], candidates: game.before[ply].candidates }
-    return { insights, message: messageOf({ ...scene, insights, asks: true }), watched: messageOf({ ...scene, insights: insightsNow(true), asks: false }) }
+    const message = messageOf({ ...scene, insights, asks: true })
+    const watched = messageOf({ ...scene, insights: insightsNow(true), asks: false })
+    const live = messageOf({ ...scene, insights, asks: true, live: true, exchange })
+    return { insights, message, watched, live, reason: exchange && exchangeText(exchange, false), question: exchange && exchangeText(exchange, true) }
   }
   const ja = await sayIn('ja', make)
   const en = await sayIn('en', make)
   const { insights, message, watched } = en
+  if (exchange) checkExchange(game, reviews, ply, en, ja, where)
   const [last] = insights
   const review = reviews[ply - 1]
   const approved = !review || review.label === 'book' || !lostBy(review)

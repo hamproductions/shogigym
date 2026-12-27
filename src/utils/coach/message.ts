@@ -6,6 +6,7 @@ import { legalMoves } from '@/utils/opponentMove'
 import { positionOf } from '@/utils/shogi'
 import { chanceOf, mateIn, tookOn, type Capture } from './chance'
 import { harmText } from './danger'
+import { exchangeText, type ExchangeLesson } from './exchangeLesson'
 import { ideaText } from './ideas'
 import type { Insight } from './insight'
 import { named } from './names'
@@ -22,6 +23,7 @@ export type CoachMessage = {
   title: string
   text: string
   why?: string
+  linked?: boolean
   marks: Mark[]
   arrow?: string
   chance?: Capture
@@ -31,7 +33,7 @@ export type CoachMessage = {
   insight: Insight
 }
 
-type Scene = { sfen: string; insights: Insight[]; candidates: Candidate[] | null; asks: boolean }
+type Scene = { sfen: string; insights: Insight[]; candidates: Candidate[] | null; asks: boolean; live?: boolean; exchange?: ExchangeLesson | null }
 
 const NEAR_MATE = 5
 const say = (key: string, values = {}) => i18n.t(`coachSays.${key}`, values)
@@ -124,20 +126,31 @@ export function ideaMessage(insight: Insight): CoachMessage | null {
 }
 
 export function messageOf(scene: Scene): CoachMessage | null {
-  const [last] = scene.insights
+  const { live, exchange } = scene
+  const [last, previous] = scene.insights
   if (!last) return null
+  if (live && last.yours && (!last.review || isBad(last.review.label)))
+    return { kind: 'reading', title: last.move, text: say('reading'), marks: [], topic: null, insight: last }
   const turn = last.yours ? null : turnMessage(scene)
+  if (live && exchange && !last.yours && previous?.yours && previous.review && isBad(previous.review.label)) {
+    if (exchange.kind === 'missed' && turn?.kind === 'chance' && turn.chance?.target.equals(exchange.square))
+      return { ...turn, text: say('chance.again', named(positionOf(scene.sfen), exchange.square)), linked: true, marks: [] }
+    if (!turn) return { kind: 'mistake', title: previous.move, text: exchangeText(exchange, false), linked: true, marks: [], topic: null, insight: previous }
+  }
   if (turn) return turn
   const yours = scene.insights.find((insight) => insight.yours)
-  if (yours?.problem && yours.review && isBad(yours.review.label))
+  if (yours?.problem && yours.review && isBad(yours.review.label)) {
+    const text = last.yours ? yours.problem : problemSince(yours, yours.review, last, live)
+    if (!text) return ideaMessage(last)
     return {
       kind: 'mistake',
       title: yours.move,
-      text: last.yours ? yours.problem : problemSince(yours, yours.review, last),
+      text,
       marks: [],
       topic: null,
       insight: yours,
     }
+  }
   if (!last.yours && (!scene.candidates || !last.read))
     return { kind: 'reading', title: last.move, text: say('reading'), marks: [], topic: null, insight: last }
   return ideaMessage(last)
@@ -145,7 +158,8 @@ export function messageOf(scene: Scene): CoachMessage | null {
 
 export const cardText = ({ kind, insight, text }: CoachMessage) => (kind === 'idea' && insight.note) || text
 
-export function stripText({ kind, insight, title, text }: CoachMessage) {
+export function stripText({ kind, insight, title, text, linked }: CoachMessage) {
+  if (linked) return text
   if (kind === 'idea') return i18n.t('ideas.coach.phoneIdea', { move: insight.move, text })
   if (kind === 'mistake' || kind === 'reading') return say('about', { move: title, text })
   return text

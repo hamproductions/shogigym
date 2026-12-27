@@ -105,7 +105,7 @@ export function CoachPane({ insights, coach, over, onLesson, bookHere }: CoachPa
           {presents}
         </styled.p>
       )}
-      {!insights.length && <Muted>{t('ideas.coach.start')}</Muted>}
+      {!insights.length && !coach.question && <Muted>{t('ideas.coach.start')}</Muted>}
       {spar ? (
         <>
           <CoachMessageCard coach={coach} explain={first} />
@@ -114,7 +114,7 @@ export function CoachPane({ insights, coach, over, onLesson, bookHere }: CoachPa
               <HintRow coach={coach} />
             </Box>
           )}
-          {yours && !wrong && !told && <YourMove insight={yours} onTakeBack={coach.takeBack} />}
+          {yours && !wrong && !told && !coach.question && <YourMove insight={yours} onTakeBack={coach.takeBack} />}
         </>
       ) : (
         insights.slice(0, 1).map((insight) => <MoveCard key="last" insight={insight} coach={coach} />)

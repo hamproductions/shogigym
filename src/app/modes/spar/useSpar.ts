@@ -9,6 +9,7 @@ import type { Mistakes } from '@/app/hooks/useMistake'
 import type { CoachReview } from '@/app/hooks/useMoveReview'
 import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { isBad } from '@/utils/mistake'
+import { exchangeLesson, type ExchangeLesson } from '@/utils/coach/exchangeLesson'
 import { sideMark } from '@/utils/notation'
 import { removeBranch } from '@/app/tree'
 import type { Confirm, Level, Tab } from '@/app/types'
@@ -41,7 +42,7 @@ type SparDeps = {
   setTab: (tab: Tab) => void
   coach: CoachReview
   mistakes: Mistakes
-  setNudge: (text: string) => void
+  setNudge: (text: string | null) => void
   setConfirm: (confirm: Confirm) => void
   forgetReply: () => void
   openInAnalyze: (title: string) => void
@@ -126,6 +127,14 @@ export function useSpar(
     return -1
   })()
 
+  const erred = mode === 'spar' && assist && !over && !!review && reviewAt > 0 && cursor >= reviewAt && reviewAt === lastUserMove + 1 && isBad(review.label)
+  const live = mode === 'spar' && assist && session.ai && session.atEnd && !session.preview && !session.trial && !small && !over && !paused && !newGame
+  const answered = live && erred && session.userTurn
+  const exchange = useMemo(() => (answered && review ? exchangeLesson(sfens, game.moves, review) : null), [answered, sfens, game.moves, review])
+  const [retry, setRetry] = useState<{ sfen: string; ply: number; lesson: ExchangeLesson } | null>(null)
+  const sameTurn = retry && live && retry.sfen === session.sfen && retry.ply === cursor && !session.selection
+  if (retry && !sameTurn) setRetry(null)
+
   const returnTo = (ply: number) => {
     forgetReply()
     session.setPlaying(false)
@@ -148,7 +157,8 @@ export function useSpar(
     session.exitPreview()
     returnTo(lastUserMove)
     if (over) reopen()
-    setNudge(t('app.takeBackYourLastMove'))
+    setRetry(exchange ? { sfen: sfens[lastUserMove], ply: lastUserMove, lesson: exchange } : null)
+    setNudge(exchange ? null : t('app.takeBackYourLastMove'))
   }
 
   const retryFrom = (ply: number) => {
@@ -250,7 +260,10 @@ export function useSpar(
     assist,
     toggleCoach: () => (over ? setCoachHidden((h) => !h) : setConfig((c) => ({ ...c, coach: c.coach === 'live' ? 'after' : 'live' }))),
     lastUserMove,
-    erred: mode === 'spar' && assist && !over && !!review && reviewAt > 0 && cursor >= reviewAt && reviewAt === lastUserMove + 1 && isBad(review.label),
+    erred,
+    live,
+    exchange,
+    retry: sameTurn ? retry.lesson : null,
     takeBack,
     reviewGame,
     summary: () => (mode === 'spar' && !ownRules ? gameSummary(game, userSide) : null),

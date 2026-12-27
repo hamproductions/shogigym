@@ -82,6 +82,15 @@ const Strip = styled('div', {
       lineHeight: 'tight',
       textAlign: 'left',
       boxShadow: 'inset 0 0 0 1px {colors.border}',
+      '&[data-coaching]': {
+        flexWrap: 'wrap',
+        rowGap: '1',
+        h: 'auto',
+        minH: STRIP_HEIGHT,
+        py: '1',
+        '& > span': { minW: 'min(100%, 11em)', maxH: 'none', overflow: 'visible', overflowWrap: 'anywhere' },
+        '& > b': { ml: 'auto' },
+      },
       '.app-stage[data-game-card] &': {
         flexWrap: 'wrap',
         h: 'auto',
@@ -149,13 +158,13 @@ export function PhoneTask({ task: { text, action, run, quiet = false, linked, al
   )
   if (!quiet && run)
     return (
-      <Strip as="button" className="app-phone-task" onClick={run}>
+      <Strip as="button" className="app-phone-task" onClick={run} data-coaching={linked || undefined}>
         {words}
         {action && <Label quiet={false}>{action} ›</Label>}
       </Strip>
     )
   return (
-    <Strip className="app-phone-task">
+    <Strip className="app-phone-task" data-coaching={(linked && !quiet) || undefined}>
       {words}
       {action && run && (
         <HelpButton type="button" onClick={run} aria-label={shortAction && action} title={shortAction && action} data-short={shortAction}>

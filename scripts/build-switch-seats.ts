@@ -177,15 +177,16 @@ async function judge(entry: Candidate): Promise<Judged | string> {
 }
 
 const mistakes = collect()
+const published: Seat[] = existsSync(TARGET) ? JSON.parse(readFileSync(TARGET, 'utf8')) : []
 
 /** Lessons are rebuilt without an engine; this finds the positions whose lesson or mistake went away meanwhile. */
 if (process.argv.includes('--check')) {
   const nameOf = ({ unit, mistake, sfen }: Pick<Candidate, 'unit' | 'mistake' | 'sfen'>) => `${unit} ${mistake} ${plain(sfen)}`
   const inLessons = new Set(mistakes.map(nameOf))
-  const seats = JSON.parse(readFileSync(TARGET, 'utf8')) as Seat[]
-  const lost = seats.filter((seat) => !inLessons.has(nameOf(seat)))
+  if (!published.length) throw new Error(`No positions in ${TARGET}`)
+  const lost = published.filter((seat) => !inLessons.has(nameOf(seat)))
   for (const { id } of lost) console.error(`${id}: the lesson no longer has this mistake`)
-  console.log(`${seats.length - lost.length}/${seats.length} positions still belong to a mistake in their lesson`)
+  console.log(`${published.length - lost.length}/${published.length} positions still belong to a mistake in their lesson`)
   process.exit(lost.length ? 1 : 0)
 }
 
@@ -209,8 +210,10 @@ console.log([...reasons].map(([reason, count]) => `${count} ${reason}`).join('\n
 console.log(`${good.length} fit in ${new Set(good.map(({ seat }) => seat.unit)).size} units`)
 
 const taken = new Map<string, number>()
+const previous = new Map(published.map(({ id, sfen }) => [id, sfen]))
+const retained = ({ seat }: Judged) => Number(previous.get(seat.id) === seat.sfen)
 const turns = good
-  .toSorted((a, b) => a.points - b.points)
+  .toSorted((a, b) => retained(b) - retained(a) || a.points - b.points)
   .map((entry) => {
     const turn = taken.get(entry.seat.unit) ?? 0
     taken.set(entry.seat.unit, turn + 1)
