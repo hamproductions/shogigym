@@ -2,6 +2,7 @@ import type { TFunction } from 'i18next'
 import type { Text } from '@/data/strategies'
 import { readsNotation } from '@/app/modes/lesson/guide/notation'
 import { tesujiName } from '@/app/tesuji'
+import { pieceWord } from '@/utils/coach/names'
 import { localizeSquares, sideMark } from '@/utils/notation'
 import { pieceName } from '@/utils/pieceValues'
 import { isMate, moveText, positionOf } from '@/utils/shogi'
@@ -62,6 +63,11 @@ export function questionOf(item: ReviewItem, t: TFunction, lang: string): string
   if (item.kind === 'check') return t('isItMate.ask')
   if (item.kind === 'branch') return t('which.ask')
   if (item.kind === 'mistake' && item.mistake.trick) return t('myGames.albumAsk', { trick: tesujiName(item.mistake.trick, lang === 'ja' ? 'ja' : 'en') })
+  if (item.kind === 'mistake' && item.capture) {
+    const { piece, taken, promoted } = item.capture
+    const values = { piece: pieceWord(piece), taken: pieceWord(taken) }
+    return promoted ? t('cards.game.tookAndPromoted', { ...values, promoted: pieceWord(promoted) }) : t('cards.game.took', values)
+  }
   if (item.kind === 'mistake')
     return t(asksForWin(item) ? 'cards.game.winNow' : 'review.inGameYouPlayed', {
       game: gameName(item.mistake.game, t),

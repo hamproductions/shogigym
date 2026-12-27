@@ -17,7 +17,7 @@ export function MoveStatus({ instruction: told, question }: { instruction: strin
   const place = `${mode}|${game.start}|${course?.id ?? ''}`
   const trying = !!trial
   const instruction = told || question || ''
-  const seen = useRef({ place, ply, lastMove, instruction, trying })
+  const seen = useRef({ place, ply, lastMove, instruction: mode === 'drill' ? '' : instruction, trying })
   const [text, setText] = useState('')
 
   useEffect(() => {

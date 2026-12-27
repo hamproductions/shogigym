@@ -3,11 +3,12 @@ import { lessonLeadIn } from '@/utils/lessonLeadIn'
 import { isLessonAnswer, walkQuestions } from '@/utils/lessonMoves'
 import { COURSES, SETUPS, courseLoaded, loadCatalog, loadCourses, loadTrainable, loadedCourses, findPath, type Course, type JosekiNode } from '@/utils/model'
 import { REVIEW_LIMIT, dayLog } from '@/app/daily'
-import { winsNow, type MoveSource, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
+import { winsNow, type MistakeItem, type MoveSource, type ReviewItem, type ReviewQueue } from '@/app/modes/drill/cards'
 import { comeback, loadComeback } from '@/app/modes/drill/comeback'
 import { pieceRound } from '@/app/modes/drill/pieces'
 import { questionHashes, questionKey, savedHashes } from '@/app/modes/drill/positionCards'
 import { loadQuestions } from '@/app/modes/drill/questions'
+import { recaptureFromGame } from '@/app/modes/drill/recapture'
 import { countTaps, dueTaps, loadTaps, tapCards } from '@/app/modes/drill/taps'
 import { mixCards } from '@/app/modes/drill/today'
 import { getSettings } from '@/appearance/settings'
@@ -211,11 +212,17 @@ function difficultCards(): ReviewItem[] {
   return [...positions.map(positionItem), ...sheetReviews(isDifficult)]
 }
 
-const mistakeCards = (now: number): ReviewItem[] => dueMistakes(now).map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
+const mistakeCards = (now: number): MistakeItem[] => dueMistakes(now).map((mistake) => ({ kind: 'mistake', key: mistakeKey(mistake.id), mistake }))
+
+export const captureDue = (now: number) => recaptureFromGame(mistakeCards(now))?.capture
 
 function todaysCards(now: number): ReviewItem[] {
   const win = comeback(now)
-  return [...(win ? [win] : []), ...mixCards([...mistakeCards(now), ...dueCards(now)], cardsLeftToday() - (win ? 1 : 0))]
+  const mistakes = mistakeCards(now)
+  const limit = cardsLeftToday() - (win ? 1 : 0)
+  const first = limit > 0 ? recaptureFromGame(mistakes) : undefined
+  const mixed = mixCards([...mistakes, ...dueCards(now)], limit, first)
+  return win ? [win, ...mixed] : mixed
 }
 
 const QUEUES: Record<ReviewQueue, (now: number) => ReviewItem[]> = {

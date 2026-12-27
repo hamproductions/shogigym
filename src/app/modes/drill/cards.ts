@@ -13,7 +13,9 @@ export type MoveItem = MoveSource & { kind: 'position' | 'win'; key: string; mov
 export type TapItem = { kind: 'tap'; key: string; sfen: string; side: Side; task: TapTask; figure?: LessonFigure; piece?: PieceType; course?: Course }
 export type CheckItem = Check & { kind: 'check'; key: string }
 export type BranchItem = BranchCard & { kind: 'branch'; key: string }
-export type ReviewItem = MoveItem | CheckItem | BranchItem | { kind: 'mistake'; key: string; mistake: Mistake } | SheetReviewItem | TapItem
+export type LastCapture = { piece: PieceType; taken: PieceType; promoted?: PieceType }
+export type MistakeItem = { kind: 'mistake'; key: string; mistake: Mistake; capture?: LastCapture }
+export type ReviewItem = MoveItem | CheckItem | BranchItem | MistakeItem | SheetReviewItem | TapItem
 
 export function winsNow(sfen: string, usi: string) {
   const next = applyUsi(sfen, usi)
