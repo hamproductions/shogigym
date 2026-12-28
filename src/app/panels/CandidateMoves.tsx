@@ -17,12 +17,13 @@ import { Muted } from './panels.styles'
 export function CandidateMoves({ model, error, book }: { model: Candidates; error: string | null; book: BookMove[] }) {
   const { t, i18n } = useTranslation()
   const settings = useSettings()
-  const { sfen, play, ai } = useSession()
+  const { sfen, play, ai, study } = useSession()
   const status = useEngineStatus()
   const feedback = useMemo(() => {
     const idea = model.selected && ideaOf(sfen, model.selected.move, { approved: true, review: { after: model.selected.score } })
     return idea ? ideaText(idea) : null
   }, [sfen, model.selected, i18n.language])
+  if (study.simple && !settings.threeChoices) return null
   const explain = feedback ? `${feedback.text} ${feedback.why}` : model.selected ? moveGloss(sfen, model.selected.move) : ''
   const note = model.selected ? book.find((move) => move.usi === model.selected!.move)?.note : null
   const after = model.selected ? applyUsi(sfen, model.selected.move) : null

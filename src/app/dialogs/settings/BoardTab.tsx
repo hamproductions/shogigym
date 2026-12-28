@@ -3,6 +3,7 @@ import { solidBoardFailed } from '@/appearance/boardFallback'
 import { BOARD_STYLES } from '@/appearance/boardStyles'
 import { isRoom, ROOMS, type Room } from '@/appearance/rooms'
 import { setSettings, useSettings, type BoardStyle, type Environment } from '@/appearance/settings'
+import { Disclosure } from '@/app/ui/Disclosure'
 import { SegmentedField } from '@/app/ui/Segmented'
 import { Text } from '@/components/ui'
 import { PreviewImage } from '../previews.styles'
@@ -24,6 +25,8 @@ function BoardOptions() {
     )
   return (
     <OptionGroup
+      compact
+      fallback={st.environment === 'broadcast' ? t('settings.broadcastDefault') : undefined}
       label={t('settings.boardWood')}
       options={(st.environment === 'broadcast' ? PLAIN_BOARDS : BOARD_STYLE_KEYS).map((key) => ({
         key,
@@ -68,28 +71,30 @@ export function BoardTab() {
           {t('robust.flatInstead')}
         </Text>
       )}
-      <SegmentedField
-        label={t('settings.boardCoordinates')}
-        value={st.coordinateMode}
-        options={[
-          { v: 'auto', t: t('settings.coordinatesAuto') },
-          { v: 'show', t: t('settings.showWiderMargin') },
-          { v: 'hide', t: t('settings.hide') },
-        ]}
-        onChange={(v) => setSettings({ coordinateMode: v })}
-      />
-      <SegmentedField
-        label={t('settings.showTesuji')}
-        value={st.showTesuji}
-        options={[
-          { v: true, t: t('settings.on') },
-          { v: false, t: t('settings.off') },
-        ]}
-        onChange={(v) => setSettings({ showTesuji: v })}
-      />
-      <Text tone="muted" size="2xs" mt="0" mb="2">
-        {t('settings.showTesujiHint')}
-      </Text>
+      <Disclosure title={t('settings.boardDetails')}>
+        <SegmentedField
+          label={t('settings.boardCoordinates')}
+          value={st.coordinateMode}
+          options={[
+            { v: 'auto', t: t('settings.coordinatesAuto') },
+            { v: 'show', t: t('settings.showWiderMargin') },
+            { v: 'hide', t: t('settings.hide') },
+          ]}
+          onChange={(v) => setSettings({ coordinateMode: v })}
+        />
+        <SegmentedField
+          label={t('settings.showTesuji')}
+          value={st.showTesuji}
+          options={[
+            { v: true, t: t('settings.on') },
+            { v: false, t: t('settings.off') },
+          ]}
+          onChange={(v) => setSettings({ showTesuji: v })}
+        />
+        <Text tone="muted" size="2xs" mt="0" mb="2">
+          {t('settings.showTesujiHint')}
+        </Text>
+      </Disclosure>
       <BoardOptions />
       {isRoom(st.environment) && (
         <SegmentedField

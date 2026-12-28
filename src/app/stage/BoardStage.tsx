@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { EvalBar, EvalSlot } from './EvalBar'
 import { Color, InitialPositionSFEN, Square } from 'tsshogi'
@@ -34,6 +34,7 @@ import { CoachSpace, HintPlace, PhoneTask, type Task } from './PhoneTask'
 import { useBootLook } from '@/boot/useBootLook'
 import { BoardFlat } from '@/rendering/BoardFlat'
 import { BoardLoading } from '@/rendering/BoardLoading'
+import type { Frame } from '@/rendering/board3d/stage'
 import { guideKey } from '@/appearance/pieceHelp'
 import { useHydrated } from '@/utils/hydrated'
 import { readingTime } from '@/utils/readingTime'
@@ -125,6 +126,7 @@ export function BoardStage({
   const { key: assetsKey } = usePieceAssetsKey()
   const hydrated = useHydrated()
   const [boardReady, setBoardReady] = useState(false)
+  const placeRoom = useRef<((frame: Frame) => void) | null>(null)
   const [flatReady, setFlatReady] = useState(false)
   const threeD = solid(settings.environment)
   const tilted = view.angle === 'tilted'
@@ -309,7 +311,10 @@ export function BoardStage({
     )
   }
   const named = (place: 'top' | 'bottom') =>
-    !quiet && !study.simple && !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
+    !quiet &&
+    (!study.simple || mode === 'spar') &&
+    !picking &&
+    (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
   const sparEnded = mode === 'spar' && (spar.resigned || !!spar.aiEnded || !!spar.flagged || !!spar.repeated)
   const atResult = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview
   return (
@@ -321,6 +326,8 @@ export function BoardStage({
           {hydrated && still && (
             <RoomStill
               key={`${room}|${seated}`}
+              ref={placeRoom}
+              live={boardReady}
               room={room}
               seated={seated}
               position={position}
@@ -356,6 +363,7 @@ export function BoardStage({
                     onReady={setBoardReady}
                     onWhole={setBoardWhole}
                     still={still && stillShown}
+                    onStillFrame={(frame) => placeRoom.current?.(frame)}
                     onFailed={boardFailed}
                     tilted={tilted}
                     seated={seated}

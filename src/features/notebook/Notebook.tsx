@@ -4,6 +4,7 @@ import { useSession } from '@/app/hooks/session'
 import { usePlanBoard } from '@/app/modes/lesson/usePlanBoard'
 import { PanelSkeleton } from '@/app/panels/PanelSkeleton'
 import { Button } from '@/app/ui/Button'
+import { Disclosure } from '@/app/ui/Disclosure'
 import { CastleShelf } from '@/features/castles/CastleShelf'
 import { builtCastles } from '@/features/castles/stars'
 import { useReadPieces } from '@/features/read-pieces/progress'
@@ -15,7 +16,6 @@ import { EmptyNotebook } from './EmptyNotebook'
 import { GameCards } from './GameCards'
 import { LearnedCard } from './LearnedCard'
 import { MistakeCard } from './MistakeCard'
-import { Heading } from './notebook.styles'
 import { OffBookNotes } from './OffBookNotes'
 import { Part } from './Part'
 import type { Picture } from './picture'
@@ -48,12 +48,12 @@ export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistak
   const lit = useReadPieces().read.length > 0 && mode === 'lesson'
   const built = mode === 'lesson' ? builtCastles() : []
   return (
-    <styled.section aria-label={t('notebook.title')}>
+    <styled.section ref={board.root} aria-label={t('notebook.title')}>
       {board.bigBoard && board.shown && <OnBoard picture={board.shown.picture} />}
       {empty && !trophies.length && !built.length && !lit ? (
         <EmptyNotebook ready={ready} onOpenCourse={onOpenCourse} />
       ) : (
-        <Grid gap="6">
+        <Grid gap="2">
           {pending && <PanelSkeleton />}
           {mode !== 'spar' && learned.length > 0 && <Recall entries={learned} board={board} />}
           <Part title={t('notebook.learned')} entries={learned}>
@@ -68,7 +68,7 @@ export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistak
             entries={groups}
             action={
               onReviewAll && (
-                <Button variant="primary" onClick={onReviewAll}>
+                <Button variant="primary" minH="11" onClick={onReviewAll}>
                   {t('notebook.reviewAll')}
                 </Button>
               )
@@ -81,10 +81,9 @@ export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistak
           {mode === 'lesson' && <ReadShelf />}
           {week.mates.length > 0 && <WeekMates ids={week.mates} onOpen={onOpenMate} />}
           {week.practised > 0 && (
-            <styled.section aria-label={t('notebook.week')}>
-              <Heading>{t('notebook.week')}</Heading>
+            <Disclosure title={t('notebook.week')} value={`${week.practised} / 7`}>
               <WeekSummary week={week} />
-            </styled.section>
+            </Disclosure>
           )}
         </Grid>
       )}

@@ -29,15 +29,17 @@ export function Recall({ entries, board }: { entries: Learned[]; board: Board })
     if (onBoard) board.close()
   }
   return (
-    <styled.section aria-label={t('notebook.recall')}>
+    <styled.section aria-label={t('notebook.recall')} data-recall={onBoard || undefined}>
       <Heading>{t('notebook.recall')}</Heading>
-      <Grid layerStyle="card" gap="3" mt="2" p="4">
+      <Grid layerStyle="card" gap="2" mt="2" p="3">
         <Topic>
           <Marks>{title}</Marks>
         </Topic>
         <styled.button
           display="grid"
           justifyItems="center"
+          alignItems="center"
+          minH="11"
           gap="2"
           w="100%"
           borderRadius="md"
@@ -45,10 +47,12 @@ export function Recall({ entries, board }: { entries: Learned[]; board: Board })
           disabled={!note}
           onClick={() => note && board.toggle(ID, note.picture)}
         >
-          <PictureFrame blank={!note} maxW={onBoard && !board.bigBoard ? '340px' : '220px'}>
-            {note && <MiniBoard board={onBoard && !board.bigBoard ? note.picture.whole : note.picture.small} label={t('notebook.pictureOf', { title })} />}
-          </PictureFrame>
-          <Hint>{t(board.bigBoard ? (onBoard ? 'notebook.onBoard' : 'notebook.showOnBoard') : onBoard ? 'notebook.makeSmaller' : 'notebook.enlarge')}</Hint>
+          {(!onBoard || !board.bigBoard) && (
+            <PictureFrame blank={!note} maxW={onBoard ? '340px' : '220px'}>
+              {note && <MiniBoard board={onBoard ? note.picture.whole : note.picture.small} label={t('notebook.pictureOf', { title })} />}
+            </PictureFrame>
+          )}
+          <Hint>{t(board.bigBoard ? (onBoard ? 'notebook.closeBoard' : 'notebook.showOnBoard') : onBoard ? 'notebook.makeSmaller' : 'notebook.enlarge')}</Hint>
         </styled.button>
         <styled.p m="0" fontFamily="mincho" fontWeight="heavy" lineHeight="normal">
           <Marks>{note?.question ? text(note.question) : t('notebook.recallPrompt')}</Marks>
@@ -68,6 +72,7 @@ export function Recall({ entries, board }: { entries: Learned[]; board: Board })
           {!revealed && (
             <Button
               variant="primary"
+              minH="11"
               disabled={!note}
               onClick={() => {
                 markSeen(entry.id)
@@ -78,7 +83,7 @@ export function Recall({ entries, board }: { entries: Learned[]; board: Board })
             </Button>
           )}
           {revealed && entries.length > 1 && (
-            <Button variant="primary" onClick={next}>
+            <Button variant="primary" minH="11" onClick={next}>
               {t('notebook.another')}
             </Button>
           )}

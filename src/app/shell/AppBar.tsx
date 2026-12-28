@@ -47,7 +47,7 @@ export function AppBar({
   const { layout, lesson, drill, tsume, tesuji, recall, mateRound, spar, watch, training, enterMode, load } = modes
   const { setShowTrends, setShowImport } = windows
   const nextInPanel = training.active === 'review' && mode === 'drill' && !!drill.drill?.items.length && !drill.item && coachTab && !layout.panelHidden
-  const placesOpen = modes.board.study.expanded && modes.board.study.review
+  const placesOpen = modes.board.study.expanded && modes.board.study.places
   const startOver = () =>
     game.moves.length > 0
       ? setConfirm({

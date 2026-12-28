@@ -164,6 +164,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
 
   const hint = () => {
     if (!drill || !canHint(drill)) return
+    if (drill.status === 'picture') return setDrill({ ...drill, hint: 1, wrong: undefined })
     if (drill.status !== 'asking') return setDrill({ ...drill, hint: 1 })
     const nothingToColour = (drill.guided || drill.seat) && !drill.place && !lookSquares(drill.item).length
     const step = drill.targets.length || nothingToColour ? 2 : drill.hint + 1
@@ -189,6 +190,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     if (!drill) return null
     if (session.preview && mistakes.mistake) return { text: mistakes.mistake.reason ?? t('app.watchHowItGetsPunished') }
     if (isDone(drill)) return { text, action: t(nextLabel(drill)), run: next }
+    if (drill.status === 'picture' && canHint(drill)) return { text, quiet: true, action: t('tactics.example'), run: hint }
     if (!isOpen(drill) || drill.round) return { text }
     if (canHint(drill)) return { text, quiet: true, action: t('tesuji.hint'), run: hint }
     return drill.swap ? { text } : { text, quiet: true, action: t('tesuji.showAnswer'), run: reveal }
@@ -214,7 +216,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
 
   return {
     drill,
-    hidesAnswer: active && !!drill && !isDone(drill) && drill.status !== 'picture',
+    hidesAnswer: active && !!drill && !isDone(drill) && (drill.status !== 'picture' || !drill.hint),
     arrows: active && drill && !session.preview ? boardArrows(drill, session.cursor) : [],
     heat: active && drill && !session.preview && session.game.start === drill.item.sfen ? boardHeat(drill) : [],
     title: `${t('app.tesuji')}: ${heading()}`,

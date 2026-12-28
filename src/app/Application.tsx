@@ -137,7 +137,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const { spoilerFree, candidateMoves, says, thinking, trouble } = useAdvice({ session, modes, pendingFurigoma })
   const resultOpen = mode === 'spar' && !spar.small && spar.over && atEnd && !preview && spar.endHidden !== sfen
   const quietBoard = thinking.open || resultOpen
-  const { simple, expanded, review } = board.study
+  const { simple, expanded, places } = board.study
   const notSaved = useSavingRefused()
   const [notSavedRead, setNotSavedRead] = useState(false)
   const missing = useMissing()
@@ -323,7 +323,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         data-panel-hidden={(!layout.zoned && layout.panelHidden) || undefined}
         data-drawer-open={(layout.compact && layout.drawer) || undefined}
         data-panel-side={(layout.compact && layout.panelSide) || undefined}
-        data-focus={(layout.compact && layout.drawer && !choosing && !simple && !(expanded && review)) || undefined}
+        data-focus={(layout.compact && layout.drawer && !choosing && !simple && !(expanded && places)) || undefined}
         data-choosing={(layout.compact && layout.drawer && choosing) || undefined}
         data-sheet-set={(!layout.browsing && !simple && !quietBoard && !!layout.sheetH) || undefined}
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}

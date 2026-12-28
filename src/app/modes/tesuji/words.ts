@@ -41,7 +41,7 @@ export function questionText(drill: TesujiState, { t, lang }: Say) {
   if (round) return t('tactics.spot.ask')
   if (drill.seat) return seatQuestion(drill, { t, lang })
   if (!place) return t('app.toMoveFindTheTesuji', { side: sideMark(positionOf(item.sfen).color) })
-  if (status === 'picture') return t('tactics.copy', { name: place.trick.name[lang] })
+  if (status === 'picture') return place.trick.short[lang]
   if (status === 'aiming') return place.trick.aim![lang]
   if (place.step === 'picture') return place.trick.name[lang]
   return place.again && !drill.hint && status === 'asking' ? t('tactics.again') : trickTask(drill)[lang]
@@ -58,6 +58,7 @@ export function colouredText(item: TesujiItem, t: TFunction) {
 export function hintText(drill: TesujiState, { t, lang }: Say) {
   const { hint, place, item, swap } = drill
   if (!hint) return ''
+  if (drill.status === 'picture' && place) return `${moveText(item.sfen, item.answer)} · ${place.trick.idea[lang]}`
   if (swap) return t('tactics.hint.guards')
   if (hint > 1) return pieceHint(item.sfen, item.answer, t)
   if (drill.seat) return colouredText(item, t)
@@ -68,6 +69,7 @@ export function hintText(drill: TesujiState, { t, lang }: Say) {
 }
 
 export function missText({ wrong, item, spoiler, fine, status, seat }: TesujiState, { t, lang }: Say) {
+  if (status === 'picture' && wrong) return t('tactics.retryExample')
   if (status === 'aiming') return wrong ? t('tactics.aim.miss') : ''
   if (!wrong || status !== 'asking') return ''
   const move = moveText(item.sfen, wrong)

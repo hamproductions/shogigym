@@ -34,6 +34,7 @@ export type Board3DProps = {
   onWhole?: (whole: boolean) => void
   /** A still picture of the room lies behind the canvas until everything is drawn. */
   still?: boolean
+  onStillFrame?: (frame: Frame) => void
   onFailed?: () => void
   flipped: boolean
   tilted: boolean

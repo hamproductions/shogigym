@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Box, Flex, styled } from 'styled-system/jsx'
+import { useSession } from '@/app/hooks/session'
 import { Icon } from '@/app/icons'
 import { BackLink, Muted } from '@/app/panels/panels.styles'
 import { Button } from '@/app/ui/Button'
@@ -73,20 +74,26 @@ function Result({ round }: { round: MateRound }) {
 
 export function MateRoundPane({ round }: { round: MateRound }) {
   const { t } = useTranslation()
+  const { study } = useSession()
   return (
     <>
       <BackLink minH="11" onClick={round.leave}>
         ‹ {t('isItMate.findMates')}
       </BackLink>
-      <Places round={round} />
+      {!study.simple && <Places round={round} />}
       {round.finished ? (
         <Result round={round} />
       ) : (
-        <Box mt="3">
-          <CheckAnswers card={round.card} nextLabel={round.nextLabel} onNext={round.next} />
+        <Box mt={study.simple ? '0' : '3'}>
+          <CheckAnswers
+            card={round.card}
+            nextLabel={round.nextLabel}
+            onNext={round.next}
+            place={study.simple ? t('isItMate.places', { at: round.at + 1, total: round.total }) : undefined}
+          />
         </Box>
       )}
-      <Remember mt="5">{t('isItMate.remember')}</Remember>
+      {!study.simple && <Remember mt="5">{t('isItMate.remember')}</Remember>}
     </>
   )
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { setSettings, playSound, useSettings, type Lang } from '@/appearance/settings'
 import { isRoom } from '@/appearance/rooms'
 import type { Level } from '@/app/types'
+import { Disclosure } from '@/app/ui/Disclosure'
 import { SegmentedField, SettingRow } from '@/app/ui/Segmented'
 import { Text } from '@/components/ui'
 import * as Slider from '@/components/ui/slider'
@@ -65,6 +66,23 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
         ]}
         onChange={(v) => setSettings({ sound: v })}
       />
+      <SoundSettings voice={voice} />
+      <Suspense fallback={null}>
+        <AccountStatus lang={st.lang} />
+      </Suspense>
+    </>
+  )
+}
+
+function SoundSettings({ voice }: { voice: boolean }) {
+  const { t } = useTranslation()
+  const st = useSettings()
+  const moves = st.lang === 'ja' || canSpeak()
+  const room = isRoom(st.environment)
+  const title = voice || moves ? t(room ? 'settings.roomAndVoice' : 'settings.volumeAndVoice') : t(room ? 'settings.volumeAndRoom' : 'settings.volume')
+  const value = st.sound && st.volume > 0 ? `${Math.round(st.volume * 100)}%` : t('rail.muted')
+  return (
+    <Disclosure title={title} value={value}>
       <SettingRow label={t('settings.volume')}>
         <Slider.Root
           w="min(220px, 100%)"
@@ -88,7 +106,7 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           </Slider.Control>
         </Slider.Root>
       </SettingRow>
-      {isRoom(st.environment) && (
+      {room && (
         <SegmentedField
           label={t('settings.roomSound')}
           disabled={!st.sound}
@@ -122,7 +140,7 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           )}
         </>
       )}
-      {(st.lang === 'ja' || canSpeak()) && (
+      {moves && (
         <>
           <SegmentedField
             label={t('access.readMoves')}
@@ -142,9 +160,6 @@ export function GeneralTab({ level, onLevel, voice }: GeneralTabProps) {
           </Text>
         </>
       )}
-      <Suspense fallback={null}>
-        <AccountStatus lang={st.lang} />
-      </Suspense>
-    </>
+    </Disclosure>
   )
 }

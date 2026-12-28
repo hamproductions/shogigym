@@ -52,4 +52,4 @@ export const isDone = ({ status }: Pick<TesujiState, 'status'>) => status === 'r
 export const roundOver = (drill: TesujiState) => !!drill.round && isDone(drill) && isLastBoard(drill.round)
 
 export const canHint = ({ status, hint, round }: TesujiState) =>
-  !round && (((status === 'aiming' || status === 'deciding') && !hint) || (status === 'asking' && hint < MOST_HINTS))
+  !round && (((status === 'picture' || status === 'aiming' || status === 'deciding') && !hint) || (status === 'asking' && hint < MOST_HINTS))

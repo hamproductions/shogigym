@@ -31,9 +31,7 @@ const MARK = { solved: '✓', failed: '✗', shown: '–' } as const
 
 export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeState; banner: boolean; onBack: () => void }) {
   const { t } = useTranslation()
-  const { game } = useSession()
-  const recent = trainer.history.slice(0, 24).reverse()
-  const label = { solved: t('tsume.resultSolved'), failed: t('tsume.resultFailed'), shown: t('tsume.resultShown') }
+  const { game, study } = useSession()
   const { status, problem } = tsume
   return (
     <div>
@@ -56,8 +54,19 @@ export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeStat
         )}
         {status === 'solved' && <AddToSheet key={problem.id} card={mateCard(problem)} />}
       </Wrap>
+      {!study.simple && <PuzzleMenu trainer={trainer} tsume={tsume} />}
+    </div>
+  )
+}
+
+function PuzzleMenu({ trainer, tsume }: { trainer: Tsume; tsume: TsumeState }) {
+  const { t } = useTranslation()
+  const recent = trainer.history.slice(0, 24).reverse()
+  const label = { solved: t('tsume.resultSolved'), failed: t('tsume.resultFailed'), shown: t('tsume.resultShown') }
+  return (
+    <>
       <MateRoundButton />
-      <MateList key={problem.group} current={problem.group} onOpen={trainer.openGroup} />
+      <MateList key={tsume.problem.group} current={tsume.problem.group} onOpen={trainer.openGroup} />
       {recent.length > 0 && (
         <Flex gap="1" wrap="wrap" mt="4" aria-label={t('tsume.history')}>
           {recent.map((attempt) => (
@@ -94,6 +103,6 @@ export function TsumePane({ trainer, tsume }: { trainer: Tsume; tsume: TsumeStat
           {t('mates.exits')}
         </Checkbox.Label>
       </Checkbox.Root>
-    </div>
+    </>
   )
 }

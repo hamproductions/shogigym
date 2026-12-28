@@ -72,6 +72,8 @@ const PanelAside = styled('aside', {
       '.app-shell[data-library][data-drawer-open]:not([data-fs]) > &': { maxW: 'none', border: '0', borderRadius: '0', boxShadow: 'none' },
       '.app-shell[data-study] > &': { maxH: '46dvh' },
       '.app-shell[data-study="drill"] > &': { h: 'calc(14.5rem + env(safe-area-inset-bottom))' },
+      '.app-shell[data-study="tsume"] > &': { h: 'calc(14.5rem + env(safe-area-inset-bottom))' },
+      '.app-shell[data-study="tesuji"] > &': { h: 'calc(16.5rem + env(safe-area-inset-bottom))' },
       '.app-shell[data-study="lesson"] > &': { h: 'calc(18rem + env(safe-area-inset-bottom))' },
       gridRow: '2',
       borderLeft: '0',
@@ -191,6 +193,11 @@ export function SidePanels({ games, head, lessonHelp, notice, dock, layout, tab,
           <>
             {head}
             {dock}
+            {study.simple && mode === 'spar' && (
+              <PanelHeader pl="3" pt="3">
+                <TurnNote words={model.spar.turnWords()} />
+              </PanelHeader>
+            )}
             {!study.simple && (
               <PanelHeader>
                 {library ? (

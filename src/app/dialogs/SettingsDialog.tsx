@@ -46,10 +46,9 @@ export function SettingsDialog({
       display="flex"
       flexDirection="column"
       w="min(720px, 100%)"
-      maxH="min(620px, 100%)"
+      maxH="100%"
       p="0"
       overflow="hidden"
-      _tight={{ maxH: '100%' }}
       css={{
         '&:has([data-finish-options])': { w: 'min(1080px, 100%)' },
         '& .app-tabs [role=tablist]': { flex: '1 1 auto', flexWrap: 'wrap', minW: '0' },

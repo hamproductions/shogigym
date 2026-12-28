@@ -66,12 +66,13 @@ export function EngineSettings({ compact = false }: { compact?: boolean }) {
 
 function EngineFileSettings() {
   const { t } = useTranslation()
+  const [visited, setVisited] = useState(false)
   return (
-    <styled.details mt="2">
+    <styled.details mt="2" onToggle={({ currentTarget }) => currentTarget.open && setVisited(true)}>
       <styled.summary minH="44px" py="3" cursor="pointer" fontSize="sm" color="fg.muted">
         {t('settings.modelFiles')}
       </styled.summary>
-      <EngineFiles />
+      {visited && <EngineFiles />}
     </styled.details>
   )
 }

@@ -173,6 +173,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     let frame = 0
     let stale = true
     let rendered = false
+    let stillFrame: Frame | undefined
     let looked = false
     let whole = false
     let told = false
@@ -233,6 +234,10 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
         stale = false
         picture.drawn()
         keepView(el, s)
+        if (s.held && s.frame && s.frame !== stillFrame && !latest.current.behind) {
+          stillFrame = s.frame
+          latest.current.onStillFrame?.(s.frame)
+        }
         shaders.drawn()
         if (whole && !told) {
           told = true

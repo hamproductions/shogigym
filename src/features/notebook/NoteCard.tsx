@@ -21,13 +21,15 @@ export function NoteCard({ picture, label, open, bigBoard, onToggle, words, chil
   const enlarged = open && !bigBoard
   return (
     <Item ref={ref} data-open={open || undefined}>
-      <Tap layout={enlarged ? 'stack' : 'row'} aria-expanded={open} disabled={!picture} onClick={onToggle}>
-        <PictureFrame blank={!picture}>{picture && <MiniBoard board={enlarged ? picture.whole : picture.small} label={label} />}</PictureFrame>
+      <Tap layout={open ? 'stack' : 'row'} aria-expanded={open} disabled={!picture} onClick={onToggle}>
+        {(!open || enlarged) && (
+          <PictureFrame blank={!picture}>{picture && <MiniBoard board={enlarged ? picture.whole : picture.small} label={label} />}</PictureFrame>
+        )}
         <Words>
           {words}
           <Hint>
             <Icon name={open ? 'check' : 'analyze'} size={14} />
-            {t(bigBoard ? (open ? 'notebook.onBoard' : 'notebook.showOnBoard') : open ? 'notebook.makeSmaller' : 'notebook.enlarge')}
+            {t(bigBoard ? (open ? 'notebook.closeBoard' : 'notebook.showOnBoard') : open ? 'notebook.makeSmaller' : 'notebook.enlarge')}
           </Hint>
         </Words>
       </Tap>

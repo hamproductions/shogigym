@@ -38,7 +38,7 @@ export function boardArrows({ item, status, swap, hint, round, seat, played }: T
   if (swap) return status === 'deciding' && hint ? reachArrows(item.sfen, landing(item.answer)) : []
   if (round && boardOf(round).quiet) return (status === 'shown' || status === 'right') && cursor === 0 ? [{ usi: item.answer, color: RED }] : []
   if (seat) return [{ usi: item.mistake!, color: RED }, ...(isDone({ status }) && cursor === 0 ? [{ usi: item.answer, color: GREEN }] : [])]
-  if ((status === 'shown' || status === 'picture') && cursor === 0) return [{ usi: item.answer, color: GREEN }]
+  if ((status === 'shown' || (status === 'picture' && hint)) && cursor === 0) return [{ usi: item.answer, color: GREEN }]
   if (status === 'right' && cursor === 1) {
     const answer = played ?? item.answer
     return gainMarks({ ...item, answer }).map((mark) => ({ usi: `${landing(answer)}${mark}`, color: GREEN }))
@@ -47,6 +47,7 @@ export function boardArrows({ item, status, swap, hint, round, seat, played }: T
 }
 
 export function boardHeat({ item, status, targets, found, wrong, hint, swap }: TesujiState): Heat[] {
+  if (status === 'picture' && hint) return tint([landing(item.answer)], FOUND)
   if (swap) return status === 'deciding' ? tint([landing(item.answer)], LOOK) : []
   if (status === 'aiming')
     return [...tint(found, FOUND), ...tint(hint ? targets.filter((usi) => !found.includes(usi)) : [], LOOK), ...tint(wrong ? [wrong] : [], MISSED)]

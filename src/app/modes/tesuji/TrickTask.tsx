@@ -27,7 +27,7 @@ function Outcome({ drill, place }: { drill: TesujiState; place: Place }) {
       <p>
         <Marks>{item.gain?.[lang] ?? ''}</Marks>
       </p>
-      {!right && step === 'tiny' && <p>{trick.idea[lang]}</p>}
+      {(step === 'picture' || (!right && step === 'tiny')) && <p>{trick.idea[lang]}</p>}
       {earned && <strong>{earnedText(drill, { t, lang })}</strong>}
       {missed && !again && step !== 'picture' && <Muted mb="0">{t('tactics.comesAgain')}</Muted>}
     </Card>
@@ -37,22 +37,16 @@ function Outcome({ drill, place }: { drill: TesujiState; place: Place }) {
 export function TrickTask({ drill, place }: { drill: TesujiState; place: Place }) {
   const { t } = useTranslation()
   const { lang } = useSettings()
-  const { status, wrong, hint, guided, targets, found } = drill
+  const { status, hint, guided, targets, found } = drill
   const { trick } = place
   const say = { t, lang }
   const picture = place.step === 'picture'
-  const miss = picture ? status === 'picture' && wrong && t('tactics.followArrow') : missText(drill, say)
+  const miss = missText(drill, say)
   const left = status === 'aiming' && found.length > 0 ? targets.length - found.length : 0
   return (
     <>
       <TaskHead drill={drill} />
-      <TaskText css={{ '* + &': { mt: '2' } }}>{questionText(drill, say)}</TaskText>
-      {picture && (
-        <Card mt="3">
-          <TrickPicture trick={trick} />
-          <styled.p mb="0">{trick.idea[lang]}</styled.p>
-        </Card>
-      )}
+      {(!picture || !isDone(drill)) && <TaskText css={{ '* + &': { mt: '2' } }}>{questionText(drill, say)}</TaskText>}
       <div aria-live="polite">
         {left > 0 && !miss && (
           <Note mt="3" mb="0">
@@ -69,18 +63,18 @@ export function TrickTask({ drill, place }: { drill: TesujiState; place: Place }
             <Marks>{miss}</Marks>
           </Result>
         )}
-        {status === 'asking' && hint > 0 && (
+        {(status === 'asking' || status === 'picture') && hint > 0 && (
           <Note mt="3" mb="0">
             <Marks>{hintText(drill, say)}</Marks>
           </Note>
         )}
         {isDone(drill) && <Outcome drill={drill} place={place} />}
       </div>
-      {!picture && guided && (
+      {(picture ? hint > 0 || isDone(drill) : guided) && (
         <styled.details mt="3">
           <FoldLine color="fg.muted">{t('tactics.seePicture')}</FoldLine>
           <TrickPicture trick={trick} />
-          <Muted>{trick.idea[lang]}</Muted>
+          {!picture && <Muted>{trick.idea[lang]}</Muted>}
         </styled.details>
       )}
     </>

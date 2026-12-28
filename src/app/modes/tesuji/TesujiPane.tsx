@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Wrap } from 'styled-system/jsx'
+import { useSession } from '@/app/hooks/session'
 import { ORIGIN_KEY, returnToGame, stored } from '@/app/modes/lesson/reading'
 import { inTesujiFilter, tesujiDrills, tesujiStats } from '@/app/tesujiDrills'
 import { Button } from '@/app/ui/Button'
@@ -69,7 +70,9 @@ function Actions({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer
   return (
     <>
       <Answers trainer={trainer} drill={drill} />
-      {canHint(drill) && <Big onClick={trainer.hint}>{t(drill.hint === 0 ? 'tesuji.hint' : 'review.moreHint')}</Big>}
+      {canHint(drill) && (
+        <Big onClick={trainer.hint}>{t(drill.status === 'picture' ? 'tactics.example' : drill.hint === 0 ? 'tesuji.hint' : 'review.moreHint')}</Big>
+      )}
       {isOpen(drill) && !drill.swap && !drill.round && <Big onClick={trainer.reveal}>{t('tesuji.showAnswer')}</Big>}
       {isDone(drill) && (
         <Big primary onClick={trainer.next}>
@@ -85,6 +88,7 @@ function Actions({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer
 export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: TesujiTrainer; drill: TesujiState; replaying: boolean; onBack: () => void }) {
   const { t } = useTranslation()
   const { place, swap, round, seat, filter } = drill
+  const { study } = useSession()
   return (
     <NarrowColumn>
       {stored(ORIGIN_KEY) && <BackLink onClick={returnToGame}>‹ {t('review.backToGame')}</BackLink>}
@@ -92,8 +96,8 @@ export function TesujiPane({ trainer, drill, replaying, onBack }: { trainer: Tes
       <Wrap gap="2" align="center" mt="3" _narrow={{ order: '-1' }} _empty={{ display: 'none' }}>
         <Actions trainer={trainer} drill={drill} replaying={replaying} onBack={onBack} />
       </Wrap>
-      {!place && !swap && !round && !seat && filter !== 'mine' && <Score filter={filter} />}
-      <TrickCards current={filter} fresh={drill.earned ? place?.trick.id : undefined} onOpen={trainer.start} />
+      {!study.simple && !place && !swap && !round && !seat && filter !== 'mine' && <Score filter={filter} />}
+      {!study.simple && <TrickCards current={filter} fresh={drill.earned ? place?.trick.id : undefined} onOpen={trainer.start} />}
     </NarrowColumn>
   )
 }

@@ -11,6 +11,7 @@ export function OptionGroup({
   onChange,
   kind: chosen,
   compact,
+  fallback,
   children,
 }: {
   label: string
@@ -19,6 +20,7 @@ export function OptionGroup({
   onChange: (key: string) => void
   kind?: 'finish' | 'room' | 'preset'
   compact?: boolean
+  fallback?: string
   children?: ReactNode
 }) {
   const { t } = useTranslation()
@@ -44,7 +46,7 @@ export function OptionGroup({
   )
   if (!compact) return choices
   return (
-    <Disclosure title={label} value={options.find((option) => option.key === value)?.label}>
+    <Disclosure title={label} value={options.find((option) => option.key === value)?.label ?? fallback}>
       {choices}
     </Disclosure>
   )

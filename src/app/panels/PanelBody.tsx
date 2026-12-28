@@ -353,7 +353,7 @@ export function PanelBody({ panel, tab, model, lessonHelp, overlays = true }: Pa
     <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />
   )
   const region = session.study.simple
-    ? { id: panel.id, role: 'region', tabIndex: 0, 'aria-label': t(mode === 'lesson' ? 'app.lesson' : 'today.review') }
+    ? { id: panel.id, role: 'region', tabIndex: 0, 'aria-label': t(mode === 'lesson' ? 'app.lesson' : `modes.${mode}.name`) }
     : panel
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
   const report = (

@@ -57,7 +57,7 @@ export function useEnginePreload(boardShown: boolean, boardReady: boolean) {
 
 export function usePieceAssetsKey() {
   const settings = useSettings()
-  const [ready, setReady] = useState('')
+  const [ready, setReady] = useState<{ style: Settings['boardStyle']; key: string }>()
   const [progress, setProgress] = useState(0)
   useEffect(() => {
     let live = true
@@ -74,18 +74,19 @@ export function usePieceAssetsKey() {
     ])
       .catch((error: unknown) => {
         if (live) {
-          setReady(`error:${error instanceof Error ? error.message : String(error)}`)
+          setReady({ style: settings.boardStyle, key: `error:${error instanceof Error ? error.message : String(error)}` })
           if (solid(getSettings().environment)) boardFailed()
         }
         throw error
       })
       .then(
-        () => live && setReady(`${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.boardStyle}`),
+        () => live && setReady({ style: settings.boardStyle, key: `${settings.pieceFont}|${settings.pieceSet}|${settings.pieceGuide}|${settings.boardStyle}` }),
         () => undefined,
       )
     return () => {
       live = false
     }
   }, [settings.pieceFont, settings.pieceSet, settings.pieceGuide, settings.boardStyle])
-  return { key: ready, progress: { phase: 'assets' as const, done: progress, total: 4 } }
+  const key = ready?.style === settings.boardStyle ? ready.key : ''
+  return { key, progress: { phase: 'assets' as const, done: progress, total: 4 } }
 }

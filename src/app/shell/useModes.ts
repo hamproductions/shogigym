@@ -234,7 +234,27 @@ export function useModes({
     layout,
     lesson,
     drill,
-    reviewing: training.active === 'review',
+    tsume,
+    tesuji,
+    recall,
+    mateRound,
+    playing:
+      mode === 'spar' &&
+      !layout.compact &&
+      !layout.panelHidden &&
+      levels.level === 'new' &&
+      session.atEnd &&
+      game.moves.length > 0 &&
+      !training.active &&
+      !pendingFurigoma &&
+      !session.trial &&
+      !spar.over &&
+      !spar.halted &&
+      !spar.replaying &&
+      !spar.small &&
+      !spar.ownRules &&
+      !spar.origin &&
+      spar.config.timeControl === 'none',
     enabled: tab === 'coach' && !view.hideUi && !cameraOpen && !levels.welcome && !mistakes.previewing,
   })
   const { arrived, skippable } = useArrived(
