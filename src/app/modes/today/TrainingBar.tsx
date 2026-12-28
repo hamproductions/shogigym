@@ -80,7 +80,7 @@ export function TodaySummary(props: ClosingProps) {
   )
 }
 
-export function TrainingControls(props: ClosingProps) {
+export function TrainingControls(props: ClosingProps & { nextInPanel: boolean }) {
   const { t } = useTranslation()
   const { active, now, total, done, upcoming, finished, resting, advance, setSummary } = props.training
   const { game, play } = useClosingGame(finished, props)
@@ -119,7 +119,7 @@ export function TrainingControls(props: ClosingProps) {
           </styled.span>
         </styled.span>
       )}
-      {upcoming && done && (
+      {upcoming && done && !props.nextInPanel && (
         <TextButton size="sm" variant={resting ? 'primary' : 'ghost'} onClick={advance}>
           {t('today.nextStep', { step: t(`today.${upcoming}`) })}
         </TextButton>

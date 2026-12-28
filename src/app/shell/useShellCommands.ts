@@ -19,6 +19,7 @@ type ShellCommands = {
   completeFurigoma: () => void
   commit: (usi: string) => void
   autoplayAllowed: boolean
+  quietBoard: boolean
   openReport?: () => void
 }
 
@@ -34,6 +35,7 @@ export function useShellCommands({
   completeFurigoma,
   commit,
   autoplayAllowed,
+  quietBoard,
   openReport,
 }: ShellCommands) {
   const { mode, course, sfen, userSide } = session
@@ -43,7 +45,6 @@ export function useShellCommands({
   const newGame = () => {
     if (mode === 'spar') return spar.openNewGame()
     const next = mode === 'lesson' ? 'analyze' : mode
-    if (next === 'analyze') modes.gameList.explore()
     load(InitialPositionSFEN.STANDARD, userSide, next, null)
   }
   const commands = useCommands({
@@ -95,7 +96,7 @@ export function useShellCommands({
     studyMove: lesson.asking && !lesson.questionOpen && lesson.lessonMode === 'study' ? lesson.good[0]?.usi : undefined,
     commit,
     autoplayAllowed,
-    togglePanel: layout.togglePanel,
+    togglePanel: () => !quietBoard && layout.togglePanel(),
     toggleEscape: tsume.toggleEscape,
     toggleWatch: watch.toggle,
     lineAhead,

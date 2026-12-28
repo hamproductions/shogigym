@@ -75,7 +75,7 @@ export const BoardWrap = styled('div', {
     p: 'var(--stage-gutter)',
     '.app-shell:not([data-fs]) .app-stage:has(> .app-modebar, > .app-stage-tools) &': { pr: '260px', _compact: { pr: '0' } },
     '.app-shell[data-fs] &': { p: '0' },
-    '&:has([data-decision])': { minH: 'min(68vw, 180px)', maxH: '139vw' },
+    '&:has([data-decision=think])': { minH: 'min(68vw, 180px)', maxH: '139vw' },
     _compact: {
       '--eval-bar-width': '20px',
       '--camera-space': 'calc(40px + {spacing.5})',
@@ -116,6 +116,27 @@ export const BoardScene = styled('div', {
       borderRadius: '0',
       boxShadow: 'none',
       '.app-shell[data-drawer-open] &': { py: '0', '&:has([role=timer])': { pt: 'var(--band)' } },
+    },
+  },
+})
+
+export const BoardCorner = styled('div', {
+  base: {
+    display: 'contents',
+    '&[data-caption]:has(.app-camera-buttons)': {
+      position: 'absolute',
+      top: 'max({spacing.2}, env(safe-area-inset-top))',
+      right: 'max({spacing.2}, env(safe-area-inset-right))',
+      maxW: 'calc(100% - {spacing.4})',
+      zIndex: 'hud',
+      display: 'flex',
+      flexWrap: 'wrap-reverse',
+      justifyContent: 'flex-end',
+      alignItems: 'flex-start',
+      gap: '2',
+      pointerEvents: 'none',
+      '& > [aria-hidden]': { position: 'static', maxW: '100%' },
+      '& > .app-camera-buttons': { position: 'static', pointerEvents: 'auto', flexShrink: '0' },
     },
   },
 })

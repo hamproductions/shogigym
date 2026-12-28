@@ -106,7 +106,7 @@ export function PathHome({ library, level, onStudy, onSetup, onPage, onStage, on
             const pages = STRATEGY_PAGES.filter((page) => page.wing === id)
             return (
               <styled.details key={id} name="strategies" borderBottom="1px solid {colors.border}">
-                <styled.summary minH="11" py="2.5" cursor="pointer" fontWeight="bold">
+                <styled.summary aria-label={t('path.strategyGroup', { name, count: pages.length })} minH="11" py="2.5" cursor="pointer" fontWeight="bold">
                   {name}
                   <styled.span ml="2" color="fg.muted" fontSize="sm" fontWeight="regular">
                     {pages.length}

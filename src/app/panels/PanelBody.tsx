@@ -349,9 +349,12 @@ export function PanelBody({ panel, tab, model, lessonHelp, overlays = true }: Pa
   const viewer = mode === 'spar' || (mode === 'analyze' && model.analyze.sideKnown && model.analyze.mine) ? userSide : undefined
   const line = mode === 'analyze' && tab === 'report' ? model.flow.line : { game, sfens, ply: cursor, show: setCursor }
   const { castle } = useLearnView()
-  const guide = overlays && level === 'new' && selection && !model.flow.busy && !(mode === 'lesson' && (course || castle)) && (
+  const guide = overlays && !session.study.simple && level === 'new' && selection && !model.flow.busy && !(mode === 'lesson' && (course || castle)) && (
     <PieceGuide sfen={sfen} from={selection.from} color={selection.color} />
   )
+  const region = session.study.simple
+    ? { id: panel.id, role: 'region', tabIndex: 0, 'aria-label': t(mode === 'lesson' ? 'app.lesson' : 'today.review') }
+    : panel
   const key = `${mode}|${course?.id ?? ''}|${lesson.lessonMode}|${tab}|${tsume.tsume?.problem.id ?? ''}|${drill.drill?.index ?? ''}`
   const report = (
     <GameReport
@@ -392,7 +395,7 @@ export function PanelBody({ panel, tab, model, lessonHelp, overlays = true }: Pa
             />
           </PinnedGraph>
         )}
-      <PanelContent {...panel} className="app-panel-body" key={key}>
+      <PanelContent {...region} className="app-panel-body" key={key}>
         {tab === 'coach' && otherGames}
         {tab === 'engine' && mode === 'analyze' && model.analyze.ownRules && <Muted>{t('myGames.ownRules.text')}</Muted>}
         {tab === 'engine' && !(mode === 'analyze' && model.analyze.ownRules) && (

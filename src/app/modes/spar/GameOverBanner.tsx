@@ -86,6 +86,17 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
       css={{
         '&[data-won]': { top: 'auto', bottom: '2', transform: 'translateX(-50%)' },
         '&[data-lost]': { top: '2', transform: 'translateX(-50%)' },
+        '.app-board-wrap:has([data-decision=result]) > &': {
+          position: 'relative',
+          inset: 'auto',
+          transform: 'none',
+          alignSelf: 'center',
+          flex: 'none',
+          m: '2',
+          maxW: 'min(440px, 44vw)',
+          _compact: { maxW: 'min(36rem, calc(100% - 16px))', maxH: '52dvh', mt: '0' },
+          '@media (max-height: 700px)': { py: '2', gap: '1' },
+        },
         '&[data-fresh]': { animation: 'app-end-card 200ms 700ms ease-out backwards', _motionReduce: { animation: 'none' } },
       }}
       _compact={{ px: '4', py: '4', '@media (max-height: 700px)': { py: '2.5', gap: '1.5' } }}

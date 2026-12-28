@@ -49,7 +49,7 @@ import { usePromotionFaces } from '@/app/hooks/useBakedPieces'
 import { cx } from '@/app/ui/cx'
 import { css } from 'styled-system/css'
 import { styled } from 'styled-system/jsx'
-import { BoardBox, BoardScene, BoardWrap, peek } from './stage.styles'
+import { BoardBox, BoardCorner, BoardScene, BoardWrap, peek } from './stage.styles'
 import { loadBoard3D, preloadBoard, showsStandIn, solid, useEnginePreload, usePieceAssetsKey } from './boardAssets'
 import { BoardKeys, KeyCaption } from '@/features/board-keys/BoardKeys'
 import { useBoardKeys } from '@/features/board-keys/useBoardKeys'
@@ -64,6 +64,7 @@ const afterHint = css({ '[data-hint] ~ &': { display: 'none' } })
 
 type BoardStageProps = {
   quiet: boolean
+  keysBelow: boolean
   hideCoordinates?: boolean
   toss: Toss | null
   tossEnd: ReturnType<typeof useTossEnd>
@@ -92,6 +93,7 @@ type BoardStageProps = {
 export function BoardStage({
   view,
   quiet,
+  keysBelow,
   hideCoordinates = false,
   decor,
   input,
@@ -155,6 +157,7 @@ export function BoardStage({
     userTurn,
     toMove,
     sourceMarks,
+    study,
     preview,
   } = useSession()
   const firstPosition = sfen === InitialPositionSFEN.STANDARD
@@ -306,12 +309,12 @@ export function BoardStage({
     )
   }
   const named = (place: 'top' | 'bottom') =>
-    !quiet && !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
+    !quiet && !study.simple && !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
   const sparEnded = mode === 'spar' && (spar.resigned || !!spar.aiEnded || !!spar.flagged || !!spar.repeated)
   const atResult = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview
   return (
     <BoardWrap className="app-board-wrap" data-eval={evalRate !== null || evalSlot || undefined} data-seated={seated || undefined}>
-      <BoardScene className="app-board-scene" data-decision={quiet || undefined}>
+      <BoardScene className="app-board-scene" data-decision={quiet ? (atResult ? 'result' : 'think') : undefined}>
         {evalRate !== null ? <EvalBar rate={evalRate} flipped={flipped} /> : evalSlot && <EvalSlot />}
         {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady && !standIn && !stillShown)) && <BoardLoading />}
         <BoardBox>
@@ -372,8 +375,10 @@ export function BoardStage({
           {hydrated && standIn && <BoardFlat {...board} standIn tilted={false} onZones={onZones} onMoveLanded={onMoveLanded} onReady={setStandInShown} />}
           {!furigoma && <BoardKeys keys={keys} note={quiet ? null : decor.note} />}
         </BoardBox>
-        <KeyCaption keys={keys} />
-        {!quiet && <CameraButtons view={view} />}
+        <BoardCorner data-caption={(!keysBelow && keys.low) || undefined}>
+          {!keysBelow && <KeyCaption keys={keys} />}
+          {!quiet && !study.simple && <CameraButtons view={view} />}
+        </BoardCorner>
         {seated ? (
           <PlateRow className="app-plate-row">
             {named('top')}
@@ -404,7 +409,7 @@ export function BoardStage({
           }}
         >
           {!quiet && hints}
-          {!quiet && decor.note && dismissedNote !== decor.note && (
+          {!quiet && decor.note && dismissedNote !== decor.note && !(decor.movementTip && (study.simple || study.expanded)) && (
             <div className={cx(peek({ placement: 'caption', lessonPiece: !!lessonPiece }), afterHint)} data-hint-above={hintAbove || undefined}>
               <Marks>{decor.note}</Marks>
             </div>
@@ -413,6 +418,7 @@ export function BoardStage({
         </styled.div>
         {corner}
       </BoardScene>
+      {keysBelow && <KeyCaption keys={keys} inline />}
       {mode === 'lesson' && sourceMarks?.illustration && sourceMarks.at === sfen.split(' ')[0] && (
         <styled.div
           position="absolute"
@@ -445,7 +451,7 @@ export function BoardStage({
       {banners}
       <HintPlace className="app-hint-place">{stripHint}</HintPlace>
       {!quiet && mode === 'spar' && spar.assist && !task && <CoachSpace>{rivalGame && <JobLine game={rivalGame} />}</CoachSpace>}
-      {!quiet && task && <PhoneTask task={task} />}
+      {!quiet && !study.simple && task && <PhoneTask task={task} />}
       {atResult && spar.endHidden !== sfen && <GameOverBanner spar={spar} flatView={view.flatView} />}
       {!atResult && announce && <AnnounceBadge key={announce.key} announce={announce} />}
 

@@ -14,6 +14,7 @@ import { LearnTabs } from '@/app/modes/lesson/LearnTabs'
 import { useLearnView } from '@/app/modes/lesson/learnView'
 import { Icon } from '@/app/icons'
 import { TurnNote } from '@/app/modes/spar/TurnNote'
+import { StudyButtons } from '@/app/shell/StudyTools'
 import { NavFooter } from './NavFooter'
 import { PanelBody, type PanelModel } from './PanelBody'
 import { HeaderButton, PanelHeader, TabLabel, floatingTabs, panelTabs } from './panels.styles'
@@ -69,6 +70,9 @@ const PanelAside = styled('aside', {
     _compact: {
       '.app-shell[data-room] > &': { m: '0' },
       '.app-shell[data-library][data-drawer-open]:not([data-fs]) > &': { maxW: 'none', border: '0', borderRadius: '0', boxShadow: 'none' },
+      '.app-shell[data-study] > &': { maxH: '46dvh' },
+      '.app-shell[data-study="drill"] > &': { h: 'calc(14.5rem + env(safe-area-inset-bottom))' },
+      '.app-shell[data-study="lesson"] > &': { h: 'calc(18rem + env(safe-area-inset-bottom))' },
       gridRow: '2',
       borderLeft: '0',
       borderTop: '1px solid {colors.border}',
@@ -142,7 +146,7 @@ const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
 
 export function SidePanels({ games, head, lessonHelp, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
   const { t } = useTranslation()
-  const { mode, game, course, preview } = useSession()
+  const { mode, game, course, preview, study } = useSession()
   const ownRules = mode === 'spar' && model.spar.ownRules
   const reportable = isGameMode(mode) && game.moves.length > 0 && !ownRules
   const engineless = ownRules || (mode === 'analyze' && model.analyze.ownRules) || !!course?.noEngine
@@ -182,64 +186,68 @@ export function SidePanels({ games, head, lessonHelp, notice, dock, layout, tab,
       <SidePanel
         layout={layout}
         sheetOpen={sheetOpen}
+        fixed={study.simple}
         header={
           <>
             {head}
             {dock}
-            <PanelHeader>
-              {library ? (
-                <LearnTabs panelId={panel.id} value={learn.tab} labelClass={labelClass} />
-              ) : (
-                <Tabs
-                  panelId={panel.id}
-                  className={panelTabs}
-                  flex="1"
-                  minW="0"
-                  items={TABS.filter((id) =>
-                    coachOnly(mode, picking, model.spoilerFree)
-                      ? id === 'coach'
-                      : !(id === 'engine' && engineless) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
-                  ).map((id) => ({
-                    id,
-                    label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
-                  }))}
-                  value={rightTab}
-                  onChange={setTab}
-                />
-              )}
-              {compact && mode === 'spar' && <TurnNote words={model.spar.turnWords()} />}
-              {!layout.browsing && !compact && (!layout.panelSide || layout.floatingAvailable) && (
-                <HeaderButton
-                  variant="icon"
-                  className="app-panel-dock"
-                  onClick={layout.togglePanelSide}
-                  title={t(layout.panelSide ? 'app.floatPanel' : 'app.dockPanelSide')}
-                  aria-label={t(layout.panelSide ? 'app.floatPanel' : 'app.dockPanelSide')}
-                >
-                  <Icon name={layout.panelSide ? 'floating' : 'panel'} />
-                </HeaderButton>
-              )}
-              {!layout.browsing && !compact && (
-                <HeaderButton
-                  variant="icon"
-                  alignSelf="center"
-                  onClick={() => setPanel({ hidden: true })}
-                  title={t('app.closeThePanelP')}
-                  aria-label={t('app.closeThePanel')}
-                >
-                  <Icon name="close" />
-                </HeaderButton>
-              )}
-            </PanelHeader>
+            {!study.simple && (
+              <PanelHeader>
+                {library ? (
+                  <LearnTabs panelId={panel.id} value={learn.tab} labelClass={labelClass} />
+                ) : (
+                  <Tabs
+                    panelId={panel.id}
+                    className={panelTabs}
+                    flex="1"
+                    minW="0"
+                    items={TABS.filter((id) =>
+                      coachOnly(mode, picking, model.spoilerFree)
+                        ? id === 'coach'
+                        : !(id === 'engine' && engineless) && !(twoPanels && id === 'moves') && (id !== 'report' || reportable),
+                    ).map((id) => ({
+                      id,
+                      label: <TabLabel className={labelClass}>{t(`tabs.${id}`)}</TabLabel>,
+                    }))}
+                    value={rightTab}
+                    onChange={setTab}
+                  />
+                )}
+                {compact && mode === 'spar' && <TurnNote words={model.spar.turnWords()} />}
+                {!layout.browsing && !compact && (!layout.panelSide || layout.floatingAvailable) && (
+                  <HeaderButton
+                    variant="icon"
+                    className="app-panel-dock"
+                    onClick={layout.togglePanelSide}
+                    title={t(layout.panelSide ? 'app.floatPanel' : 'app.dockPanelSide')}
+                    aria-label={t(layout.panelSide ? 'app.floatPanel' : 'app.dockPanelSide')}
+                  >
+                    <Icon name={layout.panelSide ? 'floating' : 'panel'} />
+                  </HeaderButton>
+                )}
+                {!layout.browsing && !compact && (
+                  <HeaderButton
+                    variant="icon"
+                    alignSelf="center"
+                    onClick={() => setPanel({ hidden: true })}
+                    title={t('app.closeThePanelP')}
+                    aria-label={t('app.closeThePanel')}
+                  >
+                    <Icon name="close" />
+                  </HeaderButton>
+                )}
+              </PanelHeader>
+            )}
             {rightTab !== 'report' && <ReviewStatus model={model} />}
           </>
         }
         footer={
           <>
             {notice}
-            {!picking && mode !== 'tsume' && !guided && (!compact || rightTab === 'moves') && (
+            {!study.simple && !picking && mode !== 'tsume' && !guided && (!compact || rightTab === 'moves') && (
               <NavFooter canAutoplay={canAutoplay} watch={model.watch} lesson={model.lesson} />
             )}
+            <StudyButtons study={study} onBack={model.lesson.leave} />
           </>
         }
       >
@@ -285,12 +293,14 @@ export function SidePanel({
   header,
   children,
   footer,
+  fixed = false,
 }: {
   layout: Layout
   sheetOpen: boolean
   header: ReactNode
   children: ReactNode
   footer?: ReactNode
+  fixed?: boolean
 }) {
   const { t } = useTranslation()
   const { compact, zoned, panelPrefsHidden, panelWidth, setPanel } = layout
@@ -349,7 +359,7 @@ export function SidePanel({
           layout.setSheetOpen(true)
       }}
     >
-      {!layout.browsing && layout.panelSide && (
+      {!fixed && !layout.browsing && layout.panelSide && (
         <styled.div
           className="app-panel-resize"
           position="absolute"
@@ -377,7 +387,7 @@ export function SidePanel({
           onPointerMove={resize}
         />
       )}
-      {!layout.browsing && (
+      {!fixed && !layout.browsing && (
         <styled.button
           display="none"
           _compact={{

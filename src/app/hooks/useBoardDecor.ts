@@ -117,6 +117,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
       peekTargets: [],
       peekFrom: null,
       note: null,
+      movementTip: null,
       castles: [],
       nameless: true,
       stamp: null,
@@ -187,6 +188,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   const peekPiece = peekSquare ? position.board.at(peekSquare) : null
   const heldSquare = mode === 'lesson' && course && !session.trial && userTurn && selection?.from instanceof Square ? selection.from : null
   const held = level === 'new' && !peekSquare && heldSquare ? position.board.at(heldSquare) : null
+  const canMove = held && heldSquare && legalTargets(position, heldSquare).length > 0
   const peekNote =
     peekSquare && peekPiece
       ? level === 'new'
@@ -197,7 +199,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
             count: peekTargets.length,
           })
       : held
-        ? lookUp(t, i18n.language, held, !legalTargets(position, heldSquare!).length)
+        ? lookUp(t, i18n.language, held, !canMove)
         : enemyKing
           ? peekTargets.length
             ? t('app.kingEscapes', { side: sideMark(enemyColor), count: peekTargets.length })
@@ -252,6 +254,7 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
     peekTargets,
     peekFrom: peekSquare ?? enemyKing,
     note,
+    movementTip: canMove && note === peekNote ? note : null,
     castles: reading?.castles ?? castles,
     nameless,
     stamp,

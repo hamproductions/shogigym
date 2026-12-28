@@ -80,7 +80,11 @@ export function useLayout({ mode, needsPicking, welcome, browsing = false }: Lay
     if (drawer) scrollPanelTop()
   }, [drawer])
 
-  const panelHidden = !browsing && (compact ? !drawer : panelPrefs.hidden)
+  const [revealedIn, setRevealedIn] = useState<LayoutOptions['mode'] | null>(null)
+  if (revealedIn && revealedIn !== mode) setRevealedIn(null)
+  if (mode === 'lesson' && browsing && panelPrefs.hidden && revealedIn !== mode) setRevealedIn(mode)
+  const panelPrefsHidden = panelPrefs.hidden && revealedIn !== mode
+  const panelHidden = !browsing && (compact ? !drawer : panelPrefsHidden)
   const floatingAvailable =
     !compact &&
     !!zones &&
@@ -88,15 +92,20 @@ export function useLayout({ mode, needsPicking, welcome, browsing = false }: Lay
     (!needsPicking || (zones.over.width >= 320 && zones.over.height >= Math.max(520, viewport.h * 0.75)))
   const panelSide = !compact && (!!panelPrefs.side || (panelPrefs.side === undefined && (mode === 'analyze' || mode === 'lesson')) || !floatingAvailable)
   const zoned = !browsing && !compact && !panelSide
-  const twoPanels = zoned && !panelPrefs.hidden && !!zones && mode !== 'tsume'
+  const twoPanels = zoned && !panelPrefsHidden && !!zones && mode !== 'tsume'
 
   const compactRef = useLatest(compact)
   const panelHiddenRef = useLatest(panelHidden)
   const panelPrefsRef = useLatest(panelPrefs)
   const sheetHRef = useLatest(sheetH)
 
+  const revealPanel = (target = mode) => {
+    if (compactRef.current) setDrawer(true)
+    else setRevealedIn(target)
+  }
   const setPanel = (patch: Partial<PanelPrefs>) => {
     if (compactRef.current && patch.hidden !== undefined) return setDrawer(!patch.hidden)
+    if (patch.hidden !== undefined) setRevealedIn(null)
     const next = { ...panelPrefsRef.current, ...patch }
     panelPrefsRef.current = next
     setPanelPrefs(next)
@@ -137,9 +146,10 @@ export function useLayout({ mode, needsPicking, welcome, browsing = false }: Lay
     floatingZones: floatingAvailable ? zones : null,
     viewport,
     togglePanelSide: () => setPanel({ side: !panelSide }),
-    panelPrefsHidden: panelPrefs.hidden,
+    panelPrefsHidden,
     panelHidden,
     setPanel,
+    revealPanel,
     togglePanel,
     zoned,
     twoPanels,

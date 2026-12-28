@@ -67,7 +67,7 @@ export function LessonPane({ onPlayOut, ...pane }: LessonPaneProps) {
 
 function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply, lastNote, onBack, learn }: Omit<LessonPaneProps, 'onPlayOut'>) {
   const { t } = useTranslation()
-  const { course, game, liveSfen: sfen, userSide, lastMove, prevSfen, preview, atEnd, flipped } = useSession()
+  const { study, course, game, liveSfen: sfen, userSide, lastMove, prevSfen, preview, atEnd, flipped } = useSession()
   const { lessonMode, score, justRight, checking, progress, done, asking, example, offBook, good, showAnswer } = lesson
   useCourseVersion()
   const { finishedNow } = lesson
@@ -100,7 +100,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
     )
   return (
     <NarrowColumn>
-      {setup?.path && lessonMode === 'quiz' && (
+      {!study.simple && setup?.path && lessonMode === 'quiz' && (
         <styled.h3 m="0 0 {spacing.2}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={{ order: '-3' }}>
           {lesson.visibleTitle(chapterTitle, t('app.lesson'))}
         </styled.h3>
@@ -110,14 +110,14 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
           {t('learn.revisedLine')}
         </Muted>
       )}
-      {series && <SeriesNav series={series} lessonMode={lessonMode} />}
-      {lessonMode === 'study' && <PositionJump course={course} lesson={lesson} />}
-      {lesson.skipSetup && !mistake && (
+      {!study.simple && series && <SeriesNav series={series} lessonMode={lessonMode} />}
+      {!study.simple && lessonMode === 'study' && <PositionJump course={course} lesson={lesson} />}
+      {!study.simple && lesson.skipSetup && !mistake && (
         <Button minH="11" mb="2" onClick={lesson.skipSetup} _narrow={{ order: '-2' }}>
           {i18n.language === 'ja' ? '最初の問題まで進む' : 'Skip to the first question'}
         </Button>
       )}
-      {progress && progress.total > 0 && (
+      {!study.simple && progress && progress.total > 0 && (
         <styled.span color="fg.muted" fontSize="xs" fontWeight="bold">
           {progress.questions
             ? i18n.language === 'ja'
@@ -126,7 +126,7 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
             : t(setup?.path ? 'lesson.yourMoves' : 'learn.lineMoves', { value: progress.done, total: progress.total })}
         </styled.span>
       )}
-      {lessonMode === 'quiz' && (
+      {!study.simple && lessonMode === 'quiz' && (
         <styled.p
           display="flex"
           gap="3"
@@ -276,26 +276,28 @@ function LessonBody({ lesson, mistake, mistakePreview, level, reply, onPlayReply
           <SquareText text={lessonText(course.root.comment, course.root.commentEn, i18n.language, course) ?? ''} />
         </styled.p>
       )}
-      <styled.button
-        display="block"
-        w="100%"
-        mt="3"
-        p="{spacing.2.5} {spacing.3}"
-        border="1px dashed {colors.border.strong}"
-        borderRadius="lg"
-        textAlign="left"
-        fontWeight="bold"
-        fontSize="sm"
-        transition="background {durations.fast}"
-        _hover={{ bg: 'surface.2' }}
-        onClick={lesson.explore}
-      >
-        {t('lesson.tryYourOwnMovesFrom')}
-        <styled.span display="block" fontWeight="regular" fontSize="xs" color="fg.muted">
-          {t('lesson.opensThisPositionInAnalyze')}
-        </styled.span>
-      </styled.button>
-      {course.source && (
+      {!study.simple && (
+        <styled.button
+          display="block"
+          w="100%"
+          mt="3"
+          p="{spacing.2.5} {spacing.3}"
+          border="1px dashed {colors.border.strong}"
+          borderRadius="lg"
+          textAlign="left"
+          fontWeight="bold"
+          fontSize="sm"
+          transition="background {durations.fast}"
+          _hover={{ bg: 'surface.2' }}
+          onClick={lesson.explore}
+        >
+          {t('lesson.tryYourOwnMovesFrom')}
+          <styled.span display="block" fontWeight="regular" fontSize="xs" color="fg.muted">
+            {t('lesson.opensThisPositionInAnalyze')}
+          </styled.span>
+        </styled.button>
+      )}
+      {!study.simple && course.source && (
         <styled.details mt="4" color="fg.muted" fontSize="xs">
           <styled.summary cursor="pointer">{t('lesson.source')}</styled.summary>
           <styled.p m="{spacing.1.5} 0 0">{course.source}</styled.p>

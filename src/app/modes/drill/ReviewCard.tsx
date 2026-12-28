@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Square } from 'tsshogi'
 import type { TFunction } from 'i18next'
 import { Flex, styled, Wrap } from 'styled-system/jsx'
+import { useSession } from '@/app/hooks/session'
 import { SquareText } from '@/app/modes/lesson/SquareText'
 import { readsNotation } from '@/app/modes/lesson/guide/notation'
 import { ShownMistake } from '@/app/modes/lesson/guide/ShownMistake'
@@ -51,6 +52,8 @@ function Found({ taps }: { taps: TapCard }) {
 
 function Source({ drill, item }: { drill: DrillState; item: ReviewItem }) {
   const { t, i18n } = useTranslation()
+  const { study } = useSession()
+  if (study.simple) return null
   const ja = i18n.language === 'ja'
   const course = 'course' in item && item.course
   const setup = course && setupOf(course)

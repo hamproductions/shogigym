@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { InitialPositionSFEN } from 'tsshogi'
 import { myGames } from '@/app/games'
 import type { Tab } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
+import type { Load } from './useModeSwitch'
 
-export function useGameList({ mode, game, tree, preview }: BoardSession, tab: Tab) {
+export function useGameList({ mode, game, tree, preview }: BoardSession, tab: Tab, load: Load) {
   const [exploring, setExploring] = useState(false)
   const blank = mode === 'analyze' && game.start === InitialPositionSFEN.STANDARD && !game.moves.length && !tree.children.length
   if (exploring && !blank) setExploring(false)
+  const loadPosition = useCallback<Load>(
+    (start, side, next, course) => {
+      if (next === 'analyze') setExploring(true)
+      load(start, side, next, course)
+    },
+    [load],
+  )
   return {
+    loadPosition,
     open: blank && !preview && !exploring && tab === 'coach',
     exploring: blank && exploring,
     explore: () => setExploring(true),

@@ -43,15 +43,16 @@ export function BoardKeys({ keys, note }: { keys: Keys; note: string | null }) {
   )
 }
 
-/** Stands in the half of the board where the chosen square is not. */
-export function KeyCaption({ keys }: { keys: Keys }) {
+export function KeyCaption({ keys, inline = false }: { keys: Keys; inline?: boolean }) {
   const { t } = useTranslation()
   const { seen, action } = keys.words
   if (!keys.pointer) return null
   return (
     <styled.div
       aria-hidden="true"
-      position="absolute"
+      position={inline ? 'static' : 'absolute'}
+      alignSelf={inline ? 'center' : undefined}
+      flexShrink="0"
       top={keys.low ? '2' : 'auto'}
       bottom={keys.low ? 'auto' : '2'}
       right="2"

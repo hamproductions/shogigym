@@ -45,7 +45,8 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
   const { t, i18n } = useTranslation()
   const ja = i18n.language === 'ja'
   const brief = useFinish().level === 'new'
-  const { game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, lastMove, prevSfen } = useSession()
+  const { study, game, cursor, setGame, setCursor, setSelection, setPromotion, play, liveSfen, lastMove, prevSfen } = useSession()
+  const showDetails = !study.simple && (!brief || study.expanded)
   const setup = setupOf(course)
   const key = setup?.id ?? course.id
   const chapters = useMemo(() => (setup ? coursesOf(setup.courseIds) : [course]), [setup, course])
@@ -212,8 +213,8 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
 
   const page = (
     <>
-      {!brief && setupLine}
-      {parts > 1 && !brief && (
+      {showDetails && setupLine}
+      {parts > 1 && showDetails && (
         <styled.p m="0 0 {spacing.2}" fontSize="xs" color="fg.muted">
           {t('guide.part', { at: readingIndex + 1, total: parts })}
         </styled.p>
@@ -240,13 +241,13 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
             key={task.id}
             run={task}
             rule={shownText && <SquareText text={shownText} context={lesson.annotationText} />}
-            onBack={task.blocking && !atStart ? back : undefined}
+            onBack={!study.simple && task.blocking && !atStart ? back : undefined}
           />
         )}
       </Grid>
 
-      {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={atStart ? undefined : back} />}
-      {!chapterEnd && aside >= 0 && aside !== nextIndex && !task.blocking && (here?.variation || (!lesson.question && readingComplete)) && (
+      {lesson.question && <QuestionCard lesson={lesson} mistake={mistake} onBack={study.simple || atStart ? undefined : back} />}
+      {!study.simple && !chapterEnd && aside >= 0 && aside !== nextIndex && !task.blocking && (here?.variation || (!lesson.question && readingComplete)) && (
         <Button
           variant="ghost"
           minH="11"
@@ -259,7 +260,7 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
           {t(here?.variation ? 'guide.backToMain' : 'guide.otherLine')}
         </Button>
       )}
-      {chapterEnd && (
+      {!study.simple && chapterEnd && (
         <Box ref={finishCard} mt="5" scrollMarginTop="5">
           <GuideReview
             course={course}
@@ -277,37 +278,41 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
           />
         </Box>
       )}
-      {!brief && references}
+      {showDetails && references}
     </>
   )
 
   return (
     <Flex direction="column" gap="2" minW="0">
-      <GuideHeader
-        ja={ja}
-        script={script}
-        at={index}
-        chapters={chapters}
-        chapter={chapter}
-        ply={cursor}
-        below={!!shown || !!lesson.question || task.open || (strategy && chapterEnd)}
-        complete={chapterEnd}
-        plain={firstSteps}
-        onBack={series?.back ?? lesson.leave}
-        onJump={(at) => {
-          setVisit(null)
-          setHold(true)
-          lesson.setReadingIndex(0)
-          go(at)
-        }}
-      />
+      {!study.simple && (
+        <GuideHeader
+          ja={ja}
+          script={script}
+          at={index}
+          chapters={chapters}
+          chapter={chapter}
+          ply={cursor}
+          below={!!shown || !!lesson.question || task.open || (strategy && chapterEnd)}
+          complete={chapterEnd}
+          plain={firstSteps}
+          onBack={series?.back ?? lesson.leave}
+          onJump={(at) => {
+            setVisit(null)
+            setHold(true)
+            lesson.setReadingIndex(0)
+            go(at)
+          }}
+        />
+      )}
       <Box flex="1 0 auto">
-        <styled.h2 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={task.open ? { display: 'none' } : undefined}>
-          {lesson.visibleTitle(chapterName, ja ? `第${chapter + 1}章` : `Chapter ${chapter + 1}`)}
-        </styled.h2>
+        {!study.simple && (
+          <styled.h2 m="0 0 {spacing.3}" fontFamily="mincho" fontSize="lg" lineHeight="snug" _narrow={task.open ? { display: 'none' } : undefined}>
+            {lesson.visibleTitle(chapterName, ja ? `第${chapter + 1}章` : `Chapter ${chapter + 1}`)}
+          </styled.h2>
+        )}
         {shown ? <ShownMistake course={course} node={lesson.node} mistake={shown} onBack={onRetry} /> : page}
       </Box>
-      {!shown && !lesson.question && !task.blocking && (
+      {(!study.simple || !task.open) && !shown && !lesson.question && !task.blocking && (
         <GuideNav
           hint={hint}
           label={nextLabel}
@@ -318,10 +323,10 @@ export function LessonGuide({ course, lesson, series, mistake, shown, onRetry }:
           onBack={back}
           onNext={end ? finish : forward}
         >
-          {!brief && oneMove}
+          {showDetails && oneMove}
         </GuideNav>
       )}
-      {!shown && brief && (setupLine || oneMove || references) && (
+      {!study.simple && !study.expanded && !shown && brief && (setupLine || oneMove || references) && (
         <GuideOptions>
           {setupLine}
           {oneMove}

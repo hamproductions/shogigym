@@ -37,6 +37,7 @@ import { useSheetLinks } from '@/app/hooks/useSheetLinks'
 import { useTraining } from '@/app/modes/today/useTraining'
 import { useTsume } from '@/app/modes/tsume/useTsume'
 import { useMateRound, useMateRoundCall } from '@/features/is-it-mate/useMateRound'
+import { useStudyTools } from './useStudyTools'
 import type { Confirm, Tab } from '@/app/types'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 
@@ -75,13 +76,13 @@ export function useModes({
   useStartedByMove(levels, game.moves.length)
   const view = useView(mode)
   const slots = useModeSlots()
-  const { load } = slots
+  const gameList = useGameList(session, tab, slots.load)
+  const load = gameList.loadPosition
   const mistakes = useMistake(session, setTab)
   const coach = useMoveReview(session)
   const watch = useWatch(session, load, !!coach.review, pendingFurigoma)
   const evaluation = useEvaluation(session, tab)
   const drill = useDrill(session, { mistakes, setTab, setNudge })
-  const gameList = useGameList(session, tab)
   const layout = useLayout({
     mode,
     needsPicking: gameList.open || (mode === 'lesson' && !course) || (mode === 'drill' && !drill.item),
@@ -100,7 +101,7 @@ export function useModes({
     analysisSnapshot: () => slots.stashed('analyze'),
     onSaveError: () => setNudge(t('games.couldNotSaveBrowserStorage')),
     onOpen: () => {
-      layout.setPanel({ hidden: false })
+      layout.revealPanel('analyze')
       requestAnimationFrame(() => scrollPanelTop())
     },
   })
@@ -225,8 +226,16 @@ export function useModes({
     training.end()
     openLearn('lessons')
     openLibrary(page ? `strategy:${page.id}` : null)
-    if (layout.panelHidden) layout.setPanel({ hidden: false })
+    if (layout.panelHidden) layout.revealPanel('lesson')
     enterMode('lesson', undefined, lesson.leave)
+  })
+  const focus = useStudyTools({
+    session,
+    layout,
+    lesson,
+    drill,
+    reviewing: training.active === 'review',
+    enabled: tab === 'coach' && !view.hideUi && !cameraOpen && !levels.welcome && !mistakes.previewing,
   })
   const { arrived, skippable } = useArrived(
     restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
@@ -245,7 +254,7 @@ export function useModes({
     evaluation,
     drill,
     gameList,
-    layout,
+    layout: focus.layout,
     lesson,
     tsume,
     tesuji,
@@ -254,7 +263,7 @@ export function useModes({
     analyze,
     spar,
     opponent,
-    board,
+    board: { ...board, study: focus.study },
     insights,
     reviewFlow,
     rating,

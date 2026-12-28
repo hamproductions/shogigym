@@ -17,6 +17,7 @@ type AppBarProps = {
   instruction: string
   trouble: Trouble | null
   choosing: boolean
+  coachTab: boolean
   evalRate: number | null
   evalBar: boolean
   evalBlank: boolean
@@ -33,6 +34,7 @@ export function AppBar({
   instruction,
   trouble,
   choosing,
+  coachTab,
   evalRate,
   evalBar,
   evalBlank,
@@ -44,6 +46,8 @@ export function AppBar({
   const { mode, course, game, userSide } = session
   const { layout, lesson, drill, tsume, tesuji, recall, mateRound, spar, watch, training, enterMode, load } = modes
   const { setShowTrends, setShowImport } = windows
+  const nextInPanel = training.active === 'review' && mode === 'drill' && !!drill.drill?.items.length && !drill.item && coachTab && !layout.panelHidden
+  const placesOpen = modes.board.study.expanded && modes.board.study.review
   const startOver = () =>
     game.moves.length > 0
       ? setConfirm({
@@ -59,13 +63,13 @@ export function AppBar({
         enterMode(next)
       }}
       onLessonBack={mode === 'lesson' && course ? lesson.leave : undefined}
-      onPlaces={mode !== 'lesson' && layout.compact && layout.drawer && !choosing ? () => layout.setDrawer(false) : undefined}
+      onPlaces={mode !== 'lesson' && layout.compact && layout.drawer && !choosing && !placesOpen ? () => layout.setDrawer(false) : undefined}
       onTrends={() => setShowTrends(true)}
       training={
         training.active
           ? {
               steps: <TrainingSteps training={training} />,
-              controls: <TrainingControls training={training} onPlay={playAi} onPlayOut={spar.playOut} />,
+              controls: <TrainingControls nextInPanel={nextInPanel} training={training} onPlay={playAi} onPlayOut={spar.playOut} />,
               stepDone: training.done,
               finished: training.finished,
             }

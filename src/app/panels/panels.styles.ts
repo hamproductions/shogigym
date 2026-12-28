@@ -31,6 +31,7 @@ export const PanelContent = styled('div', {
       WebkitOverflowScrolling: 'touch',
       '.app-shell[data-focus]:has(.app-board-wrap > [data-banner]) &': { pb: '14' },
       '.app-shell[data-panel-side] &': { px: '3' },
+      '.app-shell[data-study] &': { flex: '1 1 auto', pb: '2' },
     },
     _short: { p: '3', pt: '2' },
   },

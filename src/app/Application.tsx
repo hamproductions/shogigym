@@ -53,6 +53,7 @@ import { AppWelcome } from '@/app/shell/AppWelcome'
 import { AppWindows } from '@/app/shell/AppWindows'
 import { AppCamera } from '@/app/shell/AppCamera'
 import { AppBar } from '@/app/shell/AppBar'
+import { StudyHelp } from '@/app/shell/StudyTools'
 import { isGameMode, type Confirm, type Tab } from './types'
 
 export function Application({ routeMode, routeMain }: { routeMode?: string; routeMain?: string }) {
@@ -136,6 +137,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const { spoilerFree, candidateMoves, says, thinking, trouble } = useAdvice({ session, modes, pendingFurigoma })
   const resultOpen = mode === 'spar' && !spar.small && spar.over && atEnd && !preview && spar.endHidden !== sfen
   const quietBoard = thinking.open || resultOpen
+  const { simple, expanded, review } = board.study
   const notSaved = useSavingRefused()
   const [notSavedRead, setNotSavedRead] = useState(false)
   const missing = useMissing()
@@ -222,7 +224,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     if (isRandom) toss.begin()
     else say('よろしくお願いします', true)
   }
-  const openReport = isGameMode(mode) && game.moves.length > 0 ? () => (setTab('report'), layout.setPanel({ hidden: false })) : undefined
+  const openReport = isGameMode(mode) && game.moves.length > 0 ? () => (setTab('report'), layout.revealPanel()) : undefined
   const commands = useShellCommands({
     session,
     modes,
@@ -235,6 +237,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     completeFurigoma: tossEnd.finish,
     commit,
     autoplayAllowed,
+    quietBoard,
     openReport,
   })
 
@@ -287,7 +290,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const panelHints = hintsInPanel && !troubleInPanel && !(keyInPanel && controlKey) && (helpCard || !lesson.done) && !hintWaits && hints
   const readingTask = lesson.task.open || lesson.questionOpen || (lesson.done && lesson.readingComplete && !lesson.task.visible)
   const inlineHelp = layout.compact && mode === 'lesson' && tab === 'coach' && helpCard && readingTask
-  const bar = (
+  const bar = !simple && (
     <AppBar
       session={session}
       modes={modes}
@@ -296,6 +299,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       instruction={instruction}
       trouble={trouble}
       choosing={choosing}
+      coachTab={tab === 'coach'}
       evalRate={evalRate}
       evalBar={evalBar}
       evalBlank={evalBlank}
@@ -310,6 +314,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       <AppShell
         className="app-shell"
         data-library={layout.browsing || undefined}
+        data-study={simple ? mode : undefined}
         data-fs={view.hideUi || quietBoard || undefined}
         data-room={three || undefined}
         data-arriving={arriving ? (arrived ? 'switching' : 'initial') : undefined}
@@ -318,9 +323,9 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         data-panel-hidden={(!layout.zoned && layout.panelHidden) || undefined}
         data-drawer-open={(layout.compact && layout.drawer) || undefined}
         data-panel-side={(layout.compact && layout.panelSide) || undefined}
-        data-focus={(layout.compact && layout.drawer && !choosing) || undefined}
+        data-focus={(layout.compact && layout.drawer && !choosing && !simple && !(expanded && review)) || undefined}
         data-choosing={(layout.compact && layout.drawer && choosing) || undefined}
-        data-sheet-set={(!layout.browsing && !quietBoard && !!layout.sheetH) || undefined}
+        data-sheet-set={(!layout.browsing && !simple && !quietBoard && !!layout.sheetH) || undefined}
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         {layout.compact && welcomeCard}
@@ -352,8 +357,11 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           )}
           <BoardStage
             quiet={quietBoard}
+            keysBelow={layout.compact}
             hints={(!keyInPanel && !layout.compact && controlKey) || (!hintsInPanel && !hintInStrip && hints)}
-            stripHint={answerStrip || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)}
+            stripHint={
+              (!simple && answerStrip) || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)
+            }
             stuck={!!trouble}
             corner={
               layout.compact &&
@@ -369,8 +377,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             toss={three ? toss : null}
             tossEnd={tossEnd}
             onMoveLanded={(landed) => (onMoveLanded(landed), session.landed(landed))}
-            evalRate={!quietBoard && evalBar && !evalBlank ? evalRate : null}
-            evalSlot={!quietBoard && (evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi))}
+            evalRate={!quietBoard && !simple && evalBar && !evalBlank ? evalRate : null}
+            evalSlot={!quietBoard && !simple && (evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi))}
             view={view}
             decor={
               mode === 'tsume' || mode === 'tesuji' || mode === 'drill'
@@ -379,7 +387,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             }
             input={input}
             commit={commit}
-            banners={!quietBoard && layout.compact && banners}
+            banners={!quietBoard && !simple && layout.compact && banners}
             spar={spar}
             watch={watch}
             tsume={tsume.tsume}
@@ -401,17 +409,17 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
                 onOpen={() => windows.setShowImport(true)}
                 onTrends={() => setShowTrends(true)}
                 onExplore={() => {
-                  layout.setPanel({ hidden: false })
+                  layout.revealPanel()
                   modes.gameList.explore()
                 }}
               />
             )
           }
           head={barInPanel && !picking ? bar : undefined}
-          lessonHelp={inlineHelp && panelHints}
+          lessonHelp={<StudyHelp movementTip={expanded ? decor.movementTip : null} hints={inlineHelp && panelHints} />}
           notice={
             <>
-              {barInPanel && banners}
+              {barInPanel && !simple && banners}
               {keyInPanel && controlKey && (
                 <Box px="3" pb="3">
                   {controlKey}
