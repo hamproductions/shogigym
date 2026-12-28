@@ -153,7 +153,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
       ja: '飛車は自分から見て左から四つ目の筋へ。玉は右の美濃囲いへ。相手が攻めてきたら、手薄になった所を探します。',
       en: 'Your rook plays on the fourth file from your left. Your king shelters in Mino on the right. When they attack, look for what they’ve left open.',
     },
-    units: ['shiken-basics', 'shiken-after', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
+    units: ['shiken-basics', 'shiken-after', 'shiken-reply', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
     mains: ['shikenbisha', 'yoryu-shikenbisha'],
   },
   {
