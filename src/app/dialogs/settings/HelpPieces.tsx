@@ -3,7 +3,7 @@ import { styled } from 'styled-system/jsx'
 import { HELP_CODES, plainCodes, withPlain, type HelpCode } from '@/appearance/pieceHelp'
 import { setSettings, useChosenSettings } from '@/appearance/settings'
 import { SegmentedField } from '@/app/ui/Segmented'
-import { Text } from '@/components/ui'
+import { Disclosure } from '@/app/ui/Disclosure'
 import { HelpKoma } from '@/features/piece-help/HelpKoma'
 import { helpName } from '@/features/piece-help/names'
 
@@ -30,10 +30,7 @@ export function HelpPieces() {
   const plain = plainCodes(st)
   const toggle = (code: HelpCode) => setSettings({ plainPieces: withPlain(plain.includes(code) ? plain.filter((other) => other !== code) : [...plain, code]) })
   return (
-    <section>
-      <Text tone="muted" size="sm" mt="3" mx="0" mb="2">
-        {t('menus.linesOn')}
-      </Text>
+    <Disclosure title={t('menus.linesOn')} value={`${HELP_CODES.length - plain.length} / ${HELP_CODES.length}`}>
       <styled.div display="grid" gridTemplateColumns="repeat(auto-fill, minmax(64px, 1fr))" gap="2" mb="2">
         {HELP_CODES.map((code) => (
           <Toggle key={code} type="button" aria-pressed={!plain.includes(code)} onClick={() => toggle(code)}>
@@ -51,6 +48,6 @@ export function HelpPieces() {
         ]}
         onChange={(ask) => setSettings({ moveHelp: ask ? 'on' : 'never' })}
       />
-    </section>
+    </Disclosure>
   )
 }

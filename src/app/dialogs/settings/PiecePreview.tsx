@@ -107,9 +107,9 @@ export function PiecePreview() {
               disabled={!canFlip}
               aria-label={faceText(type, Color.BLACK, st.pieceStyle)}
               aria-pressed={canFlip ? on : undefined}
-              onMouseEnter={() => canFlip && flip(type, true)}
-              onMouseLeave={() => flip(type, false)}
-              onFocus={() => canFlip && flip(type, true)}
+              onPointerEnter={({ pointerType }) => canFlip && pointerType === 'mouse' && flip(type, true)}
+              onPointerLeave={({ pointerType }) => pointerType === 'mouse' && flip(type, false)}
+              onFocus={({ currentTarget }) => canFlip && currentTarget.matches(':focus-visible') && flip(type, true)}
               onBlur={() => flip(type, false)}
               onClick={() => flip(type, !on)}
             >

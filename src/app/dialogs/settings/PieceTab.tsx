@@ -5,9 +5,7 @@ import { PIECE_FACE_PAIRS, PIECE_TYPEFACES, pieceFamily, pieceSetForFace } from 
 import { PIECE_SETS, type PieceSet } from '@/appearance/pieceSets'
 import {
   chosenSettings,
-  PIECE_FINISHES,
   PIECE_FONTS,
-  selectedPieceFinish,
   setSettings,
   useChosenSettings,
   useSettings,
@@ -62,6 +60,7 @@ function PresetOptions() {
   const presets = piecePresets(t)
   return (
     <OptionGroup
+      kind="preset"
       label={t('settings.preset')}
       options={presets.map(({ key, label, patch }) => ({
         key,
@@ -96,6 +95,7 @@ function TypefaceOptions() {
   }
   return (
     <OptionGroup
+      compact
       label={t('settings.typeface')}
       options={PIECE_TYPEFACES.map((key) => ({ key, label: faceLabel(t, key), preview: <GlyphSample set={key} face={st.pieceFont} /> }))}
       value={family}
@@ -104,11 +104,12 @@ function TypefaceOptions() {
   )
 }
 
-function FontOptions() {
+function FontOptions({ compact }: { compact: boolean }) {
   const { t } = useTranslation()
   const st = useChosenSettings()
   return (
     <OptionGroup
+      compact={compact}
       label={t('settings.font')}
       options={FONTS.map((key) => ({ key, label: PIECE_FONTS[key].label, preview: <GlyphSample set="letters" face={key} /> }))}
       value={st.pieceFont}
@@ -129,6 +130,7 @@ function TypeOptions() {
   return (
     <>
       <OptionGroup
+        compact
         label={t('settings.type')}
         options={(twoOnly ? ['two'] : ['one', ...(lettering || paired ? ['two'] : []), 'guide']).map((key) => ({
           key,
@@ -148,6 +150,7 @@ function TypeOptions() {
       />
       {guided(st) && (
         <OptionGroup
+          compact
           label={t('settings.guideStyle')}
           options={GUIDES.map((key) => ({
             key,
@@ -183,13 +186,10 @@ export function PieceTab({ customFace }: { customFace: boolean }) {
           <TypefaceOptions />
         </>
       )}
-      {(lettering || customFace) && <FontOptions />}
+      {(lettering || customFace) && <FontOptions compact={!customFace} />}
       {!customFace && <TypeOptions />}
-      <MaterialOptions />
-      <FinishOptions />
-      <Text tone="muted" size="2xs" mt="0" mb="2">
-        {PIECE_FINISHES[selectedPieceFinish()].hint}
-      </Text>
+      <MaterialOptions compact={!customFace} />
+      <FinishOptions compact={!customFace} />
       {!customFace && PIECE_SETS[st.pieceSet].credit && (
         <Text tone="muted" size="2xs" mt="0" mb="2">
           {PIECE_SETS[st.pieceSet].credit}

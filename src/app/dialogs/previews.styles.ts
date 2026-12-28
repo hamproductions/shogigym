@@ -9,6 +9,7 @@ export const OptionGrid = styled('div', {
   variants: {
     kind: {
       plain: {},
+      preset: { gridTemplateColumns: 'repeat(auto-fit, minmax(min(96px, 100%), 1fr))' },
       typeface: { gridTemplateColumns: 'repeat(auto-fit, minmax(104px, 1fr))' },
       type: { display: 'flex', flexWrap: 'wrap' },
       finish: { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', '@media (max-width: 760px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
@@ -32,6 +33,7 @@ export const OptionButton = styled('button', {
   variants: {
     kind: {
       plain: {},
+      preset: { p: '1.5', alignContent: 'start', overflowWrap: 'anywhere' },
       typeface: { p: '6px', gap: '4px', fontSize: '12px' },
       type: { flex: '0 1 160px', minW: '120px' },
       finish: {},
@@ -55,6 +57,7 @@ export const OptionPreview = styled('span', {
   variants: {
     kind: {
       plain: {},
+      preset: { h: '72px', '--prepared-size': '72px', '--prepared-max': '100%', '& > [data-guide-sample]': { w: '72px', h: '72px' } },
       typeface: { h: '64px', '--prepared-size': '64px', '--prepared-max': '100%', '--glyph-size': '44px' },
       type: { h: '82px' },
       finish: { display: 'flex', flexDirection: 'column', h: '210px' },

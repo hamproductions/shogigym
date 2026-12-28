@@ -11,7 +11,7 @@ export function MySheetTile({ onOpen }: { onOpen: (id: string) => void }) {
   const cards = useMyCards()
   return (
     <PictureButton data-sheet={MINE} h="auto" mt="2" onClick={() => onOpen(MINE)}>
-      <Slots cards={cards} />
+      {cards.length > 0 && <Slots cards={cards} />}
       <CardTitle display="flex" justifyContent="space-between" w="100%">
         {t('mySheet.title')}
         <styled.span color="fg.muted" fontWeight="medium" fontVariantNumeric="tabular-nums">

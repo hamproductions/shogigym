@@ -3,13 +3,14 @@ import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { Icon } from '@/app/icons'
+import { Disclosure } from '@/app/ui/Disclosure'
 import { Muted } from '@/app/panels/panels.styles'
 import { KarutaButton } from '@/features/my-sheet/karuta/KarutaButton'
 import { MySheetTile } from '@/features/my-sheet/MySheetTile'
 import { CoverPicture } from './CoverPicture'
 import { KnownCount } from './KnownCount'
 import { SheetStatus } from './SheetStatus'
-import { BlockTitle, CardText, CardTitle, PictureButton, PictureGrid } from './sheets.styles'
+import { CardText, CardTitle, PictureButton, PictureGrid } from './sheets.styles'
 import { useSheetMarks } from './sheetMarks'
 import { MiniBoard } from './MiniBoard'
 import { useSheetIndex, useText } from './useSheets'
@@ -84,24 +85,22 @@ function BigPicture({ board, anchor, dismiss }: { board: SheetBoard; anchor: HTM
   )
 }
 
-function Shelf({ label, count, folded, open, children }: { label: string; count: number; folded: boolean; open: boolean; children: ReactNode }) {
-  if (!folded)
-    return (
-      <Box>
-        <BlockTitle>{label}</BlockTitle>
-        {children}
-      </Box>
-    )
+function Shelf({ label, count, sample, open, children }: { label: string; count: number; sample?: SheetBoard; open: boolean; children: ReactNode }) {
   return (
-    <styled.details open={open} borderTop="1px solid {colors.border}">
-      <styled.summary minH="11" alignContent="center" cursor="pointer" fontWeight="bold">
-        {label}{' '}
-        <styled.span color="fg.muted" fontSize="sm" fontWeight="medium" fontVariantNumeric="tabular-nums">
-          {count}
-        </styled.span>
-      </styled.summary>
+    <Disclosure
+      title={label}
+      value={count}
+      open={open}
+      picture={
+        sample && (
+          <styled.span display="block" flex="none" w="16" aria-hidden="true">
+            <MiniBoard board={sample} label="" />
+          </styled.span>
+        )
+      }
+    >
       <Box pb="3">{children}</Box>
-    </styled.details>
+    </Disclosure>
   )
 }
 
@@ -150,8 +149,11 @@ export function SheetShelf({ onOpen, folded = false, last }: ShelfProps) {
   const shelf = useRef<HTMLElement>(null)
   const ready = !!entries
   useEffect(() => {
-    if (ready && last) shelf.current?.querySelector(`[data-sheet="${last}"]`)?.scrollIntoView({ block: 'center' })
-  }, [ready, last])
+    if (!ready || !last) return
+    const card = shelf.current?.querySelector<HTMLButtonElement>(`[data-sheet="${CSS.escape(last)}"]`)
+    if (!folded) card?.focus({ preventScroll: true })
+    card?.scrollIntoView({ block: 'center' })
+  }, [ready, last, folded])
   const shelves = entries && [
     { id: 'pinned', label: 'sheets.pinnedGroup', items: pinned.flatMap((id) => entries.find((entry) => entry.id === id) ?? []) },
     ...GROUPS.map((group) => ({ ...group, items: entries.filter((entry) => entry.group === group.id && !pinned.includes(entry.id)) })),
@@ -166,7 +168,13 @@ export function SheetShelf({ onOpen, folded = false, last }: ShelfProps) {
       {shelves
         ?.filter(({ items }) => items.length > 0)
         .map(({ id, label, items }) => (
-          <Shelf key={id} label={t(label)} count={items.length} folded={folded} open={id === 'pinned' || items.some((entry) => entry.id === last)}>
+          <Shelf
+            key={id}
+            label={t(label)}
+            count={items.length}
+            sample={!folded && id !== 'pinned' ? items[0].cover : undefined}
+            open={id === 'pinned' || items.some((entry) => entry.id === last)}
+          >
             <PictureGrid>
               {items.map((entry) => (
                 <Cover key={entry.id} entry={entry} seen={entry.id in seen} known={entry.id in known} onOpen={onOpen} preview={!folded} />

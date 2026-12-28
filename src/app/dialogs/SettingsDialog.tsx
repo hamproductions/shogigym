@@ -50,8 +50,16 @@ export function SettingsDialog({
       p="0"
       overflow="hidden"
       _tight={{ maxH: '100%' }}
-      css={{ '&:has([data-finish-options])': { w: 'min(1080px, 100%)' } }}
-      positionerClassName={css({ alignItems: 'flex-start', pt: 'max({spacing.4}, 8vh)' })}
+      css={{
+        '&:has([data-finish-options])': { w: 'min(1080px, 100%)' },
+        '& .app-tabs [role=tablist]': { flex: '1 1 auto', flexWrap: 'wrap', minW: '0' },
+        '@media (max-width: 369px)': {
+          '& .app-tabs': { px: '1' },
+          '& .app-tabs [role=tablist]': { gap: '0.5' },
+          '& .app-tabs [role=tab]': { px: '1.5' },
+        },
+      }}
+      positionerClassName={css({ alignItems: 'flex-start', pt: 'max({spacing.4}, 8vh)', _tight: { pt: 'max({spacing.3}, env(safe-area-inset-top))' } })}
       onBackdrop={onClose}
     >
       <DialogHeader
@@ -73,7 +81,7 @@ export function SettingsDialog({
         flex="none"
         px="4"
       />
-      <Box {...panel} flex="1" minH="0" overflowY="auto" pt="2" px="5" pb="5">
+      <Box key={tab} {...panel} flex="1" minH="0" overflowY="auto" pt="2" px="5" pb="5">
         {tab === 'general' && <GeneralTab level={level} onLevel={onLevel} voice={!customFace} />}
         {tab === 'board' && <BoardTab />}
         {tab === 'pieces' && <PieceTab customFace={customFace} />}

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { PIECE_FINISHES, pieceFinishOptions, selectedPieceFinish, setSettings, useSettings, type PieceFinish } from '@/appearance/settings'
 import { finishProfile } from '@/rendering/board3d/relief'
+import { Text } from '@/components/ui'
 import { OptionGroup } from './OptionGroup'
 import { pieceCard } from './pieceCard'
 
@@ -46,12 +47,13 @@ function FinishSection({ finish }: { finish: PieceFinish }) {
   )
 }
 
-export function FinishOptions() {
+export function FinishOptions({ compact }: { compact: boolean }) {
   const { t } = useTranslation()
   const st = useSettings()
   return (
     <div data-finish-options>
       <OptionGroup
+        compact={compact}
         kind="finish"
         label={t('settings.finish')}
         options={pieceFinishOptions(st.pieceMaterial).map((key) => ({
@@ -69,7 +71,11 @@ export function FinishOptions() {
         }))}
         value={selectedPieceFinish()}
         onChange={(key) => setSettings({ pieceFinish: key as typeof st.pieceFinish })}
-      />
+      >
+        <Text tone="muted" size="2xs" mt="0" mb="2">
+          {PIECE_FINISHES[selectedPieceFinish()].hint}
+        </Text>
+      </OptionGroup>
     </div>
   )
 }

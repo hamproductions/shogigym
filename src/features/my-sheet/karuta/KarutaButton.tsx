@@ -11,7 +11,7 @@ export function KarutaButton({ entries, onOpen }: { entries: SheetEntry[]; onOpe
   const { seen } = useSheetMarks()
   if (pairsOf(entries, seen).length < FEWEST) return null
   return (
-    <Button minH="12" w="100%" mt="2" onClick={() => onOpen(KARUTA)}>
+    <Button data-sheet={KARUTA} minH="12" w="100%" mt="2" onClick={() => onOpen(KARUTA)}>
       {t('karuta.start')}
     </Button>
   )

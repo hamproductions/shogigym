@@ -18,12 +18,13 @@ import { pieceCard } from './pieceCard'
 
 const ColorSwatch = styled('span', { base: { w: '100%', h: '100%', borderRadius: 'sm' } })
 
-export function MaterialOptions() {
+export function MaterialOptions({ compact }: { compact: boolean }) {
   const { t } = useTranslation()
   const st = useSettings()
   return (
     <>
       <OptionGroup
+        compact={compact}
         label={t('settings.color')}
         options={Object.entries(PIECE_COLORS).map(([key, spec]) => ({
           key,
@@ -34,6 +35,7 @@ export function MaterialOptions() {
         onChange={(key) => setSettings({ pieceColor: key as typeof st.pieceColor })}
       />
       <OptionGroup
+        compact={compact}
         label={t('settings.material')}
         options={Object.entries(PIECE_MATERIALS).map(([key, spec]) => ({
           key,
@@ -58,6 +60,7 @@ export function MaterialOptions() {
       />
       {!['plastic', 'glass', 'frostedGlass'].includes(st.pieceMaterial) && (
         <OptionGroup
+          compact={compact}
           label={t('settings.grain')}
           options={Object.entries(PIECE_GRAINS).map(([key, spec]) => ({
             key,

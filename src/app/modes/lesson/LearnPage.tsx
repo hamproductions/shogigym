@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { scrollPanelTop } from '@/app/hooks/useLayout'
 import type { Level } from '@/app/types'
 import { CastleBuilder } from '@/features/castles/CastleBuilder'
@@ -16,9 +16,11 @@ export type LearnActions = { onLink: (link: FlowLink) => void; onRecall: (id: st
 
 export function LearnPage({ lesson, level, onLink, onRecall, onReview }: { lesson: Lesson; level: Level } & LearnActions) {
   const { tab, sheet, castle, reading } = useLearnView()
+  const [lastSheet, setLastSheet] = useState<string | null>(null)
   const { showBoard } = lesson
   useEffect(() => {
-    scrollPanelTop()
+    if (tab !== 'sheets' || sheet || !lastSheet) scrollPanelTop()
+    if (tab !== 'sheets') setLastSheet(null)
     if (sheet || castle || reading) showBoard()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, sheet, castle, reading])
@@ -35,9 +37,18 @@ export function LearnPage({ lesson, level, onLink, onRecall, onReview }: { lesso
       )}
       {tab === 'sheets' &&
         (sheet ? (
-          <SheetView id={sheet} onBack={() => openLearn('sheets')} onSheet={(id) => openLearn('sheets', id)} onLink={onLink} onRecall={onRecall} />
+          <SheetView
+            id={sheet}
+            onBack={() => {
+              setLastSheet(sheet)
+              openLearn('sheets')
+            }}
+            onSheet={(id) => openLearn('sheets', id)}
+            onLink={onLink}
+            onRecall={onRecall}
+          />
         ) : (
-          <SheetShelf onOpen={(id) => openLearn('sheets', id)} />
+          <SheetShelf last={lastSheet} onOpen={(id) => openLearn('sheets', id)} />
         ))}
       {tab === 'notebook' && (
         <Notebook
