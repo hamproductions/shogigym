@@ -3,10 +3,12 @@ import { styled } from 'styled-system/jsx'
 
 const subscribe = () => () => {}
 
+export const statusLanguage = (html: HTMLElement) => html.dataset.locale ?? html.lang
+
 export const useDocumentEnglish = () =>
   useSyncExternalStore(
     subscribe,
-    () => document.documentElement.lang.startsWith('en'),
+    () => statusLanguage(document.documentElement).startsWith('en'),
     () => false,
   )
 

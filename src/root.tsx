@@ -1,11 +1,12 @@
 import { LocaleProvider } from '@ark-ui/react/locale'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useMatches, useRouteError } from 'react-router'
 import '@/styles/panda.css'
 import { noteStarted, rescueScript } from '@/boot/rescue'
 import { APP_SETTLED } from '@/utils/events'
 import { NotFound } from './routes/not-found'
 import { Recovery } from './routes/Recovery'
+import { statusLanguage } from './routes/status'
 
 import minchoFonts from '@fontsource/shippori-mincho-b1/800.css?url'
 import gothicFonts from '@fontsource/zen-kaku-gothic-new/400.css?url'
@@ -92,8 +93,9 @@ const startScript = `(() => {
 })()`
 
 export function Layout({ children }: { children: ReactNode }) {
+  const html = typeof document === 'undefined' ? undefined : document.documentElement
   return (
-    <html lang="ja" suppressHydrationWarning>
+    <html lang={html ? statusLanguage(html) : 'ja'} data-theme={html?.dataset.theme} className={html?.className} suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -122,6 +124,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function Root() {
   const [locale, setLocale] = useState('ja')
+  const notFound = useMatches().some((match) => match.id === 'routes/not-found')
   useEffect(noteStarted, [])
   useEffect(() => {
     let cancelled = false
@@ -129,12 +132,14 @@ export default function Root() {
     void import('@/utils/i18n').then(({ default: i18n, clientLang }) => {
       if (cancelled) return
       const update = (language: string) => {
-        document.documentElement.lang = language
+        document.documentElement.dataset.locale = language
+        document.documentElement.lang = notFound ? language : (i18n.resolvedLanguage ?? language)
         setLocale(language)
       }
-      update(i18n.language)
+      const initial = clientLang()
+      update(initial)
       i18n.on('languageChanged', update)
-      void i18n.changeLanguage(clientLang())
+      void i18n.changeLanguage(initial)
       unsubscribe = () => {
         i18n.off('languageChanged', update)
       }
@@ -143,7 +148,7 @@ export default function Root() {
       cancelled = true
       unsubscribe?.()
     }
-  }, [])
+  }, [notFound])
   useEffect(() => {
     void navigator.storage?.persist?.().catch((error) => console.warn('storage not persistent', error))
   }, [])
