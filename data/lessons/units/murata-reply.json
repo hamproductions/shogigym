@@ -1,0 +1,789 @@
+{
+  "id": "murata-reply",
+  "order": 518.5,
+  "path": [
+    "戦法・定跡",
+    "村田システム"
+  ],
+  "title": {
+    "ja": "村田システムで反撃を受けたら",
+    "en": "Murata System under attack"
+  },
+  "intro": {
+    "ja": "村田システムで角を働かせた後の五つの局面です。今度は相手がこちらの駒を狙います。まず狙いを読んでから、次の手を決めてください。",
+    "en": "Continue the five Murata System (村田システム) games. Your bishop has done its job. What are they after now, and how will you answer?"
+  },
+  "check": {
+    "question": {
+      "ja": "最初の局面では、金を飛車のすぐ前に出しても大丈夫でした。なぜですか。",
+      "en": "In the first game, why could you put your gold right in front of their rook?"
+    },
+    "answer": {
+      "ja": "桂、銀、馬の三枚が金を守ります。相手が金を取って龍を作っても、どの駒でも取り返せます。",
+      "en": "Your knight, silver and horse all guarded the gold. If the rook took it and promoted, any of the three could take the dragon."
+    }
+  },
+  "references": [
+    {
+      "title": "マイナビニュース「画期的新戦法　村田システムとは？（前編）」",
+      "url": "https://news.mynavi.jp/article/20230314-2614751/",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「2.駒の動かし方」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/02.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「3.駒の動きと特徴」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/03.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「5.反則について」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/05.php",
+      "license": "All rights reserved",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "横に動いた飛車",
+        "en": "The rook turns sideways"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1k1n+B/2s2bg2/p2ppp1pp/2p3s2/7P1/1rP1PS3/P2P1P2P/1PGS3R1/LN2KG1NL w LP2p 1",
+      "steps": [
+        {
+          "moves": [
+            "8f7f"
+          ],
+          "text": {
+            "ja": "飛車が横から歩を取りました。",
+            "en": "Their rook slid over and took a pawn."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車の真下に、こちらのどの駒がありますか。",
+              "en": "Which of your pieces is directly below their rook?"
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "金が狙われています。飛車との間は一マスです。",
+              "en": "Your gold is under attack. Just one empty square separates it from the rook."
+            },
+            "misses": {
+              "5f": {
+                "ja": "その歩も取られそうですが、飛車の横にあります。",
+                "en": "That pawn is under attack too, but it’s beside the rook."
+              },
+              "8h": {
+                "ja": "その歩を狙っていた飛車は、隣の筋に移りました。",
+                "en": "The rook was facing that pawn. It’s moved over one file."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "7h7g",
+            "7f7g+"
+          ],
+          "ask": {
+            "ja": "狙われた駒で、逆に飛車を追えますか。",
+            "en": "Can you chase their rook with the piece it’s after?"
+          },
+          "text": {
+            "ja": "飛車を引く手もありましたが、相手は金を取って龍（りゅう）を作りました。取り返すチャンスです。",
+            "en": "They could have pulled back. Instead, they took the gold and made a dragon (龍). Now’s your chance."
+          }
+        },
+        {
+          "moves": [
+            "8i7g"
+          ],
+          "ask": {
+            "ja": "何を取り返せますか。",
+            "en": "What can you take back?"
+          },
+          "text": {
+            "ja": "桂で龍を取り、持ち駒に飛車が加わりました。",
+            "en": "Your knight took the dragon. You now have a rook in hand."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "ほかに、今の龍を取れた駒を二枚探してください。",
+              "en": "Which two other pieces could have taken that dragon?"
+            },
+            "squares": [
+              "6h",
+              "1a"
+            ],
+            "done": {
+              "ja": "覚えよう：近くの銀のほかに、隅の馬も斜めに遠くまで守れます。",
+              "en": "Remember: a horse in the corner can help a nearby silver guard the very same square."
+            },
+            "misses": {
+              "7g": {
+                "ja": "その桂で取りました。残りの二枚を探してください。",
+                "en": "That’s the knight you used. Look for two more defenders."
+              },
+              "8h": {
+                "ja": "歩は前に一つ進めますが、斜めには進めません。",
+                "en": "A pawn steps straight ahead. The dragon was one step diagonally away."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8h8g",
+            "7f7h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩を進めた間に飛車が金を取って成りました。今度は龍を取り返す駒がありません。",
+            "en": "You pushed the pawn. Their rook took the gold and promoted on a square where you can’t take it back."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "7h8g",
+            "7f7h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "金を斜めに出ても飛車を追えますが、金がいたマスに飛車が成り込みました。今度は龍を取れません。",
+            "en": "Your gold chased the rook diagonally. The rook slipped into the square your gold left and promoted. You can’t take it there."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "6h7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀で間に入っても飛車を追えます。金は元の場所に残ります。",
+            "en": "Your silver can step between them and attack the rook, leaving the gold in place."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "P*7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "打った歩でも飛車を追えます。金は動かさずにすみます。",
+            "en": "A pawn drop also attacks the rook and shields the gold."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8i7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂は飛車を追えませんが、道をふさげます。飛車が桂を取れば、金、銀、馬のどれでも取り返せます。",
+            "en": "Your knight blocks the rook without attacking it. If the rook takes your knight, your gold, silver or horse can take back."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "6h7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀でも龍を取れます。桂は跳ねずに残りました。",
+            "en": "The silver takes the dragon just as well. Your knight stays on the back rank."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "1a7g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "隅の馬もここまで届きます。遠くから龍を取りました。",
+            "en": "Your horse can take the dragon all the way from the corner."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "先に一手",
+        "en": "One move first"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1g1nl/1+B1k3s1/p2ppp1pp/2p3p2/1p7/4P2P1/PP1PSPP1P/1G1S1G1R1/LN2K2NL w RBSp 1",
+      "steps": [
+        {
+          "moves": [
+            "6a7a"
+          ],
+          "text": {
+            "ja": "金が寄って、こちらの馬（うま）を狙っています。",
+            "en": "Their gold moved over to attack your horse (馬)."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今、馬でその金を取ると、どの駒に取り返されますか。",
+              "en": "If your horse takes that gold now, which piece can take it back?"
+            },
+            "squares": [
+              "6b"
+            ],
+            "done": {
+              "ja": "金を守るのは玉です。玉が離れたらどうでしょう。",
+              "en": "The king is guarding the gold. What if you could draw it away?"
+            },
+            "misses": {
+              "8a": {
+                "ja": "その桂は横に利きません。金の隣をもう一度見てください。",
+                "en": "A knight can’t move sideways. Check the gold’s other neighbors."
+              },
+              "4a": {
+                "ja": "もう一枚の金は、取り返すには遠すぎます。",
+                "en": "That other gold is too far away to take back."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*8d",
+            "6b5b"
+          ],
+          "ask": {
+            "ja": "馬を動かさずに、取られない駒で王手をかけられますか。",
+            "en": "Can you give check safely without moving your horse?"
+          },
+          "text": {
+            "ja": "角を打って王手。相手の玉は金から離れて逃げました。",
+            "en": "Your bishop drop gave check. Their king escaped, leaving the gold behind."
+          }
+        },
+        {
+          "moves": [
+            "8b7a"
+          ],
+          "ask": {
+            "ja": "今なら安全に取れる駒のうち、一番価値が高いのはどれですか。",
+            "en": "What’s the most valuable piece you can take safely now?"
+          },
+          "text": {
+            "ja": "金を取っても馬は残りました。玉がもう届かないからです。",
+            "en": "You got the gold and kept your horse. Their king is now too far away to take back."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "馬が横に一歩動くと、次は何を取れますか。",
+              "en": "Which piece could your horse take with one sideways step?"
+            },
+            "squares": [
+              "8a"
+            ],
+            "done": {
+              "ja": "覚えよう：守り役が玉なら、先に王手で遠ざけられることがあります。",
+              "en": "Remember: when the king guards your target, a check can draw it away."
+            },
+            "misses": {
+              "9a": {
+                "ja": "その香は二マス先です。馬が横に動けるのは一マスです。",
+                "en": "The lance is two squares away. A horse can only step one square sideways."
+              },
+              "5b": {
+                "ja": "玉は馬の横にはいません。馬と同じ段を見てください。",
+                "en": "Their king is on a different row. Look along the horse’s own row."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "B*7c",
+            "8a7c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "近くに角を打って王手をかけましたが、桂で取られました。玉は動かずに金を守れます。",
+            "en": "You dropped the bishop too close. Their knight took it, so the king stayed where it could guard the gold."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "B*9e"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "もう一マス離しても王手です。角は同じ斜めの道を通して玉を狙います。",
+            "en": "This check works from one square farther away, along the same diagonal."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "8b7a",
+            "6b7a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "馬で金を取って王手をかける手もあります。玉に馬を取られましたが、玉を一段目に呼び込んだので、持ち駒でまた王手をかけられます。",
+            "en": "Your horse took the gold with check. You lost the horse, but their king came to the back rank. You can check again with a drop."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "取りたくなる駒",
+        "en": "A tempting capture"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g2kn+B/1rs2b3/p1pppp1gp/6p2/7R1/2P1P4/PP1P1P2P/2GS5/LN1K1G1NL w SPsl3p 1",
+      "steps": [
+        {
+          "moves": [
+            "S*1d"
+          ],
+          "text": {
+            "ja": "相手が端に銀を打ちました。",
+            "en": "A silver just landed at the edge of the board."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打たれた銀が狙う、こちらの駒はどれですか。",
+              "en": "Which of your pieces does the silver threaten?"
+            },
+            "squares": [
+              "2e"
+            ],
+            "done": {
+              "ja": "飛車です。飛車で金を取って成っても、同じ銀に取られます。",
+              "en": "Your rook. Even if it takes the gold and promotes, the same silver can take it there."
+            },
+            "misses": {
+              "1a": {
+                "ja": "馬は銀から三マス離れています。銀の斜め隣を見てください。",
+                "en": "Your horse is three squares away. Look one diagonal step from the silver."
+              },
+              "2c": {
+                "ja": "その金は相手の駒です。銀は金を守りながら、こちらの駒を狙っています。",
+                "en": "That gold belongs to them. The silver guards it and attacks one of your pieces."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*2d",
+            "1d2e"
+          ],
+          "ask": {
+            "ja": "持ち駒の中で一番安い駒を使って、金を狙えますか。",
+            "en": "What’s the cheapest piece you can drop to attack their gold?"
+          },
+          "text": {
+            "ja": "打った歩を金で取るのが相手のよい受けでした。ここでは欲張って銀で飛車を取りました。",
+            "en": "They’d have done better to take your pawn with the gold. Instead, their silver took your rook. Now’s your chance."
+          }
+        },
+        {
+          "moves": [
+            "2d2c+"
+          ],
+          "ask": {
+            "ja": "相手の玉の近くで、駒を取りながら成れますか。",
+            "en": "Can you capture and promote near their king?"
+          },
+          "text": {
+            "ja": "金を取り、と金（ときん）ができました。飛車は取られましたが、今度はこちらが金を打てます。",
+            "en": "Your pawn took the gold and became a tokin (と金). They have your rook, but you have a gold to drop."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "もし玉が動かなければ、玉の頭に打つ金を守れるのはどの駒ですか。",
+              "en": "If their king stays put, which piece would guard a gold dropped right in front of it?"
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "覚えよう：と金は金と同じ動きです。斜め前に打つ駒も守れます。",
+              "en": "Remember: a tokin moves like a gold. It can protect a drop diagonally ahead."
+            },
+            "misses": {
+              "1a": {
+                "ja": "馬の斜めの道は、玉の頭を通りません。",
+                "en": "Trace the horse’s diagonal. It misses the square in front of the king."
+              },
+              "3b": {
+                "ja": "そこは金を打つ場所です。金を守る味方を探してください。",
+                "en": "That’s where the gold would land. Find the piece that would guard it."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2e2c+",
+            "1d2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車で金を取って成りましたが、銀が斜め後ろに引いて龍を取りました。歩はまだ手の中です。",
+            "en": "Your rook took the gold and promoted, but the silver stepped diagonally back and took your dragon. Your pawn is still in hand."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "S*2b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩より高い銀を使って、金を狙う代わりに王手をかけました。玉が逃げれば、飛車を逃がす時間ができます。",
+            "en": "You spent a silver to check the king instead of attacking the gold with a pawn. If the king moves, you have time to save your rook."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2d2c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "金は取れましたが、歩のままでは玉の頭に利きません。そこに金を打っても玉に取られます。",
+            "en": "You took the gold, but a plain pawn can’t guard the square diagonally ahead. The king could take a gold dropped there."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "1a2a"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "すぐに歩を成らず、馬で桂を取って王手をかけました。玉に馬を取られても、歩で金を取って成れます。",
+            "en": "You put off promoting to take the knight with check. Even if the king takes your horse, your pawn can still take the gold and promote."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "二枚目の打ち込み",
+        "en": "A second drop"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1k1nl/1rs3g2/p1ppp2pp/6p2/7P1/1PP1P4/P1NP1P2P/2GS3R1/L2K1G1NL w BS3Pbs 1",
+      "steps": [
+        {
+          "moves": [
+            "B*3g"
+          ],
+          "text": {
+            "ja": "相手は持ち駒の角をこちらの陣地に打ちました。",
+            "en": "They dropped a bishop deep in your camp."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角に今すぐ取られそうな駒はどれですか。",
+              "en": "Which of your pieces can that bishop take right now?"
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "飛車です。飛車がどくと、その先の香（きょう）まで角の道が通ります。",
+              "en": "Your rook. If it moves away, the bishop can see the lance behind it."
+            },
+            "misses": {
+              "1i": {
+                "ja": "香の手前に味方の駒があります。角は飛び越せません。",
+                "en": "The bishop can’t jump over the piece in front of your lance."
+              },
+              "2i": {
+                "ja": "桂は角の斜めの道から外れています。",
+                "en": "That knight is off the bishop’s diagonal."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "2i3g",
+            "S*5h"
+          ],
+          "ask": {
+            "ja": "飛車を逃がさずに、この狙いを消せますか。",
+            "en": "Can you stop the attack without moving your rook?"
+          },
+          "text": {
+            "ja": "桂で角を取りました。今度は相手が銀を打って王手です。",
+            "en": "Your knight took the bishop. Now they’ve dropped a silver with check."
+          }
+        },
+        {
+          "moves": [
+            "2h5h"
+          ],
+          "ask": {
+            "ja": "助かったばかりの駒で王手を防げますか。",
+            "en": "Can the piece you just saved stop the check?"
+          },
+          "text": {
+            "ja": "飛車を横に動かして銀を取りました。玉はそのままです。",
+            "en": "Your rook slid across and took the silver. Your king stayed put."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が王手と同時に狙っていた金は、どちらですか。",
+              "en": "Which of your two golds did that silver attack along with the king?"
+            },
+            "squares": [
+              "4i"
+            ],
+            "done": {
+              "ja": "覚えよう：王手のときは、ほかに狙われた駒がないかも見てください。",
+              "en": "Remember: when you’re in check, look for a second target before you run."
+            },
+            "misses": {
+              "7h": {
+                "ja": "こちらの金は銀のいた場所から二筋離れています。",
+                "en": "That gold was two files away from the silver."
+              },
+              "5h": {
+                "ja": "飛車が今いる所に銀がいました。そこから斜めに見てください。",
+                "en": "Your rook is where the silver was. Look one diagonal step away."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h2g",
+            "3g1i+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車は逃げましたが、角の道が開きました。相手は香を取って馬を作りました。",
+            "en": "You saved the rook but opened the diagonal. Their bishop took your lance and became a horse."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2e2d",
+            "3g2h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩で攻めた間に、角が飛車を取って成りました。",
+            "en": "While you pushed a pawn, their bishop took your rook and promoted."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "4i5h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "金を斜め前に出しても、王手をかけた銀を取れます。",
+            "en": "Your gold can take the checking silver with a diagonal step forward."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "6i5h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉で取っても大丈夫です。銀のいたマスには相手の利きがありません。",
+            "en": "The king can take the silver too. None of their pieces guards that square."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "追い打ち",
+        "en": "Keep up the pressure"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1s3nl/1r3b1+B1/p1pppk1pp/4g1p2/1p3N1P1/2P1P1P2/PP1PS3P/2GSG2R1/LN1K4L w Sg2p 1",
+      "steps": [
+        {
+          "moves": [
+            "G*1b"
+          ],
+          "text": {
+            "ja": "相手の玉はまだ前に出ています。相手は金を打って反撃してきました。",
+            "en": "Their king is still out in the open. Now they’ve dropped a gold."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打った金で狙われた駒はどれですか。",
+              "en": "Which of your pieces is the new gold after?"
+            },
+            "squares": [
+              "2b"
+            ],
+            "done": {
+              "ja": "馬です。金を取ると、その後ろの香に取られます。",
+              "en": "Your horse. If it takes the gold, the lance behind it can take back."
+            },
+            "misses": {
+              "2a": {
+                "ja": "その桂は相手の駒です。金の真横を見てください。",
+                "en": "The knight is theirs. Look directly beside the gold."
+              },
+              "2e": {
+                "ja": "その歩は金から離れています。金は一歩しか進めません。",
+                "en": "That pawn is too far away. A gold moves just one square."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "2b2a",
+            "4c5b"
+          ],
+          "ask": {
+            "ja": "狙われた駒で、何かを取りながら王手をかけられますか。",
+            "en": "Can the piece under attack take something and give check?"
+          },
+          "text": {
+            "ja": "馬で桂を取り、斜めに王手。玉は一歩引いて逃げました。",
+            "en": "Your horse took the knight and gave check along the diagonal. Their king stepped back."
+          }
+        },
+        {
+          "moves": [
+            "S*4c"
+          ],
+          "ask": {
+            "ja": "持ち駒を打って、取られない王手をもう一度かけられますか。",
+            "en": "Can you give check again with a drop they can’t take?"
+          },
+          "text": {
+            "ja": "銀を打ってまた王手。相手はこの銀を取れず、玉を動かすしかありません。",
+            "en": "You dropped a silver with check. Their king has to move again."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打った銀を守っている味方の駒はどれですか。",
+              "en": "Which of your pieces is protecting the silver you dropped?"
+            },
+            "squares": [
+              "2a"
+            ],
+            "done": {
+              "ja": "覚えよう：馬が王手をかけた斜めの道は、次に打つ駒も守れます。",
+              "en": "Remember: the diagonal you just used for check can also protect your next drop."
+            },
+            "misses": {
+              "4e": {
+                "ja": "桂が利くのは二マス前の左右です。真っすぐ前には利きません。",
+                "en": "The knight attacks to either side, two rows ahead. It can’t guard a piece straight ahead."
+              },
+              "4c": {
+                "ja": "銀自身が王手をかけています。玉に取られない理由を探してください。",
+                "en": "The silver gives check. Look for the piece that keeps the king from taking it."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2b1a",
+            "1b1a"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "馬で香を取りましたが、金は真後ろに引けます。馬を取られました。",
+            "en": "You took the lance. Their gold could step straight back and take your horse."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2a4c",
+            "5b4c"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "馬を戻して王手をかけても、馬を守る駒がありません。玉で取られました。",
+            "en": "You brought the horse back to give check. Nothing guarded it there, so the king took it."
+          }
+        }
+      ]
+    }
+  ]
+}
