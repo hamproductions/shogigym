@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next'
 import { courseById } from '@/utils/model'
 import { useEvaluation } from '@/app/hooks/useEvaluation'
 import { scrollPanelTop, useLayout } from '@/app/hooks/useLayout'
+import { useGameList } from '@/app/hooks/useGamesPlace'
 import { useLevel, useStartedByMove } from '@/app/hooks/useLevel'
 import { useMistake } from '@/app/hooks/useMistake'
 import { useModeSlots, useModeSwitch } from '@/app/hooks/useModeSwitch'
@@ -80,11 +81,12 @@ export function useModes({
   const watch = useWatch(session, load, !!coach.review, pendingFurigoma)
   const evaluation = useEvaluation(session, tab)
   const drill = useDrill(session, { mistakes, setTab, setNudge })
+  const gameList = useGameList(session, tab)
   const layout = useLayout({
     mode,
-    needsPicking: (mode === 'lesson' && !course) || (mode === 'drill' && !drill.item),
+    needsPicking: gameList.open || (mode === 'lesson' && !course) || (mode === 'drill' && !drill.item),
     welcome: levels.welcome,
-    browsing: mode === 'lesson' && !course && !session.sourceMarks && !view.hideUi && !cameraOpen && !levels.welcome,
+    browsing: (gameList.open || (mode === 'lesson' && !course && !session.sourceMarks)) && !view.hideUi && !cameraOpen && !levels.welcome,
   })
   const lesson = useLesson(session, { mistakes, load, setTab, setSheetOpen: layout.setSheetOpen, compact: layout.compact })
   const tsume = useTsume(session, { mistakes, load, setTab, level: levels.level })
@@ -242,6 +244,7 @@ export function useModes({
     watch,
     evaluation,
     drill,
+    gameList,
     layout,
     lesson,
     tsume,

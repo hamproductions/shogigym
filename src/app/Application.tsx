@@ -19,7 +19,7 @@ import { useBoardSession } from '@/app/hooks/useBoardSession'
 import { useGamesPlace } from '@/app/hooks/useGamesPlace'
 import { useFlowLanes } from '@/app/hooks/useFlowLanes'
 import { bookForMove, bookMovesAt } from '@/utils/book'
-import { SNAPSHOT_NAME } from '@/utils/events'
+import { GameLibrary } from '@/app/modes/analyze/GameLibrary'
 import type { Side } from '@/utils/shogi'
 import { unfinishedGame, type SparConfig } from '@/app/modes/spar/game'
 import { resultRate } from '@/app/modes/spar/outcome'
@@ -29,7 +29,7 @@ import { SidePanels } from '@/app/panels/SidePanels'
 import { AppShell } from '@/app/layout.styles'
 import { useSteadyRate } from '@/app/hooks/useSteadyRate'
 import { say } from '@/utils/voice'
-import { Rail } from '@/app/rail/Rail'
+import { AppRail } from '@/app/shell/AppRail'
 import { BoardStage } from '@/app/stage/BoardStage'
 import { BoardBanners } from '@/app/stage/BoardBanners'
 import { Stage, StageTools } from '@/app/stage/stage.styles'
@@ -75,7 +75,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const [tab, setTab] = useState<Tab>('coach')
   const [ratingPaused, setRatingPaused] = useState(false)
   const windows = useWindows()
-  const { setPalette, cameraOpen, setCameraOpen, cameraLive, setShowTrends, setReport, showSettings, setShowSettings } = windows
+  const { cameraOpen, setCameraOpen, cameraLive, setShowTrends, setReport } = windows
   const [watchSetup, setWatchSetup] = useState(false)
   const toss = useToss()
   const { stop: stopToss } = toss
@@ -134,6 +134,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     tsume.resume()
   }
   const { spoilerFree, candidateMoves, says, thinking, trouble } = useAdvice({ session, modes, pendingFurigoma })
+  const resultOpen = mode === 'spar' && !spar.small && spar.over && atEnd && !preview && spar.endHidden !== sfen
+  const quietBoard = thinking.open || resultOpen
   const notSaved = useSavingRefused()
   const [notSavedRead, setNotSavedRead] = useState(false)
   const missing = useMissing()
@@ -173,7 +175,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     commit,
     lessonMode: lesson.lessonMode,
     halted: spar.halted && !board.smallReview?.active,
-    counting: view.showControl && !thinking.open,
+    counting: view.showControl && !quietBoard,
     setNudge,
   })
 
@@ -255,7 +257,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     enterMode('spar')
     if (!unfinished) spar.setNewGameOpen(true)
   }
-  const choosing = picking || (mode === 'drill' && !drill.item && !training.active)
+  const choosing = layout.browsing || picking || (mode === 'drill' && !drill.item && !training.active)
   const barInPanel = !layout.compact && !layout.panelHidden
   const readingReport = layout.compact && layout.drawer && mode === 'analyze' && (tab === 'report' || tab === 'coach') && !preview
   const toldInPanel =
@@ -308,7 +310,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       <AppShell
         className="app-shell"
         data-library={layout.browsing || undefined}
-        data-fs={view.hideUi || thinking.open || undefined}
+        data-fs={view.hideUi || quietBoard || undefined}
         data-room={three || undefined}
         data-arriving={arriving ? (arrived ? 'switching' : 'initial') : undefined}
         data-covered={(layout.compact && !!welcomeCard) || undefined}
@@ -318,7 +320,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         data-panel-side={(layout.compact && layout.panelSide) || undefined}
         data-focus={(layout.compact && layout.drawer && !choosing) || undefined}
         data-choosing={(layout.compact && layout.drawer && choosing) || undefined}
-        data-sheet-set={(!layout.browsing && !thinking.open && !!layout.sheetH) || undefined}
+        data-sheet-set={(!layout.browsing && !quietBoard && !!layout.sheetH) || undefined}
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         {layout.compact && welcomeCard}
@@ -331,33 +333,14 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             />
           </>
         )}
-        <Rail
-          mode={recall.active ? 'lesson' : mode}
-          training={{ on: !!training.active && !choosing, start: training.request, ...training.total }}
-          onMode={(next) => {
-            training.end()
-            enterMode(next)
-            if (next === 'analyze') gamesPlace.ask()
-          }}
-          compact={layout.compact}
-          view={view}
-          settingsOpen={!!showSettings}
-          onSettings={() => setShowSettings('general')}
-          onRoom={() => setShowSettings('board')}
-          onPalette={() => setPalette(true)}
-          onTrends={() => setShowTrends(true)}
-          camera={{ on: cameraOpen, toggle: () => setCameraOpen((v) => !v) }}
-          onReport={openReport}
-          onGuide={levels.openGuide}
-          snapshotName={`${SNAPSHOT_NAME}-${mode}-${cursor}`}
-        />
+        <AppRail modes={modes} windows={windows} choosing={choosing} askGames={gamesPlace.ask} openReport={openReport} />
         <Stage
           className="app-stage"
           inert={arriving || undefined}
           data-small-review={board.smallReview?.active || undefined}
           data-game-card={((drill.personal || drill.positionCard) && !layout.drawer) || undefined}
           data-position-card={(drill.positionCard && !layout.drawer) || undefined}
-          data-playing={(mode === 'spar' && !thinking.open && !three && !layout.drawer && !view.hideUi && !board.smallReview?.active) || undefined}
+          data-playing={(mode === 'spar' && !quietBoard && !three && !layout.drawer && !view.hideUi && !board.smallReview?.active) || undefined}
           data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
         >
           {layout.compact && bar}
@@ -368,7 +351,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             </StageTools>
           )}
           <BoardStage
-            quiet={thinking.open}
+            quiet={quietBoard}
             hints={(!keyInPanel && !layout.compact && controlKey) || (!hintsInPanel && !hintInStrip && hints)}
             stripHint={answerStrip || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)}
             stuck={!!trouble}
@@ -386,8 +369,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             toss={three ? toss : null}
             tossEnd={tossEnd}
             onMoveLanded={(landed) => (onMoveLanded(landed), session.landed(landed))}
-            evalRate={!thinking.open && evalBar && !evalBlank ? evalRate : null}
-            evalSlot={!thinking.open && (evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi))}
+            evalRate={!quietBoard && evalBar && !evalBlank ? evalRate : null}
+            evalSlot={!quietBoard && (evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi))}
             view={view}
             decor={
               mode === 'tsume' || mode === 'tesuji' || mode === 'drill'
@@ -396,19 +379,34 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             }
             input={input}
             commit={commit}
-            banners={!thinking.open && layout.compact && banners}
+            banners={!quietBoard && layout.compact && banners}
             spar={spar}
             watch={watch}
             tsume={tsume.tsume}
             hasDrillCard={!!drill.item}
             arrived={arrived}
             phoneTask={phoneTask}
-            announce={thinking.open ? null : announce}
+            announce={quietBoard ? null : announce}
             onZones={layout.setZones}
           />
           {thinking.open && <ThinkCard run={thinking} clock={spar.clockFace(session.userSide)} />}
         </Stage>
         <SidePanels
+          games={
+            layout.browsing &&
+            mode === 'analyze' && (
+              <GameLibrary
+                games={modes.analyze}
+                onPlay={playAi}
+                onOpen={() => windows.setShowImport(true)}
+                onTrends={() => setShowTrends(true)}
+                onExplore={() => {
+                  layout.setPanel({ hidden: false })
+                  modes.gameList.explore()
+                }}
+              />
+            )
+          }
           head={barInPanel && !picking ? bar : undefined}
           lessonHelp={inlineHelp && panelHints}
           notice={

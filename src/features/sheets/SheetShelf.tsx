@@ -49,20 +49,25 @@ function BigPicture({ board, anchor, dismiss }: { board: SheetBoard; anchor: HTM
   }, [dismiss])
   if (!ready) return null
   const rect = anchor.getBoundingClientRect()
-  const left = rect.left > window.innerWidth - rect.right
-  const above = rect.top > window.innerHeight - rect.bottom
-  const across = left ? rect.left : window.innerWidth - rect.right
-  const down = above ? rect.top : window.innerHeight - rect.bottom
-  const side = across >= Math.min(360, down)
-  const size = Math.min(480, window.innerWidth - 16, window.innerHeight - 16, (side ? across : down) - 8)
+  const panel = anchor.closest('.app-panel-body')?.getBoundingClientRect()
+  if (!panel) return null
+  const margin = window.innerWidth - panel.right
+  const outside = margin > rect.width + 32
+  const left = !outside && rect.left - panel.left > panel.right - rect.right
+  const above = rect.top - panel.top > panel.bottom - rect.bottom
+  const across = outside ? margin : left ? rect.left - panel.left : panel.right - rect.right
+  const down = above ? rect.top - panel.top : panel.bottom - rect.bottom
+  const side = outside || across >= Math.min(360, down)
+  const size = Math.min(480, panel.width - 16, panel.height - 16, (side ? across : down) - 8)
   if (size < rect.width) return null
-  const x = side ? (left ? rect.left - size : rect.right) : (window.innerWidth - size) / 2
-  const y = side ? Math.max(8, Math.min(rect.top, window.innerHeight - size - 8)) : above ? rect.top - size : rect.bottom
+  const x = outside ? panel.right : side ? (left ? rect.left - size : rect.right) : panel.left + (panel.width - size) / 2
+  const y = side ? Math.max(panel.top + 8, Math.min(rect.top, panel.bottom - size - 8)) : above ? rect.top - size : rect.bottom
   return createPortal(
     <Box
       aria-hidden="true"
       position="fixed"
       zIndex="banner"
+      pointerEvents="none"
       display="grid"
       placeItems="center"
       p="2"

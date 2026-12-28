@@ -32,7 +32,7 @@ import type { useTabPanel } from '@/app/ui/useTabPanel'
 import type { FixRoute } from '@/utils/coach/topics'
 import type { Mistake } from '@/utils/mistakes'
 import { Box, styled } from 'styled-system/jsx'
-import { CountsHeading, CountsSection, Muted, Note, PanelContent, PinnedGraph } from './panels.styles'
+import { BackLink, CountsHeading, CountsSection, Muted, Note, PanelContent, PinnedGraph } from './panels.styles'
 import { PanelSkeleton } from './PanelSkeleton'
 import { MovesTab } from './MovesTab'
 import { PasteGame } from '@/app/modes/analyze/PasteGame'
@@ -105,6 +105,7 @@ export type PanelModel = {
   onHoverLane: (usi: string | null) => void
   onBack: () => void
   onPlayAi: () => void
+  backToGames?: () => void
   setConfirm: (confirm: Confirm) => void
   onReportRoute: (route: FixRoute) => void
   onReportExpand: () => void
@@ -215,7 +216,18 @@ function CoachSection({ model }: { model: PanelModel }) {
       {mode === 'spar' && <PlayOutCard spar={spar} />}
       {!coachFirst && job}
       {mode === 'view' && <Note>{t('watch.description')}</Note>}
-      {mode === 'analyze' && !game.moves.length && (
+      {model.backToGames && (
+        <BackLink
+          minH="11"
+          onClick={(event) => {
+            model.backToGames?.()
+            if (event.detail === 0) requestAnimationFrame(() => document.getElementById('explore-board')?.focus())
+          }}
+        >
+          ‹ {t('nav.games')}
+        </BackLink>
+      )}
+      {mode === 'analyze' && !game.moves.length && !model.backToGames && (
         <>
           <YourGames onOpen={analyze.openSlot} onPlay={model.onPlayAi} />
           <PasteGame onImport={analyze.importGame} />

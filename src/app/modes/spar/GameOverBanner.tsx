@@ -80,6 +80,7 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
       onPointerCancelCapture={press.onPointerCancelCapture}
       onClickCapture={press.onClickCapture}
       role="status"
+      top={drawn ? '50%' : undefined}
       maxH="calc(100% - 16px)"
       overflowY="auto"
       css={{
@@ -99,7 +100,10 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
         right="0"
         minW="11"
         minH="11"
-        onClick={() => spar.setEndHidden(sfen)}
+        onClick={(event) => {
+          spar.setEndHidden(sfen)
+          if (event.detail === 0 && mode === 'spar') requestAnimationFrame(() => document.getElementById(spar.resultId)?.focus())
+        }}
         aria-label={t('app.hideThisAndLookAt')}
         title={t('app.lookAtTheBoard')}
       >
@@ -115,16 +119,16 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
         <Marks>{named || detail}</Marks>
       </span>
       {facts && (
-        <Text as="span" tone="muted" size="sm" css={{ '@media (max-height: 700px)': { display: 'none' } }}>
+        <Text as="span" tone="muted" size="sm">
           <Marks>{facts.join(' · ')}</Marks>
         </Text>
       )}
       {presents && (
-        <Text as="span" tone="muted" size="sm" css={{ '@media (max-height: 700px)': { display: 'none' } }}>
+        <Text as="span" tone="muted" size="sm">
           {presents}
         </Text>
       )}
-      {rivalGame?.job && rivalGame.done && <Job job={rivalGame.job} side={userSide} done />}
+      {rivalGame?.job && <Job job={rivalGame.job} side={userSide} done={rivalGame.done} still={!rivalGame.done} />}
       {easier && rivalGame && <EasierGame spar={spar} game={rivalGame} easier={easier} />}
       {lost && summary && !repeated && !easier && !(flagged && !mistaken) && (
         <TurningPoint
@@ -166,12 +170,7 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
           <Button minH="11" variant={tone('review')} onClick={spar.reviewGame}>
             {t('app.reviewThisGame')}
           </Button>
-          <Button
-            minH="11"
-            data-spare={origin ? '' : undefined}
-            css={{ '&[data-spare]': { '@media (max-height: 700px)': { display: 'none' } } }}
-            onClick={() => spar.setNewGameOpen(true)}
-          >
+          <Button minH="11" onClick={() => spar.setNewGameOpen(true)}>
             {t('app.newGame')}
           </Button>
         </Wrap>

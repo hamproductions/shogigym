@@ -40,7 +40,12 @@ export function useShellCommands({
   const { load, view, levels, spar, lesson, tsume, watch, opponent, layout, learn, enterMode } = modes
   const { palette, setPalette, showImport, setShowImport, setCameraOpen, showTrends, setShowTrends } = windows
   const { report, setReport, showSettings, setShowSettings, showViewer, setShowViewer } = windows
-  const newGame = () => (mode === 'spar' ? spar.openNewGame() : load(InitialPositionSFEN.STANDARD, userSide, mode === 'lesson' ? 'analyze' : mode, null))
+  const newGame = () => {
+    if (mode === 'spar') return spar.openNewGame()
+    const next = mode === 'lesson' ? 'analyze' : mode
+    if (next === 'analyze') modes.gameList.explore()
+    load(InitialPositionSFEN.STANDARD, userSide, next, null)
+  }
   const commands = useCommands({
     sfen,
     setMode: enterMode,

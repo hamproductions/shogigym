@@ -88,6 +88,7 @@ export function panelModel({
     onHoverLane: flow.setHoverLane,
     onBack: goBack,
     onPlayAi: playAi,
+    backToGames: modes.gameList.exploring ? modes.gameList.back : undefined,
     setConfirm,
     onReportRoute: (route) => {
       const from = mode

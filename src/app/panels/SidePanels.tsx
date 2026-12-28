@@ -19,6 +19,7 @@ import { PanelBody, type PanelModel } from './PanelBody'
 import { HeaderButton, PanelHeader, TabLabel, floatingTabs, panelTabs } from './panels.styles'
 
 type SidePanelsProps = {
+  games?: ReactNode
   head?: ReactNode
   lessonHelp?: ReactNode
   notice?: ReactNode
@@ -139,7 +140,7 @@ function LeftPanel({
 const coachOnly = (mode: Mode, picking: boolean, spoilerFree: boolean) =>
   mode === 'tsume' || picking || ((mode === 'drill' || mode === 'tesuji') && spoilerFree)
 
-export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
+export function SidePanels({ games, head, lessonHelp, notice, dock, layout, tab, setTab, sheetOpen, model, canAutoplay, picking, quiet }: SidePanelsProps) {
   const { t } = useTranslation()
   const { mode, game, course, preview } = useSession()
   const ownRules = mode === 'spar' && model.spar.ownRules
@@ -163,6 +164,12 @@ export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab
     rightTab === 'coach' &&
     !model.lesson.offBook &&
     (model.mistakes.previewing ? model.lesson.guided : !preview)
+  if (games)
+    return (
+      <SidePanel layout={layout} sheetOpen={sheetOpen} header={null}>
+        {games}
+      </SidePanel>
+    )
   if (quiet)
     return (
       <SidePanel layout={layout} sheetOpen={sheetOpen} header={dock}>
