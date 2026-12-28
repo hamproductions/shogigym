@@ -91,12 +91,26 @@
         "findBetter": "この局面で、もっと良い手を探しましょう"
       },
       "turn": {
-        "looking": "AIが、いちばん痛かった手を探しています…",
-        "none": "大きなミスはありません。少しずつ差がつきました。もう一度指してみましょう。",
-        "picture": "いちばん痛かった局面。指した手{{move}}は赤い矢印",
-        "here": "{{ply}}手目の{{move}}が、いちばん痛い手でした",
+        "looking": "AIが手を振り返っています…",
+        "none": "この対局では、大きなミスはありませんでした。",
+        "picture": "{{ply}}手目の直前の局面。実戦の手を赤で示しています。",
+        "here": "{{ply}}手目の{{move}}を振り返ってみましょう。",
+        "missedMate": "{{ply}}手目の{{move}}で、1手詰のチャンスを逃しました。",
+        "mated": "{{ply}}手目の{{move}}の直後、相手の一手で詰みました。",
+        "back": "{{ply}}手目の{{move}}では、すぐに取り返す手がありました。",
+        "trade": "{{ply}}手目の{{move}}で、{{gain}}を取って{{paid}}を失いました。",
+        "lost": "{{ply}}手目の{{move}}のあと、{{piece}}を取られて取り返せませんでした。",
+        "free": "{{ply}}手目の{{move}}では、相手に取り返されずに駒を取る手がありました。",
+        "check": "{{ply}}手目の{{move}}の直後に王手をかけられました。",
+        "question": "ここでは何を指しますか？",
         "retry": "ここからやり直す",
-        "unrated": "もう一度指して、ちがう手を試しましょう。"
+        "unrated": "もう一度指して、ちがう手を試しましょう。",
+        "couldCheck": "{{ply}}手目の{{move}}では、王手をかける手がありました。",
+        "taken": "{{ply}}手目の{{move}}のあと、相手の{{attacker}}に{{piece}}を取られました。",
+        "finish": "{{ply}}手目の{{move}}で決めた詰みをもう一度",
+        "forced": "{{ply}}手目の{{move}}では、どの手を選んでも次に詰まされる局面でした。",
+        "perpetual": "{{ply}}手目の{{move}}では、詰みを避けても王手を続けて同じ局面が4度目になるので負けでした。",
+        "see": "この局面を見る"
       },
       "day": {
         "open": "今日のまとめ",
@@ -235,12 +249,26 @@
         "findBetter": "Look for a better move here"
       },
       "turn": {
-        "looking": "The AI is looking for the move that cost you the most…",
-        "none": "There was no single big mistake. The game slipped away little by little. Try it once more.",
-        "picture": "The position of your most costly move. {{move}} is the red arrow",
-        "here": "Move {{ply}}, {{move}}, cost you the most",
+        "looking": "The AI is checking your moves…",
+        "none": "There was no single big mistake in this game.",
+        "picture": "The board before move {{ply}}, with your move marked in red.",
+        "here": "Move {{ply}} ({{move}}) is worth another look.",
+        "missedMate": "On move {{ply}} ({{move}}), you missed mate in one.",
+        "mated": "They checkmated you right after move {{ply}} ({{move}}).",
+        "back": "On move {{ply}} ({{move}}), you missed a chance to take back.",
+        "trade": "On move {{ply}} ({{move}}), you traded your {{paid}} for their {{gain}}.",
+        "lost": "After move {{ply}} ({{move}}), they took your {{piece}} and you couldn’t take back.",
+        "free": "On move {{ply}} ({{move}}), you could have taken a piece with no way for them to take back.",
+        "check": "They put you in check right after move {{ply}} ({{move}}).",
+        "question": "What would you play here?",
         "retry": "Try again from here",
-        "unrated": "Play it again and try a different move."
+        "unrated": "Play it again and try a different move.",
+        "couldCheck": "On move {{ply}} ({{move}}), you missed a chance to give check.",
+        "taken": "After move {{ply}} ({{move}}), their {{attacker}} took your {{piece}}.",
+        "finish": "Replay mate on move {{ply}} ({{move}})",
+        "forced": "On move {{ply}} ({{move}}), every move allowed mate in one.",
+        "perpetual": "On move {{ply}} ({{move}}), avoiding mate meant losing for repeated checks.",
+        "see": "See the position"
       },
       "day": {
         "open": "Today’s summary",

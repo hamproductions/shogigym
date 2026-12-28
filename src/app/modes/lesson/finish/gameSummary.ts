@@ -1,26 +1,44 @@
+import type { Square } from 'tsshogi'
 import { isBad } from '@/utils/mistake'
-import { applyUsi, colorSide, positionOf, type Side } from '@/utils/shogi'
+import { colorSide, positionOf, type Side } from '@/utils/shogi'
 import { cachedReview } from '@/app/memory'
 import type { Game } from '@/app/types'
 
-type BadMove = { ply: number; sfen: string; usi: string; loss: number }
+export type GameTurn = { ply: number; sfen: string; usi: string; reply?: string; best?: string; previousCapture?: Square; forced?: 'mate' | 'perpetual' }
+type BadMove = GameTurn & { loss: number }
 
 export function gameSummary({ start, moves }: Game, userSide: Side) {
+  const position = positionOf(start)
   let at = start
   let own = 0
   let reviewed = 0
   let bad = 0
   let worst: BadMove | null = null
-  for (let i = 0; i < moves.length; i++) {
-    const yours = colorSide(positionOf(at).color) === userSide
-    const review = yours ? cachedReview(at, moves[i]) : undefined
+  let previousCapture: Square | undefined
+  for (const [i, usi] of moves.entries()) {
+    const yours = colorSide(position.color) === userSide
+    const move = position.createMoveByUSI(usi)
+    if (!move || move.usi !== usi || !position.doMove(move)) break
+    const review = yours ? cachedReview(at, usi) : undefined
     if (yours) own++
-    if (review) reviewed++
-    if (review && isBad(review.label)) {
-      bad++
-      if (!worst || review.loss > worst.loss) worst = { ply: i + 1, sfen: at, usi: moves[i], loss: review.loss }
+    if (review?.usi === usi && Number.isFinite(review.loss)) {
+      reviewed++
+      if (isBad(review.label)) {
+        bad++
+        if (!worst || review.loss > worst.loss)
+          worst = {
+            ply: i + 1,
+            sfen: at,
+            usi,
+            loss: review.loss,
+            reply: moves[i + 1],
+            best: typeof review.best?.move === 'string' ? review.best.move : undefined,
+            previousCapture,
+          }
+      }
     }
-    at = applyUsi(at, moves[i]) ?? at
+    previousCapture = move.capturedPieceType ? move.to : undefined
+    at = position.sfen
   }
   return { moves: moves.length, own, reviewed, bad, worst }
 }

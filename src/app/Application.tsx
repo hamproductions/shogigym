@@ -154,7 +154,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
       : recall.active
         ? recall.arrows
         : [...tesuji.arrows, ...drill.arrows, ...lesson.arrows, ...tsume.arrows, ...mateRound.arrows, ...reviewFlow.arrows],
-    review: spoilerFree || lesson.questionOpen ? null : coach.review,
+    review: spoilerFree || lesson.questionOpen || spar.replaying ? null : coach.review,
     reviewAt: coach.reviewAt,
     reply: board.smallReview?.active ? null : opponent.reply,
     upcoming: board.smallReview?.active || (drill.pauseAfterReply && !playing) ? undefined : upcoming,
@@ -266,7 +266,13 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     !reviewFlow.busy &&
     !readingReport &&
     !tsume.watching && (
-      <BoardBanners mistake={mistake} onBack={goBack} retry={drill.personal ? drill.retry : undefined} playOn={!spar.halted} plainDrill={!!drill.correction} />
+      <BoardBanners
+        mistake={mistake}
+        onBack={goBack}
+        retry={drill.personal ? drill.retry : undefined}
+        playOn={!spar.halted && !spar.over}
+        plainDrill={!!drill.correction}
+      />
     )
   )
   const { helpCard, hints, controlKey, hintsInPanel, keyInPanel, hintInStrip, hintWaits, answerStrip } = useHints({

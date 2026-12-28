@@ -306,7 +306,7 @@ export function BoardStage({
   const named = (place: 'top' | 'bottom') =>
     !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
   const sparEnded = mode === 'spar' && (spar.resigned || !!spar.aiEnded || !!spar.flagged || !!spar.repeated)
-  const showGameOver = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview && spar.endHidden !== sfen
+  const atResult = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview
   return (
     <BoardWrap className="app-board-wrap" data-eval={evalRate !== null || evalSlot || undefined} data-seated={seated || undefined}>
       <BoardScene className="app-board-scene">
@@ -444,8 +444,8 @@ export function BoardStage({
       <HintPlace className="app-hint-place">{stripHint}</HintPlace>
       {mode === 'spar' && spar.assist && !task && <CoachSpace>{rivalGame && <JobLine game={rivalGame} />}</CoachSpace>}
       {task && <PhoneTask task={task} />}
-      {showGameOver && <GameOverBanner spar={spar} flatView={view.flatView} />}
-      {announce && <AnnounceBadge key={announce.key} announce={announce} />}
+      {atResult && spar.endHidden !== sfen && <GameOverBanner spar={spar} flatView={view.flatView} />}
+      {!atResult && announce && <AnnounceBadge key={announce.key} announce={announce} />}
 
       {promotion && (
         <PromotionPicker position={position} flipped={flipped} options={promotion} faces={promotionFaces} onPick={commit} onCancel={input.cancelPromotion} />

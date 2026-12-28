@@ -5,6 +5,7 @@ import { useSession } from '@/app/hooks/session'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { knowsSmallGame, ownMoves, smallGameFollowing, smallGameRecord, type SmallGame } from '@/app/modes/lesson/finish/smallGames'
 import { Stars } from '@/app/modes/lesson/finish/Stars'
+import { useResultPress } from '@/app/modes/spar/useResultPress'
 import { GameOverHeadline, GameOverPanel } from '@/app/modes/spar/game-over.styles'
 import type { Spar } from '@/app/modes/spar/useSpar'
 import { BackLink } from '@/app/panels/panels.styles'
@@ -22,6 +23,7 @@ function endsLow({ position, gameOver, lastMove, flipped }: BoardSession) {
 
 export function SmallGameEnd({ spar, smallGame, won }: { spar: Spar; smallGame: SmallGame; won: boolean }) {
   const { t, i18n } = useTranslation()
+  const press = useResultPress()
   const space = i18n.language === 'ja' ? '' : ' '
   const text = useText()
   const session = useSession()
@@ -35,6 +37,9 @@ export function SmallGameEnd({ spar, smallGame, won }: { spar: Spar; smallGame: 
   const offersNext = !spar.backToLesson || knowsSmallGame(next)
   return (
     <GameOverPanel
+      onPointerDownCapture={press.onPointerDownCapture}
+      onPointerCancelCapture={press.onPointerCancelCapture}
+      onClickCapture={press.onClickCapture}
       role="status"
       data-high={endsLow(session) || undefined}
       css={{ top: 'auto', bottom: '2', transform: 'translateX(-50%)', '&[data-high]': { top: '2', bottom: 'auto', _compact: { top: 'auto', bottom: '2' } } }}

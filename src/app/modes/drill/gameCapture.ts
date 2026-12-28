@@ -1,7 +1,7 @@
 import { Position, Square, type Move } from 'tsshogi'
 import { myGames, outcomeOf, type StoredGame } from '@/app/games'
 import { capturesOn, exchangeGain, playMove, worth } from '@/utils/coach/exchange'
-import { SERIOUS } from '@/utils/coach/scene'
+import { lossOnReply, SERIOUS } from '@/utils/coach/scene'
 import { hasLegalMove } from '@/utils/legalMoves'
 import { isBad } from '@/utils/mistake'
 import { isAiGame } from '@/utils/mistakes'
@@ -38,14 +38,9 @@ function captureAt(position: Position, last: Move | undefined, card: MistakeItem
   const after = playMove(position, attempt)
   const reply = legal(after, next)
   if (!reply?.capturedPieceType) return
-  const moved = reply.to.equals(attempt.to)
-  const gain = attempt.capturedPieceType
-  if (gain && !moved) return
-  const paid = moved ? attempt.pieceType : reply.capturedPieceType
-  if (worth(paid) - (gain ? worth(gain) : 0) < SERIOUS) return
-  const end = playMove(after, reply)
-  if (capturesOn(end, reply.to).length || !hasLegalMove(end)) return
-  const origin = moved ? attempt.from : reply.to
+  const loss = lossOnReply(attempt, reply, playMove(after, reply))
+  if (!loss) return
+  const { paid, gain, origin } = loss
   const same = origin instanceof Square ? answer.from instanceof Square && answer.from.equals(origin) : answer.from === origin
   const square = same ? answer.to : origin
   const lost = { piece: reply.pieceType, taken: reply.capturedPieceType, square: reply.to }

@@ -14,6 +14,7 @@ type CoachInput = {
   live: boolean
   exchange: ExchangeLesson | null
   retry: ExchangeLesson | null
+  replaying: boolean
   erred: boolean
   takeBack: () => void
   over: boolean
@@ -29,9 +30,12 @@ export type Coach = {
   takeBack?: () => void
 }
 
-export function useCoach(session: BoardSession, { insights, analysis, reads, live, exchange, retry, erred, takeBack, over, spoilerFree }: CoachInput): Coach {
+export function useCoach(
+  session: BoardSession,
+  { insights, analysis, reads, live, exchange, retry, replaying, erred, takeBack, over, spoilerFree }: CoachInput,
+): Coach {
   const { mode, sfen, atEnd, userTurn, gameOver, visualMoving, preview } = session
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
   const [asked, setAsked] = useState({ sfen: '', step: 0 })
   if (asked.step && (asked.sfen !== sfen || !session.assist || spoilerFree)) setAsked({ sfen: '', step: 0 })
   const candidates = analysis?.candidates ?? (reads && !gameOver ? null : [])
@@ -42,7 +46,8 @@ export function useCoach(session: BoardSession, { insights, analysis, reads, liv
   )
   const harm = advice?.kind === 'danger' ? advice.insight.next?.harm?.kind : undefined
   const urgent = advice?.kind === 'check' || advice?.kind === 'mate' || harm === 'mate' || harm === 'mating'
-  const question = retry && !spoilerFree && !urgent ? exchangeText(retry, true) : undefined
+  const exchangeQuestion = retry && !spoilerFree && !urgent ? exchangeText(retry, true) : undefined
+  const question = replaying && session.assist && !spoilerFree ? t('finish.turn.question') : exchangeQuestion
   const message = question ? null : advice
   const best = candidates?.[0]
   const open = !!best && userTurn && !gameOver && !over && !preview && !visualMoving && !spoilerFree

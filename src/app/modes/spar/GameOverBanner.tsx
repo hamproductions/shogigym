@@ -1,16 +1,20 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Flex, Wrap } from 'styled-system/jsx'
 import { useSession } from '@/app/hooks/session'
 import { useEngineSupported } from '@/utils/engine'
+import { isMate, moveText } from '@/utils/shogi'
 import { flipTable } from '@/utils/events'
 import { useReviewVersion } from '@/app/memory'
 import { BackLink } from '@/app/panels/panels.styles'
-import { TurningPoint } from '@/app/modes/lesson/finish/TurningPoint'
+import { finalTurn } from '@/app/modes/lesson/finish/turningPointText'
+import { TurningPoint, TurnLabel } from '@/app/modes/lesson/finish/TurningPoint'
 import { SmallGameEnd } from '@/features/small-games/SmallGameEnd'
 import { usePresents } from '@/app/panels/usePresents'
 import type { Spar } from './useSpar'
 import { Button } from '@/app/ui/Button'
 import { Text } from '@/components/ui'
+import { useResultPress } from './useResultPress'
 import { GameOverHeadline, GameOverPanel } from './game-over.styles'
 import { RivalToken } from './RivalToken'
 import { EasierGame, easierGame } from '@/features/opponents/EasierGame'
@@ -21,7 +25,8 @@ import { Marks } from '@/app/ui/SideMark'
 
 export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boolean }) {
   const { t, i18n } = useTranslation()
-  const { mode, gameOver, toMove, userSide, sfen } = useSession()
+  const press = useResultPress()
+  const { mode, gameOver, toMove, userSide, sfen, game, sfens } = useSession()
   useReviewVersion()
   const presents = usePresents(mode === 'spar' && spar.assist)
   const rivalGame = useRivalGame(spar)
@@ -53,18 +58,27 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
   const lost = mode === 'spar' && spar.outcome === 'lost'
   const { origin, backToLesson, backToGame, small } = spar
   const drawn = mode === 'spar' && spar.outcome === 'drawn'
+  const easier = lost && !repeated ? easierGame(rivalGame) : undefined
+  const ply = game.moves.length
+  const last = lost && gameOver && !easier && !!summary && (!summary.worst || summary.worst.ply === ply - 1)
+  const finishTurn = useMemo(() => (last ? finalTurn(sfens, game.moves) : null), [last, sfens, game.moves])
+  const turn = finishTurn?.forced ? finishTurn : (summary?.worst ?? finishTurn)
+  const beforeWin = mode === 'spar' && gameOver && spar.outcome === 'won' && !small && ply ? sfens[ply - 1] : undefined
+  const finish = beforeWin && isMate(beforeWin, game.moves[ply - 1]) ? moveText(beforeWin, game.moves[ply - 1]) : null
   if (mode === 'spar' && small && !drawn && (!lost || small.kind !== 'battle')) return <SmallGameEnd spar={spar} smallGame={small} won={!lost} />
   const rival = mode === 'spar' ? spar.rival : undefined
   const named =
     rival && !repeated && aiEnded !== 'declare' && t(lost ? 'shell.lostTo' : 'shell.beat', { name: i18n.language === 'ja' ? rival.name.ja : rival.name.en })
-  const mistaken = !repeated && !!summary?.worst
-  const easier = lost && !repeated ? easierGame(rivalGame) : undefined
+  const mistaken = !repeated && !!turn
   const next = mode === 'spar' && !backToLesson ? spar.nextRival() : undefined
   const main = lost ? (easier ? 'easier' : mistaken ? 'retry' : 'again') : backToLesson ? 'lesson' : next ? 'next' : mistaken ? 'review' : 'again'
   const tone = (kind: typeof main) => (kind === main ? 'primary' : 'secondary')
   const facts = summary && [t('app.gameMoves', { count: summary.moves }), ...(summary.reviewed && !lost ? [t('app.gameBadMoves', { count: summary.bad })] : [])]
   return (
     <GameOverPanel
+      onPointerDownCapture={press.onPointerDownCapture}
+      onPointerCancelCapture={press.onPointerCancelCapture}
+      onClickCapture={press.onClickCapture}
       role="status"
       maxH="calc(100% - 16px)"
       overflowY="auto"
@@ -113,11 +127,24 @@ export function GameOverBanner({ spar, flatView }: { spar: Spar; flatView: boole
       {rivalGame?.job && rivalGame.done && <Job job={rivalGame.job} side={userSide} done />}
       {easier && rivalGame && <EasierGame spar={spar} game={rivalGame} easier={easier} />}
       {lost && summary && !repeated && !easier && !(flagged && !mistaken) && (
-        <TurningPoint summary={summary} rating={spar.assist && supported} stopped={spar.resigned && !gameOver} side={userSide} onRetry={spar.retryFrom} />
+        <TurningPoint
+          summary={summary}
+          turn={turn}
+          rating={spar.assist && supported}
+          stopped={spar.resigned && !gameOver}
+          side={userSide}
+          actionId={spar.resultId}
+          onOpen={turn?.forced ? spar.seeTurn : spar.retryFrom}
+        />
       )}
       {!lost && !drawn && origin && <strong>{t(`finish.won.${origin.goal}`)}</strong>}
       {mode === 'spar' && (
-        <Wrap gap="2" align="center" justifyContent="center" mt="1">
+        <Wrap gap="2" align="center" justifyContent="center" mt="1" maxW="100%">
+          {finish && (
+            <Button id={spar.resultId} minH="11" maxW="100%" whiteSpace="normal" h="auto" onClick={(event) => spar.retryFrom(ply, event)}>
+              <TurnLabel>{t('finish.turn.finish', { ply, move: finish })}</TurnLabel>
+            </Button>
+          )}
           {backToLesson && (
             <Button minH="11" variant={tone('lesson')} onClick={backToLesson}>
               {t(origin?.fromGame ? 'myGames.back' : 'finish.game.back')}

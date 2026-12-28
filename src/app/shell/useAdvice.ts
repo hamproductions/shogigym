@@ -17,7 +17,7 @@ export function useAdvice({ session, modes, pendingFurigoma }: AdviceInput) {
   const candidateMoves = useCandidateMoves(
     board,
     evaluation.analysis,
-    !spoilerFree && (mode !== 'spar' || (!spar.halted && !spar.newGameOpen && !spar.over)) && !pendingFurigoma,
+    !spoilerFree && !spar.replaying && (mode !== 'spar' || (!spar.halted && !spar.newGameOpen && !spar.over)) && !pendingFurigoma,
   )
   const says = useCoach(board, {
     insights,
@@ -26,6 +26,7 @@ export function useAdvice({ session, modes, pendingFurigoma }: AdviceInput) {
     live: spar.live,
     exchange: spar.exchange,
     retry: spar.retry,
+    replaying: spar.replaying,
     erred: spar.erred,
     takeBack: spar.takeBack,
     over: mode === 'spar' && spar.over,

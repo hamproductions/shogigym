@@ -43,7 +43,7 @@ export function attackersBySquare(board: ImmutableBoard, color: Color) {
   return map
 }
 
-export function legalMoves(position: Position): Move[] {
+export function legalMoves(position: Position, { allPromotions = false } = {}): Move[] {
   const moves: Move[] = []
   const add = (from: Square | PieceType, to: Square) => {
     const move = position.createMove(from, to)
@@ -51,7 +51,7 @@ export function legalMoves(position: Position): Move[] {
     const promoted = move.withPromote()
     const promotes = from instanceof Square && isPromotable(move.pieceType) && position.isValidMove(promoted)
     if (promotes) moves.push(promoted)
-    if ((!promotes || DECLINABLE.has(move.pieceType)) && position.isValidMove(move)) moves.push(move)
+    if ((!promotes || allPromotions || DECLINABLE.has(move.pieceType)) && position.isValidMove(move)) moves.push(move)
   }
   for (const from of position.board.listSquaresByColor(position.color))
     reach(position.board, from, position.board.at(from)!, (to) => {

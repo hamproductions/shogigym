@@ -13,6 +13,7 @@ export type SparConfig = SparGame & {
   rival?: string
   opening?: string
   gameId?: string
+  replayPly?: number
   origin?: PlayOrigin
   parked?: Snapshot
   begun?: true

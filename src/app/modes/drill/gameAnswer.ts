@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next'
 import { distance } from '@/utils/attackers'
 import { capturesOn, legalMove, passed, playMove, worth } from '@/utils/coach/exchange'
 import { ideaOf, ideaText, sceneOf } from '@/utils/coach/ideas'
-import { pieceWord } from '@/utils/coach/names'
+import { pieceInText, pieceWord } from '@/utils/coach/names'
 import type { Scene } from '@/utils/coach/scene'
 import i18n from '@/utils/i18n'
 import { hasLegalMove } from '@/utils/legalMoves'
@@ -13,15 +13,6 @@ import { PIECE_VALUE } from '@/utils/pieceValues'
 import { moveText } from '@/utils/shogi'
 import type { PieceLoss } from './cards'
 
-function nameOf(type: PieceType) {
-  if (i18n.language === 'ja') {
-    if (type === PieceType.PROM_PAWN) return 'と金'
-    if (type === PieceType.ROOK) return '飛車'
-    if (type === PieceType.KNIGHT) return '桂馬'
-  }
-  return pieceWord(type)
-}
-
 const guards = (position: Position, color: Color, target: Square) => position.listAttackers(target).filter((sq) => position.board.at(sq)?.color === color)
 
 const goldSteps = new Set([PieceType.GOLD, PieceType.PROM_PAWN, PieceType.PROM_LANCE, PieceType.PROM_KNIGHT, PieceType.PROM_SILVER])
@@ -30,10 +21,10 @@ export function exchangeInGame(capture: PieceLoss, t: TFunction) {
   const { piece, taken, square } = capture
   if (capture.kind === 'loose') return t('cards.game.noRecapture', { piece: pieceWord(piece), target: pieceWord(taken), square: squareName(square) })
   return t(capture.paid === taken ? 'cards.game.tradeBack' : 'cards.game.tradePromotion', {
-    gain: nameOf(capture.gain),
+    gain: pieceInText(capture.gain),
     square: squareName(square),
-    piece: nameOf(piece),
-    target: nameOf(taken),
+    piece: pieceInText(piece),
+    target: pieceInText(taken),
   })
 }
 
@@ -41,17 +32,17 @@ export function savedPiece(capture: PieceLoss, t: TFunction) {
   const { piece, taken, square, saved } = capture
   if (capture.kind === 'trade')
     return t('cards.game.kept', {
-      paid: nameOf(capture.paid),
-      gain: nameOf(capture.gain),
+      paid: pieceInText(capture.paid),
+      gain: pieceInText(capture.gain),
       square: squareName(capture.saved.square),
-      safe: nameOf(capture.saved.piece),
+      safe: pieceInText(capture.saved.piece),
     })
-  const values = { piece: nameOf(piece), taken: nameOf(taken), lost: squareName(square) }
+  const values = { piece: pieceInText(piece), taken: pieceInText(taken), lost: squareName(square) }
   if (!saved) return t('cards.game.inHand', values)
   if (saved.tookAttacker) return t('cards.game.tookFirst', values)
   return t(saved.square.equals(square) ? 'cards.game.safeNow' : 'cards.game.safeElsewhere', {
     ...values,
-    safe: nameOf(saved.piece),
+    safe: pieceInText(saved.piece),
     square: squareName(saved.square),
   })
 }
@@ -62,12 +53,12 @@ export function lostDrop(sfen: string, usi: string, reply?: string) {
   if (!scene) return
   const { after, me, to, move } = scene
   if (!capturesOn(after, to).some((m) => m.pieceType === PieceType.KING && (!reply || reply === m.usi))) return
-  const values = { square: squareName(to), piece: nameOf(move.pieceType) }
+  const values = { square: squareName(to), piece: pieceInText(move.pieceType) }
   const guard = after.board
     .listSquaresByColor(me)
     .find((at) => Math.abs(to.file - at.file) === 1 && to.rank - at.rank === (me === Color.BLACK ? 1 : -1) && goldSteps.has(after.board.at(at)!.type))
   return guard
-    ? i18n.t('cards.game.behind', { ...values, guard: nameOf(after.board.at(guard)!.type), from: squareName(guard) })
+    ? i18n.t('cards.game.behind', { ...values, guard: pieceInText(after.board.at(guard)!.type), from: squareName(guard) })
     : i18n.t('cards.game.kingTakes', values)
 }
 
@@ -77,7 +68,7 @@ export function replyText(sfen: string, usi: string, t: TFunction, attempt?: { s
   const { before, move, to } = scene
   const square = squareName(to)
   if (move.capturedPieceType) {
-    const values = { piece: nameOf(move.pieceType), target: nameOf(move.capturedPieceType), square }
+    const values = { piece: pieceInText(move.pieceType), target: pieceInText(move.capturedPieceType), square }
     if (attempt) {
       if (!capturesOn(scene.after, to).length) return t('cards.game.noRecapture', values)
       const tried = sceneOf(attempt.sfen, attempt.usi)
@@ -112,7 +103,11 @@ function finish({ after, foe, me, to }: Scene) {
   const king = after.board.findKing(foe)
   const guard = guards(after, me, to)[0]
   if (king && guard && distance(king, to) === 1 && guards(after, me, king).some((at) => at.equals(to)))
-    return i18n.t('cards.game.mateGuard', { piece: nameOf(after.board.at(to)!.type), guard: nameOf(after.board.at(guard)!.type), from: squareName(guard) })
+    return i18n.t('cards.game.mateGuard', {
+      piece: pieceInText(after.board.at(to)!.type),
+      guard: pieceInText(after.board.at(guard)!.type),
+      from: squareName(guard),
+    })
   return i18n.t('cards.game.mate')
 }
 
@@ -124,10 +119,10 @@ function onCapture({ after, to }: Scene, second?: string, third?: string) {
   const back = next.createMoveByUSI(third)
   if (back?.capturedPieceType && next.isValidMove(back)) {
     return i18n.t('cards.game.answer', {
-      their: nameOf(takes.pieceType),
-      piece: nameOf(takes.capturedPieceType),
-      ours: nameOf(back.pieceType),
-      target: nameOf(back.capturedPieceType),
+      their: pieceInText(takes.pieceType),
+      piece: pieceInText(takes.capturedPieceType),
+      ours: pieceInText(back.pieceType),
+      target: pieceInText(back.capturedPieceType),
     })
   }
 }
@@ -141,7 +136,8 @@ function changedReach({ after, before, me, foe, to, from }: Scene) {
     const hit = capturesOn(view, target).find(
       ({ from: at }) => at instanceof Square && (!at.equals(to) || !from) && !guards(before, me, target).some((sq) => sq.equals(at)),
     )
-    if (hit) return i18n.t('cards.game.attack', { piece: nameOf(hit.pieceType), target: nameOf(after.board.at(target)!.type), square: squareName(target) })
+    if (hit)
+      return i18n.t('cards.game.attack', { piece: pieceInText(hit.pieceType), target: pieceInText(after.board.at(target)!.type), square: squareName(target) })
   }
   for (const target of targets(me)) {
     const friend = after.board.at(target)!
@@ -150,7 +146,7 @@ function changedReach({ after, before, me, foe, to, from }: Scene) {
     const test = view.clone()
     test.board.remove(target)
     if (legalMove(test, to, target))
-      return i18n.t('cards.game.guard', { piece: nameOf(after.board.at(to)!.type), target: nameOf(friend.type), square: squareName(target) })
+      return i18n.t('cards.game.guard', { piece: pieceInText(after.board.at(to)!.type), target: pieceInText(friend.type), square: squareName(target) })
   }
 }
 

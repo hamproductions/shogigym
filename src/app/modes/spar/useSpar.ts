@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN } from 'tsshogi'
 import { opponentAt, rivalOf } from '@/data/opponents'
+import { focusBoard } from '@/features/board-keys/BoardKeys'
 import { isRivalStart } from '@/features/opponents/handicap'
 import { colorSide, hasLegalMove, otherSide, positionOf, type Side } from '@/utils/shogi'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
@@ -81,6 +82,7 @@ export function useSpar(
   const { mode, game, sfens, cursor, userSide, opponentMoving } = session
   const [resigned, setResigned] = useState(false)
   const [aiStopped, setAiEnded] = useState<AiEnd | null>(null)
+  const resultId = useId()
   const [endHidden, setEndHidden] = useState('')
   const [newGame, setNewGame] = useState<{ preset: GamePreset } | null>(null)
   const [furigomaBanner, setFurigomaBanner] = useState<string | null>(null)
@@ -110,6 +112,7 @@ export function useSpar(
   const outcome = outcomeOf(ending)
   const unjudged = ownRules || repeated === 'loss' || (!!small && !!repeated)
   const assist = !unjudged && (over ? !coachHidden : config.coach === 'live')
+  const replaying = mode === 'spar' && !over && session.atEnd && !session.preview && config.replayPly === cursor + 1
   const { review, reviewAt } = coach
 
   useGameRecord(session, { over, origin, small })
@@ -120,20 +123,22 @@ export function useSpar(
     if (mode === 'spar' && opening === undefined) setConfig((now) => ({ ...now, opening: resolveAiStrategy(aiStrategy, otherSide(userSide)) }))
   }, [mode, config, opening, aiStrategy, userSide])
 
-  useGameReviews(session, { coach, ownRules, assist, setNudge })
+  useGameReviews(session, { coach, ownRules, assist: assist && !replaying, setNudge })
 
   const lastUserMove = (() => {
     for (let i = game.moves.length - 1; i >= 0; i--) if (sfens[i] && colorSide(positionOf(sfens[i]).color) === userSide) return i
     return -1
   })()
 
-  const erred = mode === 'spar' && assist && !over && !!review && reviewAt > 0 && cursor >= reviewAt && reviewAt === lastUserMove + 1 && isBad(review.label)
+  const erred =
+    mode === 'spar' && assist && !over && !replaying && !!review && reviewAt > 0 && cursor >= reviewAt && reviewAt === lastUserMove + 1 && isBad(review.label)
   const live = mode === 'spar' && assist && session.ai && session.atEnd && !session.preview && !session.trial && !small && !over && !paused && !newGame
   const answered = live && erred && session.userTurn
   const exchange = useMemo(() => (answered && review ? exchangeLesson(sfens, game.moves, review) : null), [answered, sfens, game.moves, review])
   const [retry, setRetry] = useState<{ sfen: string; ply: number; lesson: ExchangeLesson } | null>(null)
   const sameTurn = retry && live && retry.sfen === session.sfen && retry.ply === cursor && !session.selection
   if (retry && !sameTurn) setRetry(null)
+  if (mode === 'spar' && config.replayPly !== undefined && config.replayPly !== game.moves.length + 1) setConfig({ ...config, replayPly: undefined })
 
   const returnTo = (ply: number) => {
     forgetReply()
@@ -144,7 +149,8 @@ export function useSpar(
     session.truncate(ply)
   }
 
-  const reopen = () => {
+  const reopen = (replayPly?: number) => {
+    setConfig((current) => ({ ...current, gameId: undefined, begun: true, replayPly }))
     setResigned(false)
     setAiEnded(null)
     setEndHidden('')
@@ -161,18 +167,30 @@ export function useSpar(
     setNudge(exchange ? null : t('app.takeBackYourLastMove'))
   }
 
-  const retryFrom = (ply: number) => {
+  const focusResult = (event: MouseEvent) => {
+    if (event.detail === 0) requestAnimationFrame(() => document.getElementById(resultId)?.focus())
+  }
+
+  const seeTurn = (ply: number, event: MouseEvent) => {
+    session.exitPreview()
+    session.setSelection(null)
+    session.setCursor(ply - 1)
+    focusResult(event)
+  }
+
+  const retryFrom = (ply: number, event: MouseEvent) => {
     session.exitPreview()
     returnTo(ply - 1)
-    reopen()
+    reopen(ply)
     setTab('coach')
-    setNudge(t('finish.game.findBetter'))
+    setNudge(outcome === 'won' || config.coach === 'live' ? null : t('finish.game.findBetter'))
+    if (event.detail === 0) requestAnimationFrame(focusBoard)
   }
 
   const begin = (start: string, side: Side, next: SparConfig) => {
     forgetReply()
     load(start, side, 'spar', null)
-    setConfig({ ...next, begun: true, opening: undefined, gameId: undefined })
+    setConfig({ ...next, begun: true, opening: undefined, gameId: undefined, replayPly: undefined })
   }
 
   const startNew = (side: Side, next = gameFromSettings()) => begin(InitialPositionSFEN.STANDARD, side, { ...next, origin: undefined, parked: config.parked })
@@ -235,10 +253,12 @@ export function useSpar(
     clockFace: clock.face,
     endHidden,
     setEndHidden,
-    showEnd: () => {
+    resultId,
+    showEnd: (event: MouseEvent) => {
       session.exitPreview()
       session.setCursor(game.moves.length)
       setEndHidden(REOPENED)
+      focusResult(event)
     },
     reopened: endHidden === REOPENED,
     nextRival: () => (outcome === 'won' && game.start === InitialPositionSFEN.STANDARD ? nextRival(rivalOf(config)) : undefined),
@@ -263,6 +283,7 @@ export function useSpar(
     erred,
     live,
     exchange,
+    replaying,
     retry: sameTurn ? retry.lesson : null,
     takeBack,
     reviewGame,
@@ -279,6 +300,7 @@ export function useSpar(
     playOut,
     playSmall,
     retryFrom,
+    seeTurn,
     ...lessonReturn(config, { slots, onBackToLesson, onResumeGame, lessonAfter }),
     rematch: () => {
       if (origin) return replaceGame(() => startFrom(origin, config))

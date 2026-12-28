@@ -227,7 +227,14 @@ export function ModeBar({
             </>
           )}
           {mode === 'spar' && game.moves.length > 0 && spar.over && !practice && (!atEnd || !!preview || spar.endHidden === sfen) && (
-            <BarButton size="sm" variant="primary" _compact={{ order: '2', w: 'auto', px: '3' }} onClick={spar.showEnd} title={t('playing.resultHelp')}>
+            <BarButton
+              id={spar.resultId}
+              size="sm"
+              variant="primary"
+              _compact={{ order: '2', w: 'auto', px: '3' }}
+              onClick={spar.showEnd}
+              title={t('playing.resultHelp')}
+            >
               {t('playing.result')}
             </BarButton>
           )}
