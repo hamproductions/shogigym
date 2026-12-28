@@ -250,7 +250,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
 
   const question = item ? questionOf(item, t, i18n.language) : ''
   const personal = item?.kind === 'mistake' && !item.mistake.trick ? item.mistake : undefined
-  const loose = item?.kind === 'mistake' && item.capture?.kind === 'loose' ? item.capture : undefined
+  const loss = item?.kind === 'mistake' && item.capture?.kind !== 'recapture' ? item.capture : undefined
   const { lastMove, prevSfen, preview, cursor } = session
   const answered = drill && (drill.result === 'right' || drill.fixed) && cursor === drill.base + 1 && !session.trial
   const other = drill?.other
@@ -260,7 +260,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     if (!lastMove || !prevSfen) return ''
     if (!preview) {
       if (!answered || prevSfen !== personal.sfen) return ''
-      if (loose && lastMove === personal.best) return savedPiece(loose, t)
+      if (loss && lastMove === personal.best) return savedPiece(loss, t)
       return gameAnswer(personal, lastMove, other)
     }
     if (!mistakes.previewing) return ''
@@ -268,7 +268,7 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     const capture = preview.step === 2 && lostDrop(personal.sfen, preview.moves[0], lastMove)
     const reply = preview.step % 2 === 0 && replyText(prevSfen, lastMove, t)
     return capture || reply || moveGloss(prevSfen, lastMove)
-  }, [personal, loose, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
+  }, [personal, loss, lastMove, prevSfen, preview, answered, other, mistakes.previewing, mistakes.mistake?.reason, t])
   const atCard = !preview && cursor === drill?.base && !session.trial
   const positionCard = (item?.kind === 'position' || item?.kind === 'win') && readsNotation(item.course)
   const review = positionCard && mistakes.previewing && !mistakes.mistake?.known ? mistakes.mistake?.verdict : undefined

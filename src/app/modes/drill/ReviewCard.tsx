@@ -17,11 +17,10 @@ import { CheckAnswers } from '@/features/is-it-mate/CheckAnswers'
 import { BranchAnswers } from '@/features/which-one/BranchAnswers'
 import { CardWords } from '@/features/sheets/SheetBlocks'
 import { lessonText, setupOf } from '@/utils/book'
-import { pieceWord } from '@/utils/coach/names'
 import { courseTitle } from '@/utils/model'
 import { sfenAfter, squareName } from '@/utils/notation'
 import { moveText, PIECE_CHAR, positionOf } from '@/utils/shogi'
-import { lostDrop } from './gameAnswer'
+import { exchangeInGame, lostDrop } from './gameAnswer'
 import { askedAgain, cardNumber, isFirstGameCue, pieceNumber, type DrillState } from './state'
 import type { TapCard } from './useTapCard'
 import type { Drill } from './useDrill'
@@ -86,13 +85,23 @@ function OwnMistake({ item, drill, mistakePreview }: { item: Extract<ReviewItem,
   if (mistakePreview) return null
   const { capture } = item
   const reason =
-    capture?.kind === 'loose'
-      ? t('cards.game.noRecapture', { piece: pieceWord(capture.piece), target: pieceWord(capture.taken), square: squareName(capture.square) })
+    capture && capture.kind !== 'recapture'
+      ? exchangeInGame(capture, t)
       : (lostDrop(item.mistake.sfen, item.mistake.played) ?? reasonIn(item.mistake, i18n.language))
   if (!reason) return null
   return (
-    <Note as="details" mt="3">
-      <styled.summary cursor="pointer">{t('cards.game.earlier')}</styled.summary>
+    <Note
+      as="details"
+      mt="3"
+      py="0"
+      _open={{ pb: '2.5' }}
+      onToggle={(event) => {
+        if (event.currentTarget.hasAttribute('open')) event.currentTarget.scrollIntoView({ block: 'nearest' })
+      }}
+    >
+      <styled.summary cursor="pointer" minH="11" alignContent="center">
+        {t('cards.game.earlier')}
+      </styled.summary>
       <Marks>{reason}</Marks>
     </Note>
   )

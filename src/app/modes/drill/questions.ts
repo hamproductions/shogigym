@@ -65,6 +65,7 @@ export function questionOf(item: ReviewItem, t: TFunction, lang: string): string
   if (item.kind === 'mistake' && item.mistake.trick) return t('myGames.albumAsk', { trick: tesujiName(item.mistake.trick, lang === 'ja' ? 'ja' : 'en') })
   if (item.kind === 'mistake' && item.capture) {
     if (item.capture.kind === 'loose') return t('cards.game.loose')
+    if (item.capture.kind === 'trade') return t('cards.game.trade')
     const { piece, taken, promoted } = item.capture
     const values = { piece: pieceWord(piece), taken: pieceWord(taken) }
     return promoted ? t('cards.game.tookAndPromoted', { ...values, promoted: pieceWord(promoted) }) : t('cards.game.took', values)

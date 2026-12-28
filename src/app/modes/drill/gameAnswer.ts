@@ -11,7 +11,7 @@ import type { Mistake } from '@/utils/mistakes'
 import { squareName } from '@/utils/notation'
 import { PIECE_VALUE } from '@/utils/pieceValues'
 import { moveText } from '@/utils/shogi'
-import type { GameCapture } from './cards'
+import type { PieceLoss } from './cards'
 
 function nameOf(type: PieceType) {
   if (i18n.language === 'ja') {
@@ -26,7 +26,26 @@ const guards = (position: Position, color: Color, target: Square) => position.li
 
 const goldSteps = new Set([PieceType.GOLD, PieceType.PROM_PAWN, PieceType.PROM_LANCE, PieceType.PROM_KNIGHT, PieceType.PROM_SILVER])
 
-export function savedPiece({ piece, taken, square, saved }: Extract<GameCapture, { kind: 'loose' }>, t: TFunction) {
+export function exchangeInGame(capture: PieceLoss, t: TFunction) {
+  const { piece, taken, square } = capture
+  if (capture.kind === 'loose') return t('cards.game.noRecapture', { piece: pieceWord(piece), target: pieceWord(taken), square: squareName(square) })
+  return t(capture.paid === taken ? 'cards.game.tradeBack' : 'cards.game.tradePromotion', {
+    gain: nameOf(capture.gain),
+    square: squareName(square),
+    piece: nameOf(piece),
+    target: nameOf(taken),
+  })
+}
+
+export function savedPiece(capture: PieceLoss, t: TFunction) {
+  const { piece, taken, square, saved } = capture
+  if (capture.kind === 'trade')
+    return t('cards.game.kept', {
+      paid: nameOf(capture.paid),
+      gain: nameOf(capture.gain),
+      square: squareName(capture.saved.square),
+      safe: nameOf(capture.saved.piece),
+    })
   const values = { piece: nameOf(piece), taken: nameOf(taken), lost: squareName(square) }
   if (!saved) return t('cards.game.inHand', values)
   if (saved.tookAttacker) return t('cards.game.tookFirst', values)

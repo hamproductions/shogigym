@@ -13,9 +13,11 @@ export type MoveItem = MoveSource & { kind: 'position' | 'win'; key: string; mov
 export type TapItem = { kind: 'tap'; key: string; sfen: string; side: Side; task: TapTask; figure?: LessonFigure; piece?: PieceType; course?: Course }
 export type CheckItem = Check & { kind: 'check'; key: string }
 export type BranchItem = BranchCard & { kind: 'branch'; key: string }
-export type GameCapture =
-  | { kind: 'recapture'; piece: PieceType; taken: PieceType; promoted?: PieceType }
-  | { kind: 'loose'; piece: PieceType; taken: PieceType; square: Square; saved: { piece: PieceType; square: Square; tookAttacker: boolean } | null }
+type SavedPiece = { piece: PieceType; square: Square; tookAttacker: boolean }
+export type PieceLoss = { piece: PieceType; taken: PieceType; square: Square } & (
+  { kind: 'loose'; saved: SavedPiece | null } | { kind: 'trade'; paid: PieceType; gain: PieceType; saved: SavedPiece }
+)
+export type GameCapture = { kind: 'recapture'; piece: PieceType; taken: PieceType; promoted?: PieceType } | PieceLoss
 export type MistakeItem = { kind: 'mistake'; key: string; mistake: Mistake; capture?: GameCapture }
 export type ReviewItem = MoveItem | CheckItem | BranchItem | MistakeItem | SheetReviewItem | TapItem
 
