@@ -84,6 +84,7 @@ export function useModes({
     mode,
     needsPicking: (mode === 'lesson' && !course) || (mode === 'drill' && !drill.item),
     welcome: levels.welcome,
+    browsing: mode === 'lesson' && !course && !session.sourceMarks && !view.hideUi && !cameraOpen && !levels.welcome,
   })
   const lesson = useLesson(session, { mistakes, load, setTab, setSheetOpen: layout.setSheetOpen, compact: layout.compact })
   const tsume = useTsume(session, { mistakes, load, setTab, level: levels.level })

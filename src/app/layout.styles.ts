@@ -39,11 +39,20 @@ export const AppShell = styled(ShellBase, {
   base: {
     '&[data-panel-hidden]:not([data-fs])': { gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr) 0' },
     '&[data-zoned]:not([data-fs])': { gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr)' },
+    '&[data-library]': {
+      gridTemplateColumns: 'var(--rail-w) minmax(0, 1fr)',
+      '& > .app-stage': { display: 'none' },
+    },
     '&[data-fs]': { p: '0 0 env(safe-area-inset-bottom)', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'minmax(0, 1fr)' },
     _compact: {
       '&[data-panel-hidden]:not([data-fs])': { gridTemplateColumns: 'minmax(0, 1fr)' },
       '&[data-drawer-open]': { pb: '0' },
-      '&[data-drawer-open]:not([data-fs]):not([data-sheet-set])': {
+      '&[data-drawer-open][data-panel-side]:not([data-fs])': {
+        gridTemplateColumns: 'minmax(0, 1fr) clamp(160px, var(--panel-w), 70vw)',
+        gridTemplateRows: 'auto minmax(0, 1fr)',
+      },
+      '&[data-library]': { gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: '0 minmax(0, 1fr) auto' },
+      '&[data-drawer-open]:not([data-library]):not([data-fs]):not([data-sheet-set])': {
         gridTemplateRows: 'minmax(0, 1fr) max(34dvh, calc(100dvh - 62px - 128vw)) auto',
       },
       '&[data-focus]:not([data-fs]):not([data-sheet-set])': { gridTemplateRows: 'minmax(0, 1fr) max(34dvh, calc(100dvh - 62px - 128vw)) 56px' },

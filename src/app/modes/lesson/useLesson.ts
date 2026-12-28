@@ -1,4 +1,4 @@
-import { LESSON_SHEET } from '@/app/hooks/useLayout'
+import { LESSON_SHEET, libraryHeight } from '@/app/hooks/useLayout'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InitialPositionSFEN, Square } from 'tsshogi'
@@ -271,7 +271,10 @@ export function useLesson(session: BoardSession, { mistakes, load, setTab, setSh
   const leave = () => {
     load(InitialPositionSFEN.STANDARD, 'sente', 'lesson', null)
     setPickerSetup(null)
-    if (compact) setSheetOpen(true)
+    if (compact) {
+      const height = libraryHeight()
+      setSheetOpen(height >= 50, height)
+    }
   }
 
   const showBoard = () => {

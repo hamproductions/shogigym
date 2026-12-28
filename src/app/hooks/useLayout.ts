@@ -8,7 +8,8 @@ type PanelPrefs = { width: number; hidden: boolean; side?: boolean }
 
 const PANEL_KEY = 'joseki-practice:panel:v1'
 
-const LIBRARY_SHEET = 78
+const EXPANDED_SHEET = 78
+export const libraryHeight = () => loadSheetHeight() ?? 50
 export { LESSON_SHEET }
 
 const roomyPanel = () => Math.round(Math.min(400, Math.max(330, window.innerWidth * 0.26)))
@@ -34,7 +35,9 @@ export function scrollPanelTop(smooth = false) {
   })
 }
 
-export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taikyoku'; needsPicking: boolean; welcome: boolean }) {
+type LayoutOptions = { mode: Mode | 'taikyoku'; needsPicking: boolean; welcome: boolean; browsing?: boolean }
+
+export function useLayout({ mode, needsPicking, welcome, browsing = false }: LayoutOptions) {
   const [viewport, setViewport] = useState({ w: 1440, h: 900 })
   const [compact, setCompact] = useState(false)
   const [panelPrefs, setPanelPrefs] = useState<PanelPrefs>({ width: 380, hidden: false })
@@ -68,7 +71,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     if (compact && !welcome && (needsPicking || mode === 'lesson')) {
       setDrawer(true)
       if (mode === 'lesson' && sheetH === null) {
-        setSheetH(needsPicking ? LIBRARY_SHEET : LESSON_SHEET)
+        setSheetH(needsPicking ? libraryHeight() : LESSON_SHEET)
         setSheetOpen(true)
       }
     }
@@ -77,14 +80,14 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     if (drawer) scrollPanelTop()
   }, [drawer])
 
-  const panelHidden = compact ? !drawer : panelPrefs.hidden
+  const panelHidden = !browsing && (compact ? !drawer : panelPrefs.hidden)
   const floatingAvailable =
     !compact &&
     !!zones &&
     (zones.floatingAvailable ?? (zones.over.width >= 280 && zones.over.height >= 240 && zones.under.width >= 280 && zones.under.height >= 240)) &&
     (!needsPicking || (zones.over.width >= 320 && zones.over.height >= Math.max(520, viewport.h * 0.75)))
   const panelSide = !compact && (!!panelPrefs.side || (panelPrefs.side === undefined && (mode === 'analyze' || mode === 'lesson')) || !floatingAvailable)
-  const zoned = !compact && !panelSide
+  const zoned = !browsing && !compact && !panelSide
   const twoPanels = zoned && !panelPrefs.hidden && !!zones && mode !== 'tsume'
 
   const compactRef = useLatest(compact)
@@ -103,13 +106,15 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
       console.warn('panel prefs not persisted', error)
     }
   }
-  const togglePanel = () => setPanel({ hidden: !panelHiddenRef.current })
+  const togglePanel = () => {
+    if (!browsing) setPanel({ hidden: !panelHiddenRef.current })
+  }
 
   const resizeSheet = (clientY: number) => {
     const bounds = document.querySelector('.app-shell')?.getBoundingClientRect()
     const height = bounds?.height ?? window.innerHeight
     const top = bounds?.top ?? 0
-    const next = Math.round(Math.min(78, Math.max(22, 100 - ((clientY - top) / height) * 100)))
+    const next = Math.round(Math.min(EXPANDED_SHEET, Math.max(22, 100 - ((clientY - top) / height) * 100)))
     setSheetH(next)
     setSheetOpen(next >= 50)
   }
@@ -123,6 +128,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
 
   return {
     compact,
+    browsing,
     drawer,
     setDrawer,
     panelWidth: panelPrefs.width,
@@ -145,7 +151,7 @@ export function useLayout({ mode, needsPicking, welcome }: { mode: Mode | 'taiky
     sheetOpen,
     setSheetOpen: (open: boolean | null, height?: number) => {
       setSheetOpen(open)
-      setSheetH(height ?? (open === null ? loadSheetHeight() : open ? LIBRARY_SHEET : 30))
+      setSheetH(height ?? (open === null ? loadSheetHeight() : open ? EXPANDED_SHEET : 30))
     },
   }
 }

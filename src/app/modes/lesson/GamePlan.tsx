@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box, Flex, Wrap, styled } from 'styled-system/jsx'
+import { Icon } from '@/app/icons'
 import { Button } from '@/app/ui/Button'
+import { FlipMarks } from '@/app/ui/SideMark'
 import { finishedChapters } from '@/data/curriculum'
 import type { Text } from '@/data/strategies'
-import { FlowChart } from '@/features/sheets/FlowChart'
+import { MovePicture } from '@/features/sheets/FlowChart'
 import { THEIRS, YOURS } from '@/features/sheets/flow.styles'
-import { branchOfNode, nodeOfBranch, planFlow } from '@/features/sheets/planFlow'
+import { branchBoards } from '@/features/sheets/planFlow'
 import { lookHeat } from '@/features/sheets/useSheetBoard'
 import { askedBranches, branchKnown } from '@/features/which-one/rounds'
 import type { Plan, PlanBranch } from '@/utils/plans'
@@ -17,8 +19,6 @@ type Say = (value: Text) => string
 type Practise = (course: string, lead?: string[]) => void
 
 const Label = styled('span', { base: { display: 'block', mb: '0.5', fontSize: 'xs', fontWeight: 'bold' } })
-
-const Note = styled('p', { base: { m: '0', color: 'fg.muted', fontSize: 'xs', lineHeight: 'normal' } })
 
 const SOFT = { danger: 'danger.soft', success: 'success.soft', highlight: 'warning.soft' } as const
 
@@ -73,13 +73,33 @@ function BranchWays({ branch, onPractise }: { branch: PlanBranch; onPractise: Pr
 
 function Opened({ branch, text, onPractise }: { branch: PlanBranch; text: Say; onPractise: Practise }) {
   const { t } = useTranslation()
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    ref.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
-  }, [branch.id])
+  const { sign, answer } = useMemo(() => branchBoards(branch), [branch])
   return (
-    <Box ref={ref} p="{spacing.1} {spacing.3} {spacing.3}" borderRadius="lg" bg="surface.2" scrollMarginBlock="3">
+    <Box pb="3">
+      <styled.p m="0 0 {spacing.2}" fontWeight="bold" lineHeight="snug">
+        <FlipMarks flipped={branch.side === 'gote'}>{text(branch.answer)}</FlipMarks>
+      </styled.p>
+      <Flex gap="{spacing.1} {spacing.4}" flexWrap="wrap" mb="2" color="fg.muted" fontSize="xs">
+        <Stroke ink={THEIRS} dashed>
+          {t('flow.legendTheirs')}
+        </Stroke>
+        <Stroke ink={YOURS}>{t('flow.legendYours')}</Stroke>
+      </Flex>
+      <Flex align="center" gap="2" maxW="30rem">
+        {sign && (
+          <>
+            <Box flex="1" minW="0">
+              <MovePicture board={sign} />
+            </Box>
+            <styled.span color="fg.muted" aria-hidden="true">
+              →
+            </styled.span>
+          </>
+        )}
+        <Box flex="1" minW="0" maxW={sign ? undefined : '15rem'}>
+          <MovePicture board={answer} />
+        </Box>
+      </Flex>
       <Point tone="highlight" label={t('plan.why')}>
         {text(branch.why)}
       </Point>
@@ -115,9 +135,10 @@ export function GamePlan({ plan, onPractise }: { plan: Plan; onPractise: Practis
   const branch = plan.branches.find((entry) => entry.id === open)
   const rings = useMemo(() => (branch && Array.isArray(branch.look) ? lookHeat(branch.look, branch) : undefined), [branch])
   usePlanBoard(branch ?? plan.build, branch?.theirs, branch?.yours, rings)
-  const shapeWord = t('flow.shape')
-  const seeWord = t('plan.see')
-  const flow = useMemo(() => planFlow(plan, { shape: { ja: shapeWord, en: shapeWord }, see: { ja: seeWord, en: seeWord } }), [plan, shapeWord, seeWord])
+  const selected = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    selected.current?.scrollIntoView({ block: 'start' })
+  }, [open])
   const asked = askedBranches(plan)
   const known = asked.filter(({ id }) => branchKnown(plan.id, id))
   return (
@@ -128,29 +149,47 @@ export function GamePlan({ plan, onPractise }: { plan: Plan; onPractise: Practis
           {text(plan.insight)}
         </styled.p>
       </Box>
-      <Flex gap="{spacing.1} {spacing.4}" flexWrap="wrap" mt="4" mb="1" color="fg.muted" fontSize="xs">
-        <Stroke ink={THEIRS} dashed>
-          {t('flow.legendTheirs')}
-        </Stroke>
-        <Stroke ink={YOURS}>{t('flow.legendYours')}</Stroke>
-        {known.length > 0 && (
-          <styled.span color="success" fontWeight="bold">
-            {t('which.count', { known: known.length, total: asked.length })}
-          </styled.span>
-        )}
-      </Flex>
-      <Note mb="3">{t('flow.tap')}</Note>
-      <FlowChart
-        start={flow.start}
-        nodes={flow.nodes}
-        openId={branch ? nodeOfBranch(branch.id) : null}
-        known={known.map(({ id }) => nodeOfBranch(id))}
-        onOpen={(id) => {
-          const next = branchOfNode(id)
-          setOpen(next && next !== open ? next : null)
-        }}
-        detail={branch && <Opened branch={branch} text={text} onPractise={onPractise} />}
-      />
+      <styled.h3 m="{spacing.4} 0 {spacing.1}" fontSize="md" fontWeight="bold">
+        {t('plan.see')}
+      </styled.h3>
+      {known.length > 0 && <Label color="success">{t('which.count', { known: known.length, total: asked.length })}</Label>}
+      {plan.branches.map((item) => {
+        const active = item === branch
+        return (
+          <Box key={item.id} borderBottom="1px solid {colors.border}">
+            <styled.button
+              type="button"
+              ref={active ? selected : undefined}
+              display="flex"
+              w="100%"
+              minH="11"
+              gap="2"
+              alignItems="center"
+              textAlign="left"
+              py="2.5"
+              cursor="pointer"
+              aria-expanded={active}
+              onClick={() => setOpen(active ? null : item.id)}
+            >
+              <styled.span flex="1" minW="0">
+                <Label color="fg.muted">
+                  {text(item.name)}
+                  {known.some(({ id }) => id === item.id) && (
+                    <styled.span ml="2" color="success">
+                      ✓ {t('which.known')}
+                    </styled.span>
+                  )}
+                </Label>
+                <FlipMarks flipped={item.side === 'gote'}>{text(item.see)}</FlipMarks>
+              </styled.span>
+              <styled.span display="flex" transform={active ? 'rotate(180deg)' : 'none'}>
+                <Icon name="chevronDown" size={18} />
+              </styled.span>
+            </styled.button>
+            {active && <Opened branch={item} text={text} onPractise={onPractise} />}
+          </Box>
+        )
+      })}
     </styled.section>
   )
 }

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { styled } from 'styled-system/jsx'
 import { useSettings } from '@/appearance/settings'
@@ -7,7 +7,7 @@ import { mustChooseOpening, nextChapter, nextOpening } from '@/app/path'
 import type { Level } from '@/app/types'
 import { Button } from '@/app/ui/Button'
 import { Marks } from '@/app/ui/SideMark'
-import { Muted, SubHeading } from '@/app/panels/panels.styles'
+import { SubHeading } from '@/app/panels/panels.styles'
 import { STRATEGY_PAGES, pageForMain, type Stage, type StrategyPage } from '@/data/curriculum'
 import type { Course } from '@/utils/model'
 import { ChooseTeaser } from './ChooseTeaser'
@@ -34,7 +34,9 @@ function Credits() {
   const { t } = useTranslation()
   return (
     <styled.details data-spaced mt="4" color="fg.muted" fontSize="xs">
-      <styled.summary cursor="pointer">{t('picker.shogilabCreditsAndLicences')}</styled.summary>
+      <styled.summary minH="11" alignContent="center" cursor="pointer">
+        {t('picker.shogilabCreditsAndLicences')}
+      </styled.summary>
       <styled.p m="{spacing.1.5} 0 0">{t('picker.engineYaneuraouWasmBuildBy')}</styled.p>
       <styled.p m="{spacing.1.5} 0 0">{t('picker.charactersCredit')}</styled.p>
     </styled.details>
@@ -93,28 +95,29 @@ export function PathHome({ library, level, onStudy, onSetup, onPage, onStage, on
   )
   return (
     <>
-      {level === 'rules' && search}
-      {level === 'rules' && <styled.div mt="3">{path}</styled.div>}
-      {level === 'new' && path}
-      {level === 'new' && (
-        <>
-          {!asked && <SubHeading data-spaced>{t('path.browse')}</SubHeading>}
-          {search}
-        </>
-      )}
+      {path}
+      {search}
       {asked ? (
         <SearchResults library={library} query={asked} onSetup={onSetup} onPage={onPage} />
       ) : (
         <>
           <SubHeading data-spaced>{ja ? '戦法から探す' : 'Browse by strategy'}</SubHeading>
-          {wings.map((wing) => (
-            <Fragment key={wing.id}>
-              <Muted mt="3">{wing.name}</Muted>
-              {STRATEGY_PAGES.filter((page) => page.wing === wing.id).map((page) => (
-                <PageCard key={page.id} library={library} page={page} onOpen={onPage} />
-              ))}
-            </Fragment>
-          ))}
+          {wings.map(({ id, name }) => {
+            const pages = STRATEGY_PAGES.filter((page) => page.wing === id)
+            return (
+              <styled.details key={id} name="strategies" borderBottom="1px solid {colors.border}">
+                <styled.summary minH="11" py="2.5" cursor="pointer" fontWeight="bold">
+                  {name}
+                  <styled.span ml="2" color="fg.muted" fontSize="sm" fontWeight="regular">
+                    {pages.length}
+                  </styled.span>
+                </styled.summary>
+                {pages.map((page) => (
+                  <PageCard key={page.id} library={library} page={page} onOpen={onPage} />
+                ))}
+              </styled.details>
+            )
+          })}
         </>
       )}
       <Credits />

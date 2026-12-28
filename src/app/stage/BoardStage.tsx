@@ -63,6 +63,7 @@ const Board3D = lazy(() => loadBoard3D().then((m) => ({ default: m.Board3D })))
 const afterHint = css({ '[data-hint] ~ &': { display: 'none' } })
 
 type BoardStageProps = {
+  quiet: boolean
   hideCoordinates?: boolean
   toss: Toss | null
   tossEnd: ReturnType<typeof useTossEnd>
@@ -90,6 +91,7 @@ type BoardStageProps = {
 
 export function BoardStage({
   view,
+  quiet,
   hideCoordinates = false,
   decor,
   input,
@@ -304,12 +306,12 @@ export function BoardStage({
     )
   }
   const named = (place: 'top' | 'bottom') =>
-    !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
+    !quiet && !picking && (mode === 'tsume' ? tsume && <TsumePlate place={place} flipped={flipped} userSide={userSide} /> : plate(place))
   const sparEnded = mode === 'spar' && (spar.resigned || !!spar.aiEnded || !!spar.flagged || !!spar.repeated)
   const atResult = ((gameOver && game.moves.length > 0 && isGameMode(mode)) || sparEnded) && atEnd && !preview
   return (
     <BoardWrap className="app-board-wrap" data-eval={evalRate !== null || evalSlot || undefined} data-seated={seated || undefined}>
-      <BoardScene className="app-board-scene">
+      <BoardScene className="app-board-scene" data-decision={quiet || undefined}>
         {evalRate !== null ? <EvalBar rate={evalRate} flipped={flipped} /> : evalSlot && <EvalSlot />}
         {!assetsKey.startsWith('error:') && (!hydrated || (threeD && !boardReady && !standIn && !stillShown)) && <BoardLoading />}
         <BoardBox>
@@ -368,10 +370,10 @@ export function BoardStage({
             </Suspense>
           </Guard>
           {hydrated && standIn && <BoardFlat {...board} standIn tilted={false} onZones={onZones} onMoveLanded={onMoveLanded} onReady={setStandInShown} />}
-          {!furigoma && <BoardKeys keys={keys} note={decor.note} />}
+          {!furigoma && <BoardKeys keys={keys} note={quiet ? null : decor.note} />}
         </BoardBox>
         <KeyCaption keys={keys} />
-        <CameraButtons view={view} />
+        {!quiet && <CameraButtons view={view} />}
         {seated ? (
           <PlateRow className="app-plate-row">
             {named('top')}
@@ -401,8 +403,8 @@ export function BoardStage({
             },
           }}
         >
-          {hints}
-          {decor.note && dismissedNote !== decor.note && (
+          {!quiet && hints}
+          {!quiet && decor.note && dismissedNote !== decor.note && (
             <div className={cx(peek({ placement: 'caption', lessonPiece: !!lessonPiece }), afterHint)} data-hint-above={hintAbove || undefined}>
               <Marks>{decor.note}</Marks>
             </div>
@@ -439,11 +441,11 @@ export function BoardStage({
         </styled.div>
       )}
       {furigoma && toss && <TossNotice faces={furigoma} landed={toss.landed} watching={mode === 'view'} onEnd={tossEnd.finish} />}
-      {mode === 'spar' && spar.furigomaBanner && !furigoma && <TossResult text={spar.furigomaBanner} onClose={spar.clearFurigomaBanner} />}
+      {!quiet && mode === 'spar' && spar.furigomaBanner && !furigoma && <TossResult text={spar.furigomaBanner} onClose={spar.clearFurigomaBanner} />}
       {banners}
       <HintPlace className="app-hint-place">{stripHint}</HintPlace>
-      {mode === 'spar' && spar.assist && !task && <CoachSpace>{rivalGame && <JobLine game={rivalGame} />}</CoachSpace>}
-      {task && <PhoneTask task={task} />}
+      {!quiet && mode === 'spar' && spar.assist && !task && <CoachSpace>{rivalGame && <JobLine game={rivalGame} />}</CoachSpace>}
+      {!quiet && task && <PhoneTask task={task} />}
       {atResult && spar.endHidden !== sfen && <GameOverBanner spar={spar} flatView={view.flatView} />}
       {!atResult && announce && <AnnounceBadge key={announce.key} announce={announce} />}
 

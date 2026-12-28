@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { Color, Square } from 'tsshogi'
 import { playSound } from '@/appearance/settings'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import { useLatest } from '@/app/hooks/useLatest'
 import { positionOf } from '@/utils/shogi'
+import { focusBoard } from '@/features/board-keys/BoardKeys'
 import { signMarks } from './marks'
 import { signAt, SIGNS, type Sign, type SignId } from './signs'
 
@@ -11,6 +13,17 @@ type Note = 'miss' | 'small' | 'covered' | 'one'
 type Thinking = { sfen: string; at: number; note?: Note; told?: boolean; found?: string[] }
 
 const NO_MOVES: string[] = []
+
+function useWords(now: Thinking | null) {
+  const { t } = useTranslation()
+  if (!now) return
+  const { found, told, note } = now
+  const id = SIGNS[now.at]
+  if (!id) return t('think.allClear')
+  if (found) return `${told ? t('think.here') : ''}${t(`think.found.${id}`)}`
+  if (note === 'miss' || note === 'covered') return t(`think.${note}.${id}`)
+  return note ? t(`think.${note}`) : t(`think.ask.${id}`)
+}
 
 const noteOf = ({ small, covered }: Sign, usi: string): Note => (small.includes(usi) ? 'small' : covered.includes(usi) ? 'covered' : 'miss')
 
@@ -22,18 +35,18 @@ function isAsked(id: SignId, sfen: string, square: Square) {
 }
 
 /** Five looks before a move, always in the same order. The learner answers each one on the board; the first find ends the search. */
-export function useThinking(
-  { mode, liveSfen, atEnd, userTurn, preview, setSelection, setPeekFrom, registerTrial, setSourceMarks }: BoardSession,
-  allowed: boolean,
-) {
+export function useThinking({ mode, liveSfen, atEnd, userTurn, preview, setSelection, setPeekFrom, registerTrial }: BoardSession, allowed: boolean) {
+  const trigger = useRef<'board' | 'panel'>('board')
   const [thinking, setThinking] = useState<Thinking | null>(null)
   const possible = allowed && mode === 'spar' && userTurn && atEnd && !preview
   const now = possible && thinking?.sfen === liveSfen ? thinking : null
   const id = now ? SIGNS[now.at] : undefined
+  if (thinking && !now) setThinking(null)
   const sign = useMemo(() => (id ? signAt(id, liveSfen) : undefined), [id, liveSfen])
   const asking = !!now && !!sign && !now.found
   const found = now?.found
-  const marked = useMemo(() => (sign && found ? { ...sign, found } : undefined), [sign, found])
+  const marks = useMemo(() => (sign && found ? signMarks(liveSfen, { ...sign, found }) : null), [sign, found, liveSfen])
+  const words = useWords(now)
 
   const find = (told: boolean, squares: string[]) => {
     if (!now) return
@@ -56,29 +69,29 @@ export function useThinking(
     if (!asking) return
     return registerTrial({ base: liveSfen, sfens: [liveSfen], moves: NO_MOVES, onSquare: (square) => press.current(square) })
   }, [asking, liveSfen, registerTrial, press])
-  useEffect(() => {
-    if (!marked) return
-    const marks = signMarks(liveSfen, marked)
-    setSourceMarks(marks)
-    return () => setSourceMarks((current) => (current === marks ? null : current))
-  }, [marked, liveSfen, setSourceMarks])
 
   return {
     canStart: possible && !now,
     open: !!now,
-    at: now?.at ?? 0,
-    id,
+    marks,
+    words,
     asking,
-    found: !!now?.found,
-    told: !!now?.told,
-    note: now?.note,
-    start: () => {
+    start: (place: 'board' | 'panel', keyboard: boolean) => {
+      trigger.current = place
+      if (keyboard) focusBoard()
       setSelection(null)
       setPeekFrom(null)
       setThinking({ sfen: liveSfen, at: 0 })
     },
     nothing,
-    close: () => setThinking(null),
+    close: () => {
+      setThinking(null)
+      requestAnimationFrame(() => {
+        const button = document.querySelector<HTMLButtonElement>(`[data-think-start="${trigger.current}"]`)
+        if (button?.getClientRects().length) button.focus()
+        else focusBoard()
+      })
+    },
   }
 }
 

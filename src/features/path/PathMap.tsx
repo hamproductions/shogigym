@@ -24,12 +24,10 @@ type PathMapProps = {
 export function PathMap({ stations, main, lesson, beside, onContinue, onStage, onLadder }: PathMapProps) {
   const { t } = useTranslation()
   const wins = useLadder()
-  const reached = stations.findLastIndex(({ state, done }) => state === 'current' || done > 0)
-  const calling = stations.find(waitingRival)
+  const rival = stations.map(waitingRival).find(Boolean)
   const climbing = stations[0].ready && !!nextRung(wins)
   const item = (station: Station) => {
     const { stage, index, state } = station
-    const rival = station === calling ? waitingRival(station) : undefined
     return (
       <Fragment key={stage.id}>
         <PathItem>
@@ -41,9 +39,14 @@ export function PathMap({ stations, main, lesson, beside, onContinue, onStage, o
               <StationRow station={station} main={main} onOpen={() => onStage(stage)} />
             )}
             {state === 'current' && beside}
-            {rival && <RivalCall opponent={rival} />}
           </div>
         </PathItem>
+        {state === 'current' && rival && (
+          <PathItem>
+            <span />
+            <RivalCall opponent={rival} />
+          </PathItem>
+        )}
         {state === 'current' && climbing && (
           <PathItem>
             <span />
@@ -53,20 +56,21 @@ export function PathMap({ stations, main, lesson, beside, onContinue, onStage, o
       </Fragment>
     )
   }
-  const near = stations.slice(0, reached + 2)
-  const far = stations.slice(reached + 2)
+  const current = stations.findIndex(({ state }) => state === 'current')
+  const visible = stations.slice(current, current + 4)
+  const others = stations.filter((station) => !visible.includes(station))
   return (
     <styled.section aria-label={t('path.title')}>
       <styled.ol role="list" m="0" p="0" listStyle="none">
-        {near.map(item)}
+        {visible.map(item)}
       </styled.ol>
-      {far.length > 0 && (
+      {others.length > 0 && (
         <styled.details ml="9">
           <styled.summary minH="11" py="2.5" cursor="pointer" color="fg.muted" fontSize="sm" fontWeight="medium">
-            {t('path.ahead', { count: far.length })}
+            {t('path.others', { count: others.length })}
           </styled.summary>
           <styled.ol role="list" m="0" ml="-9" p="0" listStyle="none">
-            {far.map(item)}
+            {others.map(item)}
           </styled.ol>
         </styled.details>
       )}

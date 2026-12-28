@@ -53,7 +53,7 @@ import { smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import type { SheetRecaller } from '@/features/sheets/useSheetRecall'
 import { MateRoundPane } from '@/features/is-it-mate/MateRoundPane'
 import type { MateRound } from '@/features/is-it-mate/useMateRound'
-import { ThinkButton, ThinkCard } from '@/features/think-with-me/ThinkCard'
+import { ThinkButton } from '@/features/think-with-me/ThinkCard'
 import type { ThinkingRun } from '@/features/think-with-me/useThinking'
 import { TesujiPane } from '@/app/modes/tesuji/TesujiPane'
 import { TsumePane } from '@/app/modes/tsume/TsumePane'
@@ -174,7 +174,9 @@ function CoachSection({ model }: { model: PanelModel }) {
   ) : (
     (mode === 'spar' || (mode === 'analyze' && game.moves.length > 0)) && <StuckNow openId={lookUp.look?.sheet} onOpen={lookUp.toggle} />
   )
-  const think = mode === 'spar' && !model.thinking.open && <ThinkButton run={model.thinking} />
+  const think = mode === 'spar' && <ThinkButton run={model.thinking} />
+  const fold = mode === 'spar' && !ownRules && !spar.over
+  const references = isGameMode(mode) && <LookUp state={lookUp} plan={!small && !(mode === 'analyze' && analyze.ownRules)} />
   const job = rivalGame?.job && (
     <styled.div mb="3" px="4" role="status">
       <JobLine game={rivalGame} />
@@ -190,7 +192,7 @@ function CoachSection({ model }: { model: PanelModel }) {
           </Button>
         </>
       )}
-      {!coachFirst && questions}
+      {!fold && !coachFirst && questions}
       {mode === 'tesuji' && recall.active && <SheetRecall recall={recall} onBack={model.onSheet} />}
       {mode === 'tesuji' && !recall.active && tesuji.drill && (
         <TesujiPane trainer={tesuji} drill={tesuji.drill} replaying={!!mistakes.mistake && mistakes.previewing} onBack={onBack} />
@@ -209,7 +211,6 @@ function CoachSection({ model }: { model: PanelModel }) {
           onLesson={() => model.onReturnTo('lesson')}
         />
       )}
-      {mode === 'spar' && model.thinking.open && <ThinkCard run={model.thinking} />}
       {!coachFirst && think}
       {mode === 'spar' && <PlayOutCard spar={spar} />}
       {!coachFirst && job}
@@ -225,22 +226,33 @@ function CoachSection({ model }: { model: PanelModel }) {
       {(isGameMode(mode) || mode === 'view') && !assist && !(mode === 'spar' ? spar.unjudged : mode === 'analyze' && analyze.ownRules) && (
         <Muted>{t(mode === 'spar' ? 'app.coachAfterGame' : 'app.helpIsOffNoRatings')}</Muted>
       )}
-      {(isGameMode(mode) || mode === 'view') && assist && !model.thinking.open && (
+      {(isGameMode(mode) || mode === 'view') && assist && (
         <CoachPane insights={model.insights} coach={model.coach} over={spar.over} onLesson={model.onReportLesson} bookHere={bookHere} />
       )}
       {coachFirst && (
         <>
           {job}
-          {questions}
+          {!fold && questions}
           {think}
         </>
       )}
-      {isGameMode(mode) && <LookUp state={lookUp} plan={!small && !(mode === 'analyze' && analyze.ownRules)} />}
+      {fold ? (
+        <styled.details mb="3">
+          <styled.summary minH="11" alignContent="center" cursor="pointer" fontWeight="bold">
+            {t('sheets.stuck')}
+          </styled.summary>
+          {questions}
+          {references}
+          {assist && <MoveCounts />}
+        </styled.details>
+      ) : (
+        references
+      )}
       {mode === 'spar' && assist && !spar.replaying && model.level !== 'new' && !small && !model.thinking.open && <ComingUp />}
       {isGameMode(mode) && assist && !spar.replaying && !model.thinking.open && (
         <CandidateMoveChoices model={model.candidateMoves} error={evaluation.error} book={bookHere} />
       )}
-      {isGameMode(mode) && assist && <MoveCounts />}
+      {!fold && isGameMode(mode) && assist && <MoveCounts />}
     </>
   )
 }

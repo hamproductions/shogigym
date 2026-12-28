@@ -24,7 +24,7 @@ import type { Side } from '@/utils/shogi'
 import { unfinishedGame, type SparConfig } from '@/app/modes/spar/game'
 import { resultRate } from '@/app/modes/spar/outcome'
 import { TodaySummary } from '@/app/modes/today/TrainingBar'
-import { ThinkButton } from '@/features/think-with-me/ThinkCard'
+import { ThinkButton, ThinkCard } from '@/features/think-with-me/ThinkCard'
 import { SidePanels } from '@/app/panels/SidePanels'
 import { AppShell } from '@/app/layout.styles'
 import { useSteadyRate } from '@/app/hooks/useSteadyRate'
@@ -139,9 +139,10 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const missing = useMissing()
   const strip = stripOf({ mode, game, modes, says, t })
   const decor = useBoardDecor(board, {
+    thinking,
     candidateMove: tab === 'coach' ? (candidateMoves.selected?.move ?? null) : null,
     coach: says,
-    speaks: thinking.open ? null : strip ? 'strip' : tab === 'coach' ? 'card' : null,
+    speaks: strip ? 'strip' : tab === 'coach' ? 'card' : null,
     analysis: evaluation.analysis,
     showBest: evaluation.showBest && !lesson.questionOpen && !(mode === 'analyze' && tab === 'report'),
     tab,
@@ -172,7 +173,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     commit,
     lessonMode: lesson.lessonMode,
     halted: spar.halted && !board.smallReview?.active,
-    counting: view.showControl,
+    counting: view.showControl && !thinking.open,
     setNudge,
   })
 
@@ -196,7 +197,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
   const gamesPlace = useGamesPlace({ session, reviewing: reviewFlow.busy, silent: !strip, setTab })
   const troubleInPanel = layout.compact && layout.drawer ? trouble : null
   const phoneTask = phoneTaskOf({ session, modes, trouble, strip, games: gamesPlace.count, picking, instruction, setTab, t })
-  const correction = strip?.linked && strip === phoneTask && !thinking.open ? strip.text : undefined
+  const correction = strip?.linked && strip === phoneTask ? strip.text : undefined
   const toldHere = isGameMode(mode) || mode === 'view' || mode === 'drill' || (layout.compact && !layout.drawer)
   const answer = revealedAnswer(session, modes, t)
   const spoken = drill.explanation
@@ -279,7 +280,6 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     session,
     modes,
     says,
-    thinking,
     barInPanel,
   })
   const panelHints = hintsInPanel && !troubleInPanel && !(keyInPanel && controlKey) && (helpCard || !lesson.done) && !hintWaits && hints
@@ -307,13 +307,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
     <SessionContext.Provider value={board}>
       <AppShell
         className="app-shell"
-        _compact={{
-          '&[data-drawer-open][data-panel-side]:not([data-fs])': {
-            gridTemplateColumns: 'minmax(0, 1fr) clamp(160px, var(--panel-w), 70vw)',
-            gridTemplateRows: 'auto minmax(0, 1fr)',
-          },
-        }}
-        data-fs={view.hideUi || undefined}
+        data-library={layout.browsing || undefined}
+        data-fs={view.hideUi || thinking.open || undefined}
         data-room={three || undefined}
         data-arriving={arriving ? (arrived ? 'switching' : 'initial') : undefined}
         data-covered={(layout.compact && !!welcomeCard) || undefined}
@@ -323,15 +318,15 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
         data-panel-side={(layout.compact && layout.panelSide) || undefined}
         data-focus={(layout.compact && layout.drawer && !choosing) || undefined}
         data-choosing={(layout.compact && layout.drawer && choosing) || undefined}
-        data-sheet-set={!!layout.sheetH || undefined}
+        data-sheet-set={(!layout.browsing && !thinking.open && !!layout.sheetH) || undefined}
         style={{ ['--panel-w' as string]: `${layout.panelWidth}px`, ['--sheet-h' as string]: layout.sheetH ?? undefined }}
       >
         {layout.compact && welcomeCard}
         {!arriving && (
           <>
-            <BoardPad skip />
+            {!layout.browsing && <BoardPad skip />}
             <MoveStatus
-              instruction={trouble?.text ?? correction ?? spoken}
+              instruction={thinking.words ?? trouble?.text ?? correction ?? spoken}
               question={mode === 'lesson' ? (lesson.task.open ? lesson.task.prompt : lesson.question) : undefined}
             />
           </>
@@ -362,7 +357,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
           data-small-review={board.smallReview?.active || undefined}
           data-game-card={((drill.personal || drill.positionCard) && !layout.drawer) || undefined}
           data-position-card={(drill.positionCard && !layout.drawer) || undefined}
-          data-playing={(mode === 'spar' && !three && !layout.drawer && !view.hideUi && !board.smallReview?.active) || undefined}
+          data-playing={(mode === 'spar' && !thinking.open && !three && !layout.drawer && !view.hideUi && !board.smallReview?.active) || undefined}
           data-previewing={!!preview || (!atEnd && !tsume.watching) || (playing && mode !== 'view' && mode !== 'spar') || undefined}
         >
           {layout.compact && bar}
@@ -373,6 +368,7 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             </StageTools>
           )}
           <BoardStage
+            quiet={thinking.open}
             hints={(!keyInPanel && !layout.compact && controlKey) || (!hintsInPanel && !hintInStrip && hints)}
             stripHint={answerStrip || (layout.compact && !keyInPanel && controlKey) || (hintInStrip && !trouble && !(spar.erred && strip) && hints)}
             stuck={!!trouble}
@@ -390,8 +386,8 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             toss={three ? toss : null}
             tossEnd={tossEnd}
             onMoveLanded={(landed) => (onMoveLanded(landed), session.landed(landed))}
-            evalRate={evalBar && !evalBlank ? evalRate : null}
-            evalSlot={evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi)}
+            evalRate={!thinking.open && evalBar && !evalBlank ? evalRate : null}
+            evalSlot={!thinking.open && (evalBlank || (mode === 'spar' && board.ai && !spar.ownRules && !view.hideUi))}
             view={view}
             decor={
               mode === 'tsume' || mode === 'tesuji' || mode === 'drill'
@@ -400,16 +396,17 @@ export function Application({ routeMode, routeMain }: { routeMode?: string; rout
             }
             input={input}
             commit={commit}
-            banners={layout.compact && banners}
+            banners={!thinking.open && layout.compact && banners}
             spar={spar}
             watch={watch}
             tsume={tsume.tsume}
             hasDrillCard={!!drill.item}
             arrived={arrived}
             phoneTask={phoneTask}
-            announce={announce}
+            announce={thinking.open ? null : announce}
             onZones={layout.setZones}
           />
+          {thinking.open && <ThinkCard run={thinking} clock={spar.clockFace(session.userSide)} />}
         </Stage>
         <SidePanels
           head={barInPanel && !picking ? bar : undefined}

@@ -1,83 +1,65 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Flex, Grid, styled } from 'styled-system/jsx'
+import { Flex, styled } from 'styled-system/jsx'
 import { Button } from '@/app/ui/Button'
 import { Icon } from '@/app/icons'
-import { SIGNS } from './signs'
+import { useSession } from '@/app/hooks/session'
+import { useLatest } from '@/app/hooks/useLatest'
+import type { ClockFace } from '@/app/modes/spar/useGameClock'
+import { Clock } from '@/app/panels/panels.styles'
 import type { ThinkingRun } from './useThinking'
 
-const Sign = styled('li', {
-  base: {
-    flex: '1 1 auto',
-    px: { base: '0.5', _compact: '1' },
-    py: '1',
-    borderRadius: 'full',
-    textAlign: 'center',
-    fontSize: 'xs',
-    fontWeight: 'bold',
-    whiteSpace: 'nowrap',
-  },
-  variants: {
-    state: {
-      now: { bg: 'accent', color: 'accent.contrast' },
-      found: { bg: 'success.fill', color: 'onFill' },
-      clear: { bg: 'success.soft', color: 'success' },
-      waiting: { bg: 'surface.2', color: 'fg.muted' },
-    },
-  },
-})
-
-function stateOf(run: ThinkingRun, i: number) {
-  if (i < run.at) return 'clear'
-  if (i > run.at) return 'waiting'
-  return run.found ? 'found' : 'now'
-}
-
-function useWords({ id, found, told, note }: ThinkingRun) {
+export function ThinkCard({ run, clock }: { run: ThinkingRun; clock?: ClockFace }) {
   const { t } = useTranslation()
-  if (!id) return t('think.allClear')
-  if (found) return `${told ? t('think.here') : ''}${t(`think.found.${id}`)}`
-  if (note === 'miss' || note === 'covered') return t(`think.${note}.${id}`)
-  return note ? t(`think.${note}`) : t(`think.ask.${id}`)
-}
-
-/** The five signs of the sheet "What do I do on my turn?" with one question at a time. */
-export function ThinkCard({ run }: { run: ThinkingRun }) {
-  const { t } = useTranslation()
-  const words = useWords(run)
+  const close = useLatest(run.close)
+  const { promotion } = useSession()
+  useEffect(() => {
+    const handle = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return
+      if (event.key === 'Escape' && promotion) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.key === 'Escape') close.current()
+      else if (!['arrowleft', 'arrowright', 'home', 'end', ' ', 'p', 'h', 'c'].includes(event.key.toLowerCase())) return
+      event.stopPropagation()
+    }
+    document.addEventListener('keydown', handle)
+    return () => document.removeEventListener('keydown', handle)
+  }, [close, promotion])
   return (
-    <Grid
+    <Flex
       as="section"
+      align="center"
+      flexWrap="wrap"
+      justify="flex-end"
       gap="2"
-      w="100%"
+      alignSelf="center"
+      w="calc(100% - {spacing.4})"
+      maxW="38rem"
+      flex="none"
+      my="2"
       p="{spacing.2} {spacing.2.5}"
       borderRadius="lg"
       bg="overlay"
       boxShadow="inset 0 0 0 1px {colors.border}"
-      css={{ '.app-panel &': { mb: '3' } }}
       aria-label={t('think.title')}
     >
-      <styled.ol display="flex" flexWrap="wrap" gap={{ base: '0.5', _compact: '1' }} m="0" p="0" listStyle="none">
-        {SIGNS.map((id, i) => (
-          <Sign key={id} state={stateOf(run, i)} aria-current={i === run.at ? 'step' : undefined}>
-            {i < run.at && '✓'}
-            {t(`think.sign.${id}`)}
-          </Sign>
-        ))}
-      </styled.ol>
-      <Flex align="center" gap="2" minH="12">
-        <styled.strong flex="1" minW="0" fontSize="sm" lineHeight="snug" wordBreak="auto-phrase" role="status">
-          {words}
-        </styled.strong>
-        {run.asking && (
-          <Button variant="primary" flex="none" minH="11" onClick={run.nothing}>
-            {t('think.none')}
-          </Button>
+      <styled.div flex="1 1 10rem" minW="0" fontSize="md" lineHeight="snug" wordBreak="auto-phrase">
+        {clock && (
+          <Clock display="inline-block" mb="1" state={clock.low ? 'low' : 'on'} role="timer">
+            {clock.text}
+          </Clock>
         )}
-        <Button variant="icon" flex="none" minW="11" minH="11" onClick={run.close} aria-label={t('think.close')} title={t('think.close')}>
-          <Icon name="close" size={18} />
+        <styled.strong display="block">{run.words}</styled.strong>
+      </styled.div>
+      {run.asking && (
+        <Button variant="primary" flex="none" minH="11" onClick={run.nothing}>
+          {t('think.none')}
         </Button>
-      </Flex>
-    </Grid>
+      )}
+      <Button variant="icon" flex="none" minW="11" minH="11" onClick={run.close} aria-label={t('think.close')} title={t('think.close')}>
+        <Icon name="close" size={18} />
+      </Button>
+    </Flex>
   )
 }
 
@@ -107,7 +89,14 @@ export function ThinkButton({ run, place = 'panel' }: { run: ThinkingRun; place?
   const { t } = useTranslation()
   if (!run.canStart) return null
   return (
-    <Start variant="ghost" place={place} onClick={run.start} aria-label={t('think.start')} title={t('think.start')}>
+    <Start
+      variant="ghost"
+      place={place}
+      data-think-start={place}
+      onClick={(event) => run.start(place, event.detail === 0)}
+      aria-label={t('think.start')}
+      title={t('think.start')}
+    >
       <Icon name="think" size={18} />
       <span>{t('think.start')}</span>
     </Start>

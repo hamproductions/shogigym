@@ -52,6 +52,7 @@ const PanelAside = styled('aside', {
       overflow: 'hidden',
       boxShadow: 'inset 0 0 0 1px {colors.border}, {shadows.md}',
     },
+    '.app-shell[data-library] > &': { w: '100%', maxW: '48rem', justifySelf: 'center', borderInline: '1px solid {colors.border}' },
     '.app-shell[data-panel-hidden] > &': { display: 'none' },
     '.app-shell[data-zoned] > &': {
       position: 'fixed',
@@ -66,6 +67,7 @@ const PanelAside = styled('aside', {
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     _compact: {
       '.app-shell[data-room] > &': { m: '0' },
+      '.app-shell[data-library][data-drawer-open]:not([data-fs]) > &': { maxW: 'none', border: '0', borderRadius: '0', boxShadow: 'none' },
       gridRow: '2',
       borderLeft: '0',
       borderTop: '1px solid {colors.border}',
@@ -199,7 +201,7 @@ export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab
                 />
               )}
               {compact && mode === 'spar' && <TurnNote words={model.spar.turnWords()} />}
-              {!compact && (!layout.panelSide || layout.floatingAvailable) && (
+              {!layout.browsing && !compact && (!layout.panelSide || layout.floatingAvailable) && (
                 <HeaderButton
                   variant="icon"
                   className="app-panel-dock"
@@ -210,7 +212,7 @@ export function SidePanels({ head, lessonHelp, notice, dock, layout, tab, setTab
                   <Icon name={layout.panelSide ? 'floating' : 'panel'} />
                 </HeaderButton>
               )}
-              {!compact && (
+              {!layout.browsing && !compact && (
                 <HeaderButton
                   variant="icon"
                   alignSelf="center"
@@ -340,7 +342,7 @@ export function SidePanel({
           layout.setSheetOpen(true)
       }}
     >
-      {layout.panelSide && (
+      {!layout.browsing && layout.panelSide && (
         <styled.div
           className="app-panel-resize"
           position="absolute"
@@ -368,34 +370,36 @@ export function SidePanel({
           onPointerMove={resize}
         />
       )}
-      <styled.button
-        display="none"
-        _compact={{
-          display: 'block',
-          flex: 'none',
-          h: '24px',
-          p: '0',
-          touchAction: 'none',
-          cursor: 'row-resize',
-          bgImage: 'linear-gradient({colors.border.strong}, {colors.border.strong})',
-          bgPosition: 'center',
-          bgSize: '40px 3px',
-          bgRepeat: 'no-repeat',
-        }}
-        onClick={(e) => {
-          if (suppressSheetClick.current && e.detail > 0) {
-            suppressSheetClick.current = false
-            return
-          }
-          layout.setSheetOpen(!sheetOpen)
-        }}
-        onPointerDown={startHandleSwipe}
-        onPointerMove={moveHandleSwipe}
-        onPointerUp={finishHandleSwipe}
-        onPointerCancel={(e) => finishHandleSwipe(e, true)}
-        onLostPointerCapture={(e) => finishHandleSwipe(e, true)}
-        aria-label={sheetOpen ? t('app.collapsePanel') : t('app.expandPanel')}
-      />
+      {!layout.browsing && (
+        <styled.button
+          display="none"
+          _compact={{
+            display: 'block',
+            flex: 'none',
+            h: '24px',
+            p: '0',
+            touchAction: 'none',
+            cursor: 'row-resize',
+            bgImage: 'linear-gradient({colors.border.strong}, {colors.border.strong})',
+            bgPosition: 'center',
+            bgSize: '40px 3px',
+            bgRepeat: 'no-repeat',
+          }}
+          onClick={(e) => {
+            if (suppressSheetClick.current && e.detail > 0) {
+              suppressSheetClick.current = false
+              return
+            }
+            layout.setSheetOpen(!sheetOpen)
+          }}
+          onPointerDown={startHandleSwipe}
+          onPointerMove={moveHandleSwipe}
+          onPointerUp={finishHandleSwipe}
+          onPointerCancel={(e) => finishHandleSwipe(e, true)}
+          onLostPointerCapture={(e) => finishHandleSwipe(e, true)}
+          aria-label={sheetOpen ? t('app.collapsePanel') : t('app.expandPanel')}
+        />
+      )}
       {header}
       {children}
       {footer}

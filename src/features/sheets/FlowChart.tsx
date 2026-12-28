@@ -68,6 +68,13 @@ function boardMoves({ sfen, arrows = [], theirs = [], answer, flip }: SheetBoard
   return { yours: told(sfen, [...new Set(answer ? [...arrows, answer] : arrows)], flip ? 'w' : 'b'), theirs: told(sfen, theirs, flip ? 'b' : 'w') }
 }
 
+export function MovePicture({ board }: { board: SheetBoard }) {
+  const { t } = useTranslation()
+  const moves = boardMoves(board)
+  const parts = [moves.theirs && t('flow.theirMove', { moves: moves.theirs }), moves.yours && t('flow.yourMove', { moves: moves.yours })].filter(Boolean)
+  return <MiniBoard board={board} label={parts.length ? parts.join(' ') : t('flow.picture')} />
+}
+
 function grow(start: string, nodes: FlowNode[]): Tree | null {
   const byId = new Map(nodes.map((node) => [node.id, node]))
   const drawn = new Set<string>()
@@ -105,19 +112,13 @@ export function FlowChart({ start, nodes, openId = null, onOpen, detail, follow,
   const say = (text: Text) => (i18n.language === 'ja' ? text.ja : text.en)
   const tree = useMemo(() => grow(start, nodes), [start, nodes])
 
-  const pictured = (node: FlowNode) => {
-    const moves = boardMoves(node.board!)
-    const parts = [moves.theirs && t('flow.theirMove', { moves: moves.theirs }), moves.yours && t('flow.yourMove', { moves: moves.yours })].filter(Boolean)
-    return parts.length ? parts.join(' ') : t('flow.picture')
-  }
-
   const pictureBox = (node: FlowNode, lay: 'solo' | 'pair' | 'exit', open: boolean) => {
     const words = say(node.text)
     const inner = (
       <>
         {node.board && (
           <BoardWrap lay={lay}>
-            <MiniBoard board={node.board} label={pictured(node)} />
+            <MovePicture board={node.board} />
           </BoardWrap>
         )}
         <Caption kind={node.kind}>

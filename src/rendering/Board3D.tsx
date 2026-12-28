@@ -122,17 +122,18 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     const measured = {} as Frame
     const resize = () => {
       const frame = frameOf(el, wide, measured)
-      if (!frame) return
+      if (!frame) return false
       resizePending = false
       const seated = !!latest.current.seated
       const before = s.frame
       const ratioChanged = pixelRatio !== renderRatio()
-      if (before && sameFrame(before, frame) && !ratioChanged && arranged === seated) return
+      if (before && sameFrame(before, frame) && !ratioChanged && arranged === seated) return true
       pixelRatio = renderRatio()
       arranged = seated
       if (ratioChanged || before?.width !== frame.width || before.height !== frame.height) bufferPending = true
       s.frame = { ...frame }
       if (arrangeStands(frame.w, frame.h, { seated }).changed) relayoutPending = true
+      return true
     }
     const observer = new ResizeObserver(() => {
       resizePending = true
@@ -184,12 +185,12 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     const loop = (time: number) => {
       const dt = Math.min(0.5, (time - (s.lastTime ?? time)) / 1000)
       s.lastTime = time
-      if (renderer.domElement.parentElement !== el) {
+      const measure = wide || resizePending || arranged !== !!latest.current.seated
+      if (renderer.domElement.parentElement !== el || (measure && !resize())) {
         stale = true
         frame = requestAnimationFrame(loop)
         return
       }
-      if (wide || resizePending || arranged !== !!latest.current.seated) resize()
       if (relayoutPending && piecesReady.current && latest.current.assetsReady !== false) {
         refresh(false, true)
         relayoutPending = false

@@ -21,6 +21,7 @@ import { sees } from '@/app/pieces'
 import type { Tesuji } from '@/app/tesuji'
 import type { Level, Tab } from '@/app/types'
 import type { BoardSession } from './useBoardSession'
+import type { ThinkingRun } from '@/features/think-with-me/useThinking'
 import { lookUp } from './whyNot'
 
 const SHU = '#c8442f'
@@ -36,6 +37,7 @@ const TONES: Record<Tone, { color: number; opacity: number }> = {
 }
 
 type DecorInput = {
+  thinking: ThinkingRun
   candidateMove: string | null
   coach: Coach
   speaks: 'strip' | 'card' | null
@@ -107,6 +109,20 @@ export function useBoardDecor(session: BoardSession, input: DecorInput) {
   } = input
 
   const control = useMemo(() => controlMap(sfen, position), [sfen, position])
+  if (input.thinking.open) {
+    const { marks } = input.thinking
+    return {
+      arrows: marks?.arrows ?? [],
+      heat: marks?.heat ?? [],
+      peekTargets: [],
+      peekFrom: null,
+      note: null,
+      castles: [],
+      nameless: true,
+      stamp: null,
+      checkSquare: null,
+    }
+  }
   const counted = showControl ? (peekFrom ?? (selection?.from instanceof Square ? selection.from : null)) : null
   const peekSquare = !counted && peekFrom && position.board.at(peekFrom) ? peekFrom : null
   const focusSquare = counted ?? (peekFrom && !position.board.at(peekFrom) ? peekFrom : null)

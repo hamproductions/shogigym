@@ -5,23 +5,20 @@ import { useShortScreen } from '@/app/hooks/useShortScreen'
 import { ControlKey } from '@/features/control-map/ControlKey'
 import { PieceHelpCard } from '@/features/piece-help/PieceHelpCard'
 import { usePieceHelp } from '@/features/piece-help/usePieceHelp'
-import { ThinkCard } from '@/features/think-with-me/ThinkCard'
 import { CheckStrip, MateRoundStrip } from '@/features/is-it-mate/CheckStrip'
 import { BranchStrip } from '@/features/which-one/BranchAnswers'
 import type { BoardSession } from '@/app/hooks/useBoardSession'
 import type { Coach } from '@/app/hooks/useCoach'
-import type { ThinkingRun } from '@/features/think-with-me/useThinking'
 import type { AppModes } from './useModes'
 
 type HintsInput = {
   session: BoardSession
   modes: AppModes
   says: Coach
-  thinking: ThinkingRun
   barInPanel: boolean
 }
 
-export function useHints({ session, modes, says, thinking, barInPanel }: HintsInput) {
+export function useHints({ session, modes, says, barInPanel }: HintsInput) {
   const { mode, course, game } = session
   const { lesson, levels, spar, board, training, view, analyze, layout, mistakes, mateRound, drill } = modes
   const chapterOver = lesson.done && lesson.readingComplete && !lesson.task.visible
@@ -58,9 +55,7 @@ export function useHints({ session, modes, says, thinking, barInPanel }: HintsIn
   const hintWaits = lowScreen
     ? lesson.questionOpen || lesson.task.open || mistakes.previewing || (mode === 'spar' && board.assist && !!(says.message || says.question))
     : layout.compact && ((lesson.questionOpen && !help.intro) || mistakes.previewing)
-  const answerStrip = !layout.compact ? null : thinking.open ? (
-    <ThinkCard run={thinking} />
-  ) : mateRound.active ? (
+  const answerStrip = !layout.compact ? null : mateRound.active ? (
     <MateRoundStrip round={mateRound} />
   ) : mode === 'drill' && drill.item?.kind === 'check' ? (
     <CheckStrip card={drill.check} nextLabel={drill.nextLabel} onNext={() => void drill.next()} />

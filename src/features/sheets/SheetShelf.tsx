@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { flushSync } from 'react-dom'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { Icon } from '@/app/icons'
@@ -11,7 +11,7 @@ import { KnownCount } from './KnownCount'
 import { SheetStatus } from './SheetStatus'
 import { BlockTitle, CardText, CardTitle, PictureButton, PictureGrid } from './sheets.styles'
 import { useSheetMarks } from './sheetMarks'
-import { useSheetBoard } from './useSheetBoard'
+import { MiniBoard } from './MiniBoard'
 import { useSheetIndex, useText } from './useSheets'
 import type { SheetBoard, SheetEntry, SheetGroup } from './types'
 
@@ -25,11 +25,58 @@ const GROUPS: { id: SheetGroup; label: string }[] = [
   { id: 'openings', label: 'sheets.groupOpenings' },
 ]
 
-type CoverProps = { entry: SheetEntry; seen: boolean; known: boolean; onOpen: (id: string) => void; onAim: (board: SheetBoard | null) => void }
+type CoverProps = { entry: SheetEntry; seen: boolean; known: boolean; onOpen: (id: string) => void; preview: boolean }
 
-function BigPicture({ board }: { board: SheetBoard }) {
-  useSheetBoard(board)
-  return null
+function BigPicture({ board, anchor, dismiss }: { board: SheetBoard; anchor: HTMLButtonElement; dismiss: (anchor: null) => void }) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), SETTLE_MS)
+    const clear = () => dismiss(null)
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopPropagation()
+      clear()
+    }
+    window.addEventListener('keydown', close, true)
+    window.addEventListener('scroll', clear, true)
+    window.addEventListener('resize', clear)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', close, true)
+      window.removeEventListener('scroll', clear, true)
+      window.removeEventListener('resize', clear)
+    }
+  }, [dismiss])
+  if (!ready) return null
+  const rect = anchor.getBoundingClientRect()
+  const left = rect.left > window.innerWidth - rect.right
+  const above = rect.top > window.innerHeight - rect.bottom
+  const across = left ? rect.left : window.innerWidth - rect.right
+  const down = above ? rect.top : window.innerHeight - rect.bottom
+  const side = across >= Math.min(360, down)
+  const size = Math.min(480, window.innerWidth - 16, window.innerHeight - 16, (side ? across : down) - 8)
+  if (size < rect.width) return null
+  const x = side ? (left ? rect.left - size : rect.right) : (window.innerWidth - size) / 2
+  const y = side ? Math.max(8, Math.min(rect.top, window.innerHeight - size - 8)) : above ? rect.top - size : rect.bottom
+  return createPortal(
+    <Box
+      aria-hidden="true"
+      position="fixed"
+      zIndex="banner"
+      display="grid"
+      placeItems="center"
+      p="2"
+      bg="panel"
+      borderRadius="lg"
+      boxShadow="md"
+      gridTemplateRows="minmax(0, 1fr)"
+      css={{ '& > svg': { maxH: '100%' } }}
+      style={{ left: x, top: y, width: size, height: size }}
+    >
+      <MiniBoard board={{ ...board, crop: undefined }} label="" showHand />
+    </Box>,
+    document.body,
+  )
 }
 
 function Shelf({ label, count, folded, open, children }: { label: string; count: number; folded: boolean; open: boolean; children: ReactNode }) {
@@ -53,16 +100,18 @@ function Shelf({ label, count, folded, open, children }: { label: string; count:
   )
 }
 
-function Cover({ entry, seen, known, onOpen, onAim }: CoverProps) {
+function Cover({ entry, seen, known, onOpen, preview }: CoverProps) {
+  const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
   const { t } = useTranslation()
   const words = useText()
   return (
-    <li>
+    <li onPointerLeave={() => setAnchor(null)}>
       <PictureButton
         data-sheet={entry.id}
         onClick={() => onOpen(entry.id)}
-        onPointerEnter={({ pointerType }) => pointerType !== 'touch' && onAim(entry.cover ?? null)}
-        onFocus={({ currentTarget }) => currentTarget.matches(':focus-visible') && onAim(entry.cover ?? null)}
+        onPointerEnter={({ pointerType, currentTarget }) => preview && pointerType !== 'touch' && setAnchor(currentTarget)}
+        onFocus={({ currentTarget }) => preview && currentTarget.matches(':focus-visible') && setAnchor(currentTarget)}
+        onBlur={() => setAnchor(null)}
       >
         {entry.cover && (
           <Box aria-hidden="true" w="100%">
@@ -78,6 +127,7 @@ function Cover({ entry, seen, known, onOpen, onAim }: CoverProps) {
           </Flex>
         )}
       </PictureButton>
+      {anchor && entry.cover && <BigPicture board={entry.cover} anchor={anchor} dismiss={setAnchor} />}
     </li>
   )
 }
@@ -92,35 +142,19 @@ export function SheetShelf({ onOpen, folded = false, last }: ShelfProps) {
   const { t } = useTranslation()
   const { value: entries, failed, retry } = useSheetIndex()
   const { pinned, seen, known } = useSheetMarks()
-  const [aimed, setAimed] = useState<SheetBoard | null>(null)
-  const [shown, setShown] = useState<SheetBoard | null>(null)
-  useEffect(() => {
-    const timer = setTimeout(() => setShown(aimed), aimed ? SETTLE_MS : 0)
-    return () => clearTimeout(timer)
-  }, [aimed])
   const shelf = useRef<HTMLElement>(null)
   const ready = !!entries
   useEffect(() => {
     if (ready && last) shelf.current?.querySelector(`[data-sheet="${last}"]`)?.scrollIntoView({ block: 'center' })
   }, [ready, last])
-  const open = (id: string) => {
-    flushSync(() => setShown(null))
-    onOpen(id)
-  }
   const shelves = entries && [
     { id: 'pinned', label: 'sheets.pinnedGroup', items: pinned.flatMap((id) => entries.find((entry) => entry.id === id) ?? []) },
     ...GROUPS.map((group) => ({ ...group, items: entries.filter((entry) => entry.group === group.id && !pinned.includes(entry.id)) })),
   ]
   return (
-    <styled.section
-      ref={shelf}
-      aria-label={t('sheets.title')}
-      onPointerLeave={() => setAimed(null)}
-      onBlur={({ currentTarget, relatedTarget }) => !currentTarget.contains(relatedTarget) && setAimed(null)}
-    >
-      {shown && <BigPicture board={shown} />}
-      <MySheetTile onOpen={open} />
-      {!folded && entries && <KarutaButton entries={entries} onOpen={open} />}
+    <styled.section ref={shelf} aria-label={t('sheets.title')}>
+      <MySheetTile onOpen={onOpen} />
+      {!folded && entries && <KarutaButton entries={entries} onOpen={onOpen} />}
       {!folded && !!entries?.length && <KnownCount entries={entries} />}
       {entries && !entries.length && <Muted>{t('sheets.empty')}</Muted>}
       {!shelves && <SheetStatus failed={failed} onRetry={retry} />}
@@ -130,7 +164,7 @@ export function SheetShelf({ onOpen, folded = false, last }: ShelfProps) {
           <Shelf key={id} label={t(label)} count={items.length} folded={folded} open={id === 'pinned' || items.some((entry) => entry.id === last)}>
             <PictureGrid>
               {items.map((entry) => (
-                <Cover key={entry.id} entry={entry} seen={entry.id in seen} known={entry.id in known} onOpen={open} onAim={setAimed} />
+                <Cover key={entry.id} entry={entry} seen={entry.id in seen} known={entry.id in known} onOpen={onOpen} preview={!folded} />
               ))}
             </PictureGrid>
           </Shelf>

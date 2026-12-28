@@ -12,6 +12,7 @@ export const Stage = styled('main', {
     minH: '0',
     background: 'radial-gradient(ellipse 65% 75% at 50% 48%, {colors.stage.glow}, transparent 70%)',
     '.app-shell[data-room] > &': { background: 'none' },
+    '&:has([data-decision])': { justifyContent: 'safe center', overflowY: 'auto' },
     '.app-shell[data-arriving] > &': { visibility: 'hidden' },
     '.app-shell[data-arriving=switching] > &': { '& [data-board-host]': { visibility: 'visible', opacity: '0.45', pointerEvents: 'none' } },
     _compact: {
@@ -74,6 +75,7 @@ export const BoardWrap = styled('div', {
     p: 'var(--stage-gutter)',
     '.app-shell:not([data-fs]) .app-stage:has(> .app-modebar, > .app-stage-tools) &': { pr: '260px', _compact: { pr: '0' } },
     '.app-shell[data-fs] &': { p: '0' },
+    '&:has([data-decision])': { minH: 'min(68vw, 180px)', maxH: '139vw' },
     _compact: {
       '--eval-bar-width': '20px',
       '--camera-space': 'calc(40px + {spacing.5})',
@@ -107,6 +109,7 @@ export const BoardScene = styled('div', {
       containerName: 'board',
       containerType: 'inline-size',
       py: 'var(--band)',
+      '&[data-decision]': { py: '0' },
       '.app-stage[data-small-review] &': { contain: 'size', '--band': '2.5rem', minH: 'calc(min(72vw, 254px) + 2 * var(--band))' },
       '.app-stage[data-game-card] &, .app-stage[data-playing] &': { contain: 'size', minH: 'calc(min(88vw, 320px) + 2 * var(--band))' },
       '.app-stage[data-playing] &': { '--band': 'max(44px, 2.5rem)' },
