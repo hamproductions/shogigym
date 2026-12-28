@@ -43,6 +43,7 @@ export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistak
   const { t } = useTranslation()
   const { mode } = useSession()
   const { ready, pending, empty, learned, sheetIds, pinned, groups, week } = useNotebook()
+  const activeDays = week.practised
   const board = useShown()
   const trophies = useTrophies()
   const lit = useReadPieces().read.length > 0 && mode === 'lesson'
@@ -80,8 +81,8 @@ export function Notebook({ onOpenSheet, onOpenCourse, onOpenMate, onReviewMistak
           <CastleShelf title={t('castles.yours')} castles={built} />
           {mode === 'lesson' && <ReadShelf />}
           {week.mates.length > 0 && <WeekMates ids={week.mates} onOpen={onOpenMate} />}
-          {week.practised > 0 && (
-            <Disclosure title={t('notebook.week')} value={`${week.practised} / 7`}>
+          {activeDays > 0 && (
+            <Disclosure title={t('notebook.week')} value={`${activeDays} / ${week.days.length}`}>
               <WeekSummary week={week} />
             </Disclosure>
           )}
