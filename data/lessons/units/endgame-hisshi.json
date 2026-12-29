@@ -1,0 +1,891 @@
+{
+  "id": "endgame-hisshi",
+  "order": 461,
+  "path": [
+    "上達のためのテクニック",
+    "終盤"
+  ],
+  "title": {
+    "ja": "必至：受けのない詰めろをかける",
+    "en": "Hisshi: a mate threat with no defense"
+  },
+  "intro": {
+    "ja": "詰めろは受けられることがあります。どう受けても次に詰む詰めろが「必至（ひっし）」です。長い詰みを読めなくても、必至をかければ勝てます。よく出る四つの形と、かける前に見ることを練習します。",
+    "en": "A mate threat can often be stopped. When every defense still ends in mate next, it is called hisshi (必至). You do not have to read a long mate if you can make hisshi. Practice four common shapes, and what to look at before you go for one."
+  },
+  "check": {
+    "question": {
+      "ja": "必至をかける前に、必ず確かめることは何ですか？",
+      "en": "What must you check before you go for hisshi?"
+    },
+    "answer": {
+      "ja": "自分の玉です。次に詰まされるなら、先に受けます。必至は王手ではないので、相手に一手渡します。",
+      "en": "Your own king. If they can mate you next, defend first. Hisshi is not a check, so it gives them one free move."
+    }
+  },
+  "references": [
+    {
+      "title": "必至 - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/必至",
+      "license": "CC BY-SA 4.0",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "１　左右からはさむ",
+        "en": "1. Close in from both sides"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6knl/8G/9/8p/9/9/PPPP5/1KG6/LNS6 b GS 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の玉の右側には、あなたの金がいます。持ち駒は金と銀です。",
+            "en": "Your gold stands on the right of the enemy king. You hold a gold and a silver."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしてください。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "3b",
+              "4a",
+              "4b"
+            ],
+            "done": {
+              "ja": "左側が広くあいています。",
+              "en": "The left side is wide open."
+            },
+            "misses": {
+              "2b": {
+                "ja": "ここは、１二の金が横から見張っています。",
+                "en": "Your gold on 1b watches this square from the side."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*4c"
+          ],
+          "ask": {
+            "ja": "王手をかけずに、玉を左右からはさんでください。",
+            "en": "Without giving check, close in on the king from both sides."
+          },
+          "text": {
+            "ja": "金と銀で、玉を左右からはさみました。",
+            "en": "Your gold and silver now hold the king from both sides."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が何もしなければ、次に金を打って詰むマスを二つタップしてください。",
+              "en": "If they do nothing, two gold drops are mate next. Tap both squares."
+            },
+            "squares": [
+              "3b",
+              "4b"
+            ],
+            "done": {
+              "ja": "一つを防いでも、もう一つが残ります。",
+              "en": "If they stop one, the other is still there."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3a4a",
+            "G*4b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が左へ逃げました。詰ませてください。",
+              "en": "The king ran to the left. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：どう受けても次に詰む形が「必至」。はさむと作りやすい。",
+            "en": "Checkmate. Remember: when every defense ends in mate next, it is hisshi. Closing in from both sides is the easy way to get it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "1a1b",
+            "G*3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "はさんでいた金を取られても、頭の金で詰みです。",
+            "en": "If they take the gold on the right, a gold on the head is mate."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2a3c",
+            "G*3b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂が跳ねても、頭の金で詰みです。",
+            "en": "If the knight jumps, a gold on the head is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "S*3c",
+            "2a3c"
+          ],
+          "text": {
+            "ja": "玉の正面に打ったら、桂に取られました。はさむなら、駒の利きがない場所を選びます。",
+            "en": "You dropped it in front of the king, and the knight took it. Choose a square that no enemy piece reaches."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "１　左右からはさむ（自分で）",
+        "en": "1. Close in, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k1+B/9/9/6p2/9/9/PPPP5/1KG6/LNS6 b 2Ggp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は、相手も金と歩を持っています。",
+            "en": "This time they hold a gold and a pawn."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のとなりで、馬が見張っているマスを二つタップしてください。",
+              "en": "Tap the two squares next to the king that your horse watches."
+            },
+            "squares": [
+              "2a",
+              "2b"
+            ],
+            "done": {
+              "ja": "右側はふさがっています。あいているのは左です。",
+              "en": "The right side is closed. The left is still open."
+            }
+          }
+        },
+        {
+          "moves": [
+            "G*5b"
+          ],
+          "ask": {
+            "ja": "持ち駒で受けられても止まらない詰めろを、かけてください。",
+            "en": "Make a mate threat that no drop from their hand can stop."
+          },
+          "text": {
+            "ja": "金が、玉の左の二マスを見張りました。",
+            "en": "The gold watches both squares on the left of the king."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次に金を打って詰むマスを、二つタップしてください。",
+              "en": "Tap the two squares where your next gold drop is mate."
+            },
+            "squares": [
+              "2b",
+              "4b"
+            ],
+            "done": {
+              "ja": "馬の側と、金の側に一つずつです。",
+              "en": "One on the horse’s side, one on the gold’s side."
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*4b",
+            "G*2b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "歩で受けてきました。詰ませてください。",
+              "en": "They filled one with a pawn. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：両側に詰みがあれば、持ち駒があっても受からない。",
+            "en": "Checkmate. Remember: with a mate on each side, pieces in hand cannot save the king."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "G*2b",
+            "G*4b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "右を金で受けたら、左から詰みです。",
+            "en": "If they guard the right with the gold, the left side mates."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "3a3b",
+            "G*3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が前へ出たら、上から金で押し返します。",
+            "en": "If the king steps forward, push it back with a gold from above."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3b3a",
+                "5b4b"
+              ],
+              "asks": {
+                "1": {
+                  "ja": "玉が戻りました。詰ませてください。",
+                  "en": "The king went back. Checkmate."
+                }
+              },
+              "text": {
+                "ja": "これも詰みです。玉が前へ出ても助かりません。",
+                "en": "Mate again. Stepping forward does not save the king."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "G*4c",
+            "G*4b"
+          ],
+          "text": {
+            "ja": "一マス遠くに打つと、受ける場所ができます。金で受けられ、次の詰みはありません。",
+            "en": "One square further away leaves room to defend. They block with the gold, and there is no mate next."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　玉と同じ段に、銀",
+        "en": "2. A silver on the king’s own rank"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7nl/8k/5pp2/9/9/7N1/PPPP5/1KG6/LNS6 b GS 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "端の玉を、桂が遠くから見ています。",
+            "en": "Your knight watches the king on the edge from far away."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしてください。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "1c",
+              "2b",
+              "2c"
+            ],
+            "done": {
+              "ja": "前と左に、三つあります。",
+              "en": "Three of them, in front and to the left."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*3b"
+          ],
+          "ask": {
+            "ja": "銀は斜め後ろにも利きます。とどめの金を支えられる場所へ、王手をかけずに打ってください。",
+            "en": "A silver also covers the squares diagonally behind it. Without check, drop it where it will support the final gold."
+          },
+          "text": {
+            "ja": "玉と同じ段に、一マスあけて銀が入りました。",
+            "en": "The silver sits on the king’s own rank, one square away."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀の斜め後ろで、次に金を打つと詰むマスをタップしてください。",
+              "en": "Tap the square diagonally behind the silver where a gold is mate next."
+            },
+            "squares": [
+              "2c"
+            ],
+            "done": {
+              "ja": "玉がどこへ動いても、このマスです。",
+              "en": "Wherever the king moves, this is the square."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1b1c",
+            "G*2c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が前へ出ました。詰ませてください。",
+              "en": "The king stepped forward. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：端の玉には、横に銀。斜め後ろで金を支える。",
+            "en": "Checkmate. Remember: against a king on the edge, put a silver beside it. It supports the gold from diagonally behind."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "1b2b",
+            "G*2c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "銀に近づいてきても、同じマスの金で詰みです。",
+            "en": "If it steps toward the silver, the same drop is mate."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2a1c",
+            "G*2c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂が跳ねても、同じマスの金で詰みです。",
+            "en": "If the knight jumps, the same drop is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "S*2d",
+            "1b2b"
+          ],
+          "text": {
+            "ja": "前のほうに打つと、玉に横へ逃げられました。",
+            "en": "You dropped it further forward, and the king slipped away sideways."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　玉と同じ段に、銀（自分で）",
+        "en": "2. A silver beside the king, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln7/k8/2pp5/9/9/1N7/5PPPP/6GK1/6SNL b GS 1",
+      "steps": [
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "左の端の玉です。今動けるマスを、全部タップしてください。",
+              "en": "The king is on the left edge now. Tap every square it can move to."
+            },
+            "squares": [
+              "8b",
+              "8c",
+              "9c"
+            ],
+            "done": {
+              "ja": "さっきの形を、左右逆に見ています。",
+              "en": "It is the same shape as before, seen in a mirror."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*7b"
+          ],
+          "ask": {
+            "ja": "どう受けても次に詰む形を、作ってください。",
+            "en": "Set up a mate that no defense can stop."
+          },
+          "text": {
+            "ja": "銀が、斜め後ろのマスを支えています。",
+            "en": "The silver supports the square diagonally behind it."
+          }
+        },
+        {
+          "moves": [
+            "8a9c",
+            "G*8c"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂が跳ねて、玉の前をふさぎました。詰ませてください。",
+              "en": "The knight jumped in front of the king. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：同じ形は、左右逆でも同じ手で決まる。",
+            "en": "Checkmate. Remember: the same shape works the same way in a mirror."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "9b8b",
+            "G*8c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が銀に近づいても、同じマスで詰みです。",
+            "en": "If the king steps toward the silver, the same square is mate."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "9b9c",
+            "G*8c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が前へ出ても、同じマスで詰みです。",
+            "en": "If the king steps forward, the same square is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "G*8d",
+            "8a9c"
+          ],
+          "text": {
+            "ja": "先に金を打つと、桂を跳ねられました。次に打つ銀では詰みません。",
+            "en": "You spent the gold first, and the knight jumped. The silver you have left cannot mate."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　王手をせずに、成って近づく",
+        "en": "3. Promote quietly, right next to the king"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5k2l/9/5pppp/5P3/9/9/PPPP5/1KG6/LNS6 b GS 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "あなたの歩が、敵陣の入口まで来ています。",
+            "en": "Your pawn has come to the door of their camp."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしてください。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "3a",
+              "3b",
+              "4b",
+              "5a",
+              "5b"
+            ],
+            "done": {
+              "ja": "五つもあります。今王手をしても逃げられます。",
+              "en": "Five of them. If you give check now, it gets away."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4d4c+"
+          ],
+          "ask": {
+            "ja": "盤の上の駒を使って、玉の前の三マスを一度に押さえてください。",
+            "en": "Use a piece on the board to cover all three squares in front of the king."
+          },
+          "text": {
+            "ja": "と金は金と同じ動きです。３二、４二、５二を全部見張ります。",
+            "en": "A tokin moves like a gold. It watches 3b, 4b and 5b."
+          }
+        },
+        {
+          "moves": [
+            "4a3a",
+            "G*3b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が右へ寄りました。詰ませてください。",
+              "en": "The king moved to the right. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：王手より先に、と金を玉のそばへ。",
+            "en": "Checkmate. Remember: bring the tokin close to the king first, then give check."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4a5a",
+            "G*5b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "反対へ寄っても、頭の金で詰みです。",
+            "en": "If it goes the other way, a gold on its head is mate."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "3c3d",
+            "G*4b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "受ける駒がなければ、正面の金で詰みです。",
+            "en": "If they have nothing to defend with, a gold straight in front is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "4d4c",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "成らずに取ると、斜め後ろと横が見張れません。玉に上がられて、次の詰みがなくなりました。",
+            "en": "You took without promoting. A plain pawn watches only one square, so the king stepped up and there is no mate next."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　成って近づく（自分で）",
+        "en": "3. Promote quietly, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "5k2l/9/3S1pppp/9/6N2/9/PPPP5/1KG6/LNS6 b BG 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "持ち駒は角と金。盤の上には銀と桂がいます。",
+            "en": "You hold a bishop and a gold. A silver and a knight are on the board."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "銀が見張っていて、相手の玉が入れないマスをタップしてください。",
+              "en": "Tap the square the king cannot enter because your silver watches it."
+            },
+            "squares": [
+              "5b"
+            ],
+            "done": {
+              "ja": "左前は銀が見張っています。正面と右前を、もう一枚で押さえます。",
+              "en": "Your silver has the left front. One more piece has to cover the front and the right."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3e4c+"
+          ],
+          "ask": {
+            "ja": "角を打つより強い手があります。盤の上の駒で、玉の正面へ近づいてください。",
+            "en": "There is something stronger than a bishop drop. Bring a piece on the board right up to the king."
+          },
+          "text": {
+            "ja": "成った桂も、金と同じ動きです。角は使わずに済みました。",
+            "en": "A promoted knight moves like a gold too. You did not even need the bishop."
+          }
+        },
+        {
+          "moves": [
+            "4a3a",
+            "G*3b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "玉が右へ寄りました。詰ませてください。",
+              "en": "The king moved to the right. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：王手が続くかより、次に必ず詰むかを見る。",
+            "en": "Checkmate. Remember: do not ask how long your checks last. Ask if mate is certain next move."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "4a5a",
+            "G*5b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "左へ寄っても、金で詰みです。",
+            "en": "If it goes left, the gold mates."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "1c1d",
+            "G*4b"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩を突いても、正面の金で詰みです。",
+            "en": "If they push a pawn, a gold in front is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "B*6d",
+            "4a3b"
+          ],
+          "text": {
+            "ja": "遠くから角を打つと、玉に上がられました。次の詰みはなくなりました。",
+            "en": "You dropped the bishop from far away, and the king stepped up. The mate is gone."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　逃げて行く先で待つ",
+        "en": "4. Wait where the king wants to run"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "7n1/5+R3/6ppk/6g2/9/9/PPPP5/1KG6/LNS6 b GS 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "龍が、玉の後ろの段を押さえています。",
+            "en": "Your dragon holds the rank behind the king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の玉が今動けるマスを、全部タップしてください。",
+              "en": "Tap every square the enemy king can move to now."
+            },
+            "squares": [
+              "1d",
+              "2d"
+            ],
+            "done": {
+              "ja": "下へ行かれると、つかまえるのが大変です。",
+              "en": "If it runs that way, it will be hard to catch."
+            }
+          }
+        },
+        {
+          "moves": [
+            "S*1e"
+          ],
+          "ask": {
+            "ja": "王手をかけずに、玉の行きたい二マスを一度にふさいでください。",
+            "en": "Without giving check, close both of those squares at once."
+          },
+          "text": {
+            "ja": "銀が、前と斜め前で待ち受けています。",
+            "en": "The silver waits for the king, straight ahead and diagonally."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次に金を打って詰むマスを、二つタップしてください。",
+              "en": "Tap the two squares where your next gold drop is mate."
+            },
+            "squares": [
+              "1b",
+              "1d"
+            ],
+            "done": {
+              "ja": "上の金は龍が、下の金は銀が支えます。",
+              "en": "The dragon supports the one behind the king, the silver the one in front."
+            }
+          }
+        },
+        {
+          "moves": [
+            "3d2d",
+            "G*1b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手の金が下のほうを守りました。詰ませてください。",
+              "en": "Their gold came over to guard the front. Checkmate."
+            }
+          },
+          "text": {
+            "ja": "詰みです。覚えよう：王手で追うより、逃げ道で待つ。",
+            "en": "Checkmate. Remember: do not chase the king with checks. Wait on its way out."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "2c2d",
+            "G*1d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "歩が動いたら、玉の前に打って詰みです。",
+            "en": "If the pawn moves, a gold in front of the king is mate."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "G*1b",
+            "1c2d"
+          ],
+          "text": {
+            "ja": "先に王手をしました。玉は斜め前へ出て、もうつかまりません。「王手は追う手」という格言どおりです。",
+            "en": "You gave check first. The king stepped out diagonally, and you cannot catch it any more. As the proverb says, a check only chases the king."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "５　かける前に、自分の玉を見る",
+        "en": "5. Look at your own king first"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "6k1+B/9/9/6p2/9/9/PPpP5/9/LNK6 b 2Ggp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "前に解いた形です。でも、あなたの玉の前に相手の歩がいます。",
+            "en": "You solved this shape before. But now an enemy pawn stands in front of your king."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が次に金を打つと、あなたの玉が詰むマスをタップしてください。",
+              "en": "Tap the square where an enemy gold would mate your king next."
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "先に必至をかけると、この金で負けます。",
+              "en": "If you go for hisshi first, this gold beats you."
+            }
+          }
+        },
+        {
+          "moves": [
+            "8i7g"
+          ],
+          "ask": {
+            "ja": "馬は相手の玉を見張ったままにして、相手の攻めの足場を消してください。",
+            "en": "Leave your horse where it watches their king, and remove the piece their mate depends on."
+          },
+          "text": {
+            "ja": "歩を取りました。もう次に詰まされることはありません。",
+            "en": "The pawn is gone. They cannot mate you next any more."
+          }
+        },
+        {
+          "moves": [
+            "P*7f",
+            "G*5b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は桂を狙ってきました。取られても、あなたの玉はまだ詰みません。必至をかけてください。",
+              "en": "They attack your knight. Even if they take it, you are not mated yet. Now go for hisshi."
+            }
+          },
+          "text": {
+            "ja": "今なら間に合います。相手には、あなたの玉を詰ます手がまだありません。",
+            "en": "Now you have time. They still have no mate on your king."
+          }
+        },
+        {
+          "moves": [
+            "7f7g+",
+            "G*2b"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂を取って、次の詰みを見せてきました。先に詰ませてください。",
+              "en": "They took the knight and threaten mate. Mate them first."
+            }
+          },
+          "text": {
+            "ja": "一手早く詰みです。覚えよう：必至の前に、自分の玉が次に詰まないか見る。",
+            "en": "Mate, one move ahead of them. Remember: before hisshi, make sure your own king is not mated next."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "G*5b",
+            "G*7h"
+          ],
+          "text": {
+            "ja": "先に必至をかけたら、金を打たれて詰まされました。必至は王手ではないので、相手に一手渡します。",
+            "en": "You went for hisshi first and got mated by a gold drop. Hisshi is not a check, so it gives them one move."
+          }
+        }
+      ]
+    }
+  ]
+}
