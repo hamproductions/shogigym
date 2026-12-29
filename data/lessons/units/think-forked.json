@@ -10,17 +10,17 @@
     "en": "You are forked: four things to check before you run"
   },
   "intro": {
-    "ja": "両取りをかけられても、すぐに一枚をあきらめなくてかまいません。かけた駒を取れないか。一手で両方助からないか。打ち返せないか。もっと大きい手はないか。この順に見ると、助かる手が見つかることがよくあります。どの局面も、実際の戦法の途中に出てくる形です。",
-    "en": "A fork does not always cost you a piece. Can you take the piece that forks you? Can one move save both? Can you drop something back? Is there a bigger move elsewhere? Check in this order and you will often find a way out. Every position here comes up in a real opening."
+    "ja": "両取りをかけられたら、まず王手かどうかを確かめます。次に、相手の駒を取れるか、二枚を一緒に守れるか、持ち駒をぶつけられるかを読みます。最後に、ほかの場所で何が取れるかも比べてみましょう。",
+    "en": "When you spot a fork, check first whether your king is in check. Can you capture the attacker, save both targets or challenge the attacker with a drop? Before you run, compare what you could take elsewhere."
   },
   "check": {
     "question": {
-      "ja": "両取りをかけられました。どの順番で考えますか？",
-      "en": "You are forked. In which order do you think?"
+      "ja": "「両取り逃げるべからず」。狙われた駒は動かさないほうがいいのでしょうか？",
+      "en": "Does the proverb about staying put in a fork mean you should never move either target?"
     },
     "answer": {
-      "ja": "かけた駒を取る。一手で両方守る。打ち返す。どれもだめなら、逃げずにもっと大きい手を探します。",
-      "en": "Take the forking piece. Save both with one move. Drop something back. If none works, do not run: look for a bigger move."
+      "ja": "逃げた先からもう一枚を守れるなら、それも立派な受けです。相手の駒を取る手や持ち駒をぶつける手も読み、王手でなければ別の場所で取れる駒とも比べます。",
+      "en": "Moving one piece to guard the other can work well. Check for a capture or a drop that challenges the attacker. If your king is out of check, compare what you could take elsewhere too."
     }
   },
   "references": [
@@ -67,8 +67,8 @@
               "5c"
             ],
             "done": {
-              "ja": "狙われている駒が、相手の駒にも届いています。",
-              "en": "The piece under attack reaches the attacker as well."
+              "ja": "馬は、角に狙われているのと同じ斜めの道を通って取りに行けます。",
+              "en": "The horse can follow the very diagonal the bishop used to attack it."
             },
             "misses": {
               "8h": {
@@ -79,31 +79,55 @@
           }
         },
         {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "角を守っている相手の駒をタップしてください。",
+              "en": "Tap the piece guarding their bishop."
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "飛車が縦に利いています。馬で取れば、取り返されます。",
+              "en": "Their rook can take your horse back along the file."
+            }
+          }
+        },
+        {
           "moves": [
-            "5c8f"
+            "5c8f",
+            "8b8f"
           ],
           "ask": {
             "ja": "王手と両取りを、一度に消してください。",
             "en": "End the check and the fork in one move."
           },
           "text": {
-            "ja": "角を取りました。王手も両取りも、もうありません。",
-            "en": "You took the bishop. The check and the fork are both gone."
+            "ja": "▲同馬に△同飛。馬は角に戻りましたが、互いの持ち駒に角が一枚ずつあります。玉だけ逃げると、こちらの手に角が入りません。",
+            "en": "Your horse took the bishop on 8f and their rook took back. You lost the promotion, but now each player has a bishop in hand. Moving the king alone would have left you empty-handed in that exchange."
           }
         },
         {
-          "moves": [
-            "8b8f"
-          ],
-          "text": {
-            "ja": "飛車に取り返されました。馬と角の交換なので、損はしていません。覚えよう：両取りをかけられたら、まずその駒を取れないか見る。",
-            "en": "The rook took back. You traded the horse for a bishop, so you lost nothing. Remember: when you are forked, first see if you can take the piece that does it."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車に狙われた８八の銀を守る駒をタップしてください。",
+              "en": "The rook now attacks your silver on 8h. Tap the piece that guards it."
+            },
+            "squares": [
+              "7h"
+            ],
+            "done": {
+              "ja": "金が横から支えています。覚えよう：両取りをかけた駒を取れるか、まず確かめる。",
+              "en": "Your gold guards it from the side. Remember: first see if you can capture the forking piece."
+            }
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
+          "from": 2,
           "moves": [
             "5i5h",
             "8f5c"
@@ -129,8 +153,8 @@
             "B*3c"
           ],
           "text": {
-            "ja": "前に出ている飛車のすぐ前に、相手が角を打ちました。",
-            "en": "They dropped a bishop right next to your forward rook."
+            "ja": "飛車の斜め前に角を打たれました。反対側の斜めの先も見てください。",
+            "en": "A bishop landed diagonally ahead of your rook. Follow its other diagonal too."
           }
         },
         {
@@ -159,8 +183,24 @@
             "en": "Move one of them so that it also guards the other."
           },
           "text": {
-            "ja": "飛車は逃げただけではありません。横の道が、銀まで通りました。",
-            "en": "The rook did not just run. Its road along the row now reaches the silver."
+            "ja": "▲２八飛で角の利きから外れました。２八から８八までの横の道が空いているので、銀を取られても取り返せます。",
+            "en": "Your rook on 2h is off the diagonal. The whole rank between 2h and 8h is clear, so the rook can take back if the bishop takes your silver."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車が縦に狙っている相手の駒をタップしてください。",
+              "en": "Look up the rook’s file. Tap the enemy piece it still attacks."
+            },
+            "squares": [
+              "2a"
+            ],
+            "done": {
+              "ja": "桂を狙ったまま、横には銀を守っています。",
+              "en": "Your rook still attacks the knight while guarding the silver from the side."
+            }
           }
         },
         {
@@ -170,13 +210,13 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手はそれでも銀を取ってきました。取り返してください。",
-              "en": "They took the silver anyway. Take back."
+              "ja": "相手が欲張って銀を取りました。取り返してください。",
+              "en": "They got greedy and took your silver. Recapture."
             }
           },
           "text": {
-            "ja": "銀を渡して、角を取りました。取りに来なければ、二枚とも無事です。覚えよう：逃げるなら、もう一枚を守れるマスへ。",
-            "en": "You gave a silver and got a bishop. If they do not take, both pieces are safe. Remember: when you run, run to a square that guards the other piece."
+            "ja": "銀一枚と引き換えに角を取りました。覚えよう：逃げる先から、もう一枚を守れないか考える。",
+            "en": "You won a bishop for a silver. Remember: look for a retreat that guards the other target."
           }
         }
       ],
@@ -201,6 +241,18 @@
           "text": {
             "ja": "飛車は逃げましたが、銀をただで取られました。逃げる先は、もう一枚を守れるマスです。",
             "en": "The rook is safe, but the silver is gone for free. Run to a square that guards the other piece."
+          }
+        },
+        {
+          "from": 3,
+          "moves": [
+            "P*2g",
+            "2h5h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手は銀を取らず、歩で飛車を追いました。５八なら、歩から逃げても８八の銀に横から利いています。",
+            "en": "They can chase your rook with a pawn instead of taking the silver. On 5h your rook slips away and still guards 8h along the rank."
           }
         }
       ]
@@ -245,12 +297,34 @@
             "4h3g"
           ],
           "ask": {
-            "ja": "じゃまな駒を使って、角の道を一本ふさいでください。",
-            "en": "Use the piece in between to close one of the bishop’s roads."
+            "ja": "狙われた二枚を動かさずに、横の道を開けて角の道を一本ふさいでください。",
+            "en": "Block one diagonal without moving either target. Clear the line between your pieces at the same time."
           },
           "text": {
-            "ja": "銀が飛車への道をふさぎました。銀がいた跡を通って、飛車が左の銀まで利いています。",
-            "en": "The silver closed the road to the rook. Through the square it left, the rook now guards the silver on the left."
+            "ja": "▲３七銀で角から飛車への道をふさぎました。銀が４八を空けたので、今度は飛車が８八の銀を守っています。",
+            "en": "The silver on 3g blocks the diagonal to your rook. By leaving 4h, it also lets the rook guard your other silver on 8h."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "３七の銀を角に取られたら、取り返せる駒をタップしてください。",
+              "en": "If the bishop takes the silver on 3g, which piece can take back? Tap it."
+            },
+            "squares": [
+              "2i"
+            ],
+            "done": {
+              "ja": "桂が支えています。相手はどちらの銀を取っても、角を取られます。",
+              "en": "The knight covers 3g. Whichever silver the bishop takes, you can take it back."
+            },
+            "misses": {
+              "2h": {
+                "ja": "飛車は斜めに動けないので、３七には届きません。",
+                "en": "Your rook cannot move diagonally to 3g."
+              }
+            }
           }
         },
         {
@@ -260,8 +334,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手が左の銀を取ってきました。取り返してください。",
-              "en": "They took the silver on the left. Take back."
+              "ja": "相手が欲張って８八の銀を取りました。取り返してください。",
+              "en": "They made the mistake of taking your silver on 8h. Take back."
             }
           },
           "text": {
@@ -303,6 +377,18 @@
               }
             }
           ]
+        },
+        {
+          "from": 3,
+          "moves": [
+            "5e3g+",
+            "2i3g"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "３七の銀を取る手は王手ですが、桂で取り返せます。飛車と８八の銀は両方残りました。",
+            "en": "Taking the blocking silver gives check, but your knight can take back. The rook and the silver on 8h both survive."
+          }
         }
       ]
     },
@@ -328,15 +414,21 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "玉のほかに、この飛車が狙っている駒をタップしてください。",
-              "en": "Besides the king, which piece does this rook attack? Tap it."
+              "ja": "玉以外で、飛車に狙われていて味方の利きがない駒をタップしてください。",
+              "en": "Apart from your king, which unguarded piece does the rook attack? Tap it."
             },
             "squares": [
               "3h"
             ],
             "done": {
-              "ja": "王手を受けるだけでは、この銀を取られます。",
-              "en": "If you only stop the check, you lose this silver."
+              "ja": "銀です。王手を防ぐときに、この銀にもひもをつけたいところです。",
+              "en": "The silver has no guard. Look for a way to cover it as you meet the check."
+            },
+            "misses": {
+              "2i": {
+                "ja": "桂も狙われていますが、３八の銀が守っています。",
+                "en": "The rook attacks the knight too, but your silver on 3h guards it."
+              }
             }
           }
         },
@@ -349,8 +441,25 @@
             "en": "Drop a piece that stops the check and also guards that silver."
           },
           "text": {
-            "ja": "角は斜めに利くので、銀を守れます。歩を打っても、王手しか止まりません。",
-            "en": "A bishop works diagonally, so it guards the silver. A pawn would only stop the check."
+            "ja": "▲４九角は飛車の横の利きを止め、斜めに３八の銀を守ります。歩では銀に利きません。",
+            "en": "The bishop on 4i blocks the rook along the rank and guards the silver on 3h diagonally. A pawn would only block."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "打った角を守っている駒を二枚タップしてください。",
+              "en": "Tap both pieces that guard the bishop you just dropped."
+            },
+            "squares": [
+              "5i",
+              "3h"
+            ],
+            "done": {
+              "ja": "玉と銀です。角を取られても、どちらでも取り返せます。",
+              "en": "The king and silver both cover the bishop. Either can take back."
+            }
           }
         },
         {
@@ -360,8 +469,8 @@
           ],
           "asks": {
             "1": {
-              "ja": "相手は銀を取ってきました。取り返してください。",
-              "en": "They took the silver. Take back."
+              "ja": "相手が欲張って銀を取りました。龍を取ってください。",
+              "en": "They took the silver despite its guard. Capture the dragon."
             }
           },
           "text": {
@@ -383,15 +492,26 @@
           }
         },
         {
-          "from": 2,
+          "from": 3,
           "moves": [
             "6b7b",
             "5i4h"
           ],
           "kind": "alt",
           "text": {
-            "ja": "取ってこなければ、今度は玉で飛車を追い返せます。",
-            "en": "If they do not take, your king can chase the rook."
+            "ja": "相手が玉を寄ったので、こちらも▲４八玉と出て３九の飛車を狙いました。４九の角が飛車の横利きを止めています。",
+            "en": "After their king stepped aside, your king came to 4h to attack the rook on 3i. Your bishop on 4i still blocks the rook’s path along the rank."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "5i4h",
+            "3i6i+"
+          ],
+          "text": {
+            "ja": "玉で銀を守ろうとしたら、飛車の横の道が通り、６九の金を取られました。",
+            "en": "The king stepped up to guard the silver. That opened the rank for their rook to take your gold on 6i and promote."
           }
         }
       ]
@@ -436,12 +556,34 @@
             "R*8f"
           ],
           "ask": {
-            "ja": "あなたも飛車を持っています。守りのあるマスで、相手の飛車にぶつけてください。",
-            "en": "You hold a rook too. On a guarded square, put it right against theirs."
+            "ja": "相手の飛車のすぐ隣で、味方の利きがあるマスに飛車を打ってください。",
+            "en": "Drop a rook right next to theirs on a square one of your pieces guards."
           },
           "text": {
-            "ja": "桂への道をふさぎ、相手の飛車にも当たっています。打った飛車は、銀が守っています。",
-            "en": "It closes the road to the knight and attacks their rook, and your silver guards it."
+            "ja": "▲８六飛で桂への道をふさぎました。相手の飛車も、今度はこちらの飛車に狙われています。",
+            "en": "Your rook on 8f blocks the attack on the knight and threatens their rook in return."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "飛車を取りに来たら、取り返せる駒をタップしてください。",
+              "en": "If they take your rook, tap the piece that can take back."
+            },
+            "squares": [
+              "7g"
+            ],
+            "done": {
+              "ja": "銀の斜め前に打ったので、飛車を交換できます。",
+              "en": "You dropped diagonally ahead of the silver, so you can trade rooks."
+            },
+            "misses": {
+              "7h": {
+                "ja": "金は二段先の８六まで届きません。",
+                "en": "The gold cannot reach 8f two ranks away."
+              }
+            }
           }
         },
         {
@@ -456,8 +598,8 @@
             }
           },
           "text": {
-            "ja": "飛車どうしが消えて、角も桂も残りました。覚えよう：打たれたら、守りのあるマスで同じ駒をぶつける。",
-            "en": "Both rooks left the board, and you still have the bishop and the knight. Remember: when a piece is dropped on you, answer with the same piece on a guarded square."
+            "ja": "飛車は互いの持ち駒になり、角と桂は両方残りました。覚えよう：守りのあるマスに打ち返せば、狙う側と狙われる側が入れ替わる。",
+            "en": "Each player now holds a rook. You kept both your bishop and knight. Remember: a drop on a guarded square can turn a fork into a trade."
           }
         }
       ],
@@ -469,12 +611,13 @@
             "8e8i+"
           ],
           "text": {
-            "ja": "角は香を取って逃げました。でも桂を取られ、玉の横に龍を作られました。",
-            "en": "Your bishop took a lance and got away. But they took the knight and have a dragon beside your king."
-          }
+            "ja": "香を取って馬を作るのも一案です。代わりに相手は桂を取り、８九の龍で横から王手をかけてきます。",
+            "en": "Taking the lance and making a horse is playable too. The price is your knight, and their new dragon on 8i gives check along the back rank."
+          },
+          "kind": "alt"
         },
         {
-          "from": 2,
+          "from": 3,
           "moves": [
             "8e5e",
             "8f8b+"
@@ -483,6 +626,17 @@
           "text": {
             "ja": "相手が角を取ってきたら、銀を取って龍を作ります。前に打った飛車が、そのまま攻めに働きます。",
             "en": "If they take the bishop, take the silver and make a dragon. The rook you dropped is already attacking."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "R*8d",
+            "8e8d"
+          ],
+          "text": {
+            "ja": "飛車を相手の飛車の向こう側に打つと、取られても取り返せません。８四には味方の利きがありません。",
+            "en": "You dropped beyond their rook. Nothing guards 8d, so they took your rook for free."
           }
         }
       ]
@@ -509,16 +663,22 @@
           "task": {
             "kind": "tap",
             "prompt": {
-              "ja": "この龍が次に取れる駒を、二枚タップしてください。",
-              "en": "Tap the two pieces this dragon can take next."
+              "ja": "龍に狙われている駒のうち、守りのない二枚をタップしてください。",
+              "en": "Tap the two unguarded pieces the dragon attacks."
             },
             "squares": [
               "8i",
               "9i"
             ],
             "done": {
-              "ja": "桂と香です。一手では、両方を守れません。",
-              "en": "A knight and a lance. One move cannot guard both."
+              "ja": "桂と香です。相手が一手で取れるのは、どちらか一枚です。",
+              "en": "The knight and lance are both loose. The dragon can only take one on its next turn."
+            },
+            "misses": {
+              "9g": {
+                "ja": "龍は歩も狙っていますが、８九の桂と９九の香が守っています。",
+                "en": "The dragon also attacks the pawn. Both the knight on 8i and the lance on 9i guard it."
+              }
             }
           }
         },
@@ -527,12 +687,34 @@
             "2d2a+"
           ],
           "ask": {
-            "ja": "守れないなら、同じだけ取りに行ってください。",
-            "en": "If you cannot guard them, go and take as much yourself."
+            "ja": "相手に桂を取られる前に、こちらも桂を取って成ってください。",
+            "en": "Before they take your knight, take one of theirs and promote."
           },
           "text": {
-            "ja": "桂を取って、龍ができました。相手も、一手で取れるのは一枚だけです。「両取り逃げるべからず」という格言があります。",
-            "en": "You took a knight and made a dragon. They can take only one piece per move, too. A proverb says: do not run from a fork."
+            "ja": "▲２一飛成で桂を取りました。「両取り逃げるべからず」は、逃げる前に盤の反対側の損得も比べよう、という格言です。",
+            "en": "Your rook took a knight on 2a and promoted. The point of the proverb about forks is to compare gains on the other side of the board before you run."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "こちらの龍が横に狙う駒のうち、守りのない駒をタップしてください。",
+              "en": "Your dragon attacks in both directions along the rank. Tap the unguarded target."
+            },
+            "squares": [
+              "1a"
+            ],
+            "done": {
+              "ja": "１一の香です。こちらも次に取れる駒があります。",
+              "en": "Their lance on 1a is loose. You have another target too."
+            },
+            "misses": {
+              "3a": {
+                "ja": "３一の銀は４一の金が守っています。",
+                "en": "Their gold on 4a guards the silver on 3a."
+              }
+            }
           }
         },
         {
@@ -547,8 +729,8 @@
             }
           },
           "text": {
-            "ja": "桂を一枚ずつ取り合って、王手も止まりました。覚えよう：両方助からないなら、逃げずに取り合う。",
-            "en": "A knight for a knight, and the check is stopped. Remember: if you cannot save both, do not run. Trade blows."
+            "ja": "桂を一枚ずつ取り合いました。７筋には自分の歩があるので、歩を打てるのは６九です。覚えよう：逃げる前に、こちらが取れる駒と相手が取れる駒を比べる。",
+            "en": "You each took a knight. You already have a pawn on file 7, so 6i was the only place to block with a pawn. Remember: compare what each side can take before you run."
           }
         }
       ],
@@ -565,16 +747,27 @@
           }
         },
         {
-          "from": 2,
+          "from": 3,
           "moves": [
-            "8h8i",
-            "5i4h"
+            "8h8i"
           ],
           "kind": "alt",
           "text": {
-            "ja": "玉が一歩離れるのも、良い手です。",
-            "en": "Stepping away with the king is good as well."
-          }
+            "ja": "桂を取られ、横から王手です。",
+            "en": "They took your knight with check along the rank."
+          },
+          "steps": [
+            {
+              "moves": [
+                "5i4h"
+              ],
+              "kind": "alt",
+              "text": {
+                "ja": "玉を４八に逃がす手もあります。持ち駒の歩は残ります。",
+                "en": "Moving the king to 4h also meets the check and keeps your pawn in hand."
+              }
+            }
+          ]
         }
       ]
     },
@@ -609,44 +802,68 @@
               "3i"
             ],
             "done": {
-              "ja": "三枚もあります。全部は守れません。",
-              "en": "Three of them. You cannot guard them all."
+              "ja": "香と桂と銀です。全部取られるには、少なくとも三手かかります。",
+              "en": "Lance, knight and silver. The tokin would need at least three turns to take them all."
+            }
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "狙われた三枚のうち、味方が守っている一枚をタップしてください。",
+              "en": "Of the three targets, tap the only one that has a guard."
+            },
+            "squares": [
+              "3i"
+            ],
+            "done": {
+              "ja": "銀には金が利いています。残る二枚と、今こちらが取れる駒を比べましょう。",
+              "en": "Your gold guards the silver. Compare the other two targets with what you can take right now."
             }
           }
         },
         {
           "moves": [
-            "1f2e"
+            "1f2e",
+            "2h2i"
           ],
           "ask": {
             "ja": "守る前に盤全体を見て、もっと大きい駒を取ってください。",
             "en": "Before you defend, look at the whole board and take something bigger."
           },
           "text": {
-            "ja": "飛車が取れました。",
-            "en": "You took a rook."
+            "ja": "▲２五角で飛車を取り、相手はと金で桂を取りました。飛車と桂の交換なら、こちらの駒得です。",
+            "en": "Your bishop took the rook on 2e. Their tokin took your knight. You came out ahead in that trade."
           }
         },
         {
-          "moves": [
-            "2h2i"
-          ],
-          "text": {
-            "ja": "相手は桂を取りました。飛車と桂なら、あなたの大きな得です。覚えよう：両取りをかけられたら、盤のほかの場所も見る。",
-            "en": "They took a knight. A rook for a knight is a big gain for you. Remember: when you are forked, look at the rest of the board too."
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "と金が次に銀を取ったら、取り返せる駒をタップしてください。",
+              "en": "If the tokin takes your silver next, tap the piece that can take it back."
+            },
+            "squares": [
+              "4i"
+            ],
+            "done": {
+              "ja": "金が残っています。覚えよう：狙われた駒だけでなく、盤のほかの場所も見る。",
+              "en": "The gold is still there. Remember: when you see a fork, look at the rest of the board too."
+            }
           }
         }
       ],
       "variations": [
         {
-          "from": 1,
+          "from": 2,
           "moves": [
             "3i2h",
             "2e2h+"
           ],
           "text": {
-            "ja": "と金は取れました。でも相手の飛車が取り返して、龍になりました。取れたはずの飛車でした。",
-            "en": "You took the tokin. But their rook took back and became a dragon. You could have taken that rook."
+            "ja": "先に銀でと金を取ると、狙えたはずの飛車が銀を取り返し、龍になって横から王手です。",
+            "en": "You took the tokin with your silver. The very rook you could have captured took back, promoted and gave check along the rank."
           }
         }
       ]
