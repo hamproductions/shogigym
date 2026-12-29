@@ -45,7 +45,13 @@ export function useView(mode?: Mode) {
   }
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== 'h' || e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof Element && e.target.closest('input, textarea, select')))
+      if (
+        e.key.toLowerCase() !== 'h' ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        (e.target instanceof Element && e.target.closest('input, textarea, select, [role="alertdialog"]'))
+      )
         return
       setHideUi((v) => !v)
     }
