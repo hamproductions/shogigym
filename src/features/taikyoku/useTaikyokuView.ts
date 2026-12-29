@@ -21,6 +21,8 @@ function webglSupported() {
   }
 }
 
+const STATE_KEY = 'joseki-practice:taikyoku:v1'
+
 export function useTaikyokuView() {
   const { t } = useTranslation()
   const { lang, assist } = useSettings()
@@ -119,12 +121,19 @@ export function useTaikyokuView() {
     setRoute((current) => (current && game.last && same(current.from, game.last.from) ? null : current))
   }, [game])
 
+  /** The stored game as this tab last read or wrote it. */
+  const storedText = useRef<string | null>(null)
+  const storedElsewhere = useCallback(() => {
+    const text = localStorage.getItem(STATE_KEY)
+    return text !== storedText.current ? text : null
+  }, [])
   useEffect(() => {
     if (!game || restoreStarted.current) return
     restoreStarted.current = true
     let saved: unknown
     try {
-      const text = localStorage.getItem('joseki-practice:taikyoku:v1')
+      const text = localStorage.getItem(STATE_KEY)
+      storedText.current = text
       if (text) saved = JSON.parse(text)
     } catch {
       setStateError(t('taikyoku.state.invalid'))
@@ -139,11 +148,37 @@ export function useTaikyokuView() {
   useEffect(() => {
     if (!storageReady || !game || restoring || thinking) return
     try {
-      localStorage.setItem('joseki-practice:taikyoku:v1', JSON.stringify(exportState()))
+      if (storedElsewhere()) return
+      const text = JSON.stringify(exportState())
+      localStorage.setItem(STATE_KEY, text)
+      storedText.current = text
     } catch {
       setStateError(t('games.couldNotSaveBrowserStorage'))
     }
-  }, [storageReady, game, restoring, thinking, exportState, t])
+  }, [storageReady, game, restoring, thinking, storedElsewhere, exportState, t])
+
+  // The tab in front takes over what another one stored. Until then this one stores nothing, or its old moves would replace the new ones.
+  useEffect(() => {
+    if (!storageReady || restoring || thinking) return
+    const catchUp = () => {
+      if (document.hidden) return
+      try {
+        const text = storedElsewhere()
+        if (!text) return
+        storedText.current = text
+        void importState(JSON.parse(text))
+      } catch {
+        setStateError(t('taikyoku.state.invalid'))
+      }
+    }
+    catchUp()
+    document.addEventListener('visibilitychange', catchUp)
+    window.addEventListener('focus', catchUp)
+    return () => {
+      document.removeEventListener('visibilitychange', catchUp)
+      window.removeEventListener('focus', catchUp)
+    }
+  }, [storageReady, restoring, thinking, storedElsewhere, importState, t])
 
   const saveState = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(exportState(), null, 2)], { type: 'application/json' }))
@@ -211,9 +246,17 @@ export function useTaikyokuView() {
       setSelected(null)
       setInspected(move.from)
       setChoice(null)
-      play(move)
+      if (timeline[cursor] === move.text) return seek(cursor + 1, true)
+      const later = timeline.length - cursor
+      if (!later) return play(move)
+      setConfirm({
+        text: t('taikyoku.playFromHere.ask', { count: later }),
+        run: () => play(move),
+        yes: t('taikyoku.playFromHere.yes'),
+        no: t('taikyoku.playFromHere.no'),
+      })
     },
-    [play],
+    [play, seek, timeline, cursor, t],
   )
 
   const onCell = useCallback(
@@ -303,6 +346,7 @@ export function useTaikyokuView() {
   }, [game])
 
   const navigate = (index: number) => {
+    if (restoring) return
     setPlaying(false)
     setSelected(null)
     setInspected(null)

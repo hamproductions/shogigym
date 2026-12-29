@@ -20,7 +20,7 @@ export function ConfirmDialog({ confirm, onClose }: { confirm: Confirm; onClose:
         {confirm.text}
       </styled.p>
       <Wrap gap="2" align="center" justify="flex-end" mt="4">
-        <Button onClick={onClose} autoFocus>
+        <Button onClick={() => settled() && onClose()} autoFocus>
           {confirm.no ?? t('app.keepPlaying')}
         </Button>
         <Button

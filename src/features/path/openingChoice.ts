@@ -1,6 +1,7 @@
 import { getSettings, setSettings, SERVER_SETTINGS } from '@/appearance/settings'
 import type { Level } from '@/app/types'
 import { finishedChapters, pageForMain } from '@/data/curriculum'
+import { saveText } from '@/utils/saving'
 
 const KEY = 'joseki-practice:opening-chosen:v1'
 
@@ -13,11 +14,7 @@ function stored() {
 }
 
 export function chooseOpening(id: string) {
-  try {
-    localStorage.setItem(KEY, id)
-  } catch (error) {
-    console.warn('opening choice not remembered', error)
-  }
+  saveText(KEY, id)
   setSettings({ mainStrategy: id })
 }
 

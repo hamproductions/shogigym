@@ -88,10 +88,11 @@ type Persisted = {
   resume: (mode: Mode, snapshot: Snapshot) => void
   review: GameReviewFlow
   gameId?: string
+  opened?: Snapshot['opened']
   route?: string
 }
 
-export function usePersistedSession({ session, lesson, tsume, mateRound, drill, spar, slots, resume, review, gameId, route }: Persisted) {
+export function usePersistedSession({ session, lesson, tsume, mateRound, drill, spar, slots, resume, review, gameId, opened, route }: Persisted) {
   const { mode, course, game, cursor, userSide, tree } = session
   const restored = useRef(false)
   const resumeNow = useRef<(() => void) | null>(null)
@@ -214,7 +215,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
           }
         else delete next.lesson
       }
-      if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, review: place }
+      if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, opened, review: place }
       if (mode === 'tsume') slots.stashMate(null)
       next.pendingMate = slots.pendingMate() ? true : undefined
       if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length, source: problem.source }
@@ -256,6 +257,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
     sparGame,
     flagged,
     gameId,
+    opened,
     place,
   ])
   const takeOver = useLatest(() => {

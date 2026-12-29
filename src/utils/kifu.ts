@@ -23,6 +23,9 @@ const LINK = /https?:\/\//
 const USI_START = /^(?:position|sfen|startpos|moves)\b/
 const BARE_USI = /^(?:[1-9][a-i][1-9][a-i]\+?|[PLNSGBR]\*[1-9][a-i])(?:\s+(?:[1-9][a-i][1-9][a-i]\+?|[PLNSGBR]\*[1-9][a-i]))*$/
 
+/** A position or plain moves without anything around them, as the position editor copies them. */
+export const isBareRecord = (text: string) => BARE_USI.test(text.trim()) || !!Position.newBySFEN(text.trim().replace(/\s+/g, ' '))
+
 export type Game = {
   title: string
   players?: { sente?: string; gote?: string }
@@ -76,16 +79,16 @@ export function parseGame(text: string): Game | UnreadableGame {
   const tokens = format === RecordFormatType.USI || !format ? usiMoves(data) : []
   const illegal = tokens.length > moves.length ? moves.length + 1 : firstIllegalMove(record.initialPosition.sfen, moves)
   if (illegal) return new UnreadableGame('illegal', illegal)
-  const players = [record.metadata.getStandardMetadata(RecordMetadataKey.BLACK_NAME), record.metadata.getStandardMetadata(RecordMetadataKey.WHITE_NAME)].filter(
-    Boolean,
-  )
+  const nameOf = (...keys: RecordMetadataKey[]) => keys.map((key) => record.metadata.getStandardMetadata(key)).find(Boolean)
   const names = {
-    sente: record.metadata.getStandardMetadata(RecordMetadataKey.BLACK_NAME) || undefined,
-    gote: record.metadata.getStandardMetadata(RecordMetadataKey.WHITE_NAME) || undefined,
+    sente: nameOf(RecordMetadataKey.BLACK_NAME, RecordMetadataKey.SHITATE_NAME),
+    gote: nameOf(RecordMetadataKey.WHITE_NAME, RecordMetadataKey.UWATE_NAME),
   }
+  const players = [names.sente, names.gote].filter(Boolean)
   const comments = record.moves.slice(0, moves.length + 1).map((node) => node.comment.trim())
   const last = record.moves[record.moves.length - 1]
-  const ending = last && !(last.move instanceof Move) && last.ply > 0 ? `${last.ply % 2 === 1 ? '☗ Sente' : '☖ Gote'}: ${last.displayText}` : undefined
+  const actor = moves.length % 2 ? (record.initialPosition.color === Color.BLACK ? Color.WHITE : Color.BLACK) : record.initialPosition.color
+  const ending = last && !(last.move instanceof Move) && last.ply > 0 ? `${actor === Color.BLACK ? '☗ Sente' : '☖ Gote'}: ${last.displayText}` : undefined
   const preset = /^手合割[：:]\s*(\S+)/m.exec(data)?.[1]
   const generalPresets = ['平手', '香落ち', '右香落ち', '角落ち', '飛車落ち', '飛香落ち', '二枚落ち', '二枚持ち', '三枚落ち', '四枚落ち', '六枚落ち']
   let detectionPreset: DetectionPreset | undefined =
@@ -111,7 +114,6 @@ export function parseGame(text: string): Game | UnreadableGame {
   }
   if (kingHands.some(Boolean)) detectionPreset = { ...detectionPreset, kingHands }
   const type = last && !(last.move instanceof Move) ? last.move.type : undefined
-  const actor = moves.length % 2 ? (record.initialPosition.color === Color.BLACK ? Color.WHITE : Color.BLACK) : record.initialPosition.color
   const loses = [SpecialMoveType.RESIGN, SpecialMoveType.MATE, SpecialMoveType.TIMEOUT, SpecialMoveType.FOUL_LOSE, SpecialMoveType.LOSE_BY_DEFAULT].some(
     (value) => value === type,
   )
@@ -192,11 +194,11 @@ export function bookLookup(sfen: string) {
   const ofCourse = grouped(loaded, (hit) => hit.course.id)
   const ofFile = grouped(pending, (hit) => hit.baseId)
   return COURSES.flatMap((course) =>
-    courseLoaded(course) ? ofCourse.get(course.id) ?? [] : ofFile.get(course.baseId)?.map(({ node }) => ({ course, node })) ?? [],
+    courseLoaded(course) ? (ofCourse.get(course.id) ?? []) : (ofFile.get(course.baseId)?.map(({ node }) => ({ course, node })) ?? []),
   )
 }
 
-export function exportGame(start: string, lines: string[][], names: { sente?: string; gote?: string; title?: string } = {}): string {
+export function exportGame(start: string, lines: string[][], names: { sente?: string; gote?: string; title?: string } = {}, played?: number): string {
   const record = Record.newByUSI(`sfen ${start}`)
   if (record instanceof Error) return ''
   for (const line of lines) {
@@ -210,6 +212,6 @@ export function exportGame(start: string, lines: string[][], names: { sente?: st
   if (names.sente) record.metadata.setStandardMetadata(RecordMetadataKey.BLACK_NAME, names.sente)
   if (names.gote) record.metadata.setStandardMetadata(RecordMetadataKey.WHITE_NAME, names.gote)
   if (names.title) record.metadata.setStandardMetadata(RecordMetadataKey.TITLE, names.title)
-  record.metadata.setStandardMetadata(RecordMetadataKey.DATE, new Date().toLocaleDateString('ja-JP'))
+  if (played) record.metadata.setStandardMetadata(RecordMetadataKey.DATE, new Date(played).toLocaleDateString('ja-JP'))
   return exportKIF(record)
 }

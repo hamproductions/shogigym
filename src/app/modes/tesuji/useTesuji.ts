@@ -82,8 +82,8 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     if (spoiler) return punish(current, usi, spoiler)
     setDrill({ ...current, missed: true, wrong: usi, spoiler: undefined })
     const verdict = await mistakes.show(usi, current.item.answer)
-    if (!verdict || isWeak(verdict.label)) return
-    setDrill((now) => (now?.item === current.item && now.wrong === usi && now.status === 'asking' ? { ...now, missed: current.missed, fine: true } : now))
+    if (verdict === null || (verdict && isWeak(verdict.label))) return
+    setDrill((now) => (now?.item === current.item && now.wrong === usi && now.status === 'asking' ? { ...now, missed: current.missed, fine: !!verdict } : now))
   }
 
   const settleRound = (current: TesujiState, ok: boolean) => {

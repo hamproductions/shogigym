@@ -137,7 +137,7 @@ export async function pickProblem(length: number | 'all', exclude?: string, sour
 
 export const attackerOf = (problem: Problem): Side => colorSide(positionOf(problem.sfen).color)
 
-export type Miss = Escape | 'illegal' | 'noCheck' | 'offLine'
+export type Miss = Escape | 'illegal' | 'noCheck'
 export type TsumeVerdict = { kind: 'continue'; offBook: boolean } | { kind: 'solved' } | { kind: 'wrong'; miss: Miss; reply?: string }
 
 const LONG_LINE = 3
@@ -145,7 +145,8 @@ const DEFENDER_PATIENCE = 8000
 
 const played = (move: string | undefined) => (move && !['resign', 'win'].includes(move) ? move : undefined)
 
-export async function judgeTsumeMove(problem: Problem, line: string[], sfen: string, usi: string, onBook: boolean): Promise<TsumeVerdict> {
+/** Nothing when the engine cannot tell: it is missing, or it was stopped because the page closes. */
+export async function judgeTsumeMove(problem: Problem, line: string[], sfen: string, usi: string, onBook: boolean): Promise<TsumeVerdict | undefined> {
   const next = applyUsi(sfen, usi)
   if (!next) return { kind: 'wrong', miss: 'illegal' }
   const after = positionOf(next)
@@ -154,8 +155,9 @@ export async function judgeTsumeMove(problem: Problem, line: string[], sfen: str
   if (onBook && usi === problem.pv[line.length]) return { kind: 'continue', offBook: false }
   const stillToPlay = Math.ceil((problem.mate - line.length) / 2) - 1
   if (stillToPlay <= 0) return { kind: 'wrong', ...easiestEscape(next) }
-  if (!engineSupported()) return { kind: 'wrong', miss: 'offLine' }
+  if (!engineSupported()) return undefined
   const result = await analyze(`position sfen ${next}`, { multipv: 1, movetime: stillToPlay >= LONG_LINE ? 2000 : 800 })
+  if (!result.bestmove) return undefined
   const score = result.candidates[0]?.score
   const plies = score && 'mate' in score && score.mate < 0 ? -score.mate : null
   if (plies !== null && Math.ceil(plies / 2) <= stillToPlay) return { kind: 'continue', offBook: true }

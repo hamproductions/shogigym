@@ -161,8 +161,8 @@ export function useCamera(deps: CameraDeps) {
   }, [])
 
   const update = useCallback((change: (s: Stored) => Stored) => {
-    setStored((s) => {
-      const next = change(s)
+    setStored(() => {
+      const next = change(readStored())
       writeStored(next)
       return next
     })

@@ -17,6 +17,7 @@ export type SavedGame = {
   sparGame?: SparConfig
   clock?: ClockState
   gameId?: string
+  opened?: Tree
 }
 
 export const savedSpar = ({ game, cursor, userSide, tree, resigned, aiEnded, sparGame, clock }: Snapshot): SavedGame => ({
@@ -31,7 +32,7 @@ export const savedSpar = ({ game, cursor, userSide, tree, resigned, aiEnded, spa
   clock,
 })
 
-export const snapshotOf = ({ start, moves, cursor, userSide, tree, resigned, aiEnded, sparGame, clock, gameId }: SavedGame): Snapshot => ({
+export const snapshotOf = ({ start, moves, cursor, userSide, tree, resigned, aiEnded, sparGame, clock, gameId, opened }: SavedGame): Snapshot => ({
   game: { start, moves },
   cursor,
   userSide,
@@ -45,6 +46,7 @@ export const snapshotOf = ({ start, moves, cursor, userSide, tree, resigned, aiE
   sparGame,
   clock,
   gameId,
+  opened,
 })
 
 function clockOf({ game, clock, sparGame, userSide, resigned, aiEnded }: Snapshot): ClockState | undefined {

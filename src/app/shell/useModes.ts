@@ -199,6 +199,7 @@ export function useModes({
     resume,
     review: reviewFlow,
     gameId: analyze.slotId ?? undefined,
+    opened: analyze.opened,
     route: routeMain ? 'openings' : routeMode,
   })
   useEffect(() => {

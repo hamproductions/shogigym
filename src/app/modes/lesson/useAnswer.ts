@@ -12,7 +12,7 @@ import { analyze, engineSupported } from '@/utils/engine'
 import { isWeak, mistakeIsBad, unjudged } from '@/utils/mistake'
 import { sideToMove, type JosekiMove, type JosekiNode } from '@/utils/model'
 import { alsoMates, applyUsi, engineReady, isMate, moveText } from '@/utils/shogi'
-import { putOff, record, recordMiss } from '@/utils/srs'
+import { putOff, recordMiss, recordWhenDue } from '@/utils/srs'
 import { questionKey } from '@/app/modes/drill/positionCards'
 import { within } from '@/utils/within'
 import { firstGameCue, readsNotation } from './guide/notation'
@@ -90,7 +90,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
     const missedBefore = tried.missed.includes(key)
     const assisted = shown || missedBefore
     const counted = (lessonMode === 'quiz' || !!secretUsi) && !answered
-    if (counted && ok && !assisted) record(questionKey(liveSfen, course), true, course?.id)
+    if (counted && ok && !assisted) recordWhenDue(questionKey(liveSfen, course), true, course?.id)
     if (unread && !ok) deps.readToQuestion()
     if (secretUsi && ok) setAsks((seen) => ({ ...seen, [key]: assisted ? 'helped' : 'found' }))
     if (otherMate || (secretUsi && ok)) deps.setFound({ at: cursor + 1, lessonMate: otherMate ? moveGloss(liveSfen, next) : undefined })
@@ -125,7 +125,7 @@ export function useAnswer(session: BoardSession, deps: AnswerDeps) {
       .finally(() => setChecking(false))
       .then((verdict) => {
         if (verdict === null) return
-        const missed = known || (verdict ? isWeak(verdict.label) : !comesLater(usi))
+        const missed = known || (!!verdict && isWeak(verdict.label))
         if (!missed) return void (missedBefore || tried.forgive(key))
         if (!known) playSound('wrong')
         if (counted && !missedBefore && !tried.revealed.includes(key)) recordMiss(questionKey(liveSfen, course), course?.id, shown)

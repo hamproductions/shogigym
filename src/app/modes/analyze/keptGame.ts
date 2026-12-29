@@ -1,5 +1,5 @@
 import { loadGames, storedGame, storeGame, updateGame, type StoredGame } from '@/app/games'
-import { countMoves, mainLine, withStored, type Tree } from '@/app/tree'
+import { allLines, countMoves, mainLine, nodeAt, withStored, type Tree } from '@/app/tree'
 import type { Game } from '@/app/types'
 import type { Side } from '@/utils/shogi'
 
@@ -10,7 +10,8 @@ export const branched = (tree?: Tree) => (tree?.children.length ? tree : undefin
 
 export const contentOf = ({ start, detectionPreset, detectionResult }: Game) => ({ start, detectionPreset, detectionResult })
 
-export function isKept({ game, tree }: OpenGame) {
+export function isKept({ game, tree, opened }: OpenGame) {
+  if (tree && opened && allLines(opened).some((line) => !nodeAt(tree, line))) return false
   if (tree && countMoves(tree) > mainLine(tree).length) return false
   const moves = [...game.moves, ''].join(' ')
   return loadGames().some((kept) => kept.start === game.start && [...kept.moves, ''].join(' ').startsWith(moves))

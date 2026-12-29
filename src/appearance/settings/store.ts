@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import i18n from '@/utils/i18n'
+import { saveText } from '@/utils/saving'
 import { applyTheme } from '@/utils/theme'
 import { noteBoardFailure, shownEnvironment } from '../boardFallback'
 import { HELP_CODES, withPlain } from '../pieceHelp'
@@ -9,6 +10,7 @@ import type { Settings } from './types'
 
 let chosen = typeof window === 'undefined' ? SERVER_SETTINGS : read()
 export let current = chosen
+let stored = true
 let linesHidden = false
 const ALL_PLAIN = withPlain([...HELP_CODES])
 const shown = (): Settings => ({ ...chosen, environment: shownEnvironment(chosen), ...(linesHidden && { plainPieces: ALL_PLAIN }) })
@@ -16,18 +18,27 @@ void i18n.changeLanguage(current.lang)
 applyTheme(current.theme)
 const listeners = new Set<() => void>()
 
-export function setSettings(patch: Partial<Settings>) {
-  chosen = { ...chosen, ...patch }
+function choose(next: Settings) {
+  const { theme } = chosen
+  chosen = next
   current = shown()
-  if (patch.lang && patch.lang !== i18n.language) void i18n.changeLanguage(patch.lang)
-  if (patch.theme) applyTheme(patch.theme)
-  try {
-    localStorage.setItem(KEY, JSON.stringify(chosen))
-  } catch (error) {
-    console.warn('settings not persisted', error)
-  }
+  if (next.lang !== i18n.language) void i18n.changeLanguage(next.lang)
+  if (next.theme !== theme) applyTheme(next.theme)
+}
+
+/** Another tab may have changed something else in the meantime, so every change starts from what is stored now. */
+export function setSettings(patch: Partial<Settings>) {
+  choose({ ...(stored ? read() : chosen), ...patch })
+  stored = saveText(KEY, JSON.stringify(chosen))
   listeners.forEach((l) => l())
 }
+
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (event) => {
+    if (event.key !== KEY && event.key !== null) return
+    choose(read())
+    listeners.forEach((l) => l())
+  })
 
 export function boardFailed() {
   noteBoardFailure(current.environment)

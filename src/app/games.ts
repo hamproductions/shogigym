@@ -16,6 +16,8 @@ export type StoredGame = {
   detectionResult?: DetectionResult
   tree?: Tree
   userSide: 'sente' | 'gote'
+  /** What the imported record said besides its moves. */
+  notes?: { title: string; comments: string[]; ending?: string }
   /** Player names from the imported record, when it had them. */
   players?: { sente?: string; gote?: string }
   result?: GameResult

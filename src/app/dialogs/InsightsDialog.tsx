@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Box, styled } from 'styled-system/jsx'
 import { hasOwnRules } from '@/app/modes/lesson/finish/smallGames'
-import { gameRole, loadGames } from '@/app/games'
+import { gameRole, loadGames, resultOf } from '@/app/games'
 import { useBatchRate } from '@/app/hooks/useBatchRate'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { Dialog, DialogHeader } from '@/app/ui/Dialog'
@@ -73,7 +73,7 @@ export function InsightsDialog({ onClose, onPractice, onRoute, onLesson }: Props
     () =>
       stored
         .filter((g) => gameRole(g) === 'mine' && g.moves.length >= SHORTEST && !hasOwnRules(g.start))
-        .map((g) => ({ id: g.id, title: g.title, start: g.start, moves: g.moves, side: g.userSide, savedAt: g.savedAt, result: g.result })),
+        .map((g) => ({ id: g.id, title: g.title, start: g.start, moves: g.moves, side: g.userSide, savedAt: g.savedAt, result: resultOf(g) })),
     [stored],
   )
   const progress = useBatchRate(included, true)

@@ -134,7 +134,9 @@ export function MovesPane({
     if (selected.top < bounds.top) panel.scrollTop += selected.top - bounds.top
     else if (selected.bottom > bounds.bottom) panel.scrollTop += selected.bottom - bounds.bottom
   }, [cursor, moves.length])
-  const [saved, setSaved] = useState<number | null>(null)
+  const game = [sfens[0], ...moves].join(' ')
+  const [savedGame, setSavedGame] = useState<string>()
+  const saved = savedGame === game
   const reviews: (MoveReview | null)[] = moves.map((usi, i) => cachedReview(sfens[i], usi) ?? null)
   const rated = moves.length > 0 && reviews.every(Boolean)
   const labels = ratings && (rated || reviews.some(Boolean)) ? reviews.map((r) => r?.label ?? null) : null
@@ -161,7 +163,8 @@ export function MovesPane({
           ]
         : [],
     )
-    setSaved(saveMistakes(items))
+    saveMistakes(items)
+    setSavedGame(game)
   }
   const cell = (i: number) => {
     const usi = moves[i]
@@ -275,13 +278,13 @@ export function MovesPane({
         {ratings && canRate && rated && !rating && (
           <>
             <Muted as="span">{mistakes ? t('moves.mistakesFound', { count: mistakes }) : t('moves.noMistakesFound')}</Muted>
-            {mistakes > 0 && saved === null && !allSaved && (
+            {mistakes > 0 && !saved && !allSaved && (
               <Button size="sm" onClick={saveMine}>
                 {t('moves.saveThemAsReviewCards')}
               </Button>
             )}
-            {mistakes > 0 && saved === null && allSaved && <Muted as="span">{t('moves.alreadySavedToReview')}</Muted>}
-            {saved !== null && <Muted as="span">{t('moves.allSaved', { count: mistakes })}</Muted>}
+            {mistakes > 0 && !saved && allSaved && <Muted as="span">{t('moves.alreadySavedToReview')}</Muted>}
+            {saved && <Muted as="span">{t('moves.allSaved', { count: mistakes })}</Muted>}
           </>
         )}
       </Wrap>

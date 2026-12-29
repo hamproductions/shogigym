@@ -8,7 +8,7 @@ import type { Tab } from '@/app/types'
 import type { Text } from '@/data/strategies'
 import type { BoardArrow } from '@/rendering/Board3D'
 import { colorSide, positionOf } from '@/utils/shogi'
-import { record } from '@/utils/srs'
+import { recordWhenDue } from '@/utils/srs'
 import { adoptOldKeys, isRight, sheetKey } from './recallReview'
 import { continuedRound, savedRound, saveRound, type SavedRound } from './recallRound'
 import { markKnown, sheetMarks } from './sheetMarks'
@@ -90,7 +90,7 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
 
   const answered = (ok: boolean, usi?: string) => {
     if (!state || !current) return
-    if (state.at < state.total) record(sheetKey(state.sheet.id, current.card.board), ok)
+    if (state.at < state.total) recordWhenDue(sheetKey(state.sheet.id, current.card.board), ok)
     playSound(ok ? 'right' : 'wrong')
     setState({
       ...state,

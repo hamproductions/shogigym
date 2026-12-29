@@ -22,6 +22,9 @@ import { finishedGame, whoseGame } from './whoseGame'
 export type GameNotes = { title: string; comments: string[]; ending?: string; moves: string }
 
 const IMPORTED = 'Imported game'
+
+const notesOf = ({ notes, moves }: StoredGame): GameNotes | null => (notes ? { ...notes, moves: moves.join(' ') } : null)
+
 export function useAnalyzeGames(
   session: BoardSession,
   {
@@ -78,7 +81,8 @@ export function useAnalyzeGames(
     if (variations) session.setTree(variations)
     session.setCursor(0)
     setOpened(variations)
-    setGameNotes({ title: parsed.title, comments: parsed.comments ?? [], ending: parsed.ending, moves: parsed.moves.join(' ') })
+    const notes = { title: parsed.title, comments: parsed.comments ?? [], ending: parsed.ending }
+    setGameNotes({ ...notes, moves: parsed.moves.join(' ') })
     setGameTitle(title)
     setPlayers(parsed.players)
     setSideKnown(!!known)
@@ -96,7 +100,8 @@ export function useAnalyzeGames(
         detectionResult: parsed.detectionResult,
         userSide: side,
         players: parsed.players,
-        role: known ? saved?.role ?? 'mine' : undefined,
+        notes: parsed.comments || parsed.ending || parsed.title !== IMPORTED ? notes : saved?.notes,
+        role: known ? (saved?.role ?? 'mine') : undefined,
       })
       if (stored) setSlotId(id)
       else onSaveError()
@@ -130,17 +135,16 @@ export function useAnalyzeGames(
   const exportKif = (level: AiStrength) => {
     const lines = isGameMode(mode) && tree.children.length ? allLines(tree) : [game.moves]
     const ai = `Shogi Gym AI (${STRENGTH[level].label})`
+    const played = mode === 'spar' ? Date.now() : stored?.vsAi ? stored.savedAt : undefined
     const names =
       mode === 'spar'
         ? userSide === 'sente'
           ? { sente: t('app.you'), gote: ai }
           : { sente: ai, gote: t('app.you') }
-        : gameNotes?.title && gameNotes.title !== IMPORTED
-          ? { title: gameNotes.title }
-          : course
-            ? { title: course.title }
-            : {}
-    return exportGame(game.start, lines, names)
+        : course
+          ? { title: course.title }
+          : { ...(mode === 'analyze' && players), ...(gameNotes?.title && gameNotes.title !== IMPORTED && { title: gameNotes.title }) }
+    return exportGame(game.start, lines, names, played)
   }
 
   const saveSlot = (choice?: GameChoice) => {
@@ -193,6 +197,7 @@ export function useAnalyzeGames(
     if (g.tree) session.setTree(g.tree)
     session.setCursor(0)
     setOpened(g.tree)
+    setGameNotes(notesOf(g))
     setGameTitle(g.title)
     setPlayers(g.players)
     setSlotId(g.id)
@@ -208,6 +213,7 @@ export function useAnalyzeGames(
     const now = loadGames().find(({ id }) => id === gameId) ?? storedGame(back.start, lines?.children.length ? mainLine(lines) : back.moves)
     if (now) {
       setSlotId(now.id)
+      setGameNotes(notesOf(now))
       setGameTitle(now.title)
       setPlayers(now.players)
       setSideKnown(!!now.vsAi || !!now.role)
@@ -299,6 +305,7 @@ export function useAnalyzeGames(
     openReview: (title: string) => {
       setSideKnown(true)
       setPlayers(undefined)
+      setGameNotes(null)
       setGameTitle(title)
     },
     opened,

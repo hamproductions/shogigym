@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { decodeKifuFile } from '@/utils/kifu'
+import { decodeKifuFile, isBareRecord } from '@/utils/kifu'
 import { useLatest } from './useLatest'
 
 const RECORD = /手合割|手数-|指し手|^\s*(position|startpos|sfen)\b|^V\d|^PI|^[+-]\d{4}[A-Z]{2}|[▲△☗☖][1-9１-９同]|^\s*\d+\s+[1-9１-９同]|"moves"/m
@@ -22,7 +22,7 @@ export function useKifuDrop(onText: (text: string) => string | null, onError: (m
     const paste = (e: ClipboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')) return
       const text = e.clipboardData?.getData('text') ?? ''
-      if (!RECORD.test(text)) return
+      if (!RECORD.test(text) && !isBareRecord(text)) return
       e.preventDefault()
       const error = latest.current.onText(text)
       if (error) latest.current.onError(error)
