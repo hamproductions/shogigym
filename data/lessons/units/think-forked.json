@@ -1,0 +1,655 @@
+{
+  "id": "think-forked",
+  "order": 440.7,
+  "path": [
+    "上達のためのテクニック",
+    "考え方"
+  ],
+  "title": {
+    "ja": "両取りをかけられた：逃げる前に見る四つのこと",
+    "en": "You are forked: four things to check before you run"
+  },
+  "intro": {
+    "ja": "両取りをかけられても、すぐに一枚をあきらめなくてかまいません。かけた駒を取れないか。一手で両方助からないか。打ち返せないか。もっと大きい手はないか。この順に見ると、助かる手が見つかることがよくあります。どの局面も、実際の戦法の途中に出てくる形です。",
+    "en": "A fork does not always cost you a piece. Can you take the piece that forks you? Can one move save both? Can you drop something back? Is there a bigger move elsewhere? Check in this order and you will often find a way out. Every position here comes up in a real opening."
+  },
+  "check": {
+    "question": {
+      "ja": "両取りをかけられました。どの順番で考えますか？",
+      "en": "You are forked. In which order do you think?"
+    },
+    "answer": {
+      "ja": "かけた駒を取る。一手で両方守る。打ち返す。どれもだめなら、逃げずにもっと大きい手を探します。",
+      "en": "Take the forking piece. Save both with one move. Drop something back. If none works, do not run: look for a bigger move."
+    }
+  },
+  "references": [
+    {
+      "title": "将棋の格言 - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/将棋の格言",
+      "license": "CC BY-SA 4.0",
+      "adapted": false
+    },
+    {
+      "title": "両取り逃げるべからず：将棋格言解説｜将棋講座ドットコム",
+      "url": "https://将棋講座.com/格言/両取り逃げるべからず.html",
+      "license": "All rights reserved",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "１　かけた駒を取れないか",
+        "en": "1. Can you take the forking piece?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkg1nl/1r7/p1pp+Bpspp/6p2/7P1/2P6/P2PPPP1P/1SG4R1/LN2KGSNL w 2Pbp 1",
+      "steps": [
+        {
+          "moves": [
+            "B*8f"
+          ],
+          "text": {
+            "ja": "相手が角を打って、王手をかけてきました。馬にも当たっています。",
+            "en": "They dropped a bishop with check, and it attacks your horse too."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角を取れる、あなたの駒をタップしてください。",
+              "en": "Tap the piece of yours that can take this bishop."
+            },
+            "squares": [
+              "5c"
+            ],
+            "done": {
+              "ja": "狙われている駒が、相手の駒にも届いています。",
+              "en": "The piece under attack reaches the attacker as well."
+            },
+            "misses": {
+              "8h": {
+                "ja": "銀は、まっすぐ二マス先までは届きません。",
+                "en": "A silver does not reach two squares ahead."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "5c8f"
+          ],
+          "ask": {
+            "ja": "王手と両取りを、一度に消してください。",
+            "en": "End the check and the fork in one move."
+          },
+          "text": {
+            "ja": "角を取りました。王手も両取りも、もうありません。",
+            "en": "You took the bishop. The check and the fork are both gone."
+          }
+        },
+        {
+          "moves": [
+            "8b8f"
+          ],
+          "text": {
+            "ja": "飛車に取り返されました。馬と角の交換なので、損はしていません。覚えよう：両取りをかけられたら、まずその駒を取れないか見る。",
+            "en": "The rook took back. You traded the horse for a bishop, so you lost nothing. Remember: when you are forked, first see if you can take the piece that does it."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "5i5h",
+            "8f5c"
+          ],
+          "text": {
+            "ja": "玉を逃がすと、馬をただで取られました。取れる駒から逃げてしまいました。",
+            "en": "You moved the king, and they took your horse for free. You ran from a piece you could have taken."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　一手で両方助からないか",
+        "en": "2. Can one move save both?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsg1gsnl/3k2r2/pppppp2p/6pR1/9/2P6/PP1PPPP1P/1S7/LN1GKGSNL w BPbp 1",
+      "steps": [
+        {
+          "moves": [
+            "B*3c"
+          ],
+          "text": {
+            "ja": "前に出ている飛車のすぐ前に、相手が角を打ちました。",
+            "en": "They dropped a bishop right next to your forward rook."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角が狙っている、あなたの駒を二枚タップしてください。",
+              "en": "Tap the two pieces of yours that this bishop attacks."
+            },
+            "squares": [
+              "2d",
+              "8h"
+            ],
+            "done": {
+              "ja": "一枚は長い斜めの先にいます。守っている味方はいません。",
+              "en": "One is far down the long diagonal, and nothing guards it."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2d2h"
+          ],
+          "ask": {
+            "ja": "一枚を動かして、もう一枚も守ってください。",
+            "en": "Move one of them so that it also guards the other."
+          },
+          "text": {
+            "ja": "飛車は逃げただけではありません。横の道が、銀まで通りました。",
+            "en": "The rook did not just run. Its road along the row now reaches the silver."
+          }
+        },
+        {
+          "moves": [
+            "3c8h+",
+            "2h8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手はそれでも銀を取ってきました。取り返してください。",
+              "en": "They took the silver anyway. Take back."
+            }
+          },
+          "text": {
+            "ja": "銀を渡して、角を取りました。取りに来なければ、二枚とも無事です。覚えよう：逃げるなら、もう一枚を守れるマスへ。",
+            "en": "You gave a silver and got a bishop. If they do not take, both pieces are safe. Remember: when you run, run to a square that guards the other piece."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "2d2a+",
+            "3c8h+"
+          ],
+          "text": {
+            "ja": "桂を取って龍を作りました。でも相手は銀を取って馬を作り、次に桂と香も狙っています。",
+            "en": "You took a knight and made a dragon. But they took the silver, made a horse, and it goes for your knight and lance next."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "2d2f",
+            "3c8h+"
+          ],
+          "text": {
+            "ja": "飛車は逃げましたが、銀をただで取られました。逃げる先は、もう一枚を守れるマスです。",
+            "en": "The rook is safe, but the silver is gone for free. Run to a square that guards the other piece."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　一手で両方助ける（自分で）",
+        "en": "2. Save both with one move, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsg1gsnl/3k2r2/pppppp1pp/9/7P1/2P3P2/PP1PPP2P/1S3S1R1/LN1GKG1NL w BPb 1",
+      "steps": [
+        {
+          "moves": [
+            "B*5e"
+          ],
+          "text": {
+            "ja": "また角の両取りです。今度は、動かす駒をよく選んでください。",
+            "en": "Another bishop fork. This time, choose carefully which piece to move."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この角が狙っている、あなたの駒を二枚タップしてください。",
+              "en": "Tap the two pieces of yours that this bishop attacks."
+            },
+            "squares": [
+              "2h",
+              "8h"
+            ],
+            "done": {
+              "ja": "同じ段に並んでいます。でも、間に一枚じゃまな駒がいます。",
+              "en": "They stand on the same row, but one of your own pieces is in between."
+            }
+          }
+        },
+        {
+          "moves": [
+            "4h3g"
+          ],
+          "ask": {
+            "ja": "じゃまな駒を使って、角の道を一本ふさいでください。",
+            "en": "Use the piece in between to close one of the bishop’s roads."
+          },
+          "text": {
+            "ja": "銀が飛車への道をふさぎました。銀がいた跡を通って、飛車が左の銀まで利いています。",
+            "en": "The silver closed the road to the rook. Through the square it left, the rook now guards the silver on the left."
+          }
+        },
+        {
+          "moves": [
+            "5e8h+",
+            "2h8h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手が左の銀を取ってきました。取り返してください。",
+              "en": "They took the silver on the left. Take back."
+            }
+          },
+          "text": {
+            "ja": "銀一枚で、角が手に入りました。覚えよう：狙われた駒を動かさずに、二枚とも守れることがある。",
+            "en": "A bishop for a silver. Remember: sometimes you save both pieces without moving either."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "2h2f",
+            "5e8h+"
+          ],
+          "text": {
+            "ja": "飛車だけ逃げると、左の銀をただで取られます。",
+            "en": "If only the rook runs, the silver on the left falls for free."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "4h3i",
+            "5e2h+"
+          ],
+          "text": {
+            "ja": "横の道は通りましたが、角の道が開いたままです。",
+            "en": "The row is open, but so is the bishop’s diagonal."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3i2h"
+              ],
+              "text": {
+                "ja": "馬は取れますが、大事な飛車を渡しました。引くより、前でふさぐほうが良い手でした。",
+                "en": "You take the horse, but you gave up the rook. Closing the diagonal in front was better than stepping back."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "２　王手と銀取りを、一枚で受ける",
+        "en": "2. Check and a hanging silver: one piece for both"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsg1g1nl/3k2rs1/ppppp+B1pp/6p2/7P1/2P6/PP1P1GP1P/3S2S2/LN1GK2NL w B2Prp 1",
+      "steps": [
+        {
+          "moves": [
+            "R*3i"
+          ],
+          "text": {
+            "ja": "相手が、あなたの陣に飛車を打って王手をかけました。",
+            "en": "They dropped a rook into your camp, and it gives check."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "玉のほかに、この飛車が狙っている駒をタップしてください。",
+              "en": "Besides the king, which piece does this rook attack? Tap it."
+            },
+            "squares": [
+              "3h"
+            ],
+            "done": {
+              "ja": "王手を受けるだけでは、この銀を取られます。",
+              "en": "If you only stop the check, you lose this silver."
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*4i"
+          ],
+          "ask": {
+            "ja": "王手を止めて、その駒も守れるように打ってください。",
+            "en": "Drop a piece that stops the check and also guards that silver."
+          },
+          "text": {
+            "ja": "角は斜めに利くので、銀を守れます。歩を打っても、王手しか止まりません。",
+            "en": "A bishop works diagonally, so it guards the silver. A pawn would only stop the check."
+          }
+        },
+        {
+          "moves": [
+            "3i3h+",
+            "4i3h"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は銀を取ってきました。取り返してください。",
+              "en": "They took the silver. Take back."
+            }
+          },
+          "text": {
+            "ja": "銀と引きかえに、飛車が手に入りました。覚えよう：王手を受ける駒で、もう一枚も守る。",
+            "en": "You won a rook for a silver. Remember: let the piece that stops the check guard the other one too."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "P*4i",
+            "3i3h+"
+          ],
+          "text": {
+            "ja": "歩で王手は止まりました。でも、銀をただで取られて龍を作られました。",
+            "en": "The pawn stopped the check. But they took the silver for free and made a dragon."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "6b7b",
+            "5i4h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "取ってこなければ、今度は玉で飛車を追い返せます。",
+            "en": "If they do not take, your king can chase the rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "３　打ち返して、ぶつける",
+        "en": "3. Drop something back"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1gk1snl/1s4g2/p2ppp2p/2p6/4B4/9/P1SPPPP1P/2G6/LN2KGSNL w R3Prb3p 1",
+      "steps": [
+        {
+          "moves": [
+            "R*8e"
+          ],
+          "text": {
+            "ja": "相手が、横にも縦にも利くマスへ飛車を打ってきました。",
+            "en": "They dropped a rook where it works along the row and down the file."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この飛車が狙っている、あなたの駒を二枚タップしてください。",
+              "en": "Tap the two pieces of yours that this rook attacks."
+            },
+            "squares": [
+              "8i",
+              "5e"
+            ],
+            "done": {
+              "ja": "下に桂、横に角。どちらも守りがありません。",
+              "en": "A knight down the file, a bishop along the row. Neither has a guard."
+            }
+          }
+        },
+        {
+          "moves": [
+            "R*8f"
+          ],
+          "ask": {
+            "ja": "あなたも飛車を持っています。守りのあるマスで、相手の飛車にぶつけてください。",
+            "en": "You hold a rook too. On a guarded square, put it right against theirs."
+          },
+          "text": {
+            "ja": "桂への道をふさぎ、相手の飛車にも当たっています。打った飛車は、銀が守っています。",
+            "en": "It closes the road to the knight and attacks their rook, and your silver guards it."
+          }
+        },
+        {
+          "moves": [
+            "8e8f",
+            "7g8f"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は飛車を取ってきました。取り返してください。",
+              "en": "They took your rook. Take back."
+            }
+          },
+          "text": {
+            "ja": "飛車どうしが消えて、角も桂も残りました。覚えよう：打たれたら、守りのあるマスで同じ駒をぶつける。",
+            "en": "Both rooks left the board, and you still have the bishop and the knight. Remember: when a piece is dropped on you, answer with the same piece on a guarded square."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "5e1a+",
+            "8e8i+"
+          ],
+          "text": {
+            "ja": "角は香を取って逃げました。でも桂を取られ、玉の横に龍を作られました。",
+            "en": "Your bishop took a lance and got away. But they took the knight and have a dragon beside your king."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "8e5e",
+            "8f8b+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "相手が角を取ってきたら、銀を取って龍を作ります。前に打った飛車が、そのまま攻めに働きます。",
+            "en": "If they take the bishop, take the silver and make a dragon. The rook you dropped is already attacking."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　両方は助からないとき",
+        "en": "4. When you cannot save both"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkgsnl/1r7/p1pppp2p/7R1/9/2P6/P2GPPP1P/1S7/LN2KGSNL w 2B3P3p 1",
+      "steps": [
+        {
+          "moves": [
+            "8b8h+"
+          ],
+          "text": {
+            "ja": "相手の飛車が銀を取って、龍になりました。",
+            "en": "Their rook took a silver and became a dragon."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この龍が次に取れる駒を、二枚タップしてください。",
+              "en": "Tap the two pieces this dragon can take next."
+            },
+            "squares": [
+              "8i",
+              "9i"
+            ],
+            "done": {
+              "ja": "桂と香です。一手では、両方を守れません。",
+              "en": "A knight and a lance. One move cannot guard both."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2d2a+"
+          ],
+          "ask": {
+            "ja": "守れないなら、同じだけ取りに行ってください。",
+            "en": "If you cannot guard them, go and take as much yourself."
+          },
+          "text": {
+            "ja": "桂を取って、龍ができました。相手も、一手で取れるのは一枚だけです。「両取り逃げるべからず」という格言があります。",
+            "en": "You took a knight and made a dragon. They can take only one piece per move, too. A proverb says: do not run from a fork."
+          }
+        },
+        {
+          "moves": [
+            "8h8i",
+            "P*6i"
+          ],
+          "asks": {
+            "1": {
+              "ja": "桂を取られて、横から王手です。間に、いちばん安い駒を打ってください。",
+              "en": "They took the knight with check along the back row. Drop your cheapest piece in between."
+            }
+          },
+          "text": {
+            "ja": "桂を一枚ずつ取り合って、王手も止まりました。覚えよう：両方助からないなら、逃げずに取り合う。",
+            "en": "A knight for a knight, and the check is stopped. Remember: if you cannot save both, do not run. Trade blows."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "P*6i",
+            "P*2b"
+          ],
+          "text": {
+            "ja": "先に守ると、歩で飛車を止められました。桂と香は、まだ龍に狙われたままです。",
+            "en": "You defended first, and a pawn shut out your rook. The dragon still attacks your knight and your lance."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "8h8i",
+            "5i4h"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "玉が一歩離れるのも、良い手です。",
+            "en": "Stepping away with the king is good as well."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "４　もっと大きい手をさがす（自分で）",
+        "en": "4. Look for something bigger, on your own"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "lnsgkg1nl/7s1/p1pppp2p/6R2/7r1/2P5B/P2PPPPpP/2GK3P1/LNS2GSNL w 2Pbp 1",
+      "steps": [
+        {
+          "moves": [
+            "2g2h+"
+          ],
+          "text": {
+            "ja": "相手の歩が、と金になりました。",
+            "en": "An enemy pawn became a tokin."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "このと金が次に取れる駒を、全部タップしてください。",
+              "en": "Tap every piece this tokin can take next."
+            },
+            "squares": [
+              "1i",
+              "2i",
+              "3i"
+            ],
+            "done": {
+              "ja": "三枚もあります。全部は守れません。",
+              "en": "Three of them. You cannot guard them all."
+            }
+          }
+        },
+        {
+          "moves": [
+            "1f2e"
+          ],
+          "ask": {
+            "ja": "守る前に盤全体を見て、もっと大きい駒を取ってください。",
+            "en": "Before you defend, look at the whole board and take something bigger."
+          },
+          "text": {
+            "ja": "飛車が取れました。",
+            "en": "You took a rook."
+          }
+        },
+        {
+          "moves": [
+            "2h2i"
+          ],
+          "text": {
+            "ja": "相手は桂を取りました。飛車と桂なら、あなたの大きな得です。覚えよう：両取りをかけられたら、盤のほかの場所も見る。",
+            "en": "They took a knight. A rook for a knight is a big gain for you. Remember: when you are forked, look at the rest of the board too."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 1,
+          "moves": [
+            "3i2h",
+            "2e2h+"
+          ],
+          "text": {
+            "ja": "と金は取れました。でも相手の飛車が取り返して、龍になりました。取れたはずの飛車でした。",
+            "en": "You took the tokin. But their rook took back and became a dragon. You could have taken that rook."
+          }
+        }
+      ]
+    }
+  ]
+}
