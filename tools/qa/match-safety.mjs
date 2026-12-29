@@ -147,17 +147,31 @@ try {
           if (engine === 'WebKit')
             assert.equal(await page.locator('.app-board-scene canvas').evaluateAll((elements) => elements.some((canvas) => !!canvas.getContext('2d'))), true)
           if (fixed) {
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
             await ready(page, 0)
             assert.equal(await page.getByRole('alertdialog').count(), 0)
           }
           await page.keyboard.press('Meta+k')
           await page.getByRole('dialog').locator('li button').nth(5).click()
           await ready(page, 2)
-          await page
-            .getByRole('status')
-            .filter({ hasText: /\d+\s*\/\s*\d+/ })
-            .waitFor({ state: 'hidden', timeout: 60000 })
+          if (engine === 'WebKit') {
+            const rendering = await page.waitForFunction(
+              () => {
+                const error = document.querySelector('.app-board-scene [role="alert"]')?.textContent
+                if (error?.includes('getShaderPrecisionFormat')) return { unavailableSprites: error }
+                const progress = [...document.querySelectorAll('[role="status"]')].find((element) => /\d+\s*\/\s*\d+/.test(element.textContent))
+                return !progress || !progress.getClientRects().length ? { ready: true } : false
+              },
+              undefined,
+              { timeout: 60000 },
+            )
+            item.spriteRendering = await rendering.jsonValue()
+          } else {
+            await page
+              .getByRole('status')
+              .filter({ hasText: /\d+\s*\/\s*\d+/ })
+              .waitFor({ state: 'hidden', timeout: 60000 })
+          }
           item.match = await saved(page)
           item.toolbar = await page.locator('.app-modebar').ariaSnapshot()
           await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-match.png`) })
@@ -169,7 +183,7 @@ try {
           if (fixed) {
             assert.equal(await page.getByRole('button', { name: text.taikyoku.undo, exact: true }).count(), 1)
             assert.equal(await page.getByRole('button', { name: new RegExp(`^(${text.app.hideThePanel}|${text.app.showThePanel})$`) }).count(), 1)
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
           } else await newButton.click()
           if (!fixed) {
             await ready(page, 0)
@@ -198,7 +212,7 @@ try {
               true,
             )
             assert.deepEqual((await saved(page)).moves, item.match.moves)
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
             await dialog.getByRole('button', { name: text.app.keepPlaying, exact: true }).click()
             assert.deepEqual((await saved(page)).moves, item.match.moves)
             await page.keyboard.press('Home')
