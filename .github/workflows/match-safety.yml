@@ -15,7 +15,7 @@ env:
 
 jobs:
   proof:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,6 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-qa/node_modules/playwright/index.mjs
           SHOGI_EXPECT_FIXED: '1'
-          SHOGI_DIAGNOSTIC: '1'
       - uses: actions/upload-artifact@v7
         if: always()
         with:
