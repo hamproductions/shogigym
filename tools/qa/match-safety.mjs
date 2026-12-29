@@ -63,8 +63,8 @@ const ready = (page, count) =>
     { timeout: 30000 },
   )
 const texts = {
-  en: { new: 'New game', keep: 'Keep playing', yes: 'Yes, start new' },
-  ja: { new: '新規対局', keep: '対局を続ける', yes: '新しく始める' },
+  en: JSON.parse(await readFile('src/locales/en.json', 'utf8')),
+  ja: JSON.parse(await readFile('src/locales/ja.json', 'utf8')),
 }
 const results = { at: new Date().toISOString(), phase, cases: [] }
 let browser
@@ -75,6 +75,7 @@ try {
         ? await webkit.launch({ headless: true })
         : await chromium.launch({ headless: true, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio'] })
     for (const lang of ['ja', 'en']) {
+      const text = texts[lang]
       const sizes = fixed
         ? [
             [390, 844],
@@ -103,6 +104,11 @@ try {
         try {
           await page.goto(new URL('taikyoku', base).href)
           await ready(page, 0)
+          if (fixed) {
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+            await ready(page, 0)
+            assert.equal(await page.getByRole('alertdialog').count(), 0)
+          }
           await page.keyboard.press('Meta+k')
           await page.getByRole('dialog').locator('li button').nth(5).click()
           await ready(page, 2)
@@ -112,10 +118,13 @@ try {
           const newButton = page
             .locator('.app-modebar button')
             .filter({ has: page.locator('svg') })
-            .filter({ hasText: texts[lang].new })
+            .filter({ hasText: text.taikyoku.new })
             .first()
-          if (fixed) await page.getByRole('button', { name: texts[lang].new, exact: true }).click()
-          else await newButton.click()
+          if (fixed) {
+            assert.equal(await page.getByRole('button', { name: text.taikyoku.undo, exact: true }).count(), 1)
+            assert.equal(await page.getByRole('button', { name: new RegExp(`^(${text.app.hideThePanel}|${text.app.showThePanel})$`) }).count(), 1)
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+          } else await newButton.click()
           if (!fixed) {
             await ready(page, 0)
             item.unconfirmedReset = (await page.getByRole('alertdialog').count()) === 0
@@ -124,24 +133,42 @@ try {
             const dialog = page.getByRole('alertdialog')
             await dialog.waitFor()
             item.focusOnKeep = await dialog
-              .getByRole('button', { name: texts[lang].keep, exact: true })
+              .getByRole('button', { name: text.app.keepPlaying, exact: true })
               .evaluate((element) => element === document.activeElement)
             assert.equal(item.focusOnKeep, true)
+            await page.keyboard.press('Tab')
+            assert.equal(await dialog.evaluate((element) => element.contains(document.activeElement)), true)
+            await page.keyboard.press('Home')
+            assert.equal((await saved(page)).cursor, 2)
             await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-confirmation.png`) })
             await page.keyboard.press('Escape')
             await dialog.waitFor({ state: 'hidden' })
+            assert.equal(
+              await page.getByRole('button', { name: text.taikyoku.new, exact: true }).evaluate((element) => element === document.activeElement),
+              true,
+            )
             assert.deepEqual((await saved(page)).moves, item.match.moves)
-            await page.getByRole('button', { name: texts[lang].new, exact: true }).click()
-            await dialog.getByRole('button', { name: texts[lang].keep, exact: true }).click()
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
+            await dialog.getByRole('button', { name: text.app.keepPlaying, exact: true }).click()
             assert.deepEqual((await saved(page)).moves, item.match.moves)
+            await page.keyboard.press('Home')
+            await page.waitForFunction(() => JSON.parse(localStorage.getItem('joseki-practice:taikyoku:v1')).cursor === 0)
+            await page.keyboard.press('Meta+k')
+            await page.getByRole('dialog').locator('li button').first().click()
+            await dialog.waitFor()
+            await page.keyboard.press('Escape')
+            await dialog.waitFor({ state: 'hidden' })
+            assert.deepEqual((await saved(page)).moves, item.match.moves)
+            await page.keyboard.press('End')
+            await ready(page, 2)
             await page.reload()
             await ready(page, 2)
             assert.deepEqual((await saved(page)).moves, item.match.moves)
-            await page.getByRole('button', { name: texts[lang].new, exact: true }).focus()
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).focus()
             await page.keyboard.press('Enter')
             await dialog.waitFor()
             await page.waitForTimeout(300)
-            await dialog.getByRole('button', { name: texts[lang].yes, exact: true }).click()
+            await dialog.getByRole('button', { name: text.app.yesStartNew, exact: true }).click()
             await ready(page, 0)
             item.confirmedReset = true
           }
