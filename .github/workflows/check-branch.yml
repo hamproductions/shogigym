@@ -1,0 +1,48 @@
+name: Check a branch
+
+on:
+  push:
+    branches: [fix/lost-variations]
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [live, new]
+    name: look ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright
+      - if: matrix.version == 'live'
+        run: python .github/check/look.py https://hamproductions.github.io/shogigym/ /tmp/out variations
+      - if: matrix.version == 'new'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.version == 'new'
+        uses: oven-sh/setup-bun@v2
+      - if: matrix.version == 'new'
+        env:
+          BASE_PATH: /shogigym/
+        run: |
+          bun install --frozen-lockfile > /dev/null
+          node scripts/validate.mjs > /dev/null && bun run build > /tmp/build.txt 2>&1 || { tail -40 /tmp/build.txt; exit 1; }
+          mkdir -p /tmp/site && ln -s $PWD/build/client /tmp/site/shogigym
+          (python -m http.server 4173 -d /tmp/site > /dev/null 2>&1 &)
+          sleep 1
+          python .github/check/look.py http://localhost:4173/shogigym/ /tmp/out variations
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-${{ matrix.version }}
+          path: /tmp/out
+          retention-days: 2
