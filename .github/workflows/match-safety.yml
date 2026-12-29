@@ -15,7 +15,7 @@ env:
 
 jobs:
   proof:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,11 @@ jobs:
       - run: bun run build
         env:
           BASE_PATH: /shogigym/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: match-safety-site
+          path: build/client
+          retention-days: 1
       - run: npm install --prefix "$RUNNER_TEMP/browser-qa" --no-save --ignore-scripts --no-audit --no-fund playwright@1.66.1
       - run: node "$RUNNER_TEMP/browser-qa/node_modules/playwright/cli.js" install webkit chromium
       - run: node tools/qa/match-safety.mjs

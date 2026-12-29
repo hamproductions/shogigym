@@ -93,7 +93,14 @@ try {
         const disk = statfsSync(process.cwd())
         if (process.env.CI !== 'true' && disk.bavail * disk.bsize < 10 * 2 ** 30) throw new Error('Disk below 10 GiB')
         const context = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, locale: lang === 'ja' ? 'ja-JP' : 'en-US' })
-        await context.route('**/*', (route) => (new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort()))
+        let engineGate = Promise.resolve()
+        let releaseEngine = () => {}
+        await context.route('**/*', async (route) => {
+          const url = new URL(route.request().url())
+          if (url.origin !== new URL(base).origin) return route.abort()
+          if (engine === 'WebKit' && url.pathname.endsWith('/taikyoku/worker.js')) await engineGate
+          return route.continue()
+        })
         await context.addInitScript(
           (language) =>
             localStorage.setItem(
@@ -103,16 +110,42 @@ try {
           lang,
         )
         const page = await context.newPage()
+        const navigate = async (reload = false) => {
+          if (engine === 'WebKit')
+            engineGate = new Promise((done) => {
+              releaseEngine = done
+            })
+          if (reload) await page.reload({ waitUntil: 'domcontentloaded' })
+          else await page.goto(new URL('taikyoku', base).href, { waitUntil: 'domcontentloaded' })
+          if (engine === 'WebKit') {
+            await page.locator('button[data-tool="view"]').waitFor()
+            const view = page.getByRole('button', { name: '3D', exact: true })
+            if (await view.isVisible()) await view.click()
+            await page.getByRole('button', { name: '2D', exact: true }).waitFor()
+            releaseEngine()
+          }
+        }
         page.setDefaultTimeout(15000)
-        const item = { engine, version: browser.version(), lang, width, height, errors: [], console: [] }
+        const item = {
+          engine,
+          version: browser.version(),
+          lang,
+          width,
+          height,
+          rendering: engine === 'WebKit' ? 'native 2D map' : '3D',
+          errors: [],
+          console: [],
+        }
         results.cases.push(item)
         page.on('pageerror', (error) => item.errors.push(error.message))
         page.on('console', (message) => {
           if (message.type() === 'error' || message.type() === 'warning') item.console.push(message.text())
         })
         try {
-          await page.goto(new URL('taikyoku', base).href)
+          await navigate()
           await ready(page, 0)
+          if (engine === 'WebKit')
+            assert.equal(await page.locator('.app-board-scene canvas').evaluateAll((elements) => elements.some((canvas) => !!canvas.getContext('2d'))), true)
           if (fixed) {
             await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click()
             await ready(page, 0)
@@ -178,7 +211,7 @@ try {
             assert.deepEqual((await saved(page)).moves, item.match.moves)
             await page.keyboard.press('End')
             await ready(page, 2)
-            await page.reload()
+            await navigate(true)
             await ready(page, 2)
             assert.deepEqual((await saved(page)).moves, item.match.moves)
             await page.getByRole('button', { name: text.taikyoku.new, exact: true }).focus()
@@ -202,6 +235,7 @@ try {
           item.activeElement = await page.evaluate(() => document.activeElement?.outerHTML).catch(() => null)
           await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-failed.png`) }).catch(() => {})
         } finally {
+          releaseEngine()
           await context.close()
         }
         console.log(JSON.stringify(item))
