@@ -2,13 +2,13 @@
   "ja": {
     "smallGames": {
       "title": "小さな将棋",
-      "best_other": "最短{{count}}回",
+      "best_other": "最短{{count}}回で勝ち",
       "again": "もう一度",
       "next": "次：{{name}}",
       "backToGame": "途中の対局に戻る",
       "won": {
         "race": "歩が、と金になりました",
-        "hunt": "王をつかまえました",
+        "hunt": "玉をつかまえました",
         "battle": "勝ちました",
         "take": "先に{{take}}枚取りました"
       },
@@ -21,9 +21,9 @@
       },
       "yourBest_other": "これまでの最短は{{count}}回です。",
       "lost": {
-        "title": "もう一回やってみましょう",
+        "title": "もう一度やってみましょう",
         "race": "今回は、相手の歩が先に着きました。",
-        "hunt": "今回は、王に逃げられました。",
+        "hunt": "今回は、玉に逃げられました。",
         "battle": "今回は、相手が先に勝ちました。",
         "take": "今回は、相手が先に{{take}}枚取りました。",
         "repeated": "同じ王手を4回くり返すと負けになります。次は、ちがう手を選びましょう。"
@@ -75,9 +75,9 @@
           "take": "これなら次に相手が取れる駒はありません。",
           "took": "相手の{{target}}を取りました。次に取られる駒もありません。"
         },
-        "mate": "相手の{{square}}の{{piece}}で詰みます。",
+        "mate": "相手の{{piece}}が{{square}}に来て、あなたの玉が詰みます。",
         "won": {
-          "mate": "相手が指せる手がなくなりました。勝ちです。",
+          "mate": "相手の指せる手がなくなりました。勝ちです。",
           "race": "{{square}}で歩を成って勝ちです。",
           "take": "{{square}}の{{target}}を取って勝ちです。"
         },
@@ -95,10 +95,10 @@
   },
   "en": {
     "smallGames": {
-      "title": "Small games",
+      "title": "Mini-games",
       "best_one": "Best: {{count}} move",
       "best_other": "Best: {{count}} moves",
-      "again": "Once more",
+      "again": "Play again",
       "next": "Next: {{name}}",
       "backToGame": "Back to your unfinished game",
       "won": {
@@ -110,14 +110,14 @@
       "line": {
         "race_one": "You promoted a pawn first, in {{count}} move.",
         "race_other": "You promoted a pawn first, in {{count}} moves.",
-        "battle_one": "You needed {{count}} move.",
-        "battle_other": "You needed {{count}} moves.",
-        "hunt_one": "You needed {{count}} move. It can be done in {{possible}}.",
-        "hunt_other": "You needed {{count}} moves. It can be done in {{possible}}.",
+        "battle_one": "It took you {{count}} move.",
+        "battle_other": "It took you {{count}} moves.",
+        "hunt_one": "It took you {{count}} move. It can be done in {{possible}}.",
+        "hunt_other": "It took you {{count}} moves. It can be done in {{possible}}.",
         "fast_one": "Only {{count}} move. That was quick.",
         "fast_other": "Only {{count}} moves. That was quick.",
-        "take_one": "You needed {{count}} move.",
-        "take_other": "You needed {{count}} moves."
+        "take_one": "It took you {{count}} move.",
+        "take_other": "It took you {{count}} moves."
       },
       "yourBest_one": "Your best is {{count}}.",
       "yourBest_other": "Your best is {{count}}.",
@@ -125,34 +125,34 @@
         "title": "Have another go",
         "race": "This time their pawn got there first.",
         "hunt": "This time the king got away.",
-        "battle": "This time they won first.",
+        "battle": "This time they won.",
         "take": "This time they took {{take}} pieces first.",
         "repeated": "Giving the same check four times loses. Next time, try a different move."
       },
       "soFar_one": "You have made {{count}} move.",
       "soFar_other": "You have made {{count}} moves.",
-      "caught": "Small games you won",
+      "caught": "Mini-games you won",
       "take": {
         "left_one": "Your move. Take {{count}} more piece to win.",
         "left_other": "Your move. Take {{count}} more pieces to win.",
         "tally_one": "{{name}}: {{count}} of {{goal}} pieces",
         "tally_other": "{{name}}: {{count}} of {{goal}} pieces"
       },
-      "invite": "There are small games too. Each takes a few minutes.",
+      "invite": "There are mini-games too. Each takes a few minutes.",
       "choose": "Choose",
       "review": {
-        "choice": "Try move {{ply}}",
+        "choice": "Try again from move {{ply}}",
         "yourWin": "Find your winning move",
         "theirWin": "Find their winning move",
-        "again": "Retry",
+        "again": "Try again",
         "leave": "Back to result",
         "back": "Back to game",
-        "show": "Show one",
+        "show": "Show one answer",
         "hide": "Hide",
         "help": "What should I watch for?",
         "tips": {
-          "race": "Can either side promote next? Look for pawns in or one step from the far three rows. A pawn dropped there can promote when it moves.",
-          "take": "Count captures, even if the piece went straight back onto the board. Before moving, look for a piece they can take next."
+          "race": "Can either side promote next? Look for pawns in the far three rows, or one step away. A pawn dropped there can promote when it moves.",
+          "take": "Every capture counts, even if the piece was dropped straight back on the board. Before moving, look for a piece they can take next."
         },
         "finish": {
           "race": "Promote a pawn to win the race.",
@@ -161,14 +161,14 @@
         "protect": {
           "race": "Stop them promoting on their next move.",
           "take_one": "One more capture wins for them. Can you stop it?",
-          "take_other": "They need {{count}} more captures. Leave them none next turn."
+          "take_other": "They need {{count}} more captures. Leave them nothing to take next turn."
         },
         "opponent": {
           "race": "Play their turn. Which pawn can they promote?",
           "take": "Play their turn. Find the winning capture."
         },
         "miss": {
-          "race": "A pawn has to flip to win the race.",
+          "race": "A pawn has to promote to win the race.",
           "take": "Can you take a piece this turn?"
         },
         "reply": {
@@ -177,7 +177,7 @@
         },
         "safe": {
           "race": "They can’t promote on their next move.",
-          "take": "They have no capture next turn.",
+          "take": "They can’t take anything next turn.",
           "took": "You took their {{target}}. They can’t take a piece back."
         },
         "mate": "They can mate with the {{piece}} on {{square}}.",

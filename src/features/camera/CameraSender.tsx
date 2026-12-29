@@ -76,7 +76,7 @@ export function CameraSender() {
     <Screen>
       <Video ref={video} playsInline muted autoPlay />
       <Bar role="status" data-link={link}>
-        {error ||
+        {(error.startsWith('NotAllowedError') ? t('camera.denied') : error) ||
           t(
             link === 'lost'
               ? 'camera.senderNoTarget'
