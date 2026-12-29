@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { gameChoice, loadGames } from '@/app/games'
+import { countMoves } from '@/app/tree'
 import { sideMark } from '@/utils/notation'
 import { formationName } from '@/utils/formation'
 import { useGameSummaries } from './useGameSummaries'
@@ -166,7 +167,7 @@ export function SavedGames({ games, onOpen }: { games: AnalyzeGames; onOpen?: ()
                 </styled.span>
                 <styled.span color="fg.muted" fontSize="xs">
                   {dates.get(g.savedAt)} · {t('games.moves', { count: g.moves.length })}
-                  {g.tree && g.tree.children.length > 1 ? t('games.withVariations') : ''}
+                  {g.tree && countMoves(g.tree) > g.moves.length ? t('games.withVariations') : ''}
                   {' · '}
                   <Marks>{t(`insights.role.${gameChoice(g)}`)}</Marks>
                 </styled.span>

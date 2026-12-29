@@ -7,7 +7,7 @@ import type { Load, Snapshot } from '@/app/hooks/useModeSwitch'
 import { savedAtLabel, sideMark } from '@/utils/notation'
 import { deleteGame, gameRole, loadGames, setGameRole, storedGame, storeGame, updateGame, type GameChoice, type GameResult, type StoredGame } from '@/app/games'
 import { STRENGTH, type AiStrength } from '@/appearance/settings'
-import { allLines, mainLine } from '@/app/tree'
+import { addPath, allLines, countMoves, emptyTree, mainLine, withStored, type Tree } from '@/app/tree'
 import { hasOwnRules, smallGameAt } from '@/app/modes/lesson/finish/smallGames'
 import { positionCorrectionIssue } from '@/utils/positionCorrection'
 import { isGameMode, type Confirm, type Tab } from '@/app/types'
@@ -48,6 +48,7 @@ export function useAnalyzeGames(
   const [gameTitle, setGameTitle] = useState('')
   const [players, setPlayers] = useState<StoredGame['players']>()
   const [slotId, setSlotId] = useState<string | null>(null)
+  const [opened, setOpened] = useState<Tree>()
   const [sideKnown, setSideKnown] = useState(true)
   const [changes, noteChange] = useReducer((count: number) => count + 1, 0)
 
@@ -62,16 +63,21 @@ export function useAnalyzeGames(
   const importGame = (text: string): string | null => {
     const parsed = parseGame(text)
     if (parsed instanceof UnreadableGame) return t(`myGames.unreadable.${parsed.problem}`, { ply: parsed.at })
-    const saved = loadGames().find((g) => g.start === parsed.startSfen && g.moves.join(' ') === parsed.moves.join(' '))
     if (!preserveAnalysis()) return t('games.couldNotSaveBrowserStorage')
+    const saved = storedGame(parsed.startSfen, parsed.moves)
     const known = saved?.role === 'mine' || saved?.vsAi ? saved.userSide : mySide(parsed.players)
     const side = known ?? saved?.userSide ?? 'sente'
     const names = [parsed.players?.sente, parsed.players?.gote]
     const title = names.some(Boolean) ? `☗${names[0] ?? '?'} ☖${names[1] ?? '?'}` : parsed.title && parsed.title !== IMPORTED ? parsed.title : t('app.analysis')
     const id = saved?.id ?? crypto.randomUUID()
+    const lines = [parsed.moves, ...(parsed.variations ?? [])].reduce((joined, line) => addPath(joined, line), emptyTree())
+    const tree = withStored(lines, saved?.tree)
+    const variations = countMoves(tree) > parsed.moves.length ? tree : undefined
     load(parsed.startSfen, side, 'analyze', null)
     session.setGame({ start: parsed.startSfen, moves: parsed.moves, detectionPreset: parsed.detectionPreset, detectionResult: parsed.detectionResult })
+    if (variations) session.setTree(variations)
     session.setCursor(0)
+    setOpened(variations)
     setGameNotes({ title: parsed.title, comments: parsed.comments ?? [], ending: parsed.ending, moves: parsed.moves.join(' ') })
     setGameTitle(title)
     setPlayers(parsed.players)
@@ -85,11 +91,12 @@ export function useAnalyzeGames(
         savedAt: saved?.savedAt ?? Date.now(),
         start: parsed.startSfen,
         moves: parsed.moves,
+        tree: variations,
         detectionPreset: parsed.detectionPreset,
         detectionResult: parsed.detectionResult,
         userSide: side,
         players: parsed.players,
-        role: known ? (saved?.role ?? 'mine') : undefined,
+        role: known ? saved?.role ?? 'mine' : undefined,
       })
       if (stored) setSlotId(id)
       else onSaveError()
@@ -143,8 +150,9 @@ export function useAnalyzeGames(
     const now = findStored()
     if (now) {
       const own = gameRole(now) === 'mine'
+      setOpened(tree)
       return updateGame(now.id, {
-        tree: tree.children.length ? tree : undefined,
+        tree: tree.children.length ? withStored(tree, now.tree, opened) : now.tree,
         ...(own ? {} : { moves: line, userSide: side }),
         ...(role ? { role } : {}),
       })
@@ -163,12 +171,15 @@ export function useAnalyzeGames(
       players,
       role,
     })
-    if (ok) setSlotId(id)
+    if (ok) {
+      setSlotId(id)
+      setOpened(tree)
+    }
     return ok
   }
 
   const preserveAnalysis = () => {
-    const open = mode === 'analyze' ? { game, tree, userSide } : analysisSnapshot()
+    const open = mode === 'analyze' ? { game, tree, userSide, opened } : analysisSnapshot()
     const ok = !open || isKept(open) || keepAnalysis(open, titled(gameTitle || t('app.analysis')), players)
     if (!ok) onSaveError()
     return ok
@@ -181,6 +192,7 @@ export function useAnalyzeGames(
     session.setGame({ start: g.start, moves: g.moves, detectionPreset: g.detectionPreset, detectionResult: g.detectionResult })
     if (g.tree) session.setTree(g.tree)
     session.setCursor(0)
+    setOpened(g.tree)
     setGameTitle(g.title)
     setPlayers(g.players)
     setSlotId(g.id)
@@ -190,8 +202,9 @@ export function useAnalyzeGames(
   }
 
   /** Puts back what the stored game knows about the game that has just returned to the board. */
-  const reopen = ({ game: back, tree: lines, gameId }: Pick<Snapshot, 'game' | 'tree' | 'gameId'>) => {
+  const reopen = ({ game: back, tree: lines, gameId, opened: before }: Pick<Snapshot, 'game' | 'tree' | 'gameId' | 'opened'>) => {
     if (!back.moves.length) return
+    setOpened(before)
     const now = loadGames().find(({ id }) => id === gameId) ?? storedGame(back.start, lines?.children.length ? mainLine(lines) : back.moves)
     if (now) {
       setSlotId(now.id)
@@ -288,7 +301,11 @@ export function useAnalyzeGames(
       setPlayers(undefined)
       setGameTitle(title)
     },
-    forgetSlot: () => setSlotId(null),
+    opened,
+    forgetSlot: () => {
+      setSlotId(null)
+      setOpened(undefined)
+    },
     title: small?.name[lang] ?? t('app.analyzeMoveBothSidesFreely'),
     instruction: () => small?.about[lang] ?? t('app.tryAnythingTheAiTab'),
   }

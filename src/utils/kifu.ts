@@ -7,6 +7,7 @@ import {
   RecordFormatType,
   RecordMetadataKey,
   detectRecordFormat,
+  type ImmutableNode,
   exportKIF,
   importCSA,
   importJKFString,
@@ -27,6 +28,8 @@ export type Game = {
   players?: { sente?: string; gote?: string }
   startSfen: string
   moves: string[]
+  /** The other lines of a record with variations, each from the start. */
+  variations?: string[][]
   comments?: string[]
   ending?: string
   detectionPreset?: DetectionPreset
@@ -132,9 +135,23 @@ export function parseGame(text: string): Game | UnreadableGame {
     players: names.sente || names.gote ? names : undefined,
     startSfen: record.initialPosition.sfen,
     moves,
+    variations: linesOf(record).slice(1),
     comments: comments.some(Boolean) ? comments : undefined,
     ending,
   }
+}
+
+/** Every line from the start up to its last allowed move, the played one first. */
+function linesOf({ first, initialPosition }: Record): string[][] {
+  const lines: string[][] = []
+  const walk = (node: ImmutableNode, path: string[]) => {
+    const { move } = node
+    const line = move instanceof Move ? [...path, move.usi] : path
+    if (!node.next) lines.push(line)
+    for (let next = node.next; next; next = next.branch) walk(next, line)
+  }
+  walk(first, [])
+  return lines.map((line) => line.slice(0, (firstIllegalMove(initialPosition.sfen, line) || line.length + 1) - 1))
 }
 
 const strip = (sfen: string) => sfen.split(' ').slice(0, 3).join(' ')
@@ -175,7 +192,7 @@ export function bookLookup(sfen: string) {
   const ofCourse = grouped(loaded, (hit) => hit.course.id)
   const ofFile = grouped(pending, (hit) => hit.baseId)
   return COURSES.flatMap((course) =>
-    courseLoaded(course) ? (ofCourse.get(course.id) ?? []) : (ofFile.get(course.baseId)?.map(({ node }) => ({ course, node })) ?? []),
+    courseLoaded(course) ? ofCourse.get(course.id) ?? [] : ofFile.get(course.baseId)?.map(({ node }) => ({ course, node })) ?? [],
   )
 }
 

@@ -96,6 +96,12 @@ export function allLines(root: Tree): string[][] {
   return out
 }
 
+/** Adds the lines of the stored tree. A line that was `opened` with the game and is missing now was deleted by the learner and stays away. */
+export function withStored(tree: Tree, stored?: Tree, opened?: Tree): Tree {
+  const unseen = stored ? allLines(stored).filter((line) => !opened || !nodeAt(opened, line)) : []
+  return unseen.reduce((joined, line) => addPath(joined, line), tree)
+}
+
 export function countMoves(node: Tree): number {
   let n = 0
   const walk = (t: Tree) => t.children.forEach((c) => (n++, walk(c)))

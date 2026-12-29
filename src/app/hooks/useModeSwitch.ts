@@ -40,6 +40,8 @@ export type Snapshot = {
   sparGame?: SparConfig
   clock?: ClockState
   gameId?: string
+  /** The variations the stored game had when it came to the board. */
+  opened?: Tree
 }
 type Snapshots = Partial<Record<Mode, Snapshot>>
 type PendingMate = { load: () => Promise<unknown>; restore: () => boolean }
@@ -109,6 +111,7 @@ export function useModeSwitch(
     sparGame: mode === 'spar' ? spar.config : undefined,
     clock: mode === 'spar' ? spar.clockState : undefined,
     gameId: mode === 'analyze' ? (analyze.slotId ?? undefined) : undefined,
+    opened: mode === 'analyze' ? analyze.opened : undefined,
   })
 
   const leave = () => stash(mode, mode === 'spar' ? waitingGame(snapshot()) : snapshot())

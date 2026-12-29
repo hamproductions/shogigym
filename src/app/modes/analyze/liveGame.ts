@@ -1,4 +1,5 @@
 import { loadGames, storeGame, type GameResult } from '@/app/games'
+import { addPath, withStored } from '@/app/tree'
 import { branched, contentOf, type OpenGame } from './keptGame'
 
 export function keepLive({ game, tree, userSide }: OpenGame, known: string | undefined, title: string, result?: GameResult) {
@@ -13,7 +14,7 @@ export function keepLive({ game, tree, userSide }: OpenGame, known: string | und
     savedAt: existing?.savedAt ?? Date.now(),
     ...contentOf(game),
     moves: game.moves,
-    tree: branched(tree),
+    tree: branched(tree && withStored(addPath(tree, game.moves), existing?.tree)) ?? existing?.tree,
     userSide,
     result,
     vsAi: true,
