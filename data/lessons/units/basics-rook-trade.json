@@ -1,0 +1,827 @@
+{
+  "id": "basics-rook-trade",
+  "order": 172,
+  "path": [
+    "はじめての将棋",
+    "基本の考え方"
+  ],
+  "title": {
+    "ja": "飛車交換：どこに打ち、どこを守る？",
+    "en": "Trading rooks: where to drop, what to guard"
+  },
+  "intro": {
+    "ja": "飛車を交換すると、二人とも飛車を持ちます。次に大事なのは「どこに打てるか」です。相手の陣では、守りのない駒が二つ並ぶ所を探します。自分の陣では、打たれて困る所を先に消します。どの局面も、実際の戦法の途中に出てくる形です。",
+    "en": "After a rook trade, both players hold a rook. What counts now is where it can be dropped. In the enemy camp, look for two unguarded pieces on one line. In your own camp, close the square that would hurt you. Every position here comes up in a real opening."
+  },
+  "check": {
+    "question": {
+      "ja": "飛車がぶつかりました。交換する前に、何を見ますか？",
+      "en": "The rooks face each other. What do you look at before you trade?"
+    },
+    "answer": {
+      "ja": "交換したあとの両方の陣です。相手の陣に飛車を打つ所があるか。自分の陣に、打たれて困る所がないか。",
+      "en": "Both camps as they will be after the trade. Is there a square for your rook in theirs? Is there one in yours that would hurt you?"
+    }
+  },
+  "references": [
+    {
+      "title": "飛車と角。働く場所の選び方｜やさしい将棋ステーション",
+      "url": "https://www.fujii-sota.com/learn/hisha-kaku.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "将棋の格言 - Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/将棋の格言",
+      "license": "CC BY-SA 4.0",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "交換する前に、一段目を見る",
+        "en": "Look at their back row before you trade"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g1g2l/1ks2s3/1ppp1pn1p/p3pbp2/7r1/P1PP1SP2/1P2PP2P/1BKS3R1/LN1G1G1NL b Pp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車どうしがぶつかっています。交換したら、相手の陣のどこに打てるでしょうか。",
+            "en": "The rooks face each other. If you trade, where could you drop yours?"
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の一番下の段で、右半分にいる駒を全部タップしてください。",
+              "en": "On their back row, tap every piece in the right half of the board."
+            },
+            "squares": [
+              "4a",
+              "1a"
+            ],
+            "done": {
+              "ja": "金と香だけです。どちらも、守っている味方がいません。",
+              "en": "Only a gold and a lance, and neither has a guard."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h2e",
+            "3c2e"
+          ],
+          "ask": {
+            "ja": "打つ場所があります。飛車を交換してください。",
+            "en": "You have a landing square. Trade the rooks."
+          },
+          "text": {
+            "ja": "桂に取り返されました。二人とも、飛車を一枚持っています。",
+            "en": "Their knight took back. Each of you holds a rook."
+          }
+        },
+        {
+          "moves": [
+            "R*2a"
+          ],
+          "ask": {
+            "ja": "さっきの二枚を、一度に狙ってください。",
+            "en": "Attack both of those pieces at once."
+          },
+          "text": {
+            "ja": "金と香の両取りです。間には何もなく、どちらにも守りがありません。",
+            "en": "A fork of gold and lance. Nothing stands in between, and nothing guards either one."
+          }
+        },
+        {
+          "moves": [
+            "R*2g",
+            "2a4a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も飛車を打ってきました。二枚のうち、大きいほうを取って成ってください。",
+              "en": "They drop their rook too. Take the bigger of the two pieces and promote."
+            }
+          },
+          "text": {
+            "ja": "金を取って、龍ができました。次は相手も桂を取りに来ますが、金のほうが大きい駒です。覚えよう：交換の前に、相手の一段目を見る。",
+            "en": "You took a gold and made a dragon. They will take your knight next, but a gold is worth more. Remember: before you trade, look at their back row."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*2g",
+            "2e2a"
+          ],
+          "text": {
+            "ja": "歩で受けると、相手の飛車は一段目へ引きました。打つはずだった場所を、先に守られました。",
+            "en": "You blocked with a pawn, and their rook went home to the back row. It now guards the very square you wanted."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "R*2h",
+            "P*2f"
+          ],
+          "text": {
+            "ja": "自分の陣に打つと、歩で前をふさがれました。金と香は、もう狙えません。",
+            "en": "You dropped the rook in your own camp, and a pawn shut it in. The gold and the lance are safe now."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "桂が跳んだら、その跡を見る（自分で）",
+        "en": "A knight jumped? Look where it stood (on your own)"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "l1s1k1snl/1p4g2/p1nppp2p/1Pp6/9/9/P1SPPPP1P/2G6/LN2KGSNL b RGr2b4p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "飛車は、もう二人の手の中にあります。相手は今、左の桂を跳ねました。",
+            "en": "Both rooks are already in hand. They have just jumped with the knight on the left."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "桂が跳んで空いたマスをタップしてください。",
+              "en": "Tap the square the knight left empty."
+            },
+            "squares": [
+              "8a"
+            ],
+            "done": {
+              "ja": "このマスの両どなりには、相手の駒がいます。",
+              "en": "There is an enemy piece on each side of it."
+            },
+            "misses": {
+              "8b": {
+                "ja": "ここには歩がいます。桂は一番下の段から跳びました。",
+                "en": "A pawn stands here. The knight jumped from the back row."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "R*8a"
+          ],
+          "ask": {
+            "ja": "その場所を使って、二枚を同時に狙ってください。",
+            "en": "Use that square to attack two pieces at once."
+          },
+          "text": {
+            "ja": "左に香、右に銀。どちらにも当たっています。",
+            "en": "A lance on the left, a silver on the right. The rook attacks both."
+          }
+        },
+        {
+          "moves": [
+            "B*6b",
+            "8a9a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手は角を打って銀を守りました。守られていないほうを取って、成ってください。",
+              "en": "They dropped a bishop to guard the silver. Take the one without a guard, and promote."
+            }
+          },
+          "text": {
+            "ja": "香を取って、龍ができました。相手は角まで守りに使っています。覚えよう：桂が跳んだら、跳ぶ前のマスを見る。",
+            "en": "You took the lance and made a dragon, and they had to spend a bishop on defense. Remember: when a knight jumps, look at the square it left."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8d8c+",
+            "7c6e"
+          ],
+          "text": {
+            "ja": "歩を成りました。相手の桂は逃げながら跳んで、あなたの銀に当たっています。急ぐのは、桂がいた跡のほうでした。",
+            "en": "You promoted the pawn. Their knight jumped away and now attacks your silver. The empty square it had left was more urgent."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "縦に並んだ二枚を狙う",
+        "en": "Two pieces in one column"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g3nl/1ks1g2r1/ppp2sb1p/3pppp2/9/P1PPPP3/1P1GS1P1P/1BK2S1R1/LNG4NL b Pp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手の飛車が、あなたの飛車の正面にいます。",
+            "en": "Their rook stands straight in front of yours."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "あなたが飛車を取ると、取り返してくる駒をタップしてください。",
+              "en": "If you take the rook, which piece takes back? Tap it."
+            },
+            "squares": [
+              "3c"
+            ],
+            "done": {
+              "ja": "取り返すと、この駒は別のマスへ動きます。それも読みに入れます。",
+              "en": "Taking back moves it to a new square. Count on that."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h2b+",
+            "3c2b"
+          ],
+          "ask": {
+            "ja": "向かい合った飛車を取って、交換してください。",
+            "en": "Their rook faces yours. Take it and start the trade."
+          },
+          "text": {
+            "ja": "角が取り返しました。角は、桂のすぐ前にいます。",
+            "en": "The bishop took back. It now stands right in front of the knight."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "同じ筋で、前と後ろに並んだ相手の駒を二枚タップしてください。",
+              "en": "Tap the two enemy pieces that stand one behind the other on the same file."
+            },
+            "squares": [
+              "2a",
+              "2b"
+            ],
+            "done": {
+              "ja": "前の駒が逃げると、後ろの駒が残ります。",
+              "en": "If the front one runs, the back one is left alone."
+            }
+          }
+        },
+        {
+          "moves": [
+            "R*2c"
+          ],
+          "ask": {
+            "ja": "この二枚を、前からまとめて狙ってください。",
+            "en": "Attack them both from the front."
+          },
+          "text": {
+            "ja": "飛車の道に、角と桂が並びました。この筋なら、少し離れて打っても同じです。",
+            "en": "Bishop and knight are both in the rook’s path. A little further back on the same file works too."
+          }
+        },
+        {
+          "moves": [
+            "2b3c",
+            "2c2a+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角は逃げました。残ったほうを取って、成ってください。",
+              "en": "The bishop ran. Take the one that stayed, and promote."
+            }
+          },
+          "text": {
+            "ja": "桂を取って、龍ができました。覚えよう：縦に二枚並んだら、前から飛車で狙う。",
+            "en": "You took the knight and made a dragon. Remember: two pieces in one column are a target for a rook in front of them."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "P*2d",
+            "3c2d"
+          ],
+          "text": {
+            "ja": "歩で攻めました。角がその歩を取り、飛車の前に出てきました。",
+            "en": "You attacked with a pawn. The bishop took it and came out in front of your rook."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*3a",
+            "2b3a"
+          ],
+          "text": {
+            "ja": "桂と金の両方に当たりますが、このマスには角が利いていました。飛車をただで取られました。",
+            "en": "It hits knight and gold, but the bishop was watching this square. You lost the rook for nothing."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*2d",
+            "2b3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "同じ筋なら、離れて打っても狙いは変わりません。角は逃げました。",
+            "en": "Anywhere on this file the rook has the same two targets. The bishop ran away."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2d2a+"
+              ],
+              "ask": {
+                "ja": "角の後ろに残った駒を取って、成ってください。",
+                "en": "Take what the bishop left behind, and promote."
+              },
+              "text": {
+                "ja": "桂を取って、龍ができました。",
+                "en": "You took the knight and made a dragon."
+              }
+            }
+          ]
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*2e",
+            "2b3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "同じ筋なら、離れて打っても狙いは変わりません。角は逃げました。",
+            "en": "Anywhere on this file the rook has the same two targets. The bishop ran away."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2e2a+"
+              ],
+              "ask": {
+                "ja": "角の後ろに残った駒を取って、成ってください。",
+                "en": "Take what the bishop left behind, and promote."
+              },
+              "text": {
+                "ja": "桂を取って、龍ができました。",
+                "en": "You took the knight and made a dragon."
+              }
+            }
+          ]
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*2f",
+            "2b3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "同じ筋なら、離れて打っても狙いは変わりません。角は逃げました。",
+            "en": "Anywhere on this file the rook has the same two targets. The bishop ran away."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2f2a+"
+              ],
+              "ask": {
+                "ja": "角の後ろに残った駒を取って、成ってください。",
+                "en": "Take what the bishop left behind, and promote."
+              },
+              "text": {
+                "ja": "桂を取って、龍ができました。",
+                "en": "You took the knight and made a dragon."
+              }
+            }
+          ]
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*2g",
+            "2b3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "同じ筋なら、離れて打っても狙いは変わりません。角は逃げました。",
+            "en": "Anywhere on this file the rook has the same two targets. The bishop ran away."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2g2a+"
+              ],
+              "ask": {
+                "ja": "角の後ろに残った駒を取って、成ってください。",
+                "en": "Take what the bishop left behind, and promote."
+              },
+              "text": {
+                "ja": "桂を取って、龍ができました。",
+                "en": "You took the knight and made a dragon."
+              }
+            }
+          ]
+        },
+        {
+          "from": 2,
+          "moves": [
+            "R*2h",
+            "2b3c"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "同じ筋なら、離れて打っても狙いは変わりません。角は逃げました。",
+            "en": "Anywhere on this file the rook has the same two targets. The bishop ran away."
+          },
+          "steps": [
+            {
+              "moves": [
+                "2h2a+"
+              ],
+              "ask": {
+                "ja": "角の後ろに残った駒を取って、成ってください。",
+                "en": "Take what the bishop left behind, and promote."
+              },
+              "text": {
+                "ja": "桂を取って、龍ができました。",
+                "en": "You took the knight and made a dragon."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "三段目にも打つ場所がある（自分で）",
+        "en": "The third row counts too (on your own)"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g4l/1ks1g2b1/1pp1psnpp/p2p1p1r1/5Pp2/2P1S4/PPBPP1P1P/2KSG2R1/LNG4NL b p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "また飛車がぶつかりました。相手の角と桂は、すぐ近くにいます。",
+            "en": "The rooks meet again. Their bishop and knight stand close by."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の飛車が今狙っている、あなたの駒をタップしてください。",
+              "en": "Tap the piece of yours that their rook attacks now."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "逃げるか、取るか。先に決められるのは、あなたです。",
+              "en": "Run or take? You decide first."
+            }
+          }
+        },
+        {
+          "moves": [
+            "2h2d",
+            "2c2d"
+          ],
+          "ask": {
+            "ja": "相手の陣を見て、どうするか決めてください。",
+            "en": "Look at their camp and decide what to do."
+          },
+          "text": {
+            "ja": "歩で取り返されました。歩が前に出たので、その後ろが空きました。",
+            "en": "A pawn took back. It moved forward, so the square behind it is empty."
+          }
+        },
+        {
+          "moves": [
+            "R*2c"
+          ],
+          "ask": {
+            "ja": "角と桂の両方に当たるマスに、飛車を打ってください。",
+            "en": "Drop the rook where it hits both the bishop and the knight."
+          },
+          "text": {
+            "ja": "上に角、横に桂。一度に両方は逃げられません。",
+            "en": "The bishop above, the knight beside it. They cannot both run."
+          }
+        },
+        {
+          "moves": [
+            "2b3a",
+            "2c3c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "角が逃げました。残ったほうを取って、成ってください。",
+              "en": "The bishop ran. Take the one that stayed, and promote."
+            }
+          },
+          "text": {
+            "ja": "桂を取って、龍ができました。覚えよう：打つ場所は、一段目だけでなく三段目まで探す。",
+            "en": "You took the knight and made a dragon. Remember: search all three rows of their camp, not only the last one."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "2h1h",
+            "2d2i+"
+          ],
+          "text": {
+            "ja": "飛車を逃がすと、相手の飛車が桂を取って成ってきました。よける手より、交換が先でした。",
+            "en": "You moved the rook away, and theirs took your knight and promoted. The trade had to come first."
+          }
+        },
+        {
+          "from": 1,
+          "moves": [
+            "R*2a",
+            "R*1b"
+          ],
+          "text": {
+            "ja": "角を後ろから狙いましたが、相手は飛車を打って守りました。桂にも当たるマスなら、守り切れませんでした。",
+            "en": "You attacked the bishop from behind, but they guarded it with their own rook. On a square that also hits the knight, one guard would not have been enough."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "3c4e",
+            "2c2b+"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "桂が跳ねて逃げたら、もっと大きい角が取れます。",
+            "en": "If the knight jumps away, you get the bishop, which is worth even more."
+          }
+        },
+        {
+          "from": 2,
+          "moves": [
+            "2b3a",
+            "4e4d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "先に銀を狙うのも良い手です。桂は、あとからでも取れます。",
+            "en": "Attacking the silver first is good as well. The knight will still be there."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "相手が打ちたいマスを、先に埋める",
+        "en": "Fill the square they want"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g2snl/2s2kg2/p1pppp1pp/6p2/2P4+r1/1P7/P2PPPP1P/1SG2S3/LN2K1GNL b RBPbp 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "相手には龍がいて、角も持っています。今度は自分の陣を見る番です。",
+            "en": "They have a dragon on the board and a bishop in hand. This time, look at your own camp."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手が角を打つと、香と金の両方に当たるマスをタップしてください。",
+              "en": "Tap the square where their bishop would hit your lance and your gold at once."
+            },
+            "squares": [
+              "2h"
+            ],
+            "done": {
+              "ja": "龍が後ろから支えるので、金でも取りにくいマスです。",
+              "en": "The dragon supports it from behind, so your gold cannot safely take."
+            },
+            "misses": {
+              "2g": {
+                "ja": "ここからだと、香には届きません。斜めの線をたどってください。",
+                "en": "From here it does not reach the lance. Follow the diagonals."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "P*2h"
+          ],
+          "ask": {
+            "ja": "そのマスを、いちばん安い駒で埋めてください。",
+            "en": "Fill that square with your cheapest piece."
+          },
+          "text": {
+            "ja": "歩一枚で、角を打つ場所も、龍の道も消えました。「敵の打ちたいところに打て」という格言どおりです。",
+            "en": "One pawn takes away the drop and blocks the dragon’s road. As the proverb says, play where your opponent wants to play."
+          }
+        },
+        {
+          "moves": [
+            "2e7e",
+            "8h7g"
+          ],
+          "asks": {
+            "1": {
+              "ja": "龍が左へ回り、金を狙っています。途中のマスに一枚入れて、道をふさいでください。",
+              "en": "The dragon swung to the left and attacks your gold. Put a piece in between and close the road."
+            }
+          },
+          "text": {
+            "ja": "銀が龍を止めました。大駒は二枚とも、攻めのために残っています。覚えよう：打たれて困るマスは、歩で先に埋める。",
+            "en": "The silver stops the dragon, and both your big pieces are still in hand for the attack. Remember: fill the square that would hurt you, and use a pawn."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8h7g",
+            "B*2h"
+          ],
+          "text": {
+            "ja": "銀を先に動かすと、角を打たれました。香と金の両取りです。",
+            "en": "You moved the silver first, and the bishop landed. Lance and gold are both attacked."
+          },
+          "steps": [
+            {
+              "moves": [
+                "3i2h",
+                "2e2h"
+              ],
+              "text": {
+                "ja": "金で角を取っても、龍が取り返して陣の中に入ってきます。",
+                "en": "If the gold takes the bishop, the dragon takes back and is inside your camp."
+              }
+            }
+          ]
+        },
+        {
+          "from": 0,
+          "moves": [
+            "R*2h",
+            "2e7e"
+          ],
+          "text": {
+            "ja": "守れましたが、飛車を使いました。攻めに使える大駒は、角一枚だけです。",
+            "en": "It holds, but it cost you the rook. Only the bishop is left for your attack."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "打ち込まれたら、取られる駒を逃がす（自分で）",
+        "en": "They dropped first: save what is hanging (on your own)"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln1g4l/1ks1g4/ppp3npp/3pp4/5p1s1/2P1P3P/PP1PSP3/2KGGS1r1/LN5NL b RBPb2p 1",
+      "steps": [
+        {
+          "text": {
+            "ja": "今度は相手が先に打ってきました。",
+            "en": "This time they dropped their rook first."
+          },
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "この飛車に、ただで取られそうな駒をタップしてください。",
+              "en": "Tap the piece this rook can take for free."
+            },
+            "squares": [
+              "2i"
+            ],
+            "done": {
+              "ja": "桂を取られると、龍もできてしまいます。",
+              "en": "If it falls, they get a knight and a dragon."
+            },
+            "misses": {
+              "4h": {
+                "ja": "この銀は、となりの金が守っています。",
+                "en": "The gold next to this silver guards it."
+              },
+              "1i": {
+                "ja": "香には、まだ当たっていません。先に取られるのは、別の駒です。",
+                "en": "The rook does not attack the lance yet. Another piece falls first."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "2i1g"
+          ],
+          "ask": {
+            "ja": "その駒を、相手の銀に当てながら逃がしてください。",
+            "en": "Save that piece, and attack their silver with the same move."
+          },
+          "text": {
+            "ja": "桂は助かり、次に銀を取れます。",
+            "en": "The knight is safe, and it can take the silver next."
+          }
+        },
+        {
+          "moves": [
+            "2e3d"
+          ],
+          "text": {
+            "ja": "銀が逃げました。今度は、あなたが打つ番です。",
+            "en": "The silver ran. Now it is your turn to drop."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "相手の一番下の段で、金と桂の両方に当たるマスをタップしてください。",
+              "en": "On their back row, tap the square from which a rook hits both a gold and a knight."
+            },
+            "squares": [
+              "3a"
+            ],
+            "done": {
+              "ja": "横に金、下に桂。どちらにも道が通っています。",
+              "en": "The gold along the row, the knight down the file. Both roads are open."
+            }
+          }
+        },
+        {
+          "moves": [
+            "R*3a"
+          ],
+          "ask": {
+            "ja": "そこに打って、攻め合ってください。",
+            "en": "Drop it there and start your own attack."
+          },
+          "text": {
+            "ja": "守ってから打ち返しました。",
+            "en": "You defended first, then hit back."
+          }
+        },
+        {
+          "moves": [
+            "2h2i+",
+            "3a3c+"
+          ],
+          "asks": {
+            "1": {
+              "ja": "相手も龍を作りましたが、桂はもういません。あなたも駒を取って、龍を作ってください。",
+              "en": "They made a dragon too, but your knight is gone from there. Take a piece and make your own dragon."
+            }
+          },
+          "text": {
+            "ja": "取られずに、取りました。覚えよう：打ち込まれたら、取られる駒を逃がしてから打ち返す。",
+            "en": "They took nothing, and you took a knight. Remember: when they drop in, save the hanging piece first, then drop yours."
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "R*3a",
+            "2h2i+"
+          ],
+          "text": {
+            "ja": "先に打ち返すと、桂をただで取られて龍を作られました。次は香も取られます。",
+            "en": "You hit back at once. They took the knight for free and made a dragon, and the lance is next."
+          }
+        },
+        {
+          "from": 0,
+          "moves": [
+            "2i3g",
+            "2e3d"
+          ],
+          "kind": "alt",
+          "text": {
+            "ja": "こちらに跳んでも、桂は助かります。ただ、銀には当たりません。",
+            "en": "Jumping this way saves the knight as well, but it does not attack the silver."
+          }
+        }
+      ]
+    }
+  ]
+}
