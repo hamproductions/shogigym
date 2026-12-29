@@ -136,6 +136,9 @@ try {
               .getByRole('button', { name: text.app.keepPlaying, exact: true })
               .evaluate((element) => element === document.activeElement)
             assert.equal(item.focusOnKeep, true)
+            await page.keyboard.press('h')
+            item.hudShortcutBlocked = !(await page.locator('.app-shell').getAttribute('data-fs'))
+            if (!item.hudShortcutBlocked) await page.keyboard.press('h')
             await page.keyboard.press('Tab')
             assert.equal(await dialog.evaluate((element) => element.contains(document.activeElement)), true)
             await page.keyboard.press('Home')
@@ -193,6 +196,6 @@ try {
   await writeFile(resolve(output, `${phase}-runtime.json`), JSON.stringify(results, null, 2) + '\n')
 }
 assert.equal(
-  results.cases.every((item) => item.pass),
+  results.cases.every((item) => item.pass && item.hudShortcutBlocked !== false),
   true,
 )
