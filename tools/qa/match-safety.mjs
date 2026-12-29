@@ -53,20 +53,24 @@ const server = createServer(async (request, response) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done))
 const base = `http://127.0.0.1:${server.address().port}/shogigym/`
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('joseki-practice:taikyoku:v1') ?? 'null'))
+let activeText
 const ready = (page, count) =>
   page.waitForFunction(
-    (n) => {
+    ({ n, label, ply }) => {
       const state = JSON.parse(localStorage.getItem('joseki-practice:taikyoku:v1') ?? 'null')
-      return state?.moves.length === n && state.cursor === n
+      const toolbar = document.querySelector('.app-modebar')
+      const button = [...(toolbar?.querySelectorAll('button') ?? [])].find((element) => element.textContent.trim() === label)
+      return state?.moves.length === n && state.cursor === n && toolbar?.textContent.includes(ply) && button && !button.disabled
     },
-    count,
+    { n: count, label: activeText.taikyoku.new, ply: activeText.taikyoku.ply.replace('{{n}}', String(count)) },
     { timeout: 30000 },
   )
 const texts = {
   en: JSON.parse(await readFile('src/locales/en.json', 'utf8')),
   ja: JSON.parse(await readFile('src/locales/ja.json', 'utf8')),
 }
-const results = { at: new Date().toISOString(), phase, cases: [] }
+const diagnostic = process.env.SHOGI_DIAGNOSTIC === '1'
+const results = { at: new Date().toISOString(), phase, diagnostic, cases: [] }
 let browser
 try {
   for (const engine of ['WebKit', 'Chromium']) {
@@ -74,15 +78,17 @@ try {
       engine === 'WebKit'
         ? await webkit.launch({ headless: true })
         : await chromium.launch({ headless: true, args: ['--use-mock-keychain', '--password-store=basic', '--mute-audio'] })
-    for (const lang of ['ja', 'en']) {
+    for (const lang of diagnostic ? ['ja'] : ['ja', 'en']) {
       const text = texts[lang]
-      const sizes = fixed
-        ? [
-            [390, 844],
-            [844, 390],
-            [768, 1024],
-          ]
-        : [[390, 844]]
+      activeText = text
+      const sizes =
+        fixed && !diagnostic
+          ? [
+              [390, 844],
+              [844, 390],
+              [768, 1024],
+            ]
+          : [[390, 844]]
       for (const [width, height] of sizes) {
         const disk = statfsSync(process.cwd())
         if (process.env.CI !== 'true' && disk.bavail * disk.bsize < 10 * 2 ** 30) throw new Error('Disk below 10 GiB')
@@ -98,9 +104,12 @@ try {
         )
         const page = await context.newPage()
         page.setDefaultTimeout(15000)
-        const item = { engine, version: browser.version(), lang, width, height, errors: [] }
+        const item = { engine, version: browser.version(), lang, width, height, errors: [], console: [] }
         results.cases.push(item)
         page.on('pageerror', (error) => item.errors.push(error.message))
+        page.on('console', (message) => {
+          if (message.type() === 'error' || message.type() === 'warning') item.console.push(message.text())
+        })
         try {
           await page.goto(new URL('taikyoku', base).href)
           await ready(page, 0)
@@ -150,6 +159,7 @@ try {
             await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-confirmation.png`) })
             await page.keyboard.press('Escape')
             await dialog.waitFor({ state: 'hidden' })
+            await page.waitForFunction((label) => document.activeElement?.getAttribute('aria-label') === label, text.taikyoku.new)
             assert.equal(
               await page.getByRole('button', { name: text.taikyoku.new, exact: true }).evaluate((element) => element === document.activeElement),
               true,
@@ -184,6 +194,12 @@ try {
           item.pass = true
         } catch (error) {
           item.error = error.stack
+          item.failureText = await page
+            .locator('body')
+            .textContent()
+            .catch(() => null)
+          item.failureState = await saved(page).catch(() => null)
+          item.activeElement = await page.evaluate(() => document.activeElement?.outerHTML).catch(() => null)
           await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-failed.png`) }).catch(() => {})
         } finally {
           await context.close()
