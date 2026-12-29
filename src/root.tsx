@@ -2,7 +2,7 @@ import { LocaleProvider } from '@ark-ui/react/locale'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useMatches, useRouteError } from 'react-router'
 import '@/styles/panda.css'
-import { noteStarted, rescueScript } from '@/boot/rescue'
+import { APP_STARTED, noteStarted, rescueScript } from '@/boot/rescue'
 import { APP_SETTLED } from '@/utils/events'
 import { NotFound } from './routes/not-found'
 import { Recovery } from './routes/Recovery'
@@ -51,13 +51,22 @@ const isolationScript = `if (window.isSecureContext && 'serviceWorker' in naviga
   if (window.crossOriginIsolated) session((storage) => storage.removeItem(reloadKey))
   let start = () => {}
   if (!window.crossOriginIsolated && !reloaded()) window.__isolating = new Promise((resolve) => (start = resolve))
-  setTimeout(() => start(), 2500)
+  let loading = !window.__started
   const reloadWhenControlled = () => {
-    if (!window.crossOriginIsolated && navigator.serviceWorker.controller && !reloaded()) {
+    if (!loading && !window.crossOriginIsolated && navigator.serviceWorker.controller && !reloaded()) {
       session((storage) => storage.setItem(reloadKey, '1'))
       location.reload()
+      return true
     }
   }
+  if (loading) addEventListener('${APP_STARTED}', () => {
+    loading = false
+    reloadWhenControlled()
+  }, { once: true })
+  setTimeout(() => {
+    loading = false
+    if (!reloadWhenControlled()) start()
+  }, 2500)
   navigator.serviceWorker.addEventListener('controllerchange', reloadWhenControlled)
   navigator.serviceWorker.register('${base}coi-sw.js?mode=${import.meta.env.MODE}', { scope: '${base}' }).then(reloadWhenControlled, () => start())
   const installed = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true
@@ -129,7 +138,10 @@ export default function Root() {
   useEffect(() => {
     let cancelled = false
     let unsubscribe: (() => void) | undefined
-    void import('@/utils/i18n').then(({ default: i18n, clientLang }) => {
+    const startLocale = async () => {
+      if (window.__isolating) await window.__isolating
+      if (cancelled) return
+      const { default: i18n, clientLang } = await import('@/utils/i18n')
       if (cancelled) return
       const update = (language: string) => {
         document.documentElement.dataset.locale = language
@@ -143,7 +155,8 @@ export default function Root() {
       unsubscribe = () => {
         i18n.off('languageChanged', update)
       }
-    })
+    }
+    void startLocale()
     return () => {
       cancelled = true
       unsubscribe?.()

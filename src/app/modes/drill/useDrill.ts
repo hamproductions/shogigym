@@ -106,19 +106,19 @@ export function useDrill(session: BoardSession, { mistakes, setTab, setNudge }: 
     if (move) session.setSelection({ from: move.from, color: move.color })
   }
 
-  const start = (queue: ReviewQueue) => {
+  const start = (queue: ReviewQueue, signal?: AbortSignal) => {
     setOrigin(undefined)
     const requested = modeNow.current
     return loadReview(queue).then(
-      () => modeNow.current === requested && show(queue, buildQueue(queue), 0),
+      () => !signal?.aborted && modeNow.current === requested && show(queue, buildQueue(queue), 0),
       (error) => console.warn('review queue not loaded', error),
     )
   }
-  const chart = (plan: string) => {
+  const chart = (plan: string, signal?: AbortSignal) => {
     setOrigin('lesson')
     const requested = modeNow.current
     return loadPlan(plan).then(
-      () => modeNow.current === requested && show('chart', chartRound(plan).map(branchItem), 0),
+      () => !signal?.aborted && modeNow.current === requested && show('chart', chartRound(plan).map(branchItem), 0),
       (error) => console.warn('chart round not loaded', error),
     )
   }

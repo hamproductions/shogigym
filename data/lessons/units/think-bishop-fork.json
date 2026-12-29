@@ -1,0 +1,476 @@
+{
+  "id": "think-bishop-fork",
+  "order": 440.5,
+  "path": [
+    "上達のためのテクニック",
+    "考え方"
+  ],
+  "title": {
+    "ja": "角を打たれる前に",
+    "en": "Before the bishop lands"
+  },
+  "intro": {
+    "ja": "角交換のあと、飛車を８筋に振り直した局面です。まず後手でチャンスを見つけてから、先手に回って飛車を守ってください。",
+    "en": "After a bishop trade, Sente swings the rook across to file 8. Spot your chance as Gote. Then switch sides and see if you can keep the rook."
+  },
+  "check": {
+    "question": {
+      "ja": "同じ場所に角を打たれて、飛車を取られるときと角をもらえるときがあります。打たれる前に何を確かめますか。",
+      "en": "The same bishop drop can win a rook or lose the bishop. What can you check before the drop?"
+    },
+    "answer": {
+      "ja": "玉と飛車から斜めの線をたどり、交わる所を見ます。そこに打たれた角を取れるか、途中で角の道をふさげるかを確かめます。",
+      "en": "Trace the diagonals from your king and rook to where they meet. Can you take a bishop there? If you can’t, look for a way to block one of the diagonals."
+    }
+  },
+  "references": [
+    {
+      "title": "日本将棋連盟「2.駒の動かし方」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/02.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「3.駒の動きと特徴」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/03.php",
+      "license": "All rights reserved",
+      "adapted": false
+    },
+    {
+      "title": "日本将棋連盟「5.反則について」",
+      "url": "https://www.shogi.or.jp/knowledge/shogi/05.php",
+      "license": "All rights reserved",
+      "adapted": false
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "ja": "歩が一つ動いたら",
+        "en": "One pawn steps forward"
+      },
+      "side": "gote",
+      "kind": "position",
+      "start": "ln3g1nl/1r1sg1k2/p1ppppsp1/1p4p1p/9/2P6/PP1PPPPPP/1R1S2SK1/LN1G1G1NL b Bb 1",
+      "steps": [
+        {
+          "moves": [
+            "3g3f"
+          ],
+          "text": {
+            "ja": "相手が玉のそばの歩を突きました。ここでは失着です。",
+            "en": "They push a pawn near their king. Here that’s a mistake."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今の歩がもう一つ進むと、こちらのどの歩が狙われますか。",
+              "en": "If that pawn advances again, which of your pawns will it threaten?"
+            },
+            "squares": [
+              "3d"
+            ],
+            "done": {
+              "ja": "３四の歩です。でも、相手の歩がいた所を通って、持ち駒の角で玉を狙えます。",
+              "en": "Your pawn on 3四. But look at the gap their pawn left. Your bishop in hand has a line to their king."
+            },
+            "misses": {
+              "3c": {
+                "ja": "そこは銀です。銀の一つ前に歩がいます。",
+                "en": "That’s a silver. Look at the pawn in front of it."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "B*5e",
+            "3h3g"
+          ],
+          "ask": {
+            "ja": "王手をかけながら、相手の飛車も狙える場所はどこですか。",
+            "en": "Where can you give check and attack their rook at the same time?"
+          },
+          "text": {
+            "ja": "角を打つと王手と飛車取り。これが王手飛車です。相手は銀を上げて王手を防ぎました。",
+            "en": "The drop checks the king and attacks the rook. That’s a fork. Their silver steps in to block the check."
+          }
+        },
+        {
+          "moves": [
+            "5e8h+"
+          ],
+          "ask": {
+            "ja": "銀が止めたのは片方の道だけです。何を取って成れますか。",
+            "en": "The silver blocked one diagonal. Can you take a piece and promote on the other?"
+          },
+          "text": {
+            "ja": "飛車を取って馬を作りました。馬は斜めのほか、縦横にも一歩動けます。",
+            "en": "You win the rook and make a horse. It still moves diagonally and can step one square straight or sideways."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "馬が次に取れる、相手の一番奥の駒を二枚選んでください。",
+              "en": "Which two pieces on their back rank can your horse take next?"
+            },
+            "squares": [
+              "9i",
+              "8i"
+            ],
+            "done": {
+              "ja": "香と桂です。覚えよう：王手を銀で防いでも、もう一方の斜めは開いたまま。",
+              "en": "The lance and knight. Remember: blocking the check with a silver still leaves the other diagonal open."
+            },
+            "misses": {
+              "6h": {
+                "ja": "銀は馬から横に二つ。馬が横に動けるのは一つです。",
+                "en": "That silver is two squares across. A horse can only go one square sideways."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8d8e",
+            "5g5f"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "飛車の前の歩を突いた間に、相手は中央の歩を突きました。今から５五に角を打つと、歩に取られます。",
+            "en": "You push the pawn in front of your rook. They push their central pawn and can now take a bishop dropped on 5五."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "歩を突く前に",
+        "en": "Which pawn can move?"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3g1nl/1r1sg1k2/p1ppppspp/1p4p2/9/2P6/PP1PPPPPP/1R1S2SK1/LN1G1G1NL w Bb 1",
+      "steps": [
+        {
+          "moves": [
+            "1c1d"
+          ],
+          "text": {
+            "ja": "今度は先手です。相手が端の歩を突きました。どちらも角を持っています。",
+            "en": "Now you’re Sente. They push an edge pawn. You each have a bishop in hand."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "盤の真ん中から自分の玉へ、角の道をふさいでいる歩はどれですか。",
+              "en": "Which pawn blocks a bishop’s path from the center to your king?"
+            },
+            "squares": [
+              "3g"
+            ],
+            "done": {
+              "ja": "３七の歩です。これを動かすと、角を打たれて王手飛車になります。",
+              "en": "The pawn on 3七. Move it now and a bishop drop will fork your king and rook."
+            },
+            "misses": {
+              "2g": {
+                "ja": "玉の正面です。斜めにたどってください。",
+                "en": "That’s straight ahead of the king. Follow the diagonal."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "6g6f",
+            "8d8e"
+          ],
+          "ask": {
+            "ja": "その歩を残し、別の歩で真ん中から飛車への道もふさげますか。",
+            "en": "Leave that pawn in place. Can another pawn block the diagonal from the center to your rook?"
+          },
+          "text": {
+            "ja": "６六の歩が飛車への道をふさぎました。相手は飛車の前の歩を伸ばしてきました。",
+            "en": "Your pawn on 6六 cuts off the line to your rook. They push their own rook pawn one square closer."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "真ん中に角を打たれたら、玉と飛車への道をふさぐ歩を二枚選んでください。",
+              "en": "If a bishop lands in the center now, which two pawns stand between it and your king and rook?"
+            },
+            "squares": [
+              "6f",
+              "3g"
+            ],
+            "done": {
+              "ja": "覚えよう：歩を突く前に、開く斜めとふさぐ斜めを確かめる。",
+              "en": "Remember: before pushing a pawn, check which diagonal you open and which one you close."
+            },
+            "misses": {
+              "8g": {
+                "ja": "その歩は相手の飛車と向かい合っています。角は斜めから来ます。",
+                "en": "That pawn faces their rook. A bishop comes in diagonally."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "3g3f",
+            "B*5e",
+            "3h3g",
+            "5e8h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "３七を空けたので、銀でそこを埋めるのに一手かかります。その間に８八の飛車を失いました。",
+            "en": "You clear 3七, then spend a move plugging the gap with your silver. That gives the bishop time to take your rook on 8八."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "間に一枚入れる",
+        "en": "Put a defender in the way"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3g1nl/1r1sg1k2/p1ppppsp1/1p4p1p/9/2P3P2/PP1PPP1PP/1R1S2SK1/LN1G1G1NL w Bb 1",
+      "steps": [
+        {
+          "moves": [
+            "8d8e"
+          ],
+          "text": {
+            "ja": "相手は角を打つチャンスを逃し、飛車の前の歩を突きました。こちらに一手あります。",
+            "en": "They miss a chance to drop their bishop and push their rook pawn instead. You have a move."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "次に相手が真ん中に角を打つと、どの二枚が同時に狙われますか。",
+              "en": "If they drop a bishop in the center next, which two pieces will it attack?"
+            },
+            "squares": [
+              "2h",
+              "8h"
+            ],
+            "done": {
+              "ja": "玉と飛車です。王手をかけられてからでは、飛車を逃がす暇がありません。",
+              "en": "Your king and rook. Once you’re in check you won’t have time to move the rook."
+            },
+            "misses": {
+              "3h": {
+                "ja": "その銀は角の通り道から一つ外れています。",
+                "en": "That silver is one square off the diagonal."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "6h7g",
+            "B*5e"
+          ],
+          "ask": {
+            "ja": "盤上の駒で飛車への道をふさいでください。桂が守る所を使えますか。",
+            "en": "Can a piece on the board block the line to your rook on a square your knight guards?"
+          },
+          "text": {
+            "ja": "７七の銀は桂が守っています。相手は王手飛車のつもりで角を打ちましたが、銀がいるので王手だけです。",
+            "en": "Your knight guards the silver on 7七. They try the fork anyway. It’s check, but the silver cuts off the bishop’s path to your rook."
+          }
+        },
+        {
+          "moves": [
+            "3h3g",
+            "5e7g+"
+          ],
+          "ask": {
+            "ja": "盤上の駒で王手を防いでください。移動先から玉のいる２八にも利くのはどの駒ですか。",
+            "en": "Block with a piece on the board. From its new square, it must also cover 2八, where your king stands."
+          },
+          "text": {
+            "ja": "右の銀で王手を止めました。相手はもう一枚の銀を取って成りました。これは取りすぎです。",
+            "en": "Your right silver blocks the check. Their bishop takes your other silver and promotes. They’ve gone too far."
+          }
+        },
+        {
+          "moves": [
+            "8i7g"
+          ],
+          "ask": {
+            "ja": "馬を取り返せますか。",
+            "en": "Can you take their horse?"
+          },
+          "text": {
+            "ja": "銀一枚と引き換えに角を取りました。今度は相手の駒にも、取り返す駒がいるか確かめます。",
+            "en": "You get a bishop for a silver. Now check whether they have a piece ready to take back, too."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "このあと桂で８五の歩を取ると、相手はどの駒で取り返せますか。",
+              "en": "If your knight takes the pawn on 8五 later, which piece could take it back?"
+            },
+            "squares": [
+              "8b"
+            ],
+            "done": {
+              "ja": "飛車です。歩と桂の交換は損です。覚えよう：取ったあと、何に取り返されるかも見る。",
+              "en": "Their rook. You’d lose a knight for a pawn. Remember: before taking, look for the piece that can take back."
+            },
+            "misses": {
+              "7c": {
+                "ja": "その歩は７筋から動けません。８筋を奥までたどってください。",
+                "en": "That pawn stays on file 7. Look further up file 8."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 0,
+          "moves": [
+            "8g8f",
+            "B*5e",
+            "2h1h",
+            "5e8h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "歩をぶつけても、相手はすぐに取る必要がありません。先に角を打たれ、玉が逃げたあとで飛車を取られました。",
+            "en": "You offer a pawn trade. They can ignore it and drop the bishop first. You move your king and lose your rook."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "角を待ち受ける",
+        "en": "Let them give check"
+      },
+      "side": "sente",
+      "kind": "position",
+      "start": "ln3g1nl/1r1sg1k2/p1ppppsp1/1p4p1p/9/2P3P2/PP1PPP1PP/1R1S2SK1/LN1G1G1NL w Bb 1",
+      "steps": [
+        {
+          "moves": [
+            "8d8e"
+          ],
+          "text": {
+            "ja": "相手は角を打つチャンスを逃して、飛車の前の歩を突きました。今度は銀を動かさずに受けてみます。",
+            "en": "They miss the chance to drop their bishop and push their rook pawn. This time, leave both silvers where they are."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "中央に角を打たれて玉だけ逃げると、どの駒を取られますか。",
+              "en": "If they drop a bishop in the center and you move your king, what will you lose?"
+            },
+            "squares": [
+              "8h"
+            ],
+            "done": {
+              "ja": "飛車です。角を打たれる前に一手だけ指せます。",
+              "en": "Your rook. You have one move before the drop."
+            },
+            "misses": {
+              "8i": {
+                "ja": "桂の一つ前に、玉と同じ段の駒があります。",
+                "en": "One square in front of that knight is a piece on the same rank as your king."
+              }
+            }
+          }
+        },
+        {
+          "moves": [
+            "5g5f",
+            "B*5e"
+          ],
+          "ask": {
+            "ja": "斜めの道を二本とも開けたまま、盤上の駒で角の打ち場所を守れますか。",
+            "en": "Leave both diagonals open. Can you guard the drop square with a piece already on the board?"
+          },
+          "text": {
+            "ja": "歩を一つ進めると、５五に利きます。相手はそこに角を打って王手飛車。今度は相手の失着です。",
+            "en": "Your pawn now guards 5五. They drop the bishop there and fork your king and rook. This time it’s a mistake."
+          }
+        },
+        {
+          "moves": [
+            "5f5e"
+          ],
+          "ask": {
+            "ja": "王手です。飛車も助かる応じ方はどれですか。",
+            "en": "You’re in check. How can you save the rook too?"
+          },
+          "text": {
+            "ja": "歩で角を取って、王手も飛車取りも消えました。駒台には角が二枚あります。",
+            "en": "Your pawn takes the bishop and ends both threats. You have both bishops in hand."
+          }
+        },
+        {
+          "task": {
+            "kind": "tap",
+            "prompt": {
+              "ja": "今の歩をもう一つ進めると、どの歩に取られますか。",
+              "en": "If you push that pawn one more step, which pawn could take it?"
+            },
+            "squares": [
+              "5c"
+            ],
+            "done": {
+              "ja": "５三の歩です。覚えよう：角を打たれる場所を、歩一枚で先に守れることがある。",
+              "en": "The pawn on 5三. Remember: sometimes a single pawn can guard the drop square before the bishop lands."
+            },
+            "misses": {
+              "4c": {
+                "ja": "歩は斜めには取りません。同じ筋を見てください。",
+                "en": "Pawns can’t take diagonally. Look on the same file."
+              }
+            }
+          }
+        }
+      ],
+      "variations": [
+        {
+          "from": 2,
+          "moves": [
+            "2h1h",
+            "5e8h+"
+          ],
+          "kind": "deviation",
+          "text": {
+            "ja": "玉は逃げましたが、飛車を取られました。５五の角は、せっかく突いた歩で取れました。",
+            "en": "You move your king to safety and lose the rook. The pawn you just pushed could have taken the bishop on 5五."
+          }
+        }
+      ]
+    }
+  ]
+}

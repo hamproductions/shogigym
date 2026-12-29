@@ -11,6 +11,7 @@ import type { Spar } from '@/app/modes/spar/useSpar'
 import { OPENING_VERSION, restoreOpening } from '@/app/modes/lesson/restoreOpening'
 import type { Lesson } from '@/app/modes/lesson/useLesson'
 import type { Tsume, TsumeLength } from '@/app/modes/tsume/useTsume'
+import type { TsumeSource } from '@/app/modes/tsume/problems'
 import { mergeCopies } from '@/app/games'
 import { loadProblems, problemById, type ReviewQueue } from '@/app/practice'
 import type { LessonMode, Mode, Score } from '@/app/types'
@@ -40,7 +41,7 @@ type SavedSession = {
   }
   spar?: SavedGame
   analyze?: SavedGame & { review?: ReviewPlace }
-  tsume?: { problemId: string; length: TsumeLength }
+  tsume?: { problemId: string; length: TsumeLength; source?: TsumeSource }
   mateRound?: SavedRound
   pendingMate?: boolean
   drill?: { queue: ReviewQueue; plan?: string }
@@ -119,7 +120,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
       if (!data.tsume) return false
       const problem = problemById(data.tsume.problemId)
       if (!problem) return false
-      tsume.restore(problem, data.tsume.length)
+      tsume.restore(problem, data.tsume.length, data.tsume.source)
       return true
     }
     if (mateData && (data.mode === 'tsume' || data.pendingMate)) slots.stashMate({ load: mateData, restore: restoreMate })
@@ -216,7 +217,7 @@ export function usePersistedSession({ session, lesson, tsume, mateRound, drill, 
       if (mode === 'analyze') next.analyze = { start: game.start, moves: game.moves, cursor, userSide, tree, gameId, review: place }
       if (mode === 'tsume') slots.stashMate(null)
       next.pendingMate = slots.pendingMate() ? true : undefined
-      if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length }
+      if (mode === 'tsume' && problem) next.tsume = { problemId: problem.problem.id, length: problem.length, source: problem.source }
       if (mode === 'tsume') next.mateRound = mateRound.saved
       if (mode === 'drill' && drillState) next.drill = { queue: drillState.queue, plan: drill.plan?.id }
       if (saveText(SESSION_KEY, JSON.stringify(next)) && changed) knowSpar(mine)

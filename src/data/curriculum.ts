@@ -153,7 +153,7 @@ export const STRATEGY_PAGES: StrategyPage[] = [
       ja: '飛車は自分から見て左から四つ目の筋へ。玉は右の美濃囲いへ。相手が攻めてきたら、手薄になった所を探します。',
       en: 'Your rook plays on the fourth file from your left. Your king shelters in Mino on the right. When they attack, look for what they’ve left open.',
     },
-    units: ['shiken-basics', 'shiken-after', 'shiken-reply', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
+    units: ['shiken-basics', 'shiken-after', 'shiken-reply', 'shiken-vs-naka', 'game-shiken', 'shiken-castles', 'shiken-patterns', 'shiken-vs-igyoku-bougin', 'shiken-vs-funa-bougin', 'shiken-vs-yagura', 'shiken-vs-migishiken', 'shiken-vs-anaguma', 'shiken-yoryu'],
     mains: ['shikenbisha', 'yoryu-shikenbisha'],
   },
   {
@@ -291,7 +291,7 @@ export const STAGES: Stage[] = [
     id: 'think',
     name: { ja: '考え方を身につける', en: 'Think like a player' },
     goal: { ja: '相手の狙いを読み、三手先を考え、足りない駒を足して攻める。どの戦法でも使える考え方を覚える。', en: 'See what they are up to, look three moves ahead and bring one more piece to the attack. Ideas for any opening.' },
-    units: ['think-their-threat', 'think-landing', 'think-three-moves', 'think-sleeping-pieces', 'think-one-more-attacker', 'think-trades', 'think-defend-calmly'],
+    units: ['think-their-threat', 'think-landing', 'think-bishop-fork', 'think-three-moves', 'think-sleeping-pieces', 'think-one-more-attacker', 'think-trades', 'think-defend-calmly'],
     rivals: ['turtle'],
   },
   {

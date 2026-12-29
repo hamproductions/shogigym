@@ -68,11 +68,11 @@ export function useSheetRecall(session: BoardSession, { load, setTab }: { load: 
     setTab('coach')
   }
 
-  const start = (id: string, saved?: SavedRound) => {
+  const start = (id: string, saved?: SavedRound, signal?: AbortSignal) => {
     const token = ++picking.current
     const requested = modeNow.current
-    loadSheet(id).then(
-      (sheet) => token === picking.current && modeNow.current === requested && begin(sheet, saved),
+    return loadSheet(id).then(
+      (sheet) => !signal?.aborted && token === picking.current && modeNow.current === requested && begin(sheet, saved),
       (error) => {
         left.current = null
         tellMissing('cheat sheet', error)

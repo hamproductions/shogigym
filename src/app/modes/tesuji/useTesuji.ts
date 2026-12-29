@@ -46,12 +46,12 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     scrollPanelTop()
   }
 
-  const open = (choice: () => Promise<Choice | undefined>) => {
+  const open = (choice: () => Promise<Choice | undefined>, signal?: AbortSignal) => {
     const token = ++picking.current
     const requested = modeNow.current
-    choice().then(
+    return choice().then(
       (picked) => {
-        if (!picked || token !== picking.current || modeNow.current !== requested) return
+        if (!picked || signal?.aborted || token !== picking.current || modeNow.current !== requested) return
         show(picked)
         loadTesujiDrills().then(
           () => setKindsReady(true),
@@ -61,7 +61,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
       (error) => tellMissing('tactics', error),
     )
   }
-  const start = (filter: string, exclude?: string) => open(() => pickTactic(filter, exclude))
+  const start = (filter: string, exclude?: string) => open(() => pickTactic(filter, exclude, !!exclude))
 
   const settle = ({ item, place, seat }: TesujiState, firstTry: boolean) => {
     markTesuji(item.id, firstTry)
@@ -207,9 +207,9 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
   const filters = () => [
     { value: 'first', label: t('tactics.filter.first') },
     ...(tactics().owned.length ? [{ value: 'mine', label: t('tactics.filter.mine') }] : []),
-    ...(swapsOpen() ? [{ value: SWAPS, label: t('tactics.filter.take') }] : []),
+    ...(swapsOpen() || drill?.filter === SWAPS ? [{ value: SWAPS, label: t('tactics.filter.take') }] : []),
     ...(openSeats().length ? [{ value: SEATS, label: t('switchSeats.name') }] : []),
-    ...(roundOpen() ? [{ value: ROUND, label: t('tactics.filter.spot') }] : []),
+    ...(roundOpen() || drill?.filter === ROUND ? [{ value: ROUND, label: t('tactics.filter.spot') }] : []),
     { value: 'all', label: t('tesuji.mixed') },
     ...tesujiKinds().map((kind) => ({ value: kind, label: tesujiLabel(kind, lang) })),
   ]
@@ -223,6 +223,7 @@ export function useTesuji(session: BoardSession, { mistakes, load, setTab }: { m
     instruction: () => text || t('app.findTheTesuji'),
     task,
     start,
+    startLinked: (filter: string, signal: AbortSignal) => open(() => pickTactic(filter, undefined, true), signal),
     startDefault: () => start(drill?.filter ?? suggestedFilter()),
     startToday: () => open(pickToday),
     filters,

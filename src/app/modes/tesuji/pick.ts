@@ -164,7 +164,7 @@ export async function pickToday(): Promise<Choice | undefined> {
   return seat ? { ...seat, filter: suggestedFilter() } : pickTactic(suggestedFilter())
 }
 
-export async function pickTactic(filter: string, exclude?: string): Promise<Choice | undefined> {
+export async function pickTactic(filter: string, exclude?: string, exactKind = false): Promise<Choice | undefined> {
   const tricks = await loadTricks()
   if (filter === ROUND) return { ...firstBoard(tricks), filter }
   if (filter === SWAPS) {
@@ -176,7 +176,7 @@ export async function pickTactic(filter: string, exclude?: string): Promise<Choi
     return seat ? { ...seat, filter } : pickTactic(suggestedFilter())
   }
   const { owned } = tactics()
-  const wanted = tricks.find((trick) => trick.id === trickOf(filter) || (trick.tesuji === filter && !owned.includes(trick.id)))
+  const wanted = tricks.find((trick) => trick.id === trickOf(filter) || (!exactKind && trick.tesuji === filter && !owned.includes(trick.id)))
   const inTrick = wanted && pickInTrick(wanted, exclude, true)
   if (inTrick) return { ...inTrick, filter: trickFilter(wanted.id) }
   const onPath = filter === 'first' || !!wanted

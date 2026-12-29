@@ -1,6 +1,7 @@
 const base = import.meta.env.BASE_URL
 
 export const RESCUE_ID = 'app-rescue'
+export const APP_STARTED = 'shogigym:started'
 
 const START_WITHIN = 20000
 
@@ -42,6 +43,7 @@ export const rescueScript = `(() => {
 
 export function noteStarted() {
   window.__started = true
+  window.dispatchEvent(new Event(APP_STARTED))
   document.getElementById(RESCUE_ID)?.remove()
   try {
     sessionStorage.removeItem(`joseki-practice:rescue:${base}`)

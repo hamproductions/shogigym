@@ -52,12 +52,12 @@ export function useMateRound(session: BoardSession, { load, setTab, tsume }: Dep
     return kept.length > 0
   }
 
-  const start = () => {
+  const start = (signal?: AbortSignal) => {
     const token = ++asked.current
     const requested = modeNow.current
-    loadChecks().then(
+    return loadChecks().then(
       () => {
-        if (token !== asked.current || modeNow.current !== requested) return
+        if (signal?.aborted || token !== asked.current || modeNow.current !== requested) return
         open(nextRound())
       },
       (error) => tellMissing('mate questions', error),
@@ -100,7 +100,8 @@ export function useMateRound(session: BoardSession, { load, setTab, tsume }: Dep
     total,
     right,
     nextLabel: t(at + 1 < total ? 'isItMate.next' : 'isItMate.finish'),
-    start,
+    start: () => start(),
+    startLinked: start,
     saved,
     restore,
     next,

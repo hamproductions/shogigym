@@ -83,22 +83,23 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab, level 
     setTsume(newState(problem, length, source, missedBefore(problem.id)))
   }
 
-  const serve = (pick: () => Promise<Problem | undefined>, length: TsumeLength, source: TsumeSource) => {
+  const serve = (pick: () => Promise<Problem | undefined>, length: TsumeLength, source: TsumeSource, signal?: AbortSignal) => {
     const token = ++attempt.current
     const requested = modeNow.current
-    pick().then(
+    return pick().then(
       (problem) => {
-        if (!problem || token !== attempt.current || modeNow.current !== requested) return
+        if (!problem || signal?.aborted || token !== attempt.current || modeNow.current !== requested) return
         begin(problem, length, source)
         setTab('coach')
       },
       (error) => tellMissing('tsume problems', error),
     )
   }
-  const pickFor = (length: TsumeLength, source: TsumeSource, exclude?: string) => serve(() => pickProblem(length, exclude, source), length, source)
-  const start = (length: TsumeLength, exclude?: string, withEasier = false) => {
+  const pickFor = (length: TsumeLength, source: TsumeSource, exclude?: string, signal?: AbortSignal) =>
+    serve(() => pickProblem(length, exclude, source), length, source, signal)
+  const start = (length: TsumeLength, exclude?: string, withEasier = false, signal?: AbortSignal) => {
     setRound([])
-    pickFor(length, withEasier ? 'easier' : 'length', exclude)
+    return pickFor(length, withEasier ? 'easier' : 'length', exclude, signal)
   }
   const usual = () => tsume?.length ?? mateToday(history, level)
   const openGroup = (id: string) => {
@@ -108,9 +109,9 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab, level 
     const left = group.puzzles.find((puzzle) => !found.has(puzzle.id))
     begin(left ?? group.puzzles[0], 1, left ? 'easier' : 'again')
   }
-  const follow = (link: string) => {
+  const follow = (link: string, signal?: AbortSignal) => {
     if (Number(link)) return start(Number(link))
-    if (link === 'due') return pickFor(usual(), 'due')
+    if (link === 'due') return pickFor(usual(), 'due', undefined, signal)
     if (MATE_GROUPS.some(({ id }) => id === link)) return openGroup(link)
     serve(() => loadProblems().then(() => problemById(link)), usual(), 'easier')
   }
@@ -273,7 +274,7 @@ export function useTsume(session: BoardSession, { mistakes, load, setTab, level 
     hidesAnswer: on && !(tsume && isDone(tsume)),
     title: tsume ? (group ? t(`mates.name.${group}`) : t('app.tsumeMateIn', { mate: tsume.problem.mate })) : null,
     instruction: () => text,
-    restore: (problem: Problem, length: TsumeLength) => begin(problem, length),
+    restore: begin,
     start,
     startDefault: () => start(usual(), undefined, true),
     rest: () => {

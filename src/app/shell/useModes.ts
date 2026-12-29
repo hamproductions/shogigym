@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import type { TFunction } from 'i18next'
 import { courseById } from '@/utils/model'
 import { useEvaluation } from '@/app/hooks/useEvaluation'
@@ -16,6 +17,7 @@ import { useAutoRate } from '@/app/hooks/useAutoRate'
 import { useKifuDrop } from '@/app/hooks/useKifuDrop'
 import { useArrived } from '@/app/hooks/useArrived'
 import { MODE_SLUG, useRouteMode } from '@/app/hooks/useRouteMode'
+import { studyLink } from '@/app/hooks/studyLinks'
 import { useTransient } from '@/app/hooks/useTransient'
 import { readingTime } from '@/utils/readingTime'
 import { useView } from '@/app/hooks/useView'
@@ -72,7 +74,8 @@ export function useModes({
 }: ModesInput) {
   const { mode, course, cursor, userSide, game } = session
   const [nudge, setNudge] = useTransient<string>(readingTime)
-  const levels = useLevel(!!routeMain)
+  const link = studyLink(routeMode, useLocation().search)
+  const levels = useLevel(!!routeMain || !!link)
   useStartedByMove(levels, game.moves.length)
   const view = useView(mode)
   const slots = useModeSlots()
@@ -221,13 +224,43 @@ export function useModes({
       return true
     },
   })
-  useRouteMode(mode, enterMode, routeMode, routeMain, restored, !!course, (main) => {
-    const page = pageForMain(main)
-    training.end()
-    openLearn('lessons')
-    openLibrary(page ? `strategy:${page.id}` : null)
-    if (layout.panelHidden) layout.revealPanel('lesson')
-    enterMode('lesson', undefined, lesson.leave)
+  const openingStudy = useRouteMode({
+    routeMode,
+    routeMain,
+    link,
+    ready: restored,
+    training: !!training.active,
+    enterMode,
+    trainers: {
+      mode,
+      courseId: course?.id,
+      lesson,
+      drill,
+      tsume,
+      mateRound,
+      tesuji,
+      recall,
+      resumeLesson: (id) => {
+        if (mode === 'lesson') return course?.id === id
+        const back = slots.stashed('lesson')
+        if (back?.course?.id !== id) return false
+        resume('lesson', back)
+        lesson.setPickerSetup(back.course.setupId)
+        return true
+      },
+    },
+    endTraining: () => {
+      training.end()
+      if (link && !layout.compact && layout.panelHidden) layout.revealPanel(link.mode)
+    },
+    openOpening: (main) => {
+      const page = pageForMain(main)
+      training.end()
+      openLearn('lessons')
+      openLibrary(page ? `strategy:${page.id}` : null)
+      if (layout.panelHidden) layout.revealPanel('lesson')
+      enterMode('lesson', undefined, lesson.leave)
+    },
   })
   const focus = useStudyTools({
     session,
@@ -258,7 +291,7 @@ export function useModes({
     enabled: tab === 'coach' && !view.hideUi && !cameraOpen && !levels.welcome && !mistakes.previewing,
   })
   const { arrived, skippable } = useArrived(
-    restored && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
+    restored && !openingStudy && !training.waiting && (!routeMode || MODE_SLUG[mode] === routeMode) && (mode !== 'tsume' || !!tsume.tsume || mateRound.active),
     training.preparing,
   )
   return {
