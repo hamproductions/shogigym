@@ -11,7 +11,8 @@ export function picture(position) {
     }
     rows.push(`${row}  ${RANKS[rank - 1]}`)
   }
-  const hand = (side) => [7, 6, 5, 4, 3, 2, 1].flatMap((type) => (position.hand[side][type] ? [`${' PLNSGBR'[type]}${position.hand[side][type]}`] : [])).join(' ') || '-'
+  const hand = (side) =>
+    [7, 6, 5, 4, 3, 2, 1].flatMap((type) => (position.hand[side][type] ? [`${' PLNSGBR'[type]}${position.hand[side][type]}`] : [])).join(' ') || '-'
   return `${rows.join('\n')}\nSente holds ${hand(1)} | Gote holds ${hand(-1)} | ${position.turn > 0 ? 'Sente' : 'Gote'} to move`
 }
 
@@ -23,5 +24,11 @@ if (process.argv[1]?.endsWith('show.mjs')) {
     position = apply(position, usi)
   }
   console.log(picture(position))
-  console.log({ check: inCheck(position), mate: isMate(position), legal: legalMoves(position).length, mateIn1: matingMoves(position, 1), mateIn3: !inCheck(position) || forcesMate(position, 3) ? matingMoves(position, 3) : [] })
+  console.log({
+    check: inCheck(position),
+    mate: isMate(position),
+    legal: legalMoves(position).length,
+    mateIn1: matingMoves(position, 1),
+    mateIn3: !inCheck(position) || forcesMate(position, 3) ? matingMoves(position, 3) : [],
+  })
 }

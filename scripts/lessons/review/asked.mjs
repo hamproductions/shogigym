@@ -5,7 +5,15 @@ export function* questions() {
   for (const course of [...lessons(), ...courses()])
     for (const { node, path } of nodes(course)) {
       const asked = (node.branches ?? []).filter((branch) => branch.ask)
-      if (asked.length) yield { id: course.id, unit: course.unit, path, node, asked: asked[0], accepted: node.branches.filter(({ kind }) => kind !== 'deviation').map(({ usi }) => usi) }
+      if (asked.length)
+        yield {
+          id: course.id,
+          unit: course.unit,
+          path,
+          node,
+          asked: asked[0],
+          accepted: node.branches.filter(({ kind }) => kind !== 'deviation').map(({ usi }) => usi),
+        }
     }
 }
 

@@ -6,7 +6,8 @@ const list = (folder) =>
     .filter((name) => name.endsWith('.json') && name !== 'index.json')
     .map((name) => `${folder}/${name}`)
 
-export const lessons = () => list('src/data/lessons').flatMap((path) => read(path).courses.map((course) => ({ ...course, unit: path.split('/').at(-1).slice(0, -5) })))
+export const lessons = () =>
+  list('src/data/lessons').flatMap((path) => read(path).courses.map((course) => ({ ...course, unit: path.split('/').at(-1).slice(0, -5) })))
 export const courses = () => list('src/data/joseki').map(read)
 export const plans = () => list('src/data/plans').map(read)
 export const planSources = () => list('data/plans').map(read)

@@ -4,7 +4,10 @@ import { picture } from './show.mjs'
 import { courses, nodes } from './collect.mjs'
 
 const side = (turn) => (turn > 0 ? '▲' : '△')
-const list = (position, square, by) => attackers(position, square, by).map((from) => letter(position.cells[from]) + usiOf(from)).join(',') || 'none'
+const list = (position, square, by) =>
+  attackers(position, square, by)
+    .map((from) => letter(position.cells[from]) + usiOf(from))
+    .join(',') || 'none'
 
 function told(position, usi) {
   const to = squareOf(usi.slice(2, 4))
@@ -35,7 +38,9 @@ function step(position, { moves = [], ask, asks, text, task, kind }, label, out)
   else out.push(label)
   if (text) out.push(say(text))
   if (task) {
-    out.push(`  task ${task.kind} ${task.piece ?? ''} → ${task.squares.join(' ')}${task.best ? ` best ${task.best}` : ''}: J: ${task.prompt.ja} | E: ${task.prompt.en}`)
+    out.push(
+      `  task ${task.kind} ${task.piece ?? ''} → ${task.squares.join(' ')}${task.best ? ` best ${task.best}` : ''}: J: ${task.prompt.ja} | E: ${task.prompt.en}`,
+    )
     out.push(`  done: J: ${task.done.ja} | E: ${task.done.en}`)
     for (const [square, miss] of Object.entries(task.misses ?? {})) out.push(`  wrong tap ${square}: J: ${miss.ja} | E: ${miss.en}`)
   }
@@ -88,7 +93,12 @@ export function courseText(course) {
 if (process.argv[1]?.endsWith('read.mjs')) {
   const [, , kind, folder, limit, ...ids] = process.argv
   mkdirSync(folder, { recursive: true })
-  const texts = kind === 'units' ? ids.map((id) => [id, unitText(id)]) : courses().filter(({ id }) => !ids.length || ids.includes(id)).map((course) => [course.id, courseText(course)])
+  const texts =
+    kind === 'units'
+      ? ids.map((id) => [id, unitText(id)])
+      : courses()
+          .filter(({ id }) => !ids.length || ids.includes(id))
+          .map((course) => [course.id, courseText(course)])
   const packets = [[]]
   let size = 0
   for (const entry of texts) {
@@ -101,6 +111,10 @@ if (process.argv[1]?.endsWith('read.mjs')) {
   }
   packets.forEach((packet, i) => {
     writeFileSync(`${folder}/${kind}-${String(i + 1).padStart(2, '0')}.txt`, packet.map(([, text]) => text).join('\n\n'))
-    console.log(i + 1, packet.reduce((sum, [, text]) => sum + text.length, 0), packet.map(([id]) => id).join(' '))
+    console.log(
+      i + 1,
+      packet.reduce((sum, [, text]) => sum + text.length, 0),
+      packet.map(([id]) => id).join(' '),
+    )
   })
 }

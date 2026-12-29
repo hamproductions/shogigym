@@ -68,7 +68,8 @@ export function parse(sfen) {
   })
   const hand = { 1: new Int8Array(8), '-1': new Int8Array(8) }
   if (hands !== '-')
-    for (const [, count, c] of hands.matchAll(/(\d*)([RBGSNLP])/gi)) hand[c === c.toUpperCase() ? 1 : -1][LETTERS.indexOf(c.toUpperCase())] += Number(count || 1)
+    for (const [, count, c] of hands.matchAll(/(\d*)([RBGSNLP])/gi))
+      hand[c === c.toUpperCase() ? 1 : -1][LETTERS.indexOf(c.toUpperCase())] += Number(count || 1)
   return { cells, hand, turn: turn === 'w' ? -1 : 1 }
 }
 

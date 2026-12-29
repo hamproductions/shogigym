@@ -15,6 +15,8 @@ for (const course of lessons()) {
     if (!wrong || node.branches?.length) continue
     const position = parse(node.sfen)
     if (position.turn !== learner || inCheck(position) || !forcesMate(position, 3)) continue
-    console.log(`${course.id} [${path.join(' ')}] still mates: ${matingMoves(position, 1).join(' ') || `in three with ${matingMoves(position, 3).join(' ')}`} of ${legalMoves(position).length} | ${write(position)} | ${node.comment} | ${node.commentEn}`)
+    console.log(
+      `${course.id} [${path.join(' ')}] still mates: ${matingMoves(position, 1).join(' ') || `in three with ${matingMoves(position, 3).join(' ')}`} of ${legalMoves(position).length} | ${write(position)} | ${node.comment} | ${node.commentEn}`,
+    )
   }
 }
