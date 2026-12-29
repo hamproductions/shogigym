@@ -112,6 +112,10 @@ try {
           await page.keyboard.press('Meta+k')
           await page.getByRole('dialog').locator('li button').nth(5).click()
           await ready(page, 2)
+          await page
+            .getByRole('status')
+            .filter({ hasText: /\d+\s*\/\s*\d+/ })
+            .waitFor({ state: 'hidden', timeout: 60000 })
           item.match = await saved(page)
           item.toolbar = await page.locator('.app-modebar').ariaSnapshot()
           await page.screenshot({ path: resolve(output, `${phase}-${engine}-${lang}-${width}-match.png`) })
