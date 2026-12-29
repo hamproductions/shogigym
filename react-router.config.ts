@@ -12,6 +12,6 @@ export default {
   basename: basePath,
   prerender:
     prerender === 'full'
-      ? ['/', NOT_FOUND_PATH, '/taikyoku', '/camera-send', ...MODE_SLUGS.map((m) => `/${m}`), ...mainStrategies().map((s) => `/openings/${s.id}`)]
+      ? ['/', NOT_FOUND_PATH, '/taikyoku', '/viewer', '/camera-send', ...MODE_SLUGS.map((m) => `/${m}`), ...mainStrategies().map((s) => `/openings/${s.id}`)]
       : ['/', NOT_FOUND_PATH, '/camera-send'],
 } satisfies Config

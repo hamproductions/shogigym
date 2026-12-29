@@ -69,7 +69,7 @@ export function PieceViewer({ onClose, page }: { onClose: () => void; page?: boo
     const lamp = new THREE.DirectionalLight(0xffe2b0, 3)
     lamp.castShadow = true
     world.add(lamp)
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ color: 0xc89a55, roughness: 0.7 }))
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0xc89a55, roughness: 0.7 }))
     floor.rotation.x = -Math.PI / 2
     floor.receiveShadow = true
     world.add(floor)
@@ -95,6 +95,7 @@ export function PieceViewer({ onClose, page }: { onClose: () => void; page?: boo
     const resize = () => {
       renderer.setSize(el.clientWidth, el.clientHeight)
       camera.aspect = el.clientWidth / el.clientHeight
+      camera.zoom = Math.min(1, camera.aspect * 0.62)
       camera.updateProjectionMatrix()
     }
     const observer = new ResizeObserver(resize)
@@ -137,7 +138,7 @@ export function PieceViewer({ onClose, page }: { onClose: () => void; page?: boo
       <DialogHeader title={t('viewer.pieceViewer')} closeLabel={t('viewer.close')} onClose={onClose} />
       <Box
         ref={host}
-        h={page ? 'min(70vh, 640px)' : 'min(52vh, 420px)'}
+        h={page ? 'min(70vh, 640px, 85vw)' : 'min(52vh, 420px, 85vw)'}
         my="2"
         borderRadius="lg"
         bg="radial-gradient(ellipse at 50% 40%, {colors.sumi.600}, {colors.sumi.900})"
