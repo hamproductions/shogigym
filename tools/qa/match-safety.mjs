@@ -147,7 +147,7 @@ try {
           if (engine === 'WebKit')
             assert.equal(await page.locator('.app-board-scene canvas').evaluateAll((elements) => elements.some((canvas) => !!canvas.getContext('2d'))), true)
           if (fixed) {
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).tap()
             await ready(page, 0)
             assert.equal(await page.getByRole('alertdialog').count(), 0)
           }
@@ -158,7 +158,7 @@ try {
             const rendering = await page.waitForFunction(
               () => {
                 const error = document.querySelector('.app-board-scene [role="alert"]')?.textContent
-                if (error?.includes('getShaderPrecisionFormat')) return { unavailableSprites: error }
+                if (error) return { unavailableSprites: error }
                 const progress = [...document.querySelectorAll('[role="status"]')].find((element) => /\d+\s*\/\s*\d+/.test(element.textContent))
                 return !progress || !progress.getClientRects().length ? { ready: true } : false
               },
@@ -166,6 +166,8 @@ try {
               { timeout: 60000 },
             )
             item.spriteRendering = await rendering.jsonValue()
+            if (item.spriteRendering.unavailableSprites)
+              assert.equal(item.console.some((message) => message.includes('getShaderPrecisionFormat')), true)
           } else {
             await page
               .getByRole('status')
@@ -183,7 +185,7 @@ try {
           if (fixed) {
             assert.equal(await page.getByRole('button', { name: text.taikyoku.undo, exact: true }).count(), 1)
             assert.equal(await page.getByRole('button', { name: new RegExp(`^(${text.app.hideThePanel}|${text.app.showThePanel})$`) }).count(), 1)
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).tap()
           } else await newButton.click()
           if (!fixed) {
             await ready(page, 0)
@@ -212,7 +214,7 @@ try {
               true,
             )
             assert.deepEqual((await saved(page)).moves, item.match.moves)
-            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).click({ noWaitAfter: true })
+            await page.getByRole('button', { name: text.taikyoku.new, exact: true }).tap()
             await dialog.getByRole('button', { name: text.app.keepPlaying, exact: true }).click()
             assert.deepEqual((await saved(page)).moves, item.match.moves)
             await page.keyboard.press('Home')
