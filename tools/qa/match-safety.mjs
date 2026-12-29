@@ -167,7 +167,10 @@ try {
             )
             item.spriteRendering = await rendering.jsonValue()
             if (item.spriteRendering.unavailableSprites)
-              assert.equal(item.console.some((message) => message.includes('getShaderPrecisionFormat')), true)
+              assert.equal(
+                item.console.some((message) => message.includes('getShaderPrecisionFormat')),
+                true,
+              )
           } else {
             await page
               .getByRole('status')
