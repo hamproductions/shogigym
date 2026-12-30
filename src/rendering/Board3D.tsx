@@ -29,6 +29,7 @@ import type { Board3DProps, SceneState } from '@/rendering/board3d/types'
 import { SNAPSHOT_EVENT } from '@/utils/events'
 import { getSettings, loadBoardFont, playSound, subscribeSettings } from '@/appearance/settings'
 import { nextTask } from '@/utils/nextTask'
+import { answering } from '@/utils/pressFirst'
 import { boardLabel } from './boardLabel'
 
 export type { Board3DProps, BoardArrow, StandZones, ZoneRect } from '@/rendering/board3d/types'
@@ -183,7 +184,16 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
     let boardFontReady = false
     let prepared = false
     const shaders = shaderKeeper(s, () => live)
+    let onBoard = false
+    const pressed = ({ target }: Event) => {
+      onBoard = target instanceof Node && el.contains(target)
+    }
+    document.addEventListener('pointerdown', pressed, { capture: true, passive: true })
     const loop = (time: number) => {
+      if (!told && !(rendered && onBoard) && answering()) {
+        frame = requestAnimationFrame(loop)
+        return
+      }
       const dt = Math.min(0.5, (time - (s.lastTime ?? time)) / 1000)
       s.lastTime = time
       const measure = wide || resizePending || arranged !== !!latest.current.seated
@@ -307,6 +317,7 @@ function Board3DScene(props: Board3DProps & { onContextLost: () => void }) {
       document.removeEventListener('visibilitychange', onReturn)
       window.removeEventListener('pageshow', onReturn)
       cancelAnimationFrame(frame)
+      document.removeEventListener('pointerdown', pressed, { capture: true })
       furigoma.current?.dispose()
       furigoma.current = null
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)

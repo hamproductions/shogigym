@@ -35,6 +35,7 @@ What cost the time, largest first: the first move opened the audio connection, w
 - Course files that are asked for together announce themselves once (`loadCourses`). Every announcement draws the whole app again.
 - `new AudioContext()` blocks the page until the browser's audio process runs. `enumerateDevices()` starts that process without blocking and without a prompt. `loadSounds` calls it once the app has settled or at the first touch, whichever comes first. During the start of the app it would compete with the board.
 - The noise of the clacks is computed as soon as `loadSounds` has the code, one voice in each task (`draftClacks`). The press that plays the first clack only finishes what is still missing.
+- A press comes before the building of the 3D board (`src/utils/pressFirst.ts`). From the finger going down until the answer is painted, 0.4 s at most, the unfinished board draws no picture and `nextTask` and the steps of a room do not go on. Long work that is cut into steps should wait for `pressFirst` between them. Not solved: on the finished board the characters wake up every few seconds in one block of 0.2 to 0.3 s (`wake` in `avatars/controller.ts`, processor slowed down 4 times), and a press in that moment waits for it.
 - While today's exercise is on its way, only the first picture is shown (`data-arriving` on the shell). Without that the controls of the placeholder mode flash for half a second.
 - `sideToMove` reads the position text. Parse a position only when its pieces are needed.
 
