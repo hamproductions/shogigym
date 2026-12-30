@@ -89,7 +89,7 @@ Measured on 2026-12-24, 1600 x 1000 at ratio 2, on a shared Colab machine with 8
 
 The longest block has not been measured again on the Mac since the sky is painted in bands.
 
-The load time is the tile drawing in the worker (0.9 s on the Mac). The room parts are built in turns during that time and added over several frames.
+The load time is the tile drawing in the worker (0.9 s on the Mac). The room parts are built in turns during that time and added over several frames. A press waits for the model step that is running, so keep steps short: the longest one of the traditional room takes 20 ms on the Mac.
 
 ### Spring room (`sakura`, folder `haru/`)
 

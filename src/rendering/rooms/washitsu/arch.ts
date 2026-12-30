@@ -121,8 +121,9 @@ function ranma(kit: Kit, group: string, u0: number, u1: number) {
   for (const y of [y0 + (y1 - y0) / 3, y0 + ((y1 - y0) * 2) / 3]) kit.box(group, LOOK.shojiWood, [u0, y - 0.004, -0.008], [u1, y + 0.004, 0.008])
 }
 
-export function walls(kit: Kit) {
-  const bays = [-B, -W, W, B]
+const bays = [-B, -W, W, B]
+
+function shojiWall(kit: Kit) {
   kit.within(WALLS.px, () => {
     frame(kit, 'px', B, bays)
     const pairs = [
@@ -136,6 +137,9 @@ export function walls(kit: Kit) {
       shoji(kit, 'px', far, 0, bay === 1 ? 0.9 : 1)
     })
   })
+}
+
+function fusumaWall(kit: Kit) {
   kit.within(WALLS.nx, () => {
     frame(kit, 'nx', B, bays, null)
     for (let bay = 0; bay < 3; bay++) {
@@ -144,6 +148,9 @@ export function walls(kit: Kit) {
       ranma(kit, 'nx', bays[bay] + POST / 2, bays[bay + 1] - POST / 2)
     }
   })
+}
+
+function plasterWall(kit: Kit) {
   kit.within(WALLS.pz, () => {
     frame(kit, 'pz', A, [0])
     kit.box('pz', LOOK.plaster, [0 + POST / 2, 0, -0.03], [A - POST / 2, KAMOI, 0.02], { ao: rise(0, 0.4, 0.8) })
@@ -152,6 +159,8 @@ export function walls(kit: Kit) {
     fusuma(kit, 'pz', -W * 0.5 - 0.02, 1, -1)
   })
 }
+
+export const walls: ((kit: Kit) => void)[] = [shojiWall, fusumaWall, plasterWall]
 
 export function ceiling(kit: Kit) {
   const boards = 8

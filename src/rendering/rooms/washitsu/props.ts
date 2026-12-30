@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { armRest, clockTable } from '@/rendering/board3d/furniture/joinery'
 import { BESIDE_BOARD, pieceBox } from '@/rendering/board3d/furniture/pieceBox'
 import { ramp, rise, type Kit, type P3 } from '../kit'
-import { ikebana, scroll, shelfThings } from './alcoveThings'
+import { ikebana, shelfThings } from './alcoveThings'
 import { LOOK, SEAT } from './looks'
 
 function cushion(w: number, d: number, h: number, n = 24) {
@@ -200,15 +200,14 @@ function clock(kit: Kit) {
     kit.box('items', LOOK.clockButton, [x - 0.025, 0.16, s * 0.055 - 0.035], [x + 0.025, 0.172 - (s === 1 ? 0.004 : 0), s * 0.055 + 0.035], { bevel: 0.004 })
 }
 
-export function props(kit: Kit) {
-  for (const sign of [1, -1]) {
-    zabuton(kit, sign)
-    armRest(kit, -sign * 0.475, sign * 0.72, LOOK.kyosoku)
-    tea(kit, sign)
-  }
-  clock(kit)
-  pieceBox(kit, 'items', BESIDE_BOARD)
-  ikebana(kit)
-  shelfThings(kit)
-  return scroll(kit)
-}
+export const props: ((kit: Kit) => void)[] = [
+  ...[1, -1].flatMap((sign) => [
+    (kit: Kit) => zabuton(kit, sign),
+    (kit: Kit) => armRest(kit, -sign * 0.475, sign * 0.72, LOOK.kyosoku),
+    (kit: Kit) => tea(kit, sign),
+  ]),
+  clock,
+  (kit) => pieceBox(kit, 'items', BESIDE_BOARD),
+  ikebana,
+  shelfThings,
+]

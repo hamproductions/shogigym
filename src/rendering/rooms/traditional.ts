@@ -6,6 +6,7 @@ import { liveBlocks, startRoom, type RoomHandle } from './build'
 import { cutaway, skyDome, skyView } from './cutaway'
 import { UNIT } from './kit'
 import type { Block, Lighting } from './material'
+import { scroll as hangScroll } from './washitsu/alcoveThings'
 import { alcove, ceiling, floor, walls } from './washitsu/arch'
 import { garden } from './washitsu/garden'
 import { A, B, GROUND, H, SEAT } from './washitsu/looks'
@@ -81,18 +82,19 @@ export function buildRoom(root: THREE.Group, dims: RoomDims, onReady?: () => voi
   const a = A * UNIT
   const b = B * UNIT
   const ceil = floorY + H * UNIT
-  let scroll: ReturnType<typeof props> | null = null
+  let scroll: ReturnType<typeof hangScroll> | null = null
   return startRoom(
     root,
     floorY,
     lighting,
     [
       floor,
-      walls,
+      ...walls,
       ceiling,
       alcove,
+      ...props,
       (kit) => {
-        scroll = props(kit)
+        scroll = hangScroll(kit)
       },
       ...garden,
     ],
