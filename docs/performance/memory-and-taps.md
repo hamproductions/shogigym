@@ -34,6 +34,7 @@ What cost the time, largest first: the first move opened the audio connection, w
 - Nothing may ask the browser for layout or style in the middle of an update. `scrollPanelTop` waits for the next frame, and a board animation is ended through its own handle, never by searching the whole board.
 - Course files that are asked for together announce themselves once (`loadCourses`). Every announcement draws the whole app again.
 - `new AudioContext()` blocks the page until the browser's audio process runs. `enumerateDevices()` starts that process without blocking and without a prompt. `loadSounds` calls it once the app has settled or at the first touch, whichever comes first. During the start of the app it would compete with the board.
+- The noise of the clacks is computed as soon as `loadSounds` has the code, one voice in each task (`draftClacks`). The press that plays the first clack only finishes what is still missing.
 - While today's exercise is on its way, only the first picture is shown (`data-arriving` on the shell). Without that the controls of the placeholder mode flash for half a second.
 - `sideToMove` reads the position text. Parse a position only when its pieces are needed.
 

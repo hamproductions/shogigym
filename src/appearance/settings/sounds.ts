@@ -40,6 +40,7 @@ export function loadSounds() {
   clackLoad ??= import('../clack').then(
     (module) => {
       clack = module
+      if (current.sound) void module.draftClacks()
     },
     (error) => {
       clackLoad = null
