@@ -8,6 +8,7 @@ import { recordTask } from '@/app/modes/lesson/tasks/records'
 import { playSound } from '@/appearance/settings'
 import { HALF_D, HALF_W, MARGIN, setBoardDims } from '@/rendering/board3d/dimensions'
 import { CH, Koma, U } from '@/rendering/flatBoard'
+import { ownSwipes } from '@/utils/ownSwipes'
 
 const FIRST_TASK = 'lesson-rules-game-1:1-1'
 const [COLUMN, ROW] = [6, 5]
@@ -95,6 +96,7 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
           <>
             <Zone type="button" top="0" onClick={() => play()} aria-label={t('welcome.move.toStar')} />
             <Zone
+              ref={ownSwipes}
               type="button"
               bottom="0"
               aria-pressed={state === 'held'}

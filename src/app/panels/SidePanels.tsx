@@ -379,6 +379,7 @@ export function SidePanel({
           cursor="col-resize"
           transition="background {durations.fast}"
           touchAction="none"
+          ref={ownSwipes}
           bgImage="linear-gradient({colors.border.strong}, {colors.border.strong})"
           bgPosition="center"
           bgSize="3px 40px"
