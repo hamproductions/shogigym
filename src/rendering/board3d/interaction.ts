@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { Color, PieceType, Square } from 'tsshogi'
 import { LOOK_HOME_EVENT } from '@/utils/events'
+import { ownSwipes } from '@/utils/ownSwipes'
 import { bindAround, goHome } from './around'
 import { squareAt, squareX, squareZ } from './dimensions'
 import { squareFrame, squareTile } from './marks'
@@ -345,12 +346,14 @@ export function bindPointer(s: SceneState, latest: Latest, rebuild: () => void) 
     ['pointerup', onUp],
   ] as [string, (event: Event) => void][]
   for (const [type, listener] of listeners) stage.addEventListener(type, listener)
+  const release = ownSwipes(stage)
   stage.addEventListener('wheel', around.wheel, { passive: false })
   stage.ownerDocument.addEventListener('keydown', onKey, true)
   window.addEventListener(LOOK_HOME_EVENT, home)
   return () => {
     stage.removeAttribute('title')
     for (const [type, listener] of listeners) stage.removeEventListener(type, listener)
+    release?.()
     stage.removeEventListener('wheel', around.wheel)
     stage.ownerDocument.removeEventListener('keydown', onKey, true)
     window.removeEventListener(LOOK_HOME_EVENT, home)

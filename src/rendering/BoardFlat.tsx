@@ -15,6 +15,7 @@ import { MARGIN, setBoardDims, sideStandsFit, stripDepth, tableNow } from '@/ren
 import { flatGeometry } from '@/rendering/board3d/framing'
 import { handArrangement } from '@/rendering/board3d/handArrangement'
 import { arrangeStands, cameraFit } from '@/rendering/board3d/standLayout'
+import { ownSwipes } from '@/utils/ownSwipes'
 import { steppedMove } from '@/utils/stepped'
 import { coordinatesVisible, playSound, useSettings } from '@/appearance/settings'
 import { flat, komaLift } from './board.styles'
@@ -110,6 +111,8 @@ export function BoardFlat(props: Board3DProps & { standIn?: boolean }) {
   const drawn = useDecoded(!standIn && pieces ? [pieces.board, pieces.stand] : [])
   const baked = drawn && box.w > 1 ? pieces : null
   const loading = baking || !baked
+  const drawnBoard = !!baked
+  useEffect(() => ownSwipes(svgRef.current), [svgRef, drawnBoard])
   const { onReady } = props
   useEffect(() => onReady?.(!loading || !!error), [loading, error, onReady])
   const failed = useLatest(props.onFailed)

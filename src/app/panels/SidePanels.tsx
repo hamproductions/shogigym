@@ -6,6 +6,7 @@ import { useSettings } from '@/appearance/settings'
 import { TABS, isGameMode, type Mode, type Tab } from '@/app/types'
 import { useSession } from '@/app/hooks/session'
 import { setupOf } from '@/utils/book'
+import { ownSwipes } from '@/utils/ownSwipes'
 import { cachedReview, useReviewVersion } from '@/app/memory'
 import { Button } from '@/app/ui/Button'
 import { Tabs } from '@/app/ui/Tabs'
@@ -396,6 +397,7 @@ export function SidePanel({
       )}
       {!fixed && !layout.browsing && (
         <styled.button
+          ref={ownSwipes}
           display="none"
           _compact={{
             display: 'block',
