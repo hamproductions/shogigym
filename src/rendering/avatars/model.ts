@@ -4,6 +4,7 @@ import { VRMUtils, type VRM } from '@pixiv/three-vrm'
 import { uploadOnce } from '@/rendering/board3d/uploads'
 import { dress, shortsOf } from './looks'
 import { nextTask } from '@/utils/nextTask'
+import { maskTrouserKnees } from './trousers'
 
 export type Fade = { fade: { value: THREE.Vector2 }; band: { value: THREE.Vector4 }; board: { value: THREE.Vector4 }; arms: { value: THREE.Vector3[] } }
 
@@ -84,6 +85,8 @@ export async function loadVrm(loader: GLTFLoader, url: string, uniforms: Fade) {
   await nextTask()
   VRMUtils.combineSkeletons(gltf.scene)
   await nextTask()
+  if (url.endsWith('/sakurada-fumiriya.vrm')) maskTrouserKnees(vrm)
+  const outlineDepth = url.endsWith('/sendagaya-shino.vrm') ? 8 : 0
   const shorts = shortsOf(vrm)
   vrm.scene.traverse((o) => {
     o.frustumCulled = false
@@ -92,7 +95,7 @@ export async function loadVrm(loader: GLTFLoader, url: string, uniforms: Fade) {
     const m = (o as THREE.Mesh).material
     if (m)
       for (const mat of Array.isArray(m) ? m : [m]) {
-        dress(mat, shorts)
+        dress(mat, shorts, outlineDepth)
         patchFade(mat, uniforms)
       }
   })

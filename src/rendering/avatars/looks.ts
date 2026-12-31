@@ -45,7 +45,7 @@ const LIFT_GLSL = (lift: number) =>
   `vec3 avatarLift(vec3 c) { return c * (1.0 + ${lift.toFixed(2)} * exp(-14.0 * dot(c, vec3(0.21, 0.72, 0.07)))); }\nvoid main() {`
 
 /** The characters take their light and the shine on their edges from the room, not from a painted one. */
-export function dress(source: THREE.Material, shorts: THREE.Vector2) {
+export function dress(source: THREE.Material, shorts: THREE.Vector2, outlineDepth = 0) {
   const material = source as MToonMaterial
   if (!material.isMToonMaterial || material.userData.dressed) return
   const kind = kindOf(material.name)
@@ -67,6 +67,11 @@ export function dress(source: THREE.Material, shorts: THREE.Vector2) {
   }
   const body = /Body/.test(material.name)
   const tops = /Tops/.test(material.name)
+  if (body && kind === 'skin' && material.isOutline && outlineDepth) {
+    material.polygonOffset = true
+    material.polygonOffsetFactor = outlineDepth
+    material.polygonOffsetUnits = outlineDepth
+  }
   const base = material.onBeforeCompile.bind(material)
   material.onBeforeCompile = (shader, renderer) => {
     base(shader, renderer)
