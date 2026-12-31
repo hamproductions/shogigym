@@ -13,10 +13,12 @@ export function avatarWork() {
     try {
       while (mine === revision && !steps.next().done) await nextTurn()
     } finally {
-      active = false
-      const ready = pending
-      pending = []
-      for (const action of ready) action()
+      active = mine !== revision && !closed
+      if (mine === revision) {
+        const ready = pending
+        pending = []
+        for (const action of ready) action()
+      }
     }
   }
 
@@ -30,6 +32,7 @@ export function avatarWork() {
     revision++
     pending = []
     closed = dispose
+    active = !dispose
   }
 
   return { run, after, cancel }

@@ -13,6 +13,7 @@ import { decodeEmbeddedImages, loadVrm, type Fade } from './model'
 import { animatedBounds, type Sight } from './bounds'
 import { avatarWork } from './work'
 import { settleIn } from './settle'
+import { resetActors } from './reset'
 import { seats } from './seats'
 import { AVATAR_MODELS, type AvatarController, type AvatarCues, type AvatarOptions, type Across, type OwnBody } from '.'
 
@@ -34,7 +35,7 @@ const DOOR_Y = 1.2
 type Way = { from: THREE.Vector3; t: number }
 type Action = ({ kind: 'stroke'; stroke: Stroke } | { kind: 'wait'; to: THREE.Vector3 } | { kind: 'home'; lasts: number }) & Way
 
-type Actor = {
+export type Actor = {
   color: Color
   char: Character
   casters: THREE.Mesh[]
@@ -63,6 +64,8 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   const { root, camera } = options
   const random = options.random ?? Math.random
   let clock = 0
+  let resetNeeded = false
+  let disposed = false
   const work = avatarWork()
   const uniforms = AVATAR_MODELS.map((): Fade => ({
     fade: { value: new THREE.Vector2() },
@@ -428,6 +431,8 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   }
 
   const dispose = () => {
+    disposed = true
+    resetNeeded = false
     work.cancel(true)
     document.removeEventListener('pointerdown', hurry, { capture: true })
     document.removeEventListener('keydown', hurry, { capture: true })
@@ -437,24 +442,17 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     }
   }
 
-  const reset = () => {
-    work.cancel()
+  const resetting = () => {
+    resetNeeded = false
     clock = 0
-    for (const actor of actors) {
-      actor.bounds.restart()
-      Object.assign(actor, {
-        still: 0,
-        rested: 0,
-        sight: 'unknown',
-        action: null,
-        nod: 0,
-        posture: createPosture(actor.color, random),
-      })
-      actor.char.reset()
-      actor.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
-      settleIn(actor.char)
-      actor.bounds.update()
-    }
+    return resetActors(actors, root, random)
+  }
+
+  const reset = () => {
+    if (disposed) return
+    for (const actor of actors) actor.action = null
+    work.cancel()
+    resetNeeded = true
   }
 
   const inspect = () => actors.map((actor) => inspectActor(actor, world))
@@ -472,7 +470,14 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     wait: (piece) => work.after(() => wait(piece)),
     ready,
     cue: (next) => work.after(() => cue(next)),
-    update: (...args) => work.run(step(...args)),
+    update: async (...args) => {
+      while (!disposed) {
+        if (resetNeeded) await work.run(resetting())
+        if (resetNeeded) continue
+        await work.run(step(...args))
+        if (!resetNeeded) break
+      }
+    },
     walls,
     swap: (from, to) => work.after(() => swap(from, to)),
     reset,
