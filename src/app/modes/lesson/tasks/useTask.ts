@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Square, type PieceType } from 'tsshogi'
 import type { BoardSession, SourceMarks } from '@/app/hooks/useBoardSession'
@@ -14,7 +14,7 @@ import { positionOf, promotionOptions, sideColor } from '@/utils/shogi'
 import { collectStep, collectTargets, passedStar, starsFor, turnTo } from './collect'
 import { missText, shake } from './feedback'
 import { taskMarks } from './marks'
-import { recordTask, taskRecords } from './records'
+import { recordTask, subscribeTaskRecords, taskRecords } from './records'
 
 const SETTLE_MS = 900
 const SHOW_MOVE_MS = 750
@@ -30,7 +30,7 @@ export type TaskSlot = { id: string; courseId: string; task: LessonTask } | null
 export function useTask(session: BoardSession, slot: TaskSlot) {
   const { t, i18n } = useTranslation()
   const { liveSfen, userSide, selection, setSelection, promotion, setPromotion, registerTrial } = session
-  const [records, setRecords] = useState(taskRecords)
+  const records = useSyncExternalStore(subscribeTaskRecords, taskRecords, taskRecords)
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const id = slot?.id ?? null
   const task = slot?.task ?? null
@@ -60,7 +60,7 @@ export function useTask(session: BoardSession, slot: TaskSlot) {
   )
 
   const finish = (done: Attempt, stars: number) => {
-    setRecords(recordTask(done.id, stars))
+    recordTask(done.id, stars)
     if (task) rememberTask(done.id, task, done.sfens[0], stars > 0)
     noteSolved(done.id, stars > 0)
     setAttempt({ ...done, phase: 'solved', miss: null, stars })
