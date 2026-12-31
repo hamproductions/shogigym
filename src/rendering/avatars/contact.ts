@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { VRM } from '@pixiv/three-vrm'
+import { contactIndex } from './contactIndex'
 
 const M = 1000 / 35.2
 const SPACING = 0.018
@@ -16,7 +17,7 @@ const ARM = /UpperArm|LowerArm|_Hand|Thumb|Index|Middle|Ring|Little/
 
 export type Bead = { at: THREE.Vector3; r: number }
 
-type Disc = { at: THREE.Vector3; normal: THREE.Vector3; bones: number[]; weights: number[]; now: THREE.Vector3; out: THREE.Vector3 }
+type Disc = { order: number; at: THREE.Vector3; normal: THREE.Vector3; bones: number[]; weights: number[]; now: THREE.Vector3; out: THREE.Vector3 }
 
 const v = new THREE.Vector3()
 const n = new THREE.Vector3()
@@ -71,6 +72,7 @@ export function fleshOf(vrm: VRM, scale: number) {
 
 /** The clothes and the skin that hands may lie on, as small discs that move with the body. */
 export function createContact(vrm: VRM, forward: number) {
+  let order = 0
   const groups = meshesOf(vrm, BODY).map((mesh) => {
     const { position, normal, skinIndex, skinWeight } = mesh.geometry.attributes
     const cells = new Set<string>()
@@ -97,6 +99,7 @@ export function createContact(vrm: VRM, forward: number) {
       cells.add(cell)
       const used = [0, 1, 2, 3].filter((k) => skinWeight.getComponent(i, k) > 0.02)
       discs.push({
+        order: order++,
         at: v.clone(),
         normal: n.clone(),
         bones: used.map((k) => skinIndex.getComponent(i, k)),
@@ -108,7 +111,9 @@ export function createContact(vrm: VRM, forward: number) {
     const bones = [...new Set(discs.flatMap((disc) => disc.bones))]
     return { mesh, discs, bones, matrices: new Map(bones.map((bone) => [bone, new THREE.Matrix4()])) }
   })
-  const near: Disc[] = []
+  const index = contactIndex(groups.flatMap(({ discs }) => discs))
+  const center = new THREE.Vector3()
+  let range = 0
 
   /** Moves the discs to where the body is now. */
   const refresh = () => {
@@ -129,23 +134,29 @@ export function createContact(vrm: VRM, forward: number) {
         disc.out.normalize()
       }
     }
+    index.refresh()
   }
 
   /** Keeps only the discs that a hand at this place can touch. */
-  const around = (center: THREE.Vector3, radius: number) => {
-    near.length = 0
-    for (const { discs } of groups) for (const disc of discs) if (disc.now.distanceToSquared(center) < radius * radius) near.push(disc)
+  const around = (at: THREE.Vector3, radius: number) => {
+    center.copy(at)
+    range = radius * radius
   }
 
   /** How far a bead is inside the body, and the way out. */
   const depth = ({ at, r }: Bead, way: THREE.Vector3) => {
     let deepest = 0
-    for (const { now, out } of near) {
+    let first = Infinity
+    const radius = Math.hypot(BESIDE, Math.max(DEEP, r + GAP)) + 1e-9
+    for (const { now, out, order } of index.near(at, radius)) {
+      if (now.distanceToSquared(center) >= range) continue
       v.subVectors(at, now)
       const above = v.dot(out)
       const inside = r + GAP - above
-      if (inside <= deepest || above < -DEEP || v.lengthSq() - above * above > BESIDE * BESIDE) continue
+      if (inside < deepest || (inside === deepest && (inside === 0 || order >= first)) || above < -DEEP || v.lengthSq() - above * above > BESIDE * BESIDE)
+        continue
       deepest = inside
+      first = order
       way.copy(out)
     }
     return deepest

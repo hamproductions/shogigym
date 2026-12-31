@@ -4,7 +4,7 @@ const channel = typeof MessageChannel === 'undefined' ? null : new MessageChanne
 const waiting: (() => void)[] = []
 if (channel) channel.port1.onmessage = () => waiting.shift()?.()
 
-const turn = () =>
+export const nextTurn = () =>
   new Promise<void>((resolve) => {
     if (!channel) return void setTimeout(resolve, 0)
     waiting.push(resolve)
@@ -12,6 +12,6 @@ const turn = () =>
   })
 
 export async function nextTask() {
-  await turn()
+  await nextTurn()
   await pressFirst()
 }

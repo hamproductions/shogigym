@@ -3,19 +3,19 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
 import { Color } from 'tsshogi'
 import { calm } from '@/utils/calm'
-import { TABLE_H } from '@/utils/roomMetrics'
-import { UNITS_PER_M, createCharacter, type Character, type HandPose, type Seat } from './character'
+import { UNITS_PER_M, createCharacter, type Character, type HandPose } from './character'
 import { newHand, poseFingers } from './fingers'
 import { bezier, reachAt, type Reach, type Stroke } from './stroke'
 import { damp, ease } from './ik'
-import { AT_TABLE, PLACES } from './hands'
 import { inspectActor } from './inspect'
 import { DEEPEST, createPosture, type Posture } from './posture'
 import { decodeEmbeddedImages, loadVrm, type Fade } from './model'
 import { animatedBounds, type Sight } from './bounds'
+import { avatarWork } from './work'
+import { settleIn } from './settle'
+import { seats } from './seats'
 import { AVATAR_MODELS, type AvatarController, type AvatarCues, type AvatarOptions, type Across, type OwnBody } from '.'
 
-const mm = (n: number) => n / 35.2
 const UP = new THREE.Vector3(0, 1, 0)
 const HOME = 0.46
 const HOME_PER_UNIT = 0.02
@@ -56,42 +56,6 @@ type Actor = {
   nod: number
 }
 
-function seats(options: AvatarOptions): Record<Color, Seat> {
-  const { environment, dims } = options
-  if (environment === 'casual') {
-    const floor = -dims.thick - TABLE_H
-    const z = mm(400) + mm(220) - 2 + 0.6
-    const seat = (sign: number): Seat => ({
-      places: sign > 0 ? AT_TABLE.she : AT_TABLE.he,
-      x: 0,
-      z: sign * z,
-      floor: floor + mm(440) + 0.75,
-      style: 'chair',
-      tableY: -dims.thick,
-      tableEdge: mm(400),
-    })
-    return { [Color.BLACK]: seat(1), [Color.WHITE]: seat(-1) }
-  }
-  const floor = -dims.thick - dims.leg + 1.2
-  const seat = (sign: number): Seat => ({
-    places: sign > 0 ? PLACES.she : PLACES.he,
-    x: 0,
-    z: sign * (dims.halfD + 12.5),
-    floor,
-    style: 'seiza',
-    tableY: 0,
-    tableEdge: dims.halfD,
-  })
-  return { [Color.BLACK]: seat(1), [Color.WHITE]: seat(-1) }
-}
-
-/** The first picture already shows the resting pose, with the hair hanging still. */
-function settleIn(char: Character) {
-  char.update(1)
-  char.settle()
-  for (let i = 0; i < 8; i++) char.update(1 / 20)
-}
-
 export async function createAvatars(options: AvatarOptions): Promise<AvatarController> {
   const loader = new GLTFLoader()
   loader.register(decodeEmbeddedImages)
@@ -99,6 +63,7 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   const { root, camera } = options
   const random = options.random ?? Math.random
   let clock = 0
+  const work = avatarWork()
   const uniforms = AVATAR_MODELS.map((): Fade => ({
     fade: { value: new THREE.Vector2() },
     band: { value: new THREE.Vector4() },
@@ -352,12 +317,15 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   const boardView = new THREE.Matrix4()
   const lastView = new THREE.Matrix4()
   let preparedFrames = 0
-  const wake = (actor: Actor) => {
+  function* wake(actor: Actor): Generator<void> {
     if (!actor.rested) return
-    for (let i = 0; i < WAKE_STEPS; i++) actor.char.update(actor.rested / WAKE_STEPS)
+    for (let i = 0; i < WAKE_STEPS; i++) {
+      actor.char.update(actor.rested / WAKE_STEPS)
+      yield
+    }
     actor.rested = 0
   }
-  const update = (dt: number, flip: number, orbit: boolean, prepared = true, staged = false) => {
+  function* step(dt: number, flip: number, orbit: boolean, prepared = true, staged = false): Generator<void> {
     const flinch = flip !== 0
     if (prepared && preparedFrames < 2) preparedFrames++
     const mayRest = preparedFrames > 1 && !staged && !flinch
@@ -396,7 +364,7 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
       if (actor.casters[0]?.castShadow !== shadows) for (const m of actor.casters) m.castShadow = shadows
       const st = actor.char.state
       const { posture } = actor
-      if (!mayRest || actor.action || posture.restless()) wake(actor)
+      if (!mayRest || actor.action || posture.restless()) yield* wake(actor)
       st.flinchTarget = flinch ? ((actor.color === Color.BLACK) === flip > 0 ? 0.4 : 1) : 0
       stepAction(actor, dt)
       const busy = !!actor.action && actor.action.kind !== 'home'
@@ -449,16 +417,18 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
         actor.rested += dt
         continue
       }
-      wake(actor)
+      yield* wake(actor)
       actor.char.update(dt)
       actor.bounds.update()
       actor.char.arms(actor.uniforms.arms.value)
       stick(actor)
       for (const v of actor.uniforms.arms.value.slice(4)) v.setScalar(1e6)
+      yield
     }
   }
 
   const dispose = () => {
+    work.cancel(true)
     document.removeEventListener('pointerdown', hurry, { capture: true })
     document.removeEventListener('keydown', hurry, { capture: true })
     for (const actor of actors) {
@@ -468,6 +438,7 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
   }
 
   const reset = () => {
+    work.cancel()
     clock = 0
     for (const actor of actors) {
       actor.bounds.restart()
@@ -494,5 +465,18 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     for (const { action } of actors) if (action?.kind === 'stroke' && action.stroke.mesh === from) action.stroke.mesh = to
   }
 
-  return { ownBody, playMove, rest, wait, ready, cue, update, walls, swap, reset, inspect, dispose }
+  return {
+    ownBody,
+    playMove: (stroke) => work.after(() => playMove(stroke)),
+    rest: () => work.after(rest),
+    wait: (piece) => work.after(() => wait(piece)),
+    ready,
+    cue: (next) => work.after(() => cue(next)),
+    update: (...args) => work.run(step(...args)),
+    walls,
+    swap: (from, to) => work.after(() => swap(from, to)),
+    reset,
+    inspect,
+    dispose,
+  }
 }
