@@ -31,6 +31,7 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
   setBoardDims()
   const { t } = useTranslation()
   const { baked } = useBakedPieces()
+  const [pressed, setPressed] = useState(false)
   const [state, setState] = useState<'waiting' | 'held' | 'moved'>('waiting')
   const pawn = useRef<SVGGElement>(null)
   const grab = useRef<{ y: number; square: number } | null>(null)
@@ -55,6 +56,7 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
   }
   const dragged = ({ clientY }: PointerEvent) => (grab.current ? Math.max(-CH, Math.min(0, ((clientY - grab.current.y) / grab.current.square) * CH)) : 0)
   const drop = (event: PointerEvent) => {
+    setPressed(false)
     const offset = dragged(event)
     grab.current = null
     if (offset < -CH / 2) play(offset)
@@ -88,7 +90,9 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
           )}
           <g transform={`translate(${x + 1.5 * U} ${y + (moved ? 0.5 : 1.5) * CH})`}>
             <g ref={pawn}>
-              <g transform={state === 'held' ? 'scale(1.1)' : undefined}>{baked && <Koma baked={baked} type={PieceType.PAWN} color={Color.BLACK} up />}</g>
+              <g transform={pressed ? 'scale(1.05)' : state === 'held' ? 'scale(1.1)' : undefined}>
+                {baked && <Koma baked={baked} type={PieceType.PAWN} color={Color.BLACK} up />}
+              </g>
             </g>
           </g>
         </styled.svg>
@@ -103,12 +107,14 @@ export function FirstMove({ onMoved, children }: { onMoved: () => void; children
               aria-label={t('welcome.move.pawn')}
               onClick={() => setState((now) => (now === 'moved' ? now : 'held'))}
               onPointerDown={(event) => {
+                setPressed(true)
                 event.currentTarget.setPointerCapture(event.pointerId)
                 grab.current = { y: event.clientY, square: event.currentTarget.clientHeight }
               }}
               onPointerMove={(event) => place(dragged(event))}
               onPointerUp={drop}
               onPointerCancel={() => {
+                setPressed(false)
                 grab.current = null
                 place(0)
               }}

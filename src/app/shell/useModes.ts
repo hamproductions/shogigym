@@ -84,7 +84,7 @@ export function useModes({
   const mistakes = useMistake(session, setTab)
   const coach = useMoveReview(session)
   const watch = useWatch(session, load, !!coach.review, pendingFurigoma)
-  const evaluation = useEvaluation(session, tab)
+  const evaluation = useEvaluation(session, tab, !levels.welcome && !levels.checkingVisit)
   const drill = useDrill(session, { mistakes, setTab, setNudge })
   const layout = useLayout({
     mode,
@@ -176,7 +176,7 @@ export function useModes({
   )
   const rated = mode === 'analyze' && tab === 'report' ? reviewFlow.line : session
   const rating = useAutoRate({
-    enabled: board.ai && board.assist && (mode === 'spar' || (mode === 'analyze' && !ratingPaused)),
+    enabled: !levels.welcome && !levels.checkingVisit && board.ai && board.assist && (mode === 'spar' || (mode === 'analyze' && !ratingPaused)),
     sfens: rated.sfens,
     moves: rated.game.moves,
     cursor,

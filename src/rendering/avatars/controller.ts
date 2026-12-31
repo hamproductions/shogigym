@@ -1,20 +1,20 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
+import { VRMUtils } from '@pixiv/three-vrm'
 import { Color } from 'tsshogi'
 import { calm } from '@/utils/calm'
-import { UNITS_PER_M, createCharacter, type Character, type HandPose } from './character'
-import { newHand, poseFingers } from './fingers'
+import { UNITS_PER_M, type Character, type HandPose } from './character'
+import { poseFingers } from './fingers'
 import { bezier, reachAt, type Reach, type Stroke } from './stroke'
 import { damp, ease } from './ik'
 import { inspectActor } from './inspect'
-import { DEEPEST, createPosture, type Posture } from './posture'
+import { DEEPEST, type Posture } from './posture'
 import { decodeEmbeddedImages, loadVrm, type Fade } from './model'
 import { animatedBounds, type Sight } from './bounds'
 import { avatarWork } from './work'
-import { settleIn } from './settle'
 import { resetActors } from './reset'
-import { seats } from './seats'
+import { createActors } from './actors'
+import { stagedVrm } from './loading'
 import { AVATAR_MODELS, type AvatarController, type AvatarCues, type AvatarOptions, type Across, type OwnBody } from '.'
 
 const UP = new THREE.Vector3(0, 1, 0)
@@ -40,7 +40,7 @@ export type Actor = {
   char: Character
   casters: THREE.Mesh[]
   outlines: { material: THREE.Material; visible: boolean }[]
-  bounds: ReturnType<typeof animatedBounds>
+  bounds: Awaited<ReturnType<typeof animatedBounds>>
   uniforms: Fade
   cut: boolean
   /** How far the character is cut away for the camera. It only rests at 0 or 1. */
@@ -60,7 +60,7 @@ export type Actor = {
 export async function createAvatars(options: AvatarOptions): Promise<AvatarController> {
   const loader = new GLTFLoader()
   loader.register(decodeEmbeddedImages)
-  loader.register((parser) => new VRMLoaderPlugin(parser))
+  loader.register(stagedVrm)
   const { root, camera } = options
   const random = options.random ?? Math.random
   let clock = 0
@@ -73,41 +73,10 @@ export async function createAvatars(options: AvatarOptions): Promise<AvatarContr
     board: { value: new THREE.Vector4() },
     arms: { value: Array.from({ length: 8 }, () => new THREE.Vector3()) },
   }))
-  const vrms = await Promise.all(AVATAR_MODELS.map((m, i) => loadVrm(loader, `${options.base}${m.file}`, uniforms[i])))
-  const seat = seats(options)
+  const vrms = []
+  for (const [i, model] of AVATAR_MODELS.entries()) vrms.push(await loadVrm(loader, `${options.base}${model.file}`, uniforms[i]))
   const boardHalf = new THREE.Vector2(options.dims.halfW + 1.2, options.dims.halfD + 1.2)
-  const actors: Actor[] = AVATAR_MODELS.map((m, i) => {
-    const char = createCharacter(vrms[i], seat[m.color], root, m.height, random)
-    const casters: THREE.Mesh[] = []
-    char.vrm.scene.traverse((o) => (o as THREE.Mesh).isMesh && casters.push(o as THREE.Mesh))
-    return {
-      color: m.color,
-      char,
-      casters,
-      outlines: [...new Set(casters.flatMap((mesh) => (Array.isArray(mesh.material) ? mesh.material : [mesh.material])))]
-        .filter((material) => (material as { isOutline?: boolean }).isOutline)
-        .map((material) => ({ material, visible: material.visible })),
-      bounds: animatedBounds(char.vrm.scene),
-      uniforms: uniforms[i],
-      cut: false,
-      near: -1,
-      still: 0,
-      rested: 0,
-      sight: 'unknown',
-      posture: createPosture(m.color, random),
-      action: null,
-      hand: newHand(),
-      tip: new THREE.Vector3(),
-      sway: new THREE.Vector3(),
-      focus: new THREE.Vector3(),
-      nod: 0,
-    }
-  })
-  for (const a of actors) {
-    a.char.state.lookAt.copy(root.localToWorld(new THREE.Vector3(0, 0, 0)))
-    settleIn(a.char)
-    a.bounds.update()
-  }
+  const actors = await createActors(vrms, options, uniforms, random)
   let cues: AvatarCues = { turn: null, resigned: null, bowKey: '', nodKey: '', nodColor: null, moodKey: '', moods: [] }
   const actorOf = (color: Color) => actors.find((a) => a.color === color)!
   const world = (p: THREE.Vector3) => root.localToWorld(p.clone())

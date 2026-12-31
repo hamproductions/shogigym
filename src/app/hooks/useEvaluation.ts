@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { startTransition, useCallback, useEffect, useState } from 'react'
 import { useRouteParams } from './useRouteParams'
 import { MODE_SLUG } from './useRouteMode'
 import { scoreWinRate, usiPosition } from '@/utils/analysis'
@@ -27,15 +27,16 @@ function useAnalysis(sfen: string, enabled: boolean, multipv: number, movetime: 
     const { signal } = controller
     const key = `${epoch}|${sfen}|${multipv}|${movetime}`
     let shown: number | null = null
-    const show = (analysis: Analysis, { keepLines = false, final = false } = {}) => {
-      const score = analysis.candidates[0]?.score
-      shown = score ? scoreWinRate(score) : null
-      if (score) onScore(score)
-      setFound((previous) => {
-        const lines = previous.sfen === sfen ? previous.analysis : undefined
-        return { sfen, analysis: (keepLines || !score) && lines ? lines : analysis, score, error: null, final }
+    const show = (analysis: Analysis, { keepLines = false, final = false } = {}) =>
+      startTransition(() => {
+        const score = analysis.candidates[0]?.score
+        shown = score ? scoreWinRate(score) : null
+        if (score) onScore(score)
+        setFound((previous) => {
+          const lines = previous.sfen === sfen ? previous.analysis : undefined
+          return { sfen, analysis: (keepLines || !score) && lines ? lines : analysis, score, error: null, final }
+        })
       })
-    }
     const onUpdate = (analysis: Analysis) => {
       if (signal.aborted || (shown !== null && Math.abs(shown - scoreWinRate(analysis.candidates[0].score)) < VISIBLE_CHANGE)) return
       show(analysis, { keepLines: true })
@@ -72,17 +73,17 @@ function useWarmEngine(needed: boolean) {
   }, [needed])
 }
 
-export function useEvaluation(session: BoardSession, tab?: Tab) {
+export function useEvaluation(session: BoardSession, tab?: Tab, enabled = true) {
   const { sfen, toMove } = session
-  const visible = useVisible(session, tab)
+  const visible = useVisible(session, tab) && enabled
   const ai = session.ai && visible
-  useWarmEngine(session.ai && session.userTurn && !!session.selection)
+  useWarmEngine(enabled && session.ai && session.userTurn && !!session.selection)
   const settings = useSettings()
   const [evals, setEvalsState] = useState<Evals>(allEvals)
   const [showBest, setShowBest] = useState(true)
   const recordEval = useCallback((key: string, cp: number) => {
     rememberEval(key, cp)
-    setEvalsState((e) => (e[key] === cp ? e : { ...e, [key]: cp }))
+    startTransition(() => setEvalsState((e) => (e[key] === cp ? e : { ...e, [key]: cp })))
   }, [])
   const { analysis, score, final, error }: Omit<Found, 'sfen'> = useAnalysis(
     sfen,

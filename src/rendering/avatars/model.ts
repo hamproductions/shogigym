@@ -3,6 +3,7 @@ import { type GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLT
 import { VRMUtils, type VRM } from '@pixiv/three-vrm'
 import { uploadOnce } from '@/rendering/board3d/uploads'
 import { dress, shortsOf } from './looks'
+import { nextTask } from '@/utils/nextTask'
 
 export type Fade = { fade: { value: THREE.Vector2 }; band: { value: THREE.Vector4 }; board: { value: THREE.Vector4 }; arms: { value: THREE.Vector3[] } }
 
@@ -78,8 +79,11 @@ export function decodeEmbeddedImages(parser: GLTFParser) {
 export async function loadVrm(loader: GLTFLoader, url: string, uniforms: Fade) {
   const gltf = await loader.loadAsync(url)
   const vrm = gltf.userData.vrm as VRM
+  await nextTask()
   VRMUtils.removeUnnecessaryVertices(gltf.scene)
+  await nextTask()
   VRMUtils.combineSkeletons(gltf.scene)
+  await nextTask()
   const shorts = shortsOf(vrm)
   vrm.scene.traverse((o) => {
     o.frustumCulled = false

@@ -1,11 +1,12 @@
 import * as THREE from 'three'
+import { nextTask } from '@/utils/nextTask'
 
 export type Sight = 'unknown' | 'inside' | 'outside'
 
 const POINTS_PER_FRAME = 2000
 const ROUNDS = 4
 
-export function animatedBounds(root: THREE.Object3D) {
+export async function animatedBounds(root: THREE.Object3D) {
   const point = new THREE.Vector3()
   const delta = new THREE.Vector3()
   const base = new THREE.Vector3()
@@ -19,10 +20,13 @@ export function animatedBounds(root: THREE.Object3D) {
   const clip = new THREE.Vector4()
   const searched = { round: 0, mesh: 0, point: 0 }
   const meshes: { mesh: THREE.SkinnedMesh; bones: { bone: THREE.Bone; box: THREE.Box3 }[] }[] = []
-  root.traverse((object) => {
+  let deadline = performance.now() + 8
+  const objects: THREE.Object3D[] = []
+  root.traverse((object) => objects.push(object))
+  for (const object of objects) {
     if (!(object instanceof THREE.SkinnedMesh)) {
       object.frustumCulled = true
-      return
+      continue
     }
     const mesh = object
     const { position, skinIndex, skinWeight } = mesh.geometry.attributes
@@ -34,8 +38,16 @@ export function animatedBounds(root: THREE.Object3D) {
         delta.fromBufferAttribute(morph, i)
         if (!mesh.geometry.morphTargetsRelative) delta.sub(base.fromBufferAttribute(position, i))
         for (let axis = 0; axis < 3; axis++) reach![i * 3 + axis] += Math.abs(delta.getComponent(axis))
+        if ((i & 255) === 255 && performance.now() >= deadline) {
+          await nextTask()
+          deadline = performance.now() + 8
+        }
       }
     for (let i = 0; i < position.count; i++) {
+      if ((i & 255) === 255 && performance.now() >= deadline) {
+        await nextTask()
+        deadline = performance.now() + 8
+      }
       weights.fromBufferAttribute(skinWeight, i)
       indices.fromBufferAttribute(skinIndex, i)
       for (let j = 0; j < 4; j++) {
@@ -63,7 +75,7 @@ export function animatedBounds(root: THREE.Object3D) {
     mesh.boundingSphere = new THREE.Sphere()
     mesh.frustumCulled = true
     meshes.push({ mesh, bones })
-  })
+  }
   return {
     update: () => {
       root.updateWorldMatrix(true, true)

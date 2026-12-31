@@ -1,4 +1,4 @@
-import { nextTurn } from '@/utils/nextTask'
+import { nextBackgroundTurn } from '@/utils/nextTask'
 
 export function avatarWork() {
   let revision = 0
@@ -11,7 +11,7 @@ export function avatarWork() {
     const mine = revision
     active = true
     try {
-      while (mine === revision && !steps.next().done) await nextTurn()
+      while (mine === revision && !steps.next().done) await nextBackgroundTurn()
     } finally {
       active = mine !== revision && !closed
       if (mine === revision) {

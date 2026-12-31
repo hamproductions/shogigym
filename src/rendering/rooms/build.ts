@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { WOOD } from '@/rendering/board3d/furniture/wood'
 import { texturesOf } from '@/rendering/board3d/uploads'
 import { pressFirst } from '@/utils/pressFirst'
+import { nextTask } from '@/utils/nextTask'
 import { TILES, roomTextures, type TileSet } from './assets'
 import { Kit } from './kit'
 import { roomMaterial, type Block, type Lighting } from './material'
@@ -45,10 +46,7 @@ export function waitFor(root: THREE.Object3D, thing: Promise<unknown>) {
   thing.then(done, done)
 }
 
-const rest = async () => {
-  await new Promise((resolve) => window.setTimeout(resolve, 0))
-  await pressFirst()
-}
+const rest = nextTask
 
 const motion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
 

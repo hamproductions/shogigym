@@ -1,5 +1,5 @@
 import { compactRendering } from '@/rendering/board3d/dimensions'
-import { useEffect, useRef, useState } from 'react'
+import { startTransition, useEffect, useRef, useState } from 'react'
 import { Color, PieceType, promotedPieceType } from 'tsshogi'
 import { spriteKey, type Baked, type PromotionAtlas } from '@/rendering/sprites'
 import { forgetStoredBake, likelyStored, storeBake, storedBake } from '@/rendering/bakeStore'
@@ -55,7 +55,7 @@ export function usePromotionFaces(enabled: boolean, canBake = true) {
           if (controller.signal.aborted) return
           promotionCache.set(key, faces)
           if (promotionCache.size > 4) promotionCache.delete(promotionCache.keys().next().value!)
-          setReady({ key, faces })
+          startTransition(() => setReady({ key, faces }))
         },
         (error: unknown) => {
           if (!controller.signal.aborted) setFailure({ key, message: error instanceof Error ? error.message : String(error) })
@@ -69,7 +69,7 @@ export function usePromotionFaces(enabled: boolean, canBake = true) {
         if (controller.signal.aborted) return
         const types = promotionTypes.flatMap((type) => [type, promotedPieceType(type)])
         const faces = await bakePromotionAtlas(snapshot, types, controller.signal, (done, total) => {
-          if (!controller.signal.aborted) setProgress({ key, done, total })
+          if (!controller.signal.aborted) startTransition(() => setProgress({ key, done, total }))
         })
         const image = new Image()
         image.src = faces.image
@@ -77,7 +77,7 @@ export function usePromotionFaces(enabled: boolean, canBake = true) {
         if (controller.signal.aborted) return
         promotionCache.set(key, faces)
         if (promotionCache.size > 4) promotionCache.delete(promotionCache.keys().next().value!)
-        setReady({ key, faces })
+        startTransition(() => setReady({ key, faces }))
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setFailure({ key, message: error instanceof Error ? error.message : String(error) })
@@ -194,7 +194,7 @@ export function useBakedPieces(enabled = true, scope: 'board' | 'furigoma' = 'bo
     const job = acquireBake(key, latest.current, scope)
     void job.promise.then(
       (baked) => {
-        if (live) setReady(baked)
+        if (live) startTransition(() => setReady(baked))
       },
       (error: unknown) => {
         if (live && !job.controller.signal.aborted) setFailure({ key, message: error instanceof Error ? error.message : String(error) })

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useLayoutEffect } from 'react'
+import { startTransition, useEffect, useRef, useState, useLayoutEffect } from 'react'
 import { styled } from 'styled-system/jsx'
 import { Color, type ImmutablePosition } from 'tsshogi'
 import { avatarSlot } from './avatars'
@@ -48,7 +48,7 @@ export function Board3DScene(props: Board3DProps & { onContextLost: () => void }
     latest.current = props
   })
   useEffect(() => {
-    latest.current.onReady?.(ready)
+    startTransition(() => latest.current.onReady?.(ready))
   }, [ready])
   useEffect(
     () => () => {
@@ -238,14 +238,14 @@ export function Board3DScene(props: Board3DProps & { onContextLost: () => void }
         shaders.drawn()
         if (whole && !told) {
           told = true
-          latest.current.onWhole?.(true)
+          startTransition(() => latest.current.onWhole?.(true))
         }
       }
       if (!whole && rendered && complete(time)) whole = stale = true
       if (drew && !rendered && piecesReady.current && boardFontReady) {
         rendered = true
         shownAt = time
-        setReady(true)
+        startTransition(() => setReady(true))
         if (!performance.getEntriesByName('board-first-frame').length) performance.mark('board-first-frame')
       }
       restoreCamera?.()
@@ -421,7 +421,7 @@ export function Board3DScene(props: Board3DProps & { onContextLost: () => void }
       previous.current = latest.current.position
       appearance.current = props.appearanceKey
       pieceFactory.current = pieceMesh
-      if (!initial) setReady(true)
+      if (!initial) startTransition(() => setReady(true))
     }
     void nextTask().then(prepare)
     return () => {

@@ -52,37 +52,34 @@ function ground(kit: Kit) {
   kit.add('garden', moss, LOOK.moss)
   kit.add('garden', new THREE.PlaneGeometry(1.25, Z1 - Z0).rotateX(-Math.PI / 2).translate(EDGE + 0.325, GROUND + 0.075, (Z0 + Z1) / 2), LOOK.gravel)
   kit.box('garden', LOOK.stone, [EDGE + 0.94, GROUND, Z0], [EDGE + 0.98, GROUND + 0.09, Z1], { bevel: 0.01, shade: 0.7 })
-  rock(kit, 'garden', LOOK.stone, [0.42, 0.3, 0.3], [EDGE + 0.33, GROUND + 0.16, -0.56], 3, 0.35)
-  const path: P3[] = [
-    [EDGE + 0.95, 0.2, -0.5],
-    [EDGE + 1.45, 0.19, -0.72],
-    [EDGE + 1.95, 0.21, -0.6],
-    [EDGE + 2.42, 0.18, -0.95],
-    [EDGE + 2.8, 0.2, -1.45],
-    [EDGE + 2.6, 0.17, 0.2],
-    [EDGE + 3.1, 0.2, 0.75],
-  ]
-  path.forEach(([x, r, z], i) => rock(kit, 'garden', LOOK.stone, [r * 1.15, 0.09, r], [x, GROUND + 0.09, z], 10 + i, 0.25, 0.9 + kit.random() * 0.2))
-  const boulders = [
-    [5.6, 1.9, 0.5, 0.42],
-    [5.9, -2.6, 0.42, 0.5],
-    [4.1, -3.6, 0.3, 0.26],
-    [3.3, 2.6, 0.34, 0.22],
-    [6.0, -0.6, 0.36, 0.3],
-  ]
-  boulders.forEach(([x, z, s, h], i) => rock(kit, 'garden', LOOK.stone, [s, h, s * 0.8], [x, GROUND + h * 0.25, z], 30 + i, 1, 0.8))
-  const shrubs = [
-    [5.2, 2.8, 0.55],
-    [5.7, 3.5, 0.45],
-    [4.6, -4.2, 0.6],
-    [5.6, -4.8, 0.5],
-    [6.0, -1.7, 0.4],
-    [3.6, -4.9, 0.4],
-    [3.9, 3.9, 0.5],
-    [6.1, 0.7, 0.42],
-  ]
-  shrubs.forEach(([x, z, r], i) => rock(kit, 'garden', LOOK.shrub, [r, r * 0.62, r * 0.9], [x, GROUND + r * 0.2, z], 50 + i, 1, 0.8 + kit.random() * 0.35))
 }
+
+const path: P3[] = [
+  [EDGE + 0.95, 0.2, -0.5],
+  [EDGE + 1.45, 0.19, -0.72],
+  [EDGE + 1.95, 0.21, -0.6],
+  [EDGE + 2.42, 0.18, -0.95],
+  [EDGE + 2.8, 0.2, -1.45],
+  [EDGE + 2.6, 0.17, 0.2],
+  [EDGE + 3.1, 0.2, 0.75],
+]
+const boulders = [
+  [5.6, 1.9, 0.5, 0.42],
+  [5.9, -2.6, 0.42, 0.5],
+  [4.1, -3.6, 0.3, 0.26],
+  [3.3, 2.6, 0.34, 0.22],
+  [6.0, -0.6, 0.36, 0.3],
+]
+const shrubs = [
+  [5.2, 2.8, 0.55],
+  [5.7, 3.5, 0.45],
+  [4.6, -4.2, 0.6],
+  [5.6, -4.8, 0.5],
+  [6.0, -1.7, 0.4],
+  [3.6, -4.9, 0.4],
+  [3.9, 3.9, 0.5],
+  [6.1, 0.7, 0.42],
+]
 
 function fence(kit: Kit) {
   const top = GROUND + 1.3
@@ -108,10 +105,24 @@ function fence(kit: Kit) {
 export const garden: ((kit: Kit) => void)[] = [
   veranda,
   ground,
-  (kit) => {
-    fence(kit)
-    lantern(kit)
-    basin(kit)
-  },
+  (kit) => rock(kit, 'garden', LOOK.stone, [0.42, 0.3, 0.3], [EDGE + 0.33, GROUND + 0.16, -0.56], 3, 0.35),
+  ...path.map(
+    ([x, r, z], i) =>
+      (kit: Kit) =>
+        rock(kit, 'garden', LOOK.stone, [r * 1.15, 0.09, r], [x, GROUND + 0.09, z], 10 + i, 0.25, 0.9 + kit.random() * 0.2),
+  ),
+  ...boulders.map(
+    ([x, z, s, h], i) =>
+      (kit: Kit) =>
+        rock(kit, 'garden', LOOK.stone, [s, h, s * 0.8], [x, GROUND + h * 0.25, z], 30 + i, 1, 0.8),
+  ),
+  ...shrubs.map(
+    ([x, z, r], i) =>
+      (kit: Kit) =>
+        rock(kit, 'garden', LOOK.shrub, [r, r * 0.62, r * 0.9], [x, GROUND + r * 0.2, z], 50 + i, 1, 0.8 + kit.random() * 0.35),
+  ),
+  fence,
+  lantern,
+  basin,
   maple,
 ]

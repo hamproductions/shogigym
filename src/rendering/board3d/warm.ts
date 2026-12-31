@@ -14,7 +14,17 @@ function drawnTextures(scene: THREE.Scene) {
 
 export async function warmUp(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, live: () => boolean) {
   const textures = drawnTextures(scene)
-  await renderer.compileAsync(scene, camera)
+  await nextTask()
+  if (!live()) return
+  const objects: THREE.Object3D[] = []
+  scene.traverseVisible((object) => {
+    if (object instanceof THREE.Mesh || object instanceof THREE.Points || object instanceof THREE.Line || object instanceof THREE.Sprite) objects.push(object)
+  })
+  for (const object of objects) {
+    if (!live()) return
+    await renderer.compileAsync(object, camera, scene)
+    await nextTask()
+  }
   const programs = (renderer.info.programs ?? []) as unknown as { isReady: () => boolean; getUniforms: () => void }[]
   const steps = [
     ...programs.map((program) => () => program.isReady() && program.getUniforms()),

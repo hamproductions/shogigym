@@ -8,6 +8,7 @@ export function shaderKeeper({ renderer, scene, camera, instances, pieces }: Sce
   const fresh = new Set<THREE.Material>()
   let compiling = false
   let uploading = false
+  let cleanup = Promise.resolve()
   const collectFresh = (object: THREE.Object3D) => {
     const { material } = object as THREE.Mesh
     if (Array.isArray(material)) {
@@ -23,7 +24,7 @@ export function shaderKeeper({ renderer, scene, camera, instances, pieces }: Sce
     ready: () => {
       if (compiling) return false
       fresh.clear()
-      scene.traverse(collectFresh)
+      scene.traverseVisible(collectFresh)
       if (!fresh.size) return true
       compiling = true
       const compilation = instances.compile(pieces, () => warmUp(renderer, scene, camera, live))
@@ -39,8 +40,8 @@ export function shaderKeeper({ renderer, scene, camera, instances, pieces }: Sce
       return false
     },
     drawn: () => {
-      scene.traverse(markCompiled)
-      if (uploading) dropUploaded(renderer, scene)
+      scene.traverseVisible(markCompiled)
+      if (uploading) cleanup = cleanup.then(() => dropUploaded(renderer, scene, live)).catch((error) => console.warn('uploaded pixels not released', error))
       uploading = false
     },
   }

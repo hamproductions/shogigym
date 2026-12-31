@@ -11,7 +11,14 @@ export const nextTurn = () =>
     channel.port2.postMessage(null)
   })
 
+export async function nextBackgroundTurn() {
+  const scheduler = 'scheduler' in globalThis ? globalThis.scheduler : null
+  if (typeof scheduler === 'object' && scheduler !== null && 'postTask' in scheduler && typeof scheduler.postTask === 'function')
+    await scheduler.postTask(() => {}, { priority: 'background' })
+  else await nextTurn()
+}
+
 export async function nextTask() {
-  await nextTurn()
+  await nextBackgroundTurn()
   await pressFirst()
 }

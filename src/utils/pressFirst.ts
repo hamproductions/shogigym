@@ -22,8 +22,19 @@ if (typeof document !== 'undefined') {
   document.addEventListener('click', painted, options)
 }
 
+const inputPending = () => {
+  const scheduling = 'scheduling' in navigator ? navigator.scheduling : null
+  return Boolean(
+    typeof scheduling === 'object' &&
+    scheduling !== null &&
+    'isInputPending' in scheduling &&
+    typeof scheduling.isInputPending === 'function' &&
+    scheduling.isInputPending(),
+  )
+}
+
 /** True from the start of a press until its answer is on the screen. Work that can wait does not start in that time. */
-export const answering = () => performance.now() < until
+export const answering = () => performance.now() < until || (typeof navigator !== 'undefined' && inputPending())
 
 export async function pressFirst() {
   while (answering()) await new Promise((resolve) => setTimeout(resolve, 16))
