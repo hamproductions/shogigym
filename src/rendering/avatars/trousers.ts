@@ -1,11 +1,18 @@
 import * as THREE from 'three'
-import type { VRM } from '@pixiv/three-vrm'
+import type { MToonMaterial, VRM } from '@pixiv/three-vrm'
 
-export function maskTrouserKnees(vrm: VRM) {
+export function prepareTrousers(vrm: VRM) {
   const seen = new Set<THREE.BufferGeometry>()
   vrm.scene.traverse((object) => {
     if (!(object instanceof THREE.SkinnedMesh)) return
     const materials = Array.isArray(object.material) ? object.material : [object.material]
+    for (const source of materials) {
+      const material = source as MToonMaterial
+      if (!material.isOutline || !/Bottoms_01_CLOTH/.test(material.name)) continue
+      material.polygonOffset = true
+      material.polygonOffsetFactor = 8
+      material.polygonOffsetUnits = 8
+    }
     if (!materials.every((material) => /Body_00_SKIN/.test(material.name))) return
     const geometry = object.geometry
     const index = geometry.index
